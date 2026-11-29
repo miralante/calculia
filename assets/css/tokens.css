@@ -11,6 +11,17 @@
   --color-texto-suave: #4A4A68;
   --color-borde: #D8D2C8;
 
+  /* Alias en inglés de la paleta propia, para el componente compartido
+     (cajón de ajustes). Sin ellos el cajón se quedaba blanco con texto
+     oscuro en TODOS los temas, y en oscuro la opción pulsada quedaba con
+     el azul marino de --accent-soft debajo del texto azul marino: 1.26:1,
+     ilegible. Con el alias el cajón sigue al tema, como en las demás apps
+     de la suite. */
+  --color-surface: var(--color-superficie);
+  --color-text: var(--color-texto);
+  --color-text-soft: var(--color-texto-suave);
+  --color-border: var(--color-borde);
+
   /* The two hands of a clock, the same in every activity: the hour hand
      (short and thick) and the minute hand (long and thin). The colour is
      never the only cue; the shape is too. */

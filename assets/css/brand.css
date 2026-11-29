@@ -2,8 +2,9 @@
    Calculia — brand. The only file that sets this app's accent colours.
    Light values are the accepted suite palette (blue, navy). Dark values
    are lighter blues with at least 7:1 contrast on the dark surfaces. The
-   high-contrast mode uses these same accents (the shared language picker
-   no longer sets its own blue).
+   high-contrast mode keeps that light blue on pure black (the shared language
+   picker no longer sets its own blue). The ink on the accent lives here too,
+   next to the accent it belongs to.
    ========================================================================== */
 
 :root {
@@ -11,6 +12,11 @@
   --accent-soft: #E6EEF6;
   --accent-2: #8A5A00;
   --accent-2-soft: #F7EFDD;
+  /* Tinta del botón de cabecera, aquí y no en tokens.css: la tinta tiene que
+     viajar con el acento. La página 404 carga brand.css pero no tokens.css, y
+     sin este token el botón "← Menú" quedaba con la tinta heredada (negra)
+     sobre el azul de la app: 2.38:1, ilegible. */
+  --color-on-accent: #FFFFFF;
 }
 
 [data-theme="dark"] {
@@ -18,4 +24,20 @@
   --accent-soft: #1E2F45;
   --accent-2: #F0C277;
   --accent-2-soft: #3A2E17;
+  /* En oscuro el acento se aclara, así que la tinta se oscurece. */
+  --color-on-accent: #14161E;
+}
+
+/* Alto contraste:
+   - El acento se aclara al azul del tema oscuro. Con el azul oscuro
+     (#1F4E79) encima del negro del alto contraste, el título de la página
+     quedaba en 2.42:1: ilegible. La tinta del botón se oscurece con él,
+     porque ahora el relleno es claro.
+   - El fondo suave del acento es negro: con el azul claro del tema claro, la
+     opción pulsada del cajón de ajustes quedaba con texto blanco sobre azul
+     claro (1.1:1). */
+[data-theme="contrast"] {
+  --accent: #8DB8E8;
+  --accent-soft: #000000;
+  --color-on-accent: #000000;
 }
