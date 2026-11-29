@@ -462,15 +462,33 @@
   /* Reading and writing: a wrong answer shows how the number is written
      in words, then the box and "Comprobar" lock until "Entendido"
      (App.feedback.lockUntilAck). A hint cannot help with a number, so the
-     solution is shown and the person writes the number again after it. */
+     solution is shown and the person writes the number again after it.
+
+     The message has two lines: the encouragement (already written by
+     App.feedback.encourage) and, below it, how the number is written, with
+     only the words to write highlighted. The zone is a flex row, so both
+     lines live in one block inside it. */
   function showSolution() {
     var zone = $('#feedback');
     showFeedbackZone();
-    zone.textContent += ' ' + t('typedSolution').replace('{words}', case_.correct);
+    var block = document.createElement('span');
+    block.className = 'solution-text';
+    /* The message already in the zone (the encouragement) is moved into the
+       block: the zone is a flex row, so both lines live in one block. */
+    while (zone.firstChild && !zone.firstChild.classList.contains('btn-entendido')) {
+      block.appendChild(zone.firstChild);
+    }
+    block.appendChild(document.createElement('br'));
+    block.appendChild(document.createTextNode(t('typedSolutionLabel') + ' '));
+    var words = document.createElement('strong');
+    words.className = 'solution-words';
+    words.textContent = case_.correct;
+    block.appendChild(words);
+    block.appendChild(document.createTextNode('.'));
+    zone.appendChild(block);
     App.feedback.lockUntilAck([$('#answerInput'), $('#checkAnswer')], zone, function () {
-      zone.textContent = '';
       $('#answerInput').focus();
-    });
+    }, zone);
   }
 
   function correct() {
@@ -611,7 +629,8 @@
   }
   var elListenBtn = $('#listenBtn');
   if (elListenBtn) elListenBtn.addEventListener('click', speakCase);
-  $('#backToMenu').addEventListener('click', function () { switchTo(menuScreen); });
+  /* No hay botón «Volver al menú» en la pantalla de tarea: el «← Menú» de la
+     cabecera hace lo mismo (App.backStep → App.menuBack('#screenMenu')). */
 
   function init() {
     App.i18n.apply();

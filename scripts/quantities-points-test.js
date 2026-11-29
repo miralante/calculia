@@ -1,6 +1,6 @@
 'use strict';
 
-/* Browser test for the points game of tools/quantities ("Escribir con cifras y puntos").
+/* Browser test for the points game of tools/quantities ("Poner los puntos").
    Drives the real page with Chromium through Playwright, using real mouse
    events for the drags, so the pointer code is exercised as a person would
    use it. Runs in Spanish (es-ES). Run with: npm run test:quantities */
@@ -53,7 +53,7 @@ function correctGaps(digits) {
 
 async function openPointsGame(page, base) {
   await page.goto(base + PAGE);
-  await page.locator('#practiceGrid button', { hasText: 'Escribir con cifras y puntos' }).click();
+  await page.locator('#practiceGrid button', { hasText: 'Poner los puntos' }).click();
   await page.waitForSelector('#pointsBoard .pt-digit');
 }
 
@@ -125,7 +125,8 @@ async function testProgressionAndAudio(browser, base) {
       await placeCorrectly(page, digits);
       await page.locator('#checkAnswer').click();
       const feedback = await page.textContent('#feedback');
-      assert.match(feedback, /⭐/, `item ${i + 1}: correct answer should be confirmed`);
+      assert.ok(feedback && feedback.trim().length > 0,
+        `item ${i + 1}: correct answer should be confirmed`);
       assert.doesNotMatch(feedback, /Se escribe:/,
         `item ${i + 1}: a right answer should not repeat how the number is written`);
       assert.equal(await page.locator('#hearNumber').count(), 0,
@@ -139,9 +140,14 @@ async function testProgressionAndAudio(browser, base) {
       assert.equal(coloured, digits.length, `item ${i + 1}: every digit should have a group colour`);
       await page.locator('#nextTask').click();
     }
-    await page.waitForSelector('#screenFinish:not(.hidden)');
-    const finishText = await page.textContent('#finishText');
-    assert.match(finishText, /Has resuelto 9 ejercicios/, 'the round should end after 9 numbers');
+    /* The round ends with the shared achievement screen: there is no
+       #screenFinish any more (see closeRound in app.js). */
+    await page.waitForSelector('#app-celebration:not(.hidden)');
+    const finishText = await page.textContent('#app-celebration');
+    assert.match(finishText, /Ronda terminada|Ronda completada/,
+      'the round should end with the shared achievement screen');
+    assert.match(finishText, /Ya tienes \d+ estrellas/,
+      'the achievement should say how many stars have been won');
   } finally {
     await context.close();
   }

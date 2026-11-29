@@ -57,9 +57,10 @@
     hintPoints: 'Cuenta las cifras de tres en tres, desde la derecha. Entre un grupo y el siguiente va un punto.',
 
     /* Leer y escribir: al fallar se enseña cómo se escribe, y la persona
-       lo escribe otra vez tras pulsar «Entendido». Corto a propósito:
-       se ve mientras el botón no se pulsa. */
-    typedSolution: '👀 Se escribe: {words}. Escríbelo tú.',
+       lo escribe otra vez tras pulsar «Entendido». Va en su propia línea,
+       debajo del ánimo, y solo las palabras que hay que escribir van
+       resaltadas (el mensaje lo pinta app.js). */
+    typedSolutionLabel: 'Se escribe:',
 
     /* Refuerzo: al terminar la ronda, los fallos se repiten en una
        mini-ronda. Las estrellas ya ganadas no se quitan. */

@@ -276,7 +276,9 @@
 
 /* Caja de la respuesta en palabras: ancha, como un procesador de
    texto. Las palabras de un número de 9 cifras son largas: el texto
-   va a la izquierda y salta de línea. */
+   va a la izquierda y salta de línea. Tres líneas bastan para la
+   respuesta más larga, y así la caja y su botón «Comprobar» caben
+   juntos en la pantalla, sin bajar. */
 .write-input {
   display: block;
   align-self: stretch;
@@ -287,8 +289,35 @@
   letter-spacing: normal;
   line-height: 1.5;
   text-align: left;
-  min-height: 8em;
+  min-height: 5em;
   resize: vertical;
+}
+
+/* El botón «Comprobar» va pegado a la caja de texto (y solo a ella: en el
+   juego de los puntos la precede el botón de audio). */
+#answerInput + #checkAnswer {
+  margin-top: 12px;
+}
+
+/* ---- El refuerzo tras un fallo ----
+   La zona de respuesta es una fila flexible: el mensaje va en un bloque
+   con dos líneas, el ánimo arriba y debajo cómo se escribe el número. */
+.solution-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block;
+  text-align: center;
+}
+
+/* Solo las palabras que hay que escribir van resaltadas, en el color de la
+   caja de respuesta: se copian de un vistazo. */
+.solution-words {
+  background: var(--mod-razonamiento-suave, var(--color-superficie));
+  color: var(--mod-razonamiento, var(--color-texto));
+  border-radius: 6px;
+  padding: 0 6px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* --- Pantalla final de las prácticas de escritura --- */

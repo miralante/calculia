@@ -54,9 +54,10 @@
     hintPoints: 'Count the digits in threes, from the right. Between one group and the next there is a comma.',
 
     /* Reading and writing: when wrong, it shows how the number is written,
-       and the person writes it again after pressing "Entendido". Short on
-       purpose: it stays on screen until that button is pressed. */
-    typedSolution: '👀 It is written: {words}. Write it yourself.',
+       and the person writes it again after pressing "Entendido". It goes on
+       its own line, below the encouragement, and only the words to write are
+       highlighted (app.js paints the message). */
+    typedSolutionLabel: 'It is written:',
 
     /* Reinforcement: after the round, the missed exercises are
        replayed in a mini-round. Stars already earned are kept. */
