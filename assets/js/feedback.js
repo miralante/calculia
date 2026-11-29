@@ -75,7 +75,10 @@
   function success(zone) {
     var msg = pickRandom('feedback.success');
     if (zone) {
-      zone.textContent = '⭐ ' + msg;
+      zone.textContent = '';
+      var span = document.createElement('span');
+      span.textContent = msg + ' 👏';
+      zone.appendChild(span);
       zone.classList.remove('encourage');
       zone.classList.add('success');
     }
@@ -94,7 +97,10 @@
     try { document.dispatchEvent(new CustomEvent('calculia:mistake')); } catch (e) { /* ignore */ }
     var msg = pickRandom('feedback.encourage');
     if (zone) {
-      zone.textContent = msg;
+      zone.textContent = '';
+      var span = document.createElement('span');
+      span.textContent = msg + ' 👀';
+      zone.appendChild(span);
       zone.classList.remove('success');
       zone.classList.add('encourage');
     }
