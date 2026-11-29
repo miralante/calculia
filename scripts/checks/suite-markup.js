@@ -205,13 +205,13 @@ function pageProblems(file, appRoot, appName, isActivity = () => false) {
   const headerMount = /<[a-z]+\b[^>]*\bdata-suite-header\b/.test(html);
   const loads = /<script\b[^>]*\bsuite-chrome\.js/.test(html);
   const picker = /<script\b[^>]*\blocale-picker\.js/.test(html);
-  const oldPie = /\bdata-pie-app\b/.test(html);
+  const oldFoot = /\bdata-pie-app\b/.test(html);
   const out = [];
   if (!headerMount) out.push('no data-suite-header mount');
   if (!footerMount) out.push('no data-suite-footer mount');
   if (!loads) out.push('no suite-chrome.js script');
   if (!picker) out.push('no locale-picker.js script');
-  if (oldPie) out.push('still uses data-pie-app');
+  if (oldFoot) out.push('still uses data-pie-app');
   if (backLinkOutsideActivity(html)) out.push('back link outside its data-suite-activity block');
   const order = chromeOrderProblem(html, file, appRoot);
   if (order) out.push(order);
