@@ -173,9 +173,12 @@
         if (selected.correct) {
           options.forEach(function (b) { b.disabled = true; });
           options[sheet.selected].classList.add('correct');
-          feedbackEl.textContent = showExplanation && sheet.question.explanation
-            ? '✅ ' + sheet.question.explanation : '✅';
-          feedbackEl.classList.add('success');
+          /* The praise (and its 👏) comes from App.feedback.success; the
+             explanation is added after it, never in place of it. */
+          App.feedback.success(feedbackEl);
+          if (showExplanation && sheet.question.explanation) {
+            feedbackEl.appendChild(document.createTextNode(' ' + sheet.question.explanation));
+          }
         } else {
           /* Wrong: the hint shows, the answer does not. The card stays open. */
           options[sheet.selected].classList.add('incorrect');

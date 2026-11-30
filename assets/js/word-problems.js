@@ -207,8 +207,11 @@
           save();
           paintStars();
         }
+        /* The praise (and its 👏) comes from App.feedback.success; the
+           explanation is added after it, never in place of it. */
         App.feedback.success(feedbackEl);
-        feedbackEl.textContent = '✅ ' + fill(t('explain'), { a: p.a, b: p.b, r: p.answer });
+        feedbackEl.classList.remove('hidden');
+        feedbackEl.appendChild(document.createTextNode(' ' + fill(t('explain'), { a: p.a, b: p.b, r: p.answer })));
         paintBar(current + 1);
         if (current === problems.length - 1) finish();
         else {

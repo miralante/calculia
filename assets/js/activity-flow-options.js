@@ -38,10 +38,12 @@
    buildRound(def, level) receives the menu entry and its level (if any).
    The mode can also be 'gallery' (activity-flow-gallery.js): slides only, no test.
 
-   Texts: ui.right, ui.roundDone, btnMenu, core.roundComplete, ui.review
+   Texts: ui.roundDone, btnMenu, core.roundComplete, ui.review
    (review 'back'), ui.reviewRule and ui.backToPractice (review 'rule'),
    ui.hintPrefix, ui.wrongPrefix and ui.rightPrefix (socratic), ui.reinforceTitle
    and ui.reinforceIntro (reinforce), ui.newRound and the menu back key.
+   The praise of a right answer is not a text of the activity: it comes from
+   App.feedback.success (feedback.js), like in the socratic branch.
 
    Exposes window.App.activityFlow.modes.options.
    ============================================================ */
@@ -332,7 +334,11 @@
       s.answered = true;
       button.classList.add('correct');
       var rightExplanation = viewOf(s).explanation;
-      feedback.textContent = t('ui.right') + (rightExplanation ? ' ' + rightExplanation : '');
+      /* The praise comes from App.feedback.success (feedback.js), like in the
+         socratic branch: the phrase and the 👏 are the ones of the suite. The
+         explanation is added after it, never in place of it. */
+      App.feedback.success(feedback);
+      if (rightExplanation) feedback.appendChild(document.createTextNode(' ' + rightExplanation));
       feedback.className = 'feedback success';
       /* A question scores once, at its last step, and only if no step was missed. */
       if (isLastStep(s)) {
