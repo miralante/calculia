@@ -168,13 +168,13 @@
          is replayed in the mini-round. We use item.text as the
          stable key (the item is passed whole to answer). */
       if (attempts === 1) App.reinforce.add(item.text, item);
-      var respuestaTrasPista = attempts > 1;
+      var responseAfterHint = attempts > 1;
       showHint(item, optionText);
       /* Reveal the explanation only after the hint is acknowledged. */
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackEl);
-      App.feedback.lockUntilAck(App.utils.$$('#options .option-btn'), explanationWrap, function () { if (respuestaTrasPista) showExplanation(optionText, isCorrect, item); });
+      App.feedback.lockUntilAck(App.utils.$$('#options .option-btn'), explanationWrap, function () { if (responseAfterHint) showExplanation(optionText, isCorrect, item); }, feedbackEl);
     }
   }
 

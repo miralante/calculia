@@ -283,7 +283,8 @@ Calculia applies the suite's common reward policy
   recorded silently when any page opens.
 - **Removed**: the day-streak achievement (*3-day streak*). A streak
   creates pressure about the day, and the suite does not use it. Old streak
-  data (`calculia:streak`) is cleared by the reset in /config/.
+  data (`calculia:streak`) is removed by the full reset in the header's
+  settings drawer.
 - **Storage**: `calculia:achievements`, with only the date of the first
   time. They are not shown on "About the app".
 

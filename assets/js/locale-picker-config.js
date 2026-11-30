@@ -11,12 +11,10 @@
    runs first.
 
    Same file for the landing and for the dev/ catalogue: it no longer reads
-   a `data-settings-href` attribute off its own <script> tag. That attribute
-   only existed to point the drawer's "more settings" link at ../config/,
-   and the link is gone — the header gear now holds nothing but theme, text
-   size and high contrast, because Calculia already links its own settings
-   page from its own navigation and two doors to one room is exactly the
-   duplicated configuration this drawer is meant to avoid.
+   a `data-settings-href` attribute off its own <script> tag. The settings
+   drawer is self-contained: it provides language, theme, text size, high
+   contrast and the data reset, so it does not link to a separate settings
+   page.
    ========================================================================== */
 window.LocalePickerConfig = {
   /* El selector de idioma va DENTRO del cajón del ⚙️, como primera

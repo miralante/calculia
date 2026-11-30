@@ -360,7 +360,7 @@
         btn.className = 'option-btn';
         btn.innerHTML = '<span class="dig-pair">' + timeDigital(op.h, op.m) + '</span>';
         btn.setAttribute('aria-label', App.i18n.t('clockAria')
-          .replace('{texto}', timeDigital(op.h, op.m)));
+          .replace('{text}', timeDigital(op.h, op.m)));
         btn.addEventListener('click', function () { answer(btn, op.isCorrect, p); });
         optionsEl.appendChild(btn);
       });
@@ -375,7 +375,7 @@
         btn.className = 'option-btn option-clock';
         btn.innerHTML = clockSvg(op.h, op.m);
         btn.setAttribute('aria-label', App.i18n.t('clockAria')
-          .replace('{texto}', timeText(op.h, op.m)));
+          .replace('{text}', timeText(op.h, op.m)));
         btn.addEventListener('click', function () { answer(btn, op.isCorrect, p); });
         optionsEl.appendChild(btn);
       });
@@ -521,7 +521,7 @@
     } else {
       attempts += 1;
       if (attempts === 1) App.reinforce.add(level.id + ':' + roundIndex, p);
-      var respuestaTrasPista = attempts > 1;
+      var responseAfterHint = attempts > 1;
       showHint(p, btn);
       /* Reveal the explanation only after the hint is acknowledged. */
       btn.classList.add('encourage');
@@ -529,7 +529,7 @@
       App.feedback.encourage(feedbackEl);
       App.feedback.lockUntilAck(
         App.utils.$$('#options .option-btn, #options .btn-step, #btnConfirmSet'),
-        explanationWrap, function () { if (respuestaTrasPista) showExplanation(isCorrect, p); });
+        explanationWrap, function () { if (responseAfterHint) showExplanation(isCorrect, p); }, feedbackEl);
     }
   }
 

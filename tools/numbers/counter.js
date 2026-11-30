@@ -25,7 +25,7 @@
     var counterAudio = $('#counterAudio');
     var counterReset = $('#counterReset');
     var counterExit = $('#counterExit');
-    var counterHint = $('#counterHint');
+    var counterHint = $('#counterInstruction');
     var counterGroups = $('#counterGroups');
     var counterGroupsLabel = $('#counterGroupsLabel');
     var counterWords = $('#counterWords');

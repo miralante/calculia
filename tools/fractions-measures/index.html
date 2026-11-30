@@ -79,17 +79,19 @@
         <span class="act-difficulty" id="difficulty"></span>
       </div>
 
-      <div class="card centered stack">
-        <p class="act-prompt" id="prompt"></p>
-        <div class="visual" id="visual"></div>
-        <p class="act-legend hidden" id="legend"></p>
-      </div>
-
-      <div class="stack options" id="options"></div>
-
-      <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="row explanation hidden" id="explanationWrap">
-        <p id="explanation" aria-live="polite"></p>
+      <div class="situation-block">
+        <div class="card centered stack">
+          <p class="act-prompt" id="prompt"></p>
+          <div class="visual" id="visual"></div>
+          <p class="act-legend hidden" id="legend"></p>
+        </div>
+  
+        <div class="stack options" id="options"></div>
+  
+        <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
+        <div class="row explanation hidden help-block" id="explanationWrap">
+          <p id="explanation" aria-live="polite"></p>
+        </div>
       </div>
       <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next">Siguiente →</button>
     </section>
@@ -107,12 +109,13 @@
 
         <div class="comma-zone">
           <div class="comma-row">
-            <div class="comma-board" id="commaBoard" role="group" data-i18n-aria="coma.boardAria" aria-label="Número para colocar la coma decimal"></div>
+            <div class="comma-board" id="commaBoard" role="group" data-i18n-aria="coma.boardAria" aria-label="Número para place la coma decimal"></div>
             <div class="comma-tray" id="commaTray" aria-hidden="true"></div>
           </div>
         </div>
 
-        <p class="feedback" id="comaFeedback" aria-live="polite"></p>
+        <div class="response-block"><p class="feedback" id="comaFeedback" aria-live="polite"></p></div>
+        <div class="help-block row explanation hidden" id="ayudaComa"></div>
         <button type="button" class="btn" id="comaCheck" data-i18n="coma.check">Comprobar</button>
         <button type="button" class="btn hidden" id="comaNext" data-i18n="core.next">Siguiente →</button>
       </article>

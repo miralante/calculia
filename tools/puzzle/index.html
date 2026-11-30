@@ -38,23 +38,25 @@
         <span class="act-difficulty" id="difficulty"></span>
       </div>
 
-      <p class="image-title centered" id="titleImage"></p>
+      <div class="situation-block">
+        <p class="image-title centered" id="titleImage"></p>
 
-      <div class="zona-puzzle">
-        <div class="block-model">
-          <p class="etiqueta centered" data-i18n="modelLabel">Modelo</p>
-          <div class="rejilla-puzzle model" id="model"></div>
+        <div class="zona-puzzle">
+          <div class="block-model">
+            <p class="etiqueta centered" data-i18n="modelLabel">Modelo</p>
+            <div class="rejilla-puzzle model" id="model"></div>
+          </div>
+          <div class="block-tablero">
+            <p class="etiqueta centered" data-i18n="boardLabel">Tu tablero</p>
+            <div class="rejilla-puzzle" id="board"></div>
+          </div>
         </div>
-        <div class="block-tablero">
-          <p class="etiqueta centered" data-i18n="boardLabel">Tu tablero</p>
-          <div class="rejilla-puzzle" id="board"></div>
-        </div>
+
+        <p class="etiqueta centered" data-i18n="piecesLabel">Piezas</p>
+        <div class="stack-piezas" id="pieces"></div>
+
+        <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
       </div>
-
-      <p class="etiqueta centered" data-i18n="piecesLabel">Piezas</p>
-      <div class="stack-piezas" id="pieces"></div>
-
-      <div class="feedback" id="feedback" aria-live="polite"></div>
       <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next">Siguiente →</button>
     </section>
 

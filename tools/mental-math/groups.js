@@ -230,7 +230,7 @@
       GROUPS_DATA.levels.forEach(function (level) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-actividad';
+        btn.className = 'btn-activity';
         var done = groupsLevelDone(level);
         btn.innerHTML =
           '<span class="picto" aria-hidden="true">' + (level.icon || groupsLevelIcon(level)) + '</span>' +
@@ -597,7 +597,7 @@
         App.feedback.encourage($('#groupsFeedback'));
         /* Socratic lock: block the rest of the options until the
            person confirms, so the hint is read before trying again. */
-        App.feedback.lockUntilAck(App.utils.$$('#groupsOptions .option-btn'), $('#groupsExplanationWrap'));
+        App.feedback.lockUntilAck(App.utils.$$('#groupsOptions .option-btn'), $('#groupsExplanationWrap'), null, $('#groupsFeedback'));
       }
     }
 

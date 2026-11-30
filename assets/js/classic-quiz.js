@@ -63,15 +63,15 @@
       } else {
         R.attempts += 1;
         App.reinforce.add(R.level.id + ':' + R.index, R.question);
-        var respuestaTrasPista = R.attempts > 1;
+        var responseAfterHint = R.attempts > 1;
         showHint(op);
         /* Reveal the explanation only after the hint is acknowledged. */
         btn.classList.add('encourage');
         btn.disabled = true;
         App.feedback.encourage(host.feedback);
         App.feedback.lockUntilAck(App.utils.$$('#options .option-btn'), host.explanationWrap, function () {
-          if (respuestaTrasPista) host.showExplanation(false);
-        });
+          if (responseAfterHint) host.showExplanation(false);
+        }, host.feedback);
       }
     }
 
@@ -108,7 +108,7 @@
         var act = host.activities[id];
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-actividad';
+        btn.className = 'btn-activity';
         btn.innerHTML = '<span class="picto" aria-hidden="true">' + act.picto + '</span>' +
           '<span>' + App.i18n.t('activity.' + id + '.name') + '</span>' +
           '<span class="detail-card">' + App.i18n.t('activity.' + id + '.detail') + '</span>';

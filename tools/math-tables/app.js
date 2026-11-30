@@ -268,7 +268,7 @@
       feedback.textContent += ' ' + App.feedback.hintText(
         fillKey(isAudio() ? 'hintAudio' : ('hint' + keySuffix()), itemValues(item)),
         button ? button.textContent : String(value));
-      App.feedback.lockUntilAck([$('#divideInput'), $('#checkDivide')], feedback);
+      App.feedback.lockUntilAck([$('#divideInput'), $('#checkDivide')], feedback, null, feedback);
       return;
     }
     progress.stars += 1;
@@ -315,7 +315,7 @@
       var feedback = $('#feedback');
       App.feedback.encourage(feedback);
       feedback.textContent = App.i18n.t('checkFirst');
-      App.feedback.lockUntilAck([$('#divideInput'), $('#checkDivide')], feedback);
+      App.feedback.lockUntilAck([$('#divideInput'), $('#checkDivide')], feedback, null, feedback);
       return;
     }
     checkAnswer(item, value, null);
@@ -382,7 +382,7 @@
     DATA.tables.forEach(function (value) {
       var button = document.createElement('button');
       button.type = 'button';
-      button.className = 'btn-actividad table-card';
+      button.className = 'btn-activity table-card';
       /* A round badge with the number, then the name, as the topic cards of
          Memofun. The badge is decorative: the name already says it. */
       var badge = document.createElement('span');

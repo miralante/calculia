@@ -235,6 +235,7 @@
       if (comaPlaced === null) {
         App.feedback.encourage(feedbackEl);
         feedbackEl.textContent = comaT('missing');
+        comaPausa();
         return;
       }
       if (comaPlaced === comaCase.gap) {
@@ -247,7 +248,15 @@
       comaWrongGap = comaPlaced;
       App.feedback.encourage(feedbackEl);
       feedbackEl.textContent = comaMoveHint(comaPlaced);
+      comaPausa();
       renderComaBoard();
+    }
+
+    /* Pause until «Entendido»: the hint sits in its zone; «Comprobar» waits. */
+    function comaPausa() {
+      var zona = document.getElementById('ayudaComa');
+      zona.textContent = $('#comaFeedback').textContent;
+      App.feedback.lockUntilAck([$('#comaCheck')], zona, null, $('#comaFeedback'));
     }
   
     function comaCorrect() {

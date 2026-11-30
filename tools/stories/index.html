@@ -36,17 +36,19 @@
         <span class="act-difficulty" id="difficulty"></span>
       </div>
 
-      <p class="story-title centered" id="storyTitle"></p>
-
-      <p class="etiqueta centered" data-i18n="orderLabel">Your order</p>
-      <div class="stack-secuencia" id="sequence"></div>
-
-      <p class="etiqueta centered" data-i18n="panelsLabel">Panels</p>
-      <div class="stack-disponibles" id="available"></div>
-
-      <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="explanation-wrap hidden" id="explanationWrap">
-        <p id="explanation" class="explanation" aria-live="polite"></p>
+      <div class="situation-block">
+        <p class="story-title centered" id="storyTitle"></p>
+  
+        <p class="etiqueta centered" data-i18n="orderLabel">Your order</p>
+        <div class="stack-secuencia" id="sequence"></div>
+  
+        <p class="etiqueta centered" data-i18n="panelsLabel">Panels</p>
+        <div class="stack-disponibles" id="available"></div>
+  
+        <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
+        <div class="explanation-wrap hidden help-block" id="explanationWrap">
+          <p id="explanation" class="explanation" aria-live="polite"></p>
+        </div>
       </div>
       <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next">Siguiente →</button>
     </section>

@@ -72,13 +72,15 @@
         <span class="act-difficulty" id="difficulty"></span>
       </div>
 
-      <div class="card centered stack">
-        <div id="questionZone"></div>
-      </div>
-      <h2 class="act-question centered" id="questionText" data-i18n="whatTime">¿Qué hora es?</h2>      <div class="stack" id="options"></div>
-      <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="row explanation hidden" id="explanationWrap">
-        <p id="explanation" aria-live="polite"></p>
+      <div class="situation-block">
+        <div class="card centered stack">
+          <div id="questionZone"></div>
+        </div>
+        <h2 class="act-question centered" id="questionText" data-i18n="whatTime">¿Qué hora es?</h2>      <div class="stack" id="options"></div>
+        <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
+        <div class="row explanation hidden help-block" id="explanationWrap">
+          <p id="explanation" aria-live="polite"></p>
+        </div>
       </div>
       <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next">Siguiente →</button>
     </section>

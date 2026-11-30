@@ -135,7 +135,7 @@
       }
     } else {
       attempts += 1;
-      var respuestaTrasPista = attempts > 1;
+      var responseAfterHint = attempts > 1;
       showHint(btn);
       /* Reveal the explanation only after the hint is acknowledged.
          The tapped panel is not disabled for good: lockUntilAck locks it
@@ -144,7 +144,7 @@
          and the story could never be finished. */
       btn.classList.add('encourage');
       App.feedback.encourage(feedbackEl);
-      App.feedback.lockUntilAck(App.utils.$$('.vineta', availableEl), explanationWrap, function () { if (respuestaTrasPista) showExplanation(); });
+      App.feedback.lockUntilAck(App.utils.$$('.vineta', availableEl), explanationWrap, function () { if (responseAfterHint) showExplanation(); }, feedbackEl);
     }
   }
 

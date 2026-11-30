@@ -182,19 +182,8 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
 }
 
 /* ---- Feedback zone (aria-live) ---- */
-.feedback {
-  min-height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  font-size: var(--texto-grande);
-  font-weight: 700;
-  text-align: center;
-}
 
-.feedback.success { color: var(--color-acierto); }
-.feedback.encourage { color: var(--color-animo); }
+
 
 /* ---- Explanation of why an answer is right/wrong (quiz) ---- */
 .explanation {
@@ -239,7 +228,7 @@ button.locked {
 }
 
 /* ---- Grid of large cards (menu) ---- */
-.grid-tarjetas {
+.grid-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: var(--espacio-grande);
@@ -255,7 +244,7 @@ button.locked {
    here; the tools that still declare them locally are unchanged because
    the values are identical. */
 .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--espacio); }
-.btn-actividad {
+.btn-activity {
   display: flex; flex-direction: column; align-items: center; gap: 8px;
   min-height: var(--boton-min); padding: 20px;
   border: 3px solid var(--color-borde); border-radius: var(--radio);
@@ -263,9 +252,9 @@ button.locked {
   font-size: var(--texto-base); font-weight: 700; text-align: center;
   text-decoration: none;
 }
-.btn-actividad:hover { border-color: var(--mod-razonamiento); }
-.btn-actividad .picto { font-size: 48px; }
-.btn-actividad .detail-card { font-weight: 400; font-size: var(--texto-pequeno); color: var(--color-texto-suave); }
+.btn-activity:hover { border-color: var(--mod-razonamiento); }
+.btn-activity .picto { font-size: 48px; }
+.btn-activity .detail-card { font-weight: 400; font-size: var(--texto-pequeno); color: var(--color-texto-suave); }
 
 /* ---- Explanation carousel ----
    The card that explains one idea at a time, with ← and → under it: a picto
@@ -569,8 +558,8 @@ button.money:disabled { cursor: default; }
     padding-right: var(--espacio);
     padding-top: var(--espacio);
   }
-  .tarjeta { margin-block: 8px; }
-  .opciones, .stack { gap: 8px; }
+  .card { margin-block: 8px; }
+  .options, .stack { gap: 8px; }
   .btn { padding: 10px 20px; }
 }
 
@@ -578,7 +567,7 @@ button.money:disabled { cursor: default; }
    Ajustes intermedios: tipografía algo mayor, padding cómodo. No
    cambiamos el layout (sigue siendo una columna principal). */
 @media (min-width: 641px) and (max-width: 1023px) {
-  .tarjeta { padding: calc(var(--espacio) * 1.25); }
+  .card { padding: calc(var(--espacio) * 1.25); }
 }
 
 /* ---- Responsive: escritorio ancho (≥ 1024px) ----
@@ -587,7 +576,7 @@ button.money:disabled { cursor: default; }
    más padding y dejamos al `min-height: 720px` (ya existente) ajustar
    el padding vertical. Engordamos también los títulos de actividad. */
 @media (min-width: 1024px) {
-  .tarjeta { padding: calc(var(--espacio) * 1.5); }
+  .card { padding: calc(var(--espacio) * 1.5); }
   .suite-chrome-activity h1 { font-size: 2.25rem; }
 }
 
@@ -604,6 +593,76 @@ button.money:disabled { cursor: default; }
 button.bloqueada {
   opacity: 0.6;
 }
+
+/* Blocks of an activity page: the situation (the problem, its answers, and the help and
+   response of a try) and the response (the message of the try). The help block is the
+   app's explanation zone, hidden with .hidden until a pause shows it. */
+.situation-block,
+.response-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* The help block: the hint, or the explanation after a second miss, with its «Entendido». */
+.help-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: var(--color-surface, var(--color-superficie, #FFFFFF));
+  border: 3px solid var(--color-border, var(--color-borde, #C9CED3));
+  border-radius: var(--radius, var(--radio, 12px));
+  font-size: var(--texto-base, 20px);
+  line-height: 1.4;
+}
+.help-block > p { margin: 0; flex: 1; }
+
+/* The answers of a round. A right answer keeps its colour (.correcta), a wrong one is marked
+   (.animo) and stays disabled while the hint shows. The names of each app's tokens come first,
+   the suite names and a literal value come last. */
+.btn-option {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: var(--button-min, var(--boton-min, 48px));
+  padding: 14px 24px;
+  border: 3px solid var(--color-border, var(--color-borde, #C9CED3));
+  border-radius: var(--radius, var(--radio, 12px));
+  background: var(--color-surface, var(--color-superficie, #FFFFFF));
+  color: var(--color-text, var(--color-texto, #1A1A2E));
+  font: inherit;
+  font-size: var(--texto-base, 20px);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.btn-option:hover { border-color: var(--accent, #005A9C); }
+.btn-option:focus-visible { outline: 3px solid var(--color-focus, #1B6CA8); outline-offset: 3px; }
+.btn-option.correct {
+  border-color: var(--color-acierto, var(--color-success, #2E7D32));
+  background: var(--color-acierto-suave, var(--color-success-soft, #E6F2E6));
+}
+.btn-option.encourage {
+  border-color: var(--color-animo, var(--accent-2, #8A5A00));
+  background: var(--color-animo-suave, var(--accent-2-soft, #F7EFDD));
+}
+.btn-option:disabled { cursor: default; }
+
+/* The message of a try, in the response zone. The class comes from App.feedback.success
+   (right) or App.feedback.encourage (wrong), in feedback.js. */
+.feedback {
+  min-height: 64px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: var(--texto-grande, 28px);
+  font-weight: 800;
+  text-align: center;
+}
+.feedback.success { color: var(--color-acierto, var(--color-success, #2E7D32)); }
+.feedback.encourage { color: var(--color-animo, var(--accent-2, #8A5A00)); }
 /* suite:answer-round:end */
 
 /* suite:reward-screen:begin

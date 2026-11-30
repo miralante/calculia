@@ -83,6 +83,9 @@
       '    <span class="progress-text" id="progressText">0 / 0</span>',
       '  </div>',
       '  <article class="card centered stack act-card--task">',
+      /* Situation block: the problem, its picture and the answers. The response and help
+         blocks sit inside it too, so the pause that moves the help keeps the same parent. */
+      '    <div class="situation-block">',
       '    <h2 class="act-prompt" id="testPrompt"></h2>'
     );
     if (visual) html.push('    <div class="' + (config.testVisualClass || 'fac-visual') + '" id="testVisual"></div>');
@@ -99,14 +102,18 @@
         '    </div>'
       );
     }
-    html.push('    <p class="feedback" id="feedback" aria-live="polite"></p>');
+    /* Response block: the message of the try (praise or encouragement). */
+    html.push('    <div class="response-block">',
+      '      <p class="feedback" id="feedback" aria-live="polite"></p>',
+      '    </div>');
+    /* Help block: the hint and the explanation of a socratic test, with its «Entendido». */
     if (config.socratic) {
-      html.push('    <div class="explanation hidden" id="explanationWrap">',
+      html.push('    <div class="explanation hidden help-block" id="explanationWrap">',
         '      <p id="explanation" aria-live="polite"></p>',
       '      <div class="explanation-visual" id="explanationVisual"></div>',
         '    </div>');
     }
-    html.push('  </article>');
+    html.push('    </div>', '  </article>');
     if (rule) {
       html.push('  <button type="button" class="btn btn-secondary" id="reviewRule" data-i18n="ui.reviewRule">Repasar la regla</button>');
     }
@@ -194,16 +201,16 @@
     s.replayIndex = 0;
     if (config.reinforce) {
       App.reinforce.banner.hide();
-      App.reinforce.start(function (fallos) { startReinforce(ctx, fallos); });
+      App.reinforce.start(function (misses) { startReinforce(ctx, misses); });
     }
     ctx.show('#screenGame');
     renderQuestion(ctx, null);
   }
 
   /* The questions missed in the round, replayed until they are all right. */
-  function startReinforce(ctx, fallos) {
+  function startReinforce(ctx, misses) {
     var s = ctx.mode_state;
-    s.replay = fallos.map(function (f) { return f.payload; });
+    s.replay = misses.map(function (f) { return f.payload; });
     s.replayIndex = 0;
     s.inReinforce = true;
     App.reinforce.banner.set(t('ui.reinforceTitle') + ' — ' + fill(t('ui.reinforceIntro'), { n: s.replay.length }));
@@ -383,7 +390,7 @@
     else el.textContent = prefix + (question.explanation || '');
   }
 
-  /* The judgement of one try, for a choice and for a typed number alike. A right try is a star and
+    /* The judgement of one try, for a choice and for a typed number alike. A right try is a star and
      shows the explanation at once. A wrong one shows the hint, then the explanation, and locks the
      controls until «Entendido» (which runs onAck). marker is the button picked, or null when typed. */
   function judgeSocratic(ctx, correct, chosen, marker, lockables, onAck) {
@@ -422,7 +429,9 @@
     $('#explanationVisual').innerHTML = s.question.explanationVisual || '';
     wrap.classList.remove('hidden');
     /* Locks the controls until «Entendido», so the hint is read before the next try. */
-    App.feedback.lockUntilAck(lockables, wrap, onAck);
+    App.feedback.lockUntilAck(lockables, wrap, function () {
+      if (onAck) onAck();
+    }, $('#feedback'));
   }
 
   function nextQuestion(ctx) {

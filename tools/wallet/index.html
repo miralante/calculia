@@ -28,32 +28,32 @@
         <p class="instruction" id="instruction" data-i18n="instruction">Here you practise real money: counting it, paying, checking the change and saving.</p>
       </div>
       <div class="menu-grid">
-        <button type="button" class="btn-actividad" data-activity="count">
+        <button type="button" class="btn-activity" data-activity="count">
           <span class="picto" aria-hidden="true">💰</span>
           <span data-i18n="menuCount">How much is there?</span>
           <span class="detail-card" data-i18n="menuCountDetail">Look at the money and choose the total.</span>
         </button>
-        <button type="button" class="btn-actividad" data-activity="pay">
+        <button type="button" class="btn-activity" data-activity="pay">
           <span class="picto" aria-hidden="true">🛒</span>
           <span data-i18n="menuPay">Pay the exact price</span>
           <span class="detail-card" data-i18n="menuPayDetail">Touch the money up to the exact price.</span>
         </button>
-        <button type="button" class="btn-actividad" data-activity="payWith">
+        <button type="button" class="btn-activity" data-activity="payWith">
           <span class="picto" aria-hidden="true">💵</span>
           <span data-i18n="menuPayWith">What do I pay with?</span>
           <span class="detail-card" data-i18n="menuPayWithDetail">Choose the money that is enough.</span>
         </button>
-        <button type="button" class="btn-actividad" data-activity="change">
+        <button type="button" class="btn-activity" data-activity="change">
           <span class="picto" aria-hidden="true">🔍</span>
           <span data-i18n="menuCheckChange">Is the change right?</span>
           <span class="detail-card" data-i18n="menuCheckChangeDetail">Count the change and decide.</span>
         </button>
-        <button type="button" class="btn-actividad" data-activity="piggyBank">
+        <button type="button" class="btn-activity" data-activity="piggyBank">
           <span class="picto" aria-hidden="true">🐷</span>
           <span data-i18n="menuPiggyBank">The Piggy Bank</span>
           <span class="detail-card" data-i18n="menuPiggyBankDetail">How much is missing to buy it?</span>
         </button>
-        <button type="button" class="btn-actividad" data-activity="rounding">
+        <button type="button" class="btn-activity" data-activity="rounding">
           <span class="picto" aria-hidden="true">🎯</span>
           <span data-i18n="menuRounding">More or less</span>
           <span class="detail-card" data-i18n="menuRoundingDetail">How much is it, without counting cents?</span>
@@ -72,17 +72,19 @@
         <span class="act-difficulty" id="difficulty"></span>
       </div>
 
-      <div class="row center-row">
-        <p class="act-prompt" id="quizPrompt"></p>
-      </div>
-
-      <div class="money-table hidden" id="moneyTable" role="group" data-i18n-aria="tableAria" aria-label="Money on the table"></div>
-
-      <div class="options stack" id="quizOptions"></div>
-
-      <div class="feedback" id="quizFeedback" aria-live="polite"></div>
-      <div class="row explanation hidden" id="quizExplanationWrap">
-        <p id="quizExplanation" aria-live="polite"></p>
+      <div class="situation-block">
+        <div class="row center-row">
+          <p class="act-prompt" id="quizPrompt"></p>
+        </div>
+  
+        <div class="money-table hidden" id="moneyTable" role="group" data-i18n-aria="tableAria" aria-label="Money on the table"></div>
+  
+        <div class="options stack" id="quizOptions"></div>
+  
+        <div class="response-block"><div class="feedback" id="quizFeedback" aria-live="polite"></div></div>
+        <div class="row explanation hidden help-block" id="quizExplanationWrap">
+          <p id="quizExplanation" aria-live="polite"></p>
+        </div>
       </div>
       <button type="button" class="btn hidden" id="btnNextQuiz" data-i18n="core.next">Next →</button>
     </section>
@@ -95,28 +97,30 @@
         <span class="act-difficulty" id="difficulty"></span>
       </div>
 
-      <div class="card centered stack">
-        <div class="product" id="product"></div>
-        <p class="price" id="priceText"></p>
+      <div class="situation-block">
+        <div class="card centered stack">
+          <div class="product" id="product"></div>
+          <p class="price" id="priceText"></p>
+        </div>
+
+        <div class="row center-row">
+          <p class="total" id="totalPlaced" aria-live="polite">You have put in: 0,00 €</p>
+          <button type="button" class="btn btn-secondary" id="btnPayHint" data-i18n="btnHint">💡 Help</button>
+        </div>
+
+        <div class="stack-monedas" id="money"></div>
+
+        <div class="row center-row actions">
+          <button type="button" class="btn btn-secondary" id="btnRemoveLast" data-i18n="removeLast">↩ Remove last</button>
+          <button type="button" class="btn btn-secondary" id="btnClear" data-i18n="clear">🗑 Empty</button>
+          <button type="button" class="btn" id="btnCheck" data-i18n="check">Check</button>
+        </div>
+
+        <div class="row explanation hidden help-block" id="payHintWrap">
+          <p id="payHintText" aria-live="polite"></p>      </div>
+
+        <div class="response-block"><div class="feedback" id="payFeedback" aria-live="polite"></div></div>
       </div>
-
-      <div class="row center-row">
-        <p class="total" id="totalPlaced" aria-live="polite">You have put in: 0,00 €</p>
-        <button type="button" class="btn btn-secondary" id="btnPayHint" data-i18n="btnHint">💡 Help</button>
-      </div>
-
-      <div class="stack-monedas" id="money"></div>
-
-      <div class="row center-row actions">
-        <button type="button" class="btn btn-secondary" id="btnRemoveLast" data-i18n="removeLast">↩ Remove last</button>
-        <button type="button" class="btn btn-secondary" id="btnClear" data-i18n="clear">🗑 Empty</button>
-        <button type="button" class="btn" id="btnCheck" data-i18n="check">Check</button>
-      </div>
-
-      <div class="row explanation hidden" id="payHintWrap">
-        <p id="payHintText" aria-live="polite"></p>      </div>
-
-      <div class="feedback" id="payFeedback" aria-live="polite"></div>
       <button type="button" class="btn hidden" id="btnNextPay" data-i18n="core.next">Next →</button>
     </section>
 

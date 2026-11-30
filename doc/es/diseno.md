@@ -187,7 +187,9 @@ Reglas:
    desplazamiento horizontal (contrato responsive de [`CLAUDE.md`](../../CLAUDE.md)).
 2. **Un juego se muestra solo.** La práctica (`pairedPractice`) y la prueba
    (`pairedTest`) ocupan la pantalla: al empezar, la explicación sale de la
-   vista. Dentro de una diapositiva, el juego va debajo de su explicación.
+   vista. Dentro de una diapositiva, el juego va debajo de la tarjeta de su
+   explicación y encima de los botones de la diapositiva («Empezar otra vez»,
+   «Empezar a practicar»), así que los botones cierran la pantalla.
 3. **El juego no empieza sin su explicación.** Va en la misma diapositiva,
    después de la explicación. Nunca aparece suelto antes de haberse explicado.
 4. **La diapositiva no puntúa.** Ni la estática ni la dinámica suman estrellas

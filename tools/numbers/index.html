@@ -79,17 +79,19 @@
         <span class="act-difficulty" id="difficulty"></span>
       </div>
 
-      <div class="card centered stack" id="quizCard">
-        <p class="act-prompt" id="prompt"></p>
-        <div class="visual" id="visual"></div>
-        <p class="act-legend hidden" id="legend"></p>
-      </div>
-
-      <div class="stack options" id="options"></div>
-
-      <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="row explanation hidden" id="explanationWrap">
-        <p id="explanation" aria-live="polite"></p>
+      <div class="situation-block">
+        <div class="card centered stack" id="quizCard">
+          <p class="act-prompt" id="prompt"></p>
+          <div class="visual" id="visual"></div>
+          <p class="act-legend hidden" id="legend"></p>
+        </div>
+  
+        <div class="stack options" id="options"></div>
+  
+        <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
+        <div class="row explanation hidden help-block" id="explanationWrap">
+          <p id="explanation" aria-live="polite"></p>
+        </div>
       </div>
       <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next">Siguiente →</button>
 
@@ -105,7 +107,7 @@
       <div id="lecturaUI" class="hidden stack">
         <div class="card centered stack lectura-card">
           <p class="lectura-words hidden" id="lecturaWords" aria-live="polite"></p>
-          <p class="lectura-hint" id="lecturaHint"></p>
+          <p class="help-block lectura-hint" id="lecturaHint"></p>
           <input type="text"
                  id="lecturaInput"
                  class="act-answer-input lectura-input hidden"
@@ -137,7 +139,7 @@
       <div id="escribirUI" class="hidden stack">
         <div class="card centered stack lectura-card">
           <p class="lectura-words hidden" id="escribirNumber" aria-live="polite"></p>
-          <p class="lectura-hint" id="escribirHint"></p>
+          <p class="help-block lectura-hint" id="escribirHint"></p>
           <input type="text"
                  id="escribirInput"
                  class="act-answer-input lectura-input hidden"
@@ -187,7 +189,7 @@
           </div>
         </div>
         <p class="counter-written hidden" id="counterWritten" aria-live="polite"></p>
-        <p class="instruction counter-hint" id="counterHint" data-i18n="gen.counterHint"></p>
+        <p class="instruction counter-instruction" id="counterInstruction" data-i18n="gen.counterHint"></p>
       </div>
     </section>
 

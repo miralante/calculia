@@ -288,7 +288,7 @@ Calculia aplica la política común de recompensas de la suite
 - **Retirado**: el logro de racha de días (*Racha de 3 días*). Una racha
   crea presión por el día, y la suite no la usa. Los datos antiguos de
   racha (`calculia:streak`) se borran con el restablecimiento de
-  /config/.
+  con el borrado completo desde el cajón de ajustes de la cabecera.
 - **Guardado**: `calculia:achievements`, solo con la fecha de la primera
   vez. No aparecen en "Sobre la app".
 

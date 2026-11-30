@@ -61,17 +61,19 @@
 
       <button type="button" class="btn btn-secondary btn-reference" id="btnReference" data-i18n="btnReference">Ver el ejemplo</button>
 
-      <div class="card centered stack">
-        <p class="act-prompt" id="prompt"></p>
-        <div class="visual" id="visual"></div>
-        <p class="act-legend hidden" id="legend"></p>
-      </div>
-
-      <div class="stack options" id="options"></div>
-
-      <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="row explanation hidden" id="explanationWrap">
-        <p id="explanation" aria-live="polite"></p>
+      <div class="situation-block">
+        <div class="card centered stack">
+          <p class="act-prompt" id="prompt"></p>
+          <div class="visual" id="visual"></div>
+          <p class="act-legend hidden" id="legend"></p>
+        </div>
+  
+        <div class="stack options" id="options"></div>
+  
+        <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
+        <div class="row explanation hidden help-block" id="explanationWrap">
+          <p id="explanation" aria-live="polite"></p>
+        </div>
       </div>
       <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next">Siguiente →</button>
     </section>

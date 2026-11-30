@@ -126,19 +126,21 @@
       <!-- Cabecera opcional para la mini-ronda de refuerzo de fallos.
            Se muestra solo cuando se entra en ella, para que la persona
            sepa que está repasando lo que falló antes, no una ronda nueva. -->
-      <div class="round-header hidden" id="roundHeader" aria-live="polite"></div>
-      <div class="card centered stack quiz-card">
-        <div class="quiz-shown-row">
-          <div class="quiz-shown" id="quizShown"></div>        </div>
-        <p class="context-text hidden" id="contextText"></p>
-        <!-- Descomposición paso a paso con colores -->
-        <div class="decomposition hidden" id="decomposition" aria-live="polite"></div>
-      </div>
-      <h2 class="act-question centered" id="questionText"></h2>
-      <div class="stack" id="options"></div>
-      <div class="feedback" id="feedback" aria-live="polite"></div>
-      <div class="explanation hidden" id="explanationWrap">
-        <p id="explanation" aria-live="polite"></p>
+      <div class="situation-block">
+        <div class="round-header hidden" id="roundHeader" aria-live="polite"></div>
+        <div class="card centered stack quiz-card">
+          <div class="quiz-shown-row">
+            <div class="quiz-shown" id="quizShown"></div>        </div>
+          <p class="context-text hidden" id="contextText"></p>
+          <!-- Descomposición paso a paso con colores -->
+          <div class="decomposition hidden" id="decomposition" aria-live="polite"></div>
+        </div>
+        <h2 class="act-question centered" id="questionText"></h2>
+        <div class="stack" id="options"></div>
+        <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
+        <div class="explanation hidden help-block" id="explanationWrap">
+          <p id="explanation" aria-live="polite"></p>
+        </div>
       </div>
       <button type="button" class="btn hidden" id="nextBtn" data-i18n="core.next">Siguiente →</button>
     </section>

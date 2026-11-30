@@ -184,7 +184,8 @@ Rules:
    horizontal scrolling (the responsive contract in [`CLAUDE.md`](../../CLAUDE.md)).
 2. **A game shows alone.** The practice (`pairedPractice`) and the test
    (`pairedTest`) take the screen: when they start, the explanation leaves the
-   view. Inside a slide, the game sits under its explanation.
+   view. Inside a slide, the game sits under its explanation card and above the
+   slide's buttons (`Start over`, `Start practising`), so the buttons close the screen.
 3. **The game never starts without its explanation.** It sits in the same slide,
    after the explanation. It never appears alone before it has been explained.
 4. **A slide does not score.** Neither a static nor a dynamic slide awards stars

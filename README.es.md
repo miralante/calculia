@@ -173,17 +173,17 @@ actividad trae los seis archivos canónicos (`index.html`, `app.js`,
 `data.js`, `strings.es.js`, `strings.en.js`, `styles.css`); cualquier
 cambio tiene que respetar el catálogo: la portada muestra todas las
 actividades salvo los hijos de un hub (a los que se llega desde su hub), y
-junto con los hubs cubren los slugs de `tools/`, `config/` y `sw.js`.
+junto con los hubs cubren todos los slugs de actividad en `tools/`; `sw.js`
+lista los archivos que hacen falta para servir las actividades sin conexión.
 
 Para añadir una actividad nueva:
 
 1. Crea `tools/<slug>/` con los seis archivos canónicos (usa una
    actividad existente como plantilla).
 2. Registra la actividad: añade su tarjeta a `index.html` (+ las
-   claves en ambos `strings.<locale>.js`), su fila de progreso a
-   `config/index.html` (+ las claves en ambos
-   `config/strings.<locale>.js`), y sus seis archivos a `ARCHIVOS` de
-   `sw.js`. `index.html` pública mantiene Números Romanos y Formas.
+   claves en ambos `strings.<locale>.js`) y sus archivos a `ARCHIVOS` de
+   `sw.js`. El progreso se guarda desde la propia actividad; no hay una
+   página `config/`. `index.html` pública mantiene Números Romanos y Formas.
 3. Sube el `VERSION` en `sw.js` (p. ej. `calculia-vN` → `calculia-vN+1`).
 4. Añade el slug a `STRING_LOCALES` en `scripts/check.js` solo si vas a
    añadir un idioma nuevo (raro).
@@ -208,8 +208,8 @@ Node. Comprueba sintaxis JS en `tools/`, la ra�z del sitio y `assets/js/`, la
 anatomía canónica de cada carpeta de actividad, paridad entre `sw.js`
 y el contenido en disco, paridad de claves es/en, y la regla de paridad
 del catálogo: Números Romanos y Formas son la portada muestra todas las actividades salvo los hijos de un hub (comprobado en `scripts/checks/catalog.js`);
-la portada muestra todas las actividades (los hijos de un hub, en su hub), y entre ambas están todos los slugs de `tools/`,
-además de las filas de `config/index.html` y `ARCHIVOS` de `sw.js`. El
+la portada muestra todas las actividades (los hijos de un hub, en su hub), y entre ambas están todos los slugs de `tools/`. `sw.js`
+se comprueba contra los archivos del disco. El
 mismo script corre en cada push y PR vía
 [`.github/workflows/validate.yml`](.github/workflows/validate.yml).
 

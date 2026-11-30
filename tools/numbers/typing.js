@@ -136,7 +136,7 @@
         explanationWrap.classList.add("hidden");
         explanationEl.textContent = "";
         input.focus();
-      });
+      }, feedbackEl);
     }
 
     function renderLecturaInput(q) {

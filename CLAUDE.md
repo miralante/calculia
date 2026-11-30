@@ -49,7 +49,7 @@ HTML/CSS/JS.
   node scripts/check.js
   ```
   It checks JS syntax, activity folder structure, es/en key parity
-  (`tools/`, the site root, `config/`, `legal/`), `sw.js` ↔ disk parity, and
+  (`tools/`, the site root and `legal/`), `sw.js` ↔ disk parity, and
   catalog lock: the landing (`index.html`) is the single catalogue. It links every
   activity in `tools/` except the ones that hang from a group hub (`numbers-group`,
   `common-group`, `time-group`, `order-numbers`), which are reached from their hub.
@@ -100,13 +100,9 @@ trees), so trimming per-function like Teclatlon did would have risked
 breaking one of them. Don't remove functions from `assets/js/` without
 checking every `tools/<slug>/app.js` for a caller first.
 
-`config/` is trimmed relative to Apptonomia's: no backup export/import,
-no font-size/sound preferences, no personal-data form (none of Calculia's
-30 activities store a name or other personal field) — just progress
-view and the two reset actions. There is no `/team/` or `/about/` hidden
-route (those are Apptonomia-specific, aimed at its full multi-audience
-product story); `/settings/` and `/legal/` cover what a smaller,
-single-topic app needs.
+Settings and the full data reset are in the header gear drawer. There is
+no standalone settings page. The app has `/about/` and `/legal/` information
+pages, and no `/team/` page.
 
 ## Language policy
 
@@ -364,7 +360,7 @@ documentation.
     `doc/en/SPEC.md` §4 / `doc/es/SPEC.md` §4) continues to forbid
     **any** mention, including "usuario/a tipo", in `index.html`,
     `tools/<slug>/index.html`, `app.js`, `data.js`, `strings.<locale>.js`,
-    `config/`, `legal/`, and any other user-facing surface. The
+    the settings drawer, `legal/`, and any other user-facing surface. The
     euphemism is for the outside world, not for what the visitor reads
     on the site.
   - It does **not** apply to project content that names a clinical

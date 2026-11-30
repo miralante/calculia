@@ -225,13 +225,13 @@
     } else {
       attempts += 1;
       if (attempts === 1) App.reinforce.add(level.id + ':' + index, item);
-      var respuestaTrasPista = attempts > 1;
+      var responseAfterHint = attempts > 1;
       showHint(btn);
       /* Reveal the explanation only after the hint is acknowledged. */
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackEl);
-      App.feedback.lockUntilAck(App.utils.$$('#options .option-btn'), explanationWrap, function () { if (respuestaTrasPista) showExplanation(isCorrect, item); });
+      App.feedback.lockUntilAck(App.utils.$$('#options .option-btn'), explanationWrap, function () { if (responseAfterHint) showExplanation(isCorrect, item); }, feedbackEl);
     }
   }
 

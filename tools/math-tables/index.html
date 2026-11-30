@@ -101,7 +101,7 @@
             <input type="number" id="divideInput" min="0" max="999" inputmode="numeric" autocomplete="off">
             <button type="button" class="btn" id="checkDivide" data-i18n="check">Comprobar</button>
           </div>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="response-block"><p class="feedback" id="feedback" aria-live="polite"></p></div>
           <!--
             restLine lives at feedback-time. When divide has a remainder
             (> 0), the feedback text is replaced with the explanation
@@ -110,7 +110,7 @@
             the same view. Hidden in every other operation.
           -->
           <p class="rest-line hidden" id="restLine"></p>
-          <p class="explanation hidden" id="explanation" aria-live="polite"></p>
+          <p class="help-block explanation hidden" id="explanation" aria-live="polite"></p>
           <button type="button" class="btn hidden" id="nextFact" data-i18n="core.next">Siguiente →</button>
         </article>
         <button type="button" class="btn btn-secondary" id="quizBack" data-i18n="backToTables">← Elegir otra tabla</button>

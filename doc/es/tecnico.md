@@ -589,10 +589,11 @@ esqueleto mínimo:
    routing SPA**, ni cambio de vista en la misma página, ni
    `pushState`. Cada página se recarga al entrar; la
    navegación entre páginas es un clic normal en un `<a>`.
-3. Las rutas ocultas (`about/`, `legal/`, `config/`)
+3. Las páginas informativas (`about/`, `legal/`)
    comparten la misma forma: `index.html` + `styles.css` + par
-   `strings.<locale>.js`, con **interlinking en el pie** para
-   que cualquiera de ellas esté a un clic de cualquier otra.
+   `strings.<locale>.js`, y se enlazan entre sí desde el pie. Los ajustes
+   y el borrado de datos están en el cajón del engranaje de la cabecera;
+   no hay una página `config/`.
 4. Un **service worker** (`sw.js`, network-first) cachea el
    shell (lista `FILES`, `VERSION` bumped) para que la app
    funcione offline.
@@ -634,12 +635,6 @@ Cada app expone las mismas cinco carpetas:
     strings.en.js
   legal/                  # Página de protección de datos (enlazada desde el pie)
     index.html
-    styles.css
-    strings.es.js
-    strings.en.js
-  config/                 # Ajustes (solo en apps que lo necesitan)
-    index.html
-    app.js
     styles.css
     strings.es.js
     strings.en.js
@@ -707,8 +702,6 @@ la **plantilla**; las desviaciones se indican donde apliquen.
          data-i18n="footerDataProtection">Protección de datos</a>
       <a class="btn btn-secundario" href="../about/"
          data-i18n="footerAbout">Sobre este proyecto</a>
-      <a class="btn btn-secundario" href="../config/"
-         data-i18n="footerSettings">Ajustes</a>
     </footer>
   </div>
 
@@ -745,9 +738,9 @@ la **plantilla**; las desviaciones se indican donde apliquen.
   la página scopea sus reglas (`legal-page`, `about-page`,
   `team-page`). Sin prefijos ancestro `.sp-*` (eran residuo
   de la fusión SPA, retirado en 2026-09; ver `git log`).
-- El pie es **siempre** los mismos cinco enlaces (en el mismo
-  orden) en `about/` y `legal/`. `config/` tiene un
-  pie reducido que solo vuelve a la SPA. La raíz de la app
+- El pie de `about/` y `legal/` enlaza las páginas informativas.
+  Los ajustes y el borrado de datos están en el cajón del engranaje.
+  La raíz de la app
   (`index.html`) **no** renderiza este pie (tiene su propio
   pie con el botón de reset y el enlace a protección de datos
   — ver §2 arriba).
@@ -823,7 +816,7 @@ justificación canónica).
 | `utils.js` | `App.utils.shuffle / $ / $$ / reducedMotion / wakeLock` | cada página |
 | `i18n.js` | `App.i18n.{locale, setLocale, lang, register, t, pick, apply, SUPPORTED, DEFAULT_LOCALE, LABEL, FLAG}` | cada página |
 | `tts.js` | `App.tts.speak` | solo páginas que leen en voz alta (la mayoría) |
-| `storage.js` | `App.storage.{get, set, remove, progressWith}` | solo páginas que leen o escriben `localStorage` (`index.html`, `config/`) |
+| `storage.js` | `App.storage.{get, set, remove, progressWith}` | páginas que leen o escriben `localStorage`, incluido el cajón de ajustes de la cabecera |
 | `feedback.js` | `App.feedback.{success, encourage, celebrate}` | solo el `app.js` de la actividad |
 | `activity-flow-gallery.js` | `App.activityFlow.modes.gallery` | el modo `test: 'gallery'` del flujo de tres etapas: solo diapositivas, la pantalla de logros y una estrella por página |
 | `activity-glue.js` | `App.activityGlue(host)` → `{save, paintStars, levelFromProgress, endRound}` | actividades que llevan su propio bucle de ronda (no `App.activityFlow`) |
@@ -869,7 +862,7 @@ var FILES = [
   './legal/styles.css',
   './legal/strings.es.js',
   './legal/strings.en.js',
-  /* …about/, config/ igual… */
+  /* …about/ igual… */
   './assets/css/tokens.css',
   './assets/css/base.css',
   './assets/css/components.css',
@@ -921,7 +914,7 @@ esta lista estén actualizados:
    inline que elige el locale antes del primer paint — ver
    §2.5 arriba).
 4. `strings.<locale>.js` y cada par `strings.<locale>.js`
-   por carpeta (`legal/`, `about/`, `config/`).
+   por carpeta (`legal/`, `about/`).
 5. `data.js`: cada array dividido por locale
    (`DATA.lessons.<locale>`, `DATA.words.<locale>`,
    `DATA.templates.<locale>`, `DATA.numpadSteps.<locale>`).
@@ -1002,11 +995,10 @@ manual:
 - `/legal/` carga con el h1, lema y pie localizados; el
   selector de idioma cambia `lang`, `document.title` y cada
   texto `data-i18n` sin parpadeo de valores antiguos.
-- `/about/` igual; sus enlaces del pie navegan
-  entre ellos y a `/legal/` y `/config/` sin recargas
-  antes de que el SW se prime.
-- `/config/` lista el estado guardado y sus dos botones de
-  reset funcionan (confirmación en dos pasos).
+- `/about/` igual; el pie de las páginas informativas enlaza
+  `/about/` y `/legal/` sin recargas antes de que el SW se prime.
+- El cajón del engranaje abre y funcionan sus controles de ajustes
+  y borrado de datos.
 - Refrescar una vez tras la primera carga y verificar que
   `navigator.serviceWorker.controller` no es null.
 

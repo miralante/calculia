@@ -153,7 +153,7 @@
           p.missed = true;
           button.classList.add('incorrect');
           button.disabled = true;
-          wrongTry();
+          wrongTry(Array.prototype.filter.call(optionsEl.querySelectorAll('button'), function (b) { return !b.disabled; }));
           return;
         }
         p.answered = true;
@@ -174,7 +174,7 @@
           p.missed = true;
           p.typed = '';
           paintTyped(p);
-          wrongTry();
+          wrongTry(p.keypad ? p.keypad.keys : []);
           return;
         }
         p.answered = true;
@@ -189,10 +189,14 @@
       }
 
       /* A wrong try: encouragement and the hint; the child may try again. */
-      function wrongTry() {
+      function wrongTry(lockables) {
         App.feedback.encourage(feedbackEl);
         feedbackEl.classList.remove('hidden');
-        feedbackEl.textContent += ' ' + t('hint');
+        var zona = document.getElementById('ayudaProblema');
+        if (!zona) { feedbackEl.textContent += ' ' + t('hint'); return; }
+        /* Pause until «Entendido»: the hint sits in its zone; the answers wait. */
+        zona.textContent = t('hint');
+        App.feedback.lockUntilAck(lockables, zona, null, feedbackEl);
       }
 
       /* A right try: a star if it was the first try, the explanation, then Next or the end. */

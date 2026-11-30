@@ -116,7 +116,7 @@
     pictos.forEach(function (p) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'option-btn picto-grande';
+      btn.className = 'option-btn';
       btn.textContent = p.picto;
       btn.setAttribute('aria-label', App.i18n.t('dibujoAria'));
       btn.addEventListener('click', function () { answer(btn, p.isIntruder, group); });
@@ -171,13 +171,13 @@
     } else {
       attempts += 1;
       if (attempts === 1) App.reinforce.add(level.id + ':' + index, group);
-      var respuestaTrasPista = attempts > 1;
+      var responseAfterHint = attempts > 1;
       showHint(btn);
       /* Reveal the explanation only after the hint is acknowledged. */
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackEl);
-      App.feedback.lockUntilAck(App.utils.$$('#group .option-btn'), explanationWrap, function () { if (respuestaTrasPista) showExplanation(isCorrect, group); });
+      App.feedback.lockUntilAck(App.utils.$$('#group .option-btn'), explanationWrap, function () { if (responseAfterHint) showExplanation(isCorrect, group); }, feedbackEl);
     }
   }
 

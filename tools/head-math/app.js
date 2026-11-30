@@ -283,7 +283,7 @@
       App.feedback.encourage(feedback);
       feedback.textContent += ' ' + App.feedback.hintText(
         fill('hint' + keySuffix(item), itemValues(item)), button ? button.textContent : '');
-      App.feedback.lockUntilAck($('#options').querySelectorAll('button'), feedback);
+      App.feedback.lockUntilAck($('#options').querySelectorAll('button'), feedback, null, feedback);
       return;
     }
     progress.stars += 1;
@@ -335,7 +335,7 @@
     DATA.stepLevels.forEach(function (value) {
       var button = document.createElement('button');
       button.type = 'button';
-      button.className = 'btn-actividad';
+      button.className = 'btn-activity';
       button.innerHTML = '<span class="picto" aria-hidden="true">🔢</span><span>' +
         App.i18n.t('stepLevel').replace('{n}', value) + '</span>';
       button.addEventListener('click', function () {
@@ -353,7 +353,7 @@
     DATA.modes.forEach(function (entry) {
       var button = document.createElement('button');
       button.type = 'button';
-      button.className = 'btn-actividad';
+      button.className = 'btn-activity';
       button.innerHTML = '<span class="picto" aria-hidden="true">' + entry.icon + '</span><span>' +
         App.i18n.t(entry.id + 'Name') + '</span><span class="detail-card">' + App.i18n.t(entry.id + 'Detail') + '</span>';
       button.addEventListener('click', function () {

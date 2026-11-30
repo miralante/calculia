@@ -156,7 +156,7 @@
     if (attemptsQ === 1) {
       /* First failure: Socratic hint, without giving the answer (rule 12). */
       showQuizText(App.feedback.hintText(currentConfig().hint(caseQ), btn.textContent));
-      App.feedback.lockUntilAck(optionButtons.map(function (p) { return p.btn; }), quizExplanationWrap);
+      App.feedback.lockUntilAck(optionButtons.map(function (p) { return p.btn; }), quizExplanationWrap, null, quizFeedbackEl);
     } else {
       /* Second failure: the correct answer is marked and explained
          (rule 11: no one is left without a resolution). */
@@ -270,7 +270,7 @@
     productEl.textContent = item.picto;
     priceTextEl.textContent = App.i18n.t('costs')
       .replace('{name}', item.name)
-      .replace('{precio}', format(item.priceCent));
+      .replace('{price}', format(item.priceCent));
     clearPayHint();
     paintTotal();
     paintPayProgress();
@@ -382,7 +382,7 @@
   }
 
   /* ---- Events ---- */
-  App.utils.$$('#screenMenu .btn-actividad').forEach(function (btn) {
+  App.utils.$$('#screenMenu .btn-activity').forEach(function (btn) {
     btn.addEventListener('click', function () { openActivity(btn.getAttribute('data-activity')); });
   });
   var elBtnBackToMenuLevels = $('#btnBackToMenuLevels');

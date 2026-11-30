@@ -91,7 +91,7 @@
     '    <p class="act-legend" id="orderHelp" aria-live="polite"></p>',
     '    <div class="order-tray" id="orderTray"></div>',
     '  </article>',
-    '  <p class="feedback" id="orderFeedback" aria-live="polite"></p>',
+    '  <div class="response-block"><p class="feedback" id="orderFeedback" aria-live="polite"></p></div>',
     '  <button type="button" class="btn" id="orderCheck" data-i18n="order.check" disabled>Comprobar</button>',
     '  <button type="button" class="btn btn-secondary hidden" id="orderNext" data-i18n="order.next">Otra ronda →</button>',
     '</section>'
