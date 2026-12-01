@@ -79,6 +79,7 @@ var path = require('path');
 var vm = require('vm');
 var execFileSync = require('child_process').execFileSync;
 var execFile = require('child_process').execFile;
+var common = require('./check-common.js');
 
 var ROOT = path.join(__dirname, '..');
 var failures = [];
@@ -132,17 +133,7 @@ var ctx = {
 });
 
 /* --- Result --- */
+/* The same output as every suite app (scripts/check-common.js: finish). */
 ctx.parseJobs.then(function () {
-  if (ctx.largeFileWarnings.length) {
-    console.log('WARNINGS (' + ctx.largeFileWarnings.length + ') \u2014 non-blocking, ver https://developers.cloudflare.com/pages/limits/ (limite 25 MB por archivo):');
-    ctx.largeFileWarnings.forEach(function (w) { console.log('  - ' + w); });
-    console.log('');
-  }
-  if (ctx.failures.length) {
-    console.log('FALLOS (' + ctx.failures.length + '):');
-    ctx.failures.forEach(function (f) { console.log('  - ' + f); });
-    process.exitCode = 1;
-  } else {
-    console.log('OK (' + ctx.checks + ' checks)');
-  }
+  common.finish({ checks: ctx.checks, failures: ctx.failures, warnings: ctx.largeFileWarnings });
 });
