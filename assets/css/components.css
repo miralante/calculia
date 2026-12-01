@@ -589,12 +589,12 @@ button.money:disabled { cursor: default; }
    Canonical source: apptonomia/scripts/suite/answer-round.css. The block between
    the markers is copied byte for byte into each app's shared stylesheet by
    apptonomia/scripts/sync-answer-round.js. Never edit a copy by hand. */
-.btn-entendido {
+.btn-got-it {
   margin-left: auto;
   white-space: nowrap;
 }
 
-button.bloqueada {
+button.blocked {
   opacity: 0.6;
 }
 
@@ -667,6 +667,22 @@ button.bloqueada {
 }
 .feedback.success { color: var(--color-acierto, var(--color-success, #2E7D32)); }
 .feedback.encourage { color: var(--color-animo, var(--accent-2, #8A5A00)); }
+
+/* The phrase of encouragement and the hint of the activity are two different
+   things: the phrase is the gentle nudge, the hint is what to do next. They
+   are written on two lines, and the hint is the one that stands out. The
+   icon the hint carries in the strings is left out, so the two parts are not
+   blurred into one sentence. */
+.feedback-phrase {
+  display: block;
+  font-size: var(--texto-base, 20px);
+  font-weight: 700;
+}
+.feedback-hint {
+  display: block;
+  margin-top: 8px;
+  color: var(--color-texto, #1A1A2E);
+}
 /* suite:answer-round:end */
 
 /* suite:reward-screen:begin
