@@ -180,11 +180,10 @@
             feedbackEl.appendChild(document.createTextNode(' ' + sheet.question.explanation));
           }
         } else {
-          /* Wrong: the hint shows, the answer does not. The card stays open. */
+          /* Wrong: the phrase of encouragement with the 👀 and the hint after
+             it. The answer does not show; the card stays open. */
           options[sheet.selected].classList.add('incorrect');
-          App.feedback.encourage(feedbackEl);
-          feedbackEl.textContent = ' ' + (sheet.question.hint || hintFallback);
-          feedbackEl.classList.add('error');
+          App.feedback.encourage(feedbackEl, sheet.question.hint || hintFallback);
         }
       });
 

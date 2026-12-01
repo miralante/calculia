@@ -61,7 +61,7 @@
       },
       feedback: {
         success: ['¡Muy bien!', '¡Genial!', '¡Lo has conseguido!', '¡Estupendo!', '¡Sigue así!'],
-        encourage: ['Casi. ¡Inténtalo otra vez!', 'No pasa nada. ¡Otra vez!', 'Prueba de nuevo. ¡Tú puedes!']
+        encourage: 'Casi. ¡Inténtalo otra vez!'
       },
       /* Screen texts shared by the activities. An activity overrides any of them in its own `ui`. */
       ui: {
@@ -127,7 +127,7 @@
       },
       feedback: {
         success: ['Well done!', 'Great!', 'You got it!', 'Fantastic!', 'Keep it up!'],
-        encourage: ['Almost. Try again!', "That's okay. Try again!", 'Try once more. You can do it!']
+        encourage: 'Almost. Try again!'
       },
       /* Screen texts shared by the activities. An activity overrides any of them in its own `ui`. */
       ui: {

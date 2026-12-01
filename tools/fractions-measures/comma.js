@@ -233,8 +233,7 @@
       if (!comaWaiting) return;
       var feedbackEl = $('#comaFeedback');
       if (comaPlaced === null) {
-        App.feedback.encourage(feedbackEl);
-        feedbackEl.textContent = comaT('missing');
+        App.feedback.encourage(feedbackEl, comaT('missing'));
         comaPausa();
         return;
       }
@@ -246,8 +245,7 @@
       /* Reinforcement: register the first miss of the item. */
       if (comaAttempts === 1) App.reinforce.add('coma:' + comaCase.correct, comaCase);
       comaWrongGap = comaPlaced;
-      App.feedback.encourage(feedbackEl);
-      feedbackEl.textContent = comaMoveHint(comaPlaced);
+      App.feedback.encourage(feedbackEl, comaMoveHint(comaPlaced));
       comaPausa();
       renderComaBoard();
     }

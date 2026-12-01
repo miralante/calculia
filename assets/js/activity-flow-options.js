@@ -360,8 +360,9 @@
     if (ctx.config.reinforce && !s.inReinforce) App.reinforce.add('q' + s.qIndex, s.question);
     button.classList.add('incorrect');
     button.disabled = true;
-    feedback.textContent = viewOf(s).hint;
-    feedback.className = 'feedback error';
+    /* The same as the socratic branch: the phrase of encouragement with the 👀,
+       and the hint of the question after it. Nothing is punished. */
+    App.feedback.encourage(feedback, viewOf(s).hint);
   }
 
   /* Socratic order: the first miss shows a hint that does not give the answer;

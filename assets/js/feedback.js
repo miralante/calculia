@@ -89,17 +89,20 @@
   /**
    * Encouragement message after a mistake. Never punitive.
    * @param {Element} [zona]
+   * @param {string} [hint] - the hint of the activity, written after the phrase
    * @returns {string} the message used
    */
-  function encourage(zone) {
+  function encourage(zone, hint) {
     /* Lets assets/js/achievements.js know the round had a mistake
        (the "perfect round" badge). Nothing is stored here. */
     try { document.dispatchEvent(new CustomEvent('calculia:mistake')); } catch (e) { /* ignore */ }
-    var msg = pickRandom('feedback.encourage');
+    /* One phrase for the whole suite: the same gentle nudge every time. */
+    var msg = window.App.i18n ? App.i18n.t('feedback.encourage') : '';
     if (zone) {
       zone.textContent = '';
       var span = document.createElement('span');
       span.textContent = msg + ' 👀';
+      if (hint) span.appendChild(document.createTextNode(' ' + hint));
       zone.appendChild(span);
       zone.classList.remove('success');
       zone.classList.add('encourage');
