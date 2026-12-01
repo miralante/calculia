@@ -8,7 +8,7 @@
    ============================================================ */
 var DATA = {
   activities: [
-    { slug: 'numbers', sub: 'comparar', picto: '⚖️', name: 'group.comparar.name', detail: 'group.comparar.detail' },
+    { slug: 'numbers', sub: 'comparar', picto: '< > =', name: 'group.comparar.name', detail: 'group.comparar.detail' },
     { slug: 'order-positives', picto: '🔢', name: 'group.positives.name', detail: 'group.positives.detail' },
     { slug: 'order-negatives', picto: '➖', name: 'group.negatives.name', detail: 'group.negatives.detail' },
     { slug: 'order-fractions', picto: '🍰', name: 'group.fractions.name', detail: 'group.fractions.detail' },

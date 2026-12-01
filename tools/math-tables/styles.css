@@ -13,9 +13,11 @@
 /* Tabla grid: 10 tablas (1-10) en autofit. minmax(140px,1fr) força 2 cols
    a partir de ~300px; en móvil muy estrecho (< 320px) se reduce a 120px. */
 .table-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--espacio); }
-/* Table cards: the shared activity card (.btn-actividad) with a round badge
+/* Table cards: the shared activity card (.btn-activity) with a round badge
    holding the number, as the topic cards of Memofun. */
 .table-card { padding: 16px 8px; }
+/* The words of the card, above the round badge with the number. */
+.table-card .table-label { font-size: var(--texto-base); font-weight: 700; }
 .table-card .table-number {
   display: flex; align-items: center; justify-content: center;
   width: 64px; height: 64px; border-radius: 50%;
@@ -36,14 +38,18 @@
   align-items: start;
 }
 .fact-list { display: flex; flex-direction: column; gap: 8px; }
-/* One learn row: the operation as text, and a ❓ button that opens its demo. */
+/* One learn row: the operation as text and the ? button that opens its demo.
+   The button sits right after the equals sign, so the question mark that
+   belongs to the operation is the only one on the row. */
 .fact-row {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--espacio);
+  display: flex; align-items: center; justify-content: flex-start; gap: 10px;
   padding: 8px 12px; border: 2px solid var(--color-borde); border-radius: var(--radio);
   background: var(--color-superficie);
 }
 .fact-text { font-size: var(--texto-grande); font-weight: 700; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; }
-.fact-ask { min-width: var(--boton-min); min-height: var(--boton-min); padding: 0 12px; font-size: var(--texto-base); }
+/* The question mark: the same legible font as the numbers, bigger and bolder,
+   in the colour of the button instead of an emoji. */
+.fact-ask { min-width: var(--boton-min); min-height: var(--boton-min); padding: 0; font-size: calc(var(--texto-grande) * 0.9); font-weight: 700; line-height: 1; }
 /* Practice modules: two cards side by side (written, audio), each with its
    two orders (in order, random). One column on narrow screens. */
 .practice-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espacio); }

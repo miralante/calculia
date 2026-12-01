@@ -88,7 +88,7 @@ tools/<slug>/styles.css     ← SOLO lo que esa actividad añade
 `components.css`, no en la hoja de la primera actividad que lo inventó.
 Si dos actividades declaran las mismas reglas, se suben al compartido
 ( [`components.css`](../../assets/css/components.css) tiene el caso de
-`.menu-grid` / `.btn-actividad`: lo construyen 18 actividades con
+`.menu-grid` / `.btn-activity`: lo construyen 18 actividades con
 `paintMenu()`, pero las reglas solo existían en las hojas de 6; las
 mismas reglas, verbatim, están ahora en el compartido).
 

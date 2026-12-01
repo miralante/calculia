@@ -8,7 +8,10 @@
 
      1. the numbers are tiles in a tray, in a random order;
      2. the person taps a tile and then a slot (1 to 4, from the smallest to
-        the largest). A tapped slot can be moved or taken back to the tray;
+        the largest). A filled slot can be tapped to pick its number up: tap
+        it again to take it out (it goes back to the tray), tap another slot
+        to change the two of them, or tap a tile of the tray to put that one
+        in its place;
      3. «Comprobar» marks each slot: ✓ the ones that are right (they lock
         in place), ✗ the ones that are not (they move again);
      4. when all are right the round is a star, the explanation is shown and
@@ -46,7 +49,7 @@
       next: 'Otra ronda con otros números →',
       help: 'Arrastra un número a un hueco. También puedes tocar un número y luego el hueco.',
       picked: 'Ahora toca el hueco donde va.',
-      pickedSlot: 'Toca otro hueco para cambiarlo de sitio, o la bandeja para quitarlo.',
+      pickedSlot: 'Toca otro hueco para cambiarlo de sitio, o tócalo otra vez para sacarlo.',
       emptySlot: 'Primero toca un número de la bandeja.',
       wrong: 'Hay {n} números en un hueco que no les toca. Los marcados con ✗ tienen que cambiar de sitio.',
       done: '¡Muy bien! Los {total} números están en orden.',
@@ -67,7 +70,7 @@
       next: 'Another round with other numbers →',
       help: 'Drag a number to a slot. You can also tap a number, then the slot.',
       picked: 'Now tap the slot where it goes.',
-      pickedSlot: 'Tap another slot to move it, or the tray to take it out.',
+      pickedSlot: 'Tap another slot to move it, or tap it again to take it out.',
       emptySlot: 'First tap a number in the tray.',
       wrong: '{n} numbers are in a slot that is not theirs. The ones marked ✗ must change place.',
       done: 'Well done! All {total} numbers are in order.',
@@ -82,7 +85,6 @@
   /* ---- Markup, built by the engine into the test stage ---- */
   var MARKUP = [
     '<section id="screenOrder" class="hidden stack">',
-    '  <button type="button" class="btn btn-secondary" id="orderReview" data-i18n="ui.review">← Repasar la explicación</button>',
     '  <p class="act-difficulty hidden" id="orderLevel"></p>',
     '  <div class="row center-row"><p class="instruction" id="orderPrompt" data-i18n="order.prompt"></p></div>',
     '  <article class="card centered stack act-card--order">',
@@ -94,6 +96,9 @@
     '  <div class="response-block"><p class="feedback" id="orderFeedback" aria-live="polite"></p></div>',
     '  <button type="button" class="btn" id="orderCheck" data-i18n="order.check" disabled>Comprobar</button>',
     '  <button type="button" class="btn btn-secondary hidden" id="orderNext" data-i18n="order.next">Otra ronda →</button>',
+    /* The buttons go under the practice, and the one that takes the reader back to the
+       explanation is the LAST of them: it is the secondary way out of the round. */
+    '  <button type="button" class="btn btn-secondary" id="orderReview" data-i18n="ui.review">← Repasar la explicación</button>',
     '</section>'
   ].join('\n');
 
@@ -148,8 +153,9 @@
 
   function say(message) { $('#orderFeedback').textContent = message; }
 
-  /* Taking a slot: a tile of the tray goes into it (the tile it held goes back
-     to the tray), or a tile of another slot moves or swaps there. */
+  /* Taking a slot: the tile that is in hand goes into it (the one it held goes
+     back to the tray), or a tile of another slot moves or swaps there. Tapping
+     the selected slot again takes its number out, back to the tray. */
   function pickSlot(s) {
     if (st.done || st.locked[s]) return;
     var sel = st.sel;
@@ -161,6 +167,12 @@
       st.wrong = st.wrong.filter(function (x) { return x !== s; });
       st.sel = null;
     } else if (sel.s === s) {
+      /* The same slot again: the number is taken out of it. Without this the
+         numbers that are in the wrong place could only be swapped, and the
+         tray is empty when the round is full: there was no way to take one
+         out to rethink it. */
+      st.slots[s] = -1;
+      st.wrong = st.wrong.filter(function (x) { return x !== s; });
       st.sel = null;
     } else {
       var held = st.slots[s];
@@ -173,13 +185,14 @@
     paint();
   }
 
-  /* Taking a tile of the tray: it is chosen to go in a slot. If a slot tile was
-     chosen before, that tile goes back to the tray. */
+  /* Taking a tile of the tray: it is chosen to go in a slot. If a slot was
+     chosen before, the two change places: the tapped tile goes into that
+     slot and the one that was there comes back to the tray. */
   function pickTile(i) {
     if (st.done) return;
     var sel = st.sel;
     if (sel && sel.where === 'slot') {
-      st.slots[sel.s] = -1;
+      st.slots[sel.s] = i;
       st.wrong = st.wrong.filter(function (x) { return x !== sel.s; });
       st.sel = null;
     } else if (sel && sel.where === 'tray' && sel.i === i) {
@@ -319,7 +332,12 @@
     ctx.paintStars();
     var text = fill(t('order.done'), { total: st.count }) + ' ' + fill(t('q.explainOrder'), { list: list });
     say(text);
-    if (App.feedback && App.feedback.celebrate) App.feedback.celebrate(text);
+    if (App.feedback && App.feedback.celebrate) {
+      /* The achievement screen carries the progress line too ("Ya tienes X
+         estrellas · A por las Y estrellas"), as in every other activity. */
+      var goal = (App.feedback.starsGoal) ? App.feedback.starsGoal(progress.stars) : '';
+      App.feedback.celebrate(text, null, goal);
+    }
   }
 
   /* ---- Painting -------------------------------------------------------- */

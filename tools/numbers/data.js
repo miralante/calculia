@@ -65,7 +65,9 @@ var DATA = {
        Blocks only exist below 100: two sides of ~27 blocks stop being
        countable at a glance on a phone, which would defeat their point. */
     comparar: {
-      picto: '⚖️',
+      /* The pictogram is the three signs the card names in words: «<», «>»
+         and «=». They are written as text, not as markup. */
+      picto: '< > =',
       hasExpoReal: true,
       levels: [
         { id: 'c1', tipo: 'comparar', min: 1, max: 9, blocks: true },

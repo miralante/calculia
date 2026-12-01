@@ -625,7 +625,10 @@
         .replace('{total}', items.length)
         .replace('{stars}', groupsProgress.stars).replace('{starsWord}', App.i18n.starsWord(groupsProgress.stars));
       groupsSwitchTo(gEndScreen);
-      App.feedback.celebrate(App.i18n.t('core.roundComplete'));
+      /* The progress line of the stars ("Ya tienes X estrellas · A por las Y
+         estrellas"), as in every other achievement screen. */
+      App.feedback.celebrate(App.i18n.t('core.roundComplete'), null,
+        App.feedback.starsGoal(groupsProgress.stars));
     }
 
     /* ---- Wire-up of the groups walkthrough ---- */

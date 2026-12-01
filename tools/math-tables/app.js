@@ -165,11 +165,13 @@
         row.className = 'fact-row';
         var text = document.createElement('span');
         text.className = 'fact-text';
-        text.textContent = equationText(item, false) + ' = ?';
+        /* The equation stops at the equals sign: the question mark after it is
+           the button itself, so it is not written twice. */
+        text.textContent = equationText(item, false) + ' =';
         var ask = document.createElement('button');
         ask.type = 'button';
         ask.className = 'btn btn-secondary fact-ask';
-        ask.textContent = '❓';
+        ask.textContent = '?';
         ask.setAttribute('aria-label', fillKey('factAsk', { eq: equationText(item, false) }));
         ask.addEventListener('click', function () { showDemo(index); });
         row.appendChild(text);
@@ -185,6 +187,9 @@
     hide($('#learnDemo'));
     show($('#practiceModes'));
     show($('#learnBack'));
+    /* The instruction of the list ("tap the ?") belongs to the list, not to the demo. */
+    show($('#learnInstruction'));
+    hide($('#demoInstruction'));
   }
 
   function showDemo(index) {
@@ -201,6 +206,9 @@
     show($('#learnDemo'));
     hide($('#practiceModes'));
     hide($('#learnBack'));
+    /* In the demo the instruction of the list is replaced by one of its own. */
+    hide($('#learnInstruction'));
+    show($('#demoInstruction'));
   }
 
   /* The demo wraps around: the last fact leads back to the first, and the first back to the last. */
@@ -383,14 +391,19 @@
       var button = document.createElement('button');
       button.type = 'button';
       button.className = 'btn-activity table-card';
-      /* A round badge with the number, then the name, as the topic cards of
-         Memofun. The badge is decorative: the name already says it. */
+      /* The card says «Tabla del» and the round badge holds the number, so the
+         number is not written twice. The badge is decorative: the button's
+         aria-label says the whole thing. */
       var badge = document.createElement('span');
       badge.className = 'picto table-number';
       badge.setAttribute('aria-hidden', 'true');
       badge.textContent = String(value);
+      var label = document.createElement('span');
+      label.className = 'table-label';
+      label.textContent = App.i18n.t('tableLabel');
+      button.appendChild(label);
       button.appendChild(badge);
-      button.appendChild(document.createTextNode(fillKey('tableButton', { n: value })));
+      button.setAttribute('aria-label', fillKey('tableButton', { n: value }));
       button.addEventListener('click', function () {
         table = value;
         showOnly('#screenLearn');
@@ -412,6 +425,22 @@
     return null;
   }
 
+  /* The page comes from ?op=add, multiply, subtract or divide, so it says which
+     operation it is about: the title of the page and the line above the tables
+     change with it. The keys are per mode (titleAdd, instructionMultiply, …),
+     so switching the language keeps saying the right operation. */
+  function modeKey(prefix) {
+    return prefix + mode.charAt(0).toUpperCase() + mode.slice(1);
+  }
+
+  function applyModeCopy() {
+    var heading = document.querySelector('.suite-chrome-activity h1');
+    if (heading) heading.setAttribute('data-i18n', modeKey('title'));
+    document.documentElement.setAttribute('data-i18n-title', modeKey('title'));
+    $('#instruction').setAttribute('data-i18n', modeKey('instruction'));
+    App.i18n.apply();
+  }
+
   function init() {
     App.i18n.apply();
     $('#stars').textContent = '';
@@ -420,6 +449,7 @@
       window.location.replace('../../');
       return;
     }
+    applyModeCopy();
     $('#learnBack').addEventListener('click', function () { showOnly('#screenTables'); });
     $('#quizBack').addEventListener('click', function () { showOnly('#screenTables'); });
     App.utils.$$('#practiceModes [data-channel]').forEach(function (button) {
@@ -428,7 +458,9 @@
     $('#quizReplay').addEventListener('click', function () { speakItem(round[index]); });
     $('#demoPrev').addEventListener('click', function () { demoStep(-1); });
     $('#demoNext').addEventListener('click', function () { demoStep(1); });
-    $('#demoBack').addEventListener('click', showLearnList);
+    /* «← Volver a las tablas» leaves the demo and goes back to the table picker,
+       the same place as «← Elegir otra tabla» below the list of operations. */
+    $('#demoBack').addEventListener('click', function () { showOnly('#screenTables'); });
     $('#nextFact').addEventListener('click', nextFact);
 
     /* Division input-row wiring. The input's "Enter" key counts as a

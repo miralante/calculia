@@ -11,7 +11,7 @@
   grid.className = 'menu-grid';
   DATA.activities.forEach(function (act) {
     var link = document.createElement('a');
-    link.className = 'btn-actividad';
+    link.className = 'btn-activity';
     /* `hash` opens one mechanic of the activity directly (clock/#situations). */
     link.href = '../' + act.slug + '/' + (act.hash ? '#' + act.hash : '');
     link.innerHTML = '<span class="picto" aria-hidden="true">' + act.picto + '</span>' +

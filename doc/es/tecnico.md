@@ -117,7 +117,15 @@ distintas, y entre todas usan casi cada rincón de la API:
 - `App.feedback.lockUntilAck()`: usado por actividades tipo quiz para
   bloquear las opciones restantes tras un fallo y ocultarlas mientras se
   muestra la pista; "Entendido" las vuelve a mostrar (una pausa de lectura,
-  nunca un bloqueo de progreso).
+  nunca un bloqueo de progreso). La pausa se lee en este orden: primero el
+  mensaje del intento (el bloque de respuesta), después la pista o la
+  explicación, y el botón "Entendido" a la derecha de esa misma fila. El
+  bloque de ayuda ocupa todo el ancho de su columna y su texto va alineado a
+  la izquierda (`.explanation` en `assets/css/components.css`). El orden lo
+  fija el envoltorio de `lockUntilAck` en `assets/js/feedback.js`, fuera del
+  bloque compartido con la plantilla de la suite: el bloque compartido mueve
+  la pausa hasta donde estaban las respuestas, y el envoltorio deja el
+  mensaje del intento encima de ella.
 - `App.feedback.hintText(plantilla, elegida)`: rellena el marcador
   `«{elegida}»` de una pista socrática con la respuesta que se acaba de
   probar, para que la pista diga por qué no encaja. Sin texto, usa
@@ -823,7 +831,7 @@ justificación canónica).
 | `activity-flow-gallery.js` | `App.activityFlow.modes.gallery` | el modo `test: 'gallery'` del flujo de tres etapas: solo diapositivas, la pantalla de logros y una estrella por página |
 | `answer-options.js` | `App.answerOptions.{dotRow, yesNo}` | las actividades que muestran una fila de puntos o un Sí / No barajado (multiples, prime-composite) |
 | `place-value.js` | `App.placeValue`: `digits`, `paintNumber`, `paintSign`, `legendHtml`, `legendText`, `repeat` | el color de las cifras por posición (unidades azul, decenas verde, centenas morado) para numbers y operations; estilos en `assets/css/place-value.css` |
-| `expo-screens.js` | `App.expoScreens(host)` → `{startExpoScreen, startRealScreen}` | las pantallas de explicación y de vida real antes de la prueba, para las actividades que activan `hasExpoReal` en su `data.js` (numbers, operations) |
+| `expo-screens.js` | `App.expoScreens(host)` → `{startExpoScreen, startRealScreen}` | las pantallas de explicación y de vida real antes de la prueba, para las actividades que activan `hasExpoReal` en su `data.js` (numbers, operations). Sus bloques (`expo.<id>`, `real.<id>`) son **árboles** de texto, no cadenas: se leen con `App.i18n.data()`, nunca con `App.i18n.t()`, que aplana un árbol a `"[object Object]"` y deja la pantalla en blanco |
 | `sheet-test.js` | `App.sheetTest.create({...})` → `{set, render, check}` | el modo hoja del flujo de actividad (`activity-flow-sheet.js`), que hoy no usa ninguna actividad |
 | `classic-quiz.js` | `App.classicRound()`, `App.classicQuiz(host)` → `{answer, showHint, next}`, `App.activityMenu(host)` → `{paint}`, `App.classicPainter(host)` → `{startRound, paintQuestion, render}` | las actividades clásicas de una pregunta (algebra, calendar, charts, divisibility, fractions-measures, geometry, measures, operations, percent, problems): el objeto de estado de la ronda, la respuesta, la pista, el siguiente paso, el menú y el inicio y pintado de una pregunta compartidos (de momento geometry, operations y percent) |
 

@@ -11,7 +11,7 @@
   grid.className = 'menu-grid';
   DATA.activities.forEach(function (act) {
     var link = document.createElement('a');
-    link.className = 'btn-actividad';
+    link.className = 'btn-activity';
     link.href = '../' + act.slug + '/' + (act.sub ? '?sub=' + act.sub : '');
     link.innerHTML = '<span class="picto" aria-hidden="true">' + act.picto + '</span>' +
       '<span>' + App.i18n.t(act.name) + '</span>' +

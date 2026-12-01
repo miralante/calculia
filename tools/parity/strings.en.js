@@ -90,14 +90,23 @@
     wordEven: 'even',
     wordOdd: 'odd',
     pairsWord: 'pairs',
+    onePairWord: 'pair',
     oneWord: 'one',
     oneLeftWord: 'one left over',
 
     /* Explanations: shown on a right answer. Each part's hint is
-       in blocks.<id>.hint. */
-    explainPairsEven: '{a} is {p}: its dots go in {k}. Its last digit, {d}, is {p}.',
-    explainPairsOdd: '{a} is {p}: {k} is left over. Its last digit, {d}, is {p}.',
-    explainLast: 'The last digit of {a} is {d}: {a} is {p}.',
+       in blocks.<id>.hint.
+
+       Each explanation talks about what the person sees: the balls on
+       screen (how many pairs), a one-digit number (it is paired up whole)
+       or a number with two digits or more (its last digit). A one-digit
+       number is its own last digit, so it is never talked about as
+       "the last digit". */
+    explainDotsEven: '{a} is {p}: its dots go in {kp} {kw} and none is left over.',
+    explainDotsOdd: '{a} is {p}: its dots go in {kp} {kw} and {k} is left over.',
+    explainSingleEven: '{a} is {p}: when you pair them up, none is left over.',
+    explainSingleOdd: '{a} is {p}: when you pair them up, {k} is left over.',
+    explainLast: '{a} is {p}: its last digit, {d}, is {p}.',
 
     /* ---------- Closing ---------- */
     parityFinalSummary: 'You finished {count} questions. You have {stars} {starsWord} now.',

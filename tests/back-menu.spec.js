@@ -45,7 +45,7 @@ const ACTIVITIES = [
 
 /* The entries of a menu: the activity cards of the template, the cards of a
    hand-made menu (a grid of buttons), or the stage cards of temperature. */
-const ENTRY = ['.btn-actividad', '.stage-card', '.menu-grid button'];
+const ENTRY = ['.btn-activity', '.stage-card', '.menu-grid button'];
 
 /* The entries inside a scope (a screen selector), as one CSS selector list. */
 function entriesIn(scope) {
@@ -84,7 +84,10 @@ for (const { slug, query = '' } of ACTIVITIES) {
     await seedLocale(page);
     await page.goto(`./tools/${slug}/${query}`, { timeout: NAV_TIMEOUT });
 
-    const back = page.locator('[data-suite-activity] .back-link');
+    /* The shared header draws one «← Menú» button for every activity and
+       hides the page's own back link, so this is the control the reader
+       clicks (see assets/js/suite-chrome.js). */
+    const back = page.locator('.suite-chrome-menu').first();
     await expect(back).toBeVisible({ timeout: NAV_TIMEOUT });
 
     // The first screen the activity shows. For most activities it is the

@@ -313,12 +313,15 @@
   function restDue() { sessionRounds += 1; return sessionRounds % 5 === 0; }
   function restDone() {}
   /* The progress line of the achievement screen: "Ya tienes X estrellas · A por las Y estrellas".
-     X is the stars the person has now; Y is the next goal (stars-engine.js goalFor). */
+     X is the stars the person has now; Y is the next goal (stars-engine.js goalFor).
+     The noun follows the count, so one star reads "1 estrella" and not "1 estrellas". */
   window.App.feedback.starsGoal = function (stars) {
     if (!window.ApptonomiaStars) return '';
     window.ApptonomiaStars.mark(stars); // so the achievement can congratulate a new star
     var i18n = window.App.i18n;
-    return i18n.t('core.starsReached').replace('{n}', stars) + ' · ' +
+    return i18n.t('core.starsReached')
+      .replace('{n}', stars)
+      .replace('{starsWord}', i18n.starsWord(stars)) + ' · ' +
       i18n.t('core.starsGoal').replace('{n}', window.ApptonomiaStars.goalFor(stars));
   };
 
@@ -462,6 +465,26 @@
   window.App.feedback.lockUntilAck = lockUntilAck;
   window.App.feedback.markCorrect = markCorrect;
   /* suite:answer-round:end */
+
+  /* The pause keeps the response above it.
+     The shared block moves the pause up to where the answers were, and that
+     left the message of the try («No pasa nada. ¡Otra vez!») under the hint.
+     The person reads the reaction first and the rule after it, so the
+     response block goes with the pause: reaction, then rule, then
+     «Entendido». Outside the shared block on purpose: the shared one is
+     copied byte for byte from the suite template. */
+  var lockWithResponseAbove = window.App.feedback.lockUntilAck;
+  window.App.feedback.lockUntilAck = function (buttons, zone, onConfirm, response) {
+    lockWithResponseAbove(buttons, zone, onConfirm, response);
+    if (!zone || !response || response === zone) return;
+    /* The response block is a wrapper (.response-block); the whole wrapper
+       moves, so no empty box is left behind. */
+    var block = response.parentNode && response.parentNode.classList &&
+      response.parentNode.classList.contains('response-block') ? response.parentNode : response;
+    if (block.parentNode && block.parentNode === zone.parentNode) {
+      zone.parentNode.insertBefore(block, zone);
+    }
+  };
 
   /* suite:reward-screen:begin
      Apptonomia closing screen of an activity. ONE definition for every suite app.

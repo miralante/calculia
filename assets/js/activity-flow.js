@@ -116,7 +116,7 @@
     ctx.config.activities.forEach(function (def) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-actividad';
+      btn.className = 'btn-activity';
       btn.innerHTML = '<span class="picto" aria-hidden="true">' + def.picto + '</span>' +
         '<span>' + def.name() + '</span>' +
         '<span class="detail-card">' + def.detail() + '</span>';

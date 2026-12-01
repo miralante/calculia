@@ -238,7 +238,13 @@
 
   /* The explanation of a right answer. As text (marked false) or as marked HTML (true): the number
      and its parity word take the colour of the parity, and the key words are bold. Both come from
-     the same strings, so they say the same thing. */
+     the same strings, so they say the same thing.
+
+     The explanation says what the person can see:
+       - the dots block shows the balls, so it counts the pairs;
+       - a written number with one digit is paired up whole (it is its own last digit, so it is
+         never talked about as "the last digit");
+       - a written number with two digits or more is explained by its last digit. */
   function explanationOf(item, marked) {
     var n = item.a;
     var even = isEven(n);
@@ -246,15 +252,22 @@
       return marked ? '<strong class="parity-mark ' + (even ? 'parity-mark-even' : 'parity-mark-odd') + '">' + s + '</strong>' : s;
     };
     var bold = function (s) { return marked ? '<strong>' + s + '</strong>' : s; };
+    var pairs = Math.floor(n / 2);
     var args = {
       a: mark(format(n)),
       d: bold(String(n % 10)),
       p: mark(wordFor(n)),
-      k: bold(t(even ? 'pairsWord' : 'oneWord'))
+      k: bold(t('oneWord')),
+      kp: bold(String(pairs)),
+      kw: bold(t(pairs === 1 ? 'onePairWord' : 'pairsWord'))
     };
-    /* The dots and the big numbers both explain by the last digit. */
-    if (item.block.kind === 'dots' || item.block.id === 'big') return fill(t('explainLast'), args);
-    return fill(t(even ? 'explainPairsEven' : 'explainPairsOdd'), args);
+    if (item.block.kind === 'dots') {
+      /* Zero or one ball: there is no pair to count, so the explanation is the plain one. */
+      if (n < 2) return fill(t(even ? 'explainSingleEven' : 'explainSingleOdd'), args);
+      return fill(t(even ? 'explainDotsEven' : 'explainDotsOdd'), args);
+    }
+    if (n < 10) return fill(t(even ? 'explainSingleEven' : 'explainSingleOdd'), args);
+    return fill(t('explainLast'), args);
   }
 
   function question(item) {

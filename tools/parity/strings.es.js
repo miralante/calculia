@@ -99,14 +99,22 @@
     wordEven: 'par',
     wordOdd: 'impar',
     pairsWord: 'parejas',
+    onePairWord: 'pareja',
     oneWord: 'uno',
     oneLeftWord: 'uno que sobra',
 
     /* Explicaciones: se publican al acertar. Las pistas de cada parte
-       están en blocks.<id>.hint. */
-    explainPairsEven: '{a} es {p}: sus puntos van en {k}. Su última cifra, {d}, es {p}.',
-    explainPairsOdd: '{a} es {p}: sobra {k}. Su última cifra, {d}, es {p}.',
-    explainLast: 'La última cifra de {a} es {d}: {a} es {p}.',
+       están en blocks.<id>.hint.
+
+       Cada explicación habla de lo que la persona ve: las bolas a la vista
+       (cuántas parejas), un número de una sola cifra (se empareja entero) o
+       un número de dos o más cifras (su última cifra). De una sola cifra no
+       se habla de «la última cifra»: el número es su propia última cifra. */
+    explainDotsEven: '{a} es {p}: sus puntos van en {kp} {kw} y no sobra ninguno.',
+    explainDotsOdd: '{a} es {p}: sus puntos van en {kp} {kw} y sobra {k}.',
+    explainSingleEven: '{a} es {p}: al hacer parejas no sobra ninguno.',
+    explainSingleOdd: '{a} es {p}: al hacer parejas sobra {k}.',
+    explainLast: '{a} es {p}: su última cifra, {d}, es {p}.',
 
     /* ---------- Cierre ---------- */
     parityFinalSummary: 'Has terminado {count} preguntas. Ya tienes {stars} {starsWord}.',

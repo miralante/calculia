@@ -109,9 +109,16 @@
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn-activity';
-        btn.innerHTML = '<span class="picto" aria-hidden="true">' + act.picto + '</span>' +
-          '<span>' + App.i18n.t('activity.' + id + '.name') + '</span>' +
+        btn.innerHTML = '<span>' + App.i18n.t('activity.' + id + '.name') + '</span>' +
           '<span class="detail-card">' + App.i18n.t('activity.' + id + '.detail') + '</span>';
+        /* The pictogram goes in as text, never as markup: some of them are
+           signs (the comparison one is «< > =») and the browser would read
+           a raw «<» as the start of a tag. */
+        var picto = document.createElement('span');
+        picto.className = 'picto';
+        picto.setAttribute('aria-hidden', 'true');
+        picto.textContent = act.picto;
+        btn.insertBefore(picto, btn.firstChild);
         btn.addEventListener('click', function () { host.open(id); });
         grid.appendChild(btn);
       });

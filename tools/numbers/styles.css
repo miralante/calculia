@@ -23,7 +23,7 @@
 
 .card { border-color: var(--mod-razonamiento-suave); }
 .act-prompt { font-weight: 700 }
-.visual { flex-direction: column; gap: var(--espacio); }
+.visual { flex-direction: column; gap: var(--espacio); width: 100%; }
 .visual-number { font-size: 52px; }
 .words-number { font-size: var(--texto-grande); font-weight: 800; }
 
@@ -149,12 +149,38 @@
   background: var(--color-superficie);
 }
 /* Two stacked rows of blocks, one per side, so the amounts line up
-   vertically and can be compared by length. */
+   vertically and can be compared by length. The rows start at the LEFT of
+   the card, so the longer one sticks out to the right, and each row wears
+   the colour of the number it stands for. */
 .compare-blocks {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
   gap: 10px;
   margin-top: 10px;
+}
+.compare-blocks .blocks-group { justify-content: flex-start; max-width: 100%; }
+.cmp-group--a .block-1,
+.cmp-group--a .block-10,
+.cmp-group--a .block-100 {
+  background: var(--mod-coordinacion-suave);
+  border-color: var(--mod-coordinacion);
+  color: var(--mod-coordinacion);
+}
+.cmp-group--b .block-1,
+.cmp-group--b .block-10,
+.cmp-group--b .block-100 {
+  background: var(--mod-memoria-suave);
+  border-color: var(--mod-memoria);
+  color: var(--mod-memoria);
+}
+/* The unit with its number inside (the same size as the balls of «Pares e
+   impares», so the number can be read). */
+.compare-blocks .cmp-unit {
+  width: 30px; height: 30px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; line-height: 1;
 }
 .cmp-sign {
   font-size: 2.2rem;

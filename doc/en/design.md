@@ -88,7 +88,7 @@ tools/<slug>/styles.css     ← ONLY what that activity adds
 `components.css`, not in the stylesheet of the first activity that
 invented it. If two activities declare the same rules, they are promoted
 to the shared sheet (`components.css` holds the case of `.menu-grid` /
-`.btn-actividad`: 18 activities build it with `paintMenu()`, but the
+`.btn-activity`: 18 activities build it with `paintMenu()`, but the
 rules existed only in 6 tools' stylesheets; the same rules, verbatim, are
 now in the shared file).
 

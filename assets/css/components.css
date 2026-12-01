@@ -185,10 +185,14 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
 
 
 
-/* ---- Explanation of why an answer is right/wrong (quiz) ---- */
+/* ---- Explanation of why an answer is right/wrong (quiz) ----
+   The help block fills the width of its column: the text on the left and the
+   «Entendido» button on the right (the button is pushed with margin-left:auto
+   in .btn-entendido). It must not keep the old centred box of 640px: with
+   margin:auto the block hugged its text instead of spanning the card. */
 .explanation {
-  max-width: 640px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding: 12px var(--espacio);
   background: var(--color-superficie);
   border: 2px solid var(--color-borde);
@@ -197,7 +201,7 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
   align-items: center;
   gap: 8px;
 }
-.explanation p { margin: 0; flex: 1; }
+.explanation p { margin: 0; flex: 1; text-align: left; }
 
 /* ---- "Entendido" gate: reading pause after a wrong answer (rule 12) ---- */
 .btn-understood {
@@ -236,7 +240,7 @@ button.locked {
 
 /* ---- Activity menu inside a tool (one card per activity) ----
    Every activity's paintMenu() builds the same markup — a .menu-grid of
-   .btn-actividad buttons, each holding .picto, the name and a
+   .btn-activity buttons, each holding .picto, the name and a
    .detail-card — but the rules lived only in the handful of tools whose
    own styles.css happened to copy them. Without them the spans stay
    inline, so the name and the detail run together in one line and the

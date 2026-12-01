@@ -109,7 +109,14 @@ nearly every corner of the API:
 - `App.feedback.lockUntilAck()`: used by quiz-style activities to lock
   remaining options after a wrong answer and hide them while the hint is
   shown; "Entendido" brings them back (a reading pause, never a progress
-  block).
+  block). The pause is read in this order: first the message of the try (the
+  response block), then the hint or the explanation, with the "Entendido"
+  button on the right of that same row. The help block fills the width of its
+  column and its text is left-aligned (`.explanation` in
+  `assets/css/components.css`). The order is set by the wrapper around
+  `lockUntilAck` in `assets/js/feedback.js`, outside the block shared with the
+  suite template: the shared block moves the pause up to where the answers
+  were, and the wrapper keeps the message of the try above it.
 - `App.feedback.hintText(template, chosen)`: fills the `«{elegida}»`
   placeholder of a socratic hint with the answer just tried, so the hint
   says why that one does not fit. Without a text label, "this option" is
@@ -791,7 +798,7 @@ in §2.1 above are the canonical rationale).
 | `activity-flow-gallery.js` | `App.activityFlow.modes.gallery` | the `test: 'gallery'` mode of the three-stage flow: slides only, the achievement screen, one star per page |
 | `answer-options.js` | `App.answerOptions.{dotRow, yesNo}` | the activities that show a row of dots or a shuffled Yes / No (multiples, prime-composite) |
 | `place-value.js` | `App.placeValue`: `digits`, `paintNumber`, `paintSign`, `legendHtml`, `legendText`, `repeat` | the colour of digits by place (units blue, tens green, hundreds purple) for numbers and operations; styles in `assets/css/place-value.css` |
-| `expo-screens.js` | `App.expoScreens(host)` → `{startExpoScreen, startRealScreen}` | the exposition and real-life screens before the test, for the activities that set `hasExpoReal` in their `data.js` (numbers, operations) |
+| `expo-screens.js` | `App.expoScreens(host)` → `{startExpoScreen, startRealScreen}` | the exposition and real-life screens before the test, for the activities that set `hasExpoReal` in their `data.js` (numbers, operations). Their blocks (`expo.<id>`, `real.<id>`) are text **trees**, not strings: they are read with `App.i18n.data()`, never with `App.i18n.t()`, which flattens a tree to `"[object Object]"` and leaves the screen blank |
 | `sheet-test.js` | `App.sheetTest.create({...})` → `{set, render, check}` | the sheet mode of the activity flow (`activity-flow-sheet.js`), which no activity uses now |
 | `classic-quiz.js` | `App.classicRound()`, `App.classicQuiz(host)` → `{answer, showHint, next}`, `App.activityMenu(host)` → `{paint}`, `App.classicPainter(host)` → `{startRound, paintQuestion, render}` | the classic one-question activities (algebra, calendar, charts, divisibility, fractions-measures, geometry, measures, operations, percent, problems): the round state object and the shared answer, hint, next step, menu, and the start and painting of a question (geometry, operations and percent so far) |
 

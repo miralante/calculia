@@ -48,6 +48,34 @@
       repeat('<span class="block-1"></span>', n % 10);
   }
 
+  /* The same blocks for the comparison, but the units carry their number
+     inside, so they can be counted, and every block of a row wears the
+     colour of the number it stands for (the class .cmp-group--a or
+     .cmp-group--b, set by the caller). The two rows start at the left, so
+     their lengths can be compared (see tools/numbers/styles.css). */
+  function compareBlocks(n) {
+    var units = '';
+    for (var i = 1; i <= n % 10; i += 1) {
+      units += '<span class="block-1 cmp-unit">' + i + '</span>';
+    }
+    return repeat('<span class="block-100">100</span>', Math.floor(n / 100)) +
+      repeat('<span class="block-10">10</span>', Math.floor((n % 100) / 10)) +
+      units;
+  }
+
+  /* A number written the way it is read (with the thousands separator of the
+     locale), for the texts that are not painted. */
+  function numberText(n) {
+    var sep = thousandsSeparator();
+    var s = String(n);
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 === 0) out += sep;
+      out += s.charAt(i);
+    }
+    return out;
+  }
+
   var GENERATORS = {
 
     /* The signs <, > and =. The relation is picked FIRST
@@ -72,8 +100,8 @@
       var blocksHtml = '';
       if (nv.blocks) {
         blocksHtml = '<div class="blocks compare-blocks">' +
-          '<span class="blocks-group">' + numberAsBlocks(a) + '</span>' +
-          '<span class="blocks-group">' + numberAsBlocks(b) + '</span>' +
+          '<span class="blocks-group cmp-group--a">' + compareBlocks(a) + '</span>' +
+          '<span class="blocks-group cmp-group--b">' + compareBlocks(b) + '</span>' +
           '</div>';
       }
 
@@ -87,6 +115,10 @@
           '<p class="act-hint">' + App.i18n.t('gen.compararPista') + '</p>',
         visualAria: App.i18n.t('gen.compararAria').replace('{a}', a).replace('{b}', b),
         hint: App.i18n.t('gen.socraticCompare'),
+        /* The whole inequality, so the answer is read as a sentence and not
+           as a lonely sign: "4 < 9". The app shows it when it says which
+           sign was right. */
+        answerText: numberText(a) + ' ' + sign + ' ' + numberText(b),
         options: App.utils.shuffle([
           { html: '<span class="cmp-sign">&lt;</span>', aria: App.i18n.t('gen.signLess'), correct: sign === '<' },
           { html: '<span class="cmp-sign">&gt;</span>', aria: App.i18n.t('gen.signGreater'), correct: sign === '>' },

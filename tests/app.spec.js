@@ -88,12 +88,12 @@ test('2 — the numbers group lists its four activities and opens one',
 
     // The group is a menu of four activities, not a tool with a round of
     // its own: nothing is practised here.
-    const activities = page.locator('#activitiesMenu a.btn-actividad');
+    const activities = page.locator('#activitiesMenu a.btn-activity');
     await expect(activities).toHaveCount(4);
 
     // One of them opens a sub-activity straight away (with ?sub=), so the
     // menu of that tool is skipped and its exposition opens instead.
-    await page.locator('#activitiesMenu a.btn-actividad[href="../numbers/?sub=unidades"]').click();
+    await page.locator('#activitiesMenu a.btn-activity[href="../numbers/?sub=unidades"]').click();
     await page.waitForURL('**/tools/numbers/?sub=unidades');
     await expect(page.locator('#expoScreen')).toBeVisible();
 

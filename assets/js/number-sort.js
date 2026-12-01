@@ -314,9 +314,13 @@
   }
 
   /* ---- Visuals for the concept slides --------------------------------- */
+  /* The number line is drawn wide (420 units) so the numbers under the ticks
+     can be big enough to be read without effort (the font sizes live in
+     assets/css/number-sort.css). A label of four characters ("-100") would
+     touch its neighbour, so it is written a little smaller. */
   function lineSvg(spec) {
-    var W = 320;
-    var H = 96;
+    var W = 420;
+    var H = 104;
     var x0 = 24;
     var x1 = W - 24;
     var y = 60;
@@ -324,16 +328,18 @@
     var x = function (v) { return x0 + (v - spec.from) / span * (x1 - x0); };
     var parts = ['<line x1="' + x0 + '" y1="' + y + '" x2="' + x1 + '" y2="' + y + '" class="ns-axis"/>'];
     for (var v = spec.from; v <= spec.to + 1e-9; v += spec.step) {
-      parts.push('<line x1="' + x(v) + '" y1="' + (y - 6) + '" x2="' + x(v) + '" y2="' + (y + 6) + '" class="ns-tick"/>');
+      parts.push('<line x1="' + x(v) + '" y1="' + (y - 8) + '" x2="' + x(v) + '" y2="' + (y + 8) + '" class="ns-tick"/>');
       /* spec.signed: numbers below zero are drawn in red (the sign is
          still written, so colour is not the only cue). */
       var neg = spec.signed && v < 0 ? ' ns-neg' : '';
-      parts.push('<text x="' + x(v) + '" y="' + (y + 24) + '" class="ns-tick-label' + neg + '" text-anchor="middle">' + fmtPlain(v, spec.dec) + '</text>');
+      var label = fmtPlain(v, spec.dec);
+      var long = label.length > 3 ? ' ns-long' : '';
+      parts.push('<text x="' + x(v) + '" y="' + (y + 30) + '" class="ns-tick-label' + neg + long + '" text-anchor="middle">' + label + '</text>');
     }
     (spec.marks || []).forEach(function (m) {
       var negMark = spec.signed && m < 0 ? ' ns-neg' : '';
-      parts.push('<circle cx="' + x(m) + '" cy="' + y + '" r="6" class="ns-mark' + negMark + '"/>');
-      parts.push('<text x="' + x(m) + '" y="' + (y - 14) + '" class="ns-mark-label' + negMark + '" text-anchor="middle">' + fmtPlain(m, spec.dec) + '</text>');
+      parts.push('<circle cx="' + x(m) + '" cy="' + y + '" r="9" class="ns-mark' + negMark + '"/>');
+      parts.push('<text x="' + x(m) + '" y="' + (y - 16) + '" class="ns-mark-label' + negMark + '" text-anchor="middle">' + fmtPlain(m, spec.dec) + '</text>');
     });
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="ns-line" aria-hidden="true">' + parts.join('') + '</svg>';
   }

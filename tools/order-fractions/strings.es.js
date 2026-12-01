@@ -46,7 +46,7 @@
       pizza: 'Pizza: 1/3 de pizza es menos que 1/2 de pizza.',
       cake: 'Tarta: 3/4 de tarta es más que 1/2 de tarta.',
       hour: 'Tiempo: 1/4 de hora son 15 minutos; 1/2 hora son 30 minutos.',
-      bottle: 'Botellas: 5/6 de botella es más que 1/2 botella.'
+      chocolate: 'Chocolate: 1/4 de barra es menos que 1/2 de barra.'
     }
   }, 'es');
 })();

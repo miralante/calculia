@@ -44,6 +44,6 @@ var DATA = {
     { emoji: '🍕', caption: 'real.pizza', visual: { kind: 'pies', fractions: [[1, 3], [1, 2]], labels: ['1/3', '1/2'] } },
     { emoji: '🎂', caption: 'real.cake', visual: { kind: 'pies', fractions: [[1, 2], [3, 4]], labels: ['1/2', '3/4'] } },
     { emoji: '⏱️', caption: 'real.hour', visual: { kind: 'pies', fractions: [[1, 4], [1, 2]], labels: ['1/4', '1/2'] } },
-    { emoji: '🍾', caption: 'real.bottle', visual: { kind: 'pies', fractions: [[1, 2], [5, 6]], labels: ['1/2', '5/6'] } }
+    { emoji: '🍫', caption: 'real.chocolate', visual: { kind: 'pies', fractions: [[1, 4], [1, 2]], labels: ['1/4', '1/2'] } }
   ]
 };

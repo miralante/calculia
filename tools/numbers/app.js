@@ -306,8 +306,12 @@
       return;
     }
     var correct = round.question.options.filter(function (o) { return o.correct; })[0];
+    /* A question that brings its answer written out uses it (the comparison
+       writes the whole inequality, "4 < 9"); the others only have the
+       option, so its text is the answer. */
+    var answer = round.question.answerText || plainText(correct.html);
     var text = (isCorrect ? App.i18n.t('explicacionCorrecta') : App.i18n.t('explicacionIncorrectaA')) +
-      plainText(correct.html) + '.';
+      answer + '.';
     explanationEl.textContent = text;
     explanationWrap.classList.remove('hidden');
   }
@@ -397,10 +401,21 @@
   /* "← Volver" goes to the group the sub-activity was opened from: comparar is listed
      under "Ordenar números" (tools/order-numbers/data.js), the others under "Números"
      (tools/numbers-group/data.js), which is the static href of the page. */
-  var SUB_GROUP_HUB = { comparar: '../order-numbers/' };
-  if (initialSub && SUB_GROUP_HUB[initialSub]) {
+  var SUB_GROUP_HUB = { comparar: '../order-numbers/', unidades: '../numbers-group/' };
+  if (initialSub) {
+    var hub = SUB_GROUP_HUB[initialSub] || '../numbers-group/';
     var groupBack = document.querySelector('.back-link');
-    if (groupBack) groupBack.setAttribute('href', SUB_GROUP_HUB[initialSub]);
+    if (groupBack) groupBack.setAttribute('href', hub);
+    /* The shared header drew its "← Menú" button before this script ran, and the
+       button copied the href the back link had at that moment: it is pointed at
+       the same group here, or the reader would be taken to the default one. */
+    var chromeMenu = document.querySelector('.suite-chrome-menu');
+    if (chromeMenu && chromeMenu.tagName === 'A') chromeMenu.setAttribute('href', hub + 'index.html');
+    /* And the step back does not hold the button: it leaves the tool for the
+       group it was opened from. This tool's own menu mixes activities of two
+       groups (comparar is listed under "Ordenar números", not under "Números")
+       and it is not an entry of the catalogue. */
+    App.backStep = function () { return false; };
   }
   if (initialSub && DATA.activities[initialSub]) openActivity(initialSub);
 

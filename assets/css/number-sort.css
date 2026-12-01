@@ -44,7 +44,7 @@
   line-height: 1.2;
 }
 
-.btn-actividad:disabled {
+.btn-activity:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
@@ -119,16 +119,30 @@
   background: var(--color-texto-suave);
 }
 
+/* The number line needs the whole width of the card. The drawing box of the
+   flow (.ops-visual) is centred, so it shrinks to its content: an SVG with
+   width:100% inside it falls back to the default size of an SVG (300px) and
+   the numbers stay small. The box is widened only when the drawing IS a
+   number line, so the other drawings keep their own measure. */
+.ops-visual:has(.ns-line) { width: 100%; }
+
+/* The number line and its numbers are big on purpose: they are the thing the
+   person has to read (where the numbers sit, which one is marked). The drawing
+   is 420 units wide and the labels are written at 20 units, so at the size
+   the screen gives them they are read without effort. */
 .ns-line {
   width: 100%;
-  max-width: 320px;
+  max-width: 460px;
   height: auto;
 }
 .ns-axis { stroke: var(--color-texto-suave); stroke-width: 3; stroke-linecap: round; }
 .ns-tick { stroke: var(--color-texto-suave); stroke-width: 2; }
-.ns-tick-label { fill: var(--color-texto-suave); font-size: 13px; font-weight: 600; }
+.ns-tick-label { fill: var(--color-texto-suave); font-size: 20px; font-weight: 600; }
+/* A label of four characters ("-100") is written smaller so it does not
+   touch its neighbour. */
+.ns-tick-label.ns-long { font-size: 15px; }
 .ns-mark { fill: var(--mod-razonamiento); stroke: var(--color-superficie); stroke-width: 2; }
-.ns-mark-label { fill: var(--mod-razonamiento); font-size: 15px; font-weight: 800; }
+.ns-mark-label { fill: var(--mod-razonamiento); font-size: 22px; font-weight: 800; }
 /* Negative numbers on a signed number line (spec.signed). Red, but a
    deep one in light mode and a lighter one in dark mode, so the text
    keeps its contrast on both. The minus sign stays on the number. */

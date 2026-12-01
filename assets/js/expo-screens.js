@@ -20,8 +20,17 @@
        array of blocks with the same shape (one idea per slide). */
     var expoIndex = 0;
 
+    /* The exposition and the real-life blocks are trees (title, intro,
+       bullets, note), not plain strings. App.i18n.t() flattens a tree to
+       "[object Object]", so the block comes out empty; they are read with
+       App.i18n.data(), which returns the tree as it is. */
+    function blockOf(prefix, id) {
+      var block = App.i18n.data(prefix + '.' + id);
+      return block && typeof block === 'object' ? block : null;
+    }
+
     function expoSlidesOf(id) {
-      var block = App.i18n.t('expo.' + id);
+      var block = blockOf('expo', id);
       if (!block) return null;
       return block.slides || [block];
     }
@@ -61,7 +70,7 @@
     }
 
     function paintReal(id) {
-      var block = App.i18n.t('real.' + id);
+      var block = blockOf('real', id);
       if (!block) { show(screenMenu); return; }
       $('#realTitleEl').textContent = block.title || '';
       var listEl = $('#realListEl');
