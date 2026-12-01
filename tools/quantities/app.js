@@ -599,7 +599,7 @@
     DATA.practices.forEach(function (p) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-actividad';
+      btn.className = 'btn-activity';
       btn.innerHTML =
         '<span class="picto" aria-hidden="true">' + p.icon + '</span>' +
         '<span>' + t(p.id + 'Name') + '</span>' +
