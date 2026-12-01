@@ -60,7 +60,7 @@
         offlineBack: 'Volver a la portada'
       },
       feedback: {
-        success: ['¡Muy bien!', '¡Genial!', '¡Lo has conseguido!', '¡Estupendo!', '¡Sigue así!'],
+        success: '¡Muy bien!',
         encourage: 'Casi. ¡Inténtalo otra vez!'
       },
       /* Screen texts shared by the activities. An activity overrides any of them in its own `ui`. */
@@ -126,7 +126,7 @@
         offlineBack: 'Back to the home page'
       },
       feedback: {
-        success: ['Well done!', 'Great!', 'You got it!', 'Fantastic!', 'Keep it up!'],
+        success: 'Well done!',
         encourage: 'Almost. Try again!'
       },
       /* Screen texts shared by the activities. An activity overrides any of them in its own `ui`. */
