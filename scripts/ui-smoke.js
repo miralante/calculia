@@ -1010,7 +1010,7 @@ async function exerciseSimpleStart(page, baseUrl, route) {
       /* Historias coloca una viñeta cada vez y sigue con la siguiente,
          así que acertar una no termina la pregunta. */
       if (classes.includes(SIMPLE_STARTS[path].accepted)) { accepted += 1; continue; }
-      const ack = page.locator('#explanationWrap .btn-entendido');
+      const ack = page.locator('#explanationWrap .btn-got-it');
       if (await ack.count() && await ack.first().isVisible().catch(() => false)) {
         await ack.first().click({ force: true });
       }
@@ -1730,7 +1730,7 @@ async function exerciseRoutimeSafeChat(page) {
           'Un fallo debe mostrar una pista socrática');
         assert.equal(await page.locator('#chatOpciones .btn-opcion:visible').count(), 0,
           'Mientras se ve la pista, las respuestas deben quedar ocultas');
-        await hintZone.locator('.btn-entendido').click({ timeout: 3000 });
+        await hintZone.locator('.btn-got-it').click({ timeout: 3000 });
         await hintZone.waitFor({ state: 'hidden', timeout: NAV_TIMEOUT });
         assert.equal(await safeButton.isEnabled(), true,
           '«Entendido» debe volver a mostrar y reactivar la respuesta segura');
@@ -1942,7 +1942,7 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
       return 1;
     }
     let label = '';
-    if (await safeClick('.btn-entendido')) label = 'ack';
+    if (await safeClick('.btn-got-it')) label = 'ack';
     else if (await safeClick('#btnPlay, #btnContinuarIntro')) label = 'start';
     else if (await safeClick(NEXTS)) label = 'next';
     else if (await page.locator(PAY).first().isVisible().catch(() => false)) {

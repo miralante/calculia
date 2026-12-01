@@ -475,7 +475,7 @@
     block.className = 'solution-text';
     /* The message already in the zone (the encouragement) is moved into the
        block: the zone is a flex row, so both lines live in one block. */
-    while (zone.firstChild && !zone.firstChild.classList.contains('btn-entendido')) {
+    while (zone.firstChild && !zone.firstChild.classList.contains('btn-got-it')) {
       block.appendChild(zone.firstChild);
     }
     block.appendChild(document.createElement('br'));
