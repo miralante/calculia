@@ -419,7 +419,7 @@
     pending.forEach(function (b) {
       b.disabled = true;
       b.setAttribute('aria-disabled', 'true');
-      b.classList.add('bloqueada');
+      b.classList.add('blocked');
       b.addEventListener('click', blockEvent, true);
       b.addEventListener('keydown', blockEvent, true);
     });
@@ -431,11 +431,11 @@
       return b && !b.classList.contains('hidden');
     });
     hiddenItems.forEach(function (b) { b.classList.add('hidden'); });
-    var button = zone.querySelector('.btn-entendido');
+    var button = zone.querySelector('.btn-got-it');
     if (!button) {
       button = document.createElement('button');
       button.type = 'button';
-      button.className = 'btn btn-entendido';
+      button.className = 'btn btn-got-it';
       zone.appendChild(button);
     }
     button.textContent = understoodLabel();
@@ -447,7 +447,7 @@
         b.removeEventListener('keydown', blockEvent, true);
         b.disabled = false;
         b.removeAttribute('aria-disabled');
-        b.classList.remove('bloqueada');
+        b.classList.remove('blocked');
       });
       hiddenItems.forEach(function (b) { b.classList.remove('hidden'); });
     }
