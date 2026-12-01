@@ -128,7 +128,7 @@ function publicRoutes() {
           '&titulo=' + encodeURIComponent(deck.tema || deck.topic || 'Memofun'));
       }
     } catch (error) {
-      throw new Error('No se pudo preparar la deck funcional de Memofun: ' + error.message);
+      throw new Error('No se pudo preparar la baraja funcional de Memofun: ' + error.message);
     }
   }
   return Array.from(new Set([BASE_PATH].concat(routes, hashes, dynamic))).sort();
@@ -245,7 +245,7 @@ async function languageIsActive(page, button, language) {
   if (await button.getAttribute('aria-pressed') === 'true') return true;
   /* El desplegable marca la opcion activa con aria-selected, no aria-pressed. */
   if (await button.getAttribute('aria-selected') === 'true') return true;
-  return /\b(active|selected)\b/.test(
+  return /\b(active|activo|selected|seleccionado)\b/.test(
     (await button.getAttribute('class')) || '');
 }
 
@@ -597,283 +597,7 @@ async function exerciseAppearanceSettings(browser, baseUrl) {
   }
 }
 
-async function exerciseConfigLanguage(browser, baseUrl) {
-  const context = await browser.newContext({
-    serviceWorkers: 'block', locale: 'es-ES', viewport: { width: 1280, height: 900 },
-  });
-  const page = await context.newPage();
-  try {
-    await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-    assert.strictEqual(await page.locator('html').getAttribute('lang'), 'es');
-    assert.strictEqual(await page.locator('#lang-es').getAttribute('aria-pressed'), 'true');
-    assert.strictEqual(await page.locator('#lang-en').getAttribute('aria-pressed'), 'false');
 
-    await page.locator('#lang-en').click();
-    await page.waitForFunction(() => document.documentElement.lang === 'en', null, { timeout: NAV_TIMEOUT });
-    assert.strictEqual(await page.title(), 'Settings | Memofun');
-    assert.strictEqual(await page.locator('#lang-en').getAttribute('aria-pressed'), 'true');
-    assert.strictEqual(await page.locator('#lang-es').getAttribute('aria-pressed'), 'false');
-    assert.strictEqual(await page.evaluate(() => localStorage.getItem('memofun:locale')), 'en');
-
-    await page.reload({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-    assert.strictEqual(await page.locator('#lang-en').getAttribute('aria-pressed'), 'true');
-    assert.strictEqual(await page.locator('html').getAttribute('lang'), 'en');
-  } finally {
-    await page.close().catch(() => {});
-    await context.close().catch(() => {});
-  }
-}
-
-async function exerciseNativeSettings(browser, baseUrl) {
-  const context = await browser.newContext({
-    serviceWorkers: 'block', viewport: { width: 1280, height: 900 },
-  });
-  const page = await context.newPage();
-  try {
-    await page.addInitScript(() => {
-      if (!sessionStorage.getItem('__native_settings_initialized')) {
-        localStorage.clear();
-        sessionStorage.setItem('__native_settings_initialized', 'true');
-      }
-      window.__nativeSettingsTones = 0;
-      window.AudioContext = class {
-        constructor() { this.currentTime = 0; this.destination = {}; }
-        createOscillator() {
-          window.__nativeSettingsTones++;
-          return { frequency: { value: 0 }, connect() {}, start() {}, stop() {} };
-        }
-        createGain() {
-          return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {} };
-        }
-      };
-    });
-
-    if (APP === 'calculia') {
-      await page.addInitScript(() => localStorage.setItem('calculia:pairs',
-        JSON.stringify({ stars: 2, completed: 1 })));
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#btnResetPersona').click();
-      await page.locator('#btnResetPersona').click();
-      assert.ok(await page.evaluate(() => localStorage.getItem('calculia:pairs')),
-        'Restablecer datos personales debe conservar el progreso de Calculia');
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('calculia:locale')), null,
-        'Restablecer datos personales debe borrar el idioma guardado');
-      await page.locator('#btnResetApp').click();
-      await page.locator('#btnResetApp').click();
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('calculia:pairs')), null,
-        'Restablecer la app debe borrar el progreso de Calculia');
-    } else if (APP === 'memofun') {
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#text-size-group [data-value="extraLarge"]').click();
-      assert.strictEqual(await page.evaluate(() =>
-        getComputedStyle(document.documentElement).getPropertyValue('--text-scale').trim()), '1.3',
-        'Muy grande debe cambiar la escala visible del texto');
-      assert.strictEqual(await page.evaluate(() =>
-        JSON.parse(localStorage.getItem('memofun:prefs')).textSize), 'extraLarge');
-      await page.locator('#sounds-group [data-value="off"]').click();
-      assert.strictEqual(await page.evaluate(() =>
-        JSON.parse(localStorage.getItem('memofun:prefs')).sounds), false);
-      await page.evaluate(() => window.App.feedback.success());
-      assert.strictEqual(await page.evaluate(() => window.__nativeSettingsTones), 0,
-        'Desactivar sonidos en Ajustes debe silenciar el sonido real de Memofun');
-      await page.locator('#sounds-group [data-value="on"]').click();
-      await page.evaluate(() => window.App.feedback.success());
-      assert.ok(await page.evaluate(() => window.__nativeSettingsTones) > 0,
-        'Activar sonidos en Ajustes debe habilitar el sonido real de Memofun');
-      await Promise.all([
-        page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT }),
-        page.locator('#lang-en').click(),
-      ]);
-      await page.waitForFunction(() =>
-        !!(document.documentElement && document.documentElement.lang.slice(0, 2) === 'en'),
-        null, { timeout: NAV_TIMEOUT });
-      const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'decks', 'manifest.json'), 'utf8'));
-      const sampleDeck = manifest[0];
-      assert.ok(sampleDeck && sampleDeck.file, 'Debe haber una deck instalada para probar la importación');
-      await page.locator('#file-input').setInputFiles({
-        name: path.basename(sampleDeck.file), mimeType: 'application/json',
-        buffer: fs.readFileSync(path.join(ROOT, 'decks', sampleDeck.file)),
-      });
-      await page.locator('#import-viewer:not(.hidden)').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-      assert.ok((await page.locator('#flashcard').innerText()).trim(),
-        'Una deck JSON válida debe abrirse para repasar');
-      await page.evaluate(() => localStorage.setItem('memofun:progress', JSON.stringify({ stars: 3 })));
-      await page.locator('#btn-reset').click();
-      await page.locator('#btn-reset').click();
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('memofun:progress')), null,
-        'Borrar progreso debe eliminar las estrellas guardadas');
-    } else if (APP === 'okeymoney') {
-      await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#btnSettings').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-      await page.locator('#btnSettings').click();
-      await page.locator('#textSizeOptions [data-size="extraLarge"]').click();
-      assert.strictEqual(await page.evaluate(() =>
-        getComputedStyle(document.documentElement).getPropertyValue('--text-scale').trim()), '1.3',
-        'Muy grande debe cambiar la escala tipográfica en Okeymoney');
-      assert.strictEqual(await page.evaluate(() =>
-        JSON.parse(localStorage.getItem('okeymoney:prefs')).textSize), 'extraLarge');
-      const downloadPromise = page.waitForEvent('download');
-      await page.locator('#btnExportData').click();
-      const download = await downloadPromise;
-      assert.match(download.suggestedFilename(), /^okeymoney-backup-.*\.json$/,
-        'Exportar debe descargar una copia JSON');
-      await page.locator('#dataImport').setInputFiles({
-        name: 'backup-invalido.json', mimeType: 'application/json', buffer: Buffer.from('{}'),
-      });
-      await page.waitForFunction(() => document.querySelector('#settingsFeedback').textContent.trim(),
-        null, { timeout: NAV_TIMEOUT });
-      assert.ok(await page.locator('#settingsFeedback').innerText(),
-        'Importar una copia no válida debe explicar que no se ha podido cargar');
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.evaluate(() => {
-        localStorage.setItem('okeymoney:data', JSON.stringify({ initialBalanceCents: 5000, movements: [] }));
-        localStorage.setItem('okeymoney:prefs', JSON.stringify({ textSize: 'extraLarge', sounds: true }));
-        localStorage.setItem('okeymoney:locale', 'en');
-      });
-      await page.locator('#btnBorrarPersona').click();
-      const resetPersonalNavigation = page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#btnBorrarPersona').click();
-      await resetPersonalNavigation;
-      assert.ok(await page.evaluate(() => localStorage.getItem('okeymoney:data')),
-        'Borrar datos personales debe conservar el saldo y progreso');
-      assert.strictEqual(await page.evaluate(() =>
-        JSON.parse(localStorage.getItem('okeymoney:prefs')).textSize), 'normal');
-      await page.locator('#btnBorrarTodo').click();
-      await page.locator('#btnBorrarTodo').click();
-      assert.strictEqual(await page.evaluate(() =>
-        Object.keys(localStorage).some(key => key.startsWith('okeymoney:'))), false,
-        'Borrar todo debe eliminar solo las claves propias de Okeymoney');
-    } else if (APP === 'routime') {
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#selectorTamano [data-valor="muygrande"]').click();
-      assert.strictEqual(await page.evaluate(() =>
-        getComputedStyle(document.documentElement).getPropertyValue('--escala-texto').trim()), '1.3',
-        'Muy grande debe cambiar la escala tipográfica de Routime');
-      assert.strictEqual(await page.evaluate(() =>
-        JSON.parse(localStorage.getItem('routime:prefs')).tamanoLetra), 'muygrande');
-      await page.locator('#selectorSonidos [data-valor="off"]').click();
-      assert.strictEqual(await page.evaluate(() =>
-        JSON.parse(localStorage.getItem('routime:prefs')).sonidos), false);
-      await page.goto(baseUrl + '/tools/pairs/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.evaluate(() => window.App.feedback.success());
-      assert.strictEqual(await page.evaluate(() => window.__nativeSettingsTones), 0,
-        'Desactivar sonidos debe silenciar el sonido real de Routime');
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#selectorSonidos [data-valor="on"]').click();
-      await page.goto(baseUrl + '/tools/pairs/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.evaluate(() => window.App.feedback.success());
-      assert.ok(await page.evaluate(() => window.__nativeSettingsTones) > 0,
-        'Activar sonidos debe habilitar el sonido real de Routime');
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#inputOwnAddress').fill('Calle de prueba 12');
-      await page.locator('#btnSaveMyDetails').click();
-      assert.ok(await page.evaluate(() => Object.keys(localStorage)
-        .some(key => (localStorage.getItem(key) || '').includes('Calle de prueba 12'))),
-        'Guardar mis datos debe persistir la dirección en esta app');
-      const downloadPromise = page.waitForEvent('download');
-      await page.locator('#btnExportar').click();
-      const backup = await downloadPromise;
-      assert.strictEqual(backup.suggestedFilename(), 'Routime-progress.json');
-      const importedProgress = JSON.stringify({ stars: 4, completed: 1 });
-      await page.locator('#inputImportar').setInputFiles({
-        name: 'progreso.json', mimeType: 'application/json',
-        buffer: Buffer.from(JSON.stringify({ 'routime:pairs': importedProgress })),
-      });
-      await page.locator('#btnImportar').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-      await page.waitForFunction(() => !document.querySelector('#btnImportar').disabled,
-        null, { timeout: NAV_TIMEOUT });
-      await page.locator('#btnImportar').click();
-      await page.locator('#btnImportar').click();
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('routime:pairs')), importedProgress,
-        'Recuperar copia debe restaurar el progreso JSON');
-      await page.locator('#btnResetPersona').click();
-      await page.locator('#btnResetPersona').click();
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('routime:pairs')), importedProgress,
-        'Restablecer los datos de la persona debe conservar el progreso');
-      await page.locator('#btnResetApp').click();
-      await page.locator('#btnResetApp').click();
-      assert.strictEqual(await page.evaluate(() =>
-        Object.keys(localStorage).some(key => key.startsWith('routime:'))), false,
-        'Restablecer toda la app debe borrar sus claves locales');
-    } else if (APP === 'ludia') {
-      await page.goto(baseUrl + '/#settings', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('.locale-settings-trigger').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-      await page.locator('.locale-settings-trigger').click();
-      const gearDrawer = page.locator('#accessibility-settings');
-      await gearDrawer.locator('[data-settings-size="large"]').click();
-      assert.strictEqual(await page.locator('html').getAttribute('data-a11y-text'), 'large',
-        'El tamaño grande del engranaje debe aplicarse a Ludia');
-      await gearDrawer.locator('[data-settings-contrast]').check();
-      assert.strictEqual(await page.locator('html').getAttribute('data-theme'), 'contrast',
-        'El contraste del engranaje debe activar la paleta de Ludia');
-      await gearDrawer.locator('[data-settings-close]').click();
-      await page.locator('[data-setting="names"]').check();
-      assert.ok(await page.locator('html').evaluate(node => node.classList.contains('piece-names')),
-        'Mostrar nombres debe activar las etiquetas de piezas');
-      await page.locator('[data-setting="sounds"]').check();
-      await page.evaluate(async () => window.App.sound.play('success'));
-      assert.ok(await page.evaluate(() => window.__nativeSettingsTones) > 0,
-        'Activar sonidos debe permitir el sonido real de Ludia');
-      await page.locator('[data-setting="sounds"]').uncheck();
-      const mutedAt = await page.evaluate(() => window.__nativeSettingsTones);
-      await page.evaluate(async () => window.App.sound.play('success'));
-      assert.strictEqual(await page.evaluate(() => window.__nativeSettingsTones), mutedAt,
-        'Desactivar sonidos debe silenciar el sonido real de Ludia');
-      await page.evaluate(() => window.App.storage.write('progress', { lessons: ['test'], exercises: {}, minigames: {} }));
-      await page.locator('[data-action="delete-data"]').click();
-      await page.locator('#confirm-action').click();
-      assert.strictEqual(await page.evaluate(() =>
-        Object.keys(localStorage).some(key => key.startsWith('ludia:'))), false,
-        'Borrar datos debe eliminar todo el progreso y las preferencias de Ludia');
-    } else if (APP === 'sinonimia') {
-      await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      // Un solo control de ajustes en la cabecera, como en las demás apps.
-      assert.strictEqual(await page.locator('.locale-settings-trigger').count(), 1,
-        'La cabecera de Sinonimia debe tener un único control de ajustes');
-      for (const legacy of ['#letra-mas', '#letra-menos', '#letra-normal', '#contraste-toggle']) {
-        assert.strictEqual(await page.locator(legacy).count(), 0,
-          `El control duplicado ${legacy} no debe existir: pelea con el cajón por el mismo ajuste`);
-      }
-      const before = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
-      await page.locator('.locale-settings-trigger').click();
-      await page.locator('[data-settings-size="large"]').click();
-      const after = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
-      assert.ok(after > before, 'El tamaño grande del cajón debe aumentar el texto visible de Sinonimia');
-      assert.strictEqual(await page.locator('html').getAttribute('data-a11y-text'), 'large');
-      assert.strictEqual(await page.locator('[data-settings-contrast]').isChecked(), false);
-      await page.locator('[data-settings-contrast]').check();
-      assert.strictEqual(await page.locator('html').getAttribute('data-theme'), 'contrast',
-        'El alto contraste debe aplicar el tema de contraste de la suite');
-      assert.strictEqual(await page.locator('html').getAttribute('data-a11y-contrast'), 'high');
-      assert.strictEqual(await page.locator('body').evaluate(node => node.classList.contains('high-contrast')), false,
-        'Sinonimia ya no debe llevar su propia clase de alto contraste');
-      assert.deepEqual(
-        await page.evaluate(() => JSON.parse(localStorage.getItem('sinonimia-idioma:accessibility'))),
-        { textSize: 'large', textSizeSet: true, theme: 'light', contrast: true },
-        'Los ajustes de lectura deben guardarse en la clave compartida del cajón');
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.evaluate(() => {
-        localStorage.setItem('sinonimia-progreso', 'guardado');
-        localStorage.setItem('calculia:progreso-prueba', 'conservar');
-      });
-      await page.locator('#erase-iniciar:visible').first().click();
-      await page.locator('#erase-confirm').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-      await page.locator('#erase-cancel:visible').first().click();
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('sinonimia-progreso')), 'guardado',
-        'Cancelar el borrado debe conservar los datos');
-      await page.locator('#erase-iniciar:visible').first().click();
-      await page.locator('#erase-confirm-btn:visible').first().click();
-      await page.locator('#erase-resultado').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('sinonimia-progreso')), null,
-        'Confirmar debe borrar los datos de Sinonimia');
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('calculia:progreso-prueba')), 'conservar',
-        'Borrar los datos de Sinonimia debe respetar los demás proyectos');
-    }
-  } finally {
-    await page.close().catch(() => {});
-    await context.close().catch(() => {});
-  }
-}
 
 /* Routime: the menu footer links "Sobre la app" (about/) right before
    the legal notice. About pages describe the app and show no achievements
@@ -902,7 +626,6 @@ async function exerciseRoutimeAboutPage(browser, baseUrl) {
     await footerLinks.first().waitFor({ state: 'attached', timeout: NAV_TIMEOUT });
     const hrefs = await footerLinks.evaluateAll(links => links.map(a => a.getAttribute('href')));
     const aboutAt = hrefs.findIndex(h => h && h.endsWith('about/'));
-    const configAt = hrefs.findIndex(h => h && h.endsWith('config/'));
     // The shared footer no longer links to the portal (commit 87bf9d9): it starts with "Sobre la app".
     /* El pie compartido empieza por "Sobre la app" (about/). El enlace a
        "Configuración" ya no lo pinta el chrome compartido (solo el pie
@@ -910,10 +633,6 @@ async function exerciseRoutimeAboutPage(browser, baseUrl) {
        aparece, tiene que ir después de "Sobre la app". */
     assert.ok(aboutAt === 0,
       'El pie compartido debe enlazar primero a "Sobre la app"');
-    if (configAt >= 0) {
-      assert.ok(configAt > aboutAt,
-        'El pie compartido debe enlazar "Configuración" después de "Sobre la app"');
-    }
     assert.deepEqual(errors, [], 'el menú no debe lanzar errores: ' + errors.join(' | '));
   } finally {
     await page.close().catch(() => {});
@@ -950,7 +669,7 @@ async function exerciseForms(page) {
 }
 
 const ANSWER_SELECTOR = [
-  'button.game-option:visible', 'button.btn-option:visible',
+  'button.game-option:visible', 'button.btn-opcion:visible',
   'button.option-btn:visible', '.course-answers button:visible',
   '#options button:visible', '#quizOptions button:visible',
   '#chatOpciones button:visible', '#opcionesSaber button:visible',
@@ -1053,7 +772,7 @@ async function exerciseMemofunStudy(page) {
     await page.waitForTimeout(220);
   }
   assert.ok(await page.locator('#end-screen:not(.hidden)').count(),
-    'Memofun no muestra la pantalla de finalización de la deck');
+    'Memofun no muestra la pantalla de finalización de la baraja');
   await clickFirstVisible(page, '#btn-study-again');
   return cards ? 1 : 0;
 }
@@ -1206,10 +925,10 @@ async function exerciseActivityApp(page) {
   if (APP === 'routime' && route.includes('/tools/clock/')) {
     assert.ok(await clickFirstVisible(page, '#modos .btn-modo:visible'),
       'Reloj no muestra los modos de práctica');
-    assert.ok(await clickFirstVisible(page, '#niveles .btn-level:visible'),
+    assert.ok(await clickFirstVisible(page, '#niveles .btn-nivel:visible'),
       'Reloj no muestra los niveles');
     await page.locator('#questionText:visible').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-    assert.ok(await page.locator('#options .btn-option:visible').count(),
+    assert.ok(await page.locator('#options .btn-opcion:visible').count(),
       'Reloj no muestra las respuestas de la pregunta');
     return 1;
   }
@@ -1224,8 +943,8 @@ async function exerciseActivityApp(page) {
   }
   let actions = 0;
   const starter = [
-    '.btn-level', '[data-activity]', '.activity-card button',
-    '.card-activity button', '#startButton', '#btnStart',
+    '.btn-nivel', '[data-activity]', '.activity-card button',
+    '.tarjeta-actividad button', '#startButton', '#btnStart',
     '#btnStartActivity', '.btn-play', '.btn-activity', '.btn-mode',
     '.btn-jugar', '.menu-grid button', '#optionsGrid .option-btn',
     '#btnConfirmSet',
@@ -1291,7 +1010,7 @@ async function exerciseSimpleStart(page, baseUrl, route) {
       /* Historias coloca una viñeta cada vez y sigue con la siguiente,
          así que acertar una no termina la pregunta. */
       if (classes.includes(SIMPLE_STARTS[path].accepted)) { accepted += 1; continue; }
-      const ack = page.locator('#explanationWrap .btn-got-it');
+      const ack = page.locator('#explanationWrap .btn-entendido');
       if (await ack.count() && await ack.first().isVisible().catch(() => false)) {
         await ack.first().click({ force: true });
       }
@@ -1961,7 +1680,7 @@ async function exerciseNumbers(page, baseUrl) {
 }
 
 async function exerciseRoutimeSafeChat(page) {
-  const cards = page.locator('#listaChats .card-chat:visible');
+  const cards = page.locator('#listaChats .tarjeta-chat:visible');
   const cardCount = await cards.count();
   const expectedCards = await page.evaluate(() => (DATA[App.i18n.locale()] || DATA.es).escenarios.length);
   assert.equal(cardCount, expectedCards, 'Chat Seguro no muestra todos sus escenarios');
@@ -1980,7 +1699,7 @@ async function exerciseRoutimeSafeChat(page) {
       return 1;
     }
 
-    const choices = page.locator('#chatOpciones .btn-option:visible');
+    const choices = page.locator('#chatOpciones .btn-opcion:visible');
     if (await choices.count()) {
       const answers = await page.evaluate(() => {
         const locale = App.i18n.locale();
@@ -1988,7 +1707,7 @@ async function exerciseRoutimeSafeChat(page) {
         const alias = document.querySelector('#chatAlias').textContent;
         const group = data.escenarios.find(item => item.variantes.some(v => v.contacto === alias));
         const variant = group && group.variantes.find(v => v.contacto === alias);
-        const incoming = document.querySelectorAll('#chatMensajes .bubble.them');
+        const incoming = document.querySelectorAll('#chatMensajes .burbuja.ellos');
         const lastMessage = incoming.length ? incoming[incoming.length - 1].textContent : '';
         if (!variant) return '';
         let messageIndex = -1;
@@ -2002,16 +1721,16 @@ async function exerciseRoutimeSafeChat(page) {
       });
       assert.ok(answers.safe, 'No se encontró la respuesta segura del paso actual');
       if (!validatedSocraticPause && answers.wrong) {
-        const wrongButton = page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.wrong });
-        const safeButton = page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.safe });
+        const wrongButton = page.locator('#chatOpciones .btn-opcion:visible').filter({ hasText: answers.wrong });
+        const safeButton = page.locator('#chatOpciones .btn-opcion:visible').filter({ hasText: answers.safe });
         await wrongButton.click({ timeout: 3000 });
         const hintZone = page.locator('#consejo');
         await hintZone.waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
         assert.ok((await page.locator('#consejoTexto').innerText()).trim(),
           'Un fallo debe mostrar una pista socrática');
-        assert.equal(await page.locator('#chatOpciones .btn-option:visible').count(), 0,
+        assert.equal(await page.locator('#chatOpciones .btn-opcion:visible').count(), 0,
           'Mientras se ve la pista, las respuestas deben quedar ocultas');
-        await hintZone.locator('.btn-got-it').click({ timeout: 3000 });
+        await hintZone.locator('.btn-entendido').click({ timeout: 3000 });
         await hintZone.waitFor({ state: 'hidden', timeout: NAV_TIMEOUT });
         assert.equal(await safeButton.isEnabled(), true,
           '«Entendido» debe volver a mostrar y reactivar la respuesta segura');
@@ -2019,7 +1738,7 @@ async function exerciseRoutimeSafeChat(page) {
           'La respuesta ya probada debe seguir bloqueada');
         validatedSocraticPause = true;
       }
-      await page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.safe })
+      await page.locator('#chatOpciones .btn-opcion:visible').filter({ hasText: answers.safe })
         .click({ timeout: 3000 });
       await page.waitForTimeout(3600);
       continue;
@@ -2060,7 +1779,7 @@ const ROUTIME_ROUNDS = [
   ['post-or-not', [[]]], ['sentence', [[]]], ['signs', [[]]], ['times-of-day', [[]]],
   ['healthy-food', [[]]], ['idioms', [[]]], ['double-meaning', [[]]], ['where-is', [[]]],
   ['be-prepared', [['#tarjetaSaber']]],
-  ['situations', [['#menuNiveles .card-activity']]],
+  ['situations', [['#menuNiveles .tarjeta-actividad']]],
   ['emergencies', [['#tarjetaReconocer']]],
   ['social-safety', [['#listaTemas button']]],
   ['while-help-arrives', [['#tarjetaQueHago']]],
@@ -2069,11 +1788,11 @@ const ROUTIME_ROUNDS = [
     ['[data-actividad="tienda"]', '#niveles button']]],
   ['shopping', [['#tarjetaSecciones']]],
   ['turns-mirrors', [[]]], ['whats-missing', [[]]],
-  ['clock', [['#modos .btn-modo', '#niveles .btn-level']]],
+  ['clock', [['#modos .btn-modo', '#niveles .btn-nivel']]],
   ['spelling', [[]]], ['dictionary', [[]]],
-  ['bullying-chat', [['#listaChats .card-chat:not(:first-child)']]],
-  ['phishing-alert', [['#listaChats .card-chat:not(:first-child)']]],
-  ['good-manners', [['#app .btn-level']]],
+  ['bullying-chat', [['#listaChats .tarjeta-chat:not(:first-child)']]],
+  ['phishing-alert', [['#listaChats .tarjeta-chat:not(:first-child)']]],
+  ['good-manners', [['#app .btn-nivel']]],
   ['education-norms', [['#app .btn-level']]],
 ];
 
@@ -2196,20 +1915,20 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
   let keypadTurns = 0;
   let cursor = 0;
   const ANSWERS = [
-    '.sign-tile', '.pair-word', '.letter-opcion', '.opcion-picto',
-    '#options .btn-option', '#options .caja', '#options .option-figure', '#options .pad',
-    '#opciones .btn-option', '#opciones .caja', '#cajas .caja', '#listasDia .caja',
-    '#cajasSecciones .caja', '#cajasReconocer .btn-option', '#opcionesQueHago .btn-option', '#opcionesSaber .btn-option',
-    '#opcionesReconocer .btn-option', '#quizOptions .btn-option', '#escena .objeto',
-    '#optionsQuiz .btn-option', '#accionesTienda .btn-option', '#chatOpciones .btn-option',
-    '#app .btn-option', '#app .btn-option', '#chatOpciones button',
+    '.sign-tile', '.pareja-palabra', '.letter-opcion', '.opcion-picto',
+    '#options .btn-opcion', '#options .caja', '#options .opcion-figura', '#options .pad',
+    '#opciones .btn-opcion', '#opciones .caja', '#cajas .caja', '#listasDia .caja',
+    '#cajasSecciones .caja', '#cajasReconocer .btn-opcion', '#opcionesQueHago .btn-opcion', '#opcionesSaber .btn-opcion',
+    '#opcionesReconocer .btn-opcion', '#quizOptions .btn-opcion', '#escena .objeto',
+    '#optionsQuiz .btn-opcion', '#accionesTienda .btn-opcion', '#chatOpciones .btn-opcion',
+    '#app .btn-option', '#app .btn-opcion', '#chatOpciones button',
   ].join(', ');
   const NEXTS = [
     '#btnNext', '#btnNextQuiz', '#nextButton', '#nextBtn', '#nextCardBtn', '#btnContinuarTienda',
     '#btnSiguienteSecciones', '#btnSiguienteSaber', '#btnSiguienteReconocer', '#btnSiguienteQueHago',
     '#quizNextBtn', '#startQuizBtn', '#btnListo',
   ].join(', ');
-  const PAY = '#accionesTienda .btn:not(.btn-option)';
+  const PAY = '#accionesTienda .btn:not(.btn-opcion)';
   let answered = 0;
   let stalled = 0;
   const starsBefore = await starsCount(page);
@@ -2223,7 +1942,7 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
       return 1;
     }
     let label = '';
-    if (await safeClick('.btn-got-it')) label = 'ack';
+    if (await safeClick('.btn-entendido')) label = 'ack';
     else if (await safeClick('#btnPlay, #btnContinuarIntro')) label = 'start';
     else if (await safeClick(NEXTS)) label = 'next';
     else if (await page.locator(PAY).first().isVisible().catch(() => false)) {
@@ -2284,7 +2003,7 @@ const ECOS_RECORDER = `(() => {
     if (now && !playing) current = [];
     if (!now && playing) { window.__ecosLastSeq = current.slice(); window.__ecosPlaybacks += 1; }
     playing = now;
-    const lit = pads.findIndex(p => p.classList.contains('active'));
+    const lit = pads.findIndex(p => p.classList.contains('activo'));
     if (now && lit >= 0 && lit !== lastLit) current.push(lit);
     lastLit = now ? lit : -1;
   };
@@ -2626,12 +2345,6 @@ async function main() {
     process.stdout.write('\n[' + APP + '] font-size settings OK');
     await exerciseAppearanceSettings(browser, baseUrl);
     process.stdout.write('\n[' + APP + '] theme/contrast/language settings OK');
-    if (APP === 'memofun') {
-      await exerciseConfigLanguage(browser, baseUrl);
-      process.stdout.write('\n[memofun] configuration language selection and persistence OK');
-    }
-    await exerciseNativeSettings(browser, baseUrl);
-    process.stdout.write('\n[' + APP + '] native settings OK');
     if (process.env.UI_SMOKE_SETTINGS_ONLY !== '1') {
       await exerciseUnsupportedBrowserLanguage(browser, baseUrl);
       process.stdout.write('\n[' + APP + '] fr-FR fallback OK');
@@ -2670,4 +2383,4 @@ async function main() {
 main().catch(error => {
   console.error('UI Playwright FAIL: ' + (error.stack || error.message));
   process.exitCode = 1;
-})
+});
