@@ -335,11 +335,9 @@
       button.classList.add('correct');
       var rightExplanation = viewOf(s).explanation;
       /* The praise comes from App.feedback.success (feedback.js), like in the
-         socratic branch: the phrase and the 👏 are the ones of the suite. The
-         explanation is added after it, never in place of it. */
-      App.feedback.success(feedback);
-      if (rightExplanation) feedback.appendChild(document.createTextNode(' ' + rightExplanation));
-      feedback.className = 'feedback success';
+         socratic branch: the phrase and the 👍 are the ones of the suite. The
+         explanation is written after it, on its own line, never in place of it. */
+      App.feedback.success(feedback, rightExplanation);
       /* A question scores once, at its last step, and only if no step was missed. */
       if (isLastStep(s)) {
         s.solved += 1;

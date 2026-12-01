@@ -23,7 +23,9 @@
 .act-card--task { border-color: var(--mod-razonamiento-suave); }
 .act-prompt { margin: 0; text-align: center; font-size: var(--texto-grande); }
 :where(#activity) .feedback { margin: 0; text-align: center; min-height: 1.4em; }
-:where(#activity) .feedback.success { color: var(--color-texto); font-weight: 700; }
+/* The message of a right try keeps the suite's green (.feedback.success, in
+   components.css): this sheet is loaded after it, so an override here would
+   win and the flow would show the praise in black, unlike every other page. */
 .feedback.error { color: var(--color-texto-suave); }
 /* «Paso 1 de 3» (.step-label) is in components.css. */
 

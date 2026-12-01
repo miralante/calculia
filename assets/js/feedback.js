@@ -70,17 +70,35 @@
   /**
    * Positive reinforcement in a feedback zone (element with aria-live).
    * @param {Element} [zona] - element to write the message into
+   * @param {string} [detail] - the explanation of the answer, when the activity gives one
    * @returns {string} the message used
    */
-  function success(zone) {
+  function success(zona, detail) {
     var msg = pickRandom('feedback.success');
-    if (zone) {
-      zone.textContent = '';
+    if (zona) {
+      zona.textContent = '';
       var span = document.createElement('span');
-      span.textContent = msg + ' 👍';
-      zone.appendChild(span);
-      zone.classList.remove('encourage');
-      zone.classList.add('success');
+      /* The praise and the explanation of the answer are two different things:
+         the praise is the greeting and the explanation is what to take from the
+         answer, so they are written on two lines and the explanation is the one
+         that stands out. Without an explanation the praise alone keeps the big
+         line, so a right answer is never a small line. */
+      var explanation = String(detail || '').trim();
+      if (explanation) {
+        var praise = document.createElement('span');
+        praise.className = 'feedback-praise';
+        praise.textContent = msg + ' 👍';
+        span.appendChild(praise);
+        var detailSpan = document.createElement('span');
+        detailSpan.className = 'feedback-detail';
+        detailSpan.textContent = explanation;
+        span.appendChild(detailSpan);
+      } else {
+        span.textContent = msg + ' 👍';
+      }
+      zona.appendChild(span);
+      zona.classList.remove('encourage');
+      zona.classList.add('success');
     }
     successSound();
     return msg;

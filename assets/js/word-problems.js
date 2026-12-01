@@ -190,10 +190,11 @@
 
       /* A wrong try: encouragement and the hint; the child may try again. */
       function wrongTry(lockables) {
-        App.feedback.encourage(feedbackEl);
-        feedbackEl.classList.remove('hidden');
         var zona = document.getElementById('ayudaProblema');
-        if (!zona) { feedbackEl.textContent += ' ' + t('hint'); return; }
+        /* Without the help zone the hint goes with the phrase, on its own line. */
+        App.feedback.encourage(feedbackEl, zona ? '' : t('hint'));
+        feedbackEl.classList.remove('hidden');
+        if (!zona) return;
         /* Pause until «Entendido»: the hint sits in its zone; the answers wait. */
         zona.textContent = t('hint');
         App.feedback.lockUntilAck(lockables, zona, null, feedbackEl);
@@ -207,11 +208,11 @@
           save();
           paintStars();
         }
-        /* The praise (and its 👏) comes from App.feedback.success; the
-           explanation is added after it, never in place of it. */
-        App.feedback.success(feedbackEl);
+        /* The praise (and its 👍) comes from App.feedback.success; the
+           explanation is written after it, on its own line, never in place of
+           it. */
+        App.feedback.success(feedbackEl, fill(t('explain'), { a: p.a, b: p.b, r: p.answer }));
         feedbackEl.classList.remove('hidden');
-        feedbackEl.appendChild(document.createTextNode(' ' + fill(t('explain'), { a: p.a, b: p.b, r: p.answer })));
         paintBar(current + 1);
         if (current === problems.length - 1) finish();
         else {

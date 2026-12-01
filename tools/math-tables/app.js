@@ -272,10 +272,9 @@
     if (value !== correct) {
       attempts += 1;
       if (button) button.disabled = true;
-      App.feedback.encourage(feedback);
-      feedback.textContent += ' ' + App.feedback.hintText(
+      App.feedback.encourage(feedback, App.feedback.hintText(
         fillKey(isAudio() ? 'hintAudio' : ('hint' + keySuffix()), itemValues(item)),
-        button ? button.textContent : String(value));
+        button ? button.textContent : String(value)));
       App.feedback.lockUntilAck([$('#divideInput'), $('#checkDivide')], feedback, null, feedback);
       return;
     }

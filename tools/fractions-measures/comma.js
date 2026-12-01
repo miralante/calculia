@@ -263,8 +263,7 @@
       host.countCorrect();
       save();
       paintStars();
-      App.feedback.success(feedbackEl);
-      feedbackEl.textContent += ' ' + comaT('correctFormat').replace('{n}', comaCase.correct);
+      App.feedback.success(feedbackEl, comaT('correctFormat').replace('{n}', comaCase.correct));
       comaWaiting = false;
       renderComaBoard();
       $('#comaCheck').classList.add('hidden');

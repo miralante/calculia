@@ -225,9 +225,8 @@
         host.roundCorrect();
         save();
         paintStars();
-        App.feedback.success(feedbackEl);
-        feedbackEl.textContent += " " +
-          App.i18n.t("lecturaInputCorrect").replace("{n}", current().question.correct);
+        App.feedback.success(feedbackEl,
+          App.i18n.t("lecturaInputCorrect").replace("{n}", current().question.correct));
         lecturaInput.disabled = true;
         lecturaCheck.classList.add("hidden");
         lecturaReveal.classList.add("hidden");
@@ -418,9 +417,8 @@
         host.roundCorrect();
         save();
         paintStars();
-        App.feedback.success(feedbackEl);
-        feedbackEl.textContent += " " +
-          App.i18n.t("escribirInputCorrect").replace("{n}", current().question.correct);
+        App.feedback.success(feedbackEl,
+          App.i18n.t("escribirInputCorrect").replace("{n}", current().question.correct));
         escribirInput.disabled = true;
         escribirCheck.classList.add("hidden");
         escribirReveal.classList.add("hidden");
