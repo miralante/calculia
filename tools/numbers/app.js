@@ -184,8 +184,25 @@
        (the sub-activity's own name from strings.<locale>.js), not the tool. */
     var heading = document.querySelector('[data-suite-activity] h1');
     if (heading) {
-      heading.setAttribute('data-i18n', 'activity.' + id + '.name');
-      heading.textContent = App.i18n.t('activity.' + id + '.name');
+      /* The picto goes in the heading next to the name. The name has its own
+         span with data-i18n, so the locale pass changes only the text and
+         keeps the picto. */
+      /* The page marks the h1 as data-i18n="title" (the tool name); this
+         heading now holds the activity, so the mark must go or the locale
+         pass would put the tool name back. */
+      heading.removeAttribute('data-i18n');
+      heading.innerHTML = '';
+      if (activity.picto) {
+        var pictoEl = document.createElement('span');
+        pictoEl.className = 'activity-picto';
+        pictoEl.setAttribute('aria-hidden', 'true');
+        pictoEl.textContent = activity.picto;
+        heading.appendChild(pictoEl);
+      }
+      var nameEl = document.createElement('span');
+      nameEl.setAttribute('data-i18n', 'activity.' + id + '.name');
+      nameEl.textContent = App.i18n.t('activity.' + id + '.name');
+      heading.appendChild(nameEl);
     }
     if (activity.hasExpoReal) {
       startExpoScreen(id);
