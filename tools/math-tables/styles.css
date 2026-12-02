@@ -79,7 +79,6 @@
 .mode-choice:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .mode-choice-name { font-size: 20px; font-weight: 700; }
 .mode-choice-text { font-size: 15px; color: var(--color-texto-suave); }
-.back-link { align-self: flex-start; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--mod-razonamiento); font: inherit; font-size: 18px; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .practice-channel { display: flex; flex-direction: column; gap: var(--espacio); align-items: stretch; min-width: 0; }
 .practice-channel-name { margin: 0; text-align: center; font-weight: 700; color: var(--mod-razonamiento); }
 .practice-channel-buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
