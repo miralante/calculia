@@ -32,7 +32,24 @@
         <div class="table-grid" id="tableGrid"></div>
       </section>
 
-      <!-- Learn the table -->
+      <!-- Entry of a table: see it, or practise it -->
+      <section id="screenEntry" class="stack hidden" aria-labelledby="entryTitle">
+        <h2 id="entryTitle"></h2>
+        <p class="instruction" data-i18n="entryInstruction">¿Qué quieres hacer?</p>
+        <div class="entry-choices">
+          <button type="button" class="btn entry-choice" id="entryView">
+            <span class="entry-choice-name" data-i18n="entryView">Ver la tabla</span>
+            <span class="entry-choice-text" data-i18n="entryViewText">Las 10 operaciones, una a una, con sus puntos de colores.</span>
+          </button>
+          <button type="button" class="btn entry-choice" id="entryPractice">
+            <span class="entry-choice-name" data-i18n="entryPractice">Practicar</span>
+            <span class="entry-choice-text" data-i18n="entryPracticeText">Responde escribiendo o escuchando. Tú eliges el orden.</span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-secondary" id="entryBack" data-i18n="backToTables">← Elegir otra tabla</button>
+      </section>
+
+      <!-- Learn the table: the list of operations and their dots -->
       <section id="screenLearn" class="stack hidden" aria-labelledby="learnTitle">
         <h2 id="learnTitle"></h2>
         <p id="learnInstruction" data-i18n="learnInstruction">Toca el signo ? de una operación para ver cómo se cuenta con puntos.</p>
@@ -50,8 +67,13 @@
             <button type="button" class="btn btn-secondary" id="demoBack" data-i18n="demoBack">← Volver a las tablas</button>
           </div>
         </div>
-        <!-- Two practice cards: written or audio. Each card holds its two orders
-             (in order, random). The module is chosen by data-channel and data-order (app.js). -->
+        <button type="button" class="btn btn-secondary" id="learnBack" data-i18n="backToEntry">← Volver a la tabla</button>
+      </section>
+
+      <!-- Practice modes: written or audio. Each card holds its two orders
+           (in order, random). The module is chosen by data-channel and data-order (app.js). -->
+      <section id="screenModes" class="stack hidden" aria-labelledby="modesTitle">
+        <h2 id="modesTitle"></h2>
         <div class="practice-modes" id="practiceModes">
           <section class="card practice-channel" role="group" aria-labelledby="channelWrittenName">
             <h3 class="practice-channel-name" id="channelWrittenName" data-i18n="channelWritten">Escrita</h3>
@@ -68,7 +90,7 @@
             </div>
           </section>
         </div>
-        <button type="button" class="btn btn-secondary" id="learnBack" data-i18n="backToTables">← Elegir otra tabla</button>
+        <button type="button" class="btn btn-secondary" id="modesBack" data-i18n="backToEntry">← Volver a la tabla</button>
       </section>
 
       <!-- Practice quiz -->

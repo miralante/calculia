@@ -185,7 +185,6 @@
   function showLearnList() {
     show($('#factList'));
     hide($('#learnDemo'));
-    show($('#practiceModes'));
     show($('#learnBack'));
     /* The instruction of the list ("tap the ?") belongs to the list, not to the demo. */
     show($('#learnInstruction'));
@@ -204,7 +203,6 @@
     $('#demoProgressFill').style.width = ((index + 1) / DATA.factsPerTable * 100) + '%';
     hide($('#factList'));
     show($('#learnDemo'));
-    hide($('#practiceModes'));
     hide($('#learnBack'));
     /* In the demo the instruction of the list is replaced by one of its own. */
     hide($('#learnInstruction'));
@@ -354,7 +352,7 @@
 
   function showOnly(id) {
     if (App.tts) App.tts.stop();
-    ['#screenTables', '#screenLearn', '#screenQuiz'].forEach(function (screen) {
+    ['#screenTables', '#screenEntry', '#screenLearn', '#screenModes', '#screenQuiz'].forEach(function (screen) {
       if (screen === id) show($(screen));
       else hide($(screen));
     });
@@ -391,6 +389,12 @@
     renderQuiz();
   }
 
+  /* The entry of a table: two choices, see the table or practise it. */
+  function openEntry() {
+    $('#entryTitle').textContent = fillKey('tableButton', { n: table });
+    showOnly('#screenEntry');
+  }
+
   /* The picker screen holds the table buttons for the chosen mode.
      All four modes share the same shape: pick a table number, then
      see it in the learn screen before the quiz. */
@@ -417,8 +421,7 @@
       button.setAttribute('aria-label', fillKey('tableButton', { n: value }));
       button.addEventListener('click', function () {
         table = value;
-        showOnly('#screenLearn');
-        renderLearn();
+        openEntry();
       });
       grid.appendChild(button);
     });
@@ -461,7 +464,18 @@
       return;
     }
     applyModeCopy();
-    $('#learnBack').addEventListener('click', function () { showOnly('#screenTables'); });
+    /* The entry screen: «Ver la tabla» shows the list of operations, «Practicar» the modes. */
+    $('#entryView').addEventListener('click', function () {
+      showOnly('#screenLearn');
+      renderLearn();
+    });
+    $('#entryPractice').addEventListener('click', function () {
+      $('#modesTitle').textContent = fillKey('tableButton', { n: table });
+      showOnly('#screenModes');
+    });
+    $('#entryBack').addEventListener('click', function () { showOnly('#screenTables'); });
+    $('#learnBack').addEventListener('click', openEntry);
+    $('#modesBack').addEventListener('click', openEntry);
     $('#quizBack').addEventListener('click', function () { showOnly('#screenTables'); });
     App.utils.$$('#practiceModes [data-channel]').forEach(function (button) {
       button.addEventListener('click', function () { startPractice(button); });

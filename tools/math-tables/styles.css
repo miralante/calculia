@@ -53,6 +53,11 @@
 /* Practice modules: two cards side by side (written, audio), each with its
    two orders (in order, random). One column on narrow screens. */
 .practice-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espacio); }
+/* The entry screen: two big choices, one per row on a phone. */
+.entry-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--espacio); }
+.entry-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; height: auto; min-height: 44px; padding: 20px; text-align: left; white-space: normal; }
+.entry-choice-name { font-size: var(--texto-grande); font-weight: 700; }
+.entry-choice-text { font-weight: 400; }
 .practice-channel { display: flex; flex-direction: column; gap: var(--espacio); align-items: stretch; min-width: 0; }
 .practice-channel-name { margin: 0; text-align: center; font-weight: 700; color: var(--mod-razonamiento); }
 .practice-channel-buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
