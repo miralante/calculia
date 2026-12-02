@@ -3,7 +3,6 @@
    The comma, cents, and signs are shown in orange. */
 
 .suite-chrome-activity h1 { color: var(--mod-razonamiento); }
-.activity-picto { margin-right: 0.35em; }
 .instruction { font-size: var(--texto-base); }
 
 .act-difficulty {

@@ -194,7 +194,7 @@
       heading.innerHTML = '';
       if (activity.picto) {
         var pictoEl = document.createElement('span');
-        pictoEl.className = 'activity-picto';
+        pictoEl.className = 'activity-icon';
         pictoEl.setAttribute('aria-hidden', 'true');
         pictoEl.textContent = activity.picto;
         heading.appendChild(pictoEl);
