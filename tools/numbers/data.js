@@ -23,7 +23,6 @@ var DATA = {
     unidades: {
       hasExpoReal: true,
       /* Progression (rule 13): order designed so each step changes
-      /* Progression (rule 13): order designed so each step changes
          a single thing. u999→escribirNumeros only changes 'tipo' (the
          range grows from 999 to 1–10 digits and the modality flips
          from "see + multiple-choice" to "listen + typed input").

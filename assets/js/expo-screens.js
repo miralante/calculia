@@ -42,7 +42,11 @@
       var block = slides[expoIndex];
       var lastSlide = expoIndex === slides.length - 1;
       $('#expoNext').textContent = App.i18n.t(lastSlide ? 'expoNext' : 'expoSlideNext');
-      $('#expoBack').classList.toggle('hidden', expoIndex === 0);
+      /* Back stays on screen (disabled on the first slide) so the controls
+         do not jump and the reader sees where the navigation is. */
+      var backBtn = $('#expoBack');
+      backBtn.textContent = App.i18n.t('expoBack');
+      backBtn.disabled = expoIndex === 0;
       var progressEl = $('#expoProgressEl');
       progressEl.textContent = App.i18n.t('expoProgress')
         .replace('{n}', expoIndex + 1)
