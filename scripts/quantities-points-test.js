@@ -144,7 +144,7 @@ async function testProgressionAndAudio(browser, base) {
        #screenFinish any more (see closeRound in app.js). */
     await page.waitForSelector('#app-celebration:not(.hidden)');
     const finishText = await page.textContent('#app-celebration');
-    assert.match(finishText, /Ronda terminada|Ronda completada/,
+    assert.match(finishText, /Has ganado una estrella|You have earned a star/,
       'the round should end with the shared achievement screen');
     assert.match(finishText, /Ya tienes \d+ estrellas/,
       'the achievement should say how many stars have been won');
