@@ -114,6 +114,26 @@
     return out;
   }
 
+  /**
+   * Picks up to `count` entries from `candidates`, shuffled, with no two
+   * sharing the same keyFn(entry). Use it when a round must not ask the
+   * same question twice (even in different slides). If there are fewer
+   * distinct keys than `count`, the result is shorter; the caller decides
+   * what to do then.
+   */
+  function drawUnique(candidates, keyFn, count) {
+    var pool = shuffle(candidates);
+    var out = [];
+    var used = {};
+    for (var i = 0; i < pool.length && out.length < count; i++) {
+      var k = keyFn(pool[i]);
+      if (used[k]) continue;
+      used[k] = true;
+      out.push(pool[i]);
+    }
+    return out;
+  }
+
   /** Shortcut for querySelector. */
   function $(selector) {
     return document.querySelector(selector);
@@ -230,6 +250,7 @@
     wrapIndex: wrapIndex,
     drawRoundReset: drawRoundReset,
     spreadRepeats: spreadRepeats,
+    drawUnique: drawUnique,
     $: $,
     $$: $$,
     today: today,

@@ -78,30 +78,33 @@
     return out;
   }
 
-  /* Una pregunta sale de un modo y sus valores. */
-  function entryFor(mode) {
-    if (mode.mode === 'positionToName' || mode.mode === 'nameToMember') {
-      return { mode: mode.mode, items: mode.items, target: rint(1, mode.items) };
-    }
-    return { mode: mode.mode, n: mode.pool[rint(0, mode.pool.length - 1)] };
+  /* El ordinal que pregunta una entrada: en los modos de fila es el lugar
+     ('target'), en los de texto y cifra es 'n'. Dos preguntas con el mismo
+     ordinal preguntan lo mismo, aunque cambie el modo o el largo de la fila. */
+  function entryValue(entry) {
+    return entry.target || entry.n;
   }
 
-  function entryKey(entry) {
-    return entry.mode + '|' + (entry.target || entry.n) + '|' + (entry.items || '');
-  }
-
-  /* Las preguntas del test. No se repite la misma pregunta seguida. */
-  function buildEntries() {
+  /* Todas las preguntas posibles de los modos del test. */
+  function candidateEntries() {
     var out = [];
-    for (var k = 0; k < DATA.perRound; k++) {
-      var entry, tries = 0;
-      do {
-        entry = entryFor(DATA.modes[rint(0, DATA.modes.length - 1)]);
-        tries += 1;
-      } while (out.length && tries < 10 && entryKey(entry) === entryKey(out[out.length - 1]));
-      out.push(entry);
-    }
+    DATA.modes.forEach(function (mode) {
+      if (mode.pool) {
+        mode.pool.forEach(function (n) { out.push({ mode: mode.mode, n: n }); });
+      } else {
+        for (var p = 1; p <= mode.items; p++) {
+          out.push({ mode: mode.mode, items: mode.items, target: p });
+        }
+      }
+    });
     return out;
+  }
+
+  /* Las preguntas del test: se barajan todas las posibles y se toman las
+     primeras cuyo ordinal no haya salido ya. Así ninguna pregunta se
+     repite, ni seguida ni en otra diapositiva del mismo test. */
+  function buildEntries() {
+    return App.utils.drawUnique(candidateEntries(), entryValue, DATA.perRound);
   }
 
   /* Pregunta de fila: "¿qué lugar ocupa el que señala la flecha?" o
