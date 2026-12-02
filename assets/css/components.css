@@ -32,7 +32,7 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
   padding: 12px 28px;
   border: 3px solid transparent;
   border-radius: var(--radio);
-  background: var(--mod-coordinacion);
+  background: var(--accent);
   color: var(--texto-sobre-acento, #FFFFFF);
   font-size: var(--texto-base);
   font-weight: 700;
@@ -43,13 +43,16 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
 .btn:hover { transform: scale(1.03); box-shadow: var(--sombra); }
 .btn:active { transform: scale(0.98); }
 
-/* Secondary buttons take the progress bar's colour (--mod-coordinacion, the same token as .progress-fill),
-   so the arrows and the secondary actions read as one set with the bar. The text uses the token that
-   reads on accents in each theme (--texto-sobre-acento: white on the light theme's blue, dark on dark). */
+/* Secondary buttons take the progress bar's colour (--accent, the same token as .progress-fill),
+   so the arrows and the secondary actions read as one set with the bar. That colour is the
+   BRANDING colour of the app (brand.css), not a module colour: the module colours mark the
+   identity of an activity (its title, its cards), never the interface. The text uses the
+   token that reads on accents in each theme (--texto-sobre-acento: white on the light theme's
+   teal, dark on dark). */
 .btn-secondary {
-  background: var(--mod-coordinacion);
+  background: var(--accent);
   color: var(--texto-sobre-acento);
-  border-color: var(--mod-coordinacion);
+  border-color: var(--accent);
 }
 
 /* The carousel arrows keep the plain look: they only move through the slides.
@@ -86,8 +89,8 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
 
 .btn-audio[aria-pressed="true"],
 .btn-audio.hablando {
-  border-color: var(--mod-coordinacion);
-  background: var(--mod-coordinacion-suave);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 /* Answer options (multiple choice) */
@@ -105,7 +108,7 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.option-btn:hover { border-color: var(--mod-coordinacion); }
+.option-btn:hover { border-color: var(--accent); }
 
 .option-btn.correct {
   border-color: var(--color-acierto);
@@ -151,7 +154,7 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
   inset: 0 auto 0 0;
   height: 100%;
   width: 0%;
-  background: var(--mod-coordinacion);
+  background: var(--accent);
   background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.18) 0 3px, transparent 3px 6px);
   border-radius: 4px;
   transition: width 0.4s ease;
@@ -349,9 +352,9 @@ button.locked {
   min-height: 96px;
 }
 .test-sheet-card .option-btn.selected {
-  background: var(--mod-coordinacion);
+  background: var(--accent);
   color: var(--texto-sobre-acento, #FFFFFF);
-  border-color: var(--mod-coordinacion);
+  border-color: var(--accent);
 }
 .test-sheet-card .option-btn.correct {
   background: var(--color-acierto);
@@ -641,7 +644,7 @@ button.blocked {
   cursor: pointer;
 }
 .btn-option:hover { border-color: var(--accent, #005A9C); }
-.btn-option:focus-visible { outline: 3px solid var(--color-focus, #1B6CA8); outline-offset: 3px; }
+.btn-option:focus-visible { outline: 3px solid var(--color-focus, var(--color-foco, var(--accent, #1B6CA8))); outline-offset: 3px; }
 .btn-option.correct {
   border-color: var(--color-acierto, var(--color-success, #2E7D32));
   background: var(--color-acierto-suave, var(--color-success-soft, #E6F2E6));

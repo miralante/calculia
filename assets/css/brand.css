@@ -1,15 +1,22 @@
 /* ==========================================================================
-   Calculia — brand. The only file that sets this app's accent colours.
-   Light values are the accepted suite palette (blue, navy). Dark values
-   are lighter blues with at least 7:1 contrast on the dark surfaces. The
-   high-contrast mode keeps that light blue on pure black (the shared language
-   picker no longer sets its own blue). The ink on the accent lives here too,
-   next to the accent it belongs to.
+   Calculia — brand. The only file that sets this app's brand colours.
+   The branding colour of Calculia is the teal of its own icon
+   (assets/img/icono.svg), the same teal the activity titles use. It is the
+   ONE colour of the app's chrome: the "← Menú" button of the header, the
+   buttons and the progress bar. Dark values are a lighter teal with at least
+   7:1 contrast on the dark surfaces; the high-contrast mode uses the pure
+   cyan of that theme. The ink on the accent lives here too, next to the
+   accent it belongs to.
+
+   The module colours (--mod-*) in tokens.css are NOT interface colours: they
+   mark the identity of a section or of an activity (the title, the cards, the
+   drawings). Nothing in the interface paints with them, so a page never mixes
+   a foreign blue with the teal of the app.
    ========================================================================== */
 
 :root {
-  --accent: #1F4E79;
-  --accent-soft: #E6EEF6;
+  --accent: #00695C;      /* the teal of the icon */
+  --accent-soft: #E0F0EE;
   --accent-2: #8A5A00;
   --accent-2-soft: #F7EFDD;
   /* Tinta del botón de cabecera, aquí y no en tokens.css: la tinta tiene que
@@ -20,8 +27,8 @@
 }
 
 [data-theme="dark"] {
-  --accent: #8DB8E8;
-  --accent-soft: #1E2F45;
+  --accent: #6FD0C4;
+  --accent-soft: #16352F;
   --accent-2: #F0C277;
   --accent-2-soft: #3A2E17;
   /* En oscuro el acento se aclara, así que la tinta se oscurece. */
@@ -29,15 +36,17 @@
 }
 
 /* Alto contraste:
-   - El acento se aclara al azul del tema oscuro. Con el azul oscuro
-     (#1F4E79) encima del negro del alto contraste, el título de la página
-     quedaba en 2.42:1: ilegible. La tinta del botón se oscurece con él,
-     porque ahora el relleno es claro.
-   - El fondo suave del acento es negro: con el azul claro del tema claro, la
-     opción pulsada del cajón de ajustes quedaba con texto blanco sobre azul
+   - El acento pasa al cian puro del tema (el mismo de --mod-razonamiento, el
+     color de identidad de la app): asi el titulo de la actividad y los
+     botones siguen siendo el mismo color. Con el teal oscuro (#00695C)
+     encima del negro del alto contraste, el titulo quedaba en 2.42:1:
+     ilegible. La tinta del boton se oscurece con el, porque ahora el relleno
+     es claro.
+   - El fondo suave del acento es negro: con el teal claro del tema claro, la
+     opcion pulsada del cajon de ajustes quedaba con texto blanco sobre teal
      claro (1.1:1). */
 [data-theme="contrast"] {
-  --accent: #8DB8E8;
+  --accent: #00FFFF;
   --accent-soft: #000000;
   --color-on-accent: #000000;
 }

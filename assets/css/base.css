@@ -63,7 +63,9 @@ button {
   cursor: pointer;
 }
 
-a { color: var(--mod-coordinacion); }
+/* Los enlaces son parte de la interfaz: llevan el color de branding de la app
+   (brand.css), no un color de módulo. */
+a { color: var(--accent); }
 
 /* Visible focus on every interactive element (CLAUDE.md rule 8) */
 :focus-visible {
