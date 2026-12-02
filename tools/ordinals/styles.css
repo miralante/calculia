@@ -13,11 +13,14 @@
 
 .suite-chrome-activity h1 { color: var(--mod-razonamiento); }
 
-.ord-c1 { color: var(--mod-coordinacion); }
-.ord-c2 { color: var(--mod-secuencia); }
-.ord-c3 { color: var(--mod-emocional); }
-.ord-c4 { color: var(--mod-memoria); }
-.ord-c5 { color: var(--mod-lenguaje); }
+/* The colour of each ordinal, and the two variables that carry it to the
+   options of the test: there the text has to stay in the colour of the text
+   (AAA) and the colour of the ordinal goes to the badge around the figure. */
+.ord-c1 { color: var(--mod-coordinacion); --ord-strong: var(--mod-coordinacion); --ord-soft: var(--mod-coordinacion-suave); }
+.ord-c2 { color: var(--mod-secuencia); --ord-strong: var(--mod-secuencia); --ord-soft: var(--mod-secuencia-suave); }
+.ord-c3 { color: var(--mod-emocional); --ord-strong: var(--mod-emocional); --ord-soft: var(--mod-emocional-suave); }
+.ord-c4 { color: var(--mod-memoria); --ord-strong: var(--mod-memoria); --ord-soft: var(--mod-memoria-suave); }
+.ord-c5 { color: var(--mod-lenguaje); --ord-strong: var(--mod-lenguaje); --ord-soft: var(--mod-lenguaje-suave); }
 
 
 /* ============================================================
@@ -485,15 +488,33 @@
   .options-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--espacio); }
 }
 
-/* Word options: left-aligned text, the check (when correct) on the right. */
-.option-btn--word {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: var(--texto-base);
+/* Options: the question that asks for a place carries the ordinal in its
+   two forms, the figure and the word. The button lays them out in a row and
+   leaves the ✓ of the right answer at the far right (the ::after below needs
+   a flex box for its margin-left: auto). */
+#testOptions .option-btn { display: flex; align-items: center; gap: 14px; }
+
+/* The figure: the abbreviated ordinal, in the badge of its colour. The text
+   of the badge is in the colour of the text, because the colour of the
+   ordinal on the green of the right answer does not reach 4.5:1. */
+.opt-figure {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  padding: 4px 10px;
+  border: 2px solid var(--ord-strong, var(--color-borde));
+  border-radius: 12px;
+  background: var(--ord-soft, var(--color-fondo));
+  color: var(--color-texto);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+/* The word: the ordinal written out. */
+.opt-word {
+  font-size: var(--texto-grande);
   font-weight: 700;
-  overflow-wrap: break-word;
-  padding: 12px 16px;
+  color: var(--color-texto);
 }
 .option-btn.correct::after {
   content: "✓";

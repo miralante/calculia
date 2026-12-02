@@ -25,6 +25,11 @@ const MIME_TYPES = {
 };
 const WIDTHS = [320, 375, 768, 1280];
 const QUESTIONS = 5; /* DATA.perRound in tools/ordinals/data.js */
+/* The question that asks for a place: how the prompt names it in each
+   language, and how many rounds the test plays before giving up on meeting
+   one (the round is random and only one of its five modes is that one). */
+const ARROW_WORD = { es: 'flecha', en: 'arrow' };
+const ROUNDS_TO_FIND_POSITION = 8;
 
 /* The words each explanation card shows, in the order of the carousel
    (DATA.carousel) after the race. Spanish first, English second. */
@@ -222,6 +227,58 @@ async function testNoHorizontalScrollOnAnyWidth(browser, base) {
   }
 }
 
+/* The question that asks for a place shows the ordinal in its two forms: the
+   figure and the word. The round is random, so the test keeps playing rounds
+   until a question of that kind comes up (one of the five modes). */
+async function testPositionOptionsShowFigureAndWord(browser, base) {
+  for (const locale of ['es', 'en']) {
+    const { context, page, errors } = await openActivity(browser, base, locale);
+    try {
+      let found = false;
+      for (let round = 0; round < ROUNDS_TO_FIND_POSITION && !found; round++) {
+        if (round > 0) {
+          await page.reload();
+          await page.waitForSelector('#introNext', { state: 'visible' });
+        }
+        await page.locator('#introContinue').click();
+        await page.waitForSelector('#realContinue', { state: 'visible' });
+        await page.locator('#realContinue').click();
+        await page.waitForSelector('#reminderNext', { state: 'visible' });
+        await page.locator('#reminderNext').click();
+        for (let q = 0; q < QUESTIONS; q++) {
+          await page.waitForSelector('#testOptions button', { state: 'visible' });
+          const prompt = await page.textContent('#testPrompt');
+          if (prompt.includes(ARROW_WORD[locale])) {
+            found = true;
+            await assertPositionOptions(page, locale);
+            break;
+          }
+          await solveQuestion(page);
+          await page.locator('#btnNext').click();
+        }
+      }
+      assert.ok(found, `${locale}: a question about the arrow came up in ${ROUNDS_TO_FIND_POSITION} rounds`);
+      assert.deepEqual(errors, [], `${locale}: no page errors playing for a question about the arrow`);
+    } finally {
+      await context.close();
+    }
+  }
+}
+
+/* Each option of that question shows the figure and the word, and its
+   accessible name says the same two things (WCAG 2.5.3). */
+async function assertPositionOptions(page, locale) {
+  const options = await page.locator('#testOptions button').evaluateAll(buttons => buttons.map(button => ({
+    text: button.innerText.replace(/\s+/g, ' ').trim(),
+    aria: button.getAttribute('aria-label'),
+  })));
+  assert.equal(options.length, 3, `${locale}: the question of the place has three options`);
+  for (const option of options) {
+    assert.match(option.text, /^\d+\S*\s+\S+$/, `${locale}: the option shows the figure and the word: "${option.text}"`);
+    assert.equal(option.aria, option.text, `${locale}: the accessible name says the figure and the word`);
+  }
+}
+
 const TESTS = [
   ['explanation shows the race and the ordinal cards in Spanish', testExplanationCarouselInSpanish],
   ['explanation shows the race and the ordinal cards in English', testExplanationCarouselInEnglish],
@@ -230,6 +287,7 @@ const TESTS = [
   ['a full round gives one star per right answer, kept after a reload', testFullRoundGivesAStarPerAnswer],
   ['a wrong answer gives no star and shows the hint', testWrongAnswerIsNotPunished],
   ['no sideways scroll at 320, 375, 768 or 1280 px', testNoHorizontalScrollOnAnyWidth],
+  ['the options of the place show the figure and the word, in Spanish and English', testPositionOptionsShowFigureAndWord],
 ];
 
 async function main() {

@@ -20,6 +20,16 @@
      extremo o empezar por cero.
    - El recordatorio avisa de que no hay un "lugar cero": la meta no es
      el puesto número cero.
+
+   Y una regla sobre las dos formas del ordinal (cifra y palabra):
+   - La pregunta de LUGAR (positionToName) muestra las dos en cada
+     opción: es el modo en que se pregunta "¿qué lugar ocupa?", y el
+     niño necesita verlas juntas para aprender que son la misma cosa.
+   - En los modos donde la cifra ES la respuesta (ordinalToDigit) o
+     donde la palabra ES la respuesta (digitToOrdinal) no se añade la
+     otra forma: se regalaría el ejercicio. Y en la pregunta de quién
+     está en un lugar las opciones son animales: no hay ordinal que
+     enseñar.
    ============================================================ */
 (function () {
   'use strict';
@@ -29,6 +39,22 @@
   var rint = App.utils.rint;
   var V = App.ordinalsVisuals;
   var abbrev = V.abbrev;
+
+  /* La opción de un ordinal, en las DOS formas: la cifra y la palabra.
+     La cifra se construye en runtime (abbrev) porque check.js (6.1) prohíbe
+     por substring las formas abreviadas en todo lo que se sirve al
+     navegador: en el fuente solo puede aparecer la función.
+     El nombre accesible lleva las dos, en el mismo orden en que se ven,
+     para que contenga el texto visible (WCAG 2.5.3). */
+  function ordinalOption(n) {
+    var figure = abbrev(n);
+    var word = t('ord.' + n + 'Name');
+    return {
+      html: '<span class="opt-figure ' + ordinalByN(n).cls + '">' + figure + '</span>' +
+            '<span class="opt-word">' + word + '</span>',
+      aria: figure + ' ' + word
+    };
+  }
 
   /* Etiqueta de cada ejemplo de la vida real (la que va bajo el dibujo). */
   var REAL_LABEL = {
@@ -119,11 +145,14 @@
     var prompt, explanation, visualAria;
     if (asking) {
       prompt = t('qPosition');
-      list = [{ html: placeWord, aria: placeWord, correct: true }].concat(places.map(function (p) {
-        var word = t('ord.' + p + 'Name');
-        return { html: word, aria: word, correct: false };
+      var right = ordinalOption(entry.target);
+      list = [{ html: right.html, aria: right.aria, correct: true }].concat(places.map(function (p) {
+        var other = ordinalOption(p);
+        return { html: other.html, aria: other.aria, correct: false };
       }));
-      explanation = fill(t('explainPosition'), { ord: placeWord });
+      /* La explicación también dice las dos formas: es donde se refuerza
+         la regla de la pregunta. */
+      explanation = fill(t('explainPosition'), { ord: placeWord + ' (' + abbrev(entry.target) + ')' });
       visualAria = fill(t('queueAria'), { n: entry.items, pos: entry.target });
     } else {
       var member = q.row[entry.target - 1];
