@@ -476,7 +476,7 @@
       renderLearn();
     });
     $('#entryPractice').addEventListener('click', function () {
-      $('#modesEyebrow').textContent = fillKey('tableButton', { n: table }) + ' · ' + App.i18n.t('entryPractice');
+      $('#modesTitle').textContent = fillKey('tableButton', { n: table });
       showOnly('#screenModes');
     });
     $('#entryBack').addEventListener('click', function () { showOnly('#screenTables'); });

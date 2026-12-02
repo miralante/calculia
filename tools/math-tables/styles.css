@@ -65,8 +65,6 @@
 
 /* The practice modes, as in the model: left-aligned cards, each mode a
    full-width row framed in the card's colour. */
-.modes-eyebrow { margin: 0; font-size: 18px; color: var(--color-texto-suave); }
-.modes-title { margin: 4px 0 0; color: var(--mod-razonamiento); }
 .practice-channel-written { gap: 14px; padding: 24px; }
 .practice-channel-audio { gap: 14px; padding: 24px; }
 .practice-channel-name { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 26px; text-align: left; }
