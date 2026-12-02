@@ -255,8 +255,16 @@
     options.classList.add('hidden');
     var inputOpt = $('#inputOption');
     show(inputOpt);
+    /* A correct answer disables the input (checkAnswer) and a wrong one
+       locks it until «Entendido». Each new question starts unlocked: release
+       any pause still waiting, then enable the input and its check button. */
+    var feedbackZone = $('#feedback');
+    if (typeof feedbackZone.__suiteRelease === 'function') feedbackZone.__suiteRelease();
     var input = $('#divideInput');
     input.value = '';
+    input.disabled = false;
+    var check = $('#checkDivide');
+    if (check) check.disabled = false;
     inputOpt.classList.remove('hidden');
     input.focus();
   }
@@ -276,6 +284,10 @@
         fillKey(isAudio() ? 'hintAudio' : ('hint' + keySuffix()), itemValues(item)),
         button ? button.textContent : String(value)));
       App.feedback.lockUntilAck([$('#divideInput'), $('#checkDivide')], feedback, null, feedback);
+      /* The answer box is locked until «Entendido», but the person can always
+         move on: «Siguiente» is offered after a wrong try too, so an answer
+         they do not know never blocks the round. */
+      show($('#nextFact'));
       return;
     }
     progress.stars += 1;
