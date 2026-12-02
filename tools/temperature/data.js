@@ -44,10 +44,16 @@ var DATA = {
 
   /* Game 2: the water thermometer, in °C at 1 atm, lying horizontally.
      Ice at or below freeze, liquid between, steam at or above boil. The
-     line goes from −10 to 120 °C, so the orders can cross 0 °C and 100 °C. */
+     line goes from −10 to 120 °C, so the orders can cross 0 °C and 100 °C.
+
+     Its round is not random: it is the journey of the water from one end
+     of the thermometer to the other (see `journey` below), so the three
+     states always come in the same round. */
   water: {
     perRound: 6,
-    start: 20,
+    /* Only a fallback: the round starts where the journey starts, at one of
+       the two ends of the thermometer. */
+    start: -10,
     orders: { amin: 2, amax: 20 },
     min: -10,
     max: 120,
@@ -58,6 +64,11 @@ var DATA = {
     states: { ice: '🧊', liquid: '💧', steam: '♨️' },
     freeze: 0,
     boil: 100,
+    /* The journey of the round: from the coldest end of the line to the
+       hottest one, or the other way round. The orders of the journey are
+       the sizes of this list (in degrees), so every order is a round number
+       and the six of them add up to the whole journey. */
+    journey: { sizes: [10, 20, 30] },
     zones: [
       { from: -10, to: 0,   cls: 'zone-ice' },
       { from: 0,   to: 100, cls: 'zone-liquid' },

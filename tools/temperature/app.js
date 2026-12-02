@@ -139,11 +139,33 @@
     return t(to < from ? 'elev.resultCrossDown' : 'elev.resultCrossUp') + ' ' + where;
   }
 
+  /* The note under the result: what happened to the water in the trip. The
+     state changes at the two marks of the thermometer: at 0 °C the water
+     melts or freezes, at 100 °C it boils or condenses. */
   function waterNote(from, to) {
-    var cross = crossesZero(from, to)
-      ? t(to < from ? 'water.resultCrossDown' : 'water.resultCrossUp')
-      : t('water.resultNoCross');
-    return cross + ' ' + t('water.resultState' + cap(waterStateFor(to)));
+    var before = waterStateFor(from);
+    var after = waterStateFor(to);
+    var what;
+    if (before === after) {
+      what = t('water.resultNoCross');
+    } else if (after === 'steam') {
+      what = t('water.resultCrossBoilUp');
+    } else if (after === 'ice') {
+      what = t('water.resultCrossFreezeDown');
+    } else if (before === 'ice') {
+      what = t('water.resultCrossFreezeUp');
+    } else {
+      what = t('water.resultCrossBoilDown');
+    }
+    return what + ' ' + t('water.resultState' + cap(after));
+  }
+
+  /* The word of the change of state while the marker moves: the ice melts,
+     the water boils, the steam condenses and the water freezes. */
+  function stateChangeText(from, to) {
+    if (to === 'steam') return t('water.liveBoil');
+    if (to === 'ice') return t('water.liveFreeze');
+    return t(from === 'ice' ? 'water.liveMelt' : 'water.liveCondense');
   }
 
   /* The two games. The board, the buttons and the rules are the same;
@@ -158,6 +180,8 @@
       markerOf: function () { return DATA.elevator.marker; },
       stateOf: null,
       note: elevatorNote,
+      /* The elevator's orders are random: up or down, as the shaft allows. */
+      plan: null,
       /* The result shows only "conseguido" and the next button. */
       explain: false
     },
@@ -171,6 +195,9 @@
       markerOf: function (n) { return DATA.water.states[waterStateFor(n)]; },
       stateOf: waterStateFor,
       note: waterNote,
+      /* The water's round is planned in advance: the journey through the
+         three states. */
+      plan: waterPlan,
       explain: true
     }
   };
@@ -186,6 +213,8 @@
   var orderIndex = 0;     /* 1-based number of the order on screen */
   var resultShown = false;
   var stepButtons = [];   /* { el, delta } */
+  var plan = [];          /* the orders of the round, when it is planned */
+  var stateChange = null; /* { from, to }: the water changed of state */
 
   function q(role) {
     return screenPlay.querySelector('[data-role="' + role + '"]');
@@ -305,6 +334,67 @@
      Orders
      ============================================================ */
 
+  /* The round of the water thermometer, planned in advance: the journey of
+     the water from one end of the thermometer to the other, so the three
+     states (ice, liquid water and steam) always come in the same round.
+     The direction is random (heating or cooling) and the size of every
+     order is a round number of degrees; the orders of the round add up to
+     the whole journey, so the water never stops short of the other end.
+
+     The first order stops on the mark of the thermometer (0 °C when the
+     water heats, 100 °C when it cools): there the water is still in the
+     state it started in, and the round goes on from there. So the round
+     has a stop in each of the three states: the first mark, the way and
+     the other end of the thermometer. */
+  function waterPlan() {
+    var journey = DATA.water.journey;
+    var sizes = journey.sizes;
+    var unit = sizes[0];                 /* the smallest size, in degrees */
+    var maxUnits = sizes.length;         /* the biggest size, in units */
+    var count = DATA.water.perRound;     /* the orders of the round */
+    var heating = Math.random() < 0.5;
+    var dir = heating ? 'up' : 'down';
+    var from = heating ? range.min : range.max;
+    var to = heating ? range.max : range.min;
+    /* The mark where the water changes of state: 0 °C when it heats, 100 °C
+       when it cools. */
+    var mark = heating ? DATA.water.freeze : DATA.water.boil;
+
+    var orders = [];
+    var value = from;
+    var i;
+
+    /* The first order: from the end of the thermometer to its mark. */
+    orders.push({ from: value, dir: dir, amount: Math.abs(mark - value), target: mark });
+    value = mark;
+
+    /* The rest of the journey, counted in units of the smallest size. */
+    var units = Math.round(Math.abs(to - mark) / unit);
+    var parts = [];
+    for (i = 0; i < count - 1; i++) parts.push(1);
+    /* The units that are left are shared out at random, without passing the
+       biggest size, so the orders are different from one round to another. */
+    var extra = units - (count - 1);
+    while (extra > 0) {
+      var room = [];
+      for (i = 0; i < count - 1; i++) if (parts[i] < maxUnits) room.push(i);
+      if (!room.length) break;
+      parts[room[randInt(0, room.length - 1)]] += 1;
+      extra -= 1;
+    }
+    parts = App.utils.shuffle(parts);
+
+    /* The orders of the rest of the journey, one after the other: each one
+       starts where the previous one ended. */
+    parts.forEach(function (p) {
+      var amount = p * unit;
+      var target = value + (heating ? amount : -amount);
+      orders.push({ from: value, dir: dir, amount: amount, target: target });
+      value = target;
+    });
+    return orders;
+  }
+
   /* Builds the next order from the current value. The direction is random
      unless one way has no room left; the size is random within the game's
      sizes and never leaves the line. */
@@ -324,8 +414,11 @@
 
   function nextOrder() {
     orderIndex += 1;
-    order = makeOrder();
+    /* The planned orders come first; the games with random orders make
+       them on the spot. */
+    order = plan.length ? plan.shift() : makeOrder();
     resultShown = false;
+    stateChange = null;
     els.result.classList.add('hidden');
     /* The order is back on screen: the praise of the last one goes away. */
     els.orderCard.classList.remove('hidden');
@@ -379,8 +472,9 @@
   }
 
   /* The live line is silent while the player is on the right way; the order
-     already says where to go. It speaks only when the player goes past the
-     target, and says so plainly. */
+     already says where to go. It speaks when the player goes past the
+     target, and says so plainly; and in the water game it also says when
+     the water changes of state on the way. */
   function paintLive() {
     if (resultShown) {
       els.live.textContent = '';
@@ -390,11 +484,16 @@
     /* Overshoot: past the target, against the direction of the order's
        remaining trip (the order said up, the marker is above the target). */
     var over = (order.dir === 'up') !== (need > 0);
-    if (!over) {
-      els.live.textContent = '';
+    if (over) {
+      els.live.textContent = t(need > 0 ? 'game.liveOverUp' : 'game.liveOverDown');
       return;
     }
-    els.live.textContent = t(need > 0 ? 'game.liveOverUp' : 'game.liveOverDown');
+    /* The water has just changed of state: it says it now, and only now. */
+    if (stateChange) {
+      els.live.textContent = stateChangeText(stateChange.from, stateChange.to);
+      return;
+    }
+    els.live.textContent = '';
   }
 
   /* ============================================================
@@ -405,7 +504,12 @@
     if (resultShown || !order) return;
     var next = now + delta;
     if (next < range.min || next > range.max) return;
+    var before = stage.stateOf ? stage.stateOf(now) : null;
     now = next;
+    /* The water changes of state while the marker moves: the live line says
+       it in the step where it happens. */
+    var after = stage.stateOf ? stage.stateOf(now) : null;
+    stateChange = (before && after && before !== after) ? { from: before, to: after } : null;
     if (now === order.target) {
       reached();
       return;
@@ -437,7 +541,9 @@
     els.result.classList.remove('hidden');
     paintProgress();
     paintPosition();
-    els.live.textContent = '';
+    /* If the water changed of state in this last step, the live line says
+       it: the note of the result says it too. */
+    els.live.textContent = stateChange ? stateChangeText(stateChange.from, stateChange.to) : '';
     els.next.focus();
   }
 
@@ -451,6 +557,8 @@
   function resetOrder() {
     if (resultShown || !order) return;
     now = order.from;
+    /* Going back is not a change of state: the live line stays quiet. */
+    stateChange = null;
     paintPosition();
     paintLive();
     paintButtons();
@@ -479,11 +587,17 @@
   function openStage(key) {
     stageKey = key;
     stage = STAGES[key];
-    now = stage.data.start;
     orderIndex = 0;
 
     horizontal = !!stage.data.horizontal;
     range = { min: stage.data.min, max: stage.data.max };
+
+    /* The round of the water thermometer is planned in advance: the journey
+       through the three states. The marker starts where the journey starts,
+       at one of the two ends of the thermometer. */
+    plan = stage.plan ? stage.plan() : [];
+    now = plan.length ? plan[0].from : stage.data.start;
+
     els.board.classList.toggle('is-horizontal', horizontal);
     buildScale();
     buildSteps(stage.data, stage.prefix);

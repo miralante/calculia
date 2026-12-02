@@ -69,12 +69,22 @@
       stateLiquid: 'liquid water',
       stateSteam:  'steam',
 
-      resultCrossUp:     'You crossed 0 going up.',
-      resultCrossDown:   'You crossed 0 going down.',
-      resultNoCross:     'You did not cross 0.',
+      /* What happened in the trip. The water changes of state at the two
+         marks of the thermometer: at 0 °C and at 100 °C. */
+      resultCrossFreezeUp:   'You passed 0 °C: the ice melts.',
+      resultCrossFreezeDown: 'You passed 0 °C: the water freezes.',
+      resultCrossBoilUp:     'You passed 100 °C: the water boils and turns to steam.',
+      resultCrossBoilDown:   'You passed 100 °C: the steam condenses.',
+      resultNoCross:         'The water has not changed of state.',
       resultStateIce:    'The water is frozen: ice.',
       resultStateLiquid: 'The water is liquid.',
-      resultStateSteam:  'The water is steam.'
+      resultStateSteam:  'The water is steam.',
+
+      /* The live line, while the marker moves: the water changes of state. */
+      liveMelt:     'The ice melts: the water is liquid now.',
+      liveBoil:     'The water boils: it is steam now.',
+      liveCondense: 'The steam condenses: it is liquid water now.',
+      liveFreeze:   'The water freezes: it is ice now.'
     }
   }, 'en');
 })();

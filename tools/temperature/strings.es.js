@@ -69,12 +69,22 @@
       stateLiquid: 'agua líquida',
       stateSteam:  'vapor',
 
-      resultCrossUp:     'Has cruzado el 0 hacia arriba.',
-      resultCrossDown:   'Has cruzado el 0 hacia abajo.',
-      resultNoCross:     'No has cruzado el 0.',
+      /* What happened in the trip. The water changes of state at the two
+         marks of the thermometer: at 0 °C and at 100 °C. */
+      resultCrossFreezeUp:   'Has pasado los 0 °C: el hielo se derrite.',
+      resultCrossFreezeDown: 'Has pasado los 0 °C: el agua se congela.',
+      resultCrossBoilUp:     'Has pasado los 100 °C: el agua hierve y sale vapor.',
+      resultCrossBoilDown:   'Has pasado los 100 °C: el vapor se condensa.',
+      resultNoCross:         'El agua no ha cambiado de estado.',
       resultStateIce:    'El agua está congelada: hielo.',
       resultStateLiquid: 'El agua está líquida.',
-      resultStateSteam:  'El agua está en forma de vapor.'
+      resultStateSteam:  'El agua está en forma de vapor.',
+
+      /* The live line, while the marker moves: the water changes of state. */
+      liveMelt:     'El hielo se derrite: el agua ya es líquida.',
+      liveBoil:     'El agua hierve: ya sale vapor.',
+      liveCondense: 'El vapor se condensa: ya es agua líquida.',
+      liveFreeze:   'El agua se congela: ya es hielo.'
     }
   }, 'es');
 })();
