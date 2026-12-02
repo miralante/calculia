@@ -84,21 +84,21 @@
   }
 
   /* Multiplication: b groups of a dots, one color per group, so the
-     repetition can be seen and counted group by group. The factors frame
-     the dots: a on the top (dots per group), b on the left (number of
-     groups), and the × sign in the corner where they meet. */
+     repetition can be seen and counted group by group. The frame: the ×
+     sign in the top-left corner, a above the dots (over the last dot of
+     the first row), and b on the left of the last row. */
   function renderMultiplyVisual(container, item, numbered) {
     var grid = document.createElement('div');
     grid.className = 'mult-grid';
     grid.appendChild(sign('×'));
     grid.appendChild(factor(item.a, 'mult-top'));
-    grid.appendChild(factor(item.b, 'mult-left'));
     var groups = document.createElement('div');
     groups.className = 'group-stack';
     for (var i = 0; i < item.b; i += 1) {
       groups.appendChild(dotRow(item.a, DATA.dotColors[i % DATA.dotColors.length],
         { from: numbered ? i * item.a + 1 : undefined }));
     }
+    grid.appendChild(factor(item.b, 'mult-left'));
     grid.appendChild(groups);
     container.appendChild(grid);
   }

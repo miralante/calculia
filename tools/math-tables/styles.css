@@ -63,10 +63,18 @@
 /* Dots visual (shared by learn and quiz) */
 .visual-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .group-stack { display: flex; flex-direction: column; gap: 8px; }
-/* Multiply frame: × in the corner, the first factor on top of the dots and
-   the second one on their left. Two columns: the labels, then the dots. */
+/* Multiply frame: × in the top-left corner, the first factor above the
+   dots (over the last dot of the first row), the second one on the left
+   of the last row. Two columns: the labels, then the dots. */
 .mult-grid { display: grid; grid-template-columns: auto minmax(0, auto); gap: 6px 10px; align-items: center; justify-items: start; width: fit-content; max-width: 100%; }
 .mult-grid .visual-sign { justify-self: center; }
+.mult-top { grid-column: 2; grid-row: 1; justify-self: end; }
+.mult-left { grid-column: 1; grid-row: 2; align-self: end; }
+.mult-grid .group-stack { grid-column: 2; grid-row: 2; }
+/* Each group is one row of dots: it never wraps, and the numbered dots
+   shrink on narrow screens so 7 of them still fit in one line. */
+.mult-grid .dot-row { flex-wrap: nowrap; gap: 4px; }
+.mult-grid .dot-cell-num { --d: clamp(20px, calc((100vw - 150px) / 7), 30px); }
 .mult-factor { font-size: var(--texto-grande); font-weight: 700; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; }
 .dot-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 /* A dot is a cell: the circle, and when it carries a number, the number
