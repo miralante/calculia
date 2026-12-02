@@ -55,9 +55,13 @@
 .practice-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espacio); }
 /* The entry screen: two big choices, one per row on a phone. */
 .entry-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--espacio); }
-.entry-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; height: auto; min-height: 44px; padding: 20px; text-align: left; white-space: normal; }
-.entry-choice-name { font-size: var(--texto-grande); font-weight: 700; }
-.entry-choice-text { font-weight: 400; }
+/* A white card with a teal frame, not a filled button: the choice is read
+   as two cards side by side (one above the other on a phone). */
+.entry-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 44px; padding: 28px; border: 3px solid var(--mod-razonamiento); border-radius: 20px; background: var(--color-superficie); color: var(--color-texto); font: inherit; text-align: left; white-space: normal; cursor: pointer; }
+.entry-choice:focus-visible { outline: 3px solid var(--mod-razonamiento); outline-offset: 3px; }
+.entry-choice-icon { font-size: 40px; line-height: 1; }
+.entry-choice-name { font-size: 28px; font-weight: 700; color: var(--mod-razonamiento); }
+.entry-choice-text { font-size: 18px; font-weight: 400; color: var(--color-texto-suave); }
 .practice-channel { display: flex; flex-direction: column; gap: var(--espacio); align-items: stretch; min-width: 0; }
 .practice-channel-name { margin: 0; text-align: center; font-weight: 700; color: var(--mod-razonamiento); }
 .practice-channel-buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
