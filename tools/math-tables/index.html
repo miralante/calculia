@@ -75,24 +75,27 @@
       <!-- Practice modes: written or audio. Each card holds its two orders
            (in order, random). The module is chosen by data-channel and data-order (app.js). -->
       <section id="screenModes" class="stack hidden" aria-labelledby="modesTitle">
-        <h2 id="modesTitle"></h2>
+        <div>
+          <p class="modes-eyebrow" id="modesEyebrow"></p>
+          <h2 id="modesTitle" class="modes-title" data-i18n="modesInstruction">¿Cómo quieres practicar?</h2>
+        </div>
         <div class="practice-modes" id="practiceModes">
-          <section class="card practice-channel" role="group" aria-labelledby="channelWrittenName">
-            <h3 class="practice-channel-name" id="channelWrittenName" data-i18n="channelWritten">Escrita</h3>
+          <section class="card practice-channel practice-channel-written" role="group" aria-labelledby="channelWrittenName">
+            <h3 class="practice-channel-name" id="channelWrittenName"><span aria-hidden="true">✏️</span> <span data-i18n="channelWritten">Escrita</span></h3>
             <div class="practice-channel-buttons">
-              <button type="button" class="btn" data-channel="written" data-order="sequential" data-i18n="modeSequential">En orden</button>
-              <button type="button" class="btn" data-channel="written" data-order="random" data-i18n="modeRandom">Al azar</button>
+              <button type="button" class="mode-choice" data-channel="written" data-order="sequential"><span class="mode-choice-name" data-i18n="modeSequential">En orden</span><span class="mode-choice-text" data-i18n="modeSequentialText">Las 10 en orden</span></button>
+              <button type="button" class="mode-choice" data-channel="written" data-order="random"><span class="mode-choice-name" data-i18n="modeRandom">Al azar</span><span class="mode-choice-text" data-i18n="modeRandomText">Las 10 mezcladas</span></button>
             </div>
           </section>
-          <section class="card practice-channel" role="group" aria-labelledby="channelAudioName">
-            <h3 class="practice-channel-name" id="channelAudioName" data-i18n="channelAudio">Con audio</h3>
+          <section class="card practice-channel practice-channel-audio" role="group" aria-labelledby="channelAudioName">
+            <h3 class="practice-channel-name" id="channelAudioName"><span aria-hidden="true">🔊</span> <span data-i18n="channelAudio">Con audio</span></h3>
             <div class="practice-channel-buttons">
-              <button type="button" class="btn" data-channel="audio" data-order="sequential" data-i18n="modeSequential">En orden</button>
-              <button type="button" class="btn" data-channel="audio" data-order="random" data-i18n="modeRandom">Al azar</button>
+              <button type="button" class="mode-choice" data-channel="audio" data-order="sequential"><span class="mode-choice-name" data-i18n="modeSequential">En orden</span><span class="mode-choice-text" data-i18n="modeAudioSequentialText">Escucha y responde en orden</span></button>
+              <button type="button" class="mode-choice" data-channel="audio" data-order="random"><span class="mode-choice-name" data-i18n="modeRandom">Al azar</span><span class="mode-choice-text" data-i18n="modeRandomText">Las 10 mezcladas</span></button>
             </div>
           </section>
         </div>
-        <button type="button" class="btn btn-secondary" id="modesBack" data-i18n="backToEntry">← Volver a la tabla</button>
+        <button type="button" class="back-link" id="modesBack" data-i18n="backToEntry">← Volver a la tabla</button>
       </section>
 
       <!-- Practice quiz -->

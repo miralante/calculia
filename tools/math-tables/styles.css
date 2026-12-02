@@ -62,6 +62,24 @@
 .entry-choice-icon { font-size: 40px; line-height: 1; }
 .entry-choice-name { font-size: 28px; font-weight: 700; color: var(--mod-razonamiento); }
 .entry-choice-text { font-size: 18px; font-weight: 400; color: var(--color-texto-suave); }
+
+/* The practice modes, as in the model: left-aligned cards, each mode a
+   full-width row framed in the card's colour. */
+.modes-eyebrow { margin: 0; font-size: 18px; color: var(--color-texto-suave); }
+.modes-title { margin: 4px 0 0; color: var(--mod-razonamiento); }
+.practice-channel-written { gap: 14px; padding: 24px; }
+.practice-channel-audio { gap: 14px; padding: 24px; }
+.practice-channel-name { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 26px; text-align: left; }
+.practice-channel-written .practice-channel-name { color: var(--mod-razonamiento); }
+.practice-channel-audio .practice-channel-name { color: var(--mod-memoria); }
+.practice-channel-buttons { display: flex; flex-direction: column; gap: 12px; }
+.mode-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px; padding: 14px 18px; border: 2px solid; border-radius: 14px; background: var(--color-superficie); color: var(--color-texto); font: inherit; text-align: left; cursor: pointer; }
+.practice-channel-written .mode-choice { border-color: var(--mod-razonamiento); }
+.practice-channel-audio .mode-choice { border-color: var(--mod-memoria); }
+.mode-choice:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.mode-choice-name { font-size: 20px; font-weight: 700; }
+.mode-choice-text { font-size: 15px; color: var(--color-texto-suave); }
+.back-link { align-self: flex-start; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--mod-razonamiento); font: inherit; font-size: 18px; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .practice-channel { display: flex; flex-direction: column; gap: var(--espacio); align-items: stretch; min-width: 0; }
 .practice-channel-name { margin: 0; text-align: center; font-weight: 700; color: var(--mod-razonamiento); }
 .practice-channel-buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
