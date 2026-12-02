@@ -13,7 +13,7 @@
   'use strict';
 
   App.i18n.register({
-    title: '📏 Escala',
+    title: '📐 Escala',
 
     /* ---- Las cuatro ideas, antes de preguntar ---- */
     concept: {

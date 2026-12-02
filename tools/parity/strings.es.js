@@ -20,7 +20,7 @@
   'use strict';
 
   App.i18n.register({
-    title: 'Pares e impares',
+    title: '🎲 Pares e impares',
     instruction: 'Mira los puntos: ¿sobra uno o van todos en parejas?',
     btnMenu: 'Volver al inicio',
     /* Recordatorio antes del test, y ayuda «abre aquí» en las preguntas

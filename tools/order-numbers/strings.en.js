@@ -6,7 +6,7 @@
   'use strict';
 
   App.i18n.register({
-    title: '🔢 Order numbers',
+    title: '📶 Order numbers',
     instruction: 'Choose which numbers you want to order.',
 
     group: {

@@ -13,7 +13,7 @@
   'use strict';
 
   App.i18n.register({
-    title: '📏 Scale',
+    title: '📐 Scale',
 
     /* ---- The four ideas, before any question ---- */
     concept: {

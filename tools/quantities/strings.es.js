@@ -16,7 +16,7 @@
   'use strict';
 
   App.i18n.register({
-    title: '👀 Leer y Escribir Números',
+    title: '🧱 Leer y Escribir Números',
     choosePractice: 'Elige qué quieres practicar',
     btnMenu: 'Volver al inicio',
 

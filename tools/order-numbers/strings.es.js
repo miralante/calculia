@@ -6,7 +6,7 @@
   'use strict';
 
   App.i18n.register({
-    title: '🔢 Ordenar números',
+    title: '📶 Ordenar números',
     instruction: 'Elige qué números quieres ordenar.',
 
     group: {
