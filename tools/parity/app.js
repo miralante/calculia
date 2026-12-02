@@ -270,10 +270,23 @@
     return fill(t('explainLast'), args);
   }
 
+  /* The tip of a question follows the number of digits of the number asked:
+     - one digit: the rule of the part is enough (pair the dots, or split the
+       number into pairs). The number is its own last digit.
+     - two digits or more: the shortcut comes too: look at the last digit. The
+       "big" part already says it, so it is not repeated there. */
+  function hintFor(item) {
+    var base = t('blocks.' + item.block.id + '.rule');
+    if (item.a < 10) return base;
+    var lastDigit = t('blocks.big.rule');
+    if (base === lastDigit) return base;
+    return base + '\n' + lastDigit;
+  }
+
   function question(item) {
     return {
       prompt: fill(t('parityPrompt'), { a: format(item.a) }),
-      hint: t('blocks.' + item.block.id + '.rule'),
+      hint: hintFor(item),
       visual: item.block.kind === 'dots' ? dotsHtml(item.a) : '',
       visualAria: item.block.kind === 'dots' ? String(item.a) : '',
       explanation: explanationOf(item, false),

@@ -83,6 +83,15 @@
 /* The hint of a wrong answer keeps its line break: PAR on one line, IMPAR on the next. */
 #explanation { white-space: pre-line; }
 
+/* The help block of a question: the tip on the left, the picture of the answer and
+   the «Entendido» button on the right. On a phone the tip takes the whole width:
+   with the rule of the part and the last-digit one it needs a column of its own,
+   or every word ends up on a line of its own. */
+@media (max-width: 640px) {
+  .help-block { flex-wrap: wrap; align-items: flex-start; }
+  .help-block > p { flex: 1 1 100%; }
+}
+
 /* The rule card above the slides: PAR and IMPAR, each with its condition. */
 .parity-rule-line { margin: 0; font-size: var(--texto-grande); line-height: 1.45; }
 .parity-rule-line strong { text-transform: uppercase; color: var(--mod-razonamiento); }
