@@ -41,12 +41,18 @@
       expoIndex = Math.max(0, Math.min(index || 0, slides.length - 1));
       var block = slides[expoIndex];
       var lastSlide = expoIndex === slides.length - 1;
-      $('#expoNext').textContent = App.i18n.t(lastSlide ? 'expoNext' : 'expoSlideNext');
-      /* Back stays on screen (disabled on the first slide) so the controls
-         do not jump and the reader sees where the navigation is. */
+      /* The arrows move through the slides, like the carousels of the other
+         activities: both stay on screen, the one that cannot move is disabled.
+         On the last slide the way forward is the button below the card. */
       var backBtn = $('#expoBack');
-      backBtn.textContent = App.i18n.t('expoBack');
+      var nextBtn = $('#expoNext');
+      backBtn.setAttribute('aria-label', App.i18n.t('expoBack'));
       backBtn.disabled = expoIndex === 0;
+      nextBtn.setAttribute('aria-label', App.i18n.t('expoSlideNext'));
+      nextBtn.disabled = lastSlide;
+      var realBtn = $('#expoReal');
+      realBtn.textContent = App.i18n.t('expoNext');
+      realBtn.classList.toggle('hidden', !lastSlide);
       var progressEl = $('#expoProgressEl');
       progressEl.textContent = App.i18n.t('expoProgress')
         .replace('{n}', expoIndex + 1)
@@ -113,7 +119,10 @@
       var id = host.current().id;
       var slides = expoSlidesOf(id) || [];
       if (expoIndex < slides.length - 1) paintExpo(id, expoIndex + 1);
-      else startRealScreen(id);
+    });
+    $('#expoReal').addEventListener('click', function () {
+      if (!host.current()) return;
+      startRealScreen(host.current().id);
     });
     $('#expoBack').addEventListener('click', function () {
       if (!host.current() || expoIndex === 0) return;

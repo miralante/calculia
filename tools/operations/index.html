@@ -64,18 +64,21 @@
       <div class="row center-row">
         <p class="instruction" id="expoInstructionEl" data-i18n="expoInstruction"></p>
       </div>
-      <div class="card centered stack expo-lesson-card">
-        <h2 id="expoTitleEl"></h2>
+      <div class="card stack carousel-card expo-lesson-card">
+        <h2 id="expoTitleEl" class="carousel-name"></h2>
         <div class="expo-lesson">
           <p id="expoIntroEl"></p>
           <ul id="expoBulletsEl"></ul>
         </div>
         <p class="expo-note" id="expoNoteEl"></p>
+        <p class="carousel-caption" id="expoProgressEl" aria-live="polite"></p>
+        <div class="carousel-controls">
+          <button type="button" class="btn btn-secondary" id="expoBack">←</button>
+          <button type="button" class="btn btn-secondary" id="expoNext">→</button>
+        </div>
       </div>
-      <p class="instruction hidden" id="expoProgressEl" aria-live="polite"></p>
-      <div class="row lesson-actions">
-        <button type="button" class="btn btn-secondary" id="expoBack"></button>
-        <button type="button" class="btn" id="expoNext"></button>
+      <div class="row intro-buttons">
+        <button type="button" class="btn btn-secondary hidden" id="expoReal"></button>
       </div>
     </section>
 
