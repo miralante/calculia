@@ -12,6 +12,7 @@
     "test:quantities": "node scripts/quantities-points-test.js",
     "test:los-numeros": "node scripts/los-numeros-test.js && node scripts/los-numeros-ui-test.js",
     "test:ordinals-ui": "node scripts/ordinals-ui-test.js",
+    "test:parity-ui": "node scripts/parity-ui-test.js",
     "test:contrast": "powershell -ExecutionPolicy Bypass -File ..\\contrast\\check-contrast.ps1"
   },
   "devDependencies": {
