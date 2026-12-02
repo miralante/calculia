@@ -9,6 +9,7 @@
     title: '🔢 Los números',
     instruction: 'Elige qué quieres practicar',
 
+    demo: { badge: 'Demo' },
     group: {
       types: { name: 'Tipos de números', detail: 'Naturales, enteros, decimales y fracciones.' },
       temperature: { name: 'Sube y baja', detail: 'Números bajo cero: el ascensor y el termómetro del agua.' },

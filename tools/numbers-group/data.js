@@ -13,8 +13,8 @@
 var DATA = {
   activities: [
     { slug: 'los-numeros', picto: '🔢', name: 'group.types.name', detail: 'group.types.detail' },
-    { slug: 'temperature', picto: '🌡️', name: 'group.temperature.name', detail: 'group.temperature.detail' },
-    { slug: 'numbers', sub: 'unidades', picto: '🧱', name: 'group.unidades.name', detail: 'group.unidades.detail' },
+    { slug: 'temperature', demo: true, picto: '🌡️', name: 'group.temperature.name', detail: 'group.temperature.detail' },
+    { slug: 'numbers', demo: true, sub: 'unidades', picto: '🧱', name: 'group.unidades.name', detail: 'group.unidades.detail' },
     { slug: 'ordinals', picto: '🥇', name: 'group.ordinals.name', detail: 'group.ordinals.detail' }
   ]
 };

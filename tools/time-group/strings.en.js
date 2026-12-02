@@ -9,6 +9,7 @@
     title: '⏳ Time and clock',
     instruction: 'Choose what you want to practise',
 
+    demo: { badge: 'Demo' },
     group: {
       units: { name: 'Units of time', detail: 'From century to second: explanation and real-life examples.' },
       clock: { name: 'The clock', detail: 'What time is it?' },

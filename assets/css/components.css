@@ -263,6 +263,21 @@ button.locked {
 .btn-activity .picto { font-size: 48px; }
 .btn-activity .detail-card { font-weight: 400; font-size: var(--texto-pequeno); color: var(--color-texto-suave); }
 
+/* "Demo" on a card whose activity has no Playwright test yet: the word is the
+   signal, the colour only the frame (WCAG 1.4.1). Same pill for the landing and the hubs. */
+.demo-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border: 1px solid var(--color-animo);
+  border-radius: 999px;
+  background: var(--color-animo-suave);
+  color: var(--color-texto);
+  font-size: var(--texto-pequeno);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 /* ---- Explanation carousel ----
    The card that explains one idea at a time, with ← and → under it: a picto
    or a drawing (.carousel-display, .carousel-figure), its name (.carousel-name),

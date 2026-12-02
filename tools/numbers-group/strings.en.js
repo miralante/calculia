@@ -9,6 +9,7 @@
     title: '🔢 The numbers',
     instruction: 'Choose what you want to practise',
 
+    demo: { badge: 'Demo' },
     group: {
       types: { name: 'Number types', detail: 'Natural numbers, integers, decimals and fractions.' },
       temperature: { name: 'Up and down', detail: 'Numbers below zero: the elevator and the water thermometer.' },

@@ -15,7 +15,8 @@
     link.href = '../' + act.slug + '/';
     link.innerHTML = '<span class="picto" aria-hidden="true">' + act.picto + '</span>' +
       '<span>' + App.i18n.t(act.name) + '</span>' +
-      '<span class="detail-card">' + App.i18n.t(act.detail) + '</span>';
+      '<span class="detail-card">' + App.i18n.t(act.detail) + '</span>' +
+      (act.demo ? '<span class="demo-badge">' + App.i18n.t('demo.badge') + '</span>' : '');
     grid.appendChild(link);
   });
   menu.appendChild(grid);

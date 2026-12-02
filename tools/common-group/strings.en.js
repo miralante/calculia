@@ -9,6 +9,7 @@
     title: '➗ Divisors and multiples',
     instruction: 'Choose what you want to practise',
 
+    demo: { badge: 'Demo' },
     group: {
       factor: { name: 'Factorization', detail: 'Break a number into prime factors.' },
       multiples: { name: 'Multiples', detail: 'Numbers you get by multiplying.' },

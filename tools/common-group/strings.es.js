@@ -9,6 +9,7 @@
     title: '➗ Divisores y múltiplos',
     instruction: 'Elige qué quieres practicar',
 
+    demo: { badge: 'Demo' },
     group: {
       factor: { name: 'Factorización', detail: 'Descomponer un número en factores primos.' },
       multiples: { name: 'Múltiplos', detail: 'Números que salen al multiplicar.' },

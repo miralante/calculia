@@ -9,6 +9,7 @@
     title: '⏳ Tiempo y reloj',
     instruction: 'Elige qué quieres practicar',
 
+    demo: { badge: 'Demo' },
     group: {
       units: { name: 'Unidades de tiempo', detail: 'Del siglo al segundo: explicación y ejemplos de la vida real.' },
       clock: { name: 'El reloj', detail: '¿Qué hora es?' },
