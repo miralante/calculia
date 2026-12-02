@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Dado">
+  <rect x="8" y="8" width="104" height="104" rx="24" fill="#FAF7F2" stroke="#1F5F5B" stroke-width="4"/>
+  <g fill="#1F5F5B">
+    <circle cx="36" cy="36" r="9"/>
+    <circle cx="84" cy="84" r="9"/>
+  </g>
+  <g fill="#1565C0">
+    <circle cx="60" cy="60" r="9"/>
+  </g>
+  <g fill="#E65100">
+    <circle cx="84" cy="36" r="9"/>
+    <circle cx="36" cy="84" r="9"/>
+  </g>
+</svg>

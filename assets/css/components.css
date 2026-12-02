@@ -908,6 +908,10 @@ main.is-celebrating > :not(.celebration) {
   font-size: var(--texto-grande, 1.5rem);
   line-height: 1.2;
   color: var(--accent, inherit);
+  /* The title may start with an emoji (the activity's picto). The text font has no
+     colour emoji glyphs, so the emoji fonts are listed after it: otherwise the picto
+     can render as a blank square. */
+  font-family: var(--fuente), 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
 }
 
 /* The back link of a subpage: a bordered button, the same in every suite app.

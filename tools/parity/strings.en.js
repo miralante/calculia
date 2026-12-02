@@ -11,7 +11,7 @@
   'use strict';
 
   App.i18n.register({
-    title: '🟦 Even and odd',
+    title: 'Even and odd',
     instruction: 'Look at the dots: one left alone or all paired up?',
     btnMenu: 'Back to the start',
     /* Reminder before the test, and the "open here" help on the
