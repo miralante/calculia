@@ -39,9 +39,19 @@
          letter with each letter's colour (I→blue, V→green, X→orange;
          the I that subtracts in IV/IX goes in red), just like in the
          reminder and the decomposition. That way the prompt and
-         the explanation below share the same colour code. */
+         the explanation below share the same colour code.
+
+         The symbol goes inside the shared .carousel-figure class, the
+         one every activity uses for the big visual of its carousel
+         (the picto of a unit of time, the drawing of a shape...). The
+         shared .carousel-display only sizes the box, not what is
+         inside it, and it is a COLUMN of flex: a letter painted
+         straight into it takes the body size (20px, unreadable) and
+         lands UNDER the previous letter, so "IV" read as a vertical
+         list instead of a number. Wrapped in one span, the letters
+         stay side by side and take the size of the figure class. */
       var label = t('carousel.' + key + '.label');
-      carouselDisplay.innerHTML = wrapRomanLetters(label);
+      carouselDisplay.innerHTML = '<span class="carousel-figure roman-symbol">' + wrapRomanLetters(label) + '</span>';
       /* aria-label must match the visible symbol (with spaces
          between letters because each one is in its own span), so the
          screen reader announces exactly the letter the user sees.

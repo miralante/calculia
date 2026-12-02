@@ -162,6 +162,17 @@
 
 .famosos-card { align-items: center; }
 
+/* El símbolo grande del carrusel. Su tamaño lo pone la clase
+   compartida del dibujo del carrusel; aquí solo la disposición de las
+   letras, para que "IV" se lea como un número y no como dos letras
+   apiladas. La tarjeta del carrusel es una columna de flex, así que
+   una letra pintada directamente dentro se va debajo de la anterior:
+   las letras van dentro de una fila propia, como en el resto de
+   números romanos de la app. La clase es propia de esta actividad a
+   propósito: la compartida del carrusel está definida una sola vez en
+   el CSS compartido y no se puede redefinir aquí. */
+.roman-symbol { display: inline-flex; gap: 4px; }
+
 .famoso-ejemplo { font-size: 64px; letter-spacing: 4px; }
 
 /* Fila que contiene el ejemplo famoso + botón de audio. El flex
