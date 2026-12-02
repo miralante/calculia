@@ -360,9 +360,15 @@
 
   /* The header's «← Volver» goes back to the practice list of this table (screenTables) from the
      explanation or the test; from the list itself it returns false and the link goes to the hub. */
+  /* Each screen goes back one step in the path: the quiz to the modes, the modes
+     and the list to the table's entry, the demo to the list, the entry to the tables. */
   App.backStep = function () {
     if (!$('#screenTables').classList.contains('hidden')) return false;
-    showOnly('#screenTables');
+    if (!$('#screenEntry').classList.contains('hidden')) showOnly('#screenTables');
+    else if (!$('#screenModes').classList.contains('hidden')) openEntry();
+    else if (!$('#screenQuiz').classList.contains('hidden')) showOnly('#screenModes');
+    else if (!$('#learnDemo').classList.contains('hidden')) showLearnList();
+    else openEntry();
     return true;
   };
 
@@ -476,7 +482,7 @@
     $('#entryBack').addEventListener('click', function () { showOnly('#screenTables'); });
     $('#learnBack').addEventListener('click', openEntry);
     $('#modesBack').addEventListener('click', openEntry);
-    $('#quizBack').addEventListener('click', function () { showOnly('#screenTables'); });
+    $('#quizBack').addEventListener('click', function () { showOnly('#screenModes'); });
     App.utils.$$('#practiceModes [data-channel]').forEach(function (button) {
       button.addEventListener('click', function () { startPractice(button); });
     });
@@ -485,7 +491,7 @@
     $('#demoNext').addEventListener('click', function () { demoStep(1); });
     /* «← Volver a las tablas» leaves the demo and goes back to the table picker,
        the same place as «← Elegir otra tabla» below the list of operations. */
-    $('#demoBack').addEventListener('click', function () { showOnly('#screenTables'); });
+    $('#demoBack').addEventListener('click', showLearnList);
     $('#nextFact').addEventListener('click', nextFact);
 
     /* Division input-row wiring. The input's "Enter" key counts as a
