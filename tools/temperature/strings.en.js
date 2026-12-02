@@ -29,13 +29,12 @@
       liveOverUp:   'You went too far. Go up.',
       liveOverDown: 'You went too far. Go down.',
 
-      /* Result, shown when the marker reaches the target. */
-      resultTitle:  '✅ Target reached!',
-      nextOrder:    '👉 Keep going →',
+      /* Result, shown when the marker reaches the target. The praise is the
+         shared one (App.feedback.success), so it says the same in every app. */
+      nextOrder:    'Keep going →',
       finishRound:  '🏁 Finish the round',
 
-      btnReset:     '↺ Try again',
-      btnExit:      '🏠 Menu'
+      btnReset:     '↺ Try again'
     },
 
     /* Game 1: the elevator. */

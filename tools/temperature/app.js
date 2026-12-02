@@ -8,8 +8,8 @@
    the marker meets the arrow. There are no levels.
 
    A round is six orders. Each order starts where the previous one
-   ended. Reaching the target gives one star. The water game also says
-   what happened to the water; the elevator only says "conseguido".
+   ended. Reaching the target gives one star and the shared praise
+   («¡Muy bien!»); the water game also says what happened to the water.
    Going past the target is said plainly, never punished.
 
    Data in data.js. Texts in strings.<locale>.js. Shared modules in
@@ -195,6 +195,7 @@
      keeps it under the header), so its fill is looked up in the whole page. */
   var els = {
     stage: q('stage'),
+    orderCard: q('order-card'),
     progressFill: document.querySelector('[data-role="progress-fill"]'),
     orderText: q('order-text'),
     orderArrow: q('order-arrow'),
@@ -210,8 +211,7 @@
     next: q('next'),
     controls: q('controls'),
     steps: q('steps'),
-    reset: q('reset'),
-    exit: q('exit')
+    reset: q('reset')
   };
 
   function unit(prefix, n) {
@@ -327,6 +327,10 @@
     order = makeOrder();
     resultShown = false;
     els.result.classList.add('hidden');
+    /* The order is back on screen: the praise of the last one goes away. */
+    els.orderCard.classList.remove('hidden');
+    els.resultTitle.textContent = '';
+    els.resultTitle.classList.remove('success');
     els.controls.classList.remove('hidden');
     paintAll();
   }
@@ -343,11 +347,11 @@
     paintButtons();
   }
 
-  /* The shared progress bar: the share of the round already done. The order
-     on screen counts as done once its target is reached. */
+  /* The shared progress bar: the order on screen out of the orders of the
+     round, the same rule as the other activities. So the bar is full in the
+     last order and it stays full when the round ends. */
   function paintProgress() {
-    var done = orderIndex - 1 + (resultShown ? 1 : 0);
-    els.progressFill.style.width = (done / stage.data.perRound * 100) + '%';
+    els.progressFill.style.width = ((orderIndex / stage.data.perRound) * 100) + '%';
   }
 
   function paintOrder() {
@@ -418,10 +422,13 @@
     save();
     paintStars();
 
-    els.resultTitle.textContent = t('game.resultTitle');
+    /* The order is over: its instruction goes away, and the praise of the
+       suite («¡Muy bien! 👍») takes its place, as in the other apps. */
+    els.orderCard.classList.add('hidden');
+    App.feedback.success(els.resultTitle);
     els.resultValue.textContent = stage.valueText(order.target);
     els.resultNote.textContent = stage.note(order.from, order.target);
-    /* The elevator's result is only "conseguido" and the button. */
+    /* The elevator's result is only the praise and the button. */
     els.resultValue.classList.toggle('hidden', !stage.explain);
     els.resultNote.classList.toggle('hidden', !stage.explain);
     els.next.textContent = t(orderIndex >= stage.data.perRound ? 'game.finishRound' : 'game.nextOrder');
@@ -482,7 +489,6 @@
     buildSteps(stage.data, stage.prefix);
     els.stage.textContent = t(stage.prefix + '.name');
     els.reset.textContent = t('game.btnReset');
-    els.exit.textContent = t('game.btnExit');
 
     showScreen(screenPlay);
     nextOrder();
@@ -497,8 +503,6 @@
   });
   els.reset.addEventListener('click', resetOrder);
   els.next.addEventListener('click', advance);
-  /* Leaving early keeps the stars and does not count as a round. */
-  els.exit.addEventListener('click', showMenu);
 
   /* Keyboard: arrows or + / − move the marker one step. */
   document.addEventListener('keydown', function (ev) {

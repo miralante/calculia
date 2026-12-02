@@ -52,11 +52,21 @@
 
       <p class="play-stage" data-role="stage"></p>
 
-      <div class="card centered stack act-card--order">
+      <div class="card centered stack act-card--order" data-role="order-card">
         <p class="act-order" aria-live="polite">
           <span class="order-arrow" data-role="order-arrow" aria-hidden="true"></span>
           <span data-role="order-text"></span>
         </p>
+      </div>
+
+      <!-- Shown when the target is reached: the praise (the shared feedback
+           message, as in the other apps) and the button to go on. It sits
+           where the order was, so the praise is read in the same place. -->
+      <div class="card centered stack play-result hidden" data-role="result" role="status">
+        <p class="play-result-title feedback" data-role="result-title"></p>
+        <p class="play-result-value" data-role="result-value"></p>
+        <p class="play-result-note" data-role="result-note"></p>
+        <button type="button" class="btn" data-role="next"></button>
       </div>
 
       <div class="card act-board" data-role="board">
@@ -69,19 +79,12 @@
         </div>
       </div>
 
-      <!-- Shown when the target is reached: the value, then what happened. -->
-      <div class="card centered stack play-result hidden" data-role="result" role="status">
-        <p class="play-result-title" data-role="result-title"></p>
-        <p class="play-result-value" data-role="result-value"></p>
-        <p class="play-result-note" data-role="result-note"></p>
-        <button type="button" class="btn" data-role="next"></button>
-      </div>
-
       <div class="play-controls" data-role="controls">
         <div class="step-row" data-role="steps"></div>
         <div class="play-actions">
+          <!-- Only «Repetir»: the header's «← Menú» already goes back to the
+               menu of this activity (App.backStep → App.menuBack('#screenMenu')). -->
           <button type="button" class="btn btn-secondary" data-role="reset" data-i18n="game.btnReset">↺ Empezar la orden de nuevo</button>
-          <button type="button" class="btn btn-secondary" data-role="exit" data-i18n="game.btnExit">✅ Salir al menú</button>
         </div>
       </div>
     </section>

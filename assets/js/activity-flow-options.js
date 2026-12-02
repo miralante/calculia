@@ -248,7 +248,12 @@
     s.firstTry = true;
     var position = s.inReinforce ? s.replayIndex : s.qIndex;
     var total = s.inReinforce ? s.replay.length : s.round.length;
-    $('#progressFill').style.width = ((position / total) * 100) + '%';
+    /* The bar says the same as the text next to it: the question on screen out
+       of the questions of the round (or of the «repaso»). The rule is the one of
+       App.reinforce.paintBar. With the count of the questions already answered
+       the bar was one step behind its own text, and it never reached the end:
+       a round of six closed at 5/6 and a «repaso» of two closed at half. */
+    $('#progressFill').style.width = (((position + 1) / total) * 100) + '%';
     $('#progressText').textContent = (position + 1) + ' / ' + total;
     if (config.audio) {
       /* A spoken question is heard as it comes up, and can be heard again. */

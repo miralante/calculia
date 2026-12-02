@@ -29,13 +29,12 @@
       liveOverUp:   'Te has pasado. Sube.',
       liveOverDown: 'Te has pasado. Baja.',
 
-      /* Result, shown when the marker reaches the target. */
-      resultTitle:  '✅ ¡Objetivo conseguido!',
-      nextOrder:    '👉 Sigue así →',
+      /* Result, shown when the marker reaches the target. The praise is the
+         shared one (App.feedback.success), so it says the same in every app. */
+      nextOrder:    'Sigue así →',
       finishRound:  '🏁 Terminar la ronda',
 
-      btnReset:     '↺ Repetir',
-      btnExit:      '🏠 Menú'
+      btnReset:     '↺ Repetir'
     },
 
     /* Game 1: the elevator. */

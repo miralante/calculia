@@ -306,9 +306,11 @@
       optionsEl.appendChild(btn);
     });
 
+    /* The bar says the same as the text next to it: the question on screen out
+       of the questions of the round (or of the «repaso»). */
     progressFill.style.width = (reinforcement.active()
       ? ((reinforcement.position() + 1) / reinforcement.total())
-      : (round.index / DATA.perRound)) * 100 + '%';
+      : ((round.index + 1) / DATA.perRound)) * 100 + '%';
     progressText.textContent = reinforcement.active()
       ? (reinforcement.position() + 1) + ' / ' + reinforcement.total()
       : (round.index + 1) + ' / ' + DATA.perRound;
