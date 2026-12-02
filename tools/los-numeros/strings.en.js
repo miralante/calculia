@@ -13,7 +13,7 @@
     slideEnterosTitle: 'Integers',
     slideEnterosReal: '−5 °C · basement −1 · 3 floors',
     slideFraccionesTitle: 'Fractions',
-    slideFraccionesReal: '1/4 pizza · 1/4 hour',
+    slideFraccionesReal: '1/4 pizza · 1/2 hour',
     slideDecimalesTitle: 'Decimals',
     slideDecimalesReal: '$1.99 · 1.5 m · 3.14',
 

@@ -103,8 +103,8 @@ var DATA = {
       '</svg>',
     clock: '<svg viewBox="0 0 100 100" aria-hidden="true">' +
       '<circle cx="50" cy="50" r="42" fill="#fff" stroke="#37474F" stroke-width="4"/>' +
-      '<path d="M50 50 L50 8 A42 42 0 0 1 92 50 Z" fill="#FFB74D"/>' +
-      '<line x1="50" y1="50" x2="84" y2="50" stroke="#37474F" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M50 50 L50 8 A42 42 0 0 1 50 92 Z" fill="#FFB74D"/>' +
+      '<line x1="50" y1="50" x2="50" y2="84" stroke="#37474F" stroke-width="4" stroke-linecap="round"/>' +
       '<circle cx="50" cy="50" r="4" fill="#37474F"/>' +
       '</svg>',
     coin: '<svg viewBox="0 0 100 100" aria-hidden="true">' +

@@ -39,7 +39,7 @@ const LESSON = [
     traits: [['Las partes que tienes sobre cuántas partes iguales se divide'],
       ['The parts you have over how many equal parts it is divided into']] },
   { kind: 'real', title: ['Fracciones', 'Fractions'],
-    examples: [['1/4 pizza', '1/4 de hora'], ['1/4 pizza', '1/4 hour']] },
+    examples: [['1/4 pizza', '1/2 de hora'], ['1/4 pizza', '1/2 hour']] },
   { kind: 'expo', title: ['Decimales', 'Decimals'],
     traits: [['Tienen una coma (,)', 'Lo que va después de la coma vale menos de 1'],
       ['They have a decimal point (.)', 'What comes after the point is less than 1']] },

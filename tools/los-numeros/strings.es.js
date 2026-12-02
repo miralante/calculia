@@ -13,7 +13,7 @@
     slideEnterosTitle: 'Enteros',
     slideEnterosReal: '−5 °C · sótano −1 · 3 plantas',
     slideFraccionesTitle: 'Fracciones',
-    slideFraccionesReal: '1/4 pizza · 1/4 de hora',
+    slideFraccionesReal: '1/4 pizza · 1/2 de hora',
     slideDecimalesTitle: 'Decimales',
     slideDecimalesReal: '1,99 € · 1,5 m · 3,14',
 
