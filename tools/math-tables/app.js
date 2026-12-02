@@ -6,10 +6,9 @@
      - subtract  (a - b): minuend in one color, subtrahend crossed
                        out in another — the remaining dots are the
                        answer.
-     - divide    (a ÷ b): floor(a/b) full groups of b dots, one color
-                       per group, with the leftover dot (if any) in
-                       its own colour so the visual reads as the
-                       answer is "the number of full groups".
+     - divide    (a ÷ b): exact division only: a/b full groups of b dots,
+                       one color per group, so the answer is the number
+                       of groups.
    Every operation is answered by typing the result in the number
    input: the child builds the answer instead of picking one of
    three. For division the leftover is shown only as feedback. A
@@ -127,17 +126,17 @@
        multiply   : table × 1, table × 2, …, table × factsPerTable
        subtract   : (table+1) − table, (table+2) − table, …, (table+factsPerTable) − table
                     → results 1..factsPerTable, no negatives.
-       divide     : 1 ÷ table, 2 ÷ table, …, factsPerTable ÷ table
-                    → dividends correlativos. Most tables have some
-                      dividends that don't divide evenly (this is the
-                      pedagogy the user asked for: real-world division
-                      with remainder). */
+       divide     : table × 1 ÷ table, table × 2 ÷ table, …, table × factsPerTable ÷ table
+                    → exact divisions only, with results 1..factsPerTable and no
+                      remainder, like subtraction (no negatives, no leftovers). */
   /* The n-th operation of the current table (n from 1 to factsPerTable). */
   function factAt(n) {
     if (mode === 'add') return { a: table, b: n, sym: '+' };
     if (mode === 'multiply') return { a: table, b: n, sym: '×' };
     if (mode === 'subtract') return { a: table + n, b: table, sym: '−' };
-    return { a: n, b: table, sym: '÷' };
+    /* Exact divisions only, like subtraction: the dividend is table × n, so the
+       answer is always the whole number n and nothing is left over. */
+    return { a: table * n, b: table, sym: '÷' };
   }
 
   /* Sequential keeps the table in order (1, 2, … 10). Random shuffles it. */
