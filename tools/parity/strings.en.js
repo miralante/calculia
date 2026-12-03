@@ -110,6 +110,24 @@
 
     /* ---------- Closing ---------- */
     parityFinalSummary: 'You finished {count} questions. You have {stars} {starsWord} now.',
-    parityTransfer: 'Knowing if a number is even or odd helps split into teams or take turns.'
+    parityTransfer: 'Knowing if a number is even or odd helps split into teams or take turns.',
+
+    /* Even and odd menu: its two activities. */
+    'group.conoce.name': 'Learn about even and odd numbers',
+    'group.conoce.detail': 'The rule, with examples and its test.',
+    'group.agrupa.name': 'Group even and odd numbers',
+    'group.agrupa.detail': 'Put each number in its set.',
+
+    /* Group even and odd numbers: the sets game (agrupa.js). */
+    'agrupa.universe': 'Numbers',
+    'agrupa.evenName': 'Even',
+    'agrupa.oddName': 'Odd',
+    'agrupa.prompt': 'Drag each number into its set, or tap a number and then a set.',
+    'agrupa.selected': 'Number {a} picked: tap Even or Odd.',
+    'agrupa.right': '✓ {a} goes in {g}.',
+    'agrupa.wrong': '{a} does not go in {g}. Look at its last digit.',
+    'agrupa.done': 'All in their set. Well done!',
+    'agrupa.doneTitle': 'Every number is in its set.',
+    'agrupa.next': 'Another round →'
   }, 'en');
 })();

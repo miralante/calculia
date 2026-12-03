@@ -155,3 +155,107 @@
   color: var(--mod-razonamiento);
   align-self: center;
 }
+
+/* ---- Agrupa los pares e impares: the sets (Ben diagram, no overlap) ---- */
+.parity-universe {
+  position: relative;
+  border: 2px solid var(--mod-razonamiento);
+  border-radius: 16px;
+  padding: 1.5rem 1rem 1rem;
+  background: var(--surface, #fff);
+}
+.parity-universe-label {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.8rem;
+  font-weight: 700;
+  color: var(--mod-razonamiento);
+}
+.parity-venns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+.parity-venn {
+  width: min(100%, 220px);
+  min-height: 170px;
+  border-radius: 50%;
+  border: 3px solid currentColor;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.2rem 1rem 1rem;
+  cursor: pointer;
+  transition: outline-color 0.15s;
+  outline: 3px solid transparent;
+  outline-offset: 4px;
+}
+.parity-venn-even { color: #1565C0; background: rgba(21, 101, 192, 0.08); }
+.parity-venn-odd { color: #E65100; background: rgba(230, 81, 0, 0.08); }
+.parity-venn-over { outline-color: currentColor; }
+.parity-venn-no { animation: parity-shake 0.4s; outline-color: #B71C1C; }
+@keyframes parity-shake {
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.parity-venn-label {
+  position: absolute;
+  top: 0.6rem;
+  font-weight: 700;
+  color: inherit;
+}
+.parity-venn { position: relative; }
+.parity-venn-set {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+}
+.parity-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+}
+.parity-tile,
+.parity-tile-placed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.8rem;
+  min-height: 2.8rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+  background: #fff;
+  border: 2px solid var(--mod-razonamiento);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #212121;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.parity-tile-placed { cursor: default; border-color: currentColor; }
+.parity-tile-selected { outline: 3px solid #212121; outline-offset: 2px; }
+.parity-tile:focus-visible { outline: 3px solid #212121; outline-offset: 2px; }
+.parity-ghost {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #fff;
+  border: 2px solid var(--mod-razonamiento);
+  font-size: 1.25rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  opacity: 0.95;
+}

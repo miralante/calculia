@@ -313,8 +313,306 @@
       '<p class="ref-text">' + t('reminderExample') + '</p>';
   }
 
+  /* ---- Agrupa los pares e impares: the sets game (App.parityGroup) ---- */
+  (function () {
+    'use strict';
+
+    var $ = App.utils.$;
+    var fill = App.utils.fill;
+    function t(key) { return App.i18n.t(key); }
+
+    /* How many numbers a round puts in their sets, and the range they come from. */
+    var COUNT = 8;
+    var MAX = 20;
+    /* Pixels a pointer must move before a press counts as a drag, not a tap. */
+    var DRAG_PX = 6;
+
+    var MARKUP = [
+      '<section id="screenAgrupa" class="hidden stack">',
+      '  <div class="row center-row"><p class="instruction" id="agrupaPrompt"></p></div>',
+      '  <div class="parity-universe" id="agrupaUniverse">',
+      '    <span class="parity-universe-label" id="agrupaUniverseLabel"></span>',
+      '    <div class="parity-venns">',
+      '      <div class="parity-venn parity-venn-even" data-group="even" role="button" tabindex="0">',
+      '        <span class="parity-venn-label" id="agrupaEvenLabel"></span>',
+      '        <div class="parity-venn-set" id="agrupaSetEven"></div>',
+      '      </div>',
+      '      <div class="parity-venn parity-venn-odd" data-group="odd" role="button" tabindex="0">',
+      '        <span class="parity-venn-label" id="agrupaOddLabel"></span>',
+      '        <div class="parity-venn-set" id="agrupaSetOdd"></div>',
+      '      </div>',
+      '    </div>',
+      '  </div>',
+      '  <div class="parity-tray" id="agrupaTray" aria-label=""></div>',
+      '  <div class="response-block"><p class="feedback" id="agrupaFeedback" aria-live="polite"></p></div>',
+      '  <button type="button" class="btn hidden" id="agrupaNext"></button>',
+      '  <button type="button" class="btn btn-secondary" id="agrupaBack"></button>',
+      '</section>'
+    ].join('\n');
+
+    /* The practice of the activity: set on the first start. */
+    var st = null;
+
+    function isEven(n) { return n % 2 === 0; }
+    function groupOf(n) { return isEven(n) ? 'even' : 'odd'; }
+    function groupName(g) { return t(g === 'even' ? 'agrupa.evenName' : 'agrupa.oddName'); }
+
+    /* COUNT different numbers from 0 to MAX, with at least three of each parity so
+       neither set is empty or nearly so. */
+    function drawNumbers() {
+      var all = [];
+      for (var i = 0; i <= MAX; i += 1) all.push(i);
+      var pick = [];
+      for (var tries = 0; tries < 200; tries += 1) {
+        pick = App.utils.shuffle(all.slice()).slice(0, COUNT);
+        var evens = pick.filter(isEven).length;
+        if (evens >= 3 && evens <= COUNT - 3) break;
+      }
+      return pick;
+    }
+
+    /* ---- Round ----------------------------------------------------------- */
+
+    function newRound() {
+      st.items = drawNumbers();
+      st.placed = {};
+      st.sel = null;
+      st.done = false;
+      st.drag = null;
+      $('#agrupaNext').classList.add('hidden');
+      say('');
+      paint();
+    }
+
+    function say(message) { $('#agrupaFeedback').textContent = message; }
+
+    /* A set is picked by a point of the screen (drag) or by a click (tap). */
+    function groupAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      var venn = el && el.closest ? el.closest('.parity-venn') : null;
+      return venn ? venn.getAttribute('data-group') : null;
+    }
+
+    function flash(group, cls) {
+      var venn = document.querySelector('.parity-venn[data-group="' + group + '"]');
+      if (!venn) return;
+      venn.classList.add(cls);
+      setTimeout(function () { venn.classList.remove(cls); }, 600);
+    }
+
+    /* Puts the number in the set: a right one stays there; a wrong one goes back to the tray. */
+    function place(v, group) {
+      if (st.done || st.placed[v] !== undefined) return;
+      st.sel = null;
+      if (groupOf(v) === group) {
+        st.placed[v] = group;
+        say(fill(t('agrupa.right'), { a: String(v), g: groupName(group) }));
+        paint();
+        if (Object.keys(st.placed).length === st.items.length) finish();
+        return;
+      }
+      say(fill(t('agrupa.wrong'), { a: String(v), g: groupName(group) }));
+      flash(group, 'parity-venn-no');
+      paint();
+    }
+
+    function select(v) {
+      if (st.done || st.placed[v] !== undefined) return;
+      st.sel = st.sel === v ? null : v;
+      say(st.sel === null ? '' : fill(t('agrupa.selected'), { a: String(v) }));
+      paint();
+    }
+
+    /* A round with every number in its set: a star, and «Otra ronda». */
+    function finish() {
+      var ctx = st.ctx;
+      var progress = ctx.progress;
+      st.done = true;
+      progress.stars += 1;
+      progress.completedRounds = (progress.completedRounds || 0) + 1;
+      progress.roundsByActivity[ctx.current.id] = (progress.roundsByActivity[ctx.current.id] || 0) + 1;
+      ctx.save();
+      ctx.paintStars();
+      var text = t('agrupa.done');
+      say(text);
+      $('#agrupaNext').classList.remove('hidden');
+      paint();
+      if (App.feedback && App.feedback.celebrate) {
+        var goal = App.feedback.starsGoal ? App.feedback.starsGoal(progress.stars) : '';
+        App.feedback.celebrate(text, null, goal);
+      }
+    }
+
+    /* ---- Painting -------------------------------------------------------- */
+
+    function tileEl(v, extraClass) {
+      var d = document.createElement('span');
+      d.className = 'parity-tile' + (extraClass ? ' ' + extraClass : '');
+      d.textContent = String(v);
+      d.setAttribute('data-value', String(v));
+      d.setAttribute('role', 'button');
+      d.setAttribute('tabindex', '0');
+      d.setAttribute('aria-label', String(v));
+      return d;
+    }
+
+    function paint() {
+      var tray = $('#agrupaTray');
+      tray.innerHTML = '';
+      st.items.forEach(function (v) {
+        if (st.placed[v] !== undefined) return;
+        tray.appendChild(tileEl(v, st.sel === v ? 'parity-tile-selected' : ''));
+      });
+      ['even', 'odd'].forEach(function (g) {
+        var set = $(g === 'even' ? '#agrupaSetEven' : '#agrupaSetOdd');
+        set.innerHTML = '';
+        st.items.forEach(function (v) {
+          if (st.placed[v] === g) set.appendChild(tileEl(v, 'parity-tile-placed'));
+        });
+      });
+      $('#agrupaPrompt').textContent = st.done ? t('agrupa.doneTitle') : t('agrupa.prompt');
+      $('#agrupaTray').classList.toggle('hidden', st.done);
+    }
+
+    function paintTexts() {
+      $('#agrupaUniverseLabel').textContent = t('agrupa.universe');
+      $('#agrupaEvenLabel').textContent = groupName('even');
+      $('#agrupaOddLabel').textContent = groupName('odd');
+      $('#agrupaNext').textContent = t('agrupa.next');
+      $('#agrupaBack').textContent = t('ui.menuBack');
+    }
+
+    /* ---- Input: drag or tap ---------------------------------------------- */
+
+    function ghostFor(v) {
+      var g = document.createElement('span');
+      g.className = 'parity-ghost';
+      g.textContent = String(v);
+      g.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(g);
+      return g;
+    }
+
+    function clearOver() {
+      document.querySelectorAll('.parity-venn-over').forEach(function (el) { el.classList.remove('parity-venn-over'); });
+    }
+
+    function endDrag(e) {
+      var d = st.drag;
+      if (!d) return;
+      st.drag = null;
+      if (d.ghost) d.ghost.remove();
+      clearOver();
+      if (d.moved) {
+        var g = groupAt(e.clientX, e.clientY);
+        if (g) place(d.v, g);
+        else paint();
+      } else {
+        select(d.v);
+      }
+    }
+
+    function bind() {
+      $('#agrupaTray').addEventListener('pointerdown', function (e) {
+        var tile = e.target.closest ? e.target.closest('.parity-tile') : null;
+        if (!tile || st.done) return;
+        st.drag = { v: Number(tile.getAttribute('data-value')), x: e.clientX, y: e.clientY, moved: false, ghost: null };
+      });
+      document.addEventListener('pointermove', function (e) {
+        var d = st.drag;
+        if (!d) return;
+        if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) > DRAG_PX) {
+          d.moved = true;
+          d.ghost = ghostFor(d.v);
+        }
+        if (!d.moved) return;
+        d.ghost.style.left = (e.clientX - 20) + 'px';
+        d.ghost.style.top = (e.clientY - 20) + 'px';
+        clearOver();
+        var g = groupAt(e.clientX, e.clientY);
+        if (g) document.querySelector('.parity-venn[data-group="' + g + '"]').classList.add('parity-venn-over');
+      });
+      document.addEventListener('pointerup', endDrag);
+      document.addEventListener('pointercancel', function () {
+        if (!st.drag) return;
+        if (st.drag.ghost) st.drag.ghost.remove();
+        st.drag = null;
+        clearOver();
+      });
+
+      /* Tap on a set: places the number that is selected. */
+      document.querySelectorAll('#screenAgrupa .parity-venn').forEach(function (venn) {
+        var group = venn.getAttribute('data-group');
+        venn.addEventListener('click', function () {
+          if (st.sel !== null) place(st.sel, group);
+        });
+        venn.addEventListener('keydown', function (e) {
+          if ((e.key === 'Enter' || e.key === ' ') && st.sel !== null) {
+            e.preventDefault();
+            place(st.sel, group);
+          }
+        });
+      });
+
+      /* Keyboard: Enter on a tile selects it. */
+      $('#agrupaTray').addEventListener('keydown', function (e) {
+        var tile = e.target.closest ? e.target.closest('.parity-tile') : null;
+        if (tile && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          select(Number(tile.getAttribute('data-value')));
+        }
+      });
+
+      $('#agrupaNext').addEventListener('click', newRound);
+      $('#agrupaBack').addEventListener('click', function () { st.ctx.openMenu(); });
+    }
+
+    /* The engine calls this as the practice of the menu entry (ownTest). */
+    function start(ctx) {
+      if (!st) {
+        st = { ctx: ctx };
+        paintTexts();
+        bind();
+      }
+      st.ctx = ctx;
+      newRound();
+      ctx.show('#screenAgrupa');
+    }
+
+    window.App.parityGroup = {
+      MARKUP: MARKUP,
+      start: start
+    };
+  })();
+
+  /* The slides and the examples of «Conoce los pares e impares». */
+  var INTRO = Array.apply(null, Array(SEQ_LAST + 1)).map(function (_, n) { return { visual: { n: n } }; });
+  var REAL = DATA.examples.map(function (id, i) { return { visual: { id: id, i: i } }; });
+
   App.activityFlow.setup({
     toolId: 'parity',
+    /* The menu of the tool: two activities. «Conoce» is the explanation and the test (the
+       shared flow, with the slides and examples above). «Agrupa» is the game of the sets
+       (agrupa.js), the practice that replaces the test for its entry. */
+    activities: [
+      {
+        id: 'conoce',
+        picto: '📖',
+        name: function () { return t('group.conoce.name'); },
+        detail: function () { return t('group.conoce.detail'); },
+        intro: INTRO,
+        real: REAL
+      },
+      {
+        id: 'agrupa',
+        picto: '🧩',
+        name: function () { return t('group.agrupa.name'); },
+        detail: function () { return t('group.agrupa.detail'); },
+        ownTest: App.parityGroup.start
+      }
+    ],
+    extraMarkup: App.parityGroup.MARKUP,
+    extraScreens: ['#screenAgrupa'],
     pairedTest: true,
     test: 'options',
     /* Socratic: a wrong answer shows the hint, and the options stay locked until
@@ -324,13 +622,13 @@
     testVisuals: true,
     introHeading: function () { return t('instruction'); },
     introCard: function () { return { title: t('introTitle'), text: '', html: introRuleHtml() }; },
-    intro: Array.apply(null, Array(SEQ_LAST + 1)).map(function (_, n) { return { visual: { n: n } }; }),
+    intro: INTRO,
     visualHtml: slideVisual,
     introCopy: function (n) {
       if (n === SEQ_LAST) return { title: '', text: '' };
       return { title: String(n), text: labelFor(n) };
     },
-    real: DATA.examples.map(function (id, i) { return { visual: { id: id, i: i } }; }),
+    real: REAL,
     realText: function (i) { return t('real.' + i + '.text'); },
     realVisualHtml: function (spec) {
       return drawingFor(spec.id).outerHTML +
