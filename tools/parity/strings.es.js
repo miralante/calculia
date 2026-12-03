@@ -104,6 +104,13 @@
     oneLeftWord: 'uno que sobra',
 
     /* Menú de Pares e impares: sus dos actividades. */
+    /* The menu of the tool: its line under the header, its title and its text. */
+    ui: {
+      menuInstruction: 'Elige qué quieres practicar',
+      menuTitle: '¿Qué quieres practicar?',
+      menuText: 'Conoce la regla con ejemplos, o juega a agrupar los números.'
+    },
+
     group: {
       conoce: { name: 'Conoce los pares e impares', detail: 'Mira los puntos: ¿sobra uno o van todos en parejas?' },
       agrupaBasic: { name: 'Agrupa los números del 0 al 9', detail: 'Pares e impares con los números básicos.' },
@@ -117,7 +124,6 @@
       oddName: 'Impares',
       prompt: 'Arrastra cada número a su conjunto, o toca un número y luego un conjunto.',
       selected: 'Número {a} elegido: toca Pares o Impares.',
-      right: '{a} va en {g}.',
       wrong: '{a} no va en {g}. Mira su última cifra.',
       wrongSingle: '{a} no va en {g}. Haz parejas con sus puntos y mira si sobra uno.',
       done: 'Todos en su conjunto. ¡Muy bien!',

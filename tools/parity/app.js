@@ -329,6 +329,7 @@
     var MARKUP = [
       '<section id="screenAgrupa" class="hidden stack">',
       '  <div class="row center-row"><p class="instruction" id="agrupaPrompt"></p></div>',
+      '  <h2 class="activity-title" id="agrupaTitle"></h2>',
       '  <div class="parity-universe" id="agrupaUniverse">',
       '    <span class="parity-universe-label" id="agrupaUniverseLabel"></span>',
       '    <div class="parity-venns">',
@@ -378,6 +379,7 @@
     function newRound() {
       st.items = drawNumbers();
       st.placed = {};
+      st.misses = {};
       st.sel = null;
       st.done = false;
       st.drag = null;
@@ -406,6 +408,12 @@
        the ones of the test, and the answers wait until «Entendido». */
     function showHelp(v) {
       $('#agrupaHelp').innerHTML = helpFor(v);
+    }
+
+    /* The explanation of the number (the same text as the test's, marked), with its balls. */
+    function showExplanation(v) {
+      var text = explanationOf({ a: v, block: { kind: 'text' } }, true);
+      $('#agrupaHelp').innerHTML = '<p>' + text + '</p>' + helpFor(v);
     }
 
     function resetHelp() {
@@ -440,7 +448,7 @@
       if (groupOf(v) === group) {
         st.placed[v] = group;
         /* The praise of the suite, with the explanation of the answer below it (App.feedback.success). */
-        App.feedback.success($('#agrupaFeedback'), fill(t('agrupa.right'), { a: String(v), g: groupName(group) }));
+        App.feedback.success($('#agrupaFeedback'), explanationOf({ a: v, block: { kind: 'text' } }, false));
         paint();
         if (Object.keys(st.placed).length === st.items.length) finish();
         return;
@@ -450,12 +458,19 @@
       var wrongKey = v < 10 ? 'agrupa.wrongSingle' : 'agrupa.wrong';
       /* The message of the try, the same as the other activities (App.feedback.encourage). */
       App.feedback.encourage($('#agrupaFeedback'), fill(t(wrongKey), { a: String(v), g: groupName(group) }));
-      showHelp(v);
+      /* Socratic, as in the test: the first wrong answer gives the hint (the balls); the second
+         one publishes the explanation, in the place of the hint, and the number goes to its set. */
+      st.misses[v] = (st.misses[v] || 0) + 1;
+      var explained = st.misses[v] >= 2;
+      if (explained) showExplanation(v); else showHelp(v);
       st.waiting = true;
       flash(group, 'parity-venn-no');
       App.feedback.lockUntilAck(trayTiles(), $('#agrupaWrap'), function () {
         st.waiting = false;
         st.sel = null;
+        if (explained) st.placed[v] = groupOf(v);
+        if (st.done) return;
+        if (explained && Object.keys(st.placed).length === st.items.length) { finish(); return; }
         paint();
       }, $('#agrupaFeedback'));
     }
@@ -622,6 +637,8 @@
       st.ctx = ctx;
       st.min = range.min;
       st.max = range.max;
+      /* The name of this sub-activity under the header, as the explanation has it (activity-title). */
+      $('#agrupaTitle').textContent = ctx.current.picto + ' ' + ctx.current.name();
       newRound();
       ctx.show('#screenAgrupa');
     }

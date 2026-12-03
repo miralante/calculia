@@ -113,6 +113,13 @@
     parityTransfer: 'Knowing if a number is even or odd helps split into teams or take turns.',
 
     /* Even and odd menu: its two activities. */
+    /* The menu of the tool: its line under the header, its title and its text. */
+    ui: {
+      menuInstruction: 'Choose what to practise',
+      menuTitle: 'What do you want to practise?',
+      menuText: 'Learn the rule with examples, or play to group the numbers.'
+    },
+
     group: {
       conoce: { name: 'Learn about even and odd numbers', detail: 'Look at the dots: one left alone or all paired up?' },
       agrupaBasic: { name: 'Group the numbers from 0 to 9', detail: 'Even and odd with the basic numbers.' },
@@ -126,7 +133,6 @@
       oddName: 'Odd',
       prompt: 'Drag each number into its set, or tap a number and then a set.',
       selected: 'Number {a} picked: tap Even or Odd.',
-      right: '{a} goes in {g}.',
       wrong: '{a} does not go in {g}. Look at its last digit.',
       wrongSingle: '{a} does not go in {g}. Make pairs with its dots and see if one is left over.',
       done: 'All in their set. Well done!',
