@@ -618,7 +618,6 @@ button.money:disabled { cursor: default; }
    el padding vertical. Engordamos también los títulos de actividad. */
 @media (min-width: 1024px) {
   .card { padding: calc(var(--espacio) * 1.5); }
-  .suite-chrome-activity h1 { font-size: 2.25rem; }
 }
 
 /* suite:answer-round:begin
