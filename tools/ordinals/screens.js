@@ -21,7 +21,7 @@
   /* Cifra abreviada del ordinal: el dígito pegado al indicador de
      ordinal (en español) o al sufijo st/nd/rd/th (en inglés). Se
      concatena en runtime y nunca aparece como literal en el fuente: así
-     lo exige scripts/check.js (punto 6.1), que prohíbe por substring las
+     lo exige scripts/checks/check.js (punto 6.1), que prohíbe por substring las
      formas abreviadas en todo lo que se sirve al navegador. */
   function abbrev(n) {
     if (App.i18n.locale() === 'en') {

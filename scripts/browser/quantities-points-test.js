@@ -11,7 +11,7 @@ const http = require('node:http');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, '..', '..');
 const PAGE = '/tools/quantities/index.html';
 const LOCALE = 'es-ES';
 const MIME_TYPES = {

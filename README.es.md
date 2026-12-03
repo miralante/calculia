@@ -129,7 +129,7 @@ con su propio punto de entrada:
 |---|---|---|---|
 | 👤 **Persona usuaria** (persona tipo) | Practica actividades de cálculo y razonamiento | Abre la app en un navegador; no lee ni escribe código | La aplicación — no hace falta leer nada más |
 | ❤️ **Apoyo / familia / docente** | Acompaña a la persona usuaria o usa Calculia con un grupo | Elige actividades que encajen con un objetivo de aprendizaje; supervisa el progreso por las estrellas ⭐ | [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) (la sección "Apoyo") |
-| 💻 **Construcción / desarrollador/a** | Mantiene el catálogo, el núcleo compartido y el CI | Implementa actividades en `tools/<slug>/`, ejecuta `node scripts/check.js`, despliega | [`CLAUDE.md`](CLAUDE.md) |
+| 💻 **Construcción / desarrollador/a** | Mantiene el catálogo, el núcleo compartido y el CI | Implementa actividades en `tools/<slug>/`, ejecuta `node scripts/checks/check.js`, despliega | [`CLAUDE.md`](CLAUDE.md) |
 
 Ver [`doc/es/roles.md`](doc/es/roles.md) para la descripción completa
 de los roles y los patrones trio/par/único en el conjunto de la suite.
@@ -185,13 +185,13 @@ Para añadir una actividad nueva:
    `sw.js`. El progreso se guarda desde la propia actividad; no hay una
    página `config/`. `index.html` pública mantiene Números Romanos y Formas.
 3. Sube el `VERSION` en `sw.js` (p. ej. `calculia-vN` → `calculia-vN+1`).
-4. Añade el slug a `STRING_LOCALES` en `scripts/check.js` solo si vas a
+4. Añade el slug a `STRING_LOCALES` en `scripts/checks/check.js` solo si vas a
    añadir un idioma nuevo (raro).
 
 Para ampliar los **datos** de una actividad existente, edita su
 `data.js` (más `data.js` dividido por idioma si lo hay) —
 
-ode scripts/check.js` impone paridad de claves entre
+ode scripts/checks/check.js` impone paridad de claves entre
 `strings.es.js` y `strings.en.js`.
 
 ---
@@ -199,7 +199,7 @@ ode scripts/check.js` impone paridad de claves entre
 ## ✅ Validar los cambios
 
 ```bash
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 No hace falta 
@@ -276,7 +276,7 @@ re-validación tras cambios grandes:
 rm -rf .cache tools/.cache assets/.cache  # solo si están presentes
 ```
 
-El script `scripts/check.js` es el único paso de "test" y el único
+El script `scripts/checks/check.js` es el único paso de "test" y el único
 script que necesita correr en local.
 
 ---

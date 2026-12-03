@@ -317,7 +317,7 @@ Dónde se aplica y dónde no:
   usa la app, y es exactamente donde debe explicarse el objetivo real
   del producto (ver §2 y §3).
 
-Esta regla se comprueba automáticamente: `node scripts/check.js`
+Esta regla se comprueba automáticamente: `node scripts/checks/check.js`
 falla si cualquiera de esos términos aparece en los archivos que ve
 quien usa la app.
 
@@ -579,7 +579,7 @@ está diciendo que hace un ejercicio de niño, y eso sobra. En lo que se
 sirve al navegador no aparecen etapas, cursos ni nombres de tema —
 tampoco en los comentarios del código, que se leen con "ver código
 fuente". La trazabilidad vive en [`TODO.md`](../../TODO.md) y en este
-documento, que no se sirven. `scripts/check.js` (punto 6.1) lo comprueba
+documento, que no se sirven. `scripts/checks/check.js` (punto 6.1) lo comprueba
 en cada cambio.
 
 Los niveles se nombran por lo que se hace en ellos ("Hasta 10", "Sumar

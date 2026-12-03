@@ -312,7 +312,7 @@ Where it applies and where it doesn't:
   the end user, and that's exactly where the product's real objective
   must be explained (see §2 and §3).
 
-This rule is checked automatically: `node scripts/check.js` fails if
+This rule is checked automatically: `node scripts/checks/check.js` fails if
 any of those terms show up in the files the end user sees.
 
 ### 4.1 Public-facing wording: "persona tipo" euphemism
@@ -563,7 +563,7 @@ them they are doing a child's exercise, and that has no place here.
 Nothing served to the browser names a stage, a school year or a syllabus
 topic — not even in code comments, which are readable through "view
 source". The traceability lives in [`TODO.md`](../../TODO.md) and in this
-document, neither of which is served. `scripts/check.js` (check 6.1)
+document, neither of which is served. `scripts/checks/check.js` (check 6.1)
 enforces it on every change.
 
 Levels are named after what you do in them ("Up to 10", "Add 5", "Fewer

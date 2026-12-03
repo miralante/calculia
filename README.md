@@ -124,7 +124,7 @@ own entry point:
 |---|---|---|---|
 | 👤 **End user** (typical user profile) | Practices math and reasoning activities | Opens the app in a browser; doesn't read or write code | The app — nothing else to read |
 | ❤️ **Support / family / teacher** | Helps an end user pick the right activity, or uses Calculia with a group | Picks activities that fit a learning objective; supervises progress via stars ⭐ | [`CONTRIBUTING.md`](CONTRIBUTING.md) (the "Support" section) |
-| 💻 **Build / developer** | Maintains the catalog, the shared core, and the CI | Implements activities in `tools/<slug>/`, runs `node scripts/check.js`, deploys | [`CLAUDE.md`](CLAUDE.md) |
+| 💻 **Build / developer** | Maintains the catalog, the shared core, and the CI | Implements activities in `tools/<slug>/`, runs `node scripts/checks/check.js`, deploys | [`CLAUDE.md`](CLAUDE.md) |
 
 See [`doc/en/roles.md`](doc/en/roles.md) for the full role description
 and the trio-vs-pair-vs-sole patterns across the apps of the suite.
@@ -183,12 +183,12 @@ To add a new activity:
       exposes the two front-door activities in this order: Roman
       Numerals, Shapes.
 3. Bump `VERSION` in `sw.js` (e.g. `calculia-vN` → `calculia-vN+1`).
-4. Add the slug to `STRING_LOCALES` in `scripts/check.js` only if
+4. Add the slug to `STRING_LOCALES` in `scripts/checks/check.js` only if
    you're adding a new locale (rare).
 
 To expand the **data** of an existing activity, edit its `data.js`
 (plus `data.js` locale-split if any) — 
-ode scripts/check.js`
+ode scripts/checks/check.js`
 enforces key parity between `strings.es.js` and `strings.en.js`.
 
 ---
@@ -196,7 +196,7 @@ enforces key parity between `strings.es.js` and `strings.en.js`.
 ## ✅ Validating changes
 
 ```bash
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 No 
@@ -268,7 +268,7 @@ after large changes:
 rm -rf .cache tools/.cache assets/.cache  # only if present
 ```
 
-The `scripts/check.js` script is the only "test" step and the only
+The `scripts/checks/check.js` script is the only "test" step and the only
 script that needs to run locally.
 
 ---

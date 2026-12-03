@@ -73,7 +73,7 @@ writing any code.**
       audio preference in settings.
 - [ ] Progress saved to `localStorage` only; no network call.
 - [ ] Service worker cache `VERSION` bumped in `sw.js`.
-- [ ] `node scripts/check.js` passes.
+- [ ] `node scripts/checks/check.js` passes.
 
 ## 5. See also
 

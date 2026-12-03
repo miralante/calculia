@@ -2,7 +2,7 @@
 /* Checks: every App.backStep (in a tool's app.js or in the shared activity-*.js templates)
    steps back to the activity's menu (screenMenu / openMenu). The header "← Volver" uses it
    from inside an activity and falls back to the hub (the link's href) from the menu.
-   Runs with the shared context of scripts/check.js. */
+   Runs with the shared context of scripts/checks/check.js. */
 module.exports = function (ctx) {
   var fs = ctx.fs, path = ctx.path, ROOT = ctx.ROOT;
   var failures = ctx.failures, rel = ctx.rel;

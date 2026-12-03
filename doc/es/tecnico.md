@@ -95,7 +95,7 @@ calculia/
 └── _headers                # Cabeceras de caché y seguridad de Cloudflare Pages
 ```
 
-Misma arquitectura de tres niveles que Apptonomia, acotada a 30 actividades. La portada `index.html` enlaza todas las actividades salvo los hijos de los hubs de grupo (Números, Comunes, Tiempo, Números ordinales), a los que se llega desde su hub. No hay página `dev/`: `scripts/checks/catalog.js` falla si aparece. La lista de slugs vive en `scripts/check.js`.
+Misma arquitectura de tres niveles que Apptonomia, acotada a 30 actividades. La portada `index.html` enlaza todas las actividades salvo los hijos de los hubs de grupo (Números, Comunes, Tiempo, Números ordinales), a los que se llega desde su hub. No hay página `dev/`: `scripts/checks/catalog.js` falla si aparece. La lista de slugs vive en `scripts/checks/check.js`.
 
 ### 2.1 `assets/` — núcleo compartido, conservado entero
 
@@ -194,7 +194,7 @@ patrones (ambos válidos):
   concreta por pregunta; o `App.utils.shuffle(list).slice(0, N)` cuando
   la ronda toma N elementos de un pool mayor.
 
-Un check en `scripts/check.js` (sección 5, "Estructura de la ronda")
+Un check en `scripts/checks/check.js` (sección 5, "Estructura de la ronda")
 comprueba que toda actividad con preguntas de opción múltiple baraja
 las opciones y que toda actividad con un pool mayor que la ronda baraja
 el orden. Las actividades mecánicas (`puzzle`, `stories`,
@@ -218,7 +218,7 @@ Una actividad cuyo código crece se parte según lo que hace:
 
 `model.js`, `comma.js`, `screens.js`, `counter.js` y `art.js` son los únicos
 ficheros extra que puede tener una actividad (`EXTRA_MODULES` en
-`scripts/check.js`). Cada uno aparece en `sw.js` y lo carga `index.html` antes
+`scripts/checks/check.js`). Cada uno aparece en `sw.js` y lo carga `index.html` antes
 de `app.js`. `art.js` guarda los dibujos (`shapes`): SVG como texto, publicado
 como `App.shapesArt`, que `model.js` lee mediante alias.
 
@@ -233,7 +233,7 @@ cascada no cambia.
 El `styles.css` de una actividad puede añadir propiedades que el componente no
 fija, y puede colorear su acento con `color: var(--mod-…)` (su identidad). No
 puede cambiar un valor que el componente ya fija: eso es deriva.
-`node scripts/css-drift.js` lista cada override de ese tipo; las copias idénticas
+`node scripts/checks/css-drift.js` lista cada override de ese tipo; las copias idénticas
 se eliminan. Las copias de opción y de respuesta que el informe sigue marcando
 (divisibility-test, head-math, math-tables, multiples, prime-composite) mantienen
 el aspecto del flujo en páginas que no usan el motor: es una decisión por página
@@ -330,7 +330,7 @@ todavía no tiene motor compartido, la sección lo dice.
 | Ronda | `buildRound` devuelve los tipos de pregunta de la ronda, barajados. `makeQuestion(tipo)` devuelve `{ prompt, hint, options, explanation }`, con opciones `[{ html, aria, correct }]` (contrato en 2.2.1) | Actividad |
 | Retroalimentación | Acierto: una estrella y la explicación. Fallo: la pista, y la opción se apaga. Nunca se castiga. `App.feedback` para el tono y los bloqueos | Esqueleto |
 | Pantalla de logros | Sin pantalla final: la pantalla de logros (`celebrate`, en `feedback.js`) cierra la ronda con la felicitación, «Ya tienes X · A por las Y» y el botón «A por más», que empieza otra ronda. El «← Volver» de la cabecera sale de la actividad. | Esqueleto (regla de la pantalla de logros en `CLAUDE.md`) |
-| Ayudas compartidas | `App.utils` (`fill`, `rint`, `pick`, `shuffle`, `numericOptions`, …). Las copias locales están prohibidas para los nombres de `scripts/check.js` | Núcleo |
+| Ayudas compartidas | `App.utils` (`fill`, `rint`, `pick`, `shuffle`, `numericOptions`, …). Las copias locales están prohibidas para los nombres de `scripts/checks/check.js` | Núcleo |
 
 El contrato en todas las familias: sin temporizadores, sin vidas, sin
 puntuación negativa, y cada error lleva a una pista y a otro intento.
@@ -460,7 +460,7 @@ modo de opciones, con la respuesta escrita y el audio del motor.)
    lógica es grande (2.2.2.1). Registrar la tarjeta en `index.html`, su fila de
    progreso en `settings/` y sus ficheros en `sw.js` (`ARCHIVOS`), y subir
    `VERSION`.
-6. Ejecutar `node scripts/check.js`, `node scripts/smoke-sw.js` y la prueba de
+6. Ejecutar `node scripts/checks/check.js`, `node scripts/checks/smoke-sw.js` y la prueba de
    interfaz, y subir `VERSION` en `sw.js` si cambió un fichero en caché.
 
 Las familias y sus usuarios se anotan en la documentación en el momento de cada
@@ -498,7 +498,7 @@ añadir un tercer locale se sigue la receta de
 Resumen: `strings.<locale>.js` por actividad/landing registra cada
 uno un idioma con `App.i18n.register(dict, '<locale>')`; ambos
 archivos se cargan siempre y `App.i18n.locale()` decide cuál está
-activo. `scripts/check.js` comprueba la paridad de claves entre todos
+activo. `scripts/checks/check.js` comprueba la paridad de claves entre todos
 los archivos de locale para cada `tools/<slug>/`, además de la raíz del sitio,
 `settings/` y `legal/`.
 
@@ -542,7 +542,7 @@ generalizar al añadir un tercer idioma (mapa `BCP47` en `i18n.js`,
 ## 5. Verificación
 
 ```bash
-node scripts/check.js
+node scripts/checks/check.js
 ```
 
 No hace falta `npm install`. Para una pasada manual: abre
@@ -765,7 +765,7 @@ la **plantilla**; las desviaciones se indican donde apliquen.
 
 Cada carpeta standalone trae su propio par `strings.es.js` /
 `strings.en.js`. Siguen el patrón **clave plana,
-IIFE-register**; `scripts/check.js` extrae el diccionario vía
+IIFE-register**; `scripts/checks/check.js` extrae el diccionario vía
 `vm.createContext` con un stub `App.i18n.register` y verifica
 la paridad de claves entre locales.
 
@@ -904,7 +904,7 @@ Dos reglas gobiernan cambios en `FILES`:
    vieja para siempre, porque el handler `activate` solo
    purga caches con un nombre distinto.
 
-`scripts/check-version-bump.js` aplica (2): hace
+`scripts/checks/check-version-bump.js` aplica (2): hace
 `git show HEAD:sw.js` para ver qué `VERSION` había en el
 último commit, lo compara contra el `VERSION` actual, y
 verifica que `FILES` y el diff contra HEAD coincidan. Si no
@@ -936,7 +936,7 @@ esta lista estén actualizados:
    `DATA.templates.<locale>`, `DATA.numpadSteps.<locale>`).
 6. `sw.js`: añadir los nuevos `strings.<locale>.js` a
    `FILES` y bumpear `VERSION`.
-7. `scripts/check.js`: la verificación de paridad funciona
+7. `scripts/checks/check.js`: la verificación de paridad funciona
    en N locales sin cambios de código (los coge todos vía
    `fs.readdirSync`); confirmar que el script sigue pasando
    tras añadir el locale.
@@ -996,8 +996,8 @@ ficheros de superficie (`*.html`, `*.js`, `*.css`, `sw.js`,
 `manifest.json`, `data.js`):
 
 ```bash
-node scripts/check.js           # debe reportar OK (N checks, sin fallos)
-node scripts/check-version-bump.js   # debe pasar
+node scripts/checks/check.js           # debe reportar OK (N checks, sin fallos)
+node scripts/checks/check-version-bump.js   # debe pasar
 ```
 
 Después abrir las páginas afectadas en un navegador en

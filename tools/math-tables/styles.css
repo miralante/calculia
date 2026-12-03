@@ -198,6 +198,6 @@
 
 .emoji-large { font-size: 96px; }
 
-/* Option and feedback rules of this activity (kept per page; see scripts/css-drift.js). */
+/* Option and feedback rules of this activity (kept per page; see scripts/checks/css-drift.js). */
 .option-btn { min-width: 96px; font-size: var(--texto-grande); font-variant-numeric: tabular-nums; }
 .option-btn:disabled { opacity: 0.45; }

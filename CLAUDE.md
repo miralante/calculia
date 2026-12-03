@@ -34,6 +34,31 @@ fit the viewport, preserve usable touch targets, and avoid fixed heights or
 large empty vertical zones. Check 320px, 375px, 768px and desktop before
 shipping a layout change.
 
+## Scripts layout (suite-wide)
+
+Every app of the suite organises `scripts/` the same way, so a script that
+lives in one app can be found in the same place in the others:
+
+| Folder | What lives there |
+|---|---|
+| `scripts/browser/` | scripts that drive a real browser (Playwright/Chromium): the UI crawler, the SW-redirect gate, the offline smoke |
+| `scripts/build/` | generators that write into the app (head, llms.txt, dictionary data) |
+| `scripts/checks/` | gates and audits that run with plain Node, without a browser |
+| `scripts/content/` | content authoring tools (entries, pictograms, translations) |
+| `scripts/dev/` | local servers, git hooks and housekeeping |
+| `scripts/one-off/` | one-shot scripts, kept for the record |
+
+The npm script names are the contract (`npm run lint`, `npm run test:crawl`,
+`npm run test:sw`, `npm run test:sw-redirects`, `npm run test:offline`);
+the folder only says what kind of script it is. `scripts/ingest/` (the content
+pipeline), `scripts/download/` (caches) and `scripts/suite/` (the canonical
+kit in apptonomia) are app-specific.
+
+The canonical kit lives in `apptonomia/scripts/suite/` and is copied into the
+apps by `scripts/sync-suite-test-kit.js`, `scripts/sync-check-common.js` and
+`scripts/sync-suite-crawler.js`. Edit the canonical file and run the sync;
+never edit a copy by hand.
+
 ## Commands
 
 There is no app build step or runtime dependency. The root `package.json`
@@ -46,7 +71,7 @@ HTML/CSS/JS.
 - **Validate everything** (this repo's only "test" step, and what CI runs
   on every PR via `.github/workflows/validate.yml`):
   ```
-  node scripts/check.js
+  node scripts/checks/check.js
   ```
   It checks JS syntax, activity folder structure, es/en key parity
   (`tools/`, the site root and `legal/`), `sw.js` ↔ disk parity, and
@@ -125,7 +150,7 @@ pages, and no `/team/` page.
   there too. Never ship a product change that exists only in one
   language.
 - **Self-test**: change the `es` file, then mirror in the `en` file
-  before opening the PR. `scripts/check.js` enforces key parity but
+  before opening the PR. `scripts/checks/check.js` enforces key parity but
   not translation quality — proofread both.
 - Full reference (App.i18n core, number/time formatting, landing
   selector, recipe to add a third language):
@@ -141,7 +166,7 @@ BCP-47 map, per-locale decimal separator). To add a third language, see
 [`doc/es/I18N.md`](doc/es/I18N.md)) — it documents the three remaining
 binary `es`/`en` spots and the recipe (registers the locale, adds a
 button, writes 12 `strings.<locale>.js` files, updates `sw.js` and
-`scripts/check.js`'s `STRING_LOCALES`, bumps `VERSION`).
+`scripts/checks/check.js`'s `STRING_LOCALES`, bumps `VERSION`).
 
 ## graphify
 
@@ -160,9 +185,9 @@ for the topic (`doc/en/SPEC.md` for product/accessibility rules,
 not a copy in this file. Keep changes minimal and on-target.
 
 Before finishing:
-1. Run `node scripts/check.js`.
-2. Before pushing, run `npm run test:ui`, `node scripts/smoke-sw.js`,
-   and `node scripts/check-version-bump.js`; do not push if any fails.
+1. Run `node scripts/checks/check.js`.
+2. Before pushing, run `npm run test:ui`, `node scripts/checks/smoke-sw.js`,
+   and `node scripts/checks/check-version-bump.js`; do not push if any fails.
 3. If you add or rename an activity: create `tools/<slug>/` with the 6
    canonical files, add its card to `index.html` (+ `strings.*.js`),
    its progress row to `settings/index.html` (+ `settings/strings.*.js`),
@@ -311,7 +336,7 @@ Implementation invariants (sheet mode):
   by 1 on the same event. The end screen (`#screenEnd`) is no
   longer reached between rounds; the sheet is the only test UI.
 - `children` is a banned word in this repo (see §Public-facing
-  wording below and the `children` term in `scripts/check.js`),
+  wording below and the `children` term in `scripts/checks/check.js`),
   so DOM access uses `querySelectorAll('.test-sheet-card')`
   rather than `.children`. Don't reintroduce the property name.
 

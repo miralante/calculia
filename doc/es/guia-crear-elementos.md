@@ -78,7 +78,7 @@ ningún código.**
 - [ ] Progreso guardado solo en `localStorage`; sin llamadas de
       red.
 - [ ] Caché del service worker: `VERSION` subida en `sw.js`.
-- [ ] `node scripts/check.js` pasa.
+- [ ] `node scripts/checks/check.js` pasa.
 
 ## 5. Ver también
 

@@ -405,7 +405,7 @@ problema: son 3 sub-actividades más que comparten un único contador.
 los fallos de esta ronda (cada nivel de cada actividad, el flujo completo
 hasta la pantalla final, y un comprobador por actividad de que el dibujo dice
 lo mismo que la respuesta) están fuera del repo, así que no los ejecuta nadie
-más y CI no los ve. `scripts/check.js` valida la estructura, no el
+más y CI no los ve. `scripts/checks/check.js` valida la estructura, no el
 comportamiento: el borrado de la pantalla final pasó por CI sin una sola
 queja. Convertirlos en `scripts/drive-*.js` y añadirlos a
 `.github/workflows/validate.yml` es el siguiente paso de mayor valor.

@@ -1,6 +1,6 @@
 /* Probe: does the Roman numeral of the introduction carousel keep its size?
    Run:
-     PLAYWRIGHT_MODULE_PATH=<npm root -g> node scripts/probe-roman-simbolo.js
+     PLAYWRIGHT_MODULE_PATH=<npm root -g> node scripts/browser/probe-roman-simbolo.js
 
    Why this probe exists. The carousel card (.carousel-display) is shared by
    every activity and it sizes the BOX, not what is inside it: the size of
@@ -22,10 +22,10 @@
 'use strict';
 
 const path = require('node:path');
-const { startServer } = require('./serve');
+const { startServer } = require('../serve');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, '..', '..');
 const PAGE = '/tools/roman-numerals/';
 
 /* The symbol must be clearly bigger than the text of the page. The body

@@ -7,8 +7,8 @@
    matched by its literal prefix ('q.'), so the check stays on the safe side:
    it can miss a dead key, but it does not report a live one.
 
-     node scripts/dead-strings.js           report per activity
-     node scripts/dead-strings.js --apply   remove the single-line keys that
+     node scripts/checks/dead-strings.js           report per activity
+     node scripts/checks/dead-strings.js --apply   remove the single-line keys that
                                             are unused in both locales
 
    The shared core dictionary (assets/js/i18n.js) is not checked here. */
@@ -18,7 +18,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..', '..');
 const APPLY = process.argv.includes('--apply');
 
 function loadDict(file) {

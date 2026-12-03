@@ -1,5 +1,5 @@
 'use strict';
-/* Checks: _headers and _redirects limits, CSS class coverage, file sizes and the Socratic hint. Runs with the shared context of scripts/check.js. */
+/* Checks: _headers and _redirects limits, CSS class coverage, file sizes and the Socratic hint. Runs with the shared context of scripts/checks/check.js. */
 module.exports = function (ctx) {
   var fs = ctx.fs, path = ctx.path, vm = ctx.vm, ROOT = ctx.ROOT;
   var failures = ctx.failures, largeFileWarnings = ctx.largeFileWarnings;

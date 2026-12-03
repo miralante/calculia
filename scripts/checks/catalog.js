@@ -1,5 +1,5 @@
 'use strict';
-/* Checks: public/private catalog split, the round shuffle contract and the shared helpers. Runs with the shared context of scripts/check.js. */
+/* Checks: public/private catalog split, the round shuffle contract and the shared helpers. Runs with the shared context of scripts/checks/check.js. */
 module.exports = function (ctx) {
   var fs = ctx.fs, path = ctx.path, vm = ctx.vm, ROOT = ctx.ROOT;
   var failures = ctx.failures, largeFileWarnings = ctx.largeFileWarnings;

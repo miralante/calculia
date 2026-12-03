@@ -470,11 +470,11 @@ var FILES = [
   './tools/wallet/strings.es.js',
   './tools/wallet/strings.en.js',
   './tools/wallet/styles.css',
-  // shared shell files added by scripts/sync-sw-files.js
+  // shared shell files added by scripts/dev/sync-sw-files.js
   './assets/js/classic-quiz.js',
-  // shared shell files added by scripts/sync-sw-files.js
+  // shared shell files added by scripts/dev/sync-sw-files.js
   './assets/js/activity-flow-gallery.js',
-  // shared shell files added by scripts/sync-sw-files.js
+  // shared shell files added by scripts/dev/sync-sw-files.js
   './assets/js/time.js',
 ];
 

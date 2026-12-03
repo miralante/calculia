@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* ============================================================
-   Calculia — scripts/check.js
+   Calculia — scripts/checks/check.js
    Structural check with no dependencies (plain Node only).
-   Usage: node scripts/check.js
+   Usage: node scripts/checks/check.js
    Checks:
    1. That every .js file in tools/, the landing at the site root, legal/ and
       assets/js/ parses (equivalent to `node --check`).
@@ -81,7 +81,7 @@ var execFileSync = require('child_process').execFileSync;
 var execFile = require('child_process').execFile;
 var common = require('./check-common.js');
 
-var ROOT = path.join(__dirname, '..');
+var ROOT = path.join(__dirname, '..', '..');
 var failures = [];
 var largeFileWarnings = [];
 
@@ -129,11 +129,11 @@ var ctx = {
   LANDING_FILES: LANDING_FILES, execFileSync: execFileSync, execFile: execFile, shared: {}, parseJobs: null
 };
 ['structure', 'strings', 'catalog', 'content', 'assets', 'design', 'back-step'].forEach(function (name) {
-  require('./checks/' + name + '.js')(ctx);
+  require('./' + name + '.js')(ctx);
 });
 
 /* --- Result --- */
-/* The same output as every suite app (scripts/check-common.js: finish). */
+/* The same output as every suite app (scripts/checks/check-common.js: finish). */
 ctx.parseJobs.then(function () {
   common.finish({ checks: ctx.checks, failures: ctx.failures, warnings: ctx.largeFileWarnings });
 });

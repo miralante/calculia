@@ -1,5 +1,5 @@
 'use strict';
-/* Checks: every .js file parses, the tools/<slug>/ anatomy and the sw.js FILES parity. Exports the shared list (slugs, toolsDir, ...). Runs with the shared context of scripts/check.js. */
+/* Checks: every .js file parses, the tools/<slug>/ anatomy and the sw.js FILES parity. Exports the shared list (slugs, toolsDir, ...). Runs with the shared context of scripts/checks/check.js. */
 module.exports = function (ctx) {
   var fs = ctx.fs, path = ctx.path, vm = ctx.vm, ROOT = ctx.ROOT;
   var failures = ctx.failures, largeFileWarnings = ctx.largeFileWarnings;
@@ -124,20 +124,20 @@ module.exports = function (ctx) {
   });
 
   /* Every shared shell file (assets/css, js, img, fonts) must be in FILES. The
-     same rule is enforced by scripts/sync-sw-files.js, which can add them. */
+     same rule is enforced by scripts/dev/sync-sw-files.js, which can add them. */
   ctx.checks += 1;
-  require('../sync-sw-files.js').missingShellFiles(swContent).forEach(function (entry) {
-    failures.push('sw.js: falta ' + entry + ' en FILES (ejecuta node scripts/sync-sw-files.js)');
+  require('../dev/sync-sw-files.js').missingShellFiles(swContent).forEach(function (entry) {
+    failures.push('sw.js: falta ' + entry + ' en FILES (ejecuta node scripts/dev/sync-sw-files.js)');
   });
 
   /* The tools/ block of FILES is generated from the folders: a stale or missing entry is reported here. */
   ctx.checks += 1;
-  var drift = require('../sync-sw-files.js').toolsDrift(swContent);
+  var drift = require('../dev/sync-sw-files.js').toolsDrift(swContent);
   drift.missing.forEach(function (entry) {
-    failures.push('sw.js: falta ' + entry + ' en FILES (ejecuta node scripts/sync-sw-files.js)');
+    failures.push('sw.js: falta ' + entry + ' en FILES (ejecuta node scripts/dev/sync-sw-files.js)');
   });
   drift.stale.forEach(function (entry) {
-    failures.push('sw.js: ' + entry + ' en FILES pero no existe en disco (ejecuta node scripts/sync-sw-files.js)');
+    failures.push('sw.js: ' + entry + ' en FILES pero no existe en disco (ejecuta node scripts/dev/sync-sw-files.js)');
   });
 
   slugs.forEach(function (slug) {

@@ -1,10 +1,11 @@
 'use strict';
 
-/* Browser test for tools/parity ("Pares e impares"). Drives the real page with
-   Chromium through Playwright: walks the explanation (0 to 9, each with its
-   parity word), the five real-life examples and the reminder, answers a full
-   test round of ten questions, and checks the layout at phone and desktop widths.
-   Run with: npm run test:parity-ui
+/* Browser test for tools/ordinals ("Números ordinales"). Drives the real page
+   with Chromium through Playwright: walks the explanation carousel (the race and
+   the ordinal cards) in Spanish and in English, checks the four real-life
+   examples and the reminder, answers a full test round, and checks the layout at
+   phone and desktop widths.
+   Run with: npm run test:ordinals-ui
    This is the only browser check of the activity: it runs against the same
    static files the page serves, with no preview server. */
 
@@ -14,8 +15,8 @@ const http = require('node:http');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 
-const ROOT = path.resolve(__dirname, '..');
-const PAGE = '/tools/parity/index.html';
+const ROOT = path.resolve(__dirname, '..', '..');
+const PAGE = '/tools/ordinals/index.html';
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
@@ -23,18 +24,23 @@ const MIME_TYPES = {
   '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2',
 };
 const WIDTHS = [320, 375, 768, 1280];
-/* DATA.blocks in tools/parity/data.js: 4 dots + 3 numbers + 3 big = 10 questions. */
-const QUESTIONS = 10;
-/* Explanation slides 0 to 9 (SEQ_MAX), then one closing slide with no copy. */
-const SEQ_MAX = 9;
-const REAL_TITLES = {
-  es: ['Zapatos', 'Una zapatilla', 'Media docena', 'Triciclo', 'Trébol'],
-  en: ['Shoes', 'One slipper', 'Half a dozen', 'Tricycle', 'Clover'],
-};
-const WORDS = {
-  es: { even: 'Par', odd: 'Impar', evenWord: /\bpar\b/, oddWord: /\bimpar\b/ },
-  en: { even: 'Even', odd: 'Odd', evenWord: /\beven\b/i, oddWord: /\bodd\b/i },
-};
+const QUESTIONS = 10; /* DATA.perRound in tools/ordinals/data.js */
+/* The question that asks for a place: how the prompt names it in each
+   language, and how many rounds the test plays before giving up on meeting
+   one (the round is random and only one of its five modes is that one). */
+const ARROW_WORD = { es: 'flecha', en: 'arrow' };
+const ROUNDS_TO_FIND_POSITION = 8;
+
+/* The words each explanation card shows, in the order of the carousel
+   (DATA.carousel) after the race. Spanish first, English second. */
+const CAROUSEL = [
+  [4, 'cuarto', 'fourth'], [5, 'quinto', 'fifth'], [6, 'sexto', 'sixth'],
+  [7, 'séptimo', 'seventh'], [8, 'octavo', 'eighth'], [9, 'noveno', 'ninth'],
+  [10, 'décimo', 'tenth'], [11, 'undécimo', 'eleventh'], [12, 'duodécimo', 'twelfth'],
+  [20, 'vigésimo', 'twentieth'], [30, 'trigésimo', 'thirtieth'], [40, 'cuadragésimo', 'fortieth'],
+];
+const RACE = { es: ['primero', 'segundo', 'tercero'], en: ['first', 'second', 'third'] };
+const REAL_TITLES = { es: 4, en: 4 }; /* DATA.real has four examples in both languages */
 const LOCALE_CLOCK = { es: 'es-ES', en: 'en-US' };
 
 function startServer() {
@@ -69,17 +75,31 @@ async function openActivity(browser, base, locale) {
   return { context, page, errors };
 }
 
-/* Explanation: each slide 0 to 9 shows its number and its parity word; the last
-   slide has no copy. */
-async function checkExplanation(browser, base, locale) {
-  const w = WORDS[locale];
+async function visibleText(page, selector) {
+  return page.locator(selector).isVisible().then(v => (v ? page.textContent(selector) : ''));
+}
+
+/* Explanation: the race, then each ordinal card. */
+async function testExplanationCarouselInSpanish(browser, base) {
+  await checkCarousel(browser, base, 'es');
+}
+
+async function testExplanationCarouselInEnglish(browser, base) {
+  await checkCarousel(browser, base, 'en');
+}
+
+async function checkCarousel(browser, base, locale) {
+  const idx = locale === 'es' ? 0 : 1;
   const { context, page, errors } = await openActivity(browser, base, locale);
   try {
-    for (let n = 0; n <= SEQ_MAX; n++) {
-      assert.equal(await page.textContent('#introTitle'), String(n), `${locale}: slide ${n} shows its number`);
-      const word = n % 2 === 0 ? w.even : w.odd;
-      assert.equal(await page.textContent('#introText'), word, `${locale}: slide ${n} says ${word}`);
+    const race = await page.textContent('#introVisual');
+    for (const word of RACE[locale]) {
+      assert.ok(race.includes(word), `${locale}: the race card names "${word}", got "${race}"`);
+    }
+    for (const card of CAROUSEL) {
       await page.locator('#introNext').click();
+      const text = await page.textContent('#introVisual');
+      assert.ok(text.includes(card[idx + 1]), `${locale}: card ${card[0]} shows "${card[idx + 1]}", got "${text}"`);
     }
     assert.deepEqual(errors, [], `${locale}: no page errors walking the explanation`);
   } finally {
@@ -87,33 +107,18 @@ async function checkExplanation(browser, base, locale) {
   }
 }
 
-async function testExplanationInSpanish(browser, base) {
-  await checkExplanation(browser, base, 'es');
-}
-
-async function testExplanationInEnglish(browser, base) {
-  await checkExplanation(browser, base, 'en');
-}
-
-/* The last real-life card shows «Empezar a practicar» (#realContinue), not «→». */
-async function goThroughRealLife(page, count) {
-  for (let i = 0; i < count - 1; i++) await page.locator('#realNext').click();
-  await page.locator('#realContinue').click();
-}
-
-/* Real-life examples: five cards, each named and drawn. */
+/* Real-life examples: four cards, each with its title and a drawing. */
 async function testRealLifeExamples(browser, base) {
   const { context, page, errors } = await openActivity(browser, base, 'es');
   try {
-    for (let i = 0; i < SEQ_MAX + 1; i++) await page.locator('#introNext').click();
     await page.locator('#introContinue').click();
-    await page.waitForSelector('#realNext', { state: 'visible' });
-    for (let i = 0; i < REAL_TITLES.es.length; i++) {
-      const screen = await page.textContent('#screenReal');
-      assert.ok(screen.includes(REAL_TITLES.es[i]), `real-life card ${i + 1} names "${REAL_TITLES.es[i]}"`);
-      const drawing = await page.locator('#realVisual').innerHTML();
-      assert.ok(drawing.trim().length > 0, `real-life card ${i + 1} has a drawing`);
-      if (i < REAL_TITLES.es.length - 1) await page.locator('#realNext').click();
+    await page.waitForSelector('#realVisual', { state: 'visible' });
+    for (let i = 0; i < REAL_TITLES.es; i++) {
+      const title = await page.textContent('#realTitle');
+      assert.ok(title && title.trim().length > 0, `real-life card ${i + 1} has a title`);
+      const drawn = await page.locator('#realVisual').evaluate(el => el.children.length);
+      assert.ok(drawn > 0, `real-life card ${i + 1} has a drawing`);
+      if (i < REAL_TITLES.es - 1) await page.locator('#realNext').click();
     }
     assert.deepEqual(errors, [], 'no page errors on the real-life examples');
   } finally {
@@ -121,18 +126,18 @@ async function testRealLifeExamples(browser, base) {
   }
 }
 
-/* The reminder states the rule with its last digits, then the test starts. */
+/* The reminder lists the series and then starts the test. */
 async function testReminderThenTest(browser, base) {
   const { context, page, errors } = await openActivity(browser, base, 'es');
   try {
-    for (let i = 0; i < SEQ_MAX + 1; i++) await page.locator('#introNext').click();
     await page.locator('#introContinue').click();
-    await goThroughRealLife(page, REAL_TITLES.es.length);
+    await page.waitForSelector('#realContinue', { state: 'visible' });
+    await page.locator('#realContinue').click();
     await page.waitForSelector('#reminderNext', { state: 'visible' });
-    assert.equal(await page.textContent('#reminderTitle'), 'Recuerda la regla', 'the reminder is titled "Recuerda la regla"');
+    assert.equal(await page.textContent('#reminderTitle'), 'Recuerda', 'the reminder is titled "Recuerda"');
     const body = await page.textContent('#reminderBody');
-    for (const digits of ['0 · 2 · 4 · 6 · 8', '1 · 3 · 5 · 7 · 9']) {
-      assert.ok(body.includes(digits), `the reminder lists ${digits}`);
+    for (const word of ['primero', 'undécimo', 'cuadragésimo']) {
+      assert.ok(body.includes(word), `the reminder lists "${word}"`);
     }
     await page.locator('#reminderNext').click();
     await page.waitForSelector('#testOptions button', { state: 'visible' });
@@ -146,38 +151,33 @@ async function testReminderThenTest(browser, base) {
    each wrong one brings them back. Returns the number of wrong tries. */
 async function solveQuestion(page) {
   let wrong = 0;
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 4; attempt++) {
     await page.locator('#testOptions button:not([disabled])').first().click();
     if (await page.locator('#testOptions button.correct').count()) return wrong;
     wrong += 1;
     await page.locator('#explanationWrap button').first().click();
   }
-  throw new Error('the question was not solved in three tries');
+  throw new Error('the question was not solved in four tries');
 }
 
-/* A full round: ten questions, one star per right answer, the explanation names
-   the parity of the number asked, and the round ends with the celebration. */
+/* A full round: every question is answered, one star per right answer, and the
+   round ends with the celebration. */
 async function testFullRoundGivesAStarPerAnswer(browser, base) {
   const { context, page, errors } = await openActivity(browser, base, 'es');
   try {
-    for (let i = 0; i < SEQ_MAX + 1; i++) await page.locator('#introNext').click();
     await page.locator('#introContinue').click();
-    await goThroughRealLife(page, REAL_TITLES.es.length);
+    await page.waitForSelector('#realContinue', { state: 'visible' });
+    await page.locator('#realContinue').click();
+    await page.waitForSelector('#reminderNext', { state: 'visible' });
     await page.locator('#reminderNext').click();
     for (let q = 0; q < QUESTIONS; q++) {
       await page.waitForSelector('#testOptions button', { state: 'visible' });
-      const prompt = await page.textContent('#testPrompt');
-      const n = Number(prompt.match(/\d[\d.]*/)[0].replace(/\./g, ''));
       await solveQuestion(page);
-      const explanation = await page.textContent('#explanation');
-      const w = WORDS.es;
-      if (n % 2 === 0) assert.ok(w.evenWord.test(explanation) && !w.oddWord.test(explanation),
-        `question ${q + 1}: ${n} is explained as par, got "${explanation}"`);
-      else assert.ok(w.oddWord.test(explanation), `question ${q + 1}: ${n} is explained as impar, got "${explanation}"`);
       await page.locator('#btnNext').click();
     }
     await page.waitForSelector('#app-celebration:not(.hidden)');
     assert.equal(await page.textContent('#stars'), `${QUESTIONS} ⭐`, 'one star per right answer');
+    /* The star count is kept after a reload. */
     await page.reload();
     await page.waitForSelector('#introNext', { state: 'visible' });
     assert.equal(await page.textContent('#stars'), `${QUESTIONS} ⭐`, 'the stars are still there after a reload');
@@ -191,9 +191,10 @@ async function testFullRoundGivesAStarPerAnswer(browser, base) {
 async function testWrongAnswerIsNotPunished(browser, base) {
   const { context, page, errors } = await openActivity(browser, base, 'en');
   try {
-    for (let i = 0; i < SEQ_MAX + 1; i++) await page.locator('#introNext').click();
     await page.locator('#introContinue').click();
-    await goThroughRealLife(page, REAL_TITLES.en.length);
+    await page.waitForSelector('#realContinue', { state: 'visible' });
+    await page.locator('#realContinue').click();
+    await page.waitForSelector('#reminderNext', { state: 'visible' });
     await page.locator('#reminderNext').click();
     await page.waitForSelector('#testOptions button', { state: 'visible' });
     await page.locator('#testOptions button:not([disabled])').first().click();
@@ -206,53 +207,6 @@ async function testWrongAnswerIsNotPunished(browser, base) {
       assert.equal(await page.locator('#explanationWrap').isVisible(), true, 'the hint is shown');
     }
     assert.deepEqual(errors, [], 'no page errors on a first answer');
-  } finally {
-    await context.close();
-  }
-}
-
-/* The tip of a wrong answer follows the number of digits of the number asked:
-   a number with two digits or more gets the shortcut ("look at the last digit");
-   a one-digit number does not, because it is its own last digit. */
-async function testLastDigitTipOnMultiDigitNumbers(browser, base) {
-  const { context, page, errors } = await openActivity(browser, base, 'es');
-  try {
-    for (let i = 0; i < SEQ_MAX + 1; i++) await page.locator('#introNext').click();
-    await page.locator('#introContinue').click();
-    await goThroughRealLife(page, REAL_TITLES.es.length);
-    await page.locator('#reminderNext').click();
-    let multi = 0;
-    let single = 0;
-    for (let q = 0; q < QUESTIONS; q++) {
-      await page.waitForSelector('#testOptions button', { state: 'visible' });
-      const prompt = await page.textContent('#testPrompt');
-      const n = Number(prompt.match(/\d[\d.]*/)[0].replace(/\./g, ''));
-      /* The wrong option on purpose: the tip of the question shows with the first miss. */
-      const labels = await page.$$eval('#testOptions button', els => els.map(el => el.textContent.trim()));
-      const wrong = n % 2 === 0 ? 'Impar' : 'Par';
-      const wrongIndex = labels.indexOf(wrong);
-      assert.ok(wrongIndex !== -1, `question ${q + 1}: the option "${wrong}" is on screen`);
-      await page.locator('#testOptions button').nth(wrongIndex).click();
-      const hint = await page.textContent('#explanation');
-      if (n >= 10) {
-        assert.ok(hint.includes('Mira la última cifra'),
-          `question ${q + 1}: ${n} has more than one digit, so the tip says "Mira la última cifra", got "${hint}"`);
-        multi += 1;
-      } else {
-        assert.ok(!hint.includes('Mira la última cifra'),
-          `question ${q + 1}: ${n} has one digit, so the tip does not talk about the last digit, got "${hint}"`);
-        single += 1;
-      }
-      /* «Entendido» brings the options back; then the right answer. */
-      await page.locator('#explanationWrap button').first().click();
-      const right = n % 2 === 0 ? 'Par' : 'Impar';
-      const rightIndex = (await page.$$eval('#testOptions button', els => els.map(el => el.textContent.trim()))).indexOf(right);
-      await page.locator('#testOptions button').nth(rightIndex).click();
-      await page.locator('#btnNext').click();
-    }
-    assert.ok(multi > 0, 'the round had at least one number with more than one digit');
-    assert.deepEqual(errors, [], 'no page errors while checking the tip of every question');
-    console.log(`     (numbers with one digit: ${single}, with more: ${multi})`);
   } finally {
     await context.close();
   }
@@ -273,15 +227,67 @@ async function testNoHorizontalScrollOnAnyWidth(browser, base) {
   }
 }
 
+/* The question that asks for a place shows the ordinal in its two forms: the
+   figure and the word. The round is random, so the test keeps playing rounds
+   until a question of that kind comes up (one of the five modes). */
+async function testPositionOptionsShowFigureAndWord(browser, base) {
+  for (const locale of ['es', 'en']) {
+    const { context, page, errors } = await openActivity(browser, base, locale);
+    try {
+      let found = false;
+      for (let round = 0; round < ROUNDS_TO_FIND_POSITION && !found; round++) {
+        if (round > 0) {
+          await page.reload();
+          await page.waitForSelector('#introNext', { state: 'visible' });
+        }
+        await page.locator('#introContinue').click();
+        await page.waitForSelector('#realContinue', { state: 'visible' });
+        await page.locator('#realContinue').click();
+        await page.waitForSelector('#reminderNext', { state: 'visible' });
+        await page.locator('#reminderNext').click();
+        for (let q = 0; q < QUESTIONS; q++) {
+          await page.waitForSelector('#testOptions button', { state: 'visible' });
+          const prompt = await page.textContent('#testPrompt');
+          if (prompt.includes(ARROW_WORD[locale])) {
+            found = true;
+            await assertPositionOptions(page, locale);
+            break;
+          }
+          await solveQuestion(page);
+          await page.locator('#btnNext').click();
+        }
+      }
+      assert.ok(found, `${locale}: a question about the arrow came up in ${ROUNDS_TO_FIND_POSITION} rounds`);
+      assert.deepEqual(errors, [], `${locale}: no page errors playing for a question about the arrow`);
+    } finally {
+      await context.close();
+    }
+  }
+}
+
+/* Each option of that question shows the figure and the word, and its
+   accessible name says the same two things (WCAG 2.5.3). */
+async function assertPositionOptions(page, locale) {
+  const options = await page.locator('#testOptions button').evaluateAll(buttons => buttons.map(button => ({
+    text: button.innerText.replace(/\s+/g, ' ').trim(),
+    aria: button.getAttribute('aria-label'),
+  })));
+  assert.equal(options.length, 3, `${locale}: the question of the place has three options`);
+  for (const option of options) {
+    assert.match(option.text, /^\d+\S*\s+\S+$/, `${locale}: the option shows the figure and the word: "${option.text}"`);
+    assert.equal(option.aria, option.text, `${locale}: the accessible name says the figure and the word`);
+  }
+}
+
 const TESTS = [
-  ['explanation names each number 0 to 9 with its parity, in Spanish', testExplanationInSpanish],
-  ['explanation names each number 0 to 9 with its parity, in English', testExplanationInEnglish],
-  ['real-life examples: five cards, each named and drawn', testRealLifeExamples],
-  ['the reminder states the rule, then the test starts', testReminderThenTest],
+  ['explanation shows the race and the ordinal cards in Spanish', testExplanationCarouselInSpanish],
+  ['explanation shows the race and the ordinal cards in English', testExplanationCarouselInEnglish],
+  ['real-life examples: four cards, each titled and drawn', testRealLifeExamples],
+  ['the reminder lists the series, then the test starts', testReminderThenTest],
   ['a full round gives one star per right answer, kept after a reload', testFullRoundGivesAStarPerAnswer],
   ['a wrong answer gives no star and shows the hint', testWrongAnswerIsNotPunished],
-  ['a number with more than one digit gets the "look at the last digit" tip', testLastDigitTipOnMultiDigitNumbers],
   ['no sideways scroll at 320, 375, 768 or 1280 px', testNoHorizontalScrollOnAnyWidth],
+  ['the options of the place show the figure and the word, in Spanish and English', testPositionOptionsShowFigureAndWord],
 ];
 
 async function main() {

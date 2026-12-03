@@ -99,7 +99,7 @@ without a separate architecture review.
 1. Edit the source-of-truth `strings.es.js` (`es` by default per the
    suite's language policy).
 2. Mirror the change in every other locale file (`en` minimum).
-3. Run `node scripts/check.js` to verify key parity.
+3. Run `node scripts/checks/check.js` to verify key parity.
 4. Open a PR with a one-line description.
 
 ### New language
@@ -127,7 +127,7 @@ loosening almost never is — open an issue first.
 
 ## ✅ Checklist before opening a PR
 
-- [ ] `node scripts/check.js` passes locally.
+- [ ] `node scripts/checks/check.js` passes locally.
 - [ ] If you added UI strings, **every supported locale** is in sync
       (at minimum `es` and `en`).
 - [ ] You tested in at least one real desktop browser (Chrome /

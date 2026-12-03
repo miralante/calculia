@@ -171,7 +171,7 @@ and the user will handle it separately.
 
 1. `i18n.js` + `dinero.js` + `feedback.js` + `storage.js` + `tts.js` + `utils.js` (shared core).
 2. `assets/css/` (CSS variables and class names) — separate commit.
-3. The site root, `settings/`, `legal/`, `scripts/check.js`, `sw.js`.
+3. The site root, `settings/`, `legal/`, `scripts/checks/check.js`, `sw.js`.
 4. Per activity (13 separate commits, alphabetical):
    - `tools/clock/`
    - `tools/fractions-measures/`
@@ -190,6 +190,6 @@ and the user will handle it separately.
 
 ## Validation per commit
 
-- `node scripts/check.js` (CI check; validates syntax, structure, key parity).
+- `node scripts/checks/check.js` (CI check; validates syntax, structure, key parity).
 - Manual smoke test of the touched area in a browser (the user runs this, since
   I cannot open localhost in a browser from this environment).

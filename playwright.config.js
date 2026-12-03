@@ -5,7 +5,7 @@
 // the config loads the same copy as the specs (tests/playwright.js) and the
 // runner and the tests can never end up with two different versions.
 //
-// The web server is the canonical one of the suite (scripts/serve.js): it
+// The web server is the canonical one of the suite (scripts/dev/serve.js): it
 // mimics the Cloudflare static assets, sends the CSP of _headers and answers
 // an unknown path with 404.html and the 404 status.
 'use strict';
@@ -29,7 +29,7 @@ module.exports = defineConfig({
     headless: true,
   },
   webServer: {
-    command: `node scripts/serve.js ${PORT}`,
+    command: `node scripts/dev/serve.js ${PORT}`,
     url: BASE_URL,
     timeout: 30000,
     reuseExistingServer: !process.env.CI,

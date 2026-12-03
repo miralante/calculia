@@ -4,7 +4,7 @@
    other value. Those overrides drift: the same component looks different depending
    on the activity.
 
-     node scripts/css-drift.js
+     node scripts/checks/css-drift.js
 
    What is NOT drift:
    - a rule that adds properties the shared rule does not set (an extension);
@@ -22,7 +22,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..', '..');
 const SHARED = ['assets/css/components.css', 'assets/css/activity-flow.css'];
 
 /* Top-level rules: { sel, decls: Map(prop -> value) }, comments removed. */

@@ -1,5 +1,5 @@
 'use strict';
-/* Checks: es/en key parity and usage vs registration of the strings. Runs with the shared context of scripts/check.js. */
+/* Checks: es/en key parity and usage vs registration of the strings. Runs with the shared context of scripts/checks/check.js. */
 module.exports = function (ctx) {
   var fs = ctx.fs, path = ctx.path, vm = ctx.vm, ROOT = ctx.ROOT;
   var failures = ctx.failures, largeFileWarnings = ctx.largeFileWarnings;

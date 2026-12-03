@@ -3,7 +3,7 @@
    Locale-specific file. Loaded conditionally from index.html
    according to App.i18n.locale().
 
-   Mirrors strings.es.js key for key (scripts/check.js enforces the
+   Mirrors strings.es.js key for key (scripts/checks/check.js enforces the
    parity). The KEY SHAPE matters as much as the parity: app.js and
    screens.js build the series keys by concatenation — `t('ord.' + n +
    'Name')` with a numeric n — so the dictionary registers them FLAT

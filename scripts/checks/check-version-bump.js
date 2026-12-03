@@ -21,7 +21,7 @@ const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
 
-const ROOT = path.join(__dirname, "..");
+const ROOT = path.join(__dirname, '..', '..');
 
 function git(args) {
   return execFileSync("git", args, { cwd: ROOT, encoding: "utf8" });
@@ -97,10 +97,10 @@ console.log(
    This gate fails if a page links to a ".html" URL, or if sw.js can store a
    followed redirect (cache.addAll, or a cache.put without deRedirect).
 
-   Check the gate with: node scripts/check-sw-redirects.js calculia
+   Check the gate with: node scripts/browser/check-sw-redirects.js calculia
    ------------------------------------------------------------------- */
 (function () {
-  const suiteTool = require('path').join(__dirname, '..', '..', 'scripts', 'check-sw-redirects.js');
+  const suiteTool = require('path').join(__dirname, '..', '..', 'scripts', 'browser', 'check-sw-redirects.js');
   if (!require('fs').existsSync(suiteTool)) {
     console.log('~ skipping SW-redirect check: ' + suiteTool + ' not found');
     return;

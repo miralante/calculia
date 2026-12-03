@@ -52,7 +52,7 @@ Suite-wide rule, set in [`CLAUDE.md`](../../CLAUDE.md) and
 - **The product — what the user actually reads — carries no mention at
   all**, not even "typical user". Neither `index.html`, nor
   `tools/<slug>/`, nor `strings.<locale>.js`, nor `legal/`.
-  `scripts/check.js` enforces this and fails if a forbidden term appears
+  `scripts/checks/check.js` enforces this and fails if a forbidden term appears
   on a visible page.
 
 ---
@@ -217,7 +217,7 @@ or Space on the card) is `App.utils.bindCarousel`, and the wrap-around index is
 What is specific to one card (a month grid, a symbol, a row of balls) gets its
 own class in the activity's `styles.css`, as `.symbol-display` does in Roman
 Numerals. A copy of a shared rule is not allowed: check 18 of
-`scripts/check.js` (`scripts/checks/design.js`) fails when an activity's
+`scripts/checks/check.js` (`scripts/checks/design.js`) fails when an activity's
 `styles.css` defines one of those classes, or when an `app.js` defines its
 own `onCardKey`.
 
@@ -358,7 +358,7 @@ These are the ones that get verified. The normative source is
 ## 5. How they are verified (not by reading code)
 
 **A style that is not opened in a browser is not verified.**
-`node scripts/check.js` validates syntax, structure, `es`/`en` parity and
+`node scripts/checks/check.js` validates syntax, structure, `es`/`en` parity and
 the catalogue — but it **does not look at appearance**. A button can pass
 every one of its checks and be invisible.
 
@@ -372,7 +372,7 @@ standard: the failure in §6 is visible in two seconds.
 ### 5.2 Measure the computed style
 
 ```bash
-node scripts/probe-acento-actividad.js
+node scripts/browser/probe-acento-actividad.js
 ```
 
 Compares the **computed** `background` and `color` of each activity's
@@ -481,7 +481,7 @@ all three themes with nothing else changed.
 Verification:
 
 ```bash
-node scripts/probe-temas-contraste.js
+node scripts/browser/probe-temas-contraste.js
 ```
 
 It walks the screens in all three themes and lists every text below the

@@ -3,7 +3,7 @@
    Locale-specific file. Loaded conditionally from index.html
    according to App.i18n.locale().
 
-   Mirrors strings.es.js key for key (scripts/check.js enforces
+   Mirrors strings.es.js key for key (scripts/checks/check.js enforces
    the parity). In English the thousands separator is the comma,
    so the points game places commas. The "groups" practice moved
    to Mental Math in 2026-10; the "parity" practice moved to

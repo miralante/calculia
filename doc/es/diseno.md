@@ -52,7 +52,7 @@ Regla de la suite, fijada en [`CLAUDE.md`](../../CLAUDE.md) y en
   públicas** (README, talks, redes, notas de prensa).
 - **El producto —lo que lee quien usa la app— no lleva ninguna mención**,
   ni siquiera "usuario/a tipo". Ni `index.html`, ni `tools/<slug>/`, ni
-  `strings.<locale>.js`, ni `legal/`. `scripts/check.js` lo verifica y
+  `strings.<locale>.js`, ni `legal/`. `scripts/checks/check.js` lo verifica y
   falla si aparece un término prohibido en una página visible.
 
 ---
@@ -215,7 +215,7 @@ da la vuelta es `App.utils.wrapIndex`, los dos en `assets/js/utils.js`.
 Lo que es propio de una tarjeta (una cuadrícula de meses, un símbolo, una fila
 de bolas) lleva su propia clase en el `styles.css` de la actividad, como hace
 `.symbol-display` en Números romanos. Copiar una regla compartida no está
-permitido: la comprobación 18 de `scripts/check.js` (`scripts/checks/design.js`)
+permitido: la comprobación 18 de `scripts/checks/check.js` (`scripts/checks/design.js`)
 falla si el `styles.css` de una actividad define alguna de esas clases, o si su
 `app.js` define su propio `onCardKey`.
 
@@ -363,7 +363,7 @@ Estas son las que se comprueban. La fuente normativa es
 ## 5. Cómo se comprueban (no leyendo el código)
 
 **Un estilo que no se abre en el navegador no está comprobado.**
-`node scripts/check.js` valida sintaxis, estructura, paridad `es`/`en` y
+`node scripts/checks/check.js` valida sintaxis, estructura, paridad `es`/`en` y
 catálogo — pero **no mira el aspecto**. Un botón puede pasar todas sus
 comprobaciones y ser invisible.
 
@@ -377,7 +377,7 @@ de oro: el fallo de §6 se ve en dos segundos.
 ### 5.2 Medir el estilo computado
 
 ```bash
-node scripts/probe-acento-actividad.js
+node scripts/browser/probe-acento-actividad.js
 ```
 
 Compara el `background` y el `color` **calculados** del botón principal de
@@ -487,7 +487,7 @@ temas sin tocar nada más.
 Comprobación:
 
 ```bash
-node scripts/probe-temas-contraste.js
+node scripts/browser/probe-temas-contraste.js
 ```
 
 Recorre las pantallas en los tres temas y lista cada texto por debajo

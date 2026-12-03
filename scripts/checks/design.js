@@ -1,7 +1,7 @@
 'use strict';
 /* Checks: the explanation carousel and the test sheet are defined once, in assets/css/components.css,
    and the carousel wiring once, in App.utils (assets/js/utils.js). Runs with the shared context of
-   scripts/check.js. */
+   scripts/checks/check.js. */
 module.exports = function (ctx) {
   var fs = ctx.fs, path = ctx.path, ROOT = ctx.ROOT, failures = ctx.failures;
   var toolsDir = path.join(ROOT, 'tools');

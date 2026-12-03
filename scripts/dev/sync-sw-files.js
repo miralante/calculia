@@ -6,9 +6,9 @@
    works offline. Both must be in the service worker's FILES list. Without
    this, a new file works online and is missing offline.
 
-     node scripts/sync-sw-files.js          adds the missing entries, drops the
+     node scripts/dev/sync-sw-files.js          adds the missing entries, drops the
                                             stale tools/ entries, fixes commas
-     node scripts/sync-sw-files.js --check  only reports them (exit 1 if any)
+     node scripts/dev/sync-sw-files.js --check  only reports them (exit 1 if any)
 
    The tools/<slug>/ block is generated from the folders on disk: the folder
    itself ('./tools/<slug>/', which serves index.html) and every other file in
@@ -21,7 +21,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..', '..');
 const SW = path.join(ROOT, 'sw.js');
 const SHELL_DIRS = ['assets/css', 'assets/js', 'assets/img', 'assets/fonts'];
 const ENTRY = /^(\s*)'([^']+)'\s*,?\s*$/;
@@ -112,7 +112,7 @@ function rewrite(sw) {
   const shell = missingShellFiles(head + 'var FILES = [' + lines.join('\n') + '\n' + tail);
   if (shell.length) {
     const last = lines.length - 1;
-    lines.splice(last, 0, '  // shared shell files added by scripts/sync-sw-files.js');
+    lines.splice(last, 0, '  // shared shell files added by scripts/dev/sync-sw-files.js');
     shell.forEach(entry => lines.splice(last + 1, 0, "  '" + entry + "',"));
   }
 
@@ -152,7 +152,7 @@ function main() {
   if (drift.missing.length) console.log('sw.js: añadidos ' + drift.missing.length + ' entradas de tools/ a FILES');
   if (drift.stale.length) console.log('sw.js: quitadas ' + drift.stale.length + ' entradas de tools/ que ya no están en el disco');
   if (commas.length) console.log('sw.js: corregidas ' + commas.length + ' entradas sin coma');
-  console.log('Recuerda subir VERSION en sw.js (scripts/check-version-bump.js).');
+  console.log('Recuerda subir VERSION en sw.js (scripts/checks/check-version-bump.js).');
   return 0;
 }
 
