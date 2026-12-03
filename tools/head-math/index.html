@@ -23,7 +23,7 @@
 
     <main class="suite-body">
       <!-- Choose operation -->
-      <section id="screenMenu" class="stack" aria-labelledby="menuTitle">
+      <section id="screenMenu" class="stack screen-body" aria-labelledby="menuTitle">
         <div class="row center-row">
           <p class="instruction" id="instruction" data-i18n="instruction">Cuenta de cabeza, llega a 10 primero o reparte entre 10 con puntos de colores.</p>
         </div>
@@ -34,13 +34,13 @@
       </section>
 
       <!-- Choose step size (count in your head only) -->
-      <section id="screenLevels" class="stack hidden" aria-labelledby="levelsTitle">
+      <section id="screenLevels" class="stack hidden screen-body" aria-labelledby="levelsTitle">
         <h2 id="levelsTitle" data-i18n="chooseLevel">Elige un paso.</h2>
         <div class="menu-grid" id="levelGrid"></div>
       </section>
 
       <!-- Practice quiz -->
-      <section id="screenQuiz" class="stack hidden" aria-live="polite">
+      <section id="screenQuiz" class="stack hidden screen-body" aria-live="polite">
         <div class="progress-bar" data-suite-progress>
           <div class="progress-fill" id="progressFill"></div>
           <span class="progress-text" id="progressText">0 / 10</span>

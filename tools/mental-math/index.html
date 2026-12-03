@@ -22,7 +22,7 @@
     <main class="suite-body">
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
-    <section id="screenMenu" class="stack">
+    <section id="screenMenu" class="stack screen-body">
       <div class="row center-row">
         <p class="instruction" id="instruction" data-i18n="instructionMenu">Elige qué quieres practicar</p>
       </div>
@@ -31,7 +31,7 @@
 
     
 
-    <section id="screenGame" class="hidden stack">
+    <section id="screenGame" class="hidden stack screen-body">
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressFill"></div>
         <span class="progress-text" id="progressText">0 / 6</span>
@@ -66,7 +66,7 @@
          para no chocar con #screenGame del flujo flat. -->
 
     <!-- Pantalla 1: qué es un grupo (carrusel). -->
-    <section id="screenGroupsIntro" class="stack hidden">
+    <section id="screenGroupsIntro" class="stack hidden screen-body">
       <div class="card ref-card stack act-intro-card">
         <h2 class="ref-title" data-i18n="groupsIntroTitle">Contamos en grupos</h2>
         <p class="ref-text" data-i18n="groupsIntroText">Contar de uno en uno es lento. Por eso la gente cuenta en grupos.</p>
@@ -87,7 +87,7 @@
     </section>
 
     <!-- Pantalla 2: los grupos en la vida real. -->
-    <section id="screenGroupsFamous" class="stack hidden">
+    <section id="screenGroupsFamous" class="stack hidden screen-body">
       <div class="card famosos-card stack" aria-labelledby="famousTitle">
         <h2 class="ref-title" id="famousTitle" data-i18n="groupsFamousTitle">Un grupo de la vida real</h2>
         <p class="ref-text" data-i18n="groupsFamousSubtitle">Fíjate en este ejemplo:</p>
@@ -111,7 +111,7 @@
          cada grupo + las dos reglas con ejemplos calculados por
          app.js, para que el ejemplo y el ejercicio no puedan
          discrepar. -->
-    <section id="screenGroupsReminder" class="stack hidden">
+    <section id="screenGroupsReminder" class="stack hidden screen-body">
       <div class="row center-row">
         <!-- Ojo: la actividad ya tiene un "← Volver" arriba del todo
              (el .back-link a la portada). Este botón vuelve ATRÁS
@@ -143,7 +143,7 @@
 
     <!-- Pantalla 4: los grupos de niveles. Tres botones, no
          siete: cada grupo encadena sus pasos solo. -->
-    <section id="screenGroupsLevels" class="stack hidden">
+    <section id="screenGroupsLevels" class="stack hidden screen-body">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="levelsBack" data-i18n="groupsBackReminder">← Volver al recordatorio</button>
       </div>
@@ -155,7 +155,7 @@
     </section>
 
     <!-- Pantalla de juego de "grupos". -->
-    <section id="screenGroupsQuiz" class="stack hidden">
+    <section id="screenGroupsQuiz" class="stack hidden screen-body">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="groupsBackLevels" data-i18n="groupsBackLevels">← Volver a los pasos</button>
       </div>
@@ -183,7 +183,7 @@
     </section>
 
     <!-- Pantalla final de "grupos". -->
-    <section id="screenGroupsEnd" class="stack hidden centered">
+    <section id="screenGroupsEnd" class="stack hidden centered screen-body">
       <div class="big-emoji" aria-hidden="true">🎉</div>
       <h2 data-i18n="core.roundComplete">¡Ronda completada!</h2>
       <p id="groupsFinalSummary"></p>

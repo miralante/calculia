@@ -25,7 +25,7 @@
       <!-- Menú principal: las tres prácticas (leer / escribir / poner los puntos).
            Es la ÚNICA pantalla sin "hidden" en el marcado: si app.js no llegara a pintarse,
            la persona ve el menú en vez de una página en blanco. app.js la elige igualmente en init(). -->
-      <section id="screenMenu" class="stack" aria-labelledby="menuTitle">
+      <section id="screenMenu" class="stack screen-body" aria-labelledby="menuTitle">
         <div class="row center-row">
           <p class="instruction" id="menuTitle" data-i18n="choosePractice">Elige qué quieres practicar</p>
         </div>
@@ -42,7 +42,7 @@
                quedan por colocar.
              - #answerInput: input de texto para leer/escribir.
              - #listenBtn: botón de audio (escribir). -->
-      <section id="screenTask" class="stack hidden" aria-live="polite">
+      <section id="screenTask" class="stack hidden screen-body" aria-live="polite">
         <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
         <p class="progress-text" id="progressText"></p>
         <article class="card act-card--task">

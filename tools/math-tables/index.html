@@ -24,7 +24,7 @@
     <main class="suite-body">
       <!-- Choose table. The operation comes from the landing card (?op=add,
            multiply, subtract or divide), so there is no operation menu here. -->
-      <section id="screenTables" class="stack hidden" aria-labelledby="tablesTitle">
+      <section id="screenTables" class="stack hidden screen-body" aria-labelledby="tablesTitle">
         <div class="row center-row">
           <p class="instruction" id="instruction" data-i18n="instruction">Suma, multiplica, resta y divide con puntos de colores.</p>
         </div>
@@ -33,7 +33,7 @@
       </section>
 
       <!-- Entry of a table: see it, or practise it -->
-      <section id="screenEntry" class="stack hidden" aria-labelledby="entryTitle">
+      <section id="screenEntry" class="stack hidden screen-body" aria-labelledby="entryTitle">
         <h2 id="entryTitle"></h2>
         <p class="instruction" data-i18n="entryInstruction">¿Qué quieres hacer?</p>
         <div class="entry-choices">
@@ -52,7 +52,7 @@
       </section>
 
       <!-- Learn the table: the list of operations and their dots -->
-      <section id="screenLearn" class="stack hidden" aria-labelledby="learnTitle">
+      <section id="screenLearn" class="stack hidden screen-body" aria-labelledby="learnTitle">
         <h2 id="learnTitle"></h2>
         <p id="learnInstruction" data-i18n="learnInstruction">Toca el signo ? de una operación para ver cómo se cuenta con puntos.</p>
         <p id="demoInstruction" class="hidden" data-i18n="demoInstruction">Mira cómo se cuenta la operación con los puntos de colores.</p>
@@ -74,7 +74,7 @@
 
       <!-- Practice modes: written or audio. Each card holds its two orders
            (in order, random). The module is chosen by data-channel and data-order (app.js). -->
-      <section id="screenModes" class="stack hidden" aria-labelledby="modesTitle">
+      <section id="screenModes" class="stack hidden screen-body" aria-labelledby="modesTitle">
         <h2 id="modesTitle"></h2>
         <p class="instruction" data-i18n="modesInstruction">¿Cómo quieres practicar?</p>
         <div class="practice-modes" id="practiceModes">
@@ -97,7 +97,7 @@
       </section>
 
       <!-- Practice quiz -->
-      <section id="screenQuiz" class="stack hidden" aria-live="polite">
+      <section id="screenQuiz" class="stack hidden screen-body" aria-live="polite">
         <div class="progress-bar" data-suite-progress>
           <div class="progress-fill" id="progressFill"></div>
           <span class="progress-text" id="progressText">0 / 10</span>

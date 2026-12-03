@@ -104,12 +104,8 @@
 
   /* The menu of activities, shown only when there is more than one. Both modes use it. */
   var MENU_HTML = [
-    '<section id="screenMenu" class="hidden stack">',
+    '<section id="screenMenu" class="hidden stack screen-body">',
     '  <div class="row center-row"><p class="instruction" data-i18n="ui.menuInstruction">Elige qué quieres practicar</p></div>',
-    '  <div class="card ref-card stack">',
-    '    <h2 class="ref-title" data-i18n="ui.menuTitle">¿Qué quieres practicar?</h2>',
-    '    <p class="ref-text" data-i18n="ui.menuText">Elige qué quieres practicar</p>',
-    '  </div>',
     '  <div id="activitiesMenu"></div>',
     '</section>'
   ].join('\n');
@@ -158,7 +154,7 @@
   var STAGES = [
     /* 1. Explanation: a line of text, an optional card, then slides with a
        drawing, one idea each. */
-    '<section id="screenIntro" class="stack">',
+    '<section id="screenIntro" class="stack screen-body">',
     '  <div class="row center-row" id="introHeadingRow"><p class="instruction" id="introHeading"></p></div>',
     '  <h2 class="activity-title hidden" id="introActivityTitle"></h2>',
     '  <div class="card ref-card stack act-intro-card" id="introCard"><h2 class="ref-title" id="introCardTitle"></h2><p class="ref-text" id="introCardText"></p><div class="intro-card-html" id="introCardHtml"></div></div>',
@@ -177,7 +173,7 @@
     '  <button type="button" class="btn btn-secondary hidden" id="introBack" data-i18n="ui.menuBack">← Volver al menú</button>',
     '</section>',
     /* 2. Real life: one everyday example at a time. */
-    '<section id="screenReal" class="hidden stack">',
+    '<section id="screenReal" class="hidden stack screen-body">',
     '  <div class="row center-row">',
     '    <p class="instruction" data-i18n="ui.realLabel">Ejemplos de la vida real</p>',
     '  </div>',
@@ -199,7 +195,7 @@
   /* The reminder (optional: config.reminder): the rule, read once more between the real-life examples
      and the test. Its title, body and button text come from the activity. */
   var REMINDER = [
-    '<section id="screenReminder" class="hidden stack">',
+    '<section id="screenReminder" class="hidden stack screen-body">',
     '  <div class="card ref-card stack">',
     '    <h2 class="ref-title" id="reminderTitle"></h2>',
     '    <div class="reminder-body" id="reminderBody"></div>',

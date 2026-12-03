@@ -357,7 +357,6 @@
       '  </article>',
       '  <div class="response-block"><p class="feedback" id="agrupaFeedback" aria-live="polite"></p></div>',
       '  <button type="button" class="btn hidden" id="agrupaNext"></button>',
-      '  <button type="button" class="btn btn-secondary" id="agrupaBack"></button>',
       '</section>'
     ].join('\n');
 
@@ -547,7 +546,6 @@
       $('#agrupaEvenLabel').textContent = groupName('even');
       $('#agrupaOddLabel').textContent = groupName('odd');
       $('#agrupaNext').textContent = t('agrupa.next');
-      $('#agrupaBack').textContent = t('ui.menuBack');
     }
 
     /* ---- Input: drag or tap ---------------------------------------------- */
@@ -624,7 +622,6 @@
       });
 
       $('#agrupaNext').addEventListener('click', newRound);
-      $('#agrupaBack').addEventListener('click', function () { st.ctx.openMenu(); });
     }
 
     /* The engine calls this as the practice of the menu entry (ownTest). range = { min, max }: the numbers

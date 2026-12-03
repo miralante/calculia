@@ -104,11 +104,9 @@
     oneLeftWord: 'uno que sobra',
 
     /* Menú de Pares e impares: sus dos actividades. */
-    /* The menu of the tool: its line under the header, its title and its text. */
+    /* The line under the header of the menu. */
     ui: {
-      menuInstruction: 'Elige qué quieres practicar',
-      menuTitle: '¿Qué quieres practicar?',
-      menuText: 'Conoce la regla con ejemplos, o juega a agrupar los números.'
+      menuInstruction: 'Elige qué quieres practicar'
     },
 
     group: {

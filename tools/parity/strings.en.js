@@ -113,11 +113,9 @@
     parityTransfer: 'Knowing if a number is even or odd helps split into teams or take turns.',
 
     /* Even and odd menu: its two activities. */
-    /* The menu of the tool: its line under the header, its title and its text. */
+    /* The line under the header of the menu. */
     ui: {
-      menuInstruction: 'Choose what to practise',
-      menuTitle: 'What do you want to practise?',
-      menuText: 'Learn the rule with examples, or play to group the numbers.'
+      menuInstruction: 'Choose what to practise'
     },
 
     group: {

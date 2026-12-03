@@ -290,6 +290,32 @@ El flujo lo marca `assets/js/activity-flow.js`: escribe `data-slide-kind`
 
 ---
 
+### 3.6 La plantilla de pantalla: cuatro componentes compartidos
+
+Toda pantalla de una app de Miralante se compone de **cuatro componentes**, en
+este orden de arriba abajo. Cada uno tiene **una sola definición** en
+`assets/`, y las apps la usan; no se copia el marcado en cada actividad.
+Los nombres de los componentes son identificadores de código, así que van en inglés.
+
+| Componente | Qué es | Definición |
+|---|---|---|
+| `header` | Enlace de volver («← Menú» o «← Volver»), título de la herramienta, estrellas y engranaje de ajustes. Es fijo. | `assets/js/suite-chrome.js` y `assets/css/components.css` |
+| `instruction` | Una línea `p.instruction` bajo `header`. Si la pantalla es de una subactividad, debajo va su nombre (`h2.activity-title`). | `assets/css/components.css` (`.instruction`, `.activity-title`) |
+| `body` | El cuerpo de la pantalla: las tarjetas (menú, explicación, juego o pregunta), el bloque de ayuda, el bloque de respuesta y **los botones de acción**. Los botones de acción son propios de la actividad, así que viven dentro de `body`. | `assets/css/components.css` (`.screen-body`) |
+| `footer` | Enlaces a «Sobre la app» y «Protección de datos». Es el mismo en todas las apps. | `assets/js/suite-chrome.js` (`data-suite-footer`) |
+
+Reglas:
+
+1. **Un componente, una definición.** Ninguna actividad escribe a mano `header`,
+   `instruction`, `body` ni `footer`: los pide a `assets/`.
+2. **`instruction` va siempre bajo `header`.** Ninguna tarjeta la separa
+   de él; la tarjeta del menú de actividades no es un componente de la plantilla.
+3. **Los botones de acción están dentro de `body`.** Son la última fila de
+   `body`, después de las tarjetas y del bloque de respuesta, y nombran la acción
+   siguiente (§4, pauta 3).
+4. **`body` no es una tarjeta.** Agrupa las tarjetas de la pantalla; cada
+   tarjeta sigue siendo la suya (`card ref-card`, `card act-card--task`, `card act-card--order`).
+
 ## 4. Las pautas de diseño, en lista
 
 Estas son las que se comprueban. La fuente normativa es

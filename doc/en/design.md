@@ -287,6 +287,31 @@ Rules:
 
 ---
 
+### 3.6 The screen template: four shared components
+
+Every screen of a Miralante app is built from **four components**, in this
+order from top to bottom. Each one has **a single definition** in `assets/`,
+and every app uses it; the markup is not copied into each activity.
+
+| Component | What it is | Definition |
+|---|---|---|
+| **Header** | Back link («← Menu» or «← Back»), the tool's title, the stars and the settings gear. It is fixed. | `assets/js/suite-chrome.js` and `assets/css/components.css` |
+| **Instruction** | One `p.instruction` line under the header. On a sub-activity's screen, its name goes under it (`h2.activity-title`). | `assets/css/components.css` (`.instruction`, `.activity-title`) |
+| **Body** | The body of the screen: the cards (menu, explanation, game or question), the help block, the response block and **the action buttons**. The action buttons belong to the activity, so they live inside the body. | `assets/css/components.css` (`.screen-body`) |
+| **Footer** | Links to "About the app" and "Data protection". It is the same in every app. | `assets/js/suite-chrome.js` (`data-suite-footer`) |
+
+Rules:
+
+1. **One component, one definition.** No activity writes the header, the
+   instruction, the body or the footer by hand: it takes them from `assets/`.
+2. **The instruction always goes under the header.** No card separates it
+   from the header; the activity-menu card is not a component of the template.
+3. **The action buttons are inside the body.** They are the last row of the
+   body, after the cards and the response block, and they name the next action
+   (§4, guideline 3).
+4. **The body is not a card.** It groups the cards of the screen; each card
+   stays its own (`card ref-card`, `card act-card--task`, `card act-card--order`).
+
 ## 4. The design guidelines, as a list
 
 These are the ones that get verified. The normative source is
