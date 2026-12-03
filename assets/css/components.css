@@ -927,7 +927,10 @@ main.is-celebrating > :not(.celebration) {
   flex: 1 1 0;
   min-width: 0;
   text-align: start;
+/* The controls come before the details row in the flex order: on a home page the stars
+   and the gear stay on the brand's row, and the greeting or tagline takes the row below. */
   font-size: var(--texto-grande, 1.5rem);
+  order: 1;
   line-height: 1.2;
   color: var(--accent, inherit);
   /* The title may start with an emoji (the activity's picto). The text font has no
@@ -940,6 +943,7 @@ main.is-celebrating > :not(.celebration) {
    Each colour and size comes from the app's tokens; the names after the first
    one are the older names some apps use, and the last value is the neutral
    fallback. A tool may still set its own module colour on the title (it loads
+  order: 2;
    after this block and wins). */
 .back-link {
   display: inline-flex;
