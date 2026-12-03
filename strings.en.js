@@ -52,7 +52,7 @@
     "order-fractions": { "name": "Order fractions", "detail": "Put the fractions from smallest to biggest." },
     "order-decimals": { "name": "Order decimals", "detail": "Put the decimals from smallest to biggest." },
     "demo": { "badge": "Demo" },
-    "parity": { "name": "Even and odd", "detail": "Look at the dots: one left alone or all paired up?" },
+    "parity": { "name": "Even and odd", "detail": "The rule, with examples and its test." },
     "primes": { "name": "Primes and composites", "detail": "Is it only divided by 1 and by itself?" },
     "common-group": { "name": "Divisors and multiples", "detail": "Greatest common divisor and least common multiple." },
     "common-divisor": { "name": "Greatest common divisor", "detail": "The biggest number that divides two." },

@@ -3,7 +3,7 @@
    Locale-specific file. Loaded conditionally from index.html
    according to App.i18n.locale().
 
-   Mirrors strings.es.js key for key (scripts/check.js enforces
+   Mirrors strings.es.js key for key (scripts/checks/check.js enforces
    the parity). Same three steps: intro, real life, and the test
    in three parts (dots, numbers, big numbers by their last digit).
    ============================================================ */
@@ -114,8 +114,9 @@
 
     /* Even and odd menu: its two activities. */
     group: {
-      conoce: { name: 'Learn about even and odd numbers', detail: 'The rule, with examples and its test.' },
-      agrupa: { name: 'Group even and odd numbers', detail: 'Put each number in its set.' }
+      conoce: { name: 'Learn about even and odd numbers', detail: 'Look at the dots: one left alone or all paired up?' },
+      agrupaBasic: { name: 'Group the numbers from 0 to 9', detail: 'Even and odd with the basic numbers.' },
+      agrupaBig: { name: 'Group the numbers greater than 9', detail: 'Even and odd with numbers of two digits or more.' }
     },
 
     /* Group even and odd numbers: the sets game (in app.js). */

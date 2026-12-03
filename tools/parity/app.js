@@ -321,9 +321,8 @@
     var fill = App.utils.fill;
     function t(key) { return App.i18n.t(key); }
 
-    /* How many numbers a round puts in their sets, and the range they come from. */
+    /* How many numbers a round puts in their sets (the range comes from the entry picked). */
     var COUNT = 8;
-    var MAX = 20;
     /* Pixels a pointer must move before a press counts as a drag, not a tap. */
     var DRAG_PX = 6;
 
@@ -357,11 +356,11 @@
     function groupOf(n) { return isEven(n) ? 'even' : 'odd'; }
     function groupName(g) { return t(g === 'even' ? 'agrupa.evenName' : 'agrupa.oddName'); }
 
-    /* COUNT different numbers from 0 to MAX, with at least three of each parity so
-       neither set is empty or nearly so. */
+    /* COUNT different numbers from st.min to st.max (the range of the entry picked), with at
+       least three of each parity so neither set is empty or nearly so. */
     function drawNumbers() {
       var all = [];
-      for (var i = 0; i <= MAX; i += 1) all.push(i);
+      for (var i = st.min; i <= st.max; i += 1) all.push(i);
       var pick = [];
       for (var tries = 0; tries < 200; tries += 1) {
         pick = App.utils.shuffle(all.slice()).slice(0, COUNT);
@@ -567,14 +566,17 @@
       $('#agrupaBack').addEventListener('click', function () { st.ctx.openMenu(); });
     }
 
-    /* The engine calls this as the practice of the menu entry (ownTest). */
-    function start(ctx) {
+    /* The engine calls this as the practice of the menu entry (ownTest). range = { min, max }:
+       the numbers the round draws from (the basic ones, or the ones above 9). */
+    function start(ctx, range) {
       if (!st) {
         st = { ctx: ctx };
         paintTexts();
         bind();
       }
       st.ctx = ctx;
+      st.min = range.min;
+      st.max = range.max;
       newRound();
       ctx.show('#screenAgrupa');
     }
@@ -604,11 +606,18 @@
         real: REAL
       },
       {
-        id: 'agrupa',
+        id: 'agrupaBasic',
         picto: '🧩',
-        name: function () { return t('group.agrupa.name'); },
-        detail: function () { return t('group.agrupa.detail'); },
-        ownTest: App.parityGroup.start
+        name: function () { return t('group.agrupaBasic.name'); },
+        detail: function () { return t('group.agrupaBasic.detail'); },
+        ownTest: function (ctx) { App.parityGroup.start(ctx, { min: 0, max: 9 }); }
+      },
+      {
+        id: 'agrupaBig',
+        picto: '🔢',
+        name: function () { return t('group.agrupaBig.name'); },
+        detail: function () { return t('group.agrupaBig.detail'); },
+        ownTest: function (ctx) { App.parityGroup.start(ctx, { min: 10, max: 99 }); }
       }
     ],
     extraMarkup: App.parityGroup.MARKUP,

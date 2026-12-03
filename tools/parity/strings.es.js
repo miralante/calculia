@@ -105,8 +105,9 @@
 
     /* Menú de Pares e impares: sus dos actividades. */
     group: {
-      conoce: { name: 'Conoce los pares e impares', detail: 'La regla, con ejemplos y su prueba.' },
-      agrupa: { name: 'Agrupa los pares e impares', detail: 'Coloca cada número en su conjunto.' }
+      conoce: { name: 'Conoce los pares e impares', detail: 'Mira los puntos: ¿sobra uno o van todos en parejas?' },
+      agrupaBasic: { name: 'Agrupa los números del 0 al 9', detail: 'Pares e impares con los números básicos.' },
+      agrupaBig: { name: 'Agrupa los números mayores que 9', detail: 'Pares e impares con números de dos cifras o más.' }
     },
 
     /* Agrupa los pares e impares: el juego de los conjuntos (en app.js). */
