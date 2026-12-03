@@ -2,7 +2,7 @@
    The explanation carousel wiring. ONE definition for every suite app.
    Canonical source: apptonomia/scripts/suite/carousel.js. Copied byte for byte into
    assets/js/carousel.js of each app (and into the new-app template) by
-   apptonomia/scripts/suite/sync-carousel.js. Never edit a copy by hand.
+   apptonomia/scripts/suite/sync-whole-files.js. Never edit a copy by hand.
 
    Exposes window.App.utils.bindCarousel and window.App.utils.wrapIndex. Load it after
    assets/js/utils.js when the app has one: it adds to App.utils, it does not replace it.

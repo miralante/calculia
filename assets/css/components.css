@@ -538,7 +538,7 @@ button.blocked {
   gap: 12px;
 }
 
-/* The help block: the hint, or the explanation after a second miss, with its «Entendido». */
+/* The help block: the hint, or the explanation after a second miss, with its acknowledgement button. */
 .help-block {
   display: flex;
   align-items: center;
@@ -820,10 +820,7 @@ main.is-celebrating > :not(.celebration) {
   flex: 1 1 0;
   min-width: 0;
   text-align: start;
-/* The controls come before the details row in the flex order: on a home page the stars
-   and the gear stay on the brand's row, and the greeting or tagline takes the row below. */
   font-size: var(--texto-grande, 1.5rem);
-  order: 1;
   line-height: 1.2;
   color: var(--accent, inherit);
   /* The title may start with an emoji (the activity's picto). The text font has no
@@ -836,7 +833,6 @@ main.is-celebrating > :not(.celebration) {
    Each colour and size comes from the app's tokens; the names after the first
    one are the older names some apps use, and the last value is the neutral
    fallback. A tool may still set its own module colour on the title (it loads
-  order: 2;
    after this block and wins). */
 .back-link {
   display: inline-flex;
@@ -860,7 +856,10 @@ main.is-celebrating > :not(.celebration) {
   outline-offset: 3px;
 }
 
+/* The controls come before the details row in the flex order: on a home page the stars
+   and the gear stay on the brand's row, and the greeting or tagline takes the row below. */
 .suite-chrome-controls {
+  order: 1;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -873,6 +872,7 @@ main.is-celebrating > :not(.celebration) {
    writes the text (in its own language); the size, weight and layout are shared.
    The colour comes from the app's tokens, with a neutral fallback. */
 .suite-chrome-details {
+  order: 2;
   flex: 1 0 100%;
   display: flex;
   flex-wrap: wrap;
