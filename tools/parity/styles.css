@@ -96,10 +96,6 @@
 .parity-rule-line { margin: 0; font-size: var(--texto-grande); line-height: 1.45; }
 .parity-rule-line strong { text-transform: uppercase; color: var(--mod-razonamiento); }
 
-/* The stage labels ("Ejemplos de la vida real", the menu instruction) sit
-   centred over the card; the shared .instruction is left-aligned by default. */
-.center-row .instruction { text-align: center; }
-
 /* pantalla 4: la regla, plegada para no distraer durante la práctica */
 .parity-rule {
   border: 1px solid var(--mod-razonamiento-suave);
