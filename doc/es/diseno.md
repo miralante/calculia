@@ -210,7 +210,11 @@ todas las actividades. Sus clases (`.carousel-card`, `.carousel-display`,
 `.carousel-controls`, `.intro-buttons`) viven en `components.css` y en ningún
 otro sitio, y las flechas se centran ahí. El cableado (los botones ← y →, y
 Enter o Espacio sobre la tarjeta) es `App.utils.bindCarousel`, y el índice que
-da la vuelta es `App.utils.wrapIndex`, los dos en `assets/js/utils.js`.
+da la vuelta es `App.utils.wrapIndex`. Los dos están en `assets/js/carousel.js`, copia
+de `apptonomia/scripts/suite/carousel.js`, y los estilos son el bloque `carousel` de
+`apptonomia/scripts/suite/carousel.css`, copiado en `assets/css/components.css`. Ni la
+hoja ni el JS se copian a mano: los sincroniza `apptonomia/scripts/suite/sync-carousel.js`
+y `sync-suite-blocks.js`.
 
 Lo que es propio de una tarjeta (una cuadrícula de meses, un símbolo, una fila
 de bolas) lleva su propia clase en el `styles.css` de la actividad, como hace
@@ -315,6 +319,19 @@ Reglas:
    siguiente (§4, pauta 3).
 4. **`body` no es una tarjeta.** Agrupa las tarjetas de la pantalla; cada
    tarjeta sigue siendo la suya (`card ref-card`, `card act-card--task`, `card act-card--order`).
+
+**Tipos de cuerpo: carrusel.** Las pantallas que enseñan una idea cada vez usan
+el carrusel: la tarjeta de §3.3, con ← y → debajo y, si hace falta, un botón de
+paso. Son de este tipo:
+
+- **Explicación** (`screenIntro`, `screenLearn`): las diapositivas de la
+  actividad, con su botón de paso al final.
+- **Vida real** (`screenReal`): un ejemplo cada vez, con flechas.
+- **Recordatorio** (`screenReminder`): la regla una vez más. Es un carrusel de
+  una sola diapositiva, con un botón.
+
+El cuerpo es el mismo en las tres: solo cambia el contenido de cada diapositiva.
+Usa la definición de §3.3 y no tiene una propia.
 
 ## 4. Las pautas de diseño, en lista
 

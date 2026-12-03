@@ -55,7 +55,7 @@ module.exports = function (ctx) {
       SHARED_CAROUSEL_JS.forEach(function (name) {
         if (new RegExp('\\bfunction\\s+' + name + '\\s*\\(').test(code)) {
           failures.push('tools/' + slug + '/' + file + ': define su propio `function ' + name + '(`. ' +
-            'El cableado del carrusel está en App.utils.bindCarousel (assets/js/utils.js).');
+            'El cableado del carrusel está en App.utils.bindCarousel (assets/js/carousel.js).');
         }
       });
     });

@@ -212,7 +212,11 @@ in every activity. Its classes (`.carousel-card`, `.carousel-display`,
 `.carousel-controls`, `.intro-buttons`) live in `components.css` and nowhere
 else, and the arrows are centred there. The wiring (← and → buttons, and Enter
 or Space on the card) is `App.utils.bindCarousel`, and the wrap-around index is
-`App.utils.wrapIndex`, both in `assets/js/utils.js`.
+`App.utils.wrapIndex`. Both are in `assets/js/carousel.js`, a copy of
+`apptonomia/scripts/suite/carousel.js`; the styles are the `carousel` block of
+`apptonomia/scripts/suite/carousel.css`, copied into `assets/css/components.css`. Neither
+the stylesheet nor the JS is copied by hand: `apptonomia/scripts/suite/sync-carousel.js`
+and `sync-suite-blocks.js` keep them in step.
 
 What is specific to one card (a month grid, a symbol, a row of balls) gets its
 own class in the activity's `styles.css`, as `.symbol-display` does in Roman
@@ -311,6 +315,19 @@ Rules:
    (§4, guideline 3).
 4. **The body is not a card.** It groups the cards of the screen; each card
    stays its own (`card ref-card`, `card act-card--task`, `card act-card--order`).
+
+**Body types: carousel.** The screens that show one idea at a time use the
+carousel: the card of §3.3, with ← and → under it and, if needed, a step
+button. These are of this type:
+
+- **Explanation** (`screenIntro`, `screenLearn`): the activity's slides, with
+  its step button at the end.
+- **Real life** (`screenReal`): one example at a time, with arrows.
+- **Reminder** (`screenReminder`): the rule once more. It is a carousel of a
+  single slide, with a button.
+
+The body is the same in the three: only the content of each slide changes. It
+uses the definition of §3.3 and has no definition of its own.
 
 ## 4. The design guidelines, as a list
 
