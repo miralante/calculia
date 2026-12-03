@@ -122,8 +122,7 @@
       wrongSingle: '{a} no va en {g}. Haz parejas con sus puntos y mira si sobra uno.',
       done: 'Todos en su conjunto. ¡Muy bien!',
       doneTitle: 'Todos los números están en su conjunto.',
-      next: 'Otra ronda →',
-      ack: 'Entendido'
+      next: 'Otra ronda →'
     },
 
     /* Explicaciones: se publican al acertar. Las pistas de cada parte

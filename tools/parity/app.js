@@ -344,8 +344,9 @@
       '  </div>',
       '  <div class="parity-tray" id="agrupaTray" aria-label=""></div>',
       '  <div class="response-block"><p class="feedback" id="agrupaFeedback" aria-live="polite"></p></div>',
-      '  <div class="parity-help hidden" id="agrupaHelp" aria-live="polite"></div>',
-      '  <button type="button" class="btn hidden" id="agrupaAck" data-i18n="agrupa.ack">Entendido</button>',
+      '  <div class="explanation hidden help-block" id="agrupaWrap">',
+      '    <div id="agrupaHelp"></div>',
+      '  </div>',
       '  <button type="button" class="btn hidden" id="agrupaNext"></button>',
       '  <button type="button" class="btn btn-secondary" id="agrupaBack"></button>',
       '</section>'
@@ -382,8 +383,7 @@
       st.drag = null;
       $('#agrupaNext').classList.add('hidden');
       say('');
-      hideHelp();
-      unlock();
+      resetHelp();
       paint();
     }
 
@@ -398,34 +398,21 @@
       return dotsHtml(v);
     }
 
+    /* The help of a wrong answer, in the shared pause (App.feedback.lockUntilAck): the balls are
+       the ones of the test, and the answers wait until «Entendido». */
     function showHelp(v) {
-      var box = $('#agrupaHelp');
-      box.innerHTML = helpFor(v);
-      box.classList.remove('hidden');
+      $('#agrupaHelp').innerHTML = helpFor(v);
     }
 
-    /* After a wrong answer the round waits for «Entendido», which takes the help away and
-       lets the person go on. */
-    function lock() {
-      st.waiting = true;
-      $('#agrupaAck').classList.remove('hidden');
-      $('#screenAgrupa').classList.add('parity-waiting');
-    }
-
-    function unlock() {
+    function resetHelp() {
       st.waiting = false;
-      $('#agrupaAck').classList.add('hidden');
-      $('#screenAgrupa').classList.remove('parity-waiting');
-      hideHelp();
-      say('');
-      st.sel = null;
-      paint();
+      $('#agrupaHelp').innerHTML = '';
+      $('#agrupaWrap').classList.add('hidden');
     }
 
-    function hideHelp() {
-      var box = $('#agrupaHelp');
-      box.innerHTML = '';
-      box.classList.add('hidden');
+    /* The tiles of the tray: the answers the pause hides and locks. */
+    function trayTiles() {
+      return Array.prototype.slice.call(document.querySelectorAll('#agrupaTray .parity-tile'));
     }
 
     /* A set is picked by a point of the screen (drag) or by a click (tap). */
@@ -449,7 +436,6 @@
       if (groupOf(v) === group) {
         st.placed[v] = group;
         say(fill(t('agrupa.right'), { a: String(v), g: groupName(group) }));
-        hideHelp();
         paint();
         if (Object.keys(st.placed).length === st.items.length) finish();
         return;
@@ -457,11 +443,16 @@
       /* A one-digit number is its own last digit: the hint about the last digit only fits the
          numbers of two digits or more. */
       var wrongKey = v < 10 ? 'agrupa.wrongSingle' : 'agrupa.wrong';
-      say(fill(t(wrongKey), { a: String(v), g: groupName(group) }));
+      /* The message of the try, the same as the other activities (App.feedback.encourage). */
+      App.feedback.encourage($('#agrupaFeedback'), fill(t(wrongKey), { a: String(v), g: groupName(group) }));
       showHelp(v);
-      lock();
+      st.waiting = true;
       flash(group, 'parity-venn-no');
-      paint();
+      App.feedback.lockUntilAck(trayTiles(), $('#agrupaWrap'), function () {
+        st.waiting = false;
+        st.sel = null;
+        paint();
+      }, $('#agrupaFeedback'));
     }
 
     function select(v) {
@@ -612,7 +603,6 @@
       });
 
       $('#agrupaNext').addEventListener('click', newRound);
-      $('#agrupaAck').addEventListener('click', unlock);
       $('#agrupaBack').addEventListener('click', function () { st.ctx.openMenu(); });
     }
 
