@@ -24,7 +24,11 @@
       3: 'Tienes {a} libros y pones {b} en cada estante. ¿Cuántos estantes necesitas?',
       4: 'Tienes {a} caramelos y los repartes entre {b} amigos a partes iguales. ¿Cuántos caramelos recibe cada amigo?',
       5: 'Hay {a} zumos y los metes en cajas de {b}. ¿Cuántas cajas llenas sacas?',
-      6: 'Tienes {a} trozos de pizza y los repartes entre {b} amigos. ¿Cuántos trozos le tocan a cada uno?'
+      6: 'Tienes {a} trozos de pizza y los repartes entre {b} amigos. ¿Cuántos trozos le tocan a cada uno?',
+      7: 'Tienes {a} zumos y los repartes entre {b} amigos por igual. ¿Cuántos le tocan a cada uno?',
+      8: 'Tienes {a} libros y los pones en estantes de {b}. ¿Cuántos estantes llenos tienes?',
+      9: 'Tienes {a} peces y los repartes en {b} peceras por igual. ¿Cuántos peces hay en cada pecera?',
+      10: 'Tienes {a} estrellas y las repartes entre {b} amigos. ¿Cuántas le tocan a cada uno?'
     }
   }, 'es');
 })();

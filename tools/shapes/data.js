@@ -15,7 +15,7 @@
    texto y viven en strings.js.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   gallery: [
     { id: 'circle', type: 'flat', object: '🕒' },

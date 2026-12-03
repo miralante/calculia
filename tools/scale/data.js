@@ -28,7 +28,7 @@
    números romanos en su data.js).
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   activities: {
     /* Leer: el objeto llega a una rayita y hay que decir cuánto mide.

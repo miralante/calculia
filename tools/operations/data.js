@@ -20,7 +20,7 @@
    Los textos NO están aquí: viven en strings.<locale>.js.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   activities: {
     /* Dar la vuelta primero: es la propiedad más fácil de ver y la que

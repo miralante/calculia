@@ -1,6 +1,6 @@
 /* ============================================================
    Calculia — Problemas de dividir.
-   The six problems are in data.js and their texts in
+   The ten problems are in data.js and their texts in
    strings.<locale>.js. The shared engine (assets/js/word-problems.js)
    shows them, scores them and ends the round.
    ============================================================ */

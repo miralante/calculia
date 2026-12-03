@@ -9,7 +9,7 @@
    Names and texts are in strings.<locale>.js.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   levels: [
     { id: 'simple', name: 'level.simple.name', detail: 'level.simple.detail',

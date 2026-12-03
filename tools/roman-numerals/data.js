@@ -244,7 +244,7 @@ var DATA = {
       { id: 'm8', name: 'Henry VIII', n: 8 }
     ]
   },
-  perRound: 8,
+  perRound: 10,
   /* Cada item de práctica se repite exactamente N veces durante la
      ronda de práctica antes del test. Mantenerlo en 2 es la
      calibración actual: suficiente para asentar la mecánica sin

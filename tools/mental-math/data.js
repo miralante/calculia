@@ -15,7 +15,7 @@
    siempre; cada actividad es independiente.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   activities: {
     /* Foundation ladder. The anchors are 1, 5 and 10 because they are the
@@ -159,10 +159,8 @@ function t_(key) {
      'famous.<factKey>'.
    GROUPS_DATA.scenes — las mismas situaciones reutilizadas como
      contexto del cuestionario. 'scene.<id>'.
-   GROUPS_DATA.perRoundGroups — cuántas preguntas lleva cada ronda
-     de grupos (más corto que las otras: cada ítem es pregunta de
-     tres opciones con explicación al fallar, y una ronda corta
-     mantiene la lectura del feedback legible).
+   GROUPS_DATA.perRoundGroups — preguntas por test de grupos: diez,
+     como todos los tests de Calculia (diseño, regla 14).
    GROUPS_DATA.levels — los pasos encadenados. El método de números
      romanos: las pantallas intro/famoso/recordatorio se pintan una
      vez; aquí se elige por dónde empezar (regla 13).
@@ -195,7 +193,7 @@ function t_(key) {
    buildDistractors en app.js), así que cada opción es algo que
    la persona ya conoce. ============================================================ */
 var GROUPS_DATA = {
-  perRoundGroups: 6,
+  perRoundGroups: 10,
 
   groups: GROUPS,
 

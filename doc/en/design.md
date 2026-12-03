@@ -322,6 +322,9 @@ value. For `background` that means **transparent**. But `.btn` in
 background: transparent  ← the var() did not exist
 text:       #FFFFFF      ← the token did exist
 behind:     #FAF7F2      ← the page's cream
+14. **Every test has ten questions.** An activity's test (its `perRound`) is
+    always 10 questions, whatever the activity. Practice rounds and games are
+    not tests and keep their own size.
 contrast:   1.07 : 1
 ```
 

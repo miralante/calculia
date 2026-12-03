@@ -10,7 +10,7 @@
    simply their product.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
   questions: ['lcm', 'story', 'common'],
 
   intro: [

@@ -17,7 +17,7 @@
    prime factors are asked for.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   concepts: [
     { id: 'composite', kind: 'rows', n: 6 },

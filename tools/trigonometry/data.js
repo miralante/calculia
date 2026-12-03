@@ -17,7 +17,7 @@
    ============================================================ */
 var DATA = {
   /* Una pregunta de cada tipo por ronda: son siete tipos en la prueba. */
-  perRound: 7,
+  perRound: 10,
 
   activities: {
     /* Una sola actividad reúne la idea práctica de la inclinación y los

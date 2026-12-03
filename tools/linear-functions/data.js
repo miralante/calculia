@@ -18,7 +18,7 @@
    Los textos NO están aquí: viven en strings.<locale>.js.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   view: { xMax: 4, yMax: 10, pickYMax: 5 },
 

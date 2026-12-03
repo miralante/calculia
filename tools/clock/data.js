@@ -27,7 +27,7 @@
    only required to be a superset if you want stricter difficulty.
    ============================================================ */
 var DATA = {
-  perRound: 8,
+  perRound: 10,
   modes: [
     { id: 'set',        stars: 2 }, // read the time → set the hands
     { id: 'convert',    stars: 3 }, // analog ↔ digital pairing

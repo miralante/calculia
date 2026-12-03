@@ -24,7 +24,7 @@ const MIME_TYPES = {
   '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2',
 };
 const WIDTHS = [320, 375, 768, 1280];
-const QUESTIONS = 5; /* DATA.perRound in tools/ordinals/data.js */
+const QUESTIONS = 10; /* DATA.perRound in tools/ordinals/data.js */
 /* The question that asks for a place: how the prompt names it in each
    language, and how many rounds the test plays before giving up on meeting
    one (the round is random and only one of its five modes is that one). */

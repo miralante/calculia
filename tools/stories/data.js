@@ -12,7 +12,7 @@
    nuevo) y su name a strings.js (es y en).
    ============================================================ */
 const DATA = {
-  perRound: 5,
+  perRound: 10,
   levels: [
     {
       id: 1,

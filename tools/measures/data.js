@@ -14,7 +14,7 @@
    job: measuring something real, not cutting it into parts.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   activities: {
     /* Order goes from the measure that is easiest to picture with the

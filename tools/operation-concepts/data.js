@@ -22,7 +22,7 @@
    Los números de las preguntas se generan en app.js con rangos pequeños.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   ops: [
     { id: 'add', symbol: '+', icon: '➕',

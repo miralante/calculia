@@ -24,7 +24,11 @@
       3: 'You buy {a} apples in one shop and {b} in another. How many apples do you buy in total?',
       4: 'You have {a} red balloons and {b} blue balloons. How many balloons do you have?',
       5: 'You have {a} dollars in your wallet and someone gives you {b} more. How many dollars do you have?',
-      6: 'A team scores {a} goals in the first half and {b} in the second. How many goals does it score in total?'
+      6: 'A team scores {a} goals in the first half and {b} in the second. How many goals does it score in total?',
+      7: 'You have {a} juice boxes and someone gives you {b} more. How many juice boxes do you have now?',
+      8: 'There are {a} books on one shelf and {b} on another. How many books are there in total?',
+      9: 'A boat carries {a} people on the first trip and {b} on the second. How many people does it carry in total?',
+      10: 'You have {a} stars on one page and {b} on another. How many stars do you have?'
     }
   }, 'en');
 })();

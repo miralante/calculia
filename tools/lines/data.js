@@ -12,7 +12,7 @@
    Los nombres NO están aquí: son texto y viven en strings.<locale>.js.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   /* Las cuatro diapositivas de conceptos, en orden. El dibujo de cada
      una lo hace app.js con las mismas rectas que luego se preguntan. */

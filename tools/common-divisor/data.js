@@ -10,7 +10,7 @@
    so the answer is always that value and never a trivial one.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
   questions: ['gcd', 'story', 'common'],
 
   intro: [

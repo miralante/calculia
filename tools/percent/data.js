@@ -15,7 +15,7 @@
    ser una definición y pasa a ser algo que se cuenta.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   activities: {
     /* Primero qué es un porcentaje, sobre una cuadrícula de 100. */

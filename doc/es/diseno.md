@@ -327,6 +327,9 @@ inicial. Para `background` eso es **transparente**. Pero `.btn` en
 
 ```
 fondo:   transparent   ← el var() no existía
+14. **Cada test tiene diez preguntas.** El test de una actividad (su `perRound`)
+    es siempre de 10 preguntas. Las prácticas y los juegos no son tests y
+    mantienen su propio tamaño.
 texto:   #FFFFFF       ← el token sí existía
 detrás:  #FAF7F2       ← crema de la página
 contraste: 1.07 : 1

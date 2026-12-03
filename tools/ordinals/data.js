@@ -48,9 +48,8 @@ function ordinalByN(n) {
 var PRESENTED_ORDINALS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 20, 30, 40];
 
 var DATA = {
-  /* Preguntas por test. Cinco: una ronda corta, como en el resto de
-     tests de la suite. */
-  perRound: 5,
+  /* Preguntas por test: diez, como en el resto de tests de Calculia. */
+  perRound: 10,
   /* Como mucho cinco personas en la fila: a 375px, seis animales ya no
      caben con sus separaciones. */
   maxQueue: 5,

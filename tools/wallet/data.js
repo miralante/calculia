@@ -200,7 +200,7 @@ function buildWallet(loc) {
   });
 
   return {
-    perRound: 6,
+    perRound: 10,
     count: { levels: count },
     pay: { levels: pay },
     amount: { levels: amount },

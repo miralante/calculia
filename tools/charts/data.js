@@ -25,7 +25,7 @@
      es más probable".
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   activities: {
     /* Pictograma primero: cada dibujo es una cosa, así que el gráfico

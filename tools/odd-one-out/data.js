@@ -79,6 +79,6 @@ const LEVELS = [
 ];
 
 const DATA = {
-  es: { perRound: 8, levels: LEVELS },
-  en: { perRound: 8, levels: LEVELS }
+  es: { perRound: 10, levels: LEVELS },
+  en: { perRound: 10, levels: LEVELS }
 };

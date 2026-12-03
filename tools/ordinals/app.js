@@ -7,7 +7,7 @@
      2. ejemplos de la vida real: el podio, la clasificación, la cola y
         el edificio;
      3. recordatorio: la serie entera y la regla;
-     4. test: cinco preguntas, una por pantalla, con su cierre.
+     4. test: diez preguntas, una por pantalla, con su cierre.
 
    Este fichero dice qué pregunta sale: la fila de animales con la
    meta delante y un lugar señalado, la pregunta de quién está en un

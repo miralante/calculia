@@ -24,7 +24,11 @@
       3: 'Necesitas {a} globos para la fiesta y tienes {b}. ¿Cuántos te faltan?',
       4: 'Tienes {a} euros y compras algo que cuesta {b}. ¿Cuánto dinero te queda?',
       5: 'Hay {a} personas en el autobús y {b} se bajan en la parada. ¿Cuántas quedan?',
-      6: 'Un libro tiene {a} páginas y ya has leído {b}. ¿Cuántas páginas te faltan?'
+      6: 'Un libro tiene {a} páginas y ya has leído {b}. ¿Cuántas páginas te faltan?',
+      7: 'Tenías {a} zumos y te bebes {b}. ¿Cuántos te quedan?',
+      8: 'Hay {a} libros en la estantería y se llevan {b}. ¿Cuántos quedan?',
+      9: 'Un barco tiene {a} personas a bordo y bajan {b} en el puerto. ¿Cuántas quedan?',
+      10: 'Tienes {a} estrellas y regalas {b}. ¿Cuántas te quedan?'
     }
   }, 'es');
 })();

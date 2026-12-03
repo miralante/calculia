@@ -17,7 +17,7 @@
    strings.js (es and en).
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   activities: {
     unidades: {

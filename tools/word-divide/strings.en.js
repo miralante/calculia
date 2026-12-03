@@ -24,7 +24,11 @@
       3: 'You have {a} books and put {b} on each shelf. How many shelves do you need?',
       4: 'You have {a} sweets and share them equally among {b} friends. How many sweets does each friend get?',
       5: 'There are {a} juice boxes and you put them in packs of {b}. How many full packs do you get?',
-      6: 'You have {a} slices of pizza and share them among {b} friends. How many slices does each one get?'
+      6: 'You have {a} slices of pizza and share them among {b} friends. How many slices does each one get?',
+      7: 'You have {a} juice boxes and share them equally between {b} friends. How many does each friend get?',
+      8: 'You have {a} books and put {b} on each shelf. How many full shelves do you have?',
+      9: 'You have {a} fish and share them equally between {b} tanks. How many fish are in each tank?',
+      10: 'You have {a} stars and share them between {b} friends. How many does each friend get?'
     }
   }, 'en');
 })();

@@ -10,7 +10,7 @@
    Los nombres NO están aquí: son texto y viven en strings.<locale>.js.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   activities: {
     /* Los ángulos primero: se reconocen de un vistazo y aparecen en

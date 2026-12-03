@@ -17,7 +17,7 @@
    que algo crece. Eso es lo que se presenta, y se presenta entero.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   activities: {
     /* La balanza primero: es una ecuación sin que haga falta llamarla

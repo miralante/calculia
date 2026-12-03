@@ -16,7 +16,7 @@
    siempre, y app.js lo comprueba al arrancar.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   activities: {
     /* Primero decidir qué hay que hacer, sin calcular nada: separa

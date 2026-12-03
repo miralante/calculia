@@ -15,7 +15,7 @@
    viven en strings.<locale>.js.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   activities: {
     /* La semana primero: es el ciclo más corto y el que más se usa al

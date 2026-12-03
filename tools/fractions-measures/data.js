@@ -10,7 +10,7 @@
    App.i18n.t('nivel.<id>').
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   activities: {
     fracciones: {

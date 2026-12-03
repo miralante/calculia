@@ -14,7 +14,7 @@
    App.i18n.t('nivel.<id>'), App.i18n.t('producto.<id>').
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   activities: {
     llega: {

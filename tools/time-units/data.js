@@ -17,7 +17,7 @@
    Los textos NO están aquí: viven en strings.<locale>.js.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   units: [
     { id: 'century', picto: '💯', line: { total: 100, band: 100, marks: [0, 20, 40, 60, 80, 100] } },

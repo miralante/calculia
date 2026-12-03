@@ -13,7 +13,7 @@
    Los textos NO están aquí: viven en strings.<locale>.js.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   /* The explanation carousel: one card per step. `picto` is the drawing;
      the name and sentence are in strings (explain.<id>). */

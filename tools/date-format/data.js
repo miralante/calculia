@@ -9,7 +9,7 @@
    Los textos NO están aquí: viven en strings.<locale>.js.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   explain: [
     { id: 'read', picto: '📅' },

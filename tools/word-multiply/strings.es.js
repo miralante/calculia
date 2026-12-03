@@ -24,7 +24,11 @@
       3: 'Pides {a} pizzas y cada una tiene {b} trozos. ¿Cuántos trozos hay?',
       4: 'Hay {a} bicis y cada bici tiene {b} ruedas. ¿Cuántas ruedas hay?',
       5: 'Cada paquete tiene {a} lápices. Compras {b} paquetes. ¿Cuántos lápices compras?',
-      6: 'Tienes {a} bolsas con {b} caramelos en cada una. ¿Cuántos caramelos tienes?'
+      6: 'Tienes {a} bolsas con {b} caramelos en cada una. ¿Cuántos caramelos tienes?',
+      7: 'Hay {a} cajas de zumo con {b} zumos en cada una. ¿Cuántos zumos hay?',
+      8: 'Tienes {a} estantes y {b} libros en cada uno. ¿Cuántos libros tienes?',
+      9: 'Hay {a} peceras y {b} peces en cada una. ¿Cuántos peces hay?',
+      10: 'Hay {a} grupos de {b} estrellas de papel. ¿Cuántas estrellas hay?'
     }
   }, 'es');
 })();

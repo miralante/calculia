@@ -9,7 +9,7 @@
    Los textos NO están aquí: viven en strings.<locale>.js.
    ============================================================ */
 var DATA = {
-  perRound: 6,
+  perRound: 10,
 
   seconds: { second: 1, minute: 60, hour: 3600, day: 86400, week: 604800, year: 31536000 },
 
