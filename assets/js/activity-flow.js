@@ -26,20 +26,29 @@
      visualHtml      function(spec) -> HTML of one explanation drawing
      realVisualHtml  function(spec) -> HTML of one real-life picture
                      (optional; defaults to visualHtml)
-     introVisualAria function(i) -> label of the picture of slide i
-                     (optional; default ui.visualAria)
-     introCopy       function(i) -> { title, text } (optional; defaults to
+     introVisualAria function(i, src) -> label of the picture of slide i
+                     (optional; default ui.visualAria). `src` is the
+                     activity's own source, so a sub-activity can label
+                     its pictures its own way
+     introCopy       function(i, src) -> { title, text } (optional; defaults to
                      the keys intro.<n>.title and intro.<n>.text). A null
                      hides the title and the text; an empty text hides
-                     only the text.
-     realText        function(i) -> text of example i (optional; defaults
+                     only the text. `src` is the activity's own source.
+     realText        function(i, src) -> text of example i (optional; defaults
                      to the key real.<n>; null hides it)
-     realTitle       function(i) -> title of example i, above its picture
+     realTitle       function(i, src) -> title of example i, above its picture
                      (optional; hidden when absent)
      realContinueKey i18n key of the button after the examples (optional;
                      default ui.startTest, the primary «Empezar a practicar»)
      introHeading    function() -> the line above the slides (optional;
-                     without it there is no line)
+                     without it there is no line). An activity of the menu can
+                     have its own (introHeading), like its own slides; it gets
+                     the number of the slide, so each one can be named.
+     realContinue    function(i, src) -> text of the button after the examples
+                     (optional). An activity with no test of its own (the
+                     theory of a menu) names here its own button, because
+                     that button does not start a test. `src` is the
+                     activity's own source.
      introCard       function() -> { title, text, html? }: a card above the slides (html: optional markup under the text)
                      (optional)
      slideProgress   false hides the progress bars of the slides
@@ -247,11 +256,18 @@
     var copy = introCopy(ctx, i);
     paintText('#introTitle', copy ? copy.title : null);
     paintText('#introText', copy ? copy.text : null);
+    /* The line above the slides: the activity's own, when it has one (a
+       sub-activity of the menu can have its own heading, like its own
+       slides). Without it, the line of the tool stays. */
+    var heading = $('#introHeading');
+    if (heading && config.introHeading) {
+      heading.textContent = src.introHeading ? src.introHeading(i) : config.introHeading();
+    }
     /* A slide without a drawing (its practice is the game under it) leaves the picture empty. */
     var visual = src.intro[i].visual;
     $('#introVisual').innerHTML = config.visualHtml && visual ? config.visualHtml(visual) : '';
     /* A slide can name its own picture (a figure names itself); otherwise the generic label. */
-    var label = config.introVisualAria ? config.introVisualAria(i) : null;
+    var label = config.introVisualAria ? config.introVisualAria(i, src) : null;
     $('#introVisual').setAttribute('aria-label', label || t('ui.visualAria'));
     if (ctx.slideBars) paintBar(ctx, '#introProgress', '#introProgressFill', i, src.intro.length);
     /* Two kinds of slide (design.md §3.5): static, or dynamic. A dynamic slide is either an animation (kind: 'animated'
@@ -284,6 +300,16 @@
     paintText('#realTitle', config.realTitle ? config.realTitle(i, src) : null);
     paintText('#realText', realCopy(ctx, i));
     if (ctx.slideBars) paintBar(ctx, '#realProgress', '#realProgressFill', i, src.real.length);
+    /* The button under the examples: the activity can name its own text (the
+       theory of a menu has no test to start, so it says what it does). */
+    if (config.realContinue) {
+      var label = config.realContinue(i, src);
+      if (label) {
+        var button = $('#realContinue');
+        button.textContent = label;
+        button.className = 'btn';
+      }
+    }
     /* On the last example the arrows leave: «Empezar otra vez» takes their place (back to the first example). */
     var lastReal = i === src.real.length - 1;
     $('#realPrev').parentNode.classList.toggle('hidden', lastReal);

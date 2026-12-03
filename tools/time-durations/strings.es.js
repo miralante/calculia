@@ -42,6 +42,22 @@
       class: '¿Cuánto dura una clase en el colegio?'
     },
 
+    /* La explicación de cada tarea: por qué esa duración es la que tiene
+       sentido en la vida real. La respuesta va dentro. */
+    explain: {
+      brush: 'Lavarse los dientes tarda unos minutos: {answer}.',
+      count: 'Contar hasta diez son unos segundos: {answer}.',
+      omelette: 'Hacer una tortilla tarda unos minutos: {answer}.',
+      movie: 'Una película dura unas horas: {answer}.',
+      sleep: 'En una noche se duermen unas horas: {answer}.',
+      orbit: 'La Tierra tarda un año en dar una vuelta al Sol: {answer}.',
+      olympics: 'Entre unos Juegos Olímpicos de verano y los siguientes pasan cuatro años: {answer}.',
+      weekend: 'Un fin de semana dura dos días: {answer}.',
+      shower: 'Una ducha normal dura unos minutos: {answer}.',
+      walk: 'Un paseo corto dura unos minutos: {answer}.',
+      class: 'Una clase en el colegio dura unos minutos: {answer}.'
+    },
+
     units: {
       second: { one: 'segundo', many: 'segundos' },
       minute: { one: 'minuto', many: 'minutos' },

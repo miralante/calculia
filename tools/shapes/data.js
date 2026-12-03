@@ -4,6 +4,13 @@
    - DATA.activities[id]: picto y levels[]. Cada nivel: { id, tipo,
      ...config }. El tipo elige el generador de preguntas en app.js.
      Object.keys(DATA.activities) fija el orden del menú.
+     Una subactividad puede además declarar sus propias diapositivas
+     (intro), sus propios ejemplos de la vida real (real), sus
+     encabezados (headings) y el prefijo de sus textos (texts): con eso
+     explica lo suyo antes de su prueba, en vez de enseñar la
+     explicación de la actividad madre. Y al revés: `noIntro` la manda
+     directa a su ronda (la prueba sin explicación) y `noTest` la cierra
+     sola, sin preguntas (la teoría).
    - DATA.sides: cuántos lados y cuántos vértices tiene cada forma
      plana. Es un dato, no se calcula, para que el dibujo, la aclaración
      de la galería, el perímetro y la respuesta correcta no puedan
@@ -37,8 +44,21 @@ var DATA = {
   ],
 
   activities: {
+    /* La teoría: las diapositivas y los ejemplos de la galería, sin prueba.
+       Se cierra sola —una estrella y la vuelta al menú—, porque las preguntas
+       son la otra entrada del menú. Sin `levels`: una actividad sin niveles
+       no tiene ronda que sortear. */
+    teoria: {
+      picto: '📖',
+      noTest: true
+    },
+
+    /* La prueba: las preguntas de las formas y los cuerpos. Sin explicación
+       delante: esa es la teoría, la otra entrada del menú. `noIntro` la
+       manda directa a la ronda. */
     formas: {
       picto: '🔷',
+      noIntro: true,
       levels: [
         {
           id: 'test',
@@ -145,12 +165,27 @@ var DATA = {
       ]
     },
 
-    /* Doblar por la mitad: una subactividad de Formas. Cada pregunta es una
-       figura dibujada cuadradito a cuadradito; si coincide al doblarla se
-       decide mirando el dibujo, nunca se guarda aquí. Va en una sola hoja,
-       como la prueba de Formas. */
+    /* Doblar por la mitad: una subactividad de Formas, con su propia
+       explicación y sus propios ejemplos (como Operaciones: cada actividad
+       explica lo suyo antes de su prueba; sin esto enseña la explicación de
+       Formas y parece la misma actividad). Sus preguntas son las que
+       traía de Geometría, con sus generadores (foldYesNo, foldPick,
+       movedOrTurned). Cada pregunta es una figura dibujada cuadradito a
+       cuadradito; si coincide al doblarla se decide mirando el dibujo,
+       nunca se guarda aquí. Va en una sola hoja, como la prueba de Formas. */
     mitad: {
       picto: '🦋',
+      texts: 'fold',
+      headings: ['fold.headingFold', 'fold.headingMoved'],
+      intro: [
+        { visual: { fold: 'match' }, aria: 'gen.foldAria' },
+        { visual: { fold: 'moved' }, aria: 'gen.movedAria' }
+      ],
+      real: [
+        { visual: { id: 'window', object: '🪟' } },
+        { visual: { id: 'butterfly', object: '🦋' } },
+        { visual: { id: 'glove', object: '🧤' } }
+      ],
       levels: [
         {
           id: 'mitad',
@@ -163,6 +198,55 @@ var DATA = {
             { id: 'pick-2', tipo: 'foldPick' },
             { id: 'moved-1', tipo: 'movedOrTurned' },
             { id: 'moved-2', tipo: 'movedOrTurned' }
+          ]
+        }
+      ]
+    },
+
+    /* Buscar figuras semejantes: otra subactividad de Formas, con su propia
+       explicación, sus propios ejemplos y su propia ronda (como Operaciones:
+       cada actividad explica lo suyo antes de su prueba; sin esto enseña la
+       explicación de Formas y parece la misma actividad).
+       La diferencia con «Doblar por la mitad» es que aquí la pregunta es de
+       una sola figura: cuál de las tres opciones tiene la MISMA forma que la
+       figura grande. Las tres opciones se dibujan del mismo tamaño, así que
+       el tamaño no puede ser la respuesta: solo la forma. */
+    semejanza: {
+      picto: '🔍',
+      texts: 'semejanza',
+      headings: ['semejanza.headingConcept', 'semejanza.headingQuestion'],
+      intro: [
+        { visual: { similar: 'concept' }, aria: 'gen.similarConceptAria' },
+        { visual: { similar: 'question' }, aria: 'gen.similarQuestionAria' }
+      ],
+      /* Los ejemplos de la vida real son el mismo objeto dos veces, uno
+         grande y otro pequeño: dos figuras de la misma forma a distinto
+         tamaño, que es justo lo que la actividad explica. */
+      real: [
+        { visual: { id: 'circle', object: '🕒', twice: true } },
+        { visual: { id: 'triangle', object: '⚠️', twice: true } },
+        { visual: { id: 'square', object: '⬛', twice: true } }
+      ],
+      levels: [
+        {
+          id: 'semejanza',
+          tipo: 'mixed',
+          /* Diez preguntas: una por cada forma plana, y el cuadrado repetido
+             con otras opciones para que no se memorize la respuesta. Las dos
+             falsas de cada una nunca tienen los mismos lados que la buena
+             (un cuadrado y un rectángulo se parecen demasiado), y app.js lo
+             comprueba al arrancar. */
+          questions: [
+            { id: 'sim-triangle', tipo: 'shapeSimilar', shape: 'triangle', against: ['pentagon', 'hexagon'] },
+            { id: 'sim-square', tipo: 'shapeSimilar', shape: 'square', against: ['triangle', 'pentagon'] },
+            { id: 'sim-rectangle', tipo: 'shapeSimilar', shape: 'rectangle', against: ['triangle', 'hexagon'] },
+            { id: 'sim-rhombus', tipo: 'shapeSimilar', shape: 'rhombus', against: ['triangle', 'pentagon'] },
+            { id: 'sim-trapezoid', tipo: 'shapeSimilar', shape: 'trapezoid', against: ['triangle', 'hexagon'] },
+            { id: 'sim-pentagon', tipo: 'shapeSimilar', shape: 'pentagon', against: ['triangle', 'octagon'] },
+            { id: 'sim-hexagon', tipo: 'shapeSimilar', shape: 'hexagon', against: ['square', 'pentagon'] },
+            { id: 'sim-octagon', tipo: 'shapeSimilar', shape: 'octagon', against: ['triangle', 'pentagon'] },
+            { id: 'sim-circle', tipo: 'shapeSimilar', shape: 'circle', against: ['square', 'triangle'] },
+            { id: 'sim-square-2', tipo: 'shapeSimilar', shape: 'square', against: ['hexagon', 'octagon'] }
           ]
         }
       ]

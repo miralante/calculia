@@ -36,7 +36,13 @@
     },
 
     gen: {
-      hint: '🤔 Recuerda el orden: día, mes y año. Las barras separan cada parte.'
+      hint: '🤔 Recuerda el orden: día, mes y año. Las barras separan cada parte.',
+      /* La explicación de cada tipo de pregunta: por qué la respuesta es la
+         respuesta. Los números son los de la fecha de esa pregunta. */
+      explainDay: 'En {date}, el primer número ({d}) es el día.',
+      explainMonth: 'En {date}, el segundo número ({m}) es el mes: {name}.',
+      explainYear: 'En {date}, el último número ({y}) es el año.',
+      explainWritten: 'Las fechas se escriben día/mes/año: {date}.'
     }
   }, 'es');
 })();

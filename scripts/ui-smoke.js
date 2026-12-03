@@ -1025,9 +1025,10 @@ async function exerciseSimpleStart(page, baseUrl, route) {
   return actions ? 1 : 0;
 }
 
-/* Formas opens on a menu of its sheets (the flow setup lists them), so a
-   fresh load shows the menu before the introduction. This picks the first
-   sheet when the menu is on screen and waits for the introduction. */
+/* Formas opens on a menu of its activities (the flow setup lists them), so a
+   fresh load shows the menu before the explanation. This picks the first
+   activity —the theory, the one with the slides— and waits for the
+   explanation. */
 async function enterShapesIntro(page) {
   await page.waitForSelector('#screenIntro:not(.hidden), #activitiesMenu .btn-activity', { timeout: NAV_TIMEOUT });
   const firstSheet = page.locator('#activitiesMenu .btn-activity').first();
@@ -1493,20 +1494,26 @@ async function exerciseShapesOnce(page, baseUrl) {
     'El ejemplo del triángulo deja de enseñar un triángulo al volver atrás');
   await page.locator('#realNext').click();
   await page.locator('#realContinue').click();
-  /* Con un solo test no hay nada que elegir, y app.js entra en él
-     directamente: el menú que decía "Elige un test" sobre una cuadrícula
-     de un botón era un paso que solo retrasaba. La puerta sigue
-     aceptando las dos formas —menú cuando hay más de un test— para no
-     atar el smoke a un dato que puede cambiar. */
-  /* The sheet is chosen at the start (the menu on load), so after the real
-     examples the round goes straight to the test. */
+  /* La teoría no tiene prueba: se cierra con su estrella —la pantalla de
+     logro— y su botón devuelve al menú. */
+  await page.waitForSelector('#app-celebration:not(.hidden)', { timeout: NAV_TIMEOUT });
+  actions += 1;
+  await page.locator('.celebration-more').click();
+  await page.waitForSelector('#screenMenu:not(.hidden)', { timeout: NAV_TIMEOUT });
+  actions += 1;
+  /* Y la prueba, la otra entrada del menú, entra directamente en las
+     preguntas: es lo que hace que la división valga. */
+  await page.locator('#activitiesMenu .btn-activity').nth(1).click();
+  await page.waitForSelector('#screenGame:not(.hidden)', { timeout: NAV_TIMEOUT });
+  actions += 1;
   assert.ok(await page.locator('#screenGame').isVisible(),
-    'Los ejemplos reales no entran en el test de la hoja elegida');
+    'La entrada de la prueba del menú no entra en las preguntas');
 
-  /* One question per slide. A wrong option shows a hint in the feedback that
-     names nothing, and the options stay open for another try; the right one is
-     marked and "Siguiente" moves on. The check looks at how the slide behaves,
-     not at what the question asks. */
+  /* One question per slide. A wrong option shows the encouragement, the hint
+     goes to the help block, the options hide while the hint is on screen and
+     «Entendido» brings them back to try again; the right one is marked and
+     "Siguiente" moves on. The check looks at how the slide behaves, not at
+     what the question asks. */
   let hintsSeen = 0;
   for (let question = 0; question < 4; question += 1) {
     const optionsLocator = page.locator('#testOptions .option-btn');
@@ -1526,6 +1533,16 @@ async function exerciseShapesOnce(page, baseUrl) {
       assert.ok(hint.length > 0, 'Una respuesta equivocada no muestra pista');
       assert.equal(await page.locator('#testOptions .option-btn.correct').count(), 0,
         'Una respuesta equivocada ya marca la opción correcta: ' + hint);
+      /* La pausa socrática: la pista en su bloque, las respuestas ocultas y
+         «Entendido» para volver a intentarlo. */
+      const hintZone = page.locator('#explanationWrap');
+      await hintZone.waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+      assert.ok((await page.locator('#explanation').innerText()).trim(),
+        'La pausa socrática no muestra la pista');
+      assert.equal(await page.locator('#testOptions .option-btn:visible').count(), 0,
+        'Mientras se ve la pista, las respuestas deben quedar ocultas');
+      await page.locator('#explanationWrap .btn-got-it').click({ timeout: 3000 });
+      await hintZone.waitFor({ state: 'hidden', timeout: NAV_TIMEOUT });
       hintsSeen += 1;
     }
     assert.ok(answered, 'Ninguna opción de la pregunta ' + (question + 1) + ' está marcada como correcta');

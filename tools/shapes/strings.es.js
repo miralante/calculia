@@ -62,9 +62,9 @@
       seeReal: 'Ver en la vida real →',
       realLabel: 'Las formas están a nuestro alrededor',
       hint: '🤔 Prueba otra vez. Mira el dibujo con calma.',
-      menuInstruction: 'Haz una prueba con todos los contenidos.',
-      menuTitle: 'Una prueba completa',
-      menuText: 'Una ronda con formas, cuerpos y desarrollos.'
+      menuInstruction: 'Elige qué quieres practicar.',
+      menuTitle: 'Formas y cuerpos',
+      menuText: 'La teoría, la prueba y dos actividades más.'
     },
     /* La hoja de prueba muestra todas las preguntas a la vez. La persona
        va eligiendo una opción por pregunta y al final pulsa "Comprobar"
@@ -143,8 +143,55 @@
       }
     },
     activity: {
-      formas: { name: 'Formas', detail: 'Una prueba con todas las formas y cuerpos.' },
-      mitad: { name: 'Doblar por la mitad', detail: 'Si coincide o no, y si una figura está movida o girada.' }
+      formas: { name: 'Prueba de formas', detail: 'Una prueba con todas las formas y cuerpos.' },
+      teoria: { name: 'Las formas', detail: 'Los conceptos y la galería de las formas, sin prueba.' },
+      mitad: { name: 'Doblar por la mitad', detail: 'Si coincide o no, y si una figura está movida o girada.' },
+      semejanza: { name: 'Figuras semejantes', detail: 'Busca la figura que tiene la misma forma.' }
+    },
+    /* La teoría: se cierra sola, con su estrella, y vuelve al menú. */
+    teoria: {
+      done: 'Ya has visto todas las formas.'
+    },
+    /* La actividad «Doblar por la mitad»: la explicación y los ejemplos que
+       son suyos. Los textos vienen de la versión de Geometría, de donde
+       came esta actividad: la instrucción de doblar por la raya del medio y
+       la diferencia entre mover una figura y girarla. */
+    fold: {
+      headingFold: 'Imagina que doblas el dibujo por la raya del medio.',
+      headingMoved: 'La misma figura, de dos maneras.',
+      matchTitle: 'Las dos mitades coinciden',
+      matchText: 'Si coinciden exactamente, la figura es simétrica.',
+      nomatchTitle: 'Las dos mitades no coinciden',
+      nomatchText: 'Si sobra algo por un lado, la figura no es simétrica.',
+      startTitle: 'La figura',
+      startText: 'Esta es la figura de partida.',
+      movedTitle: 'Movida',
+      movedText: 'Cambiada de sitio: sigue mirando igual.',
+      turnedTitle: 'Girada',
+      turnedText: 'Girada: mira hacia otro lado.',
+      real: {
+        window: 'La ventana: al doblarla por la raya, las dos mitades coinciden.',
+        butterfly: 'La mariposa: sus dos alas son iguales.',
+        glove: 'Los guantes: el de la derecha es el del revés.'
+      }
+    },
+    /* La actividad «Figuras semejantes»: la explicación y los ejemplos que
+       son suyos. Dos figuras son semejantes cuando tienen la misma forma,
+       aunque una sea más grande que la otra. */
+    semejanza: {
+      headingConcept: 'Dos figuras semejantes tienen la misma forma, aunque midan distinto.',
+      headingQuestion: 'Busca la figura que se parece a la grande: la que tiene la misma forma.',
+      sameShapeTitle: 'La misma forma',
+      sameShapeText: 'El triángulo grande y el triángulo pequeño: son semejantes, porque tienen la misma forma.',
+      otherShapeTitle: 'Otra forma',
+      otherShapeText: 'El triángulo y el cuadrado: no son semejantes, porque el triángulo tiene tres lados y el cuadrado cuatro.',
+      questionTitle: '¿Cuál es la semejante?',
+      questionText: 'La figura grande es un triángulo. La del medio es la semejante: tiene la misma forma, aunque sea más pequeña.',
+      real: {
+        circle: 'El reloj grande y el reloj pequeño: los dos son círculos.',
+        triangle: 'La señal grande y la señal pequeña: las dos son triángulos.',
+        square: 'La ventana grande y la ventana pequeña: las dos son cuadrados.'
+      }
     },
     level: {
     },
@@ -181,6 +228,8 @@
         diagonal: 'Doblada por la raya diagonal'
       },
       similarPrompt: '¿Cuál es la figura semejante?',
+      similarConceptAria: 'Dos figuras: un triángulo grande y otro pequeño.',
+      similarQuestionAria: 'Una figura grande y tres figuras pequeñas del mismo tamaño.',
       solidToNamePrompt: '¿Qué forma tiene este objeto?',
       solidToObjectPrompt: '¿Cuál de estos objetos es un {name}?',
       triangleAria: 'Un triángulo.',
@@ -226,7 +275,36 @@
       ariaMoved: 'La misma figura movida de sitio.',
       ariaTurned: 'La figura girada.',
       ariaFlipped: 'La figura del revés, como en un espejo.',
-      socraticMoved: '🤔 Busca el dibujo que mira hacia el mismo lado que el primero.'
+      socraticMoved: '🤔 Busca el dibujo que mira hacia el mismo lado que el primero.',
+      /* La explicación: la que se lee al acertar y la que sale al fallar por
+         segunda vez. Una por tipo de pregunta, con los números de la propia
+         pregunta dentro, para que el dibujo, la pista y la explicación no
+         puedan discrepar. */
+      explainFaces: 'El {name} tiene {n} caras: son las {n} piezas del dibujo.',
+      explainNet: 'Al plegar ese desarrollo sale un {name}.',
+      explainName: 'Es un {name}: tiene {n} lados.',
+      explainNameCircle: 'Es un círculo: no tiene lados rectos ni vértices.',
+      explainSides: 'El {name} tiene {n} lados.',
+      explainCorners: 'El {name} tiene {n} vértices: son las esquinas.',
+      explainPerimeter: 'El {name} tiene {n} lados de {side} cm: {n} × {side} = {total} cm.',
+      explainArea: 'El área es la superficie de dentro de la figura; el borde de fuera es el perímetro.',
+      explainTriEquilateral: 'Los tres lados miden lo mismo: por eso es equilátero.',
+      explainTriIsosceles: 'Dos lados miden lo mismo y el tercero es distinto: por eso es isósceles.',
+      explainTriScalene: 'Los tres lados miden distinto: por eso es escaleno.',
+      explainTriRight: 'Tiene un ángulo recto (90°): por eso es rectángulo.',
+      explainTriAcute: 'Sus tres ángulos son menores de 90°: por eso es acutángulo.',
+      explainTriObtuse: 'Tiene un ángulo mayor de 90°: por eso es obtusángulo.',
+      explainAreaCalc: 'El área es base × altura: {base} cm × {height} cm = {area} cm².',
+      explainAreaCalcTriangle: 'El triángulo es la mitad: ({base} cm × {height} cm) ÷ 2 = {area} cm².',
+      explainVolume: 'El {name} es el más grande de los tres: por eso ocupa más sitio.',
+      explainSymmetry: 'Al doblar por la raya vertical, las dos mitades del {name} quedan exactamente iguales.',
+      explainSimilar: 'La figura grande es un {name}: la respuesta es la que tiene esa misma forma.',
+      explainSolidName: 'Ese objeto es un {name}.',
+      explainSolidObject: 'Ese objeto es un {name}: tiene su misma forma.',
+      explainFoldYes: 'Al doblar por la raya, las dos mitades quedan exactamente iguales.',
+      explainFoldNo: 'Al doblar por la raya, sobra un trozo en uno de los lados.',
+      explainFoldPick: 'Solo uno de los dos dibujos se dobla justo por la mitad: en el otro sobra un trozo.',
+      explainMoved: 'La figura movida sigue mirando hacia el mismo lado: solo ha cambiado de sitio.'
     },
     transfer: 'Esto te servirá para entender señales y dibujos, y para decir cómo es algo cuando lo tengas que explicar.'
   }, 'es');

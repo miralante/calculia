@@ -1,55 +1,17 @@
 /* Sube y baja — tool-specific styles.
    Shared styles live in assets/css/. The tool reuses .card, .btn,
    .btn-secondary, .progress-bar (the suite's progress bar, moved under
-   the header by suite-chrome.js) and .stack. The rest is the menu, the
-   building (the scale) and the readout. Layout checked at 320, 375, 768
+   the header by suite-chrome.js) and .stack. The rest is the building
+   (the scale) and the readout. Layout checked at 320, 375, 768
    and desktop widths. */
 
 .suite-chrome-activity h1 { color: var(--mod-razonamiento); }
 .instruction { font-size: var(--texto-base); }
 
-/* ---- Menu ---- */
-
-.menu-intro {
-  max-width: 560px;
-  width: 100%;
-  margin: 0 auto;
-  font-size: var(--texto-grande);
-  font-weight: 700;
-  color: var(--color-texto);
-}
-
-.stage-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: var(--espacio);
-  width: 100%;
-  max-width: 720px;
-  margin: 0 auto;
-}
-
-.stage-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 180px;
-  padding: 16px;
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
-  color: var(--color-texto);
-  font: inherit;
-  text-align: center;
-  cursor: pointer;
-}
-.stage-card:hover,
-.stage-card:focus-visible { border-color: var(--mod-razonamiento); }
-
-.stage-icon { font-size: 56px; line-height: 1; }
-.stage-name { font-size: var(--texto-grande); font-weight: 800; }
-.stage-detail { font-size: var(--texto-base); color: var(--color-texto-suave); }
+/* ---- Menu ----
+   The menu cards are the shared .menu-grid / .btn-activity
+   (assets/css/components.css): this page shows the standard of the suite,
+   it does not declare a copy of it. */
 
 /* ---- Play: the game name, the order, the building ---- */
 

@@ -143,7 +143,7 @@
   }
 
   function realObjectSvg(id) {
-    if (id === 'square') {
+    if (id === 'square' || id === 'window') {
       /* A window with four panes. It used to be left to the 🪟 emoji, and
          that emoji is a tall narrow strip: on the carousel it read as a
          scratch on the card rather than as a window, which is a poor way to
@@ -153,7 +153,9 @@
          and it is a polygon because the count below is what proves it.
          The mullions are lines and never extra polygons, for the same
          reason the sheriff's star is a path: every polygon in this drawing
-         is a side of the window. */
+         is a side of the window. The same drawing is the window of the
+         gallery (id 'square') and the window of the fold sub-activity
+         (id 'window'): it is one drawing, not two. */
       return '<svg viewBox="0 0 120 110" aria-hidden="true">' +
         '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' +
         '<polygon points="18,13 102,13 102,97 18,97" class="solid-left"/>' +

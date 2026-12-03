@@ -268,6 +268,14 @@ opciones se bloquean hasta «Entendido»), `review: 'rule'` pone «Repasar
 la regla» bajo la pregunta, `introCard` añade una tarjeta sobre las
 diapositivas .
 
+**Todas las actividades del modo `options` son socráticas.** El ritmo es el de
+la suite (SPEC §3.8 y §12): al fallar sale la pista en el bloque de ayuda, las
+respuestas quedan ocultas y «Entendido» las devuelve para poder volver a
+intentar; al fallar por segunda vez se publica la explicación. Por eso cada
+pregunta necesita su `explanation`: una pregunta sin ella repetiría la pista,
+porque un «La respuesta es: » vacío no le dice nada a quien responde
+(`assets/js/activity-flow-options.js`).
+
 Las cuatro actividades de orden (`order-*`) usan el modo `options` a través
 de `App.numberSort.setup`, que delega en el motor: el nivel se muestra como
 etiqueta (`levelName`), la frase de transferencia aparece en la pantalla

@@ -249,19 +249,38 @@ button.locked {
    inline, so the name and the detail run together in one line and the
    cards lose their card shape. These were the copies, verbatim, moved
    here; the tools that still declare them locally are unchanged because
-   the values are identical. */
-.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--espacio); }
+   the values are identical.
+
+   The measures are the standard of the suite, the same as the menu of
+   «Sube y baja» (tools/temperature, which now uses these very classes):
+   one column of 720px — the measure of the text — with cards of 180px,
+   a 56px pictogram, the name in --texto-grande and the detail in
+   --texto-base. `auto-fit` and not `auto-fill`: with `auto-fill` a menu
+   of two activities left an empty third column on the screen. */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--espacio);
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
 .btn-activity {
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  min-height: var(--boton-min); padding: 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-height: 180px; padding: 16px;
   border: 3px solid var(--color-borde); border-radius: var(--radio);
   background: var(--color-superficie); color: var(--color-texto);
-  font-size: var(--texto-base); font-weight: 700; text-align: center;
+  font-size: var(--texto-grande); font-weight: 800; text-align: center;
   text-decoration: none;
 }
 .btn-activity:hover { border-color: var(--mod-razonamiento); }
-.btn-activity .picto { font-size: 48px; }
-.btn-activity .detail-card { font-weight: 400; font-size: var(--texto-pequeno); color: var(--color-texto-suave); }
+.btn-activity:focus-visible { border-color: var(--mod-razonamiento); }
+.btn-activity .picto { font-size: 56px; line-height: 1; }
+.btn-activity .detail-card { font-weight: 400; font-size: var(--texto-base); color: var(--color-texto-suave); }
+/* The heading of the menu (its title and its line) shares the measure of
+   the grid: both are the 720px column, centred, so the screen reads as one
+   block and not as a wide band above a narrower one. */
+#screenMenu .ref-card { width: 100%; max-width: 720px; margin-inline: auto; }
 
 /* "Demo" on a card whose activity has no Playwright test yet: the word is the
    signal, the colour only the frame (WCAG 1.4.1). Same pill for the landing and the hubs. */

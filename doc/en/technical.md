@@ -254,6 +254,14 @@ options lock until «Understood»), `review: 'rule'` puts «Review the rule»
 under the question, `introCard` adds a card above the slides, and
 the achievement screen closes the round.
 
+**Every activity of the `options` mode is socratic.** The rhythm is the one of
+the suite (SPEC §3.8 and §12): on a wrong answer the hint goes to the help
+block, the answers hide and «Understood» brings them back to try again; on the
+second wrong try the explanation is published. That is why every question needs
+its `explanation`: a question without one would repeat the hint, because an
+empty «the answer is: » says nothing to the person answering
+(`assets/js/activity-flow-options.js`).
+
 The four order activities (`order-*`) use the `options` mode through
 `App.numberSort.setup`, which delegates to the engine: the level is shown as
 a badge (`levelName`), and the level rises with the rounds done. `operation-concepts` follows the closing-screen rule:

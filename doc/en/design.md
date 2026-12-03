@@ -92,6 +92,80 @@ to the shared sheet (`components.css` holds the case of `.menu-grid` /
 rules existed only in 6 tools' stylesheets; the same rules, verbatim, are
 now in the shared file).
 
+**The activity menu is a component, and its measures are the standard:**
+`.menu-grid` and `.btn-activity` (shared) draw one 720px column — the
+measure of the text — with cards 180px tall, a 56px pictogram, the name in
+`--texto-grande` and the detail in `--texto-base`. The grid uses `auto-fit`
+and not `auto-fill`: with `auto-fill` a menu of two activities left a third
+empty column. «Sube y baja» (`tools/temperature`) no longer keeps a private
+copy of these rules: it uses the shared ones.
+
+**Every activity of a menu explains its own thing:** a sub-activity has its
+own slides, its own real-life examples and its own test — like *Fold in half*
+inside *Shapes*. If it shares the explanation of the parent activity, it
+looks like the same activity. The engine does it with `intro` and `real` per
+activity, plus its own heading (`introHeading`) and its own texts
+(`assets/js/activity-flow.js`); Operations and Shapes do it this way.
+
+**An activity can be only the theory or only the test.** An activity of the
+menu may have no round (`noTest`): it then closes by itself, with its star and
+the way back to the menu. And it may have no slides (`noIntro`): the menu goes
+straight into its questions. *Shapes* is split that way: *The shapes* (the
+theory: the ideas, the gallery and the real-life examples) and *Shapes test*
+(the 46 questions, with no explanation in front). It is the same thing the
+engine's «gallery» mode does with the activities that only have slides
+(`tools/shapes/data.js`, `tools/shapes/model.js`).
+
+**The button under the examples can belong to the activity.**
+`realContinue(i, src)` returns its text: the theory has no test to start, so
+its button says what it does («Finish →») instead of the usual
+«Start practising →» (`assets/js/activity-flow.js`).
+
+**The test asks the socratic way, across the suite.** On a wrong answer the hint
+goes to the help block, the answers are hidden while it is on screen and
+«Entendido» brings them back so the question can be tried again; on the second
+wrong try the explanation is published (`socratic: true` in the activity's
+`app.js` and `explanation` on every question). *Shapes*, *Read dates*, *Lines*,
+*Which lasts longer?* and *How long does it take?* do it that way. A question
+without an explanation of its own repeats the hint, because an empty «the
+answer is: » says nothing to the person answering
+(`assets/js/activity-flow-options.js`).
+
+**A slide never repeats the title of the header.** The line above the slides
+that names the activity (its icon and its name) is left out when that
+activity is the tool itself: the header already shows that title and its
+icon, and repeating it breaks the screen
+(`assets/js/activity-flow-options.js`).
+
+**The texts of a sub-activity are named by their prefix.** The activity
+declares `texts` (`'fold'`, `'semejanza'`) and its texts hang from that
+prefix: `texts.real.<id>` for the real-life examples and `texts.<key>` for
+its slides. Every slide brings its own `aria`, so the app does not need to
+know which activity it is painting (`tools/shapes/app.js`). *Similar
+figures* —the third sub-activity of *Shapes*— came in without touching the
+engine.
+
+**The figure of the question is part of the question.** A tool whose test
+asks about a figure («What shape is it?», «How many corners has it?», «Which
+one is similar?») has to declare `testVisuals: true`: without it, the shared
+flow does not draw the figure and the question is left without one, which is
+like asking about something that is not on the screen
+(`assets/js/activity-flow-options.js`).
+
+**A similarity example is the same object twice.** The examples of *Similar
+figures* show the big object and the small one together, because two figures
+of the same shape at different sizes is exactly what the activity explains
+(`tools/shapes/styles.css`, `.real-object--pair`).
+
+**The labels of a drawing are drawn to be read where they are seen.** The same
+drawing appears at two sizes — the card of the slide and the question of the
+test — so its lettering has to be read at the smaller of the two. The area
+formula wrote «base» and «height» at nine pixels on the card, and they could
+not be seen: those labels are now drawn bigger and the figure of the card
+takes more room (`tools/shapes/model.js`, `areaCalcSvg`; `tools/shapes/
+styles.css`, `.shape-part-area-*`). The measures that carry a number
+(«base 5 cm») keep the small size, which is the one that fits them.
+
 ### 3.1 The tokens that matter
 
 | Token | Light value | What for |
@@ -250,6 +324,9 @@ These are the ones that get verified. The normative source is
 13. **Every slide is static or dynamic, and says which.** A dynamic slide is an
     animation (`kind: 'animated'`) or a game (`gameHtml`). All of them take
     the full width and stack; none sits in a split screen, per §3.5.
+14. **Every test has ten questions.** An activity's test (its `perRound`) is
+    always 10 questions, whatever the activity. Practice rounds and games are
+    not tests and keep their own size.
 
 ---
 
@@ -322,9 +399,6 @@ value. For `background` that means **transparent**. But `.btn` in
 background: transparent  ← the var() did not exist
 text:       #FFFFFF      ← the token did exist
 behind:     #FAF7F2      ← the page's cream
-14. **Every test has ten questions.** An activity's test (its `perRound`) is
-    always 10 questions, whatever the activity. Practice rounds and games are
-    not tests and keep their own size.
 contrast:   1.07 : 1
 ```
 

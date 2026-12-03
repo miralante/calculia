@@ -6,6 +6,9 @@
      false: the hint shows and the option stays off; nothing is punished.
      true:  the first miss shows the hint, the second the explanation, and the
             other options stay locked until «Entendido» (needs feedback.js).
+   A socratic question without an explanation of its own repeats the hint on
+   the second try, and the help block stays empty on a right answer: a block
+   with nothing in it reads as a mistake.
    The round ends with a closing screen and one button.
 
    Options of the activity, besides the core ones (see activity-flow.js):
@@ -35,6 +38,9 @@
    [{ html, aria, correct }]. Instead of options: input { answer } (typedAnswers),
    and speak (the text read aloud, audio). explanationVisual is the picture of
    the explanation after a right answer (socratic).
+   Above the slides, the line that names the activity (its icon and its name).
+   It is left out when the activity carries the name the header already shows
+   —the tool's own name— so the screen never repeats the title and its icon.
    buildRound(def, level) receives the menu entry and its level (if any).
    The mode can also be 'gallery' (activity-flow-gallery.js): slides only, no test.
 
@@ -129,6 +135,25 @@
   /* No real-life stage: the activity's config says so (skipReal), or the menu entry picked
      says so (its own skipReal). Then the slides lead straight to the test. */
   function skipsReal(ctx) { return !!(ctx.config.skipReal || (ctx.current && ctx.current.skipReal)); }
+
+  /* The line above the slides names the activity you are in. When that
+     activity carries the name the header already shows —the tool's own
+     name, with its icon— the line is left out: the screen must not repeat
+     the title and its picture. The title of the tool is the h1 of the page
+     (the header); the activities of a tool have their own names, so the
+     line is only left out when the activity IS the tool. */
+  function paintActivityTitle(def) {
+    var title = $('#introActivityTitle');
+    var label = (def.picto + ' ' + def.name()).trim();
+    var header = document.querySelector('h1');
+    var head = header ? (header.textContent || '').trim() : '';
+    if (head && (head === label || head === def.name())) {
+      title.classList.add('hidden');
+      return;
+    }
+    title.textContent = label;
+    title.classList.remove('hidden');
+  }
 
   /* The button under the slides: «Ver ejemplos reales», or «Empezar a practicar» when there are
      none. With the rule review it goes back to the test when the slides were opened from it;
@@ -400,6 +425,13 @@
     else el.textContent = prefix + (question.explanation || '');
   }
 
+  /* A question with an explanation of its own: the second try shows it. A
+     question without one repeats the hint, because an empty "the answer is:"
+     says nothing to the person answering. */
+  function hasExplanation(question) {
+    return !!(question && (question.explanation || question.explanationHtml));
+  }
+
     /* The judgement of one try, for a choice and for a typed number alike. A right try is a star and
      shows the explanation at once. A wrong one shows the hint, then the explanation, and locks the
      controls until «Entendido» (which runs onAck). marker is the button picked, or null when typed. */
@@ -420,9 +452,18 @@
       if (s.attempts === 0) s.roundRight += 1;
       ctx.save();
       ctx.paintStars();
-      setExplanation(explanation, t('ui.rightPrefix'), s.question);
-      $('#explanationVisual').innerHTML = s.question.explanationVisual || '';
-      wrap.classList.remove('hidden');
+      /* The help block only shows when there is something to say: a question
+         without an explanation would leave it empty, and an empty block reads
+         as a mistake. */
+      if (hasExplanation(s.question)) {
+        setExplanation(explanation, t('ui.rightPrefix'), s.question);
+        $('#explanationVisual').innerHTML = s.question.explanationVisual || '';
+        wrap.classList.remove('hidden');
+      } else {
+        explanation.textContent = '';
+        $('#explanationVisual').innerHTML = '';
+        wrap.classList.add('hidden');
+      }
       $('#btnNext').classList.remove('hidden');
       $('#btnNext').focus();
       return;
@@ -434,8 +475,14 @@
       marker.disabled = true;
     }
     App.feedback.encourage(feedback);
-    if (s.attempts === 1) explanation.textContent = t('ui.hintPrefix') + App.feedback.hintText(s.question.hint, chosen);
-    else setExplanation(explanation, t('ui.wrongPrefix'), s.question);
+    /* The first try shows the hint; the second one the explanation. A question
+       without an explanation repeats the hint instead of an empty
+       "the answer is: ". */
+    if (s.attempts === 1 || !hasExplanation(s.question)) {
+      explanation.textContent = t('ui.hintPrefix') + App.feedback.hintText(s.question.hint, chosen);
+    } else {
+      setExplanation(explanation, t('ui.wrongPrefix'), s.question);
+    }
     $('#explanationVisual').innerHTML = s.question.explanationVisual || '';
     wrap.classList.remove('hidden');
     /* Locks the controls until «Entendido», so the hint is read before the next try. */
@@ -566,9 +613,7 @@
       }
       ctx.state.intro = 0;
       ctx.state.real = 0;
-      var title = $('#introActivityTitle');
-      title.textContent = def.picto + ' ' + def.name();
-      title.classList.remove('hidden');
+      paintActivityTitle(def);
       paintIntroContinue(ctx);
       ctx.paintIntro();
       ctx.show('#screenIntro');

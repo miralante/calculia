@@ -30,13 +30,35 @@
   /* "2 minutos", "1 año": the unit name agrees with the number. */
   var durationLabel = App.time.durationLabel;
 
+  /* The explanation: the three times with their seconds, so the comparison is
+     visible, and the winner by name. The seconds are the rule the activity
+     teaches: to compare, pass everything to the same unit. The number is
+     written with the separator of the language, as in Paridad, so the big
+     ones (the seconds of a year) can be read. */
+  function withSeconds(d) {
+    var label = durationLabel(d);
+    if (d[1] === 'second') return label;
+    var n = seconds(d).toLocaleString(App.i18n.locale() === 'en' ? 'en-US' : 'es-ES');
+    return label + ' (' + n + ' ' + t('units.second.many') + ')';
+  }
+
+  function explanationFor(items, answer, longest) {
+    var sorted = items.slice().sort(function (a, b) { return seconds(a) - seconds(b); });
+    return t(longest ? 'gen.explainLongest' : 'gen.explainShortest', {
+      a: withSeconds(sorted[0]),
+      b: withSeconds(sorted[1]),
+      c: withSeconds(sorted[2]),
+      answer: withSeconds(answer)
+    });
+  }
+
   /* ---- Test ----
      One question per slide. Three durations, each in its own unit. Half the
      questions ask for the longest one and half for the shortest, so the
      person must compare, not just read the biggest number. */
-  function question() {
+  function question(pickLongest) {
     var items = App.utils.shuffle(DATA.durations).slice(0, 3);
-    var longest = App.utils.shuffle([true, false])[0];
+    var longest = pickLongest === undefined ? App.utils.shuffle([true, false])[0] : pickLongest;
     var answer = items.reduce(function (best, d) {
       if (longest) return seconds(d) > seconds(best) ? d : best;
       return seconds(d) < seconds(best) ? d : best;
@@ -45,6 +67,7 @@
     return {
       prompt: t(longest ? 'q.longest' : 'q.shortest'),
       hint: t('gen.hint'),
+      explanation: explanationFor(items, answer, longest),
       options: App.utils.shuffle(items.map(function (d) {
         var label = durationLabel(d);
         return {
@@ -57,10 +80,23 @@
     };
   }
 
+  /* Both kinds of question have an explanation: the test is socratic, and a
+     question without one would repeat the hint instead of explaining the
+     answer. Checked at start-up, like the rest of the data. */
+  [true, false].forEach(function (longest) {
+    if (!question(longest).explanation) {
+      throw new Error('time-compare: the question has no explanation');
+    }
+  });
+
   App.activityFlow.setup({
     toolId: 'time-compare',
     pairedTest: true,
     test: 'options',
+    /* The socratic rhythm of the suite (SPEC §3.8 and §12): on a wrong answer
+       the hint shows, the answers hide and «Entendido» brings them back to try
+       again; the second wrong try shows the explanation. */
+    socratic: true,
     intro: DATA.intro.map(function (step) { return { visual: step }; }),
     real: DATA.real.map(function (example) { return { visual: example }; }),
     introHeading: function () { return t('instructionIntro'); },

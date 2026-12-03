@@ -15,6 +15,7 @@
   var realObjectSvg = M.realObjectSvg, CONCEPT_SLIDES = M.CONCEPT_SLIDES, triangleAxisMark = M.triangleAxisMark, axisMark = M.axisMark, areaSvg = M.areaSvg, TRIANGLE_KINDS = M.TRIANGLE_KINDS;
   var TRIANGLE_CORNERS = M.TRIANGLE_CORNERS, TRIANGLE_TICKS = M.TRIANGLE_TICKS, AREA_SHAPES = M.AREA_SHAPES, sideTicks = M.sideTicks, triangleKindSvg = M.triangleKindSvg, countSvg = M.countSvg;
   var AREA_UNIT = M.AREA_UNIT, turnedLabel = M.turnedLabel, flatLabel = M.flatLabel, areaCalcSvg = M.areaCalcSvg, volumeSvg = M.volumeSvg, similaritySvg = M.similaritySvg;
+  var similarityQuestionSvg = M.similarityQuestionSvg, notSimilarSvg = M.notSimilarSvg;
   var triangleWith = M.triangleWith, conceptCards = M.conceptCards, buildCounts = M.buildCounts, perimeterOptions = M.perimeterOptions, PIECE = M.PIECE, netPieces = M.netPieces;
   var REGULAR_SIDES = M.REGULAR_SIDES, SYMMETRY_SHAPES = M.SYMMETRY_SHAPES, netSvg = M.netSvg, netName = M.netName, netGloss = M.netGloss, faceOptions = M.faceOptions;
   var shapeThumb = M.shapeThumb, solidThumb = M.solidThumb, foldCells = M.foldCells, isSymmetricRows = M.isSymmetricRows, turnedRows = M.turnedRows, mirroredRows = M.mirroredRows;
@@ -160,9 +161,18 @@
      big options the question has no answer, and with the same body twice
      the child could answer from the drawing alone. */
   Object.keys(DATA.activities).forEach(function (activityId) {
-    DATA.activities[activityId].levels.forEach(function (level) {
+    /* An activity without levels has no questions to check (the theory). */
+    var levels = DATA.activities[activityId].levels || [];
+    levels.forEach(function (level) {
       if (level.tipo !== 'mixed' || !level.questions) return;
       level.questions.forEach(function (q) {
+        /* Every question brings its own explanation: the test is socratic, and
+           a question without one would repeat the hint instead of explaining
+           the answer. Checked at start-up, like the rest of the data, so a new
+           kind of question cannot slip in without it. */
+        if (!makeQuestion(q, 0).explanation) {
+          throw new Error('shapes: the question "' + q.id + '" has no explanation');
+        }
         if (q.tipo === 'shapePerimeter' &&
             (!DATA.sides[q.shape] || REGULAR_SIDES.indexOf(q.shape) === -1)) {
           throw new Error('shapes: the perimeter question "' + q.id + '" asks about "' +
@@ -190,6 +200,19 @@
         if (q.tipo === 'shapeSimilar' && (q.against || []).length !== 2) {
           throw new Error('shapes: the similarity question "' + q.id +
             '" needs two figures that are not the same shape');
+        }
+        /* Y ninguna de las dos falsas puede tener los mismos lados que la
+           buena: un cuadrado y un rectángulo tienen cuatro lados cada uno, así
+           que el niño no podría distinguirlos por la forma y la pregunta
+           tendría dos respuestas. El círculo no tiene lados que contar, así que
+           se queda fuera de la comparación. */
+        if (q.tipo === 'shapeSimilar' && DATA.sides[q.shape]) {
+          q.against.forEach(function (other) {
+            if (DATA.sides[other] && DATA.sides[other].sides === DATA.sides[q.shape].sides) {
+              throw new Error('shapes: the similarity question "' + q.id +
+                '" offers "' + other + '", which has the same sides as "' + q.shape + '"');
+            }
+          });
         }
       });
     });
@@ -282,12 +305,108 @@
     return holder.outerHTML;
   }
 
+  /* The explanation of the fold sub-activity: its own two slides, with the
+     same grid figures its test uses. The first one shows the two answers of
+     a fold (the halves match or they do not); the second one shows the
+     difference between moving a figure and turning it. */
+  function foldFigure(id) {
+    var found = DATA.folds.filter(function (f) { return f.id === id; })[0];
+    return found || DATA.folds[0];
+  }
+  function movedFigure(id) {
+    var found = DATA.movedFigures.filter(function (f) { return f.id === id; })[0];
+    return found || DATA.movedFigures[0];
+  }
+
+  function foldSlideHtml(kind) {
+    var holder = document.createElement('div');
+    holder.className = 'gallery-intro gallery-part-intro';
+    if (kind === 'match') {
+      /* One figure that folds onto itself and one that does not, each with
+         its fold line: the same drawing as in the test. */
+      holder.appendChild(conceptCard({
+        id: 'fold-match',
+        title: 'fold.matchTitle',
+        text: 'fold.matchText',
+        html: gridFigureSvg(foldCells(foldFigure('cross').rows), true, 150)
+      }));
+      holder.appendChild(conceptCard({
+        id: 'fold-nomatch',
+        title: 'fold.nomatchTitle',
+        text: 'fold.nomatchText',
+        html: gridFigureSvg(foldCells(foldFigure('step').rows), true, 150)
+      }));
+      return holder.outerHTML;
+    }
+    /* The same figure three times: as it is, moved to another place, and
+       turned around. */
+    var fig = movedFigure('step3');
+    holder.appendChild(conceptCard({
+      id: 'fold-start',
+      title: 'fold.startTitle',
+      text: 'fold.startText',
+      html: gridFigureSvg(paddedCells(fig.rows, 0, 0), false, 150)
+    }));
+    holder.appendChild(conceptCard({
+      id: 'fold-moved',
+      title: 'fold.movedTitle',
+      text: 'fold.movedText',
+      html: gridFigureSvg(paddedCells(fig.rows, 1, 1), false, 150)
+    }));
+    holder.appendChild(conceptCard({
+      id: 'fold-turned',
+      wide: true,
+      title: 'fold.turnedTitle',
+      text: 'fold.turnedText',
+      html: gridFigureSvg(paddedCells(turnedRows(fig.rows), 0, 1), false, 150)
+    }));
+    return holder.outerHTML;
+  }
+
+  /* The explanation of the similarity sub-activity: its own two slides. The
+     first one shows the two sides of the idea — dos figuras de la misma forma
+     (semejantes) y dos de distinta forma (que no lo son) — con el mismo
+     triángulo grande en las dos tarjetas, para que lo único que cambie sea la
+     forma de la figura pequeña. La segunda muestra la pregunta tal y como
+     aparece en el test: la figura grande y las tres opciones del mismo
+     tamaño. */
+  function similarSlideHtml(kind) {
+    var holder = document.createElement('div');
+    holder.className = 'gallery-intro gallery-part-intro';
+    if (kind === 'concept') {
+      holder.appendChild(conceptCard({
+        id: 'similar-concept',
+        title: 'semejanza.sameShapeTitle',
+        text: 'semejanza.sameShapeText',
+        html: similaritySvg()
+      }));
+      holder.appendChild(conceptCard({
+        id: 'similar-not',
+        title: 'semejanza.otherShapeTitle',
+        text: 'semejanza.otherShapeText',
+        html: notSimilarSvg()
+      }));
+      return holder.outerHTML;
+    }
+    /* The question of the test, drawn: the figure to start from, big, and the
+       three options, all of them the same size. */
+    holder.appendChild(conceptCard({
+      id: 'similar-question',
+      title: 'semejanza.questionTitle',
+      text: 'semejanza.questionText',
+      html: similarityQuestionSvg()
+    }));
+    return holder.outerHTML;
+  }
+
   /* The explanation: the concept slides first, then the figures of the gallery. A
      concept slide carries its own text in its cards, so it has no title of its own. */
   for (var c = 0; c < CONCEPT_SLIDES; c += 1) INTRO.push({ visual: { concept: c } });
   DATA.gallery.forEach(function (item) { INTRO.push({ visual: { gallery: item } }); });
 
   function visualHtml(spec) {
+    if (spec.fold !== undefined) return foldSlideHtml(spec.fold);
+    if (spec.similar !== undefined) return similarSlideHtml(spec.similar);
     if (spec.concept !== undefined) return conceptSlideHtml(spec.concept);
     return galleryDrawing(spec.gallery);
   }
@@ -298,13 +417,43 @@
     toolId: 'shapes',
     pairedTest: true,
     test: 'options',
+    /* El ritmo socrático de la suite (SPEC §3.8 y §12): al fallar se muestra
+       la pista, las respuestas quedan ocultas y «Entendido» las devuelve para
+       poder volver a intentarlo. Al fallar por segunda vez se publica la
+       explicación, y al acertar también. Cada pregunta lleva la suya
+       (`explanation` en model.js), con los números de la pregunta dentro. */
+    socratic: true,
+    /* The picture of the question: the figure to look at is the question
+       itself («¿qué forma es?», «¿cuántos vértices tiene?», «¿cuál es la
+       semejante?»). Without it the test asks about a figure that is not on
+       screen, and the only thing left to answer is the position of the
+       option. The shared flow only draws it when the tool says so. */
+    testVisuals: true,
     slideProgress: false,
     intro: INTRO,
     real: DATA.gallery.map(function (item) { return { visual: item }; }),
     introHeading: function () { return t('instructionIntro'); },
-    introCopy: introCopy,
-    introVisualAria: introVisualAria,
-    realText: function (i) { return t('gallery.real.' + DATA.gallery[i].id); },
+    /* The sub-activities that have their own slides and their own examples
+       have their own texts too: the rest share the ones of the tool. The
+       prefix of those texts is the one the activity declares (`texts`), so
+       adding a sub-activity does not mean touching this file. */
+    introCopy: function (i, src) {
+      if (src && src.texts) return null;
+      return introCopy(i);
+    },
+    introVisualAria: function (i, src) {
+      if (src && src.texts) return t(src.intro[i].aria);
+      return introVisualAria(i);
+    },
+    realText: function (i, src) {
+      if (src && src.texts) return t(src.texts + '.real.' + src.real[i].visual.id);
+      return t('gallery.real.' + DATA.gallery[i].id);
+    },
+    /* The button under the examples: the theory has no test to start, so it
+       says what it does (it finishes); the practice starts the test. */
+    realContinue: function (i, src) {
+      return src && src.noTest ? t('ui.finish') : null;
+    },
     visualHtml: visualHtml,
     realVisualHtml: realVisualHtml,
     activities: SHEETS,

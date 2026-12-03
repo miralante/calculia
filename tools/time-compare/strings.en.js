@@ -43,7 +43,11 @@
     },
 
     gen: {
-      hint: '🤔 Change the times to the same unit. How many minutes or hours does each one have?'
+      hint: '🤔 Change the times to the same unit. How many minutes or hours does each one have?',
+      /* The explanation: the three times with their seconds, so the comparison
+         is visible, and the winner by name. */
+      explainLongest: 'The three last {a}, {b} and {c}. The one that lasts longer is {answer}.',
+      explainShortest: 'The three last {a}, {b} and {c}. The one that lasts less is {answer}.'
     }
   }, 'en');
 })();

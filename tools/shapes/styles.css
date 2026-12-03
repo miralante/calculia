@@ -192,6 +192,28 @@
   .shape-part-wide .shape-part-visual svg { width: 96px; height: 96px; }
 }
 
+/* Las fórmulas del área: la figura con sus medidas (base, altura, lado).
+   El dibujo mide más que el de las demás tarjetas porque sus etiquetas
+   tienen que leerse: reducidas al cuadrado de las demás, «base» y «altura»
+   quedaban en nueve píxeles y no se veían. En el test, donde la figura va
+   sola y en grande, el mismo dibujo ya se leía. */
+.shape-part-area-square .shape-part-visual svg,
+.shape-part-area-rectangle .shape-part-visual svg {
+  width: 148px;
+  height: auto;
+  max-width: 100%;
+}
+.shape-part-area-triangle .shape-part-visual svg {
+  width: 132px;
+  height: auto;
+  max-width: 100%;
+}
+@media (min-width: 601px) {
+  /* La tarjeta del triángulo es ancha: su columna del dibujo se ensancha
+     para que la figura quepa con su altura rotada. */
+  .shape-part-area-triangle { grid-template-columns: 148px minmax(0, 1fr); }
+}
+
 /* Las opciones con dibujo: la misma figura que en la pregunta, a menor
    tamaño. El botón necesita holgura para que la figura no toque el borde
    del control táctil. */
@@ -249,6 +271,34 @@
 }
 
 .real-object svg { width: 160px; height: 140px; }
+
+/* Un par de figuras semejantes: el mismo objeto dos veces, uno grande y otro
+   pequeño. La copia pequeña tiene su propio tamaño y no una transformación,
+   para que el hueco que ocupa sea el que ocupa de verdad. */
+.real-object--pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.real-object--big,
+.real-object--small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.real-object--small { font-size: 3.1rem; }
+.real-object--small svg { width: 96px; height: 84px; }
+
+/* La pregunta de la actividad de semejanza: el dibujo es ancho —la figura
+   grande y las tres opciones—, así que ocupa la fila entera y necesita su
+   propio tamaño en vez del cuadrado de las tarjetas de concepto. */
+.shape-part-similar-question { grid-column: 1 / -1; }
+.shape-part-similar-question .shape-part-visual svg {
+  width: 280px;
+  height: auto;
+  max-width: 100%;
+}
 
 .solid-top { fill: var(--mod-razonamiento-suave); }
 .solid-left { fill: var(--mod-secuencia-suave, var(--mod-razonamiento-suave)); }

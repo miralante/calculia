@@ -63,9 +63,9 @@
       realLabel: 'Shapes are all around us',
       newRound: 'New round →',
       hint: '🤔 Try again. Look at the picture calmly.',
-      menuInstruction: 'Take one test with all the content.',
-      menuTitle: 'One complete test',
-      menuText: 'One round with shapes, solids, and nets.'
+      menuInstruction: 'Choose what you want to practise.',
+      menuTitle: 'Shapes and solids',
+      menuText: 'The theory, the test and two more activities.'
     },
     /* The test sheet shows every question at once. The person picks an
        option for each one, then taps "Check" to verify them all.
@@ -144,8 +144,55 @@
       }
     },
     activity: {
-      formas: { name: 'Shapes', detail: 'One test with all shapes and solids.' },
-      mitad: { name: 'Fold in half', detail: 'Does it match or not, and is a figure moved or turned?' }
+      formas: { name: 'Shapes test', detail: 'One test with all shapes and solids.' },
+      teoria: { name: 'The shapes', detail: 'The ideas and the gallery of shapes, no test.' },
+      mitad: { name: 'Fold in half', detail: 'Does it match or not, and is a figure moved or turned?' },
+      semejanza: { name: 'Similar figures', detail: 'Find the figure with the same shape.' }
+    },
+    /* The theory closes by itself, with its star, and goes back to the menu. */
+    teoria: {
+      done: 'You have seen all the shapes.'
+    },
+    /* The activity «Fold in half»: the explanation and the examples that are
+       its own. The texts come from the Geometry version, where this
+       activity came from: the instruction about folding on the middle line
+       and the difference between moving a figure and turning it. */
+    fold: {
+      headingFold: 'Imagine you fold the drawing on the middle line.',
+      headingMoved: 'The same figure, in two ways.',
+      matchTitle: 'The two halves match',
+      matchText: 'If they match exactly, the figure is symmetric.',
+      nomatchTitle: 'The two halves do not match',
+      nomatchText: 'If something is left over on one side, it is not symmetric.',
+      startTitle: 'The figure',
+      startText: 'This is the figure to start with.',
+      movedTitle: 'Moved',
+      movedText: 'Somewhere else: it still faces the same way.',
+      turnedTitle: 'Turned',
+      turnedText: 'Turned around: it faces another way.',
+      real: {
+        window: 'The window: folded on the line, its two halves match.',
+        butterfly: 'The butterfly: its two wings are the same.',
+        glove: 'The gloves: the right one is the left one turned around.'
+      }
+    },
+    /* The activity «Similar figures»: the explanation and the examples that
+       are its own. Two figures are similar when they have the same shape,
+       even if one of them is bigger. */
+    semejanza: {
+      headingConcept: 'Two similar figures have the same shape, even if they are not the same size.',
+      headingQuestion: 'Look for the figure that looks like the big one: the one with the same shape.',
+      sameShapeTitle: 'The same shape',
+      sameShapeText: 'The big triangle and the small triangle: they are similar, because they have the same shape.',
+      otherShapeTitle: 'Another shape',
+      otherShapeText: 'The triangle and the square: they are not similar, because the triangle has three sides and the square four.',
+      questionTitle: 'Which one is similar?',
+      questionText: 'The big figure is a triangle. The one in the middle is the similar one: it has the same shape, even if it is smaller.',
+      real: {
+        circle: 'The big clock and the small clock: both of them are circles.',
+        triangle: 'The big sign and the small sign: both of them are triangles.',
+        square: 'The big window and the small window: both of them are squares.'
+      }
     },
     level: {
     },
@@ -182,6 +229,8 @@
         diagonal: 'Folded on the diagonal line'
       },
       similarPrompt: 'Which figure is similar?',
+      similarConceptAria: 'Two figures: a big triangle and a small one.',
+      similarQuestionAria: 'A big figure and three small figures of the same size.',
       solidToNamePrompt: 'What shape is this object?',
       solidToObjectPrompt: 'Which of these objects is a {name}?',
       triangleAria: 'A triangle.',
@@ -227,7 +276,36 @@
       ariaMoved: 'The same figure moved somewhere else.',
       ariaTurned: 'The figure turned.',
       ariaFlipped: 'The figure the wrong way round, as in a mirror.',
-      socraticMoved: '🤔 Look for the drawing that faces the same way as the first one.'
+      socraticMoved: '🤔 Look for the drawing that faces the same way as the first one.',
+      /* The explanation: the one read on a right answer and the one shown on
+         the second wrong try. One per kind of question, with the numbers of
+         the question itself inside, so the drawing, the hint and the
+         explanation cannot disagree. */
+      explainFaces: 'The {name} has {n} faces: they are the {n} pieces in the drawing.',
+      explainNet: 'Folding that net makes a {name}.',
+      explainName: 'It is a {name}: it has {n} sides.',
+      explainNameCircle: 'It is a circle: it has no straight sides and no corners.',
+      explainSides: 'The {name} has {n} sides.',
+      explainCorners: 'The {name} has {n} corners.',
+      explainPerimeter: 'The {name} has {n} sides of {side} cm: {n} × {side} = {total} cm.',
+      explainArea: 'The area is the surface inside the figure; the outline is the perimeter.',
+      explainTriEquilateral: 'All three sides are the same length: that is why it is equilateral.',
+      explainTriIsosceles: 'Two sides are the same length and the third one is different: that is why it is isosceles.',
+      explainTriScalene: 'All three sides are different lengths: that is why it is scalene.',
+      explainTriRight: 'It has a right angle (90°): that is why it is a right triangle.',
+      explainTriAcute: 'Its three angles are smaller than 90°: that is why it is acute.',
+      explainTriObtuse: 'It has an angle bigger than 90°: that is why it is obtuse.',
+      explainAreaCalc: 'The area is base × height: {base} cm × {height} cm = {area} cm².',
+      explainAreaCalcTriangle: 'The triangle is half: ({base} cm × {height} cm) ÷ 2 = {area} cm².',
+      explainVolume: 'The {name} is the biggest of the three: that is why it takes up more room.',
+      explainSymmetry: 'Folded along the vertical line, the two halves of the {name} match exactly.',
+      explainSimilar: 'The big figure is a {name}: the answer is the one with that same shape.',
+      explainSolidName: 'That object is a {name}.',
+      explainSolidObject: 'That object is a {name}: it has that same shape.',
+      explainFoldYes: 'Folded along the line, the two halves match exactly.',
+      explainFoldNo: 'Folded along the line, a piece sticks out on one of the sides.',
+      explainFoldPick: 'Only one of the two drawings folds exactly in half: in the other one a piece sticks out.',
+      explainMoved: 'The moved figure still faces the same way: only its place changed.'
     },
     transfer: 'This will help you understand signs and drawings, and describe what something is like when you need to explain it.'
   }, 'en');

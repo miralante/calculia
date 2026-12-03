@@ -92,6 +92,77 @@ Si dos actividades declaran las mismas reglas, se suben al compartido
 `paintMenu()`, pero las reglas solo existían en las hojas de 6; las
 mismas reglas, verbatim, están ahora en el compartido).
 
+**El menú de actividades es un componente, y sus medidas son el estándar:**
+`.menu-grid` y `.btn-activity` (compartidos) dibujan una columna de 720px —la
+medida del texto—, con tarjetas de 180px de alto, pictograma de 56px, el
+nombre en `--texto-grande` y el detalle en `--texto-base`. La rejilla va con
+`auto-fit` y no con `auto-fill`: con `auto-fill` un menú de dos actividades
+dejaba una tercera columna vacía. «Sube y baja» (`tools/temperature`) ya no
+guarda una copia propia de estas reglas: usa las del compartido.
+
+**Cada actividad de un menú explica lo suyo:** una subactividad tiene sus
+propias diapositivas, sus propios ejemplos de la vida real y su propia prueba
+—como *Doblar por la mitad* dentro de *Formas*—. Si comparte la explicación de
+la actividad madre, parece la misma actividad. El motor lo resuelve con
+`intro` y `real` por actividad, y con su propio encabezado (`introHeading`) y
+sus textos (`assets/js/activity-flow.js`); Operaciones y Formas lo hacen así.
+
+**Una actividad puede ser solo la teoría o solo la prueba.** Una actividad del
+menú puede no tener ronda (`noTest`): entonces se cierra sola, con su estrella
+y la vuelta al menú. Y puede no tener diapositivas (`noIntro`): el menú entra
+directo en sus preguntas. *Formas* está partida así: *Las formas* (la teoría:
+los conceptos, la galería y los ejemplos de la vida real) y *Prueba de formas*
+(las 46 preguntas, sin explicación delante). Es lo mismo que hace el modo
+«gallery» del motor con las actividades que solo tienen diapositivas
+(`tools/shapes/data.js`, `tools/shapes/model.js`).
+
+**El botón de debajo de los ejemplos puede ser de la actividad.**
+`realContinue(i, src)` devuelve su texto: la teoría no tiene ninguna prueba que
+empezar, así que su botón dice lo que hace («Terminar →») en vez de «Empezar a
+practicar →» (`assets/js/activity-flow.js`).
+
+**El test pregunta a la manera socrática, en toda la suite.** Al fallar, la
+pista sale en el bloque de ayuda, las respuestas quedan ocultas mientras está
+en pantalla y «Entendido» las devuelve para poder volver a intentarlo; al
+fallar por segunda vez se publica la explicación (`socratic: true` en el
+`app.js` de la actividad y `explanation` en cada pregunta). *Formas*, *Leer
+fechas*, *Rectas*, *¿Cuál dura más?* y *¿Cuánto tarda?* lo hacen así. Una
+pregunta sin explicación propia repite la pista, porque un «La respuesta es: »
+vacío no le dice nada a quien responde (`assets/js/activity-flow-options.js`).
+
+**La diapositiva no repite el título de la cabecera.** Sobre las diapositivas,
+la línea que nombra la actividad (su icono y su nombre) se omite cuando esa
+actividad es la propia herramienta: la cabecera ya enseña ese título y su
+imagen, y repetirlos rompe la pantalla (`assets/js/activity-flow-options.js`).
+
+**Los textos de una subactividad se nombran por su prefijo.** La actividad
+declara `texts` (`'fold'`, `'semejanza'`) y sus textos cuelgan de ese prefijo:
+`texts.real.<id>` para los ejemplos de la vida real y `texts.<clave>` para sus
+diapositivas. Cada diapositiva trae su propio `aria`, así que la app no
+necesita saber qué actividad está pintando (`tools/shapes/app.js`). *Figuras
+semejantes* —la tercera subactividad de *Formas*— entró sin tocar el motor.
+
+**La figura de la pregunta es parte de la pregunta.** Una herramienta cuyo test
+pregunta sobre una figura («¿qué forma es?», «¿cuántos vértices tiene?», «¿cuál
+es la semejante?») tiene que declarar `testVisuals: true`: sin eso, el flujo
+compartido no la dibuja y la pregunta queda sin figura, que es como si
+preguntara por algo que no está en la pantalla
+(`assets/js/activity-flow-options.js`).
+
+**Un ejemplo de semejanza es el mismo objeto dos veces.** Los ejemplos de *Figuras
+semejantes* muestran el objeto grande y el pequeño juntos, porque dos figuras de
+la misma forma a distinto tamaño es justo lo que la actividad explica
+(`tools/shapes/styles.css`, `.real-object--pair`).
+
+**Las etiquetas de un dibujo se dibujan para leerse donde se ven.** El mismo
+dibujo aparece en dos tamaños —la tarjeta de la diapositiva y la pregunta del
+test—, así que su letra tiene que leerse en el más pequeño de los dos. La
+fórmula del área escribía «base» y «altura» a nueve píxeles en la tarjeta, y no
+se veían: ahora esas etiquetas se dibujan más grandes y la figura de la
+tarjeta ocupa más hueco (`tools/shapes/model.js`, `areaCalcSvg`; `tools/shapes/
+styles.css`, `.shape-part-area-*`). Las medidas con número («base 5 cm») se
+quedan con el tamaño pequeño, que es el que las cabe.
+
 ### 3.1 Los tokens que importan
 
 | Token | Valor claro | Para qué |
@@ -257,6 +328,9 @@ Estas son las que se comprueban. La fuente normativa es
 13. **Cada diapositiva es estática o dinámica, y se dice cuál.** Una dinámica
     es una animación (`kind: 'animated'`) o un juego (`gameHtml`). Todas
     ocupan todo el ancho y se apilan, nunca van en pantalla partida, según §3.5.
+14. **Cada test tiene diez preguntas.** El test de una actividad (su `perRound`)
+    es siempre de 10 preguntas. Las prácticas y los juegos no son tests y
+    mantienen su propio tamaño.
 
 ---
 
@@ -327,9 +401,6 @@ inicial. Para `background` eso es **transparente**. Pero `.btn` en
 
 ```
 fondo:   transparent   ← el var() no existía
-14. **Cada test tiene diez preguntas.** El test de una actividad (su `perRound`)
-    es siempre de 10 preguntas. Las prácticas y los juegos no son tests y
-    mantienen su propio tamaño.
 texto:   #FFFFFF       ← el token sí existía
 detrás:  #FAF7F2       ← crema de la página
 contraste: 1.07 : 1

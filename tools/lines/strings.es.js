@@ -53,7 +53,12 @@
     gen: {
       kindPrompt: '¿Cómo son estas dos rectas?',
       linesAria: 'Dos rectas dentro de un cuadro.',
-      socraticKind: '🤔 Mira si se tocan. Si se cruzan, mira si la esquina es de cuadrado exacto.'
+      socraticKind: '🤔 Mira si se tocan. Si se cruzan, mira si la esquina es de cuadrado exacto.',
+      /* La explicación de cada tipo: qué hace que esa pareja sea de ese tipo.
+         Es el mismo texto que su diapositiva de concepto. */
+      explainParallel: 'Las dos rectas van en la misma dirección: nunca se tocan.',
+      explainCrossing: 'Las dos rectas se cortan en un punto, pero sin hacer esquina de cuadrado.',
+      explainPerpendicular: 'Las dos rectas se cortan haciendo esquina de cuadrado.'
     }
   }, 'es');
 })();

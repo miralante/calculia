@@ -36,7 +36,13 @@
     },
 
     gen: {
-      hint: '🤔 Remember the order: day, month and year. The slashes separate each part.'
+      hint: '🤔 Remember the order: day, month and year. The slashes separate each part.',
+      /* The explanation of each kind of question: why that is the answer. The
+         numbers are the ones of the date of that question. */
+      explainDay: 'In {date}, the first number ({d}) is the day.',
+      explainMonth: 'In {date}, the second number ({m}) is the month: {name}.',
+      explainYear: 'In {date}, the last number ({y}) is the year.',
+      explainWritten: 'Dates are written day/month/year: {date}.'
     }
   }, 'en');
 })();

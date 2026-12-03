@@ -43,7 +43,11 @@
     },
 
     gen: {
-      hint: '🤔 Pasa los tiempos a la misma unidad. ¿Cuántos minutos o cuántas horas tiene cada uno?'
+      hint: '🤔 Pasa los tiempos a la misma unidad. ¿Cuántos minutos o cuántas horas tiene cada uno?',
+      /* La explicación: los tres tiempos con sus segundos, para que la
+         comparación se vea, y el que gana con su nombre. */
+      explainLongest: 'Las tres duran {a}, {b} y {c}. La que más dura es {answer}.',
+      explainShortest: 'Las tres duran {a}, {b} y {c}. La que menos dura es {answer}.'
     }
   }, 'es');
 })();

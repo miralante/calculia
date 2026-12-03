@@ -53,7 +53,12 @@
     gen: {
       kindPrompt: 'What are these two lines like?',
       linesAria: 'Two lines inside a box.',
-      socraticKind: '🤔 Look to see if they touch. If they cross, look to see if the corner is an exact square.'
+      socraticKind: '🤔 Look to see if they touch. If they cross, look to see if the corner is an exact square.',
+      /* The explanation of each kind: what makes that pair that kind. It is
+         the same wording as the concept slide it comes from. */
+      explainParallel: 'The two lines go in the same direction: they never touch.',
+      explainCrossing: 'The two lines cross at one point, but they do not make a square corner.',
+      explainPerpendicular: 'The two lines cross making a square corner.'
     }
   }, 'en');
 })();

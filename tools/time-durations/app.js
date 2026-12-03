@@ -39,15 +39,31 @@
     return {
       prompt: t('task.' + task.id),
       hint: t('gen.hint'),
+      /* The explanation: why this duration is the one that makes sense for
+         this task, with the right answer inside. One per task. */
+      explanation: t('explain.' + task.id, { answer: durationLabel(task.correct) }),
       options: App.utils.shuffle(options),
       inline: false
     };
   }
 
+  /* Every task has an explanation: the test is socratic, and a question
+     without one would repeat the hint instead of explaining the answer.
+     Checked at start-up, like the rest of the data. */
+  DATA.tasks.forEach(function (task) {
+    if (!question(task).explanation) {
+      throw new Error('time-durations: the task "' + task.id + '" has no explanation');
+    }
+  });
+
   App.activityFlow.setup({
     toolId: 'time-durations',
     pairedTest: true,
     test: 'options',
+    /* The socratic rhythm of the suite (SPEC §3.8 and §12): on a wrong answer
+       the hint shows, the answers hide and «Entendido» brings them back to try
+       again; the second wrong try shows the explanation. */
+    socratic: true,
     intro: DATA.intro.map(function (step) { return { visual: step }; }),
     real: DATA.real.map(function (example) { return { visual: example }; }),
     introHeading: function () { return t('instructionIntro'); },

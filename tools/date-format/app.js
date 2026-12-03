@@ -99,13 +99,35 @@
       };
     });
 
+    /* The explanation: why this is the answer. One per kind of question, with
+       the numbers of this very date inside, so the rule and the question
+       cannot disagree. */
+    var explanation = t('gen.explain' + kind.charAt(0).toUpperCase() + kind.slice(1), {
+      date: slashDate(d),
+      d: pad(d.day),
+      m: pad(d.month),
+      y: String(d.year),
+      name: answer
+    });
+
     return {
       prompt: prompt,
       hint: App.i18n.t('gen.hint'),
+      explanation: explanation,
       options: options,
       inline: inline
     };
   }
+
+  /* Every kind of question has an explanation: the test is socratic, and a
+     question without one would repeat the hint instead of explaining the
+     answer. Checked at start-up, like the rest of the data, so a new kind
+     cannot slip in without its text. */
+  DATA.kinds.forEach(function (kind) {
+    if (!question(kind).explanation) {
+      throw new Error('date-format: the question "' + kind + '" has no explanation');
+    }
+  });
 
   /* The twelve months as a grid of tiles: the number of the month over its name,
      the same drawing as Unidades de tiempo. */
@@ -122,6 +144,10 @@
     toolId: 'date-format',
     pairedTest: true,
     test: 'options',
+    /* The socratic rhythm of the suite (SPEC §3.8 and §12): on a wrong answer
+       the hint shows, the answers hide and «Entendido» brings them back to try
+       again; the second wrong try shows the explanation. */
+    socratic: true,
     skipReal: true,
     real: [],
     intro: DATA.explain.map(function (step) { return { visual: step }; }),

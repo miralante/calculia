@@ -129,15 +129,22 @@
 
   var AREA_UNIT = 17;
 
-  function turnedLabel(x, y, text, halo) {
+  /* The labels of the measures. The size is a parameter because the two
+     screens that use this drawing do not show it at the same size: the
+     formula slide puts it in a card, where it comes out small, and the test
+     puts it alone, where it comes out big. The label of the formula slide
+     carries no number, so it can be written bigger; the one of the test
+     carries the measure ("base 5 cm") and keeps the smaller size, which is
+     the one that fits it. */
+  function turnedLabel(x, y, text, halo, size) {
     return '<text x="' + x + '" y="' + y + '" transform="rotate(-90 ' + x + ' ' + y +
-      ')" text-anchor="middle" font-size="10" fill="var(--color-texto)" ' +
+      ')" text-anchor="middle" font-size="' + (size || 10) + '" fill="var(--color-texto)" ' +
       (halo ? 'paint-order="stroke" stroke="var(--color-superficie)" stroke-width="3"'
         : 'stroke="none"') + '>' + text + '</text>';
   }
 
-  function flatLabel(x, y, text) {
-    return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="10" ' +
+  function flatLabel(x, y, text, size) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + (size || 10) + '" ' +
       'fill="var(--color-texto)" stroke="none">' + text + '</text>';
   }
 
@@ -166,13 +173,17 @@
           '" fill="' + SHAPE_FILL + '" stroke-width="4"/>';
     /* The triangle's height is written beside its dashed line, inside the
        fill, with a halo; outside the slope the text would not fit the
-       drawing. The rectangles name their side outside the figure. */
+       drawing. The rectangles name their side outside the figure.
+       The label of the triangle sits a little lower than the middle of the
+       height line: written bigger, the word would poke out of the slope near
+       the top corner. */
+    var labelSize = withNumbers ? 10 : 14;
     var heightLabel = shape === 'triangle'
-      ? turnedLabel(centre + 7, middle, measure('gen.heightLabel', height), true)
-      : turnedLabel(left - 7, middle, measure(square ? 'gen.sideLabel' : 'gen.heightLabel', height), false);
+      ? turnedLabel(centre + 7, middle + 5, measure('gen.heightLabel', height), true, labelSize)
+      : turnedLabel(left - 7, middle, measure(square ? 'gen.sideLabel' : 'gen.heightLabel', height), false, labelSize);
     return '<svg viewBox="0 0 120 120" width="160" height="160" aria-hidden="true">' +
       '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' + body + '</g>' +
-      flatLabel(centre, bottom + 14, measure(square ? 'gen.sideLabel' : 'gen.baseLabel', base)) +
+      flatLabel(centre, bottom + 14, measure(square ? 'gen.sideLabel' : 'gen.baseLabel', base), labelSize) +
       heightLabel + '</svg>';
   }
 
@@ -194,6 +205,39 @@
       '<polygon points="' + pointsAttr(polygonPoints(3, 90, 62, 19)) +
       '" fill="var(--mod-razonamiento)" stroke="var(--color-texto)" stroke-width="4" ' +
       'stroke-linejoin="round"/></svg>';
+  }
+
+  /* The question of the similarity activity: the figure to start from, big,
+     on the left, and the three options of the test on the right, all of them
+     the same small size, so only the shape tells them apart. The options are
+     regular polygons, because a square drawn as a regular polygon comes out
+     as a diamond. The similar one is the middle one, so the answer is never
+     in the same place. */
+  function similarityQuestionSvg() {
+    var options = [5, 3, 6];
+    var body = '<polygon points="' + pointsAttr(polygonPoints(3, 55, 66, 42)) +
+      '" fill="' + SHAPE_FILL + '" stroke="var(--color-texto)" stroke-width="3.5" ' +
+      'stroke-linejoin="round"/>';
+    options.forEach(function (sides, i) {
+      body += '<polygon points="' + pointsAttr(polygonPoints(sides, 130 + i * 46, 66, 17)) +
+        '" fill="' + SHAPE_FILL + '" stroke="var(--color-texto)" stroke-width="3" ' +
+        'stroke-linejoin="round"/>';
+    });
+    return '<svg viewBox="0 0 240 132" width="240" height="132" aria-hidden="true">' +
+      body + '</svg>';
+  }
+
+  /* The other half of the concept: two figures that are NOT similar, because
+     the small one is a different shape. The big triangle is the very same
+     drawing as in the concept card, so the only thing that changes between
+     the two cards is the shape of the second figure. */
+  function notSimilarSvg() {
+    return '<svg viewBox="0 0 120 120" width="160" height="160" aria-hidden="true">' +
+      '<polygon points="' + pointsAttr(polygonPoints(3, 36, 62, 32)) +
+      '" fill="var(--mod-razonamiento)" stroke="var(--color-texto)" stroke-width="4" ' +
+      'stroke-linejoin="round"/>' +
+      '<rect x="72" y="52" width="38" height="38" fill="var(--mod-razonamiento)" ' +
+      'stroke="var(--color-texto)" stroke-width="4"/></svg>';
   }
 
   function triangleWith(mark) {
@@ -510,6 +554,10 @@
           .replace(/\{n\}/g, net.faces).replace(/\{name\}/g, netName(net.id)),
         legend: App.i18n.t('gen.facesHint'),
         hint: App.i18n.t('gen.socraticFaces'),
+        explanation: App.utils.fill(App.i18n.t('gen.explainFaces'), {
+          name: netName(net.id),
+          n: net.faces
+        }),
         options: faceOptions(net.faces)
       };
     },
@@ -527,6 +575,7 @@
         visualAria: App.i18n.t('gen.netPiecesAria').replace(/\{n\}/g, net.faces),
         legend: App.i18n.t('gen.netHint'),
         hint: App.i18n.t('gen.socraticNet'),
+        explanation: App.utils.fill(App.i18n.t('gen.explainNet'), { name: netName(net.id) }),
         options: App.utils.shuffle(DATA.nets.map(function (o) {
           return {
             html: '<span class="solid-name">' + netName(o.id) + '</span>' +
@@ -555,6 +604,14 @@
         visual: '<div class="shape-stage">' + shapeSvg(id, false) + '</div>',
         visualAria: shapeName(id),
         hint: App.i18n.t('gen.socraticName'),
+        /* El círculo no está en DATA.sides: no tiene lados rectos, así que su
+           explicación es la del círculo y no la del número de lados. */
+        explanation: DATA.sides[id]
+          ? App.utils.fill(App.i18n.t('gen.explainName'), {
+            name: shapeName(id),
+            n: DATA.sides[id].sides
+          })
+          : App.i18n.t('gen.explainNameCircle'),
         options: App.utils.shuffle(
           [{ html: shapeName(id), correct: true }].concat(
             others.map(function (s) {
@@ -579,6 +636,10 @@
         visual: '<div class="shape-stage">' + shapeSvg(id, true) + '</div>',
         visualAria: shapeName(id),
         hint: App.i18n.t(counting ? 'gen.socraticCorners' : 'gen.socraticSides'),
+        explanation: App.utils.fill(App.i18n.t(counting ? 'gen.explainCorners' : 'gen.explainSides'), {
+          name: shapeName(id),
+          n: DATA.sides[id][nv.count]
+        }),
         options: buildCounts(DATA.sides[id][nv.count])
       };
     },
@@ -603,6 +664,12 @@
         visual: '<div class="shape-stage">' + shapeSvg(nv.shape, false, true) + '</div>',
         visualAria: shapeName(nv.shape),
         hint: App.i18n.t('gen.socraticPerimeter'),
+        explanation: App.utils.fill(App.i18n.t('gen.explainPerimeter'), {
+          name: shapeName(nv.shape),
+          n: DATA.sides[nv.shape].sides,
+          side: nv.side,
+          total: total
+        }),
         options: perimeterOptions(total, nv.side)
       };
     },
@@ -618,6 +685,7 @@
         visual: '<div class="shape-stage">' + areaSvg() + '</div>',
         visualAria: App.i18n.t('gen.areaAria'),
         hint: App.i18n.t('gen.socraticArea'),
+        explanation: App.i18n.t('gen.explainArea'),
         options: App.utils.shuffle([
           { html: App.i18n.t('gen.areaEdge'), correct: false },
           { html: App.i18n.t('gen.areaInside'), correct: true },
@@ -637,6 +705,7 @@
         visual: '<div class="shape-stage">' + triangleKindSvg(id) + '</div>',
         visualAria: App.i18n.t('gen.triangleAria'),
         hint: App.i18n.t(nv.basis === 'angles' ? 'gen.socraticTriangleAngles' : 'gen.socraticTriangleSides'),
+        explanation: App.i18n.t('gen.explainTri' + id.charAt(0).toUpperCase() + id.slice(1)),
         options: App.utils.shuffle(kinds.map(function (kind) {
           return { html: App.i18n.t('triKind.' + kind), correct: kind === id };
         }))
@@ -658,6 +727,11 @@
         visual: '<div class="shape-stage">' + areaCalcSvg(nv.shape, base, height, true) + '</div>',
         visualAria: shapeName(nv.shape),
         hint: App.i18n.t('gen.socraticAreaCalc'),
+        explanation: App.utils.fill(App.i18n.t(nv.shape === 'triangle' ? 'gen.explainAreaCalcTriangle' : 'gen.explainAreaCalc'), {
+          base: base,
+          height: height,
+          area: area
+        }),
         options: App.utils.shuffle([area].concat(wrong).map(function (v) {
           return { html: String(v), correct: v === area };
         }))
@@ -684,6 +758,7 @@
            the socratic hint, which only fires on a wrong answer. */
         visualAria: App.i18n.t('gen.volumeAria').replace(/\{name\}/g, solidName(nv.solid)),
         hint: App.i18n.t('gen.socraticVolume'),
+        explanation: App.utils.fill(App.i18n.t('gen.explainVolume'), { name: solidName(nv.solid) }),
         options: App.utils.shuffle(others.concat([{
           html: solidThumb(nv.solid, true),
           aria: App.i18n.t('solid.' + nv.solid),
@@ -704,6 +779,7 @@
         visual: '<div class="shape-stage">' + shapeSvg(nv.shape, false) + '</div>',
         visualAria: shapeName(nv.shape),
         hint: App.i18n.t('gen.socraticSymmetry'),
+        explanation: App.utils.fill(App.i18n.t('gen.explainSymmetry'), { name: shapeName(nv.shape) }),
         options: keys.map(function (key) {
           return {
             html: shapeThumb(nv.shape, AXES[key]),
@@ -724,6 +800,7 @@
         visual: '<div class="shape-stage">' + shapeSvg(nv.shape, false) + '</div>',
         visualAria: shapeName(nv.shape),
         hint: App.i18n.t('gen.socraticSimilar'),
+        explanation: App.utils.fill(App.i18n.t('gen.explainSimilar'), { name: shapeName(nv.shape) }),
         options: App.utils.shuffle(
           [{ id: nv.shape, correct: true }].concat(nv.against.map(function (id) {
             return { id: id, correct: false };
@@ -765,6 +842,7 @@
              fires on a wrong answer. */
           visualAria: nameOf(solid),
           hint: App.i18n.t('gen.socraticSolid'),
+          explanation: App.utils.fill(App.i18n.t('gen.explainSolidObject'), { name: nameOf(solid) }),
           options: App.utils.shuffle(
             [{ html: '<span class="solid-object">' + object + '</span>',
                aria: nameOf(solid), correct: true }].concat(
@@ -796,6 +874,7 @@
           '</div>',
         visualAria: nameOf(solid),
         hint: App.i18n.t('gen.socraticSolid'),
+        explanation: App.utils.fill(App.i18n.t('gen.explainSolidName'), { name: nameOf(solid) }),
         options: App.utils.shuffle(
           [{ html: nameOf(solid), correct: true }].concat(
             others.map(function (s) {
@@ -813,6 +892,7 @@
       return {
         prompt: App.i18n.t('gen.foldPrompt'),
         hint: App.i18n.t('gen.socraticFold'),
+        explanation: App.i18n.t(yes ? 'gen.explainFoldYes' : 'gen.explainFoldNo'),
         visual: '<div class="shape-stage">' + gridFigureSvg(foldCells(fig.rows), true, 160) + '</div>',
         /* The aria text does not say yes or no: that would give the answer away. */
         visualAria: App.i18n.t('gen.foldAria'),
@@ -840,6 +920,7 @@
       return {
         prompt: App.i18n.t('gen.foldPickPrompt'),
         hint: App.i18n.t('gen.socraticFoldPick'),
+        explanation: App.i18n.t('gen.explainFoldPick'),
         legend: App.i18n.t('gen.foldHint'),
         options: App.utils.shuffle([
           { html: gridFigureSvg(foldCells(good.rows), true, 110),
@@ -858,6 +939,7 @@
       return {
         prompt: App.i18n.t('gen.whichMoved'),
         hint: App.i18n.t('gen.socraticMoved'),
+        explanation: App.i18n.t('gen.explainMoved'),
         visual: '<div class="shape-stage">' + gridFigureSvg(paddedCells(fig.rows, 0, 0), false, 160) + '</div>',
         visualAria: App.i18n.t('gen.movedAria'),
         legend: App.i18n.t('gen.movedHint'),
@@ -900,14 +982,43 @@
     return galleryName(DATA.gallery[i - CONCEPT_SLIDES]);
   }
 
-  /* A real-life example: its picture, or the emoji of the object when there is no drawing. */
+  /* A real-life example: its picture, or the emoji of the object when there is no drawing.
+     `twice` shows the same object two times, one big and one small: two figures of
+     the same shape at different sizes, which is what the similarity activity is
+     about. The two copies are the very same drawing, so the only thing that
+     changes between them is the size. */
   function realVisualHtml(item) {
     var illustration = realObjectSvg(item.id);
-    return '<div class="real-object" aria-hidden="true">' + (illustration || item.object) + '</div>';
+    var picture = illustration || item.object;
+    if (item.twice) {
+      return '<div class="real-object real-object--pair" aria-hidden="true">' +
+        '<span class="real-object--big">' + picture + '</span>' +
+        '<span class="real-object--small">' + picture + '</span></div>';
+    }
+    return '<div class="real-object" aria-hidden="true">' + picture + '</div>';
+  }
+
+  /* The theory closes by itself: one star, the achievement screen and the way
+     back to the menu. It is what the engine's «gallery» mode does with the
+     activities that only have slides: here the activity has no round of its
+     own, so the round is this ending. */
+  function endTheory(ctx) {
+    var s = ctx.mode_state;
+    if (!s.awarded) {
+      ctx.progress.stars += 1;
+      ctx.progress.completedRounds = (ctx.progress.completedRounds || 0) + 1;
+      s.awarded = true;
+      ctx.save();
+    }
+    ctx.paintStars();
+    App.feedback.celebrate(t('teoria.done'), function () { ctx.openMenu(); },
+      App.feedback.starsGoal(ctx.progress.stars));
   }
 
   /* Each sheet has its own explanation and examples (the shared slides), so a
-     pick of the menu shows them before its one-question-per-slide test. */
+     pick of the menu shows them before its one-question-per-slide test. A
+     sub-activity that declares its own (the fold one) uses those instead:
+     the slides and the examples are its own, like in Operaciones. */
   var SHEETS = Object.keys(DATA.activities).map(function (id) {
     var act = DATA.activities[id];
     return {
@@ -916,8 +1027,20 @@
       levels: act.levels,
       name: function () { return t('activity.' + id + '.name'); },
       detail: function () { return t('activity.' + id + '.detail'); },
-      intro: INTRO,
-      real: DATA.gallery.map(function (item) { return { visual: item }; }),
+      /* An activity with no slides of its own (the practice) goes straight to
+         its round; the rest share the slides of the tool. */
+      intro: act.noIntro ? null : (act.intro || INTRO),
+      real: act.real || DATA.gallery.map(function (item) { return { visual: item }; }),
+      /* An activity with no test of its own (the theory) closes by itself. */
+      noTest: act.noTest || false,
+      ownTest: act.noTest ? endTheory : null,
+      /* Its own line above the slides, when it has one (one per slide, so
+         each one can be named). */
+      introHeading: act.headings ? function (i) {
+        return act.headings[i] ? t(act.headings[i]) : null;
+      } : null,
+      /* The prefix of its own texts, when it has them (the sub-activities). */
+      texts: act.texts || null,
       buildRound: function (level) { return App.utils.shuffle(level.questions.slice()); }
     };
   });
@@ -961,6 +1084,8 @@
     areaCalcSvg: areaCalcSvg,
     volumeSvg: volumeSvg,
     similaritySvg: similaritySvg,
+    similarityQuestionSvg: similarityQuestionSvg,
+    notSimilarSvg: notSimilarSvg,
     triangleWith: triangleWith,
     conceptCards: conceptCards,
     buildCounts: buildCounts,

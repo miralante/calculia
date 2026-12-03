@@ -42,6 +42,22 @@
       class: 'How long does a school class last?'
     },
 
+    /* The explanation of each task: why that length is the one that makes
+       sense in real life. The right answer goes inside. */
+    explain: {
+      brush: 'Brushing your teeth takes a few minutes: {answer}.',
+      count: 'Counting to ten takes a few seconds: {answer}.',
+      omelette: 'Cooking an omelette takes a few minutes: {answer}.',
+      movie: 'A film lasts a few hours: {answer}.',
+      sleep: 'In one night you sleep a few hours: {answer}.',
+      orbit: 'The Earth takes a year to go round the Sun: {answer}.',
+      olympics: 'Four years pass between one Summer Olympics and the next: {answer}.',
+      weekend: 'A weekend lasts two days: {answer}.',
+      shower: 'A normal shower takes a few minutes: {answer}.',
+      walk: 'A short walk takes a few minutes: {answer}.',
+      class: 'A school class lasts a few minutes: {answer}.'
+    },
+
     units: {
       second: { one: 'second', many: 'seconds' },
       minute: { one: 'minute', many: 'minutes' },

@@ -90,6 +90,9 @@
     return {
       prompt: t('gen.kindPrompt'),
       hint: t('gen.socraticKind'),
+      /* The explanation: what makes this pair the kind it is. One per kind,
+         the same wording as the concept slide it comes from. */
+      explanation: t('gen.explain' + kind.charAt(0).toUpperCase() + kind.slice(1)),
       visual: '<div class="grid-stage">' + linesSvg(pair) + '</div>',
       visualAria: t('gen.linesAria'),
       options: App.utils.shuffle(KINDS.map(function (k) {
@@ -103,10 +106,23 @@
     };
   }
 
+  /* Every pair has an explanation: the test is socratic, and a question
+     without one would repeat the hint instead of explaining the answer.
+     Checked at start-up, like the rest of the data. */
+  DATA.linePairs.forEach(function (pair) {
+    if (!questionFor(pair).explanation) {
+      throw new Error('lines: the pair "' + pair.id + '" has no explanation');
+    }
+  });
+
   App.activityFlow.setup({
     toolId: 'lines',
     test: 'options',
     pairedTest: true,
+    /* The socratic rhythm of the suite (SPEC §3.8 and §12): on a wrong answer
+       the hint shows, the answers hide and «Entendido» brings them back to try
+       again; the second wrong try shows the explanation. */
+    socratic: true,
     slideProgress: false,
     intro: DATA.concepts.map(function (concept) { return { visual: concept }; }),
     real: DATA.real.map(function (item) { return { visual: item }; }),
