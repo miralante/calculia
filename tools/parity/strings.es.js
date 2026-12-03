@@ -117,7 +117,7 @@
       oddName: 'Impares',
       prompt: 'Arrastra cada número a su conjunto, o toca un número y luego un conjunto.',
       selected: 'Número {a} elegido: toca Pares o Impares.',
-      right: '✓ {a} va en {g}.',
+      right: '{a} va en {g}.',
       wrong: '{a} no va en {g}. Mira su última cifra.',
       wrongSingle: '{a} no va en {g}. Haz parejas con sus puntos y mira si sobra uno.',
       done: 'Todos en su conjunto. ¡Muy bien!',

@@ -387,7 +387,11 @@
       paint();
     }
 
-    function say(message) { $('#agrupaFeedback').textContent = message; }
+    function say(message) {
+      var feedback = $('#agrupaFeedback');
+      feedback.className = 'feedback';
+      feedback.textContent = message;
+    }
 
     /* The help of a wrong answer: the same balls the test shows for reinforcement. A number of one
        digit is its pairs of balls (0 has none, so the word stands in); a longer one is shown with its
@@ -435,7 +439,8 @@
       st.sel = null;
       if (groupOf(v) === group) {
         st.placed[v] = group;
-        say(fill(t('agrupa.right'), { a: String(v), g: groupName(group) }));
+        /* The praise of the suite, with the explanation of the answer below it (App.feedback.success). */
+        App.feedback.success($('#agrupaFeedback'), fill(t('agrupa.right'), { a: String(v), g: groupName(group) }));
         paint();
         if (Object.keys(st.placed).length === st.items.length) finish();
         return;
