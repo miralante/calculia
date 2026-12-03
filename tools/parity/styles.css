@@ -179,7 +179,7 @@
 }
 .parity-venn {
   width: min(100%, 220px);
-  min-height: 170px;
+  aspect-ratio: 1;
   border-radius: 50%;
   border: 3px solid currentColor;
   display: flex;

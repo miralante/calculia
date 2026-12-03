@@ -104,22 +104,24 @@
     oneLeftWord: 'uno que sobra',
 
     /* Menú de Pares e impares: sus dos actividades. */
-    'group.conoce.name': 'Conoce los pares e impares',
-    'group.conoce.detail': 'La regla, con ejemplos y su prueba.',
-    'group.agrupa.name': 'Agrupa los pares e impares',
-    'group.agrupa.detail': 'Coloca cada número en su conjunto.',
+    group: {
+      conoce: { name: 'Conoce los pares e impares', detail: 'La regla, con ejemplos y su prueba.' },
+      agrupa: { name: 'Agrupa los pares e impares', detail: 'Coloca cada número en su conjunto.' }
+    },
 
-    /* Agrupa los pares e impares: el juego de los conjuntos (agrupa.js). */
-    'agrupa.universe': 'Números',
-    'agrupa.evenName': 'Pares',
-    'agrupa.oddName': 'Impares',
-    'agrupa.prompt': 'Arrastra cada número a su conjunto, o toca un número y luego un conjunto.',
-    'agrupa.selected': 'Número {a} elegido: toca Pares o Impares.',
-    'agrupa.right': '✓ {a} va en {g}.',
-    'agrupa.wrong': '{a} no va en {g}. Mira su última cifra.',
-    'agrupa.done': 'Todos en su conjunto. ¡Muy bien!',
-    'agrupa.doneTitle': 'Todos los números están en su conjunto.',
-    'agrupa.next': 'Otra ronda →',
+    /* Agrupa los pares e impares: el juego de los conjuntos (en app.js). */
+    agrupa: {
+      universe: 'Números',
+      evenName: 'Pares',
+      oddName: 'Impares',
+      prompt: 'Arrastra cada número a su conjunto, o toca un número y luego un conjunto.',
+      selected: 'Número {a} elegido: toca Pares o Impares.',
+      right: '✓ {a} va en {g}.',
+      wrong: '{a} no va en {g}. Mira su última cifra.',
+      done: 'Todos en su conjunto. ¡Muy bien!',
+      doneTitle: 'Todos los números están en su conjunto.',
+      next: 'Otra ronda →'
+    },
 
     /* Explicaciones: se publican al acertar. Las pistas de cada parte
        están en blocks.<id>.hint.

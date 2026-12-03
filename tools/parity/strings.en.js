@@ -113,21 +113,23 @@
     parityTransfer: 'Knowing if a number is even or odd helps split into teams or take turns.',
 
     /* Even and odd menu: its two activities. */
-    'group.conoce.name': 'Learn about even and odd numbers',
-    'group.conoce.detail': 'The rule, with examples and its test.',
-    'group.agrupa.name': 'Group even and odd numbers',
-    'group.agrupa.detail': 'Put each number in its set.',
+    group: {
+      conoce: { name: 'Learn about even and odd numbers', detail: 'The rule, with examples and its test.' },
+      agrupa: { name: 'Group even and odd numbers', detail: 'Put each number in its set.' }
+    },
 
-    /* Group even and odd numbers: the sets game (agrupa.js). */
-    'agrupa.universe': 'Numbers',
-    'agrupa.evenName': 'Even',
-    'agrupa.oddName': 'Odd',
-    'agrupa.prompt': 'Drag each number into its set, or tap a number and then a set.',
-    'agrupa.selected': 'Number {a} picked: tap Even or Odd.',
-    'agrupa.right': '✓ {a} goes in {g}.',
-    'agrupa.wrong': '{a} does not go in {g}. Look at its last digit.',
-    'agrupa.done': 'All in their set. Well done!',
-    'agrupa.doneTitle': 'Every number is in its set.',
-    'agrupa.next': 'Another round →'
+    /* Group even and odd numbers: the sets game (in app.js). */
+    agrupa: {
+      universe: 'Numbers',
+      evenName: 'Even',
+      oddName: 'Odd',
+      prompt: 'Drag each number into its set, or tap a number and then a set.',
+      selected: 'Number {a} picked: tap Even or Odd.',
+      right: '✓ {a} goes in {g}.',
+      wrong: '{a} does not go in {g}. Look at its last digit.',
+      done: 'All in their set. Well done!',
+      doneTitle: 'Every number is in its set.',
+      next: 'Another round →'
+    }
   }, 'en');
 })();
