@@ -259,3 +259,13 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   opacity: 0.95;
 }
+
+/* Agrupa: the help of a wrong answer, the balls of the test's reinforcement. */
+.parity-help { margin: var(--espacio) auto 0; display: flex; flex-direction: column; align-items: center; }
+.parity-help:not(.hidden) { animation: parity-help-in 0.3s ease-out; }
+@keyframes parity-help-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Agrupa: while the help of a wrong answer waits for «Entendido», the numbers and the sets are
+   shown but cannot be picked. */
+.parity-waiting .parity-tile,
+.parity-waiting .parity-venn { pointer-events: none; opacity: 0.55; }

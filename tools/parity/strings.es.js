@@ -119,9 +119,11 @@
       selected: 'Número {a} elegido: toca Pares o Impares.',
       right: '✓ {a} va en {g}.',
       wrong: '{a} no va en {g}. Mira su última cifra.',
+      wrongSingle: '{a} no va en {g}. Haz parejas con sus puntos y mira si sobra uno.',
       done: 'Todos en su conjunto. ¡Muy bien!',
       doneTitle: 'Todos los números están en su conjunto.',
-      next: 'Otra ronda →'
+      next: 'Otra ronda →',
+      ack: 'Entendido'
     },
 
     /* Explicaciones: se publican al acertar. Las pistas de cada parte

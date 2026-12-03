@@ -344,6 +344,8 @@
       '  </div>',
       '  <div class="parity-tray" id="agrupaTray" aria-label=""></div>',
       '  <div class="response-block"><p class="feedback" id="agrupaFeedback" aria-live="polite"></p></div>',
+      '  <div class="parity-help hidden" id="agrupaHelp" aria-live="polite"></div>',
+      '  <button type="button" class="btn hidden" id="agrupaAck" data-i18n="agrupa.ack">Entendido</button>',
       '  <button type="button" class="btn hidden" id="agrupaNext"></button>',
       '  <button type="button" class="btn btn-secondary" id="agrupaBack"></button>',
       '</section>'
@@ -380,10 +382,51 @@
       st.drag = null;
       $('#agrupaNext').classList.add('hidden');
       say('');
+      hideHelp();
+      unlock();
       paint();
     }
 
     function say(message) { $('#agrupaFeedback').textContent = message; }
+
+    /* The help of a wrong answer: the same balls the test shows for reinforcement. A number of one
+       digit is its pairs of balls (0 has none, so the word stands in); a longer one is shown with its
+       last digit highlighted, and the balls of that digit (lastDigitHelp, as in the test). */
+    function helpFor(v) {
+      if (v >= 10) return lastDigitHelp(v);
+      if (v === 0) return '<div class="parity-dots"><span class="parity-zero-text">' + t('zeroLabel') + '</span></div>';
+      return dotsHtml(v);
+    }
+
+    function showHelp(v) {
+      var box = $('#agrupaHelp');
+      box.innerHTML = helpFor(v);
+      box.classList.remove('hidden');
+    }
+
+    /* After a wrong answer the round waits for «Entendido», which takes the help away and
+       lets the person go on. */
+    function lock() {
+      st.waiting = true;
+      $('#agrupaAck').classList.remove('hidden');
+      $('#screenAgrupa').classList.add('parity-waiting');
+    }
+
+    function unlock() {
+      st.waiting = false;
+      $('#agrupaAck').classList.add('hidden');
+      $('#screenAgrupa').classList.remove('parity-waiting');
+      hideHelp();
+      say('');
+      st.sel = null;
+      paint();
+    }
+
+    function hideHelp() {
+      var box = $('#agrupaHelp');
+      box.innerHTML = '';
+      box.classList.add('hidden');
+    }
 
     /* A set is picked by a point of the screen (drag) or by a click (tap). */
     function groupAt(x, y) {
@@ -401,22 +444,28 @@
 
     /* Puts the number in the set: a right one stays there; a wrong one goes back to the tray. */
     function place(v, group) {
-      if (st.done || st.placed[v] !== undefined) return;
+      if (st.done || st.waiting || st.placed[v] !== undefined) return;
       st.sel = null;
       if (groupOf(v) === group) {
         st.placed[v] = group;
         say(fill(t('agrupa.right'), { a: String(v), g: groupName(group) }));
+        hideHelp();
         paint();
         if (Object.keys(st.placed).length === st.items.length) finish();
         return;
       }
-      say(fill(t('agrupa.wrong'), { a: String(v), g: groupName(group) }));
+      /* A one-digit number is its own last digit: the hint about the last digit only fits the
+         numbers of two digits or more. */
+      var wrongKey = v < 10 ? 'agrupa.wrongSingle' : 'agrupa.wrong';
+      say(fill(t(wrongKey), { a: String(v), g: groupName(group) }));
+      showHelp(v);
+      lock();
       flash(group, 'parity-venn-no');
       paint();
     }
 
     function select(v) {
-      if (st.done || st.placed[v] !== undefined) return;
+      if (st.done || st.waiting || st.placed[v] !== undefined) return;
       st.sel = st.sel === v ? null : v;
       say(st.sel === null ? '' : fill(t('agrupa.selected'), { a: String(v) }));
       paint();
@@ -514,7 +563,7 @@
     function bind() {
       $('#agrupaTray').addEventListener('pointerdown', function (e) {
         var tile = e.target.closest ? e.target.closest('.parity-tile') : null;
-        if (!tile || st.done) return;
+        if (!tile || st.done || st.waiting) return;
         st.drag = { v: Number(tile.getAttribute('data-value')), x: e.clientX, y: e.clientY, moved: false, ghost: null };
       });
       document.addEventListener('pointermove', function (e) {
@@ -563,6 +612,7 @@
       });
 
       $('#agrupaNext').addEventListener('click', newRound);
+      $('#agrupaAck').addEventListener('click', unlock);
       $('#agrupaBack').addEventListener('click', function () { st.ctx.openMenu(); });
     }
 
