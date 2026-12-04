@@ -188,10 +188,10 @@
      «Otro número de partida» draws a new starting number. */
   var PRACTICE_HTML = [
     '<section id="screenPractice" class="hidden stack">',
+    '  <p class="instruction" data-i18n="practice.pick">Elige otro número del 2 al 9.</p>',
     '  <div class="card centered stack pc-game">',
-    '    <p class="instruction" data-i18n="practice.start">Número de partida</p>',
+    '    <p data-i18n="practice.start">Número de partida</p>',
     '    <p class="pc-start" id="pcStart" aria-live="polite"></p>',
-    '    <p class="instruction" data-i18n="practice.pick">Elige otro número del 2 al 9.</p>',
     '    <div class="pc-picker" id="pcPicker"></div>',
     '    <p class="pc-result" id="pcResult" aria-live="polite"></p>',
     '    <p class="pc-why" id="pcWhy" aria-live="polite"></p>',

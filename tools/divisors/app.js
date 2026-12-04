@@ -50,10 +50,10 @@
      gives one star. «Otro número de partida» draws a new starting number. */
   var PRACTICE_HTML = [
     '<section id="screenPractice" class="hidden stack">',
+    '  <p class="instruction" data-i18n="practice.pick">Ahora elige tú un número del 1 al 9. Es el divisor.</p>',
     '  <div class="card centered stack div-game">',
-    '    <p class="instruction" data-i18n="practice.start">Yo elijo este número</p>',
+    '    <p data-i18n="practice.start">Yo elijo este número</p>',
     '    <p class="div-start" id="divStart" aria-live="polite"></p>',
-    '    <p class="instruction" data-i18n="practice.pick">Ahora elige tú un número del 1 al 9. Es el divisor.</p>',
     '    <div class="div-picker" id="divPicker"></div>',
     '    <div class="div-draw" id="divDraw" aria-live="polite"></div>',
     '    <p class="div-result" id="divResult" aria-live="polite"></p>',
