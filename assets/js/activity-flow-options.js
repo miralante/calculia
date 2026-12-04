@@ -74,13 +74,8 @@
     var html = [
       '<section id="screenGame" class="hidden stack">'
     ];
-    /* With the menu first, the test goes back to it and can deal another round. */
-    if (menuFirst(config)) {
-      html.push(
-        '  <button type="button" class="btn btn-secondary" id="testBack" data-i18n="' + (config.menuBackKey || 'ui.menuBack') + '"></button>',
-        '  <button type="button" class="btn btn-secondary" id="newRound" data-i18n="ui.newRound">Otra ronda →</button>'
-      );
-    } else if (!rule && config.review !== 'none') {
+    /* Without the menu first, the review button sits above the card. The menu-first buttons go below it. */
+    if (!menuFirst(config) && !rule && config.review !== 'none') {
       html.push('  <button type="button" class="btn btn-secondary" id="testBack" data-i18n="ui.review">← Repasar la explicación</button>');
     }
     html.push(
@@ -122,6 +117,13 @@
         '    </div>');
     }
     html.push('    </div>', '  </article>');
+    /* With the menu first, the test goes back to it and can deal another round: the actions sit below the card. */
+    if (menuFirst(config)) {
+      html.push(
+        '  <button type="button" class="btn btn-secondary" id="testBack" data-i18n="' + (config.menuBackKey || 'ui.menuBack') + '"></button>',
+        '  <button type="button" class="btn btn-secondary" id="newRound" data-i18n="ui.newRound">Otra ronda →</button>'
+      );
+    }
     if (rule) {
       html.push('  <button type="button" class="btn btn-secondary" id="reviewRule" data-i18n="ui.reviewRule">Repasar la regla</button>');
     }
