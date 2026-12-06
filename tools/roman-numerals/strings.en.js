@@ -56,7 +56,7 @@
 
     /* ---------- Screen 1: introduction (symbol carousel) ---------- */
     "introTitle": "What Roman numerals are",
-    "introText": "Roman numerals are an ancient system that is still used today. You see them on clocks, monuments and in books.",
+    "introText": "An ancient system that is still used on clocks and monuments.",
     "introNext": "In real life →",
 
     /* ---------- Screen 2: famous Roman numerals ---------- */
@@ -66,7 +66,7 @@
 
     /* ---------- Screen 3: reminder (the mechanics) ---------- */
     "referenceTitle": "Remember the value of each letter",
-    "referenceText": "Each letter is always worth the same. Letters add together in order, unless a smaller letter comes before a larger one: then it subtracts.",
+    "referenceText": "Before a bigger one, subtract. After, add.",
     "referenceNext": "Start practising →",
     "symbol{I}": "I is worth 1",
     "symbol{V}": "V is worth 5",
@@ -96,7 +96,7 @@
     "whichRoman": "What is the Roman numeral for this?",
     "whichMonarchNumber": "What number is in their name?",
     "centuryRomanLabel": "Century {roman}",
-    "correctExplanation": "✅ Correct! Roman numerals are read letter by letter: each letter adds (or subtracts, if it sits before a larger one).",
+    "correctExplanation": "✅ Correct!",
     "wrongExplanationPrefix": "❌ That's not it. Look at the colors: ",
     "hintHint": "🤔 Hint: ",
     "finalSummary": "You earned {n} {nWord}. Now you have {stars} {starsWord}.",
@@ -104,7 +104,7 @@
        the normal round ends, the items the user got wrong are
        replayed in a mini-round until every one is answered right.
        Stars already earned are kept. */
-    "transfer": "This will help you read real Roman numerals: on a plaque, in a book or on the century of a painting.",
+    "transfer": "This helps you read real Roman numerals: on plaques, books or centuries.",
 
     /* Template for the final equals sign of a single-chunk example
        (see formatEquals in app.js): {stars} = result. */
@@ -118,13 +118,13 @@
        big symbol above and the reminder's formula. In IV,
        the {I} that subtracts is also colored red. */
     "carousel": {
-      "i": { "label": "I", "caption": "It's the number 1 in Roman numerals. The letter {I} is worth {i}:" },
-      "v": { "label": "V", "caption": "It's the number 5 in Roman numerals. The letter {V} is worth {v}:" },
-      "x": { "label": "X", "caption": "It's the number 10 in Roman numerals. The letter {X} is worth {x}:" },
-      "iv": { "label": "IV", "caption": "It's the number 4 in Roman numerals. {V} is worth {v} and {I} is worth {i}. If {I} comes before, it subtracts: {v} − {i}." },
-      "ix": { "label": "IX", "caption": "It's the number 9 in Roman numerals. {X} is worth {x} and {I} is worth {i}. If {I} comes before, it subtracts: {x} − {i}." },
-      "vi": { "label": "VI", "caption": "It's the number 6 in Roman numerals. {V} is worth {v} and {I} is worth {i}. If {I} comes after, it adds: {v} + {i} = {i6}." },
-      "xi": { "label": "XI", "caption": "It's the number 11 in Roman numerals. {X} is worth {x} and {I} is worth {i}. If {I} comes after, it adds: {x} + {i} = {i11}." }
+      "i": { "label": "I", "caption": "{I} is worth {i}." },
+      "v": { "label": "V", "caption": "{V} is worth {v}." },
+      "x": { "label": "X", "caption": "{X} is worth {x}." },
+      "iv": { "label": "IV", "caption": "If {I} comes before, it subtracts: {v} − {i} = {i4}." },
+      "ix": { "label": "IX", "caption": "If {I} comes before, it subtracts: {x} − {i} = {i9}." },
+      "vi": { "label": "VI", "caption": "If {I} comes after, it adds: {v} + {i} = {i6}." },
+      "xi": { "label": "XI", "caption": "If {I} comes after, it adds: {x} + {i} = {i11}." }
     },
 
     /* Famous Roman numerals for meaningful learning. Each phrase
@@ -133,15 +133,15 @@
        app.js (formulaColoreada), with each number in the color of
        the letter that contributes it. */
     "famous": {
-      "century19": "The 19th century was the age of the invention of the telephone. {X} is worth {x} and {I} is worth {i}. The {I} sits in front of the last {X}, so I have {x} and subtract {i}:",
-      "century20": "The previous century, the one that saw the Moon landing in 1969. {X} is worth {x}, and since both {X}'s sit one after the other, they add:",
-      "century21": "The century we live in. {X} is worth {x} and {I} is worth {i}. Since there are two {X}'s and each is worth {x}, they add:",
-      "clock11": "On many clocks with Roman numerals, 11 o'clock is marked XI. {X} is worth {x} and {I} is worth {i}. Since the {I} sits after the {X}, it adds:",
-      "clock12": "On many clocks with Roman numerals, 12 o'clock is marked XII. {X} is worth {x} and {I} is worth {i}. Since both {I}'s sit after the {X}, they add:",
-      "carlos3": "King of the United Kingdom since 2022. {I} is worth {i} and the three {I}'s sit one after the other, so they add:",
-      "isabel2": "Queen of the United Kingdom for over 70 years. {I} is worth {i} and the two {I}'s sit one after the other, so they add:",
-      "felipe6": "King of Spain since 2014. {V} is worth {v} and {I} is worth {i}. Since the {I} sits after the {V}, it adds:",
-      "henry8": "King of England. {V} is worth {v} and {I} is worth {i}. Since the {I}'s sit after the {V}, they add:"
+      "century19": "In the 19th century the telephone was invented:",
+      "century20": "The 20th century, when people landed on the Moon:",
+      "century21": "The century we live in:",
+      "clock11": "On many clocks, 11 o'clock is marked:",
+      "clock12": "On many clocks, 12 o'clock is marked:",
+      "carlos3": "King of the United Kingdom. The three {I}'s add up:",
+      "isabel2": "Queen of the United Kingdom. The two {I}'s add up:",
+      "felipe6": "King of Spain since 2014. The {I} adds:",
+      "henry8": "King of England. The {I}'s add up:"
     },
     /* Spoken phrase (TTS) per famous example. What the audio button
        actually says. Lives here because the spoken phrasing differs

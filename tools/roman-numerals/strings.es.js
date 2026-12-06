@@ -59,7 +59,7 @@
 
     /* ---------- Pantalla 1: introducción (carrusel de símbolos) ---------- */
     "introTitle": "Qué son los números romanos",
-    "introText": "Los números romanos son un sistema antiguo que aún se usa hoy. Los verás en relojes, monumentos y libros.",
+    "introText": "Un sistema antiguo que aún se usa en relojes y monumentos.",
     "introNext": "En la vida real →",
 
     /* ---------- Pantalla 2: números romanos famosos ---------- */
@@ -69,7 +69,7 @@
 
     /* ---------- Pantalla 3: recordatorio (el valor de cada letra) ---------- */
     "referenceTitle": "Recuerda el valor de cada letra",
-    "referenceText": "Cada letra vale siempre lo mismo. Se suman en orden, salvo si una letra menor va delante de una mayor: entonces resta.",
+    "referenceText": "Delante de una mayor, resta. Detrás, suma.",
     "referenceNext": "Empezar a practicar →",
     "symbol{I}": "I vale 1",
     "symbol{V}": "V vale 5",
@@ -99,7 +99,7 @@
     "whichRoman": "¿Qué número romano es este?",
     "whichMonarchNumber": "¿Qué número tiene su nombre?",
     "centuryRomanLabel": "Siglo {roman}",
-    "correctExplanation": "✅ ¡Correcto! Los números romanos se leen letra a letra: cada letra suma (o resta, si va delante de una mayor).",
+    "correctExplanation": "✅ ¡Correcto!",
     "wrongExplanationPrefix": "❌ No es ese. Fíjate en los colores: ",
     "hintHint": "🤔 Pista: ",
     "finalSummary": "Has ganado {n} {nWord}. Ahora tienes {stars} {starsWord}.",
@@ -107,7 +107,7 @@
        normal, los items fallados se vuelven a presentar en una
        mini-ronda hasta acertarlos todos. Las estrellas ya sumadas
        no se pierden. */
-    "transfer": "Esto te servirá para leer números romanos de verdad: en una placa, en un libro o en el siglo de un cuadro.",
+    "transfer": "Así leerás números romanos de verdad: en placas, libros o siglos.",
 
     /* Plantilla para la igualdad final de un ejemplo de solo un
        chunk (ver formatEquals en app.js): {stars} = resultado. */
@@ -122,13 +122,13 @@
        recordatorio. En IV, la {I} que resta se pinta además en
        rojo. */
     "carousel": {
-      "i": { "label": "I", "caption": "Es el número 1 en números romanos. La letra {I} vale {i}:" },
-      "v": { "label": "V", "caption": "Es el número 5 en números romanos. La letra {V} vale {v}:" },
-      "x": { "label": "X", "caption": "Es el número 10 en números romanos. La letra {X} vale {x}:" },
-      "iv": { "label": "IV", "caption": "Es el número 4 en números romanos. La {V} vale {v} y la {I} vale {i}. Si la {I} va delante, resta: {v} − {i}." },
-      "ix": { "label": "IX", "caption": "Es el número 9 en números romanos. La {X} vale {x} y la {I} vale {i}. Si la {I} va delante, resta: {x} − {i}." },
-      "vi": { "label": "VI", "caption": "Es el número 6 en números romanos. La {V} vale {v} y la {I} vale {i}. Si la {I} va detrás, suma: {v} + {i} = {i6}." },
-      "xi": { "label": "XI", "caption": "Es el número 11 en números romanos. La {X} vale {x} y la {I} vale {i}. Si la {I} va detrás, suma: {x} + {i} = {i11}." }
+      "i": { "label": "I", "caption": "La {I} vale {i}." },
+      "v": { "label": "V", "caption": "La {V} vale {v}." },
+      "x": { "label": "X", "caption": "La {X} vale {x}." },
+      "iv": { "label": "IV", "caption": "Si la {I} va delante, resta: {v} − {i} = {i4}." },
+      "ix": { "label": "IX", "caption": "Si la {I} va delante, resta: {x} − {i} = {i9}." },
+      "vi": { "label": "VI", "caption": "Si la {I} va detrás, suma: {v} + {i} = {i6}." },
+      "xi": { "label": "XI", "caption": "Si la {I} va detrás, suma: {x} + {i} = {i11}." }
     },
 
     /* Números romanos famosos para aprendizaje significativo.
@@ -137,15 +137,15 @@
        en app.js (formulaColoreada), con cada cifra del color de la
        letra que la aporta. */
     "famous": {
-      "century19": "En el siglo XIX se inventó el teléfono. La {X} vale {x} y la {I} vale {i}. La {I} va delante de la última {X}, así que tengo {x} y se resta {i}:",
-      "century20": "El siglo pasado, el que vivió la llegada del hombre a la Luna en 1969. La {X} vale {x}, y como las dos {X} van seguidas, suman:",
-      "century21": "El siglo en que vivimos. La {X} vale {x} y la {I} vale {i}. Como hay dos {X} y cada una vale {x}, suman:",
-      "clock11": "En muchos relojes con números romanos, las 11 se marcan como XI. La {X} vale {x} y la {I} vale {i}. Como la {I} va detrás de la {X}, suma:",
-      "clock12": "En muchos relojes con números romanos, las 12 se marcan como XII. La {X} vale {x} y la {I} vale {i}. Como las dos {I} van detrás de la {X}, suman:",
-      "carlos3": "Rey de España. La {I} vale {i} y las tres {I} van seguidas, así que suman:",
-      "isabel2": "Reina de España. La {I} vale {i} y las dos {I} van seguidas, así que suman:",
-      "felipe6": "Rey de España desde 2014. La {V} vale {v} y la {I} vale {i}. Como la {I} va detrás de la {V}, suma:",
-      "henry8": "Rey de Inglaterra. La {V} vale {v} y la {I} vale {i}. Como las {I} van detrás de la {V}, suman:"
+      "century19": "En el siglo XIX se inventó el teléfono:",
+      "century20": "El siglo XX, el de la llegada a la Luna:",
+      "century21": "El siglo en que vivimos:",
+      "clock11": "En muchos relojes, las 11 se marcan así:",
+      "clock12": "En muchos relojes, las 12 se marcan así:",
+      "carlos3": "Rey de España. Las tres {I} suman:",
+      "isabel2": "Reina de España. Las dos {I} suman:",
+      "felipe6": "Rey de España desde 2014. La {I} suma:",
+      "henry8": "Rey de Inglaterra. Las {I} suman:"
     },
     /* Frase hablada (TTS) por cada ejemplo de la pantalla de
        famosos. Es lo que dice el botón de audio: lo que se oye debe

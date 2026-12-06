@@ -309,6 +309,32 @@
   color: var(--color-texto);
 }
 
+/* Sign badge before each rule title: a shape (+ or −) and a border
+   colour, so the add/subtract idea reads without the text or colour
+   alone. Decorative: the title text already says the rule. */
+.rule-title::before {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 8px;
+  border: 3px solid var(--roman-v);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-texto);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.rule-title-subtract::before {
+  content: "−";
+  border-color: var(--roman-resta);
+}
+
 .rule-example {
   display: flex;
   align-items: center;
