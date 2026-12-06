@@ -282,6 +282,25 @@
 
 .rule-card { align-items: center; gap: var(--espacio); }
 
+/* Two columns: suma on the left, resta on the right. Each row pairs
+   numbers that share a bigger letter (VI/IV on V, XI/IX on X), so
+   they can be compared side by side. Collapses to one column on
+   narrow screens (see the 640px block at the end of this file). */
+.rule-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio);
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+}
+
+.rule-grid .rule-title { margin: 0; }
+
+@media (max-width: 640px) {
+  .rule-grid { grid-template-columns: 1fr; }
+}
+
 .rule-title {
   font-weight: 700;
   margin: 0;

@@ -77,31 +77,33 @@
         <div class="symbols-row" id="symbolsRow"></div>
       </div>
 
-      <!-- Regla + ejemplos: resta y suma.
-           Dos ejemplos por regla (IV e IX para la resta, VI y XI
-           para la suma) para que la persona vea la regla con
-           las dos letras mayores disponibles (V y X), no solo
-           con una. Sin recargar la screen: los ejemplos
-           viven aquí, no en el carrusel, para que la regla y
-           los números que la cumplen se lean juntos. -->
+      <!-- Regla + ejemplos: suma y resta.
+           Dos grupos de pares que se comparan en fila: VI con IV
+           (la V con la I) y XI con IX (la X con la I). La suma
+           va siempre primero, a la izquierda. En móvil la rejilla
+           pasa a una columna (ver styles.css, .rule-grid). Los
+           ejemplos viven aquí, no en el carrusel, para que la regla
+           y los números que la cumplen se lean juntos. -->
       <div class="card stack rule-card">
-        <p class="rule-title" data-i18n="ruleSubtract">Si una letra menor va DELANTE de una mayor, resta:</p>
-        <div class="rule-example">
-          <span class="roman-join" id="exampleSubtractRoman"></span>
-          <span class="rule-equals" id="exampleSubtractEquals"> = {total}</span>
-        </div>
-        <div class="rule-example">
-          <span class="roman-join" id="exampleSubtractRoman2"></span>
-          <span class="rule-equals" id="exampleSubtractEquals2"> = {total}</span>
-        </div>
-        <p class="rule-title" data-i18n="ruleAdd">Si va DETRÁS, suma:</p>
-        <div class="rule-example">
-          <span class="roman-join" id="exampleAddRoman"></span>
-          <span class="rule-equals" id="exampleAddEquals"> = {total}</span>
-        </div>
-        <div class="rule-example">
-          <span class="roman-join" id="exampleAddRoman2"></span>
-          <span class="rule-equals" id="exampleAddEquals2"> = {total}</span>
+        <div class="rule-grid">
+          <p class="rule-title" data-i18n="ruleAdd">Si va DETRÁS, suma:</p>
+          <p class="rule-title" data-i18n="ruleSubtract">Si una letra menor va DELANTE de una mayor, resta:</p>
+          <div class="rule-example">
+            <span class="roman-join" id="exampleAddRoman"></span>
+            <span class="rule-equals" id="exampleAddEquals"> = {total}</span>
+          </div>
+          <div class="rule-example">
+            <span class="roman-join" id="exampleSubtractRoman"></span>
+            <span class="rule-equals" id="exampleSubtractEquals"> = {total}</span>
+          </div>
+          <div class="rule-example">
+            <span class="roman-join" id="exampleAddRoman2"></span>
+            <span class="rule-equals" id="exampleAddEquals2"> = {total}</span>
+          </div>
+          <div class="rule-example">
+            <span class="roman-join" id="exampleSubtractRoman2"></span>
+            <span class="rule-equals" id="exampleSubtractEquals2"> = {total}</span>
+          </div>
         </div>
       </div>
 
