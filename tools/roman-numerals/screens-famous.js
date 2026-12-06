@@ -212,9 +212,10 @@
       return steps.join(', ');
     }
 
+    /* No loop: ← stops at the first famous item and → at the last one. */
     function famousStep(delta) {
       var list = famousFor();
-      famousIdx = (famousIdx + delta + list.length) % list.length;
+      famousIdx = Math.max(0, Math.min(list.length - 1, famousIdx + delta));
       paintFamous();
     }
 

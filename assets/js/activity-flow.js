@@ -482,14 +482,13 @@
     }
     ctx.paintStars();
 
-    /* Slides wrap around: the last one leads back to the first, and the first back to the last. */
+    /* Slides stop at the limits: ← stops at the first slide and → at the last one (no loop). */
     $('#introPrev').addEventListener('click', function () {
-      var n = source(ctx).intro.length;
-      ctx.state.intro = (ctx.state.intro + n - 1) % n;
+      ctx.state.intro = Math.max(0, ctx.state.intro - 1);
       paintIntro(ctx);
     });
     $('#introNext').addEventListener('click', function () {
-      ctx.state.intro = (ctx.state.intro + 1) % source(ctx).intro.length;
+      ctx.state.intro = Math.min(source(ctx).intro.length - 1, ctx.state.intro + 1);
       paintIntro(ctx);
     });
     $('#introRestart').addEventListener('click', function () {
@@ -510,12 +509,11 @@
       ctx.goReal();
     });
     $('#realPrev').addEventListener('click', function () {
-      var n = source(ctx).real.length;
-      ctx.state.real = (ctx.state.real + n - 1) % n;
+      ctx.state.real = Math.max(0, ctx.state.real - 1);
       paintReal(ctx);
     });
     $('#realNext').addEventListener('click', function () {
-      ctx.state.real = (ctx.state.real + 1) % source(ctx).real.length;
+      ctx.state.real = Math.min(source(ctx).real.length - 1, ctx.state.real + 1);
       paintReal(ctx);
     });
 

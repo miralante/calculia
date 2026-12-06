@@ -208,9 +208,9 @@
     show($('#demoInstruction'));
   }
 
-  /* The demo wraps around: the last fact leads back to the first, and the first back to the last. */
+  /* The demo does not loop: ← stops at the first fact and → at the last one. */
   function demoStep(delta) {
-    showDemo((demoIndex + delta + DATA.factsPerTable) % DATA.factsPerTable);
+    showDemo(Math.max(0, Math.min(DATA.factsPerTable - 1, demoIndex + delta)));
   }
 
   /* ---- Quiz screen ---- */

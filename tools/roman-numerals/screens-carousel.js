@@ -148,8 +148,9 @@
        the actual Roman numeral of the current famous item, not
        assumed — the famous set currently has no IV/IX entries, but
        if one is added later the rule is already in place. */
+    /* No loop: ← stops at the first card and → at the last one. */
     function carouselStep(delta) {
-      carouselIdx = App.utils.wrapIndex(carouselIdx, delta, CAROUSEL_ORDER.length);
+      carouselIdx = Math.max(0, Math.min(CAROUSEL_ORDER.length - 1, carouselIdx + delta));
       paintCarousel();
     }
 

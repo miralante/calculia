@@ -311,12 +311,13 @@
 
   $('#btnStartLesson').addEventListener('click', function () { startRound(levelFromProgress()); });
   $('#btnRealExamples').addEventListener('click', showRealExamples);
+  /* No loop: ← stops at the first example and → at the last one. */
   $('#realPrev').addEventListener('click', function () {
-    realIndex = (realIndex + 2) % 3;
+    realIndex = Math.max(0, realIndex - 1);
     paintRealExample();
   });
   $('#realNext').addEventListener('click', function () {
-    realIndex = (realIndex + 1) % 3;
+    realIndex = Math.min(2, realIndex + 1);
     paintRealExample();
   });
   $('#realContinue').addEventListener('click', function () {
