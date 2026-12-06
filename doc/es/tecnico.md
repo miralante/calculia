@@ -236,11 +236,10 @@ Hay **un único motor de barajado** para toda la suite: `assets/js/shuffle-engin
 que baraja la ronda al empezar y las opciones de cada pregunta al pintarla) y las
 actividades con otra mecánica: `App.shuffle.list`, `App.shuffle.options` y
 `App.shuffle.draw(batería, n)` (n tipos distintos de la batería, en orden al azar).
-Ninguna app escribe su propio barajado. La
-clave `keepOrder` (en la actividad o en una pregunta) desactiva ese barajado y
-solo se usa en las excepciones de esta sección. El motor no sabe de qué trata
-cada pregunta: las excepciones se declaran, no se dejan al criterio de la
-actividad.
+Ninguna app escribe su propio barajado. La clave `keepOrder` (en la actividad o en una
+pregunta) desactiva ese barajado y solo se usa en las excepciones de esta sección. El
+motor no sabe de qué trata cada pregunta: las excepciones se declaran, no se dejan al
+criterio de la actividad.
 
 La razón es que el orden fijo enseña la **posición** del botón, no el
 contenido: el mismo niño que pasa una ronda entera en la que la

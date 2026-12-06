@@ -224,10 +224,10 @@ There is **one shuffle engine** for the whole suite: `assets/js/shuffle-engine.j
 shuffles the round when it starts and the options of each question when it is
 painted), and so do activities with another mechanic: `App.shuffle.list`,
 `App.shuffle.options` and `App.shuffle.draw(battery, n)` (n different types of the
-battery, in random order). No app writes its own shuffle. The `keepOrder` key (on the activity or on one question) turns that
-shuffle off, and it is used only for the exceptions in this section. The engine
-does not know what each question is about, so the exceptions are declared, not
-left to each activity's judgement.
+battery, in random order). No app writes its own shuffle. The `keepOrder` key (on the
+activity or on one question) turns that shuffle off, and it is used only for the
+exceptions in this section. The engine does not know what each question is about, so
+the exceptions are declared, not left to each activity's judgement.
 
 The reason is that a fixed order teaches the **position** of the
 button, not the content: a child who passes a whole round where the
