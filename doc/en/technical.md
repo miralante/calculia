@@ -189,6 +189,17 @@ Shuffling uses `App.utils.shuffle(...)` (Fisher–Yates in
 `assets/js/utils.js`); never `sort(() => Math.random() - 0.5)`, which
 is biased and produces non-uniform lists.
 
+There is **one shuffle engine** for the whole suite: `assets/js/shuffle-engine.js`
+(`App.shuffle`), a copy of the canonical `apptonomia/scripts/suite/shuffle-engine.js`
+(carried by `sync-whole-files.js`). The test engine uses it (`activity-flow-options.js`
+shuffles the round when it starts and the options of each question when it is
+painted), and so do activities with another mechanic: `App.shuffle.list`,
+`App.shuffle.options` and `App.shuffle.draw(battery, n)` (n different types of the
+battery, in random order). No app writes its own shuffle. The `keepOrder` key (on the
+activity or on one question) turns that shuffle off, and it is used only for the
+exceptions in this section. The engine does not know what each question is about, so
+the exceptions are declared, not left to each activity's judgement.
+
 The reason is that a fixed order teaches the **position** of the
 button, not the content: a child who passes a whole round where the
 correct answer is always bottom-left would fail the same round if the
@@ -388,6 +399,7 @@ The configuration keys the engine reads:
 | `test` | `'options'` (default, one question at a time); `'sheet'` for the sheet mode, unused now |
 | `levelName` | Level label in the test (the order activities) |
 | `socratic` | First miss: hint. Second miss: explanation. Other options lock until «Understood» |
+| `keepOrder` | `true`: neither the round nor the options are shuffled (§2.2.1). Only for the declared exceptions; a question can carry it for its options |
 | `review` | `'back'` (default), `'rule'` (review the rule under the question) or `'none'` |
 | `reinforce` | Missed questions are replayed in a mini-round until all are right (`App.reinforce`) |
 | `activities`, `menuPlacement` | A menu of activities, first (default) or after the examples; each activity can have its own slides and examples |

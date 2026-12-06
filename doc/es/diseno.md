@@ -371,9 +371,15 @@ Estas son las que se comprueban. La fuente normativa es
 13. **Cada diapositiva es estática o dinámica, y se dice cuál.** Una dinámica
     es una animación (`kind: 'animated'`) o un juego (`gameHtml`). Todas
     ocupan todo el ancho y se apilan, nunca van en pantalla partida, según §3.5.
-14. **Cada test tiene diez preguntas.** El test de una actividad (su `perRound`)
-    es siempre de 10 preguntas. Las prácticas y los juegos no son tests y
-    mantienen su propio tamaño.
+14. **Cada test tiene diez preguntas, de una batería o generadas.** El test de
+    una actividad (su `perRound`) es siempre de 10 preguntas. Las preguntas salen
+    de una **batería** (un conjunto fijo de tipos, del que cada ronda saca N sin
+    repetir) o se **generan con un algoritmo** que elige los valores al azar en
+    cada pregunta. En los dos casos el motor de test baraja el orden de las
+    preguntas de la ronda y las opciones de cada pregunta (`tecnico.md` §2.2.1).
+    Solo se deja el orden cuando el contenido lo exige, y se declara con
+    `keepOrder`. Una respuesta escrita no tiene opciones que barajar. Las
+    prácticas y los juegos no son tests y mantienen su propio tamaño.
 
 ---
 

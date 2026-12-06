@@ -14,7 +14,7 @@
    the load with net::ERR_FAILED ("No se puede acceder a este sitio")
    on every activity link. Reproduced against production with a one-off probe (removed; see git history).
    ============================================================ */
-var VERSION = 'calculia-v830';
+var VERSION = 'calculia-v831';
 
 var FILES = [
   './',
@@ -62,6 +62,7 @@ var FILES = [
   './assets/js/number-sort-game.js',
   './assets/js/word-problems.js',
   './assets/js/activity-flow.js',
+  './assets/js/shuffle-engine.js',
   './assets/js/activity-flow-options.js',
   './assets/js/activity-flow-sheet.js',
   './assets/js/common-factors.js',

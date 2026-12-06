@@ -12,6 +12,9 @@
    The round ends with a closing screen and one button.
 
    Options of the activity, besides the core ones (see activity-flow.js):
+     keepOrder       true keeps the order of the round and of the options. By default the
+                     engine shuffles both (tecnico.md §2.2.1). A question can keep its own
+                     options with keepOrder too, only as a documented exception
      socratic        true for the socratic feedback above
      review          'back' (default) puts «← Repasar la explicación» in the
                      test; 'rule' puts «Repasar la regla» under the question and
@@ -207,7 +210,10 @@
       badge.classList.toggle('hidden', !level);
     }
     App.utils.drawRoundReset();
-    s.round = config.buildRound(def, level).map(function (type, i) { return config.makeQuestion(type, i, def); });
+    /* The round is shuffled by the one shuffle engine (assets/js/shuffle-engine.js, tecnico.md §2.2.1),
+       unless the activity keeps its order. */
+    var questions = config.buildRound(def, level).map(function (type, i) { return config.makeQuestion(type, i, def); });
+    s.round = App.shuffle.round(questions, config.keepOrder);
     s.qIndex = 0;
     s.roundRight = 0;
     s.solved = 0;
@@ -331,7 +337,10 @@
     box.innerHTML = '';
     box.classList.toggle('hidden', typed);
     if (ctx.config.typedAnswers) paintTyped(typed);
-    if (!typed) view.options.forEach(function (option) {
+    /* The options are shuffled at each paint by the shuffle engine (tecnico.md §2.2.1), unless the
+       activity or the question keeps their order. A typed answer has no options. */
+    var options = typed ? [] : App.shuffle.options(view.options, ctx.config.keepOrder || view.keepOrder);
+    options.forEach(function (option) {
       var button = document.createElement('button');
       button.type = 'button';
       button.className = 'btn option-btn';

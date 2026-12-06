@@ -65,6 +65,27 @@
     return dayTilesHtml(all);
   }
 
+  /* A calendar card: the rings and a coloured band on top, and `cells` day cells in rows of
+     `perRow` (a month is 30 cells in six columns, a week is 7 cells in one row). Decorative. */
+  function calendarHtml(unit) {
+    var rows = Math.ceil(unit.cells / unit.perRow);
+    var cellW = 40 / unit.perRow;
+    var cellH = 26 / rows;
+    var cells = '';
+    for (var i = 0; i < unit.cells; i += 1) {
+      var x = 12 + (i % unit.perRow) * cellW;
+      var y = 28 + Math.floor(i / unit.perRow) * cellH;
+      cells += '<rect x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" width="' + (cellW * 0.6).toFixed(2) +
+        '" height="' + (cellH * 0.6).toFixed(2) + '" rx="1"/>';
+    }
+    return '<svg class="calendar-figure" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+      '<rect x="6" y="9" width="52" height="49" rx="6" fill="#fff" stroke="#3d3d3d" stroke-width="2"/>' +
+      '<path d="M6 15a6 6 0 0 1 6-6h40a6 6 0 0 1 6 6v8H6z" fill="' + unit.color + '"/>' +
+      '<rect x="18" y="4" width="4" height="10" rx="2" fill="#3d3d3d"/>' +
+      '<rect x="42" y="4" width="4" height="10" rx="2" fill="#3d3d3d"/>' +
+      '<g fill="#8a9099">' + cells + '</g></svg>';
+  }
+
   /* The continuous line under a card, with its numbers. Two shapes, both
      decorative (aria-hidden): with `marks` it is a scale from 0 to `total`
      with a number at each mark (hours, minutes); without them every box
@@ -161,6 +182,7 @@
   function unitVisualHtml(unit) {
     var drawing;
     if (unit.grid === 'months') drawing = monthGridHtml();
+    else if (unit.grid === 'calendar') drawing = calendarHtml(unit);
     else if (unit.grid === 'parts') drawing = partGridHtml(unit);
     else if (unit.grid === 'days') drawing = dayGridHtml();
     else if (unit.dial) drawing = dialHtml(unit.dial);
@@ -174,9 +196,9 @@
   function question(pair) {
     return {
       prompt: t('q.' + pair.id),
-      hint: t('gen.hint'),
+      hint: t('hint.' + pair.id),
       input: { answer: pair.answer },
-      explanation: App.utils.fill(t('gen.explain'), { answer: pair.answer })
+      explanation: t('why.' + pair.id)
     };
   }
 
@@ -184,7 +206,8 @@
      days of each month. */
   var realList = [];
   DATA.units.forEach(function (unit) {
-    realList.push(unit);
+    /* A unit with `real: false` has no real-life slide (data.js). */
+    if (unit.real !== false) realList.push(unit);
     if (unit.id === 'monthDays') DATA.monthCases.forEach(function (c) { realList.push(c); });
   });
 
@@ -192,6 +215,8 @@
     toolId: 'time-units',
     pairedTest: true,
     test: 'options',
+    /* The closing keeps the star and adds the sentence of transfer (SPEC §3.8). */
+    celebrateKey: 'transfer.round',
     /* The answer is a typed number: the wrong tries get a hint, then the explanation. */
     socratic: true,
     typedAnswers: true,
@@ -206,13 +231,14 @@
     visualHtml: unitVisualHtml,
     realVisualHtml: function (unit) {
       var name = '<span class="carousel-name">' + esc(t('unit.' + unit.id + '.name')) + '</span>';
-      return (unit.months ? dayTilesHtml(unit.months) : pictoHtml(unit)) + name;
+      var drawing = unit.months ? dayTilesHtml(unit.months)
+        : unit.grid === 'calendar' ? calendarHtml(unit) : pictoHtml(unit);
+      return drawing + name;
     },
     /* A round is a shuffled list of question types; every type is one question of the pairs. */
+    /* A round is a battery draw: perRound different types of the battery, in random order. */
     buildRound: function () {
-      var list = [];
-      for (var i = 0; i < DATA.perRound; i += 1) list.push(App.utils.drawRound('time-units', DATA.pairs));
-      return App.utils.shuffle(list);
+      return App.shuffle.draw(DATA.pairs, DATA.perRound);
     },
     makeQuestion: function (pair) { return question(pair); }
   });

@@ -102,7 +102,11 @@ module.exports = function (ctx) {
     if (NO_SHUFFLE.indexOf(slug) !== -1) return;
     ctx.checks += 1;
     var appJs = slugCode(path.join(toolsDir, slug));
-    if (appJs.indexOf('App.utils.shuffle') === -1) {
+    /* An activity on the options engine (activityFlow.setup) is shuffled by the engine itself
+       (activity-flow-options.js), unless it sets keepOrder. */
+    var viaEngine = appJs.indexOf('activityFlow.setup') !== -1 && !/\bkeepOrder\b/.test(appJs) &&
+      /App\.shuffle\.(round|options)\(/.test(fs.readFileSync(path.join(ctx.ROOT, 'assets/js/activity-flow-options.js'), 'utf8'));
+    if (appJs.indexOf('App.utils.shuffle') === -1 && !viaEngine) {
       failures.push('tools/' + slug + '/app.js: la ronda no llama a App.utils.shuffle ' +
         '(contrato §2.2.1: barajar preguntas u opciones)');
     }

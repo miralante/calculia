@@ -36,7 +36,6 @@
       trimesterParts: { name: 'The four trimesters of the year', text: 'A year has four trimesters.', part: 'Trimester {n}' },
       bimester: { name: 'Bimester', text: 'A bimester is 2 months.' },
       bimesterParts: { name: 'The six bimesters of the year', text: 'A year has six bimesters.', part: 'Bimester {n}' },
-      solstice: { name: 'Solstice', text: 'A year has two solstices. On 21 June it is the day with the most light. On 21 December it is the day with the least light. Six months pass between them.' },
       month: { name: 'Month', text: 'A month has between 28 and 31 days.' },
       monthDays: { name: 'The days of each month', text: 'February has 28 days. In a leap year it has 29.' },
       days31: { name: 'Months with 31 days', text: 'January, March, May, July, August, October and December have 31 days.' },
@@ -54,19 +53,12 @@
     example: {
       century: 'The 20th century ran from 1901 to 2000. In 1969 a person walked on the Moon. The 21st century started in 2001. It is the century you live in.',
       decade: 'From 1960 to 1970 is one decade. In 1964 the Summer Olympics were held in Tokyo.',
-      lustro: 'From your 10th birthday to your 15th birthday is one lustrum.',
       year: 'Your birthday comes once a year.',
       yearMonths: 'December, January and February are the winter months.',
-      semester: 'From January to June is one semester.',
-      semesterParts: 'The first semester ends in June.',
-      quadrimester: 'At school the year is not split into quadrimesters, but into three trimesters. The first one runs from September to December.',
-      quadrimesterParts: 'September, October, November and December are the last quadrimester.',
-      trimester: 'From January to March is one trimester.',
-      trimesterParts: 'July, August and September are the third trimester.',
+      semester: 'Many universities have exams at the end of each semester, in January and in June.',
+      quadrimester: 'At university, many subjects last one quadrimester: from September to January, or from February to June.',
+      trimester: 'At school the year is split into three trimesters. The first one runs from September to December.',
       bimester: 'Some bills are paid every bimester.',
-      bimesterParts: 'January and February are the first bimester.',
-      solstice: 'On 21 June, in midsummer, the day has the most hours of light in the year.',
-      month: 'February has 28 days. In a leap year it has 29.',
       monthDays: 'April, June, September and November have 30 days.',
       days31: 'January, March, May, July, August, October and December have 31 days.',
       februaryCase: 'February is the special case. It has 28 days. Every 4 years, in a leap year, it has 29.',
@@ -76,8 +68,7 @@
       hour: 'A film usually lasts about 2 hours.',
       halfHour: 'A cartoon show usually lasts half an hour.',
       quarterHour: 'Waiting for the bus can take a quarter of an hour.',
-      minute: 'Brushing your teeth takes about 2 minutes.',
-      second: 'Each heartbeat lasts almost one second.'
+      minute: 'Brushing your teeth takes about 2 minutes.'
     },
 
     q: {
@@ -105,9 +96,47 @@
       m07: 'July', m08: 'August', m09: 'September', m10: 'October', m11: 'November', m12: 'December'
     },
 
-    gen: {
-      hint: '🤔 Look at the explanation again. Think which unit is smaller than the one in the question.',
-      explain: 'The answer is {answer}.'
+    /* Socratic hint of each question: a step to try, never the answer. */
+    hint: {
+      century: 'A decade is 10 years. How many decades fit in a century? Count in tens.',
+      decade: 'A lustrum is 5 years. How many lustrums fit in a decade?',
+      lustro: 'A decade has two equal lustrums. How many years is each one?',
+      year: 'A year is split into four trimesters. Count the months in each trimester and add them.',
+      semester: 'A year has two equal semesters. How many months is each one?',
+      quadrimester: 'A year has three equal quadrimesters. How many months is each one?',
+      trimester: 'A year has four equal trimesters. How many months is each one?',
+      bimester: 'A year has six equal bimesters. How many months is each one?',
+      fortnight: 'A fortnight is half a month of about 30 days. How much is half?',
+      week: 'Count the days from Monday to Sunday, one by one.',
+      day: 'A wall clock goes round twice, 12 hours each time, in one day. How many hours do they add up to?',
+      hour: 'The minute hand goes round once in an hour. Count its marks in fives.',
+      halfHour: 'An hour is 60 minutes. Half an hour is half of that hour.',
+      quarterHour: 'An hour is 60 minutes. A quarter of an hour is a quarter of it. Share the 60 into four equal parts.',
+      minute: 'One full turn of the second hand is a minute. Count the marks of one turn.'
+    },
+
+    /* The explanation after the right answer or the second miss: the rule or the operation that gives it. */
+    why: {
+      century: 'A century is 10 decades, and each decade is 10 years: 10 × 10 = 100 years.',
+      decade: 'A decade is 2 lustrums, and each lustrum is 5 years: 5 + 5 = 10 years.',
+      lustro: 'A decade has 10 years, shared into 2 lustrums: 10 ÷ 2 = 5 years.',
+      year: 'A year has 4 trimesters of 3 months: 3 + 3 + 3 + 3 = 12 months.',
+      semester: 'A year has 12 months and 2 semesters: 12 ÷ 2 = 6 months.',
+      quadrimester: '12 months shared into 3 quadrimesters: 12 ÷ 3 = 4 months.',
+      trimester: '12 months shared into 4 trimesters: 12 ÷ 4 = 3 months.',
+      bimester: '12 months shared into 6 bimesters: 12 ÷ 6 = 2 months.',
+      fortnight: 'A month of 30 days splits into two halves: 30 ÷ 2 = 15 days.',
+      week: 'From Monday to Sunday there are 7 days: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday.',
+      day: 'The clock goes round twice, 12 hours each time: 12 + 12 = 24 hours.',
+      hour: 'The minute hand goes round once in an hour: 12 groups of 5 marks, 12 × 5 = 60 minutes.',
+      halfHour: 'An hour is 60 minutes. Half of it is 60 ÷ 2 = 30 minutes.',
+      quarterHour: 'An hour is 60 minutes. A quarter is a quarter of it: 60 ÷ 4 = 15 minutes.',
+      minute: 'One turn of the second hand is 60 seconds. A minute is 60 seconds.'
+    },
+
+    /* The sentence of transfer at the closing of the round: where the time units are used. */
+    transfer: {
+      round: 'This will help you read timetables, calendars, bills and recipes.'
     }
   }, 'en');
 })();

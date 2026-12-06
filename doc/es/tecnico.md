@@ -200,6 +200,17 @@ El barajado se hace con `App.utils.shuffle(...)` (Fisher–Yates en
 `assets/js/utils.js`); nunca con `sort(() => Math.random() - 0.5)`,
 que está sesgado y produce listas no uniformes.
 
+Hay **un único motor de barajado** para toda la suite: `assets/js/shuffle-engine.js`
+(`App.shuffle`), copia del canónico `apptonomia/scripts/suite/shuffle-engine.js`
+(lo lleva `sync-whole-files.js`). Lo usan el motor de test (`activity-flow-options.js`,
+que baraja la ronda al empezar y las opciones de cada pregunta al pintarla) y las
+actividades con otra mecánica: `App.shuffle.list`, `App.shuffle.options` y
+`App.shuffle.draw(batería, n)` (n tipos distintos de la batería, en orden al azar).
+Ninguna app escribe su propio barajado. La clave `keepOrder` (en la actividad o en una
+pregunta) desactiva ese barajado y solo se usa en las excepciones de esta sección. El
+motor no sabe de qué trata cada pregunta: las excepciones se declaran, no se dejan al
+criterio de la actividad.
+
 La razón es que el orden fijo enseña la **posición** del botón, no el
 contenido: el mismo niño que pasa una ronda entera en la que la
 respuesta correcta siempre estaba abajo a la izquierda fallaría la
@@ -406,6 +417,7 @@ Las claves de configuración que lee el motor:
 | `test` | `'options'` (por defecto, una pregunta cada vez); `'sheet'` para el modo hoja, sin uso hoy |
 | `levelName` | Etiqueta del nivel en el test (las actividades de orden) |
 | `socratic` | Primer fallo: pista. Segundo fallo: explicación. Las demás opciones se bloquean hasta «Entendido» |
+| `keepOrder` | `true`: no se baraja ni la ronda ni las opciones (§2.2.1). Solo para las excepciones declaradas; una pregunta puede llevarla para sus opciones |
 | `review` | `'back'` (por defecto), `'rule'` (repasar la regla bajo la pregunta) o `'none'` |
 | `reinforce` | Las preguntas falladas se repiten en una mini-ronda hasta acertarlas todas (`App.reinforce`) |
 | `activities`, `menuPlacement` | Un menú de actividades, primero (por defecto) o después de los ejemplos; cada actividad puede tener sus propias diapositivas y ejemplos |
