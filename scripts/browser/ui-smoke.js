@@ -642,17 +642,32 @@ async function exerciseNativeSettings(browser, baseUrl) {
     });
 
     if (APP === 'calculia') {
-      await page.addInitScript(() => localStorage.setItem('calculia:pairs',
-        JSON.stringify({ stars: 2, completed: 1 })));
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#btnResetPersona').click();
-      await page.locator('#btnResetPersona').click();
+      /* Seed once per browser session: both resets reload the page, and a
+         seed on every load would bring the progress back before the check. */
+      await page.addInitScript(() => {
+        if (!sessionStorage.getItem('__calculia_settings_seeded')) {
+          sessionStorage.setItem('__calculia_settings_seeded', 'true');
+          localStorage.setItem('calculia:pairs', JSON.stringify({ stars: 2, completed: 1 }));
+          localStorage.setItem('calculia:locale', 'es');
+        }
+      });
+      /* Calculia has no settings page: the resets live in the gear drawer (⚙️). */
+      await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.locator('.locale-settings-trigger').click();
+      await page.locator('[data-settings-person]').click();
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT }),
+        page.locator('[data-settings-person-yes]').click(),
+      ]);
       assert.ok(await page.evaluate(() => localStorage.getItem('calculia:pairs')),
-        '"Restablecer datos personales" must keep the Calculia progress');
+        '"Borrar los datos de la persona" must keep the Calculia progress');
       assert.strictEqual(await page.evaluate(() => localStorage.getItem('calculia:locale')), null,
-        '"Restablecer datos personales" must erase the saved language');
-      await page.locator('#btnResetApp').click();
-      await page.locator('#btnResetApp').click();
+        '"Borrar los datos de la persona" must erase the saved language');
+      await page.locator('.locale-settings-trigger').click();
+      await page.locator('[data-settings-reset]').click();
+      await page.locator('[data-settings-reset-yes]').click();
+      await page.waitForLoadState('domcontentloaded');
+      await page.waitForTimeout(400);
       assert.strictEqual(await page.evaluate(() => localStorage.getItem('calculia:pairs')), null,
         '"Restablecer la app" must erase the Calculia progress');
     } else if (APP === 'memofun') {
@@ -1261,7 +1276,7 @@ async function exerciseSimpleStart(page, baseUrl, route) {
   assert.equal(await page.locator('#levels').count(), 0,
     name + ': the empty <div id="levels"> that left the activity unreachable is back');
   await page.locator('#btnStart').click();
-  await page.waitForSelector('#screenGame:not(.hidden)', { timeout: NAV_TIMEOUT });
+  await page.waitForSelector('#screenTest:not(.hidden)', { timeout: NAV_TIMEOUT });
   actions += 1;
 
   let accepted = 0;
@@ -1303,12 +1318,14 @@ async function exerciseSimpleStart(page, baseUrl, route) {
    fresh load shows the menu before the introduction. This picks the first
    sheet when the menu is on screen and waits for the introduction. */
 async function enterShapesIntro(page) {
-  await page.waitForSelector('#screenIntro:not(.hidden), #activitiesMenu .btn-activity', { timeout: NAV_TIMEOUT });
+  /* The explanation is #learnExplain inside #screenLearn: the stage keeps its own class when the section is
+     hidden, so the section is the one to wait for. */
+  await page.waitForSelector('#screenLearn:not(.hidden), #activitiesMenu .btn-activity', { timeout: NAV_TIMEOUT });
   const firstSheet = page.locator('#activitiesMenu .btn-activity').first();
   if (await firstSheet.isVisible().catch(() => false)) {
     await firstSheet.click();
   }
-  await page.waitForSelector('#screenIntro:not(.hidden)', { timeout: NAV_TIMEOUT });
+  await page.waitForSelector('#screenLearn:not(.hidden) #learnExplain', { timeout: NAV_TIMEOUT });
 }
 
 /* Raised when the four test questions show no hint at all (see the check in
@@ -1529,9 +1546,9 @@ async function exerciseShapesOnce(page, baseUrl) {
     'The gallery does not return to the first slide when finished');
 
   await page.locator('#introContinue').click();
-  assert.ok(await page.locator('#screenReal').isVisible(),
+  assert.ok(await page.locator('#learnReal').isVisible(),
     'The introduction does not move on to the real examples');
-  assert.equal(await page.locator('#screenReal [data-i18n="instructionReal"], #realShape').count(), 0,
+  assert.equal(await page.locator('#learnReal [data-i18n="instructionReal"], #realShape').count(), 0,
     'The examples screen repeats the introduction or the shape explanation');
   actions += 1;
   /* The three concepts do not stay on the concepts slide: they are also
@@ -1767,15 +1784,16 @@ async function exerciseShapesOnce(page, baseUrl) {
     'The triangle example stops showing a triangle when going back');
   await page.locator('#realNext').click();
   await page.locator('#realContinue').click();
-  /* With a single test there is nothing to choose, and app.js goes straight into it:
-     the menu that said "Elige un test" over a grid of one button was a step that only
-     delayed things. The gate still
-     accepts both shapes (a menu when there is more than one test) so as not to
-     tie the smoke to a value that may change. */
-  /* The sheet is chosen at the start (the menu on load), so after the real
-     examples the round goes straight to the test. */
-  assert.ok(await page.locator('#screenGame').isVisible(),
-    'The real examples do not lead into the test of the chosen sheet');
+  /* The first sheet of the menu is the theory (noTest): its last button closes it with
+     the celebration and opens no test. The test is the other sheet («Prueba de formas»,
+     noIntro), so go back to the menu and open it; it goes straight into the round. */
+  if (!await page.locator('#screenTest').isVisible().catch(() => false)) {
+    await page.reload();
+    await page.locator('#activitiesMenu .btn-activity').filter({ hasText: 'Prueba de formas' }).click();
+  }
+  await page.waitForSelector('#screenTest:not(.hidden)', { timeout: NAV_TIMEOUT });
+  assert.ok(await page.locator('#screenTest').isVisible(),
+    'The test sheet does not open after the real examples or from the menu');
 
   /* One question per slide. A wrong option shows a hint in the feedback that
      names nothing, and the options stay open for another try; the right one is
@@ -1801,6 +1819,13 @@ async function exerciseShapesOnce(page, baseUrl) {
       assert.equal(await page.locator('#testOptions .option-btn.correct').count(), 0,
         'A wrong answer already marks the correct option: ' + hint);
       hintsSeen += 1;
+      /* A wrong answer locks the options until the hint is acknowledged («Entendido»,
+         .btn-got-it); only then can the next option be tried. */
+      const understood = page.locator('.btn-got-it:visible');
+      if (await understood.count()) {
+        await understood.first().click();
+        await page.waitForTimeout(150);
+      }
     }
     assert.ok(answered, 'No option of question ' + (question + 1) + ' is marked as correct');
     await page.waitForSelector('#btnNext:not(.hidden)', { timeout: NAV_TIMEOUT });
@@ -1916,19 +1941,20 @@ async function exerciseNumbers(page, baseUrl) {
   await page.waitForURL('**/tools/numbers-group/', { timeout: NAV_TIMEOUT });
 
   /* The group no longer offers Positivos y negativos or Cuentas rápidas (now inside Cuentas rápidas): four activities remain. */
-  await page.waitForSelector('#activitiesMenu a.btn-activity', { timeout: NAV_TIMEOUT });
-  assert.equal(await page.locator('#activitiesMenu a.btn-activity').count(), 4,
+  await page.waitForSelector('#screenMenu a.btn-activity', { timeout: NAV_TIMEOUT });
+  assert.equal(await page.locator('#screenMenu a.btn-activity').count(), 4,
     'The Números group does not show the four expected activities');
-  assert.equal(await page.locator('#activitiesMenu a.btn-activity[href*="positivos"]').count(), 0,
+  assert.equal(await page.locator('#screenMenu a.btn-activity[href*="positivos"]').count(), 0,
     'The Números group still links Positivos y negativos');
   actions += 1;
 
   /* An activity that still exists is opened from the group (with its
      explanation in the expo section). The star migration is
-     checked afterwards, because it runs when tools/numbers/ is opened. */
-  await page.locator('#activitiesMenu a.btn-activity[href="../numbers/?sub=unidades"]').click();
-  await page.waitForURL('**/tools/numbers/?sub=unidades', { timeout: NAV_TIMEOUT });
-  await page.waitForSelector('#expoScreen:not(.hidden)', { timeout: NAV_TIMEOUT });
+     checked afterwards, because it runs when tools/numbers-units/ is opened. */
+  await page.locator('#screenMenu a.btn-activity[href="../numbers-units/"]').click();
+  await page.waitForURL('**/tools/numbers-units/', { timeout: NAV_TIMEOUT });
+  /* The explanation is the learnExplain stage of screenLearn (the page's own stage ids). */
+  await page.waitForSelector('#screenLearn:not(.hidden) #learnExplain', { timeout: NAV_TIMEOUT });
   actions += 1;
 
   const migrated = await page.evaluate(() => ({
@@ -1945,8 +1971,8 @@ async function exerciseNumbers(page, baseUrl) {
 
   await page.evaluate(() => localStorage.setItem('calculia:locale', 'en'));
   await page.goto(baseUrl + '/tools/numbers-group/');
-  await page.waitForSelector('#activitiesMenu a.btn-activity', { timeout: NAV_TIMEOUT });
-  assert.equal(await page.locator('#activitiesMenu a.btn-activity').count(), 4,
+  await page.waitForSelector('#screenMenu a.btn-activity', { timeout: NAV_TIMEOUT });
+  assert.equal(await page.locator('#screenMenu a.btn-activity').count(), 4,
     'The numbers group does not show the four expected activities');
   actions += 1;
 
@@ -2323,7 +2349,7 @@ async function exerciseEcos(page) {
 }
 
 async function exerciseFullFunctionality(page, route, baseUrl) {
-  if (APP === 'calculia' && route.includes('/tools/numbers/')) {
+  if (APP === 'calculia' && route.includes('/tools/numbers-units/')) {
     return exerciseNumbers(page, baseUrl);
   }
   if (APP === 'calculia' && route.includes('/tools/shapes/')) {

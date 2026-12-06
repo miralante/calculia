@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var menu = App.utils.$('#activitiesMenu');
+  var menu = App.utils.$('#screenMenu');
   var grid = document.createElement('div');
   grid.className = 'menu-grid';
   DATA.activities.forEach(function (act) {
@@ -20,4 +20,10 @@
     grid.appendChild(link);
   });
   menu.appendChild(grid);
+
+  var note = document.createElement('p');
+  note.className = 'extra-note';
+  note.innerHTML = App.i18n.t('notaTablas')
+    .replace('{link}', '<a href="../math-tables/">' + App.i18n.t('notaTablasLink') + '</a>');
+  menu.appendChild(note);
 })();

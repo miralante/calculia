@@ -42,7 +42,7 @@
      tap of each round gives one star. «Otro número de partida» draws a new a
      and clears the list. */
   var PRACTICE_HTML = [
-    '<section id="screenPractice" class="hidden stack">',
+    '<section id="screenGame" class="hidden stack">',
     '  <div class="card centered stack mul-game">',
     '    <p class="mul-start" id="mulStart" aria-live="polite"></p>',
     '    <p class="mul-concept" id="mulConcept"></p>',
@@ -144,7 +144,7 @@
       $('#practiceOther').addEventListener('click', newRound);
     }
     newRound();
-    ctx.show('#screenPractice');
+    ctx.show('#screenGame');
   }
 
   App.activityFlow.setup({
@@ -154,7 +154,7 @@
     skipReal: true,
     visualHtml: visualHtml,
     extraMarkup: PRACTICE_HTML,
-    extraScreens: ['#screenPractice'],
+    extraScreens: ['#screenGame'],
     pairedPractice: true,
     practiceFromStart: true,
     ownTest: startPractice

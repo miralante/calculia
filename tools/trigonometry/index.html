@@ -23,6 +23,7 @@
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
     <section id="screenLearn" class="stack screen-body">
+    <div id="learnExplain" class="stack">
         <p class="instruction" id="learnContext"></p>
       <div class="card centered stack lesson-card">
         <h2 id="learnTitle"></h2>
@@ -33,9 +34,9 @@
       </div>
       <button type="button" class="btn btn-secondary" id="btnRealExamples"></button>
       <button type="button" class="btn" id="btnStartLesson"></button>
-    </section>
+    </div>
 
-    <section id="screenReal" class="hidden stack screen-body">
+    <div id="learnReal" class="hidden stack">
       <div class="row center-row">
         <p class="instruction" data-i18n="realTitle">La trigonometría en la vida real</p>
       </div>
@@ -50,9 +51,10 @@
       <div class="row intro-buttons">
         <button type="button" class="btn" id="realContinue"></button>
       </div>
+    </div>
     </section>
 
-    <section id="screenGame" class="hidden stack screen-body">
+    <section id="screenTest" class="hidden stack screen-body">
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressFill"></div>
         <span class="progress-text" id="progressText">0 / 6</span>
@@ -96,6 +98,7 @@
   <script src="figures.js"></script>
   <script src="questions.js"></script>
   <script src="../../assets/js/activity-glue.js"></script>
+  <script src="../../assets/js/learn-stages.js"></script>
   <script src="../../assets/js/classic-quiz.js"></script>
   <script src="app.js"></script>
   <script src="../../assets/js/sw-register.js"></script>

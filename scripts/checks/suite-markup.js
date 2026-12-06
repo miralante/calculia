@@ -11,6 +11,10 @@
 //   - the shared script suite-chrome.js and the locale picker are loaded;
 //   - no data-pie-app (the old footer component);
 //   - a subpage's back link sits inside its data-suite-activity block;
+//   - an activity page carries that block (the back link and the title the shared
+//     header draws in the middle of its row), and the block carries a title;
+//   - the details row (the greeting or tagline under the brand) belongs to the
+//     home page, so no other page carries one;
 //   - a subpage's back link leads to the level above it: the target page exists
 //     and lists this page's folder (a group hub or the app home), so the button
 //     never skips a level when the reader arrives without a history to return to;
@@ -19,7 +23,11 @@
 //     file exists;
 //   - brand="off" is not allowed: every page draws the shared brand;
 //   - the footer's data-suite-base is the path back to the app root (404.html may
-//     use the site root).
+//     use the site root);
+//   - a page that opts into the body blocks (data-suite-blocks on <body>) has exactly
+//     the blocks its kind lists in BODY_BLOCKS, in order (see the BODY_BLOCKS comment);
+//   - a development copy of the landing page (dev/index.html) is a page of the app
+//     too: it is published, so it carries the same shell as the home it mirrors.
 //
 // Usage: node suite-markup.js [appRoot]   (default: the current directory)
 // Exit code 1 when any page fails. No dependencies.
@@ -54,6 +62,43 @@ function appFiles(dir, keep, out = []) {
 
 function htmlPages(dir) {
   return appFiles(dir, (name) => name.endsWith('.html'));
+}
+
+/* The HTML without its comments: a page's own comments talk about the blocks
+   (the template's home says "the back link inside its data-suite-activity
+   block"), and a comment is not a block. Every test that looks for a mount or
+   a block reads the page without them. */
+function stripComments(html) {
+  return html.replace(/<!--[\s\S]*?-->/g, '');
+}
+
+/* The content of the activity block (the one that carries data-suite-activity),
+   with its nested tags counted, so a block that holds a div of its own is read
+   whole. Returns null when the page has no activity block. */
+function activityBlock(html) {
+  const open = html.search(/<div\b[^>]*\bdata-suite-activity\b[^>]*>/);
+  if (open === -1) return null;
+  const tags = /<(\/?)div\b[^>]*>/g;
+  tags.lastIndex = open;
+  let depth = 0;
+  let m;
+  while ((m = tags.exec(html)) !== null) {
+    depth += m[1] ? -1 : 1;
+    if (depth === 0) return html.slice(open, m.index + m[0].length);
+  }
+  return html.slice(open);
+}
+
+/* The heading of the activity block: the title the header shows (an h1 in a
+   subpage, an h2 in an app whose name is already the h1 of the page). The text
+   may be empty: an app that writes the title at runtime (a single-page app with
+   several activities) leaves the element there and fills it later. Returns null
+   when the block has no heading at all. */
+function activityHeading(html) {
+  const block = activityBlock(html);
+  if (!block) return null;
+  const m = block.match(/<h[12]\b/);
+  return m ? m[0] : null;
 }
 
 /* A subpage's back link belongs inside its [data-suite-activity] block: the shared
@@ -199,7 +244,8 @@ function chromeOrderProblem(html, file, appRoot) {
 
 /* The kinds of page: the home (the app's first page), an info page (about/, legal/ and the
    other pages that only inform), a hub (a menu of activities: it has the instruction and no
-   progress bar), an activity (a page with the activity components) and the 404. Every page
+   progress bar), an activity (a page with the activity components), the 404 (error) and the
+   celebration page (the achievement screen as a page of its own, celebration/). Every page
    declares its kind on <body data-suite-kind="...">, so the tests and the checks know which
    expectations apply to it. */
 /* THE SHELL. Every home, info, hub and error page of the suite has the same components in
@@ -207,7 +253,7 @@ function chromeOrderProblem(html, file, appRoot) {
    on top of the common ones. Each rule names the part it misses, so a failure says what to fix.
    Apptonomia (the landing), ludia and sinonimia are not part of this alignment
    (SHELL_EXEMPT_APPS). Apps with no star counter are listed in STARS_EXEMPT_APPS. */
-const SHELL_KINDS = ['home', 'info', 'hub', 'error'];
+const SHELL_KINDS = ['home', 'info', 'hub', 'error', 'celebration'];
 const SHELL_EXEMPT_APPS = ['apptonomia', 'ludia', 'sinonimia'];
 const STARS_EXEMPT_APPS = ['apptonomia', 'ludia', 'sinonimia'];
 const SHELL_HEADER_ATTRS = ['data-suite-logo', 'data-suite-byline', 'data-suite-portal'];
@@ -235,10 +281,77 @@ function shellProblems(html, kind, appName) {
   if ((kind === 'info' || kind === 'hub') && !/\bdata-suite-activity\b/.test(html)) {
     out.push('shell: ' + kind + ' has no activity block (data-suite-activity: the back link and the title)');
   }
+  if (kind === 'celebration' && !CELEBRATION_SCREEN.test(html)) {
+    out.push('shell: celebration page has no achievement screen (#app-celebration in <main>)');
+  }
   return out;
 }
 
-const KINDS = ['home', 'info', 'hub', 'activity', 'error'];
+const KINDS = ['home', 'info', 'hub', 'activity', 'error', 'celebration'];
+
+/* The achievement screen: the element the shared celebrate block shows (#app-celebration),
+   inside the body. A celebration page is that screen as a page; a celebration activity is
+   an activity whose page is that screen. */
+const CELEBRATION_SCREEN = /<main\b[^>]*\bsuite-body\b[\s\S]*?<[a-z]+\b[^>]*\bid="app-celebration"/;
+
+/* THE BODY BLOCKS. The body of a page is made of named blocks, in a fixed order per kind of
+   page: each block is a direct child of <main class="suite-body"> marked
+   data-suite-block="<name>". The flag data-suite-blocks on <body> opts a page in. A page
+   without the flag is not checked yet, so each app adopts the structure page by page; once a
+   page has the flag, its blocks must be exactly the ones listed here. The hub is not listed:
+   its structure is still being defined. */
+const BODY_BLOCKS = {
+  home: ['catalogue'],
+  info: ['content'],
+  error: ['message', 'way-out'],
+  celebration: ['achievement'],
+};
+
+/* Elements that take no closing tag, so they do not open a level of nesting. */
+const VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+
+/* The names of the blocks that are direct children of <main class="suite-body">, in order.
+   Returns null when the page has no such <main>. Comments are skipped, so a commented-out tag
+   does not count. */
+function mainBlocks(html) {
+  const clean = html.replace(/<!--[\s\S]*?-->/g, '');
+  const open = clean.match(/<main\b[^>]*\bclass="[^"]*\bsuite-body\b[^"]*"[^>]*>/);
+  if (!open) return null;
+  const tags = /<(\/?)([a-zA-Z][\w-]*)\b([^>]*)>/g;
+  tags.lastIndex = open.index + open[0].length;
+  const names = [];
+  let depth = 1;
+  let m;
+  while ((m = tags.exec(clean)) !== null) {
+    if (m[1] === '/') {
+      depth -= 1;
+      if (depth === 0) break;
+      continue;
+    }
+    if (VOID_TAGS.has(m[2].toLowerCase()) || /\/\s*$/.test(m[3])) continue;
+    if (depth === 1) {
+      const block = m[3].match(/\bdata-suite-block="([^"]+)"/);
+      if (block) names.push(block[1]);
+    }
+    depth += 1;
+  }
+  return names;
+}
+
+/* The body-block problems of one page: none when the page has not opted in or conforms. */
+function bodyBlocksProblems(html, kind) {
+  const tag = html.match(/<body\b([^>]*)>/);
+  if (!tag || attrOf(tag[1], 'data-suite-blocks') === null) return [];
+  const required = BODY_BLOCKS[kind];
+  if (!required) return ['body blocks: kind "' + kind + '" has no body blocks defined (data-suite-blocks)'];
+  const found = mainBlocks(html);
+  if (found === null) return ['body blocks: no <main class="suite-body"> to hold them'];
+  if (found.join(' ') !== required.join(' ')) {
+    return ['body blocks: <main> holds [' + found.join(', ') + '], expected [' + required.join(', ') +
+      '] as direct children, in order'];
+  }
+  return [];
+}
 
 /* The kind declared on <body>: null when the attribute is absent, the value otherwise. */
 function bodyKind(html) {
@@ -246,10 +359,13 @@ function bodyKind(html) {
   return tag ? attrOf(tag[1], 'data-suite-kind') : null;
 }
 
-/* The flow of an activity, declared on <body data-suite-flow="...">. Only "single" is
-   declared: a single-screen activity (one task on one screen, no sequence of items), which
-   needs no progress bar. Every other activity is a sequence and keeps the bar. */
-const FLOWS = ['single'];
+/* The flow of an activity, declared on <body data-suite-flow="...">, is its type:
+   - "single": a single-screen activity (one task on one screen, no sequence of items),
+     which needs no progress bar. Every other activity is a sequence and keeps the bar.
+   - "celebration": an activity whose page is the achievement screen (#app-celebration).
+     It has no sequence either, so it has no progress bar. */
+const FLOWS = ['single', 'celebration'];
+const NO_BAR_FLOWS = ['single', 'celebration'];
 
 /* The flow declared on <body>: null when absent, the value otherwise. */
 function bodyFlow(html) {
@@ -278,17 +394,44 @@ function pageProblems(file, appRoot, appName, isActivity = () => false) {
   const flow = bodyFlow(html);
   if (flow !== null && !FLOWS.includes(flow)) out.push('body data-suite-flow "' + flow + '" is not one of ' + FLOWS.join(', '));
   if (flow !== null && kind !== 'activity') out.push('body data-suite-flow applies only to an activity');
+  if (flow === 'celebration' && !CELEBRATION_SCREEN.test(html)) {
+    out.push('an activity with the celebration flow has no achievement screen (#app-celebration in <main>)');
+  }
+  if (flow === 'celebration' && /data-suite-progress/.test(html)) {
+    out.push('an activity with the celebration flow has a progress bar (data-suite-progress); it has none');
+  }
   /* A hub is a menu: its instruction is in the body, and it has no progress bar (a menu is
      not a sequence). The runtime check of the smoke reads the same two facts. */
   if (kind === 'hub' && !/class="instruction"/.test(html)) out.push('a hub has no instruction (class="instruction") in its body');
   if (kind === 'hub' && /data-suite-progress/.test(html)) out.push('a hub has a progress bar (data-suite-progress); a hub has none');
-  out.push(...shellProblems(html, kind, appName));
-  if (backLinkOutsideActivity(html)) out.push('back link outside its data-suite-activity block');
+  /* From here on the page is read without its comments: a comment that talks about
+     a block is not a block. */
+  const clean = stripComments(html);
+  /* An activity page needs the activity block: the shared header draws the activity
+     of the page in the middle of its row, and without the block the header shows
+     the brand and nothing else — the activity a reader came for is nowhere on the
+     page. The block needs its title with it: a block with a back link and no
+     heading draws a button and no activity. */
+  if (kind === 'activity' && !/\bdata-suite-activity\b/.test(clean)) {
+    out.push('an activity has no activity block (data-suite-activity: the back link and the title)');
+  }
+  if (/\bdata-suite-activity\b/.test(clean) && !activityHeading(clean)) {
+    out.push('the activity block has no title (an h1 or an h2): the header shows no activity');
+  }
+  /* The details row is the home page's greeting or tagline, and the shared chrome
+     draws it under the brand on every page that has it. On any other page it shows
+     what belongs to the home page, in the middle of the header. */
+  if (kind !== 'home' && /\bdata-suite-details\b/.test(clean)) {
+    out.push('the details row (the greeting or tagline) belongs to the home page');
+  }
+  out.push(...shellProblems(clean, kind, appName));
+  out.push(...bodyBlocksProblems(html, kind));
+  if (backLinkOutsideActivity(clean)) out.push('back link outside its data-suite-activity block');
   const order = chromeOrderProblem(html, file, appRoot);
   if (order) out.push(order);
-  const back = backLinkProblem(file, html, isActivity);
+  const back = backLinkProblem(file, clean, isActivity);
   if (back) out.push(back);
-  return out.concat(mountProblems(file, appRoot, appName, html));
+  return out.concat(mountProblems(file, appRoot, appName, clean));
 }
 
 /* The identity of the app: the app declares it itself (data-suite-name), not the folder

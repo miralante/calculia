@@ -1,0 +1,172 @@
+/* ============================================================
+   Calculia — Datos y gráficos: the shared activity engine.
+   Used by the nine activity pages (the folders charts-pictogram, charts-bars and the other
+   seven). Each page names its activity and calls App.chartsActivity.start(id). The data is in
+   assets/js/charts-data.js, the questions in charts-questions.js and the drawings in
+   charts-model.js.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var Q = App.ChartsQuestions;
+  var GENERATORS = Q.GENERATORS;
+
+
+  var TOOL_ID = 'charts';
+  var $ = App.utils.$;
+
+  var screenTest = $('#screenTest');
+  var promptEl = $('#prompt');
+  var visualEl = $('#visual');
+  var legendEl = $('#legend');
+  var optionsEl = $('#options');
+  var feedbackEl = $('#feedback');
+  var explanationWrap = $('#explanationWrap');
+  var explanationEl = $('#explanation');
+  var btnNext = $('#btnNext');
+  var progressFill = $('#progressFill');
+  var progressText = $('#progressText');
+  var starsEl = $('#stars');
+
+  /* Persistent progress */
+  var progress = App.storage.progressWith(TOOL_ID, { stars: 0, completedRounds: 0 });
+
+  /* Round state */
+  var activity = null;
+  /* Reinforcement: see core in assets/js/feedback.js (App.reinforce). */
+  var reinforcement = App.reinforce.session({ titleKey: 'reinforceTitle', introKey: 'reinforceIntro', show: paintQuestion });
+
+  var glue = App.activityGlue({
+    toolId: TOOL_ID,
+    progress: function () { return progress; },
+    starsEl: function () { return starsEl; },
+    activity: function () { return activity; },
+    roundCorrect: function () { return state.roundCorrect; },
+    show: function (el) { show(el); }
+  });
+  var save = glue.save, paintStars = glue.paintStars, levelFromProgress = glue.levelFromProgress, endRound = glue.endRound;
+
+  /* The round state and the shared answer, hint and next step (assets/js/classic-quiz.js). */
+  var state = { level: null, index: 0, roundCorrect: 0, answered: false, attempts: 0, question: null };
+  var quiz = App.classicQuiz({
+    round: state, progress: progress, reinforcement: reinforcement,
+    save: function () { save(); }, paintStars: function () { paintStars(); },
+    feedback: feedbackEl, explanation: explanationEl, explanationWrap: explanationWrap, btnNext: btnNext,
+    perRound: CHARTS_DATA.perRound,
+    showExplanation: function (isCorrect) { showExplanation(isCorrect); },
+    render: function () { render(); },
+    endRound: function () { endRound(); }
+  });
+  var answer = quiz.answer, showHint = quiz.showHint, next = quiz.next;
+
+  /* ============================================================
+     Screens and flow
+     ============================================================ */
+
+  function show(screen) {
+    if (screen) screen.classList.remove('hidden');
+  }
+
+  /* ---- Start ----
+     The page names its activity. The level rises one step per completed round, capped at
+     the last one, so a person who comes back continues where they were. */
+  function start(id) {
+    activity = CHARTS_DATA.activities[id];
+    activity.id = id;
+    startRound(levelFromProgress());
+  }
+
+  /* ---- Game ---- */
+
+  function startRound(nv) {
+    state.level = nv;
+    state.index = 0;
+    state.roundCorrect = 0;
+    App.utils.drawRoundReset();
+    reinforcement.begin();
+    show(screenTest);
+    render();
+  }
+
+  /* Paints one question. `fixed` replays a question from the reinforce
+     queue; without it a new one is generated for the current level. */
+  function paintQuestion(fixed) {
+    state.question = fixed || GENERATORS[state.level.tipo](state.level, state.index);
+    state.answered = false;
+    state.attempts = 0;
+
+    promptEl.textContent = state.question.prompt;
+    visualEl.innerHTML = state.question.visual || '';
+    if (state.question.visualAria) {
+      visualEl.setAttribute('role', 'img');
+      visualEl.setAttribute('aria-label', state.question.visualAria);
+    } else {
+      visualEl.removeAttribute('role');
+      visualEl.removeAttribute('aria-label');
+    }
+    legendEl.textContent = state.question.legend || '';
+    legendEl.classList.toggle('hidden', !state.question.legend);
+
+    feedbackEl.textContent = '';
+    feedbackEl.className = 'feedback';
+    explanationWrap.classList.add('hidden');
+    explanationEl.textContent = '';
+    btnNext.classList.add('hidden');
+
+    optionsEl.innerHTML = '';
+    optionsEl.classList.toggle('options-row', !!state.question.inline);
+    state.question.options.forEach(function (op) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn';
+      btn.innerHTML = op.html;
+      if (op.aria) btn.setAttribute('aria-label', op.aria);
+      btn.addEventListener('click', function () { answer(op, btn); });
+      optionsEl.appendChild(btn);
+    });
+
+    progressFill.style.width = (reinforcement.active()
+      ? ((reinforcement.position() + 1) / reinforcement.total())
+      : (state.index / CHARTS_DATA.perRound)) * 100 + '%';
+    progressText.textContent = '';
+    paintStars();
+  }
+
+  function render() { paintQuestion(null); }
+
+  /* Visible text of an option (its html may wrap spans). */
+  var plainText = App.utils.plainText;
+
+  function showExplanation(isCorrect) {
+    if (isCorrect && reinforcement.active()) {
+      explanationEl.textContent = '';
+      explanationWrap.classList.add('hidden');
+      return;
+    }
+    var correct = state.question.options.filter(function (o) { return o.correct; })[0];
+    explanationEl.textContent =
+      (isCorrect ? App.i18n.t('correctExplanation') : App.i18n.t('incorrectExplanationA')) +
+      plainText(correct.html) + '.';
+    explanationWrap.classList.remove('hidden');
+  }
+
+  /* Socratic method: the first mistake does not give the answer away,
+     it invites another look. Only the second one explains it.
+     The invitation is the one written for THIS question —which is what
+     to do with the figure in front of you— and not the same sentence for
+     every question. The generic line is only the fallback, for a question
+     that forgot to bring its own. */
+
+  /* ---- Events ---- */
+
+  $('#btnNext').addEventListener('click', next);
+
+  paintStars();
+  /* End screen: the only button is "Volver al inicio", which goes back
+     to the Calculia landing. The end screen is a closing card, not a
+     second menu: picking another activity is a tap away on the home
+     page, so it does not need its own button here. */
+
+  App.chartsActivity = { start: start };
+
+})();

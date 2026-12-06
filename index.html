@@ -164,7 +164,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="manifest" href="manifest.json">
 </head>
-<body data-suite-kind="home">
+<body data-suite-kind="home" data-suite-blocks>
   <div class="container suite-home">
     <header>
       <div data-suite-header data-suite-logo="assets/img/icono.svg" data-suite-name="Calculia" data-suite-heading data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
@@ -181,7 +181,8 @@
       <a href="#mod-logica" class="ancla-modulo" style="--acento: var(--mod-memoria);"><span data-i18n="modLogica">🧩 Razonamiento y lógica</span></a>
     </nav>
 
-    <main class="suite-body stack modulos">
+    <main class="suite-body">
+    <div data-suite-block="catalogue" class="stack modulos">
 
       <!-- Bloque: Matemáticas. Las cards van de lo más sencillo a lo más
            avanzado: quien empieza por la primera encuentra siempre algo
@@ -232,7 +233,7 @@
             <span class="detalle" data-i18n="primes.detail">¿Se divide solo entre 1 y entre él mismo?</span>
             <span class="demo-badge" data-i18n="demo.badge">Demo</span>
           </a>
-          <a href="tools/fractions-measures/" class="card">
+          <a href="tools/fractions-measures/" class="card" id="card-fractions-measures">
             <span class="picto" aria-hidden="true">🍕</span>
             <span class="name" data-i18n="fractionsmeasures.name">Fracciones</span>
             <span class="detalle" data-i18n="fractionsmeasures.detail">Partes, mitades y decimales.</span>
@@ -268,13 +269,13 @@
             <span class="detalle" data-i18n="shapes.detail">Las formas que ves cada día.</span>
             <span class="demo-badge" data-i18n="demo.badge">Demo</span>
           </a>
-          <a href="tools/geometry/" class="card">
+          <a href="tools/geometry/" class="card" id="card-geometry">
             <span class="picto" aria-hidden="true">📐</span>
             <span class="name" data-i18n="geometry.name">Geometría</span>
             <span class="detalle" data-i18n="geometry.detail">Ángulos, casillas y lados iguales.</span>
             <span class="demo-badge" data-i18n="demo.badge">Demo</span>
           </a>
-          <a href="tools/money/" class="card">
+          <a href="tools/money/" class="card" id="card-money">
             <span class="picto" aria-hidden="true">💰</span>
             <span class="name" data-i18n="money.name">Dinero</span>
             <span class="detalle" data-i18n="money.detail">Cuenta, paga y calcula el cambio.</span>
@@ -286,7 +287,7 @@
             <span class="detalle" data-i18n="trigonometry.detail">Los tres lados de un triángulo.</span>
             <span class="demo-badge" data-i18n="demo.badge">Demo</span>
           </a>
-          <a href="tools/measures/" class="card">
+          <a href="tools/measures/" class="card" id="card-measures">
             <span class="picto" aria-hidden="true">📏</span>
             <span class="name" data-i18n="measures.name">Medidas</span>
             <span class="detalle" data-i18n="measures.detail">Metros, kilos y litros.</span>
@@ -338,13 +339,13 @@
             <span class="detalle" data-i18n="arithmetic-divide.detail">Reparte los puntos en grupos iguales y di cuántos grupos te caben.</span>
             <span class="demo-badge" data-i18n="demo.badge">Demo</span>
           </a>
-          <a href="tools/mental-math/" class="card">
+          <a href="tools/mental-math/" class="card" id="card-mental-math">
             <span class="picto" aria-hidden="true">🧠</span>
             <span class="name" data-i18n="mentalmath.name">Restar y Cálculo Mental</span>
             <span class="detalle" data-i18n="mentalmath.detail">Resta y calcula de cabeza.</span>
             <span class="demo-badge" data-i18n="demo.badge">Demo</span>
           </a>
-          <a href="tools/head-math/" class="card">
+          <a href="tools/head-math/" class="card" id="card-head-math">
             <span class="picto" aria-hidden="true">🧠</span>
             <span class="name" data-i18n="headmath.name">Cálculo de cabeza</span>
             <span class="detalle" data-i18n="headmath.detail">Suma, resta y reparte con ayuda visual.</span>
@@ -418,19 +419,19 @@
             <span class="detalle" data-i18n="wallet.detail">Paga el precio justo.</span>
             <span class="demo-badge" data-i18n="demo.badge">Demo</span>
           </a>
-          <a href="tools/algebra/" class="card">
+          <a href="tools/algebra/" class="card" id="card-algebra">
             <span class="picto" aria-hidden="true">⚖️</span>
-            <span class="name" data-i18n="algebra.name">La balanza</span>
+            <span class="name" data-i18n="algebra.name">Álgebra</span>
             <span class="detalle" data-i18n="algebra.detail">Letras, balanzas y gráficas.</span>
             <span class="demo-badge" data-i18n="demo.badge">Demo</span>
           </a>
-          <a href="tools/charts/" class="card">
+          <a href="tools/charts/" class="card" id="card-charts">
             <span class="picto" aria-hidden="true">📊</span>
             <span class="name" data-i18n="charts.name">Datos y gráficos</span>
             <span class="detalle" data-i18n="charts.detail">Leer lo que cuenta un gráfico.</span>
             <span class="demo-badge" data-i18n="demo.badge">Demo</span>
           </a>
-          <a href="tools/calendar/" class="card">
+          <a href="tools/calendar/" class="card" id="card-calendar">
             <span class="picto" aria-hidden="true">📅</span>
             <span class="name" data-i18n="calendar.name">El Calendario</span>
             <span class="detalle" data-i18n="calendar.detail">Días, meses y estaciones.</span>
@@ -457,7 +458,8 @@
         </div>
       </section>
 
-    </main>
+        </div>
+  </main>
 
     <footer data-suite-footer data-suite-base="./" data-suite-contact="hello@apptonomia.uk"></footer>
   </div>

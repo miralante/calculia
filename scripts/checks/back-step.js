@@ -11,8 +11,8 @@ module.exports = function (ctx) {
     ctx.checks += 1;
     var src = fs.readFileSync(file, 'utf8');
     /* A step-back must go to a menu of the activity (screenMenu, the template's openMenu, the
-       practice list of math-tables: screenTables), never into a screen of the activity itself. */
-    if (/App\.backStep\s*=/.test(src) && !/screenMenu|screenTables|openMenu|menuBack/.test(src)) {
+       practice list of math-tables: testTables), never into a screen of the activity itself. */
+    if (/App\.backStep\s*=/.test(src) && !/screenMenu|testTables|openMenu|menuBack/.test(src)) {
       failures.push(rel(file) + ': App.backStep debe volver al menú de la actividad (screenMenu / openMenu)');
     }
   }

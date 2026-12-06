@@ -9,6 +9,8 @@
     title: '🔢 Los números',
     instruction: 'Elige qué quieres practicar',
 
+    notaTablas: '🔢 Para contar, sumar y multiplicar, ve a {link}.',
+    notaTablasLink: 'Tablas',
     demo: { badge: 'Demo' },
     group: {
       types: { name: 'Tipos de números', detail: 'Naturales, enteros, decimales y fracciones.' },

@@ -10,7 +10,7 @@
   var $ = App.utils.$;
 
   var screenMenu = $('#screenMenu');
-  var screenGame = $('#screenGame');
+  var screenTest = $('#screenTest');
   var promptEl = $('#prompt');
   var visualEl = $('#visual');
   var legendEl = $('#legend');
@@ -64,7 +64,7 @@
     generate: function (level, index) { return GENERATORS[level.tipo](level, index); },
     answer: answer,
     paintStars: function () { paintStars(); },
-    showGame: function () { show(screenGame); }
+    showGame: function () { show(screenTest); }
   });
   var startRound = painter.startRound, paintQuestion = painter.paintQuestion, render = painter.render;
 
@@ -385,7 +385,7 @@
      ============================================================ */
 
   function show(screen) {
-    [screenMenu, screenGame].forEach(function (p) {
+    [screenMenu, screenTest].forEach(function (p) {
       p.classList.toggle('hidden', p !== screen);
     });
   }

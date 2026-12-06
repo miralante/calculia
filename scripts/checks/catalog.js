@@ -14,7 +14,7 @@ module.exports = function (ctx) {
      está prohibido. Ya no hay partición pública/oculta, y dev/ no debe
      existir.
   */
-  var GROUP_HUBS = ['numbers-group', 'common-group', 'time-group', 'order-numbers'];
+  var GROUP_HUBS = ['numbers-group', 'common-group', 'time-group', 'order-numbers', 'parity', 'algebra', 'calendar', 'charts', 'fractions-measures', 'geometry', 'head-math', 'measures', 'mental-math', 'money'];
   var groupChildren = new Set();
   GROUP_HUBS.forEach(function (hub) {
     var dataJs = fs.readFileSync(path.join(toolsDir, hub, 'data.js'), 'utf8');
@@ -97,12 +97,47 @@ module.exports = function (ctx) {
      going around the contract. */
   /* timer: it has no questions or options; the person picks a duration and
      the count goes up from zero, so there is nothing to shuffle. */
-  var NO_SHUFFLE = ['temperature', 'los-numeros', 'quantities', 'order-numbers', 'numbers-group', 'common-group', 'time-group', 'timer'];
+  var NO_SHUFFLE = ['temperature', 'los-numeros', 'quantities', 'order-numbers', 'numbers-group', 'common-group', 'time-group', 'timer', 'parity', 'algebra', 'calendar', 'charts', 'fractions-measures', 'fractions-decimal-point', 'geometry', 'head-math', 'measures', 'mental-math', 'money'];
+  /* The sets game (parity-group-*) has no questions: its numbers are drawn and shuffled in the shared
+     game module assets/js/parity-group.js, so that file is read as the activity's own code. */
+  var SHARED_CODE = { 'parity-group-basic': 'assets/js/parity-group.js', 'parity-group-big': 'assets/js/parity-group.js',
+    'algebra-balance': 'assets/js/algebra-questions.js', 'algebra-letters': 'assets/js/algebra-questions.js', 'algebra-graphs': 'assets/js/algebra-questions.js', 'algebra-two-scales': 'assets/js/algebra-questions.js', 'algebra-square': 'assets/js/algebra-questions.js', 'algebra-tiles': 'assets/js/algebra-questions.js', 'algebra-growth': 'assets/js/algebra-questions.js',
+    'calendar-week': 'assets/js/calendar-activity.js', 'calendar-months': 'assets/js/calendar-activity.js', 'calendar-seasons': 'assets/js/calendar-activity.js', 'calendar-units': 'assets/js/calendar-activity.js',
+    'charts-pictogram': 'assets/js/charts-questions.js',
+    'charts-bars': 'assets/js/charts-questions.js',
+    'charts-tables': 'assets/js/charts-questions.js',
+    'charts-share': 'assets/js/charts-questions.js',
+    'charts-chance': 'assets/js/charts-questions.js',
+    'charts-outfits': 'assets/js/charts-questions.js',
+    'charts-spread': 'assets/js/charts-questions.js',
+    'charts-scatter': 'assets/js/charts-questions.js',
+    'charts-after-draw': 'assets/js/charts-questions.js',
+    'fractions-parts': 'assets/js/fractions-generators.js', 'fractions-decimals': 'assets/js/fractions-generators.js',
+    'geometry-angles': 'assets/js/geometry-activity.js', 'geometry-sides': 'assets/js/geometry-activity.js',
+    'head-math-steps': 'assets/js/head-math-activity.js',
+    'head-math-decompose': 'assets/js/head-math-activity.js',
+    'head-math-divide': 'assets/js/head-math-activity.js',
+    'measures-basics': 'assets/js/measures-activity.js',
+    'measures-ladder': 'assets/js/measures-activity.js',
+    'mental-math-anchors': 'assets/js/mental-math-model.js',
+    'mental-math-subtract': 'assets/js/mental-math-model.js',
+    'mental-math-head': 'assets/js/mental-math-model.js',
+    'mental-math-groups': 'assets/js/mental-math-groups.js',
+    'money-enough': 'assets/js/money-activity.js',
+    'money-change': 'assets/js/money-activity.js',
+    'money-prices': 'assets/js/money-activity.js',
+    'numbers-units': 'assets/js/numbers-model.js',
+    'numbers-compare': 'assets/js/numbers-model.js' };
   slugs.forEach(function (slug) {
     if (NO_SHUFFLE.indexOf(slug) !== -1) return;
     ctx.checks += 1;
     var appJs = slugCode(path.join(toolsDir, slug));
-    if (appJs.indexOf('App.utils.shuffle') === -1) {
+    if (SHARED_CODE[slug]) appJs += fs.readFileSync(path.join(ctx.ROOT, SHARED_CODE[slug]), 'utf8');
+    /* An activity on the options engine (activityFlow.setup) is shuffled by the engine itself
+       (activity-flow-options.js), unless it sets keepOrder. */
+    var viaEngine = appJs.indexOf('activityFlow.setup') !== -1 && !/\bkeepOrder\b/.test(appJs) &&
+      /App\.shuffle\.(round|options)\(/.test(fs.readFileSync(path.join(ctx.ROOT, 'assets/js/activity-flow-options.js'), 'utf8'));
+    if (appJs.indexOf('App.utils.shuffle') === -1 && !viaEngine) {
       failures.push('tools/' + slug + '/app.js: la ronda no llama a App.utils.shuffle ' +
         '(contrato §2.2.1: barajar preguntas u opciones)');
     }

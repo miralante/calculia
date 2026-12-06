@@ -25,9 +25,10 @@
   var TOOL_ID = 'clock';
   var $ = App.utils.$;
 
-  var screenStart = $('#screenStart');
+  var testStart = $('#testStart');
+  var testRound = $('#testRound');
   var screenLearn = $('#screenLearn');
-  var screenGame = $('#screenGame');
+  var screenTest = $('#screenTest');
 
   var questionZoneEl = $('#questionZone');
   var questionTextEl = $('#questionText');
@@ -162,7 +163,7 @@
 
   function chooseMode(m) {
     mode = m;
-    screenStart.classList.add('hidden');
+    testStart.classList.add('hidden');
     showLearn(false);
   }
 
@@ -173,8 +174,8 @@
   function showLearn(fromGame) {
     learnFromGame = !!fromGame;
     paintLearn();
-    screenStart.classList.add('hidden');
-    screenGame.classList.add('hidden');
+    testStart.classList.add('hidden');
+    screenTest.classList.add('hidden');
     screenLearn.classList.remove('hidden');
     $('#learnStart').classList.toggle('hidden', learnFromGame);
   }
@@ -220,9 +221,10 @@
     roundCorrect = 0;
     currentQ = null;
     reinforcement.begin();
-    screenStart.classList.add('hidden');
+    testStart.classList.add('hidden');
     screenLearn.classList.add('hidden');
-    screenGame.classList.remove('hidden');
+    screenTest.classList.remove('hidden');
+    testRound.classList.remove('hidden');
     render();
   }
 
@@ -554,7 +556,7 @@
   }
 
   function endRound() {
-    screenGame.classList.add('hidden');
+    screenTest.classList.add('hidden');
     glue.endRound();
   }
 

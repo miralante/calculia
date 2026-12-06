@@ -39,7 +39,7 @@
 
   App.activityFlow.modes.gallery = {
     screens: function () {
-      return ['#screenIntro'];
+      return ['#screenLearn'];
     },
 
     markup: function () {

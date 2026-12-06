@@ -3,148 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fractions | Calculia</title>
+  <title>Fracciones | Calculia</title>
   <meta name="theme-color" content="#FAF7F2">
     <link rel="stylesheet" href="../../assets/css/brand.css">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
-  <link rel="stylesheet" href="../../assets/css/place-value.css">
   <link rel="stylesheet" href="../../assets/css/locale-picker.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-suite-kind="activity">
+<body data-suite-kind="hub">
   <div class="container">
-    <div data-suite-header data-suite-logo="../../assets/img/icono.svg" data-suite-byline></div>
+    <div data-suite-header data-suite-logo="../../assets/img/icono.svg" data-suite-byline ></div>
     <div class="suite-chrome-activity" data-suite-activity>
-      <a href="../../" class="back-link" data-i18n="core.back">Volver</a>
+      <a href="../../#card-fractions-measures" class="back-link" data-i18n="core.back">Volver</a>
       <h1 data-i18n="title">🍕 Fracciones</h1>
     </div>
     <main class="suite-body">
-    <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
+    <!-- Hub page: the three activities of Fracciones. Each one is its own page, with its own
+         explanation and test. -->
     <section id="screenMenu" class="stack screen-body">
       <div class="row center-row">
-        <p class="instruction" id="instruction" data-i18n="instructionMenu">Elige qué quieres practicar</p>
+        <p class="instruction" data-i18n="instruction">Elige qué quieres practicar</p>
       </div>
-      <div id="activitiesMenu"></div>
-    </section>
-
-    
-
-    <!-- Explanation before the first round: what a fraction is, in three slides. -->
-    <section id="screenIntro" class="hidden stack screen-body">
-      <div class="row center-row">
-        <p class="instruction" id="introInstruction">Antes de jugar, mira cómo se lee una fracción.</p>
-      </div>
-      <div class="card ref-card stack">
-        <h2 class="ref-title" id="introTitle">Qué es una fracción</h2>
-        <p class="ref-text" id="introText">Una fracción dice qué parte de algo tomas. Se escribe con dos números, uno encima del otro.</p>
-      </div>
-      <div class="card stack carousel-card">
-        <div class="intro-visual" id="introVisual"></div>
-        <p class="carousel-caption" id="introCaption"></p>
-        <div class="carousel-controls">
-          <button type="button" class="btn btn-secondary" id="introPrev">←</button>
-          <button type="button" class="btn btn-secondary" id="introNext">→</button>
-        </div>
-      </div>
-      <div class="row intro-buttons">
-        <button type="button" class="btn btn-secondary" id="introReal">Verlo en la vida real →</button>
-      </div>
-    </section>
-
-    <!-- Real-life examples, shown before the first round. -->
-    <section id="screenReal" class="hidden stack screen-body">
-      <div class="row center-row">
-        <p class="instruction" id="realTitle">Las fracciones están en la vida real.</p>
-      </div>
-      <div class="card centered stack act-card--real">
-        <div class="real-object" id="realObject" aria-hidden="true"></div>
-        <p class="carousel-caption" id="realCaption"></p>
-        <div class="carousel-controls">
-          <button type="button" class="btn btn-secondary" id="realPrev">←</button>
-          <button type="button" class="btn btn-secondary" id="realNext">→</button>
-        </div>
-      </div>
-      <div class="row intro-buttons">
-        <button type="button" class="btn" id="realContinue">Empezar a practicar →</button>
-      </div>
-    </section>
-
-    <section id="screenGame" class="hidden stack screen-body">
-      <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressFill"></div>
-        <span class="progress-text" id="progressText">0 / 6</span>
-        <span class="act-difficulty" id="difficulty"></span>
-      </div>
-
-      <div class="situation-block">
-        <div class="card centered stack">
-          <p class="act-prompt" id="prompt"></p>
-          <div class="visual" id="visual"></div>
-          <p class="act-legend hidden" id="legend"></p>
-        </div>
-  
-        <div class="stack options" id="options"></div>
-  
-        <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
-        <div class="row explanation hidden help-block" id="explanationWrap">
-          <p id="explanation" aria-live="polite"></p>
-        </div>
-      </div>
-      <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next">Siguiente →</button>
-    </section>
-
-    <!-- Poner la coma decimal (actividad 'coma'): el número sin separadores,
-         con un hueco entre cada cifra. #commaBoard son las cifras y los huecos
-         (botones); #commaTray es la coma que todavía no tiene sitio. -->
-    <section id="screenComma" class="hidden stack screen-body" aria-live="polite">
-      <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="comaProgressFill"></div></div>
-      <p class="progress-text" id="comaProgressText"></p>
-      <article class="card act-card--task">
-        <h2 id="comaPrompt"></h2>
-        <p class="task-detail" id="comaDetail"></p>
-        <button type="button" class="btn btn-secondary hidden" id="comaHear" data-i18n="core.listen">🔊 Escuchar</button>
-
-        <div class="comma-zone">
-          <div class="comma-row">
-            <div class="comma-board" id="commaBoard" role="group" data-i18n-aria="coma.boardAria" aria-label="Número para colocar la coma decimal"></div>
-            <div class="comma-tray" id="commaTray" aria-hidden="true"></div>
-          </div>
-        </div>
-
-        <div class="response-block"><p class="feedback" id="comaFeedback" aria-live="polite"></p></div>
-        <div class="help-block row explanation hidden" id="ayudaComa"></div>
-        <button type="button" class="btn" id="comaCheck" data-i18n="coma.check">Comprobar</button>
-        <button type="button" class="btn hidden" id="comaNext" data-i18n="core.next">Siguiente →</button>
-      </article>
-      <button type="button" class="btn btn-secondary" id="comaBack" data-i18n="btnBackToMenu">← Otras actividades</button>
     </section>
 
     </main>
-    <footer data-suite-footer data-suite-base="../../"></footer>
+    <footer data-suite-footer data-suite-base="../../" data-suite-contact="hello@apptonomia.uk"></footer>
   </div>
 
   <script src="../../assets/js/utils.js"></script>
   <script src="../../assets/js/i18n.js"></script>
-  <script src="../../assets/js/storage.js"></script>
-  <script src="../../assets/js/achievements-engine.js"></script>
-  <script src="../../assets/js/achievements.js"></script>
-  <script src="../../assets/js/stars-engine.js"></script>
-  <script src="../../assets/js/feedback.js"></script>
-  <script src="../../assets/js/tts.js"></script>
   <script src="../../assets/js/suite-chrome.js"></script>
   <script src="strings.es.js"></script>
   <script src="strings.en.js"></script>
   <script src="data.js"></script>
-  <script src="helpers.js"></script>
-  <script src="generators.js"></script>
-  <script src="intro.js"></script>
-  <script src="model.js"></script>
-  <script src="comma.js"></script>
-  <script src="../../assets/js/activity-glue.js"></script>
-  <script src="../../assets/js/classic-quiz.js"></script>
   <script src="app.js"></script>
   <script src="../../assets/js/sw-register.js"></script>
   <script src="../../assets/js/locale-picker-config.js"></script>

@@ -10,9 +10,8 @@
   var $ = App.utils.$;
 
   App.romanNumeralsFamous = function (host) {
-    var show = host.show;
+    var showStage = host.showStage;
     var resetAudioUI = host.resetAudioUI;
-    var reminderScreen = host.screens.reminder;
 
     /* ---------- Screen 2: famous Roman numerals ---------- */
     var famousExample = $('#famousExample');
@@ -212,9 +211,10 @@
       return steps.join(', ');
     }
 
+    /* No loop: ← stops at the first famous item and → at the last one. */
     function famousStep(delta) {
       var list = famousFor();
-      famousIdx = (famousIdx + delta + list.length) % list.length;
+      famousIdx = Math.max(0, Math.min(list.length - 1, famousIdx + delta));
       paintFamous();
     }
 
@@ -308,7 +308,7 @@
           speakWithButton(btnListenFamous, speakForFamous());
         });
       }
-      famousNextBtn.addEventListener('click', function () { show(reminderScreen); });
+      famousNextBtn.addEventListener('click', function () { showStage('reminder'); });
     }
 
     return {

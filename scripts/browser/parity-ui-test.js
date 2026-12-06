@@ -1,6 +1,6 @@
 'use strict';
 
-/* Browser test for tools/parity ("Pares e impares"). Drives the real page with
+/* Browser test for tools/parity-learn ("Conoce los pares e impares"). Drives the real page with
    Chromium through Playwright: walks the explanation (0 to 9, each with its
    parity word), the five real-life examples and the reminder, answers a full
    test round of ten questions, and checks the layout at phone and desktop widths.
@@ -15,7 +15,7 @@ const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const PAGE = '/tools/parity/index.html';
+const PAGE = '/tools/parity-learn/index.html';
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
@@ -23,7 +23,7 @@ const MIME_TYPES = {
   '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2',
 };
 const WIDTHS = [320, 375, 768, 1280];
-/* DATA.blocks in tools/parity/data.js: 4 dots + 3 numbers + 3 big = 10 questions. */
+/* DATA.blocks in tools/parity-learn/data.js: 4 dots + 3 numbers + 3 big = 10 questions. */
 const QUESTIONS = 10;
 /* Explanation slides 0 to 9 (SEQ_MAX), then one closing slide with no copy. */
 const SEQ_MAX = 9;
@@ -65,8 +65,7 @@ async function openActivity(browser, base, locale) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base + PAGE);
-  /* The activity opens on its menu: the first entry (0 to 9) starts the explanation. */
-  await page.locator('#activitiesMenu .btn-activity').first().click();
+  /* One activity, no menu: the page opens on its explanation. */
   await page.waitForSelector('#introNext', { state: 'visible' });
   return { context, page, errors };
 }
@@ -111,7 +110,7 @@ async function testRealLifeExamples(browser, base) {
     await page.locator('#introContinue').click();
     await page.waitForSelector('#realNext', { state: 'visible' });
     for (let i = 0; i < REAL_TITLES.es.length; i++) {
-      const screen = await page.textContent('#screenReal');
+      const screen = await page.textContent('#learnReal');
       assert.ok(screen.includes(REAL_TITLES.es[i]), `real-life card ${i + 1} names "${REAL_TITLES.es[i]}"`);
       const drawing = await page.locator('#realVisual').innerHTML();
       assert.ok(drawing.trim().length > 0, `real-life card ${i + 1} has a drawing`);
@@ -181,7 +180,6 @@ async function testFullRoundGivesAStarPerAnswer(browser, base) {
     await page.waitForSelector('#app-celebration:not(.hidden)');
     assert.equal(await page.textContent('#stars'), `${QUESTIONS} ⭐`, 'one star per right answer');
     await page.reload();
-    await page.locator('#activitiesMenu .btn-activity').first().click();
     await page.waitForSelector('#introNext', { state: 'visible' });
     assert.equal(await page.textContent('#stars'), `${QUESTIONS} ⭐`, 'the stars are still there after a reload');
     assert.deepEqual(errors, [], 'no page errors during a full round');

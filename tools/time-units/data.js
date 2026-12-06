@@ -5,6 +5,11 @@
    - DATA.units: las unidades de la explicación, del siglo al segundo,
      con las fracciones del año, del mes, del día y de la hora.
      `picto` es el dibujo de cada tarjeta; el texto está en strings.
+     `grid` (opcional) cambia el dibujo: 'months', 'parts', 'days', y
+     'calendar' (un calendario de `cells` casillas, en filas de `perRow`;
+     lo pinta app.js, con `color` para la franja de arriba).
+     `real: false` quita el ejemplo de la vida real de la unidad: sigue en
+     la explicación y en el test.
      `line` (opcional) es la línea continua con números que se dibuja
      debajo de la tarjeta:
        · { total, band }: una casilla por número, del 1 al total; las
@@ -22,28 +27,27 @@ var DATA = {
   units: [
     { id: 'century', picto: '💯', line: { total: 100, band: 100, marks: [0, 20, 40, 60, 80, 100] } },
     { id: 'decade', picto: '🔟', line: { total: 10, band: 10 } },
-    { id: 'lustro', picto: '🖐️', line: { total: 5, band: 5 } },
+    { id: 'lustro', picto: '🖐️', line: { total: 5, band: 5 }, real: false },
     { id: 'year', picto: '🗓️', line: { total: 12, band: 12 } },
     { id: 'yearMonths', picto: '📋', grid: 'months', line: { total: 12, band: 12 } },
     { id: 'semester', picto: '6️⃣', line: { total: 12, band: 6 } },
-    { id: 'semesterParts', picto: '🧩', grid: 'parts', count: 2, size: 6, line: { total: 12, band: 6 } },
+    { id: 'semesterParts', picto: '🧩', grid: 'parts', count: 2, size: 6, line: { total: 12, band: 6 }, real: false },
     { id: 'quadrimester', picto: '4️⃣', line: { total: 12, band: 4 } },
-    { id: 'quadrimesterParts', picto: '🧩', grid: 'parts', count: 3, size: 4, line: { total: 12, band: 4 } },
+    { id: 'quadrimesterParts', picto: '🧩', grid: 'parts', count: 3, size: 4, line: { total: 12, band: 4 }, real: false },
     { id: 'trimester', picto: '3️⃣', line: { total: 12, band: 3 } },
-    { id: 'trimesterParts', picto: '🧩', grid: 'parts', count: 4, size: 3, line: { total: 12, band: 3 } },
+    { id: 'trimesterParts', picto: '🧩', grid: 'parts', count: 4, size: 3, line: { total: 12, band: 3 }, real: false },
     { id: 'bimester', picto: '2️⃣', line: { total: 12, band: 2 } },
-    { id: 'bimesterParts', picto: '🧩', grid: 'parts', count: 6, size: 2, line: { total: 12, band: 2 } },
-    { id: 'solstice', picto: '🌞' },
-    { id: 'month', picto: '🌙' },
+    { id: 'bimesterParts', picto: '🧩', grid: 'parts', count: 6, size: 2, line: { total: 12, band: 2 }, real: false },
+    { id: 'month', grid: 'calendar', cells: 30, perRow: 6, color: '#d9534f', real: false },
     { id: 'monthDays', picto: '📆', grid: 'days' },
     { id: 'fortnight', picto: '🌓', line: { total: 15, band: 15 } },
-    { id: 'week', picto: '📆', line: { total: 7, band: 7 } },
+    { id: 'week', grid: 'calendar', cells: 7, perRow: 7, color: '#2e7d9a', line: { total: 7, band: 7 } },
     { id: 'day', picto: '☀️', line: { total: 24, band: 12, marks: [0, 6, 12, 18, 24] } },
     { id: 'hour', picto: '🕐', dial: { part: 1, of: 1 }, line: { total: 60, band: 15, marks: [0, 15, 30, 45, 60] } },
     { id: 'halfHour', picto: '🕧', dial: { part: 1, of: 2 }, line: { total: 30, band: 10, marks: [0, 10, 20, 30] } },
     { id: 'quarterHour', picto: '🕒', dial: { part: 1, of: 4 }, line: { total: 15, band: 5, marks: [0, 5, 10, 15] } },
     { id: 'minute', picto: '⏱️', line: { total: 60, band: 15, marks: [0, 15, 30, 45, 60] } },
-    { id: 'second', picto: '⚡' }
+    { id: 'second', picto: '⚡', real: false }
   ],
 
   /* Days in each month, January first. February has 28; in a leap year

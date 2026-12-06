@@ -22,8 +22,11 @@
     <main class="suite-body">
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
-    <!-- Pantalla 1: introducción con carrusel de símbolos -->
-    <section id="introScreen" class="stack screen-body">
+    <!-- Explanation (screenLearn), in three stages: the symbols carousel
+         (learnExplain), the famous numerals (learnReal) and the reminder
+         (learnReminder). Only one stage shows at a time (App.learnStages). -->
+    <section id="screenLearn" class="hidden stack screen-body">
+    <div id="learnExplain" class="stack">
       <div class="row center-row">
         <p class="instruction" data-i18n="instruction">Aprende los números romanos y úsalos para reconocer los siglos.</p>
       </div>
@@ -44,10 +47,10 @@
       <div class="row intro-buttons">
         <button type="button" class="btn btn-secondary" id="introNext" data-i18n="introNext">Siguiente →</button>
       </div>
-    </section>
+    </div>
 
-    <!-- Pantalla 2: números romanos famosos -->
-    <section id="famousScreen" class="hidden stack screen-body">
+    <!-- Real-life stage: the famous Roman numerals. -->
+    <div id="learnReal" class="hidden stack">
       <div class="card famosos-card stack" aria-labelledby="famousTitle">
         <h2 class="ref-title" id="famousTitle" data-i18n="introFamousTitle">Un número romano famoso</h2>
         <p class="ref-text" data-i18n="introFamousSubtitle">Fíjate en este ejemplo:</p>
@@ -63,10 +66,10 @@
       <div class="row intro-buttons">
         <button type="button" class="btn btn-secondary" id="famousNextBtn" data-i18n="famousNext">Siguiente →</button>
       </div>
-    </section>
+    </div>
 
-    <!-- Pantalla 3: recordatorio (valor de cada letra, con colores) -->
-    <section id="reminderScreen" class="hidden stack screen-body">
+    <!-- Reminder stage: the value of each letter, with colours. -->
+    <div id="learnReminder" class="hidden stack">
       <div class="card ref-card stack">
         <h2 class="ref-title" data-i18n="referenceTitle">Recuerda el valor de cada letra</h2>
         <p class="ref-text" data-i18n="referenceText">Cada letra vale siempre lo mismo.</p>
@@ -77,44 +80,44 @@
         <div class="symbols-row" id="symbolsRow"></div>
       </div>
 
-      <!-- Regla + ejemplos: resta y suma.
-           Dos ejemplos por regla (IV e IX para la resta, VI y XI
-           para la suma) para que la persona vea la regla con
-           las dos letras mayores disponibles (V y X), no solo
-           con una. Sin recargar la screen: los ejemplos
-           viven aquí, no en el carrusel, para que la regla y
-           los números que la cumplen se lean juntos. -->
+      <!-- Regla + ejemplos: suma y resta.
+           Dos grupos de pares que se comparan en fila: VI con IV
+           (la V con la I) y XI con IX (la X con la I). La suma
+           va siempre primero, a la izquierda. En móvil la rejilla
+           pasa a una columna (ver styles.css, .rule-grid). Los
+           ejemplos viven aquí, no en el carrusel, para que la regla
+           y los números que la cumplen se lean juntos. -->
       <div class="card stack rule-card">
-        <p class="rule-title" data-i18n="ruleSubtract">Si una letra menor va DELANTE de una mayor, resta:</p>
-        <div class="rule-example">
-          <span class="roman-join" id="exampleSubtractRoman"></span>
-          <span class="rule-equals" id="exampleSubtractEquals"> = {total}</span>
-        </div>
-        <div class="rule-example">
-          <span class="roman-join" id="exampleSubtractRoman2"></span>
-          <span class="rule-equals" id="exampleSubtractEquals2"> = {total}</span>
-        </div>
-        <p class="rule-title" data-i18n="ruleAdd">Si va DETRÁS, suma:</p>
-        <div class="rule-example">
-          <span class="roman-join" id="exampleAddRoman"></span>
-          <span class="rule-equals" id="exampleAddEquals"> = {total}</span>
-        </div>
-        <div class="rule-example">
-          <span class="roman-join" id="exampleAddRoman2"></span>
-          <span class="rule-equals" id="exampleAddEquals2"> = {total}</span>
+        <div class="rule-grid">
+          <p class="rule-title rule-title-add" data-i18n="ruleAdd">Si va DETRÁS, suma:</p>
+          <p class="rule-title rule-title-subtract" data-i18n="ruleSubtract">Si una letra menor va DELANTE de una mayor, resta:</p>
+          <div class="rule-example">
+            <span class="roman-join" id="exampleAddRoman"></span>
+            <span class="rule-equals" id="exampleAddEquals"> = {total}</span>
+          </div>
+          <div class="rule-example">
+            <span class="roman-join" id="exampleSubtractRoman"></span>
+            <span class="rule-equals" id="exampleSubtractEquals"> = {total}</span>
+          </div>
+          <div class="rule-example">
+            <span class="roman-join" id="exampleAddRoman2"></span>
+            <span class="rule-equals" id="exampleAddEquals2"> = {total}</span>
+          </div>
+          <div class="rule-example">
+            <span class="roman-join" id="exampleSubtractRoman2"></span>
+            <span class="rule-equals" id="exampleSubtractEquals2"> = {total}</span>
+          </div>
         </div>
       </div>
 
       <div class="row reminder-buttons">
         <button type="button" class="btn" id="referenceNext" data-i18n="referenceNext">Empezar a practicar →</button>
       </div>
+    </div>
     </section>
 
-    <!-- Pantalla 4: niveles -->
-    
-
-    <!-- Pantalla de juego -->
-    <section id="quizScreen" class="hidden stack screen-body">
+    <!-- Test (screenTest): the rounds. -->
+    <section id="screenTest" class="hidden stack screen-body">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="backLevelsBtn" data-i18n="backToLevels">← Volver a niveles</button>
       </div>
@@ -168,6 +171,7 @@
   <script src="screens-reminder.js"></script>
   <script src="screens.js"></script>
   <script src="../../assets/js/activity-glue.js"></script>
+  <script src="../../assets/js/learn-stages.js"></script>
   <script src="decomposition.js"></script>
   <script src="app.js"></script>
   <script src="../../assets/js/sw-register.js"></script>

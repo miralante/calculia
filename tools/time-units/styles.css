@@ -147,6 +147,14 @@
 .dial-arrow { fill: none; stroke: var(--color-fondo); stroke-width: 4; stroke-linecap: round; }
 .dial-arrowhead { fill: var(--color-fondo); }
 
+/* The calendar of a month or of a week, drawn by app.js (calendarHtml). */
+.calendar-figure {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+}
+
 /* The continuous line with its numbers, drawn under the picture of a card.
    Shaded boxes (.time-band-b) mark every second band: months 1-6 of a
    semester, or the 0-12 half of the day. */

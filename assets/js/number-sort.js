@@ -455,7 +455,7 @@
       /* The practice is the game of the numbers drawn at random (number-sort-game.js),
          not a test of fixed options: the person puts the numbers of the round in order. */
       extraMarkup: App.numberSortGame.MARKUP,
-      extraScreens: ['#screenOrder'],
+      extraScreens: ['#screenGame'],
       ownTest: App.numberSortGame.start,
       buildRound: function (def, level) { return config.buildRound(level); },
       makeQuestion: function (question) { return question; },

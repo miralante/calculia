@@ -15,10 +15,13 @@
 
 
 
+/* The title of a slide takes its size from the shared flow
+   (assets/css/components.css): it leads the slide and is bigger than its
+   text. The min-height that reserved empty lines is gone: it left a hole of
+   empty paper under a one-line caption. */
 .act-title {
   margin: 0;
   color: var(--mod-razonamiento);
-  font-size: 1.35rem;
   font-weight: 800;
   text-align: center;
 }
@@ -29,7 +32,6 @@
 }
 
 .gallery-caption {
-  min-height: 3em;
   max-width: 560px;
   margin: 0;
   color: var(--mod-razonamiento);

@@ -10,8 +10,7 @@
   var $ = App.utils.$;
 
   var screenLearn = $('#screenLearn');
-  var screenReal = $('#screenReal');
-  var screenGame = $('#screenGame');
+  var screenTest = $('#screenTest');
   var promptEl = $('#prompt');
   var visualEl = $('#visual');
   var legendEl = $('#legend');
@@ -76,7 +75,13 @@
      Screens and flow
      ============================================================ */
 
-  var show = App.screenSwitch([screenLearn, screenReal, screenGame]);
+  var show = App.screenSwitch([screenLearn, screenTest]);
+
+  /* The learning section, at one of its stages: the explanation, or the real-life examples. */
+  function showStage(stage) {
+    show(screenLearn);
+    App.learnStages.pick(stage);
+  }
 
   /* Small pictures of everyday places where the rise and run matter. The
      rails and rungs make the ladder recognizable; the house and paired
@@ -188,12 +193,12 @@
     $('#btnStartLesson').textContent = App.i18n.t('btnStartLesson');
     $('#btnRealExamples').textContent = App.i18n.t('btnRealExamples');
     $('#btnStartLesson').classList.toggle('hidden', returnTo !== 'menu');
-    show(screenLearn);
+    showStage('explain');
   }
 
   function showRealExamples() {
     paintRealExample();
-    show(screenReal);
+    showStage('real');
   }
 
   /* One test contains all the activity's question types. */
@@ -214,7 +219,7 @@
     round.roundCorrect = 0;
     App.utils.drawRoundReset();
     reinforcement.begin();
-    show(screenGame);
+    show(screenTest);
     render();
   }
 
@@ -311,17 +316,18 @@
 
   $('#btnStartLesson').addEventListener('click', function () { startRound(levelFromProgress()); });
   $('#btnRealExamples').addEventListener('click', showRealExamples);
+  /* No loop: ← stops at the first example and → at the last one. */
   $('#realPrev').addEventListener('click', function () {
-    realIndex = (realIndex + 2) % 3;
+    realIndex = Math.max(0, realIndex - 1);
     paintRealExample();
   });
   $('#realNext').addEventListener('click', function () {
-    realIndex = (realIndex + 1) % 3;
+    realIndex = Math.min(2, realIndex + 1);
     paintRealExample();
   });
   $('#realContinue').addEventListener('click', function () {
     if (lessonReturnTo === 'menu') startRound(levelFromProgress());
-    else show(screenGame);
+    else show(screenTest);
   });
   $('#btnReference').addEventListener('click', function () { showLesson('game'); });
   $('#btnNext').addEventListener('click', next);

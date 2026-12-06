@@ -10,10 +10,11 @@
   var $ = App.utils.$;
 
   var screenMenu = $('#screenMenu');
-  var screenGame = $('#screenGame');
+  var screenTest = $('#screenTest');
   /* Explanation and real-life screens of the placevalue sub-activity (assets/js/expo-screens.js). */
-  var screenExpo = $('#expoScreen');
-  var screenReal = $('#realScreen');
+  var screenLearn = $('#screenLearn');
+  var screenExpo = $('#learnExplain');
+  var screenReal = $('#learnReal');
   var promptEl = $('#prompt');
   var visualEl = $('#visual');
   var legendEl = $('#legend');
@@ -97,7 +98,7 @@
     generate: function (level, index) { return GENERATORS[level.tipo](level, index); },
     answer: answer,
     paintStars: function () { paintStars(); },
-    showGame: function () { show(screenGame); }
+    showGame: function () { show(screenTest); }
   });
   var startRound = painter.startRound, paintQuestion = painter.paintQuestion, render = painter.render;
 
@@ -474,16 +475,21 @@
      ============================================================ */
 
   function show(screen) {
-    [screenMenu, screenGame, screenExpo, screenReal].forEach(function (p) {
+    [screenMenu, screenTest, screenLearn].forEach(function (p) {
       p.classList.toggle('hidden', p !== screen);
     });
+  }
+
+  /* One stage of the explanation: 'explain' (the slides) or 'real' (the real-life examples). */
+  function showStage(stage) {
+    show(screenLearn);
+    App.learnStages.pick(stage);
   }
 
   /* The header's «← Volver» goes to this activity's menu (its sub-activities) from any screen
      inside a sub-activity; from the menu it returns false and the link goes to the hub. */
   App.backStep = function () {
-    if (!screenGame.classList.contains('hidden') || !screenExpo.classList.contains('hidden') ||
-        !screenReal.classList.contains('hidden')) {
+    if (!screenTest.classList.contains('hidden') || !screenLearn.classList.contains('hidden')) {
       show(screenMenu);
       return true;
     }
@@ -494,6 +500,7 @@
      hasExpoReal in data.js (assets/js/expo-screens.js). */
   var expositions = App.expoScreens({
     show: show,
+    showStage: showStage,
     current: function () { return activity; },
     startCurrentRound: function () { startRound(levelFromProgress()); },
     screens: { menu: screenMenu, expo: screenExpo, real: screenReal }

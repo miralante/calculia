@@ -1,0 +1,9 @@
+/* ============================================================
+   Calculia — Las gráficas: the page starts its activity.
+   The engine is assets/js/algebra-activity.js; data.js names which activity this is.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  App.algebraActivity.start(ALGEBRA_ACTIVITY.id);
+})();

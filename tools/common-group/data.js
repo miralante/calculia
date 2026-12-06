@@ -7,7 +7,7 @@
    ============================================================ */
 var DATA = {
   activities: [
-    { slug: 'multiples', demo: true, picto: '🔢', name: 'group.multiples.name', detail: 'group.multiples.detail' },
+    { slug: 'multiples', demo: true, picto: '🧮', name: 'group.multiples.name', detail: 'group.multiples.detail' },
     { slug: 'divisors', demo: true, picto: '➗', name: 'group.divisors.name', detail: 'group.divisors.detail' },
     { slug: 'divisibility-test', demo: true, picto: '✅', name: 'group.divisibility.name', detail: 'group.divisibility.detail' },
     { slug: 'prime-composite', demo: true, picto: '🔎', name: 'group.primes.name', detail: 'group.primes.detail' },

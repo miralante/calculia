@@ -140,6 +140,39 @@
      (an activity with a menu may share one set of slides), or the activity's own. */
   function source(ctx) { return (ctx.current && ctx.current.intro) ? ctx.current : ctx.config; }
 
+  /* The name of the activity you are in, with its pictogram: the line above
+     the slides, so the screen says WHICH activity of the menu it is (the
+     header only says the tool). It is left out when the activity IS the
+     tool: the header already shows that name, and the screen must not
+     repeat the title and its picture. */
+  function activityLabel(ctx) {
+    var def = ctx.current;
+    if (!def || typeof def.name !== 'function') return null;
+    var name = def.name();
+    var picto = (def.picto || '').trim();
+    /* Some tools write the pictogram inside the name of the activity. Then the
+       line takes the name as it is: the pictogram would appear twice. */
+    var label = name;
+    if (picto && label.indexOf(picto) !== 0) label = picto + ' ' + label;
+    var header = document.querySelector('h1');
+    var head = header ? (header.textContent || '').trim() : '';
+    if (head && (head === label || head === name)) return null;
+    return label;
+  }
+
+  /* Paints that line (or hides it, when there is no activity to name). */
+  function paintActivityTitle(ctx, selector) {
+    var title = $(selector);
+    if (!title) return;
+    var label = activityLabel(ctx);
+    if (label) {
+      title.textContent = label;
+      title.classList.remove('hidden');
+    } else {
+      title.classList.add('hidden');
+    }
+  }
+
   /* The level of an activity rises with the rounds completed in it. A menu entry with no levels
      has none (null). */
   function levelOf(ctx, def) {
@@ -151,10 +184,17 @@
 
   /* ---- Markup of the stages --------------------------------------------
      The ids and the classes are the contract with the CSS and with the modes. */
+  /* The learning section (screenLearn) has three stages: the explanation, the real-life examples and
+     the reminder. One of them shows at a time (ctx.showStage), so the page has one section for all of
+     them and the sub-stages are its own blocks, with the ids below. */
+  var LEARN_OPEN = '<section id="screenLearn" class="hidden stack screen-body">';
+  var LEARN_CLOSE = '</section>';
+  var STAGE_IDS = { explain: '#learnExplain', real: '#learnReal', reminder: '#learnReminder' };
+
   var STAGES = [
     /* 1. Explanation: a line of text, an optional card, then slides with a
        drawing, one idea each. */
-    '<section id="screenIntro" class="stack screen-body">',
+    '<div id="learnExplain" class="stack">',
     '  <div class="row center-row" id="introHeadingRow"><p class="instruction" id="introHeading"></p></div>',
     '  <h2 class="activity-title hidden" id="introActivityTitle"></h2>',
     '  <div class="card ref-card stack act-intro-card" id="introCard"><h2 class="ref-title" id="introCardTitle"></h2><p class="ref-text" id="introCardText"></p><div class="intro-card-html" id="introCardHtml"></div></div>',
@@ -171,12 +211,13 @@
     '  <button type="button" class="btn btn-secondary hidden" id="introRestart" data-i18n="ui.startOver">Empezar otra vez</button>',
     '  <button type="button" class="btn btn-secondary" id="introContinue" data-i18n="ui.seeReal">Ver ejemplos reales →</button>',
     '  <button type="button" class="btn btn-secondary hidden" id="introBack" data-i18n="ui.menuBack">← Volver al menú</button>',
-    '</section>',
+    '</div>',
     /* 2. Real life: one everyday example at a time. */
-    '<section id="screenReal" class="hidden stack screen-body">',
+    '<div id="learnReal" class="hidden stack">',
     '  <div class="row center-row">',
     '    <p class="instruction" data-i18n="ui.realLabel">Ejemplos de la vida real</p>',
     '  </div>',
+    '  <h2 class="activity-title hidden" id="realActivityTitle"></h2>',
     '  <div class="progress-bar" id="realProgress" data-suite-progress role="progressbar" aria-valuemin="0"><div class="progress-fill" id="realProgressFill"></div></div>',
     '  <article class="card centered stack act-card--real">',
     '    <h2 class="act-title hidden" id="realTitle"></h2>',
@@ -189,19 +230,19 @@
     '  </article>',
     '  <button type="button" class="btn btn-secondary hidden" id="realRestart" data-i18n="ui.startOver">Empezar otra vez</button>',
     '  <button type="button" class="btn" id="realContinue" data-i18n="ui.startTest">Empezar a practicar →</button>',
-    '</section>'
+    '</div>'
   ].join('\n');
 
   /* The reminder (optional: config.reminder): the rule, read once more between the real-life examples
      and the test. Its title, body and button text come from the activity. */
   var REMINDER = [
-    '<section id="screenReminder" class="hidden stack screen-body">',
+    '<div id="learnReminder" class="hidden stack">',
     '  <div class="card ref-card stack">',
     '    <h2 class="ref-title" id="reminderTitle"></h2>',
     '    <div class="reminder-body" id="reminderBody"></div>',
     '  </div>',
     '  <button type="button" class="btn" id="reminderNext"></button>',
-    '</section>'
+    '</div>'
   ].join('\n');
 
   function removeNode(selector) {
@@ -252,6 +293,8 @@
     var copy = introCopy(ctx, i);
     paintText('#introTitle', copy ? copy.title : null);
     paintText('#introText', copy ? copy.text : null);
+    /* The line that names the activity you are in, above the slide. */
+    paintActivityTitle(ctx, '#introActivityTitle');
     /* The line above the slides: the activity's own, when it has one (a
        sub-activity of the menu can have its own heading, like its own
        slides). Without it, the line of the tool stays. */
@@ -276,7 +319,7 @@
       frame.classList.toggle('hidden', !frameHtml);
     }
     var kind = frameHtml ? 'game' : (src.intro[i].kind === 'animated' ? 'animated' : 'static');
-    $('#screenIntro').setAttribute('data-slide-kind', kind);
+    $('#learnExplain').setAttribute('data-slide-kind', kind);
     /* On the last slide the arrows leave: «Empezar otra vez» takes their place (back to the first slide). */
     var lastIntro = i === src.intro.length - 1;
     $('#introPrev').parentNode.classList.toggle('hidden', lastIntro);
@@ -295,6 +338,9 @@
     /* The title (optional: config.realTitle) goes above the picture; the text under it. */
     paintText('#realTitle', config.realTitle ? config.realTitle(i, src) : null);
     paintText('#realText', realCopy(ctx, i));
+    /* The line that names the activity you are in, above the example: the
+       examples of «Sumar» must say so, like the slides do. */
+    paintActivityTitle(ctx, '#realActivityTitle');
     if (ctx.slideBars) paintBar(ctx, '#realProgress', '#realProgressFill', i, src.real.length);
     /* The button under the examples: the activity can name its own text (the
        theory of a menu has no test to start, so it says what it does). */
@@ -333,6 +379,7 @@
     menuHtml: MENU_HTML,
     hasMenu: hasMenu,
     levelOf: levelOf,
+    paintActivityTitle: paintActivityTitle,
 
     setup: function (config) {
       var mode = modes[config.test === 'sheet' || config.test === 'gallery' ? config.test : 'options'];
@@ -358,7 +405,7 @@
            so its level and its rounds are counted. */
         current: (config.activities && config.activities.length === 1) ? config.activities[0] : null,
         slideBars: config.slideProgress !== false,
-        screens: mode.screens(config).concat(config.reminder ? ['#screenReminder'] : []).concat(config.extraScreens || []),
+        screens: mode.screens(config).concat(config.extraScreens || []),
         save: function () { App.storage.set(TOOL_ID, progress); },
         paintStars: function () { App.chrome.paintStars(progress.stars, $('#stars')); },
         show: function (screen) {
@@ -366,7 +413,17 @@
           ctx.screens.forEach(function (id) { $(id).classList.toggle('hidden', id !== screen); });
           /* The intro frame belongs to the explanation: it leaves with it (paintIntro shows it again). */
           var introGameEl = $('#introGame');
-          if (introGameEl && screen !== '#screenIntro') introGameEl.classList.add('hidden');
+          if (introGameEl && screen !== '#screenLearn') introGameEl.classList.add('hidden');
+        },
+        /* Shows the learning section at one of its stages: 'explain', 'real' or 'reminder'. */
+        showStage: function (stage) {
+          ctx.show('#screenLearn');
+          Object.keys(STAGE_IDS).forEach(function (name) {
+            var el = document.querySelector(STAGE_IDS[name]);
+            if (el) el.classList.toggle('hidden', name !== stage);
+          });
+          var introGameEl = $('#introGame');
+          if (introGameEl && stage !== 'explain') introGameEl.classList.add('hidden');
         },
         paintIntro: function () { paintIntro(ctx); },
         paintReal: function () { paintReal(ctx); },
@@ -375,7 +432,7 @@
         goReal: function () {
           ctx.state.real = 0;
           paintReal(ctx);
-          ctx.show('#screenReal');
+          ctx.showStage('real');
         },
         /* After the real-life examples: the reminder when the activity has one, else the test. */
         goReminder: function () {
@@ -383,7 +440,7 @@
           $('#reminderTitle').textContent = r.title();
           $('#reminderBody').innerHTML = r.html();
           $('#reminderNext').textContent = r.next();
-          ctx.show('#screenReminder');
+          ctx.showStage('reminder');
         },
         afterReal: function () {
           if (config.reminder) ctx.goReminder(); else ctx.mode.startTest(ctx);
@@ -396,16 +453,16 @@
 
   function init(ctx) {
     var config = ctx.config;
-    $('#activity').innerHTML = STAGES + '\n' + (config.reminder ? REMINDER + '\n' : '') + ctx.mode.markup(ctx) +
-      (config.extraMarkup ? '\n' + config.extraMarkup : '');
+    $('#activity').innerHTML = LEARN_OPEN + '\n' + STAGES + '\n' + (config.reminder ? REMINDER + '\n' : '') + LEARN_CLOSE + '\n' +
+      ctx.mode.markup(ctx) + (config.extraMarkup ? '\n' + config.extraMarkup : '');
     /* One column, top to bottom (design.md §3.5): the explanation, its game under the card when the slide has one
        (gameHtml, placed above the explanation's buttons), then the activity's own practice (pairedPractice) or test (pairedTest). Each game shows alone
        once it starts; the explanation never sits beside it. See .flow-stack in components.css. */
-    if ((config.pairedTest || config.pairedPractice || config.gameHtml) && $('#screenIntro')) {
+    if ((config.pairedTest || config.pairedPractice || config.gameHtml) && $('#screenLearn')) {
       var stack = document.createElement('div');
       stack.className = 'flow-stack';
-      $('#activity').insertBefore(stack, $('#screenIntro'));
-      stack.appendChild($('#screenIntro'));
+      $('#activity').insertBefore(stack, $('#screenLearn'));
+      stack.appendChild($('#screenLearn'));
       if (config.gameHtml) {
         var introGame = document.createElement('div');
         introGame.id = 'introGame';
@@ -414,8 +471,8 @@
            «Empezar a practicar») close the screen, under the game, as in the rest of the activities. */
         $('#introRestart').parentNode.insertBefore(introGame, $('#introRestart'));
       }
-      if (config.pairedPractice && $('#screenPractice')) stack.appendChild($('#screenPractice'));
-      if (config.pairedTest && $('#screenGame')) stack.appendChild($('#screenGame'));
+      if (config.pairedPractice && $('#screenGame')) stack.appendChild($('#screenGame'));
+      if (config.pairedTest && $('#screenTest')) stack.appendChild($('#screenTest'));
     }
     if (config.introHeading) $('#introHeading').textContent = config.introHeading();
     else removeNode('#introHeadingRow');
@@ -442,14 +499,13 @@
     }
     ctx.paintStars();
 
-    /* Slides wrap around: the last one leads back to the first, and the first back to the last. */
+    /* Slides stop at the limits: ← stops at the first slide and → at the last one (no loop). */
     $('#introPrev').addEventListener('click', function () {
-      var n = source(ctx).intro.length;
-      ctx.state.intro = (ctx.state.intro + n - 1) % n;
+      ctx.state.intro = Math.max(0, ctx.state.intro - 1);
       paintIntro(ctx);
     });
     $('#introNext').addEventListener('click', function () {
-      ctx.state.intro = (ctx.state.intro + 1) % source(ctx).intro.length;
+      ctx.state.intro = Math.min(source(ctx).intro.length - 1, ctx.state.intro + 1);
       paintIntro(ctx);
     });
     $('#introRestart').addEventListener('click', function () {
@@ -470,12 +526,11 @@
       ctx.goReal();
     });
     $('#realPrev').addEventListener('click', function () {
-      var n = source(ctx).real.length;
-      ctx.state.real = (ctx.state.real + n - 1) % n;
+      ctx.state.real = Math.max(0, ctx.state.real - 1);
       paintReal(ctx);
     });
     $('#realNext').addEventListener('click', function () {
-      ctx.state.real = (ctx.state.real + 1) % source(ctx).real.length;
+      ctx.state.real = Math.min(source(ctx).real.length - 1, ctx.state.real + 1);
       paintReal(ctx);
     });
 
@@ -486,7 +541,7 @@
       ctx.mode.start(ctx);
     } else {
       paintIntro(ctx);
-      ctx.show('#screenIntro');
+      ctx.showStage('explain');
     }
 
     /* The header's «← Volver» goes to the activity's menu from any screen inside it (the

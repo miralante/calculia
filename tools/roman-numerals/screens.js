@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  /* host: { show(screen), resetAudioUI(), screens: { famous, reminder } }
+  /* host: { showStage(stage), resetAudioUI() }, stage 'explain' | 'real' | 'reminder'
      Returns { paint(), bind(), speakWithButton(btn, text), coloredChunkValue(chunk) }.
      The three screens live in screens-carousel.js, screens-famous.js and
      screens-reminder.js; this file only puts them together. */

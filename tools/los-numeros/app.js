@@ -22,7 +22,7 @@
   var $ = App.utils.$;
 
   /* ---- Pantallas ---- */
-  var screenGallery = $('#screenGallery');
+  var screenLearn = $('#screenLearn');
 
   /* ---- Elementos de la galería ---- */
   var slideTitle = $('#slideTitle');
@@ -317,9 +317,9 @@
     slideFinish.classList.toggle('hidden', !last);
   }
 
-  /* The arrows wrap around, like the other carousels (the last slide has none). */
+  /* No loop: ← stops at the first slide, and → at the last one (which has no arrows). */
   function goSlide(delta) {
-    slideIndex = (slideIndex + delta + TOTAL) % TOTAL;
+    slideIndex = Math.max(0, Math.min(TOTAL - 1, slideIndex + delta));
     renderSlide();
   }
 
@@ -341,7 +341,7 @@
   function restart() {
     slideIndex = 0;
     renderSlide();
-    screenGallery.classList.remove('hidden');
+    screenLearn.classList.remove('hidden');
   }
 
   /* ---- Eventos ---- */

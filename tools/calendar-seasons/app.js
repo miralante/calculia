@@ -1,0 +1,9 @@
+/* ============================================================
+   Calculia — Las estaciones: the page starts its activity.
+   The engine is assets/js/calendar-activity.js; data.js names which activity this is.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  App.calendarActivity.start(CALENDAR_ACTIVITY.id);
+})();

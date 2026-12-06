@@ -49,7 +49,7 @@
      both numbers divide it exactly. The first answer for each starting number
      gives one star. «Otro número de partida» draws a new starting number. */
   var PRACTICE_HTML = [
-    '<section id="screenPractice" class="hidden stack">',
+    '<section id="screenGame" class="hidden stack">',
     '  <p class="instruction" data-i18n="practice.pick">Ahora elige tú un número del 1 al 9. Es el divisor.</p>',
     '  <div class="card centered stack div-game">',
     '    <p data-i18n="practice.start">Yo elijo este número</p>',
@@ -133,7 +133,7 @@
       $('#practiceOther').addEventListener('click', newRound);
     }
     newRound();
-    ctx.show('#screenPractice');
+    ctx.show('#screenGame');
   }
 
   App.activityFlow.setup({
@@ -143,7 +143,7 @@
     skipReal: true,
     visualHtml: visualHtml,
     extraMarkup: PRACTICE_HTML,
-    extraScreens: ['#screenPractice'],
+    extraScreens: ['#screenGame'],
     pairedPractice: true,
     practiceFromStart: true,
     ownTest: startPractice

@@ -4,18 +4,19 @@
    Data in data.js (DATA.symbols, DATA.numbers, DATA.monarchs,
    DATA.famousRomans, DATA.levels, DATA.decompose).
 
-   Flow across 4 screens (rule 13, gradual progression):
-   1) introScreen — standalone presentation: what Roman numerals
+   Flow (rule 13, gradual progression), in two sections:
+   screenLearn is the explanation, with three stages (see learn-stages.js):
+   1) learnExplain — standalone presentation: what Roman numerals
       are and a carousel to explore the 5 basic symbols/combinations
       (I, V, X, IV, VI) by tapping.
-   2) famousScreen — real-world famous Roman numerals (century,
+   2) learnReal — real-world famous Roman numerals (century,
       king/queen, clock), always within I/V/X, for meaningful
       learning before moving on to the reminder.
-   3) reminderScreen — the reminder: I/V/X table with colours and
+   3) learnReminder — the reminder: I/V/X table with colours and
       the subtract/add rule with two examples (IV, VI).
-   4) quizScreen — the rounds themselves; the level is derived from
-      the stored progress (levelFromProgress), not chosen on a
-      separate levels screen.
+   screenTest is the rounds themselves; the level is derived from
+   the stored progress (levelFromProgress), not chosen on a
+   separate levels screen.
 
    Quiz engine with 3 options where the correct answer is always
    evident: the two distractors are the components of the Roman
@@ -79,11 +80,9 @@
   var $ = App.utils.$;
 
   /* ---------- Screens ---------- */
-  var introScreen = $('#introScreen');
-  var famousScreen = $('#famousScreen');
-  var reminderScreen = $('#reminderScreen');
-  var quizScreen = $('#quizScreen');
-  var SCREENS = [introScreen, famousScreen, reminderScreen, quizScreen];
+  var screenLearn = $('#screenLearn');
+  var screenTest = $('#screenTest');
+  var SCREENS = [screenLearn, screenTest];
 
   var starsEl = $('#stars');
   var dificultadEl = $('#difficulty');
@@ -117,6 +116,12 @@
   function show(screen) {
     resetAudioUI();
     SCREENS.forEach(function (s) { s.classList.toggle('hidden', s !== screen); });
+  }
+
+  /* One of the explanation stages: 'explain', 'real' or 'reminder'. */
+  function showStage(stage) {
+    show(screenLearn);
+    App.learnStages.pick(stage);
   }
 
   /* ---------- Screen 4: levels ---------- */
@@ -193,7 +198,7 @@
     items = itemsForLevel(level);
     idx = 0;
     correctCount = 0;
-    show(quizScreen);
+    show(screenTest);
     render();
   }
 
@@ -490,9 +495,8 @@
      screens.js. They get show() and the two screens they move to, and give
      back the paint, bind and speech helpers. */
   var screens = App.romanNumeralsScreens({
-    show: show,
-    resetAudioUI: resetAudioUI,
-    screens: { famous: famousScreen, reminder: reminderScreen }
+    showStage: showStage,
+    resetAudioUI: resetAudioUI
   });
   screens.bind();
   var speakWithButton = screens.speakWithButton;
@@ -516,7 +520,7 @@
     App.i18n.apply();
     paintStars();
     screens.paint();
-    show(introScreen);
+    showStage('explain');
   }
 
   document.addEventListener('DOMContentLoaded', init);

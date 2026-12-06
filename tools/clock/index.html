@@ -22,16 +22,7 @@
     <main class="suite-body">
     <span class="stars" data-suite-stars id="stars">0 ⭐</span>
 
-    <!-- Start screen: instruction -->
-    <section id="screenStart" class="stack centered screen-body">
-      <div class="row center-row">
-        <p class="instruction" id="instruction" data-i18n="instruction">Mira el reloj. Elige la hora correcta.</p>
-      </div>
-      <h2 data-i18n="modesTitle">Elige una actividad</h2>
-      <div class="stack" id="modes"></div>
-    </section>
-
-    <!-- Reference screen: how the two hands are read. Shown before the
+    <!-- Explanation: how the two hands are read. Shown before the
          first round and reachable from the game, so the rule stays
          consultable instead of having to be remembered. -->
     <section id="screenLearn" class="hidden stack screen-body">
@@ -64,8 +55,17 @@
       <button type="button" class="btn" id="learnStart" data-i18n="learnStart">Empezar a practicar →</button>
     </section>
 
-    <!-- Game screen -->
-    <section id="screenGame" class="hidden stack screen-body">
+    <!-- Test: the mechanic picker first (testStart), then the round (testRound). -->
+    <section id="screenTest" class="stack screen-body">
+      <div id="testStart" class="stack centered">
+        <div class="row center-row">
+          <p class="instruction" id="instruction" data-i18n="instruction">Mira el reloj. Elige la hora correcta.</p>
+        </div>
+        <h2 data-i18n="modesTitle">Elige una actividad</h2>
+        <div class="stack" id="modes"></div>
+      </div>
+
+      <div id="testRound" class="hidden stack">
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressFill"></div>
         <span class="progress-text" id="progressText">0 / 8</span>
@@ -83,6 +83,7 @@
         </div>
       </div>
       <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next">Siguiente →</button>
+      </div>
     </section>
 
     <!-- End screen -->

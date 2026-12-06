@@ -389,7 +389,7 @@ button.locked {
 .hidden { display: none !important; }
 
 /* Slides, one column (design.md §3.5). Every screen is full width and stacks top to bottom at every
-   width: the explanation (#screenIntro), then the activity's own practice or test. A dynamic slide's
+   width: the explanation (#learnExplain, in #screenLearn), then the activity's own practice (#screenGame) or test (#screenTest). A dynamic slide's
    game (.intro-game) sits inside the explanation, under its card and above its buttons. Only one of
    them shows at a time; a game leaves the explanation. */
 .flow-stack { display: flex; flex-direction: column; gap: var(--espacio-grande); }
@@ -1123,9 +1123,24 @@ main.is-celebrating > :not(.celebration) {
 
 /* ---- Three-stage flow: the text and the drawing of a stage (assets/js/activity-flow.js) ----
    Moved from activity-flow.css. Only the flow uses these classes (no other tool's markup has them). */
-.ops-visual { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--espacio); min-height: 120px; }
+/* The stage of the drawing of a slide. Its floor is short (72px): a small
+   drawing (a formula, a number) must not leave a hole of empty paper between
+   the title and the text. The drawings that need more room carry their own
+   min-height (the games of the tools). */
+.ops-visual { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--espacio); min-height: 72px; }
 .activity-title { margin: 0; text-align: center; color: var(--mod-razonamiento); }
 .act-title, .concept-count, .act-text, .real-text { text-align: center; margin: 0; }
+/* The title of a slide LEADS its own slide: it is bigger than the text it
+   introduces. It used to inherit the h2 of the base sheet (0.85 of
+   --texto-grande, 23.8px), so it came out SMALLER than the text of its own
+   slide (28px). The size is the one of the shared carousel's name
+   (suite:carousel), so both kinds of slide read alike. */
+.act-title {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--mod-razonamiento);
+}
 .act-text, .real-text { font-size: var(--texto-grande); line-height: 1.45; }
 .concept-count { color: var(--color-texto-suave); }
 .real-text { font-size: var(--texto-grande); }

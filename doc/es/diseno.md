@@ -320,15 +320,23 @@ Reglas:
 4. **`body` no es una tarjeta.** Agrupa las tarjetas de la pantalla; cada
    tarjeta sigue siendo la suya (`card ref-card`, `card act-card--task`, `card act-card--order`).
 
+**Tipos de sección de una página de actividad.** Cada sección de una página de
+actividad es una de tres: `screenGame` (la práctica propia de la actividad),
+`screenTest` (la ronda de preguntas, con sus comprobaciones) y `screenLearn` (la
+explicación). La explicación tiene tres etapas dentro de su sección, cada una en
+su bloque: `learnExplain`, los ejemplos de la vida real en `learnReal` y el
+recordatorio en `learnReminder`. Solo se ve una etapa cada vez.
+
 **Tipos de cuerpo: carrusel.** Las pantallas que enseñan una idea cada vez usan
 el carrusel: la tarjeta de §3.3, con ← y → debajo y, si hace falta, un botón de
 paso. Son de este tipo:
 
-- **Explicación** (`screenIntro`, `screenLearn`): las diapositivas de la
+- **Explicación** (`screenLearn`, etapa `learnExplain`): las diapositivas de la
   actividad, con su botón de paso al final.
-- **Vida real** (`screenReal`): un ejemplo cada vez, con flechas.
-- **Recordatorio** (`screenReminder`): la regla una vez más. Es un carrusel de
-  una sola diapositiva, con un botón.
+- **Vida real** (`screenLearn`, etapa `learnReal`): un ejemplo cada vez, con
+  flechas.
+- **Recordatorio** (`screenLearn`, etapa `learnReminder`): la regla una vez más.
+  Es un carrusel de una sola diapositiva, con un botón.
 
 El cuerpo es el mismo en las tres: solo cambia el contenido de cada diapositiva.
 Usa la definición de §3.3 y no tiene una propia.
@@ -371,9 +379,15 @@ Estas son las que se comprueban. La fuente normativa es
 13. **Cada diapositiva es estática o dinámica, y se dice cuál.** Una dinámica
     es una animación (`kind: 'animated'`) o un juego (`gameHtml`). Todas
     ocupan todo el ancho y se apilan, nunca van en pantalla partida, según §3.5.
-14. **Cada test tiene diez preguntas.** El test de una actividad (su `perRound`)
-    es siempre de 10 preguntas. Las prácticas y los juegos no son tests y
-    mantienen su propio tamaño.
+14. **Cada test tiene diez preguntas, de una batería o generadas.** El test de
+    una actividad (su `perRound`) es siempre de 10 preguntas. Las preguntas salen
+    de una **batería** (un conjunto fijo de tipos, del que cada ronda saca N sin
+    repetir) o se **generan con un algoritmo** que elige los valores al azar en
+    cada pregunta. En los dos casos el motor de test baraja el orden de las
+    preguntas de la ronda y las opciones de cada pregunta (`tecnico.md` §2.2.1).
+    Solo se deja el orden cuando el contenido lo exige, y se declara con
+    `keepOrder`. Una respuesta escrita no tiene opciones que barajar. Las
+    prácticas y los juegos no son tests y mantienen su propio tamaño.
 
 ---
 

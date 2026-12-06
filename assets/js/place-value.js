@@ -6,7 +6,7 @@
    millions…). The comma, cents and signs are not drawn here: each tool
    that needs them colours them itself.
 
-   Used by tools/numbers/ (model.js) and tools/operations/ (app.js). The
+   Used by the numbers pages (numbers-model.js) and tools/operations/ (app.js). The
    matching styles are in assets/css/place-value.css.
    ============================================================ */
 (function () {

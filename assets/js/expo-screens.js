@@ -2,16 +2,19 @@
    Calculia — the exposition and real-life screens around a sub-activity's test.
    Shared by every activity that sets hasExpoReal: the exposition (its slides) and the real-life screen, both painted from strings keyed by the activity id (expo.<id>, real.<id>).
    This file owns them and their buttons. The page gives it what it needs in the host object: the
-   screens, show(), the current activity, and the start of the round of this activity.
+   screens, show(), showStage(stage) ('explain' or 'real', the stages of screenLearn),
+   the current activity, and the start of the round of this activity.
    ============================================================ */
 (function () {
   'use strict';
 
   var $ = App.utils.$;
 
-  /* host: { show(screen), current(), startCurrentRound(), screens: { menu, expo, real } } */
+  /* host: { show(screen), showStage(stage), current(), startCurrentRound(), screens: { menu, expo, real } }
+     expo and real are the stage blocks (learnExplain, learnReal), used for their labels. */
   App.expoScreens = function (host) {
     var show = host.show;
+    var showStage = host.showStage;
     var screenMenu = host.screens.menu;
     var screenExpo = host.screens.expo;
     var screenReal = host.screens.real;
@@ -105,12 +108,12 @@
     /* index: the slide to open on (default the first; Infinity = the last). */
     function startExpoScreen(id, index) {
       paintExpo(id, index);
-      show(screenExpo);
+      showStage('explain');
     }
 
     function startRealScreen(id) {
       paintReal(id);
-      show(screenReal);
+      showStage('real');
     }
 
     /* ---- Exposition + real-life buttons (hasExpoReal activities) ---- */

@@ -40,7 +40,7 @@
   };
 
   var screenStart = $('#screenStart');
-  var screenGame = $('#screenGame');
+  var screenTest = $('#screenTest');
 
   var seriesEl = $('#series');
   var optionsEl = $('#options');
@@ -114,7 +114,7 @@
     currentItem = null;
     reinforcement.begin();
     screenStart.classList.add('hidden');
-    screenGame.classList.remove('hidden');
+    screenTest.classList.remove('hidden');
     render();
   }
 
@@ -252,7 +252,7 @@
   }
 
   function endRound() {
-    screenGame.classList.add('hidden');
+    screenTest.classList.add('hidden');
     glue.endRound();
   }
 

@@ -11,8 +11,7 @@
   var $ = App.utils.$;
 
   App.romanNumeralsCarousel = function (host) {
-    var show = host.show;
-    var famousScreen = host.screens.famous;
+    var showStage = host.showStage;
 
     /* ---------- Screen 1: introduction (symbol carousel) ---------- */
     var carouselDisplay = $('#carouselDisplay');
@@ -148,14 +147,15 @@
        the actual Roman numeral of the current famous item, not
        assumed — the famous set currently has no IV/IX entries, but
        if one is added later the rule is already in place. */
+    /* No loop: ← stops at the first card and → at the last one. */
     function carouselStep(delta) {
-      carouselIdx = App.utils.wrapIndex(carouselIdx, delta, CAROUSEL_ORDER.length);
+      carouselIdx = Math.max(0, Math.min(CAROUSEL_ORDER.length - 1, carouselIdx + delta));
       paintCarousel();
     }
 
     function wire() {
       App.utils.bindCarousel({ prev: carouselPrev, next: carouselNext, card: carouselDisplay }, carouselStep);
-      introNext.addEventListener('click', function () { show(famousScreen); });
+      introNext.addEventListener('click', function () { showStage('real'); });
     }
 
     return { paint: paintCarousel, wire: wire };

@@ -165,14 +165,43 @@ review last (the secondary way out to the explanation).
 
 Not on the row, on purpose: the sheet mode (`activity-flow-sheet.js`) keeps its
 horizontal row («Comprobar» and «Otra ronda»), since no activity uses it; the
-agrupar game of Pares e impares (`tools/parity/app.js`) has one primary button,
-already below its response; and the buttons of the explanation slides
-(`introBack`) belong to the explanation, not to a test.
+sets game of Pares e impares (`tools/parity-group-basic` and `tools/parity-group-big`,
+shared code in `assets/js/parity-group.js`) has one primary button, already below
+its response; and the buttons of the explanation slides (`introBack`) belong to the
+explanation, not to a test.
 
 Checked by `npm run test:action-row` (`scripts/browser/action-row-smoke.js`):
 every test page must keep its actions inside `.round-actions`, below the
-question card, and the parity activity is walked to its test at 320 to 1280 px.
-A new action id must be added to the smoke's `ACTION_IDS`.
+question card. A new action id must be added to the smoke's `ACTION_IDS`.
+
+#### 2.1.2 Page types and the menu screen
+
+A page is either an **activity** (`body data-suite-kind="activity"`), which
+does one activity and has its own section, or a **home** or **hub** page
+(`data-suite-kind="home"` or `"hub"`), which lists activity cards. The list of
+cards is the section `#screenMenu`; an activity page has no `#screenMenu` and no
+`#activitiesMenu`. Hubs link each card to the activity folder (`../<slug>/`).
+
+Checked by `scripts/checks/screen-menu.js` (run by `npm run lint` through
+`check.js`). The 10 pages that still list several activities are in its
+`LEGACY` list until each is split into a hub and one page per activity; the
+check fails when an entry no longer lists activities, so the list shrinks with
+each split.
+
+**The split scheme** (portada → hub → actividad, for every app except Sinonimia
+and Ludia): the hub is a `data-suite-kind="hub"` page whose `#screenMenu` lists
+its activity pages; each activity is its own folder with its own page. Activities
+that share code keep it in a shared module under `assets/js/`, not in one
+activity's folder. Pares e impares is the first split: `tools/parity/` is the hub
+(3 cards from `data.js`), `tools/parity-learn/` is «Conoce» (a single activity
+with its explanation and test), and `tools/parity-group-basic/` and
+`tools/parity-group-big/` are the sets game, both on `assets/js/parity-group.js`.
+Its shared pieces are `assets/js/parity-shared.js` (colours, words, dots, the
+explanation text) and `assets/css/parity.css`. Checked by
+`npm run test:parity-split` (`scripts/browser/parity-split-test.js`) and
+`npm run test:parity-ui`.
+
+Álgebra follows the same scheme with seven activities. The hub is tools/algebra/ and each activity has its own page (tools/algebra-balance/ and the other six). The shared engine, data and drawings are in assets/js/algebra-*.js and assets/css/algebra.css; the progress key stays algebra. El Calendario follows the same scheme with four activities: the hub is tools/calendar/ and the pages are tools/calendar-*/, sharing assets/js/calendar-*.js and assets/css/calendar.css. Datos y gráficos follows the same scheme with nine activities: the hub is tools/charts/ and the pages are tools/charts-*/, sharing assets/js/charts-*.js and assets/css/charts.css. Fracciones follows the same scheme with three activities: the hub is tools/fractions-measures/ and the pages are tools/fractions-parts/, fractions-decimals/ and fractions-decimal-point/, sharing assets/js/fractions-*.js and assets/css/fractions.css. Geometry follows the same scheme with two activities: the hub is tools/geometry/ and the pages are tools/geometry-angles/ and tools/geometry-sides/, sharing assets/js/geometry-activity.js and assets/js/geometry-data.js. Cálculo de cabeza follows the same scheme with three modes: the hub is tools/head-math/ and the pages are tools/head-math-steps/, head-math-decompose/ and head-math-divide/, sharing assets/js/head-math-activity.js and assets/js/head-math-data.js. Medidas follows the same scheme with two activities: the hub is tools/measures/ and the pages are tools/measures-basics/ and tools/measures-ladder/, sharing assets/js/measures-activity.js and assets/js/measures-data.js. Mental math (mental-math) follows the same scheme with four activities: the hub is tools/mental-math/ and the pages are tools/mental-math-anchors/, tools/mental-math-subtract/, tools/mental-math-head/ and tools/mental-math-groups/. The three flat pages share assets/js/mental-math-activity.js and assets/js/mental-math-model.js, the walkthrough shares assets/js/mental-math-groups.js, and all four share assets/js/mental-math-data.js and assets/css/mental-math.css. Money (money) follows the same scheme with three activities: the hub is tools/money/ and the pages are tools/money-enough/, tools/money-change/ and tools/money-prices/. They share assets/js/money-activity.js, assets/js/money-data.js and assets/css/money.css. Numbers (numbers) has two activities and no hub: its pages are tools/numbers-units/ and tools/numbers-compare/, listed directly by the group hubs tools/numbers-group/ and tools/order-numbers/. They share assets/js/numbers-activity.js, assets/js/numbers-model.js, assets/js/numbers-typing.js, assets/js/numbers-counter.js, assets/js/numbers-data.js and assets/css/numbers.css.
 
 ### 2.2 Level 2 — Activities (`tools/<slug>/`)
 
@@ -188,6 +217,17 @@ round** **and shuffles the answer options** of every question.
 Shuffling uses `App.utils.shuffle(...)` (Fisher–Yates in
 `assets/js/utils.js`); never `sort(() => Math.random() - 0.5)`, which
 is biased and produces non-uniform lists.
+
+There is **one shuffle engine** for the whole suite: `assets/js/shuffle-engine.js`
+(`App.shuffle`), a copy of the canonical `apptonomia/scripts/suite/shuffle-engine.js`
+(carried by `sync-whole-files.js`). The test engine uses it (`activity-flow-options.js`
+shuffles the round when it starts and the options of each question when it is
+painted), and so do activities with another mechanic: `App.shuffle.list`,
+`App.shuffle.options` and `App.shuffle.draw(battery, n)` (n different types of the
+battery, in random order). No app writes its own shuffle. The `keepOrder` key (on the activity or on one question) turns that
+shuffle off, and it is used only for the exceptions in this section. The engine
+does not know what each question is about, so the exceptions are declared, not
+left to each activity's judgement.
 
 The reason is that a fixed order teaches the **position** of the
 button, not the content: a child who passes a whole round where the
@@ -388,6 +428,7 @@ The configuration keys the engine reads:
 | `test` | `'options'` (default, one question at a time); `'sheet'` for the sheet mode, unused now |
 | `levelName` | Level label in the test (the order activities) |
 | `socratic` | First miss: hint. Second miss: explanation. Other options lock until «Understood» |
+| `keepOrder` | `true`: neither the round nor the options are shuffled (§2.2.1). Only for the declared exceptions; a question can carry it for its options |
 | `review` | `'back'` (default), `'rule'` (review the rule under the question) or `'none'` |
 | `reinforce` | Missed questions are replayed in a mini-round until all are right (`App.reinforce`) |
 | `activities`, `menuPlacement` | A menu of activities, first (default) or after the examples; each activity can have its own slides and examples |

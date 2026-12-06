@@ -24,7 +24,7 @@
   var progressFill = $('#progressFill');
   var progressText = $('#progressText');
   var starsEl = $('#stars');
-  var screenGame = $('#screenGame');
+  var screenTest = $('#screenTest');
 
   /* Persistent progress (kept across browser closes) */
   var progress = App.storage.progressWith(CONFIG.toolId, { stars: 0 });
@@ -61,7 +61,7 @@
     progress: function () { return progress; },
     starsEl: function () { return starsEl; },
     roundCorrect: function () { return roundCorrect; },
-    show: function (el) { screenGame.classList.add('hidden'); el.classList.remove('hidden'); }
+    show: function (el) { screenTest.classList.add('hidden'); el.classList.remove('hidden'); }
   });
   var paintStars = glue.paintStars;
 
@@ -79,7 +79,7 @@
     /* Reinforce: the callback is called with the failed items when
        the normal round ends, and the session mounts the mini-round. */
     reinforcement.begin();
-    screenGame.classList.remove('hidden');
+    screenTest.classList.remove('hidden');
     render();
   }
 

@@ -22,35 +22,6 @@
 
 
     <main class="suite-body">
-      <!-- Choose table. The operation comes from the landing card (?op=add,
-           multiply, subtract or divide), so there is no operation menu here. -->
-      <section id="screenTables" class="stack hidden screen-body" aria-labelledby="tablesTitle">
-        <div class="row center-row">
-          <p class="instruction" id="instruction" data-i18n="instruction">Suma, multiplica, resta y divide con puntos de colores.</p>
-        </div>
-        <h2 id="tablesTitle" data-i18n="chooseTable">Elige una tabla.</h2>
-        <div class="table-grid" id="tableGrid"></div>
-      </section>
-
-      <!-- Entry of a table: see it, or practise it -->
-      <section id="screenEntry" class="stack hidden screen-body" aria-labelledby="entryTitle">
-        <p class="instruction" data-i18n="entryInstruction">¿Qué quieres hacer?</p>
-        <h2 id="entryTitle"></h2>
-        <div class="entry-choices">
-          <button type="button" class="entry-choice" id="entryView">
-            <span class="entry-choice-icon" aria-hidden="true">🔢</span>
-            <span class="entry-choice-name" data-i18n="entryView">Ver la tabla</span>
-            <span class="entry-choice-text" data-i18n="entryViewText">Las 10 operaciones, una a una, con sus puntos de colores.</span>
-          </button>
-          <button type="button" class="entry-choice" id="entryPractice">
-            <span class="entry-choice-icon" aria-hidden="true">✏️</span>
-            <span class="entry-choice-name" data-i18n="entryPractice">Practicar</span>
-            <span class="entry-choice-text" data-i18n="entryPracticeText">Responde escribiendo o escuchando. Tú eliges el orden.</span>
-          </button>
-        </div>
-        <button type="button" class="btn btn-secondary" id="entryBack" data-i18n="backToTables">← Elegir otra tabla</button>
-      </section>
-
       <!-- Learn the table: the list of operations and their dots -->
       <section id="screenLearn" class="stack hidden screen-body" aria-labelledby="learnTitle">
         <h2 id="learnTitle"></h2>
@@ -72,9 +43,41 @@
         <button type="button" class="btn btn-secondary" id="learnBack" data-i18n="backToEntry">← Volver a la tabla</button>
       </section>
 
+      <!-- The test (screenTest): the table picker, the entry, the practice
+           modes and the quiz, one stage at a time (see app.js showOnly). -->
+      <section id="screenTest" class="stack hidden screen-body">
+      <!-- Choose table. The operation comes from the landing card (?op=add,
+           multiply, subtract or divide), so there is no operation menu here. -->
+      <div id="testTables" class="stack hidden" aria-labelledby="tablesTitle">
+        <div class="row center-row">
+          <p class="instruction" id="instruction" data-i18n="instruction">Suma, multiplica, resta y divide con puntos de colores.</p>
+        </div>
+        <h2 id="tablesTitle" data-i18n="chooseTable">Elige una tabla.</h2>
+        <div class="table-grid" id="tableGrid"></div>
+      </div>
+
+      <!-- Entry of a table: see it, or practise it -->
+      <div id="testEntry" class="stack hidden" aria-labelledby="entryTitle">
+        <p class="instruction" data-i18n="entryInstruction">¿Qué quieres hacer?</p>
+        <h2 id="entryTitle"></h2>
+        <div class="entry-choices">
+          <button type="button" class="entry-choice" id="entryView">
+            <span class="entry-choice-icon" aria-hidden="true">🔢</span>
+            <span class="entry-choice-name" data-i18n="entryView">Ver la tabla</span>
+            <span class="entry-choice-text" data-i18n="entryViewText">Las 10 operaciones, una a una, con sus puntos de colores.</span>
+          </button>
+          <button type="button" class="entry-choice" id="entryPractice">
+            <span class="entry-choice-icon" aria-hidden="true">✏️</span>
+            <span class="entry-choice-name" data-i18n="entryPractice">Practicar</span>
+            <span class="entry-choice-text" data-i18n="entryPracticeText">Responde escribiendo o escuchando. Tú eliges el orden.</span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-secondary" id="entryBack" data-i18n="backToTables">← Elegir otra tabla</button>
+      </div>
+
       <!-- Practice modes: written or audio. Each card holds its two orders
            (in order, random). The module is chosen by data-channel and data-order (app.js). -->
-      <section id="screenModes" class="stack hidden screen-body" aria-labelledby="modesTitle">
+      <div id="testModes" class="stack hidden" aria-labelledby="modesTitle">
         <p class="instruction" data-i18n="modesInstruction">¿Cómo quieres practicar?</p>
         <h2 id="modesTitle"></h2>
         <div class="practice-modes" id="practiceModes">
@@ -94,10 +97,10 @@
           </section>
         </div>
         <button type="button" class="btn btn-secondary" id="modesBack" data-i18n="backToEntry">← Volver a la tabla</button>
-      </section>
+      </div>
 
       <!-- Practice quiz -->
-      <section id="screenQuiz" class="stack hidden screen-body" aria-live="polite">
+      <div id="testQuiz" class="stack hidden" aria-live="polite">
         <div class="progress-bar" data-suite-progress>
           <div class="progress-fill" id="progressFill"></div>
           <span class="progress-text" id="progressText">0 / 10</span>
@@ -140,6 +143,8 @@
           <button type="button" class="btn hidden" id="nextFact" data-i18n="core.next">Siguiente →</button>
         </article>
         <button type="button" class="btn btn-secondary" id="quizBack" data-i18n="backToModes">← Elegir otro modo</button>
+      </div>
+
       </section>
 
       <!-- Round finished -->

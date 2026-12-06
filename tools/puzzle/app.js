@@ -12,7 +12,7 @@
   var $ = App.utils.$;
 
   var screenStart = $('#screenStart');
-  var screenGame = $('#screenGame');
+  var screenTest = $('#screenTest');
 
   var titleImageEl = $('#titleImage');
   var modelEl = $('#model');
@@ -58,7 +58,7 @@
     index = 0;
     roundCorrect = 0;
     screenStart.classList.add('hidden');
-    screenGame.classList.remove('hidden');
+    screenTest.classList.remove('hidden');
     render();
   }
 
@@ -162,7 +162,7 @@
   }
 
   function endRound() {
-    screenGame.classList.add('hidden');
+    screenTest.classList.add('hidden');
     glue.endRound();
   }
 

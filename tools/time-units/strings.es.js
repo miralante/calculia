@@ -36,7 +36,6 @@
       trimesterParts: { name: 'Los cuatro trimestres del año', text: 'El año tiene cuatro trimestres.', part: '{n}.º trimestre' },
       bimester: { name: 'Bimestre', text: 'Un bimestre son 2 meses.' },
       bimesterParts: { name: 'Los seis bimestres del año', text: 'El año tiene seis bimestres.', part: '{n}.º bimestre' },
-      solstice: { name: 'Solsticio', text: 'Hay dos solsticios al año. El 21 de junio es el día con más luz. El 21 de diciembre es el día con menos luz. Entre los dos pasan 6 meses.' },
       month: { name: 'Mes', text: 'Un mes tiene entre 28 y 31 días.' },
       monthDays: { name: 'Los días de cada mes', text: 'Febrero tiene 28 días. En año bisiesto tiene 29.' },
       days31: { name: 'Meses de 31 días', text: 'Enero, marzo, mayo, julio, agosto, octubre y diciembre tienen 31 días.' },
@@ -54,19 +53,12 @@
     example: {
       century: 'El siglo XX va de 1901 a 2000. En 1969 una persona pisó la Luna. El siglo XXI empezó en 2001. Es el siglo en que vives.',
       decade: 'Entre 1960 y 1970 pasa una década. En 1964 se celebraron los Juegos Olímpicos de Tokio.',
-      lustro: 'Entre tus 10 años y tus 15 años pasa un lustro.',
       year: 'Tu cumpleaños llega una vez al año.',
       yearMonths: 'Diciembre, enero y febrero son los meses de invierno.',
-      semester: 'De enero a junio pasa un semestre.',
-      semesterParts: 'El primer semestre acaba en junio.',
-      quadrimester: 'En el colegio el curso no se divide en cuatrimestres, sino en tres trimestres. El primero va de septiembre a diciembre.',
-      quadrimesterParts: 'Septiembre, octubre, noviembre y diciembre son el último cuatrimestre.',
-      trimester: 'De enero a marzo pasa un trimestre.',
-      trimesterParts: 'Julio, agosto y septiembre son el tercer trimestre.',
+      semester: 'En muchas universidades hay exámenes al final de cada semestre, en enero y en junio.',
+      quadrimester: 'En la universidad, muchas asignaturas duran un cuatrimestre: de septiembre a enero, o de febrero a junio.',
+      trimester: 'En el colegio el curso se divide en tres trimestres. El primero va de septiembre a diciembre.',
       bimester: 'Algunos recibos se pagan cada bimestre.',
-      bimesterParts: 'Enero y febrero son el primer bimestre.',
-      solstice: 'El 21 de junio, en pleno verano, es el día con más horas de luz del año.',
-      month: 'Febrero tiene 28 días. En año bisiesto tiene 29.',
       monthDays: 'Abril, junio, septiembre y noviembre tienen 30 días.',
       days31: 'Enero, marzo, mayo, julio, agosto, octubre y diciembre tienen 31 días.',
       februaryCase: 'Febrero es el caso especial. Tiene 28 días. Cada 4 años, en año bisiesto, tiene 29.',
@@ -76,8 +68,7 @@
       hour: 'Una película suele durar unas 2 horas.',
       halfHour: 'Un programa de dibujos animados suele durar media hora.',
       quarterHour: 'Esperar el autobús puede tardar un cuarto de hora.',
-      minute: 'Lavarse los dientes tarda unos 2 minutos.',
-      second: 'El latido de tu corazón dura casi un segundo.'
+      minute: 'Lavarse los dientes tarda unos 2 minutos.'
     },
 
     q: {
@@ -105,9 +96,47 @@
       m07: 'julio', m08: 'agosto', m09: 'septiembre', m10: 'octubre', m11: 'noviembre', m12: 'diciembre'
     },
 
-    gen: {
-      hint: '🤔 Repasa la explicación. Piensa qué unidad es más pequeña que la de la pregunta.',
-      explain: 'La respuesta es {answer}.'
+    /* Socratic hint of each question: a step to try, never the answer. */
+    hint: {
+      century: 'Una década son 10 años. ¿Cuántas décadas caben en un siglo? Cuenta de diez en diez.',
+      decade: 'Un lustro son 5 años. ¿Cuántos lustros caben en una década?',
+      lustro: 'Una década tiene dos lustros iguales. ¿Cuántos años tiene cada uno?',
+      year: 'Un año se divide en cuatro trimestres. Cuenta los meses de cada trimestre y suma.',
+      semester: 'Un año tiene dos semestres iguales. ¿Cuántos meses tiene cada uno?',
+      quadrimester: 'Un año tiene tres cuatrimestres iguales. ¿Cuántos meses tiene cada uno?',
+      trimester: 'Un año tiene cuatro trimestres iguales. ¿Cuántos meses tiene cada uno?',
+      bimester: 'Un año tiene seis bimestres iguales. ¿Cuántos meses tiene cada uno?',
+      fortnight: 'Una quincena es la mitad de un mes de unos 30 días. ¿Cuánto es la mitad?',
+      week: 'Cuenta los días de lunes a domingo, uno a uno.',
+      day: 'Un reloj de pared da dos vueltas de 12 horas en un día. ¿Cuántas horas suman?',
+      hour: 'La aguja de los minutos da una vuelta en una hora. Cuenta sus marcas de cinco en cinco.',
+      halfHour: 'Una hora son 60 minutos. Media hora es la mitad de esa hora.',
+      quarterHour: 'Una hora son 60 minutos. Un cuarto de hora es la cuarta parte. Reparte los 60 en cuatro partes iguales.',
+      minute: 'Una vuelta completa de la aguja de segundos es un minuto. Cuenta las marcas de una vuelta.'
+    },
+
+    /* The explanation after the right answer or the second miss: the rule or the operation that gives it. */
+    why: {
+      century: 'Un siglo son 10 décadas, y cada década son 10 años: 10 × 10 = 100 años.',
+      decade: 'Una década son 2 lustros, y cada lustro son 5 años: 5 + 5 = 10 años.',
+      lustro: 'Una década tiene 10 años y se reparte en 2 lustros: 10 ÷ 2 = 5 años.',
+      year: 'Un año tiene 4 trimestres de 3 meses: 3 + 3 + 3 + 3 = 12 meses.',
+      semester: 'Un año tiene 12 meses y 2 semestres: 12 ÷ 2 = 6 meses.',
+      quadrimester: '12 meses repartidos en 3 cuatrimestres: 12 ÷ 3 = 4 meses.',
+      trimester: '12 meses repartidos en 4 trimestres: 12 ÷ 4 = 3 meses.',
+      bimester: '12 meses repartidos en 6 bimestres: 12 ÷ 6 = 2 meses.',
+      fortnight: 'Un mes de 30 días se parte en dos mitades: 30 ÷ 2 = 15 días.',
+      week: 'De lunes a domingo hay 7 días: lunes, martes, miércoles, jueves, viernes, sábado y domingo.',
+      day: 'El reloj da dos vueltas de 12 horas: 12 + 12 = 24 horas.',
+      hour: 'La aguja de minutos da una vuelta en una hora: 12 grupos de 5 marcas, 12 × 5 = 60 minutos.',
+      halfHour: 'Una hora son 60 minutos. Media hora es la mitad: 60 ÷ 2 = 30 minutos.',
+      quarterHour: 'Una hora son 60 minutos. Un cuarto es la cuarta parte: 60 ÷ 4 = 15 minutos.',
+      minute: 'Una vuelta de la aguja de segundos son 60 segundos. Un minuto son 60 segundos.'
+    },
+
+    /* The sentence of transfer at the closing of the round: where the time units are used. */
+    transfer: {
+      round: 'Esto te servirá para leer horarios, calendarios, recibos y recetas.'
     }
   }, 'es');
 })();

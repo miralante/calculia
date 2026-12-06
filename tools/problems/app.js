@@ -10,7 +10,7 @@
   var $ = App.utils.$;
 
   var screenMenu = $('#screenMenu');
-  var screenGame = $('#screenGame');
+  var screenTest = $('#screenTest');
   var promptEl = $('#prompt');
   var visualEl = $('#visual');
   var legendEl = $('#legend');
@@ -244,7 +244,7 @@
      ============================================================ */
 
   function show(screen) {
-    [screenMenu, screenGame].forEach(function (p) {
+    [screenMenu, screenTest].forEach(function (p) {
       p.classList.toggle('hidden', p !== screen);
     });
   }
@@ -269,7 +269,7 @@
     round.roundCorrect = 0;
     App.utils.drawRoundReset();
     reinforcement.begin();
-    show(screenGame);
+    show(screenTest);
     render();
   }
 

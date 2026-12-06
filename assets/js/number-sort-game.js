@@ -84,7 +84,7 @@
 
   /* ---- Markup, built by the engine into the test stage ---- */
   var MARKUP = [
-    '<section id="screenOrder" class="hidden stack">',
+    '<section id="screenGame" class="hidden stack">',
     '  <p class="act-difficulty hidden" id="orderLevel"></p>',
     '  <div class="row center-row"><p class="instruction" id="orderPrompt" data-i18n="order.prompt"></p></div>',
     '  <article class="card centered stack act-card--order">',
@@ -444,7 +444,7 @@
     $('#orderReview').addEventListener('click', function () {
       st.ctx.state.intro = 0;
       st.ctx.paintIntro();
-      st.ctx.show('#screenIntro');
+      st.ctx.showStage('explain');
     });
   }
 
@@ -456,7 +456,7 @@
     }
     st.ctx = ctx;
     newRound();
-    ctx.show('#screenOrder');
+    ctx.show('#screenGame');
   }
 
   window.App.numberSortGame = {

@@ -12,6 +12,9 @@
    The round ends with a closing screen and one button.
 
    Options of the activity, besides the core ones (see activity-flow.js):
+     keepOrder       true keeps the order of the round and of the options. By default the
+                     engine shuffles both (tecnico.md §2.2.1). A question can keep its own
+                     options with keepOrder too, only as a documented exception
      socratic        true for the socratic feedback above
      review          'back' (default) puts «← Repasar la explicación» in the
                      test; 'rule' puts «Repasar la regla» under the question and
@@ -72,9 +75,10 @@
     var rule = isRule(config);
     var visual = config.socratic || config.testVisuals;
     var html = [
-      '<section id="screenGame" class="hidden stack">'
+      '<section id="screenTest" class="hidden stack">'
     ];
     html.push(
+      '  <h2 class="activity-title hidden" id="testActivityTitle"></h2>',
       '  <p class="round-header hidden" id="chainBanner" aria-live="polite"></p>',
       '  <p class="act-difficulty hidden" id="difficulty"></p>',
       '  <div class="progress-bar" data-suite-progress>',
@@ -136,24 +140,9 @@
      says so (its own skipReal). Then the slides lead straight to the test. */
   function skipsReal(ctx) { return !!(ctx.config.skipReal || (ctx.current && ctx.current.skipReal)); }
 
-  /* The line above the slides names the activity you are in. When that
-     activity carries the name the header already shows —the tool's own
-     name, with its icon— the line is left out: the screen must not repeat
-     the title and its picture. The title of the tool is the h1 of the page
-     (the header); the activities of a tool have their own names, so the
-     line is only left out when the activity IS the tool. */
-  function paintActivityTitle(def) {
-    var title = $('#introActivityTitle');
-    var label = (def.picto + ' ' + def.name()).trim();
-    var header = document.querySelector('h1');
-    var head = header ? (header.textContent || '').trim() : '';
-    if (head && (head === label || head === def.name())) {
-      title.classList.add('hidden');
-      return;
-    }
-    title.textContent = label;
-    title.classList.remove('hidden');
-  }
+  /* The line above the slides that names the activity you are in is painted
+     by the shared flow (activity-flow.js): it knows the activity, and it
+     paints the same line in the stage of the examples. */
 
   /* The button under the slides: «Ver ejemplos reales», or «Empezar a practicar» when there are
      none. With the rule review it goes back to the test when the slides were opened from it;
@@ -211,6 +200,9 @@
     var def = ctx.current || config;
     var level = ctx.current ? App.activityFlow.levelOf(ctx, ctx.current) : null;
     paintChainBanner(ctx);
+    /* The line that names the activity you are in: the slides say it and so does
+       the test, so the name does not disappear when the practice starts. */
+    App.activityFlow.paintActivityTitle(ctx, '#testActivityTitle');
     /* The level badge (levelName) of an activity with levels. */
     if (config.levelName) {
       var badge = $('#difficulty');
@@ -218,7 +210,10 @@
       badge.classList.toggle('hidden', !level);
     }
     App.utils.drawRoundReset();
-    s.round = config.buildRound(def, level).map(function (type, i) { return config.makeQuestion(type, i, def); });
+    /* The round is shuffled by the one shuffle engine (assets/js/shuffle-engine.js, tecnico.md §2.2.1),
+       unless the activity keeps its order. */
+    var questions = config.buildRound(def, level).map(function (type, i) { return config.makeQuestion(type, i, def); });
+    s.round = App.shuffle.round(questions, config.keepOrder);
     s.qIndex = 0;
     s.roundRight = 0;
     s.solved = 0;
@@ -230,7 +225,7 @@
       App.reinforce.banner.hide();
       App.reinforce.start(function (misses) { startReinforce(ctx, misses); });
     }
-    ctx.show('#screenGame');
+    ctx.show('#screenTest');
     renderQuestion(ctx, null);
   }
 
@@ -247,7 +242,7 @@
   function reviewIntro(ctx) {
     ctx.state.intro = 0;
     ctx.paintIntro();
-    ctx.show('#screenIntro');
+    ctx.showStage('explain');
   }
 
   /* The rule reopened from the test: the same slides, and the test is kept as it is. */
@@ -256,7 +251,7 @@
     ctx.state.intro = 0;
     ctx.paintIntro();
     paintIntroContinue(ctx);
-    ctx.show('#screenIntro');
+    ctx.showStage('explain');
   }
 
   /* The step on screen: a question of several steps (steps) has one at a time; any other has itself. */
@@ -342,7 +337,10 @@
     box.innerHTML = '';
     box.classList.toggle('hidden', typed);
     if (ctx.config.typedAnswers) paintTyped(typed);
-    if (!typed) view.options.forEach(function (option) {
+    /* The options are shuffled at each paint by the shuffle engine (tecnico.md §2.2.1), unless the
+       activity or the question keeps their order. A typed answer has no options. */
+    var options = typed ? [] : App.shuffle.options(view.options, ctx.config.keepOrder || view.keepOrder);
+    options.forEach(function (option) {
       var button = document.createElement('button');
       button.type = 'button';
       button.className = 'btn option-btn';
@@ -542,7 +540,7 @@
   App.activityFlow.modes.options = {
     screens: function (config) {
       var menu = hasMenu(config);
-      return ['#screenIntro', '#screenReal', '#screenGame'].concat(menu ? ['#screenMenu'] : []);
+      return ['#screenLearn', '#screenTest'].concat(menu ? ['#screenMenu'] : []);
     },
 
     markup: function (ctx) {
@@ -593,7 +591,7 @@
         ctx.openMenu();
       } else {
         ctx.paintIntro();
-        ctx.show('#screenIntro');
+        ctx.showStage('explain');
         /* practiceFromStart: the activity's own game is already beside the explanation, not after the button. */
         if (ctx.config.practiceFromStart && ctx.config.ownTest) ctx.config.ownTest(ctx);
       }
@@ -613,10 +611,9 @@
       }
       ctx.state.intro = 0;
       ctx.state.real = 0;
-      paintActivityTitle(def);
       paintIntroContinue(ctx);
       ctx.paintIntro();
-      ctx.show('#screenIntro');
+      ctx.showStage('explain');
     },
 
     /* Returns true when the click was taken here: the rule reopened from the test
@@ -634,7 +631,7 @@
       if (!(isRule(ctx.config) && s.reviewing)) return false;
       s.reviewing = false;
       paintIntroContinue(ctx);
-      ctx.show('#screenGame');
+      ctx.show('#screenTest');
       return true;
     }
   };

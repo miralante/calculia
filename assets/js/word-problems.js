@@ -45,7 +45,7 @@
       function save() { App.storage.set(config.toolId, progress); }
       function paintStars() { App.chrome.paintStars(progress.stars, starsEl); }
       function showScreen(id) {
-        $('#screenGame').classList.toggle('hidden', id !== 'screenGame');
+        $('#screenTest').classList.toggle('hidden', id !== 'screenTest');
       }
       /* How far through the round: `done` problems answered out of the total. */
       function paintBar(done) {
@@ -237,7 +237,7 @@
         });
         current = 0;
         correctFirstTry = 0;
-        showScreen('screenGame');
+        showScreen('screenTest');
         render();
       }
 

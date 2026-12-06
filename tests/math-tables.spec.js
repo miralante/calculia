@@ -42,7 +42,7 @@ async function answerOf(page, op) {
 async function openEntry(page, op) {
   await page.goto(`tools/math-tables/?op=${op}`);
   await page.getByRole('button', { name: `Tabla del ${TABLE}`, exact: true }).click();
-  await expect(page.locator('#screenEntry')).toBeVisible();
+  await expect(page.locator('#testEntry')).toBeVisible();
   await expect(page.locator('#entryTitle')).toHaveText(`Tabla del ${TABLE}`);
 }
 
@@ -50,9 +50,9 @@ async function openEntry(page, op) {
 async function startRound(page, op, channel, order) {
   await openEntry(page, op);
   await page.locator('#entryPractice').click();
-  await expect(page.locator('#screenModes')).toBeVisible();
+  await expect(page.locator('#testModes')).toBeVisible();
   await page.locator(`[data-channel="${channel}"][data-order="${order}"]`).click();
-  await expect(page.locator('#screenQuiz')).toBeVisible();
+  await expect(page.locator('#testQuiz')).toBeVisible();
 }
 
 test.describe('math tables: addition, subtraction and multiplication', () => {
@@ -92,7 +92,7 @@ test.describe('math tables: addition, subtraction and multiplication', () => {
 
       // «← Volver a la tabla» returns to the entry.
       await page.locator('#learnBack').click();
-      await expect(page.locator('#screenEntry')).toBeVisible();
+      await expect(page.locator('#testEntry')).toBeVisible();
 
       expect(errors).toEqual([]);
     });
@@ -109,7 +109,7 @@ test.describe('math tables: addition, subtraction and multiplication', () => {
         await expect(page.locator('#nextFact')).toBeVisible();
         await page.locator('#nextFact').click();
       }
-      await expect(page.locator('#screenQuiz')).toBeHidden();
+      await expect(page.locator('#testQuiz')).toBeHidden();
       expect(errors).toEqual([]);
     });
 
@@ -140,15 +140,15 @@ test.describe('math tables: addition, subtraction and multiplication', () => {
         await page.locator('#nextFact').click();
       }
       expect(prompts.size).toBe(FACTS);
-      await expect(page.locator('#screenQuiz')).toBeHidden();
+      await expect(page.locator('#testQuiz')).toBeHidden();
     });
 
     test(`${op}: back from the quiz returns to the modes, and from the modes to the entry`, async ({ page }) => {
       await startRound(page, op, 'written', 'sequential');
       await page.locator('#quizBack').click();
-      await expect(page.locator('#screenModes')).toBeVisible();
+      await expect(page.locator('#testModes')).toBeVisible();
       await page.locator('#modesBack').click();
-      await expect(page.locator('#screenEntry')).toBeVisible();
+      await expect(page.locator('#testEntry')).toBeVisible();
     });
   }
 });

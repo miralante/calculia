@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var menu = App.utils.$('#activitiesMenu');
+  var menu = App.utils.$('#screenMenu');
   var grid = document.createElement('div');
   grid.className = 'menu-grid';
   DATA.activities.forEach(function (act) {

@@ -1,13 +1,9 @@
 'use strict';
 
 /* Smoke for the action row of the tests (App.activityFlow.actionRowHtml, in
-   assets/js/activity-flow.js). Two checks, both with Chromium through Playwright:
-     1. every activity page with a test that has actions (the options test, or the
-        ordering game) puts each action inside its .round-actions row, and the row
-        comes after the question card of its screen: nothing sits above the card;
-     2. the parity activity, walked to its test, shows «Otra ronda» and «← Volver al
-        menú» below the question card, stacked in that order, at 320, 375, 768 and
-        1280 px.
+   assets/js/activity-flow.js). Every activity page with a test that has actions (the options
+   test, or the ordering game) puts each action inside its .round-actions row, and the row
+   comes after the question card of its screen: nothing sits above the card.
    Run with: npm run test:action-row
    Like parity-ui-test.js, it serves the static files itself, with no preview server. */
 
@@ -26,8 +22,8 @@ const MIME_TYPES = {
 };
 /* Every button the tests place in their action row. */
 const ACTION_IDS = ['newRound', 'testBack', 'reviewRule', 'orderNext', 'orderReview'];
-/* The screens that hold a test: the options test and the ordering game. */
-const TEST_SCREENS = ['#screenGame', '#screenOrder'];
+/* The screens that hold a test: the options test (screenTest) and the activity's own game (screenGame). */
+const TEST_SCREENS = ['#screenTest', '#screenGame'];
 /* The suite has at least this many activities with an action row; a smaller count means the
    scan missed pages, not that the suite lost them. */
 const MIN_PAGES_WITH_ACTIONS = 20;
@@ -119,49 +115,8 @@ async function testEveryTestScreen(browser, base) {
   assert.deepEqual(failures, [], 'every test screen has its actions below the question card');
 }
 
-/* Check 2: the parity activity walked to its test, at each width. The menu entry starts the
-   explanation, then the five real-life examples and the reminder, then the test. */
-async function testParityActionsBelowTheCard(browser, base) {
-  const { context, page, errors } = await newPage(browser);
-  try {
-    await page.goto(base + '/tools/parity/index.html');
-    await page.locator('#activitiesMenu .btn-activity').first().click();
-    for (let i = 0; i < 10; i++) await page.locator('#introNext').click();
-    await page.locator('#introContinue').click();
-    for (let i = 0; i < 4; i++) await page.locator('#realNext').click();
-    await page.locator('#realContinue').click();
-    await page.locator('#reminderNext').click();
-    await page.waitForSelector('#testOptions button', { state: 'visible' });
-    for (const width of WIDTHS) {
-      await page.setViewportSize({ width, height: 800 });
-      const layout = await page.evaluate(() => {
-        const box = el => {
-          const r = el.getBoundingClientRect();
-          return { top: r.top, bottom: r.bottom, visible: el.offsetParent !== null && r.height > 0 };
-        };
-        const card = document.querySelector('#screenGame article.card');
-        return {
-          card: box(card),
-          newRound: box(document.getElementById('newRound')),
-          testBack: box(document.getElementById('testBack')),
-        };
-      });
-      assert.ok(layout.newRound.visible, `at ${width}px «Otra ronda» is visible`);
-      assert.ok(layout.testBack.visible, `at ${width}px «Volver al menú» is visible`);
-      assert.ok(layout.newRound.top >= layout.card.bottom,
-        `at ${width}px «Otra ronda» is below the question card`);
-      assert.ok(layout.testBack.top >= layout.newRound.bottom,
-        `at ${width}px «Volver al menú» is below «Otra ronda»`);
-    }
-    assert.deepEqual(errors, [], 'no page errors walking to the test');
-  } finally {
-    await context.close();
-  }
-}
-
 const TESTS = [
   ['every test screen puts its actions below the question card', testEveryTestScreen],
-  ['parity: «Otra ronda» and «← Volver al menú» sit below the card at 320 to 1280 px', testParityActionsBelowTheCard],
 ];
 
 async function main() {

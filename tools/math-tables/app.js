@@ -208,9 +208,9 @@
     show($('#demoInstruction'));
   }
 
-  /* The demo wraps around: the last fact leads back to the first, and the first back to the last. */
+  /* The demo does not loop: ← stops at the first fact and → at the last one. */
   function demoStep(delta) {
-    showDemo((demoIndex + delta + DATA.factsPerTable) % DATA.factsPerTable);
+    showDemo(Math.max(0, Math.min(DATA.factsPerTable - 1, demoIndex + delta)));
   }
 
   /* ---- Quiz screen ---- */
@@ -343,29 +343,41 @@
       renderQuiz();
       return;
     }
-    hide($('#screenQuiz'));
+    hide($('#testQuiz'));
+    hide($('#screenTest'));
     App.feedback.celebrate(App.i18n.t('core.roundComplete'), null, App.feedback.starsGoal(progress.stars));
   }
 
   /* ---- Navigation ---- */
 
+  /* The test section holds the table picker, the entry, the practice modes and
+     the quiz (testTables, testEntry, testModes, testQuiz); one of them shows at a
+     time. The explanation of the table (screenLearn) is a section of its own. */
+  var TEST_STAGES = ["#testTables", "#testEntry", "#testModes", "#testQuiz"];
   function showOnly(id) {
     if (App.tts) App.tts.stop();
-    ['#screenTables', '#screenEntry', '#screenLearn', '#screenModes', '#screenQuiz'].forEach(function (screen) {
-      if (screen === id) show($(screen));
-      else hide($(screen));
+    if (TEST_STAGES.indexOf(id) !== -1) {
+      show($("#screenTest"));
+      hide($("#screenLearn"));
+    } else {
+      show($("#screenLearn"));
+      hide($("#screenTest"));
+    }
+    TEST_STAGES.forEach(function (stage) {
+      if (stage === id) show($(stage));
+      else hide($(stage));
     });
   }
 
-  /* The header's «← Volver» goes back to the practice list of this table (screenTables) from the
+  /* The header's «← Volver» goes back to the practice list of this table (testTables) from the
      explanation or the test; from the list itself it returns false and the link goes to the hub. */
   /* Each screen goes back one step in the path: the quiz to the modes, the modes
      and the list to the table's entry, the demo to the list, the entry to the tables. */
   App.backStep = function () {
-    if (!$('#screenTables').classList.contains('hidden')) return false;
-    if (!$('#screenEntry').classList.contains('hidden')) showOnly('#screenTables');
-    else if (!$('#screenModes').classList.contains('hidden')) openEntry();
-    else if (!$('#screenQuiz').classList.contains('hidden')) showOnly('#screenModes');
+    if (!$('#testTables').classList.contains('hidden')) return false;
+    if (!$('#testEntry').classList.contains('hidden')) showOnly('#testTables');
+    else if (!$('#testModes').classList.contains('hidden')) openEntry();
+    else if (!$('#testQuiz').classList.contains('hidden')) showOnly('#testModes');
     else if (!$('#learnDemo').classList.contains('hidden')) showLearnList();
     else openEntry();
     return true;
@@ -390,14 +402,14 @@
     round = tablesRound();
     index = 0;
     resetInputControls();
-    showOnly('#screenQuiz');
+    showOnly('#testQuiz');
     renderQuiz();
   }
 
   /* The entry of a table: two choices, see the table or practise it. */
   function openEntry() {
     $('#entryTitle').textContent = fillKey('tableButton', { n: table });
-    showOnly('#screenEntry');
+    showOnly('#testEntry');
   }
 
   /* The picker screen holds the table buttons for the chosen mode.
@@ -430,7 +442,7 @@
       });
       grid.appendChild(button);
     });
-    showOnly('#screenTables');
+    showOnly('#testTables');
   }
 
   /* Each operation has its own card on the landing page: ?op=add, multiply,
@@ -476,12 +488,12 @@
     });
     $('#entryPractice').addEventListener('click', function () {
       $('#modesTitle').textContent = fillKey('tableButton', { n: table });
-      showOnly('#screenModes');
+      showOnly('#testModes');
     });
-    $('#entryBack').addEventListener('click', function () { showOnly('#screenTables'); });
+    $('#entryBack').addEventListener('click', function () { showOnly('#testTables'); });
     $('#learnBack').addEventListener('click', openEntry);
     $('#modesBack').addEventListener('click', openEntry);
-    $('#quizBack').addEventListener('click', function () { showOnly('#screenModes'); });
+    $('#quizBack').addEventListener('click', function () { showOnly('#testModes'); });
     App.utils.$$('#practiceModes [data-channel]').forEach(function (button) {
       button.addEventListener('click', function () { startPractice(button); });
     });

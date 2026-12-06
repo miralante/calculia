@@ -29,3 +29,4 @@ yarn.lock
 **/*.key
 **/credentials.json
 **/service-account*.json
+app.config.json

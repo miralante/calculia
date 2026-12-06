@@ -13,18 +13,18 @@
   align-items: center;
   border-color: var(--mod-razonamiento-suave);
 }
+/* The title and the text of a slide take their size from the shared flow
+   (assets/css/components.css): the title leads the slide and the text is
+   --texto-grande. The min-heights that reserved empty lines are gone: they
+   left a hole of empty paper under a one-line title. */
 .act-title {
-  min-height: 2em;
   max-width: 560px;
   color: var(--mod-razonamiento);
-  font-size: 1.35rem;
   font-weight: 800;
 }
 .act-text {
-  min-height: 3em;
   max-width: 560px;
   color: var(--color-texto-suave);
-  font-size: inherit;
   line-height: inherit;
 }
 

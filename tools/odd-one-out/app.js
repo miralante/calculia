@@ -11,7 +11,7 @@
   var $ = App.utils.$;
 
   var screenStart = $('#screenStart');
-  var screenGame = $('#screenGame');
+  var screenTest = $('#screenTest');
 
   var groupEl = $('#group');
   var feedbackEl = $('#feedback');
@@ -71,7 +71,7 @@
     currentGroup = null;
     reinforcement.begin();
     screenStart.classList.add('hidden');
-    screenGame.classList.remove('hidden');
+    screenTest.classList.remove('hidden');
     render();
   }
 
@@ -198,7 +198,7 @@
   }
 
   function endRound() {
-    screenGame.classList.add('hidden');
+    screenTest.classList.add('hidden');
     glue.endRound();
   }
 

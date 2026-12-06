@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es" data-i18n-title="activity.groups.name">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contar en grupos | Calculia</title>
+  <meta name="theme-color" content="#FAF7F2">
+    <link rel="stylesheet" href="../../assets/css/brand.css">
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/locale-picker.css">
+  <link rel="stylesheet" href="../../assets/css/mental-math.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-suite-kind="activity">
+  <div class="container">
+    <div data-suite-header data-suite-logo="../../assets/img/icono.svg" data-suite-byline></div>
+    <div class="suite-chrome-activity" data-suite-activity>
+      <a href="../mental-math/" class="back-link" data-i18n="core.back">Volver</a>
+      <h1 data-i18n="activity.groups.name">Contar en grupos</h1>
+    </div>
+    <main class="suite-body">
+    <span class="stars" data-suite-stars id="stars">0 ⭐</span>
+
+
+    
+
+    <!-- ============ Práctica "Contar en grupos" ============
+         Antes vivía en Cantidades. Sigue el método de números
+         romanos: un carrusel presenta cada grupo, los ejemplos
+         reales lo aterrizan, el recordatorio cromático resume las
+         reglas, y el cuestionario encadena los pasos sin volver al
+         menú. Las pantallas terminan en el cuestionario, que
+         vive en #screenGroupsQuiz con sus propios ids (groups*)
+         para no chocar con #screenGame del flujo flat. Los pasos del
+         recorrido son etapas de dos secciones: screenLearn (explicación:
+         learnExplain, learnReal, learnReminder) y screenTest (testLevels,
+         testQuiz, testEnd). groupsSwitchTo() en mental-math-groups.js las muestra. -->
+
+    <!-- Pantalla 1: qué es un grupo (carrusel). -->
+    <section id="screenLearn" class="hidden stack screen-body">
+    <div id="learnExplain" class="stack">
+      <div class="card ref-card stack act-intro-card">
+        <h2 class="ref-title" data-i18n="groupsIntroTitle">Contamos en grupos</h2>
+        <p class="ref-text" data-i18n="groupsIntroText">Contar de uno en uno es lento. Por eso la gente cuenta en grupos.</p>
+      </div>
+
+      <div class="card stack carousel-card">
+        <div class="carousel-display" id="carouselDisplay" role="button" tabindex="0"></div>
+        <p class="carousel-caption" id="carouselCaption"></p>
+        <div class="carousel-controls">
+          <button type="button" class="btn btn-secondary" id="carouselPrev" data-i18n="groupsPrev">←</button>
+          <button type="button" class="btn btn-secondary" id="carouselNext" data-i18n="groupsNext">→</button>
+        </div>
+      </div>
+
+      <div class="row intro-buttons">
+        <button type="button" class="btn btn-secondary" id="introNext" data-i18n="groupsIntroNext">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Pantalla 2: los grupos en la vida real. -->
+    <div id="learnReal" class="stack hidden">
+      <div class="card famosos-card stack" aria-labelledby="famousTitle">
+        <h2 class="ref-title" id="famousTitle" data-i18n="groupsFamousTitle">Un grupo de la vida real</h2>
+        <p class="ref-text" data-i18n="groupsFamousSubtitle">Fíjate en este ejemplo:</p>
+        <div class="famoso-ejemplo-row">
+          <div class="famoso-ejemplo" id="famousExample"></div>
+        </div>
+        <p class="famous-text" id="famousText"></p>
+        <div class="carousel-controls">
+          <button type="button" class="btn btn-secondary" id="famousPrev2" data-i18n="groupsPrev">←</button>
+          <button type="button" class="btn btn-secondary" id="famousNext2" data-i18n="groupsNext">→</button>
+        </div>
+      </div>
+
+      <div class="row intro-buttons">
+        <button type="button" class="btn btn-secondary" id="famousPrevBtn" data-i18n="groupsBack">← Anterior</button>
+        <button type="button" class="btn btn-secondary" id="famousNextBtn" data-i18n="groupsContinue">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Pantalla 3: recordatorio. Tabla de colores con el valor de
+         cada grupo + las dos reglas con ejemplos calculados por
+         app.js, para que el ejemplo y el ejercicio no puedan
+         discrepar. -->
+    <div id="learnReminder" class="stack hidden">
+      <div class="row center-row">
+        <!-- Ojo: la actividad ya tiene un "← Volver" arriba del todo
+             (el .back-link a la portada). Este botón vuelve ATRÁS
+             DENTRO del recorrido — a los ejemplos reales — y por eso
+             lleva su propia etiqueta: dos botones iguales apilados
+             parecen un error en vez de dos niveles de vuelta atrás. -->
+        <button type="button" class="btn btn-secondary" id="reminderBack" data-i18n="groupsBackToExamples">← Volver a los ejemplos</button>
+      </div>
+      <div class="card ref-card stack">
+        <h2 class="ref-title" data-i18n="groupsReminderTitle">Recuerda cuánto vale cada grupo</h2>
+        <p class="ref-text" data-i18n="groupsReminderText">Cada grupo siempre vale lo mismo.</p>
+      </div>
+
+      <div class="card stack act-symbols-card">
+        <div class="groups-row" id="groupsRow"></div>
+      </div>
+
+      <div class="card stack rule-card">
+        <p class="rule-title" data-i18n="ruleMultiplyTitle">Para saber cuánto hay: cuenta los grupos y multiplica:</p>
+        <div id="ruleMultiply"></div>
+        <p class="rule-title" data-i18n="ruleDozenTitle">Cuidado: una docena son doce, no diez:</p>
+        <div id="ruleDozen"></div>
+      </div>
+
+      <div class="row reminder-buttons">
+        <button type="button" class="btn" id="referenceNext" data-i18n="groupsStart">Empezar a practicar →</button>
+      </div>
+    </div>
+    </section>
+
+    <!-- Pantalla 4: los grupos de niveles. Tres botones, no
+         siete: cada grupo encadena sus pasos solo. -->
+    <section id="screenTest" class="hidden stack screen-body">
+    <div id="testLevels" class="stack hidden">
+      <div class="row">
+        <button type="button" class="btn btn-secondary" id="levelsBack" data-i18n="groupsBackReminder">← Volver al recordatorio</button>
+      </div>
+      <h2 data-i18n="groupsChooseLevel">Elige un paso.</h2>
+      <div class="menu-grid" id="levelsGrid"></div>
+      <div class="row center-row">
+        <button type="button" class="btn btn-secondary" id="levelsBackToMenu" data-i18n="core.backToMenu">Volver al menú</button>
+      </div>
+    </div>
+
+    <!-- Pantalla de juego de "grupos". -->
+    <div id="testQuiz" class="stack hidden">
+      <div class="row">
+        <button type="button" class="btn btn-secondary" id="groupsBackLevels" data-i18n="groupsBackLevels">← Volver a los pasos</button>
+      </div>
+      <!-- The levels' progress is the activity's bar: data-suite-progress tells the
+           shared chrome to place it in its own row, right under the header, and to
+           make it follow this screen. -->
+      <div class="progress-bar" data-suite-progress aria-hidden="true">
+        <div class="progress-fill" id="groupsProgressFill"></div>
+      </div>
+      <div class="groups-progress-row">
+        <span class="progress-text" id="groupsProgressText"></span>
+        <span class="progress-step" id="groupsStep"></span>
+      </div>
+      <p class="round-header hidden" id="groupsChainBanner" aria-live="polite"></p>
+      <div class="situation-block">
+        <div class="card centered stack quiz-card">
+          <div class="quiz-shown" id="groupsShown"></div>
+          <p class="context-text hidden" id="groupsContext"></p>
+        </div>
+        <h2 class="act-question centered" id="groupsQuestion"></h2>
+        <div class="options-grid" id="groupsOptions" aria-label="Opciones"></div>
+        <div class="response-block"><div class="feedback" id="groupsFeedback" aria-live="polite"></div></div>
+        <div class="explanation hidden help-block" id="groupsExplanationWrap">
+          <p id="groupsExplanation" aria-live="polite"></p>
+        </div>
+      </div>
+      <button type="button" class="btn hidden" id="groupsNext" data-i18n="core.next">Siguiente →</button>
+    </div>
+
+    <!-- Pantalla final de "grupos". -->
+    <div id="testEnd" class="stack hidden centered">
+      <div class="big-emoji" aria-hidden="true">🎉</div>
+      <h2 data-i18n="core.roundComplete">¡Ronda completada!</h2>
+      <p id="groupsFinalSummary"></p>
+      <p class="transfer-groups" data-i18n="groupsTransfer"></p>
+      <button type="button" class="btn" id="groupsReplay" data-i18n="core.playAgain">Jugar otra vez</button>
+      <button type="button" class="btn btn-secondary" id="groupsChooseLevel" data-i18n="groupsChooseAnother">Elegir otro paso</button>
+      <button type="button" class="btn btn-secondary" id="groupsEndMenu" data-i18n="btnMenu">Volver al inicio</button>
+    </div>
+    </section>
+
+    </main>
+    <footer data-suite-footer data-suite-base="../../"></footer>
+  </div>
+
+  <script src="../../assets/js/utils.js"></script>
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/achievements-engine.js"></script>
+  <script src="../../assets/js/achievements.js"></script>
+  <script src="../../assets/js/stars-engine.js"></script>
+  <script src="../../assets/js/feedback.js"></script>
+  <script src="../../assets/js/suite-chrome.js"></script>
+  <script src="strings.es.js"></script>
+  <script src="strings.en.js"></script>
+  <script src="../../assets/js/mental-math-data.js"></script>
+  <script src="data.js"></script>
+  <script src="../../assets/js/mental-math-model.js"></script>
+  <script src="../../assets/js/mental-math-groups.js"></script>
+  <script src="../../assets/js/activity-glue.js"></script>
+  <script src="app.js"></script>
+    <script src="../../assets/js/sw-register.js"></script>
+  <script src="../../assets/js/locale-picker-config.js"></script>
+  <script src="../../assets/js/locale-picker.js" defer></script>
+</body>
+</html>

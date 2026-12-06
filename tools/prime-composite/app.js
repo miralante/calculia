@@ -187,7 +187,7 @@
      is composite. The first answer for each starting number gives one star.
      «Otro número de partida» draws a new starting number. */
   var PRACTICE_HTML = [
-    '<section id="screenPractice" class="hidden stack">',
+    '<section id="screenGame" class="hidden stack">',
     '  <p class="instruction" data-i18n="practice.pick">Elige otro número del 2 al 9.</p>',
     '  <div class="card centered stack pc-game">',
     '    <p data-i18n="practice.start">Número de partida</p>',
@@ -257,7 +257,7 @@
       $('#practiceOther').addEventListener('click', newRound);
     }
     newRound();
-    ctx.show('#screenPractice');
+    ctx.show('#screenGame');
   }
 
   App.activityFlow.setup({
@@ -272,7 +272,7 @@
     },
     visualHtml: visualHtml,
     extraMarkup: PRACTICE_HTML,
-    extraScreens: ['#screenPractice'],
+    extraScreens: ['#screenGame'],
     ownTest: startPractice
   });
 })();

@@ -163,7 +163,7 @@
 
   /* ---- Practice: the four games, one under the other, one for each rule ---- */
   var PRACTICE_HTML = [
-    '<section id="screenPractice" class="hidden stack">',
+    '<section id="screenGame" class="hidden stack">',
     '  <div class="stack" id="practiceGames"></div>',
     '</section>'
   ].join('\n');
@@ -175,7 +175,7 @@
       var shuffled = App.utils.shuffle(g.numbers.slice());
       return '<article class="card stack">' + teacherFrameHtml({ d: g.d, numbers: shuffled }) + '</article>';
     }).join('');
-    ctx.show('#screenPractice');
+    ctx.show('#screenGame');
   }
 
   /* The frame beside an explanation slide (activity-flow puts it under the explanation, full width). */
@@ -196,7 +196,7 @@
     skipReal: true,
     gameHtml: gameHtml,
     extraMarkup: PRACTICE_HTML,
-    extraScreens: ['#screenPractice'],
+    extraScreens: ['#screenGame'],
     ownTest: startPractice
   });
 })();

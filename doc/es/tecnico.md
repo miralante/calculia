@@ -175,14 +175,44 @@ de repasar el último (la salida secundaria hacia la explicación).
 
 Fuera de la fila, a propósito: el modo hoja (`activity-flow-sheet.js`) conserva
 su fila horizontal («Comprobar» y «Otra ronda»), porque ninguna actividad lo
-usa; el juego de agrupar de Pares e impares (`tools/parity/app.js`) tiene un
-único botón principal, ya debajo de su respuesta; y los botones de las
+usa; el juego de agrupar de Pares e impares (`tools/parity-group-basic` y
+`tools/parity-group-big`, código compartido en `assets/js/parity-group.js`) tiene
+un único botón principal, ya debajo de su respuesta; y los botones de las
 diapositivas de explicación (`introBack`) pertenecen a la explicación, no a un test.
 
 Lo comprueba `npm run test:action-row` (`scripts/browser/action-row-smoke.js`):
 cada página de test debe tener sus acciones dentro de `.round-actions`, debajo de
-la tarjeta de la pregunta, y la actividad Pares e impares se recorre hasta su test
-a 320–1280 px. Un id de acción nuevo hay que añadirlo a `ACTION_IDS` del smoke.
+la tarjeta de la pregunta. Un id de acción nuevo hay que añadirlo a `ACTION_IDS` del smoke.
+
+#### 2.1.2 Tipos de página y la sección de menú
+
+Una página es una **actividad** (`body data-suite-kind="activity"`), que hace
+una actividad y tiene su propia sección, o una página **home** o **hub**
+(`data-suite-kind="home"` o `"hub"`), que lista tarjetas de actividad. La lista
+de tarjetas es la sección `#screenMenu`; una página de actividad no tiene
+`#screenMenu` ni `#activitiesMenu`. Los hubs enlazan cada tarjeta a la carpeta
+de su actividad (`../<slug>/`).
+
+Lo comprueba `scripts/checks/screen-menu.js` (lo ejecuta `check.js`, con
+`npm run lint`). Las 10 páginas que todavía listan varias actividades están en
+su lista `LEGACY` hasta que cada una se divida en un hub y una página por
+actividad; la comprobación falla si una entrada ya no lista actividades, así
+que la lista se reduce con cada división.
+
+**El esquema de división** (portada → hub → actividad, para todas las apps
+salvo Sinonimia y Ludia): el hub es una página `data-suite-kind="hub"` cuyo
+`#screenMenu` lista sus páginas de actividad; cada actividad tiene su carpeta y
+su página. Las actividades que comparten código lo guardan en un módulo
+compartido bajo `assets/js/`, no en la carpeta de una actividad. Pares e impares
+es la primera división: `tools/parity/` es el hub (3 tarjetas desde `data.js`),
+`tools/parity-learn/` es «Conoce» (una actividad con su explicación y su test), y
+`tools/parity-group-basic/` y `tools/parity-group-big/` son el juego de agrupar,
+ambos sobre `assets/js/parity-group.js`. Sus piezas compartidas son
+`assets/js/parity-shared.js` (colores, palabras, puntos, el texto de la
+explicación) y `assets/css/parity.css`. Lo comprueban `npm run test:parity-split`
+(`scripts/browser/parity-split-test.js`) y `npm run test:parity-ui`.
+
+Álgebra sigue el mismo esquema con siete actividades. El hub es tools/algebra/ y cada actividad tiene su página (tools/algebra-balance/ y las otras seis). El motor, los datos y los dibujos compartidos están en assets/js/algebra-*.js y assets/css/algebra.css; la clave de progreso sigue siendo algebra. El Calendario sigue el mismo esquema con cuatro actividades: el hub es tools/calendar/ y las páginas son tools/calendar-*/, con assets/js/calendar-*.js y assets/css/calendar.css compartidos. Datos y gráficos sigue el mismo esquema con nueve actividades: el hub es tools/charts/ y las páginas son tools/charts-*/, con assets/js/charts-*.js y assets/css/charts.css compartidos. Fracciones sigue el mismo esquema con tres actividades: el hub es tools/fractions-measures/ y las páginas son tools/fractions-parts/, fractions-decimals/ y fractions-decimal-point/, con assets/js/fractions-*.js y assets/css/fractions.css compartidos. Geometría sigue el mismo esquema con dos actividades: el hub es tools/geometry/ y las páginas son tools/geometry-angles/ y tools/geometry-sides/, con assets/js/geometry-activity.js y assets/js/geometry-data.js compartidos. Cálculo de cabeza sigue el mismo esquema con tres modos: el hub es tools/head-math/ y las páginas son tools/head-math-steps/, head-math-decompose/ y head-math-divide/, con assets/js/head-math-activity.js y assets/js/head-math-data.js compartidos. Medidas sigue el mismo esquema con dos actividades: el hub es tools/measures/ y las páginas son tools/measures-basics/ y tools/measures-ladder/, con assets/js/measures-activity.js y assets/js/measures-data.js compartidos. Cálculo mental (mental-math) sigue el mismo esquema con cuatro actividades: el hub es tools/mental-math/ y las páginas son tools/mental-math-anchors/, tools/mental-math-subtract/, tools/mental-math-head/ y tools/mental-math-groups/. Las tres páginas planas comparten assets/js/mental-math-activity.js y assets/js/mental-math-model.js, el recorrido comparte assets/js/mental-math-groups.js, y las cuatro comparten assets/js/mental-math-data.js y assets/css/mental-math.css. Dinero (money) sigue el mismo esquema con tres actividades: el hub es tools/money/ y las páginas son tools/money-enough/, tools/money-change/ y tools/money-prices/. Comparten assets/js/money-activity.js, assets/js/money-data.js y assets/css/money.css. Números (numbers) tiene dos actividades y no tiene hub: sus páginas son tools/numbers-units/ y tools/numbers-compare/, que enlazan directamente los hubs de grupo tools/numbers-group/ y tools/order-numbers/. Comparten assets/js/numbers-activity.js, assets/js/numbers-model.js, assets/js/numbers-typing.js, assets/js/numbers-counter.js, assets/js/numbers-data.js y assets/css/numbers.css.
 
 ### 2.2 Nivel 2 — Actividades (`tools/<slug>/`)
 
@@ -199,6 +229,18 @@ de una ronda **y baraja las opciones de respuesta** de cada pregunta.
 El barajado se hace con `App.utils.shuffle(...)` (Fisher–Yates en
 `assets/js/utils.js`); nunca con `sort(() => Math.random() - 0.5)`,
 que está sesgado y produce listas no uniformes.
+
+Hay **un único motor de barajado** para toda la suite: `assets/js/shuffle-engine.js`
+(`App.shuffle`), copia del canónico `apptonomia/scripts/suite/shuffle-engine.js`
+(lo lleva `sync-whole-files.js`). Lo usan el motor de test (`activity-flow-options.js`,
+que baraja la ronda al empezar y las opciones de cada pregunta al pintarla) y las
+actividades con otra mecánica: `App.shuffle.list`, `App.shuffle.options` y
+`App.shuffle.draw(batería, n)` (n tipos distintos de la batería, en orden al azar).
+Ninguna app escribe su propio barajado. La
+clave `keepOrder` (en la actividad o en una pregunta) desactiva ese barajado y
+solo se usa en las excepciones de esta sección. El motor no sabe de qué trata
+cada pregunta: las excepciones se declaran, no se dejan al criterio de la
+actividad.
 
 La razón es que el orden fijo enseña la **posición** del botón, no el
 contenido: el mismo niño que pasa una ronda entera en la que la
@@ -406,6 +448,7 @@ Las claves de configuración que lee el motor:
 | `test` | `'options'` (por defecto, una pregunta cada vez); `'sheet'` para el modo hoja, sin uso hoy |
 | `levelName` | Etiqueta del nivel en el test (las actividades de orden) |
 | `socratic` | Primer fallo: pista. Segundo fallo: explicación. Las demás opciones se bloquean hasta «Entendido» |
+| `keepOrder` | `true`: no se baraja ni la ronda ni las opciones (§2.2.1). Solo para las excepciones declaradas; una pregunta puede llevarla para sus opciones |
 | `review` | `'back'` (por defecto), `'rule'` (repasar la regla bajo la pregunta) o `'none'` |
 | `reinforce` | Las preguntas falladas se repiten en una mini-ronda hasta acertarlas todas (`App.reinforce`) |
 | `activities`, `menuPlacement` | Un menú de actividades, primero (por defecto) o después de los ejemplos; cada actividad puede tener sus propias diapositivas y ejemplos |

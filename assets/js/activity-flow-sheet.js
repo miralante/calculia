@@ -43,7 +43,8 @@
   /* The test stage of this mode: the progress, the round, and the two buttons. */
   function sheetHtml(config) {
     var html = [
-      '<section id="screenGame" class="hidden stack">',
+      '<section id="screenTest" class="hidden stack">',
+      '  <h2 class="activity-title hidden" id="testActivityTitle"></h2>',
       '  <div class="progress-bar" data-suite-progress>',
       '    <div class="progress-fill" id="progressFill"></div>',
       '    <span class="progress-text" id="progressText">0 / 0</span>' +
@@ -81,20 +82,23 @@
     s.currentSheet = sheetDef;
     s.currentLevel = level;
     if (config.levelName && level) $('#difficulty').textContent = config.levelName(level);
+    /* The line that names the activity you are in: the slides say it and so does
+       the sheet, so the name does not disappear when the practice starts. */
+    App.activityFlow.paintActivityTitle(ctx, '#testActivityTitle');
     if (config.transferKey) $('#transfer').classList.add('hidden');
     App.utils.drawRoundReset();
     s.sheet.set(sheetDef.buildRound(level).map(function (type, i) {
       return config.makeQuestion(type, i);
     }));
     s.roundCorrect = 0;
-    ctx.show('#screenGame');
+    ctx.show('#screenTest');
     s.sheet.render();
   }
 
   App.activityFlow.modes.sheet = {
     screens: function (config) {
       var menu = App.activityFlow.hasMenu(config);
-      return ['#screenIntro', '#screenReal'].concat(menu ? ['#screenMenu'] : []).concat(['#screenGame']);
+      return ['#screenLearn'].concat(menu ? ['#screenMenu'] : []).concat(['#screenTest']);
     },
 
     markup: function (ctx) {

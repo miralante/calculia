@@ -66,7 +66,7 @@
     "riddles": { "name": "Riddles", "detail": "What is it? Think and choose." },
     "patterns": { "name": "Patterns", "detail": "What comes next?" },
     "wallet": { "name": "The Wallet", "detail": "Pay the right price." },
-    "algebra": { "name": "The balance", "detail": "Letters, balances and graphs." },
+    "algebra": { "name": "Algebra", "detail": "Letters, balances and graphs." },
     "charts": { "name": "Data and charts", "detail": "Read what a chart tells you." },
     "calendar": { "name": "The Calendar", "detail": "Days, months and seasons." },
     "clock": { "name": "The Clock", "detail": "What time is it?" },

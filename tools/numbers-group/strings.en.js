@@ -9,6 +9,8 @@
     title: '🔢 The numbers',
     instruction: 'Choose what you want to practise',
 
+    notaTablas: '🔢 To count, add and multiply, go to {link}.',
+    notaTablasLink: 'Math Tables',
     demo: { badge: 'Demo' },
     group: {
       types: { name: 'Number types', detail: 'Natural numbers, integers, decimals and fractions.' },

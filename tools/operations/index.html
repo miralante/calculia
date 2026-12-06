@@ -33,7 +33,7 @@
 
     
 
-    <section id="screenGame" class="hidden stack screen-body">
+    <section id="screenTest" class="hidden stack screen-body">
       <div class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressFill"></div>
         <span class="progress-text" id="progressText">0 / 6</span>
@@ -60,7 +60,9 @@
     <!-- Explanation + real-life screens of «Cuentas rápidas de los números»
          (placevalue). Painted from strings keyed by the sub-activity id
          (assets/js/expo-screens.js). -->
-    <section id="expoScreen" class="hidden stack screen-body" aria-labelledby="expoTitleEl">
+    <!-- Explanation (screenLearn): the slides (learnExplain) and the real-life examples (learnReal). -->
+    <section id="screenLearn" class="hidden stack screen-body">
+    <div id="learnExplain" class="stack" aria-labelledby="expoTitleEl">
       <div class="row center-row">
         <p class="instruction" id="expoInstructionEl" data-i18n="expoInstruction"></p>
       </div>
@@ -80,9 +82,9 @@
       <div class="row intro-buttons">
         <button type="button" class="btn btn-secondary hidden" id="expoReal"></button>
       </div>
-    </section>
+    </div>
 
-    <section id="realScreen" class="hidden stack screen-body" aria-labelledby="realTitleEl">
+    <div id="learnReal" class="hidden stack" aria-labelledby="realTitleEl">
       <div class="row center-row">
         <p class="instruction" id="realInstructionEl" data-i18n="realInstruction"></p>
       </div>
@@ -94,6 +96,7 @@
         <button type="button" class="btn btn-secondary" id="realBack" data-i18n="realBack"></button>
         <button type="button" class="btn" id="realNext" data-i18n="realNext"></button>
       </div>
+    </div>
     </section>
 
     </main>
@@ -114,6 +117,7 @@
   <script src="../../assets/js/place-value.js"></script>
   <script src="../../assets/js/expo-screens.js"></script>
   <script src="../../assets/js/activity-glue.js"></script>
+  <script src="../../assets/js/learn-stages.js"></script>
   <script src="../../assets/js/classic-quiz.js"></script>
   <script src="app.js"></script>
   <script src="../../assets/js/sw-register.js"></script>
