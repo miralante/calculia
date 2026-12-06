@@ -141,6 +141,49 @@ Antes de eliminar algo de `assets/js/`, busca con grep cada
 función está muerta solo porque no la usa obviamente la actividad que
 estás mirando.
 
+#### 2.1.1 La fila de acciones de un test (`App.activityFlow.actionRowHtml`)
+
+Cada test pone sus botones de acción («Otra ronda →», «← Volver al menú»,
+«Repasar…») en una fila **debajo de la tarjeta de la pregunta**, nunca encima.
+La fila se construye en un único sitio, `actionRowHtml(actions)` en
+`assets/js/activity-flow.js`:
+
+```js
+App.activityFlow.actionRowHtml([
+  { id: 'newRound', key: 'ui.newRound', text: 'Otra ronda →' },
+  { id: 'testBack', key: 'ui.menuBack', text: '← Volver al menú' },
+  { id: 'orderNext', key: 'order.next', text: 'Otra ronda →', hidden: true }
+]);
+```
+
+Cada acción es `{ id, key, text, hidden }`: el id del elemento, la clave i18n
+de su texto, el texto hasta que i18n lo rellena, y si empieza oculta. La fila
+es un `<div class="round-actions stack">` de botones secundarios. El botón
+principal de la pregunta (`#btnNext`, `#orderCheck`) queda fuera de ella.
+
+Quién la usa:
+
+- el test de opciones (`assets/js/activity-flow-options.js`, `testOptionsHtml`):
+  «Otra ronda» y «← Volver al menú» cuando el menú va primero; si no, el botón
+  de repasar; el «Repasar la regla» de la regla va el último;
+- el juego de ordenar (`assets/js/number-sort-game.js`, `MARKUP`): «Otra ronda»
+  y «← Repasar la explicación». Ese archivo construye su marcado al cargarse, por
+  eso las cuatro páginas de ordenar cargan `activity-flow.js` antes que él.
+
+Orden: «Otra ronda» primero (el paso siguiente), «← Volver al menú» segundo, y el
+de repasar el último (la salida secundaria hacia la explicación).
+
+Fuera de la fila, a propósito: el modo hoja (`activity-flow-sheet.js`) conserva
+su fila horizontal («Comprobar» y «Otra ronda»), porque ninguna actividad lo
+usa; el juego de agrupar de Pares e impares (`tools/parity/app.js`) tiene un
+único botón principal, ya debajo de su respuesta; y los botones de las
+diapositivas de explicación (`introBack`) pertenecen a la explicación, no a un test.
+
+Lo comprueba `npm run test:action-row` (`scripts/browser/action-row-smoke.js`):
+cada página de test debe tener sus acciones dentro de `.round-actions`, debajo de
+la tarjeta de la pregunta, y la actividad Pares e impares se recorre hasta su test
+a 320–1280 px. Un id de acción nuevo hay que añadirlo a `ACTION_IDS` del smoke.
+
 ### 2.2 Nivel 2 — Actividades (`tools/<slug>/`)
 
 Cada actividad es autónoma e independiente (su propia clave de storage,

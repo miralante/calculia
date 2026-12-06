@@ -65,6 +65,8 @@ async function openActivity(browser, base, locale) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base + PAGE);
+  /* The activity opens on its menu: the first entry (0 to 9) starts the explanation. */
+  await page.locator('#activitiesMenu .btn-activity').first().click();
   await page.waitForSelector('#introNext', { state: 'visible' });
   return { context, page, errors };
 }
@@ -179,6 +181,7 @@ async function testFullRoundGivesAStarPerAnswer(browser, base) {
     await page.waitForSelector('#app-celebration:not(.hidden)');
     assert.equal(await page.textContent('#stars'), `${QUESTIONS} ⭐`, 'one star per right answer');
     await page.reload();
+    await page.locator('#activitiesMenu .btn-activity').first().click();
     await page.waitForSelector('#introNext', { state: 'visible' });
     assert.equal(await page.textContent('#stars'), `${QUESTIONS} ⭐`, 'the stars are still there after a reload');
     assert.deepEqual(errors, [], 'no page errors during a full round');

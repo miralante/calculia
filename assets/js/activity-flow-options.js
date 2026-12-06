@@ -74,10 +74,6 @@
     var html = [
       '<section id="screenGame" class="hidden stack">'
     ];
-    /* Without the menu first, the review button sits above the card. The menu-first buttons go below it. */
-    if (!menuFirst(config) && !rule && config.review !== 'none') {
-      html.push('  <button type="button" class="btn btn-secondary" id="testBack" data-i18n="ui.review">← Repasar la explicación</button>');
-    }
     html.push(
       '  <p class="round-header hidden" id="chainBanner" aria-live="polite"></p>',
       '  <p class="act-difficulty hidden" id="difficulty"></p>',
@@ -117,18 +113,20 @@
         '    </div>');
     }
     html.push('    </div>', '  </article>');
-    /* With the menu first, the test goes back to it and can deal another round: the actions sit below the card. */
+    /* The next button of the question, then the actions of the test, all below the card. With the
+       menu first: «Otra ronda», «← Volver al menú». Otherwise the way back to the explanation. The
+       rule's review comes last, as the ordering game puts it. */
+    var actions = [];
     if (menuFirst(config)) {
-      html.push(
-        '  <button type="button" class="btn btn-secondary" id="testBack" data-i18n="' + (config.menuBackKey || 'ui.menuBack') + '"></button>',
-        '  <button type="button" class="btn btn-secondary" id="newRound" data-i18n="ui.newRound">Otra ronda →</button>'
-      );
+      actions.push({ id: 'newRound', key: 'ui.newRound', text: 'Otra ronda →' });
+      actions.push({ id: 'testBack', key: config.menuBackKey || 'ui.menuBack', text: '← Volver al menú' });
+    } else if (!rule && config.review !== 'none') {
+      actions.push({ id: 'testBack', key: 'ui.review', text: '← Repasar la explicación' });
     }
-    if (rule) {
-      html.push('  <button type="button" class="btn btn-secondary" id="reviewRule" data-i18n="ui.reviewRule">Repasar la regla</button>');
-    }
+    if (rule) actions.push({ id: 'reviewRule', key: 'ui.reviewRule', text: 'Repasar la regla' });
     html.push(
       '  <button type="button" class="btn hidden" id="btnNext" data-i18n="ui.next">Siguiente →</button>',
+      '  ' + App.activityFlow.actionRowHtml(actions),
       '</section>'
     );
     return html.join('\n');

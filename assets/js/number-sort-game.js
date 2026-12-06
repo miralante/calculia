@@ -95,10 +95,13 @@
     '  </article>',
     '  <div class="response-block"><p class="feedback" id="orderFeedback" aria-live="polite"></p></div>',
     '  <button type="button" class="btn" id="orderCheck" data-i18n="order.check" disabled>Comprobar</button>',
-    '  <button type="button" class="btn btn-secondary hidden" id="orderNext" data-i18n="order.next">Otra ronda →</button>',
-    /* The buttons go under the practice, and the one that takes the reader back to the
-       explanation is the LAST of them: it is the secondary way out of the round. */
-    '  <button type="button" class="btn btn-secondary" id="orderReview" data-i18n="ui.review">← Repasar la explicación</button>',
+    /* The buttons go under the practice (App.activityFlow.actionRowHtml, so activity-flow.js loads
+       first). The one that takes the reader back to the explanation is the LAST of them: it is
+       the secondary way out of the round. */
+    '  ' + App.activityFlow.actionRowHtml([
+      { id: 'orderNext', key: 'order.next', text: 'Otra ronda →', hidden: true },
+      { id: 'orderReview', key: 'ui.review', text: '← Repasar la explicación' }
+    ]),
     '</section>'
   ].join('\n');
 

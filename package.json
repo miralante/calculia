@@ -14,6 +14,7 @@
     "test:ordinals-ui": "node scripts/browser/ordinals-ui-test.js",
     "test:quantities-words": "node scripts/browser/quantities-words-test.js",
     "test:parity-ui": "node scripts/browser/parity-ui-test.js",
+    "test:action-row": "node scripts/browser/action-row-smoke.js",
     "test:contrast": "powershell -ExecutionPolicy Bypass -File ..\\contrast\\check-contrast.ps1"
   },
   "devDependencies": {

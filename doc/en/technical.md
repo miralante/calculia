@@ -131,6 +131,49 @@ Before removing anything from `assets/js/`, grep every `tools/<slug>/app.js`
 for a caller — don't assume a function is dead just because it isn't
 obviously used by one activity you're looking at.
 
+#### 2.1.1 The action row of a test (`App.activityFlow.actionRowHtml`)
+
+Every test puts its action buttons (**Otra ronda →**, **← Volver al menú**,
+**Repasar…**) in one row **below the question card**, never above it. The
+row is built in one place, `actionRowHtml(actions)` in
+`assets/js/activity-flow.js`:
+
+```js
+App.activityFlow.actionRowHtml([
+  { id: 'newRound', key: 'ui.newRound', text: 'Otra ronda →' },
+  { id: 'testBack', key: 'ui.menuBack', text: '← Volver al menú' },
+  { id: 'orderNext', key: 'order.next', text: 'Otra ronda →', hidden: true }
+]);
+```
+
+Each action is `{ id, key, text, hidden }`: the element id, the i18n key of
+its label, the text until the i18n fills it, and whether it starts hidden.
+The row is a `<div class="round-actions stack">` of secondary buttons. The
+primary button of the question (`#btnNext`, `#orderCheck`) stays outside it.
+
+Who uses it:
+
+- the options test (`assets/js/activity-flow-options.js`, `testOptionsHtml`):
+  «Otra ronda» and «← Volver al menú» when the menu comes first, otherwise the
+  review button; the rule's review («Repasar la regla») comes last;
+- the ordering game (`assets/js/number-sort-game.js`, `MARKUP`): «Otra ronda»
+  and «← Repasar la explicación». That file builds its markup when it loads, so
+  the four ordering pages load `activity-flow.js` before it.
+
+Order: «Otra ronda» first (the next step), «← Volver al menú» second, and the
+review last (the secondary way out to the explanation).
+
+Not on the row, on purpose: the sheet mode (`activity-flow-sheet.js`) keeps its
+horizontal row («Comprobar» and «Otra ronda»), since no activity uses it; the
+agrupar game of Pares e impares (`tools/parity/app.js`) has one primary button,
+already below its response; and the buttons of the explanation slides
+(`introBack`) belong to the explanation, not to a test.
+
+Checked by `npm run test:action-row` (`scripts/browser/action-row-smoke.js`):
+every test page must keep its actions inside `.round-actions`, below the
+question card, and the parity activity is walked to its test at 320 to 1280 px.
+A new action id must be added to the smoke's `ACTION_IDS`.
+
 ### 2.2 Level 2 — Activities (`tools/<slug>/`)
 
 Each activity is autonomous and isolated (own storage key, no imports

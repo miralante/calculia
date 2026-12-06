@@ -312,10 +312,23 @@
     $('#realRestart').classList.toggle('hidden', !lastReal);
   }
 
+  /* The actions of a test: the buttons that follow the question card (the ordering tray, the
+     options card). One place for their markup, so every test puts them below the card, in the
+     same wrapper and in the order given. Each action is { id, key, text, hidden }: the i18n key
+     of its label (data-i18n), its text until the i18n fills it, and whether it starts hidden.
+     All are secondary buttons; the primary «Siguiente» stays on its own above them. */
+  function actionRowHtml(actions) {
+    return '<div class="round-actions stack">' + actions.map(function (a) {
+      return '<button type="button" class="btn btn-secondary' + (a.hidden ? ' hidden' : '') + '" id="' + a.id +
+        '" data-i18n="' + a.key + '">' + a.text + '</button>';
+    }).join('\n') + '</div>';
+  }
+
   /* ---- setup: the context, the markup, the stages and the mode ----------- */
   App.activityFlow = {
     fill: fill,
     items: items,
+    actionRowHtml: actionRowHtml,
     modes: modes,
     menuHtml: MENU_HTML,
     hasMenu: hasMenu,
