@@ -164,7 +164,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="manifest" href="manifest.json">
 </head>
-<body data-suite-kind="home">
+<body data-suite-kind="home" data-suite-blocks>
   <div class="container suite-home">
     <header>
       <div data-suite-header data-suite-logo="assets/img/icono.svg" data-suite-name="Calculia" data-suite-heading data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
@@ -181,7 +181,8 @@
       <a href="#mod-logica" class="ancla-modulo" style="--acento: var(--mod-memoria);"><span data-i18n="modLogica">🧩 Razonamiento y lógica</span></a>
     </nav>
 
-    <main class="suite-body stack modulos">
+    <main class="suite-body">
+    <div data-suite-block="catalogue" class="stack modulos">
 
       <!-- Bloque: Matemáticas. Las cards van de lo más sencillo a lo más
            avanzado: quien empieza por la primera encuentra siempre algo
@@ -457,7 +458,8 @@
         </div>
       </section>
 
-    </main>
+    </div>
+  </main>
 
     <footer data-suite-footer data-suite-base="./" data-suite-contact="hello@apptonomia.uk"></footer>
   </div>
