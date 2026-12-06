@@ -244,10 +244,11 @@
   text-align: center }
 
 /* The name of a figure in the gallery, and the caption of a real-life example:
-   the flow's classes, with the sizes of this activity. */
+   the flow's classes, with the sizes of this activity. The min-height that
+   reserved empty lines is gone: it left a hole of empty paper under a
+   one-line name. */
 .act-title,
 .real-text {
-  min-height: 3em;
   max-width: 560px;
   margin: 0;
   text-align: center;
@@ -255,7 +256,6 @@
 .real-text { line-height: inherit }
 .gallery-card .act-title {
   color: var(--mod-razonamiento);
-  font-size: 1.35rem;
   font-weight: 800;
   text-transform: capitalize;
 }

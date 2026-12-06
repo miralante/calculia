@@ -75,6 +75,7 @@
       '<section id="screenGame" class="hidden stack">'
     ];
     html.push(
+      '  <h2 class="activity-title hidden" id="testActivityTitle"></h2>',
       '  <p class="round-header hidden" id="chainBanner" aria-live="polite"></p>',
       '  <p class="act-difficulty hidden" id="difficulty"></p>',
       '  <div class="progress-bar" data-suite-progress>',
@@ -136,24 +137,9 @@
      says so (its own skipReal). Then the slides lead straight to the test. */
   function skipsReal(ctx) { return !!(ctx.config.skipReal || (ctx.current && ctx.current.skipReal)); }
 
-  /* The line above the slides names the activity you are in. When that
-     activity carries the name the header already shows —the tool's own
-     name, with its icon— the line is left out: the screen must not repeat
-     the title and its picture. The title of the tool is the h1 of the page
-     (the header); the activities of a tool have their own names, so the
-     line is only left out when the activity IS the tool. */
-  function paintActivityTitle(def) {
-    var title = $('#introActivityTitle');
-    var label = (def.picto + ' ' + def.name()).trim();
-    var header = document.querySelector('h1');
-    var head = header ? (header.textContent || '').trim() : '';
-    if (head && (head === label || head === def.name())) {
-      title.classList.add('hidden');
-      return;
-    }
-    title.textContent = label;
-    title.classList.remove('hidden');
-  }
+  /* The line above the slides that names the activity you are in is painted
+     by the shared flow (activity-flow.js): it knows the activity, and it
+     paints the same line in the stage of the examples. */
 
   /* The button under the slides: «Ver ejemplos reales», or «Empezar a practicar» when there are
      none. With the rule review it goes back to the test when the slides were opened from it;
@@ -211,6 +197,9 @@
     var def = ctx.current || config;
     var level = ctx.current ? App.activityFlow.levelOf(ctx, ctx.current) : null;
     paintChainBanner(ctx);
+    /* The line that names the activity you are in: the slides say it and so does
+       the test, so the name does not disappear when the practice starts. */
+    App.activityFlow.paintActivityTitle(ctx, '#testActivityTitle');
     /* The level badge (levelName) of an activity with levels. */
     if (config.levelName) {
       var badge = $('#difficulty');
@@ -613,7 +602,6 @@
       }
       ctx.state.intro = 0;
       ctx.state.real = 0;
-      paintActivityTitle(def);
       paintIntroContinue(ctx);
       ctx.paintIntro();
       ctx.show('#screenIntro');

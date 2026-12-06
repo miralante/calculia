@@ -140,6 +140,39 @@
      (an activity with a menu may share one set of slides), or the activity's own. */
   function source(ctx) { return (ctx.current && ctx.current.intro) ? ctx.current : ctx.config; }
 
+  /* The name of the activity you are in, with its pictogram: the line above
+     the slides, so the screen says WHICH activity of the menu it is (the
+     header only says the tool). It is left out when the activity IS the
+     tool: the header already shows that name, and the screen must not
+     repeat the title and its picture. */
+  function activityLabel(ctx) {
+    var def = ctx.current;
+    if (!def || typeof def.name !== 'function') return null;
+    var name = def.name();
+    var picto = (def.picto || '').trim();
+    /* Some tools write the pictogram inside the name of the activity. Then the
+       line takes the name as it is: the pictogram would appear twice. */
+    var label = name;
+    if (picto && label.indexOf(picto) !== 0) label = picto + ' ' + label;
+    var header = document.querySelector('h1');
+    var head = header ? (header.textContent || '').trim() : '';
+    if (head && (head === label || head === name)) return null;
+    return label;
+  }
+
+  /* Paints that line (or hides it, when there is no activity to name). */
+  function paintActivityTitle(ctx, selector) {
+    var title = $(selector);
+    if (!title) return;
+    var label = activityLabel(ctx);
+    if (label) {
+      title.textContent = label;
+      title.classList.remove('hidden');
+    } else {
+      title.classList.add('hidden');
+    }
+  }
+
   /* The level of an activity rises with the rounds completed in it. A menu entry with no levels
      has none (null). */
   function levelOf(ctx, def) {
@@ -177,6 +210,7 @@
     '  <div class="row center-row">',
     '    <p class="instruction" data-i18n="ui.realLabel">Ejemplos de la vida real</p>',
     '  </div>',
+    '  <h2 class="activity-title hidden" id="realActivityTitle"></h2>',
     '  <div class="progress-bar" id="realProgress" data-suite-progress role="progressbar" aria-valuemin="0"><div class="progress-fill" id="realProgressFill"></div></div>',
     '  <article class="card centered stack act-card--real">',
     '    <h2 class="act-title hidden" id="realTitle"></h2>',
@@ -252,6 +286,8 @@
     var copy = introCopy(ctx, i);
     paintText('#introTitle', copy ? copy.title : null);
     paintText('#introText', copy ? copy.text : null);
+    /* The line that names the activity you are in, above the slide. */
+    paintActivityTitle(ctx, '#introActivityTitle');
     /* The line above the slides: the activity's own, when it has one (a
        sub-activity of the menu can have its own heading, like its own
        slides). Without it, the line of the tool stays. */
@@ -295,6 +331,9 @@
     /* The title (optional: config.realTitle) goes above the picture; the text under it. */
     paintText('#realTitle', config.realTitle ? config.realTitle(i, src) : null);
     paintText('#realText', realCopy(ctx, i));
+    /* The line that names the activity you are in, above the example: the
+       examples of «Sumar» must say so, like the slides do. */
+    paintActivityTitle(ctx, '#realActivityTitle');
     if (ctx.slideBars) paintBar(ctx, '#realProgress', '#realProgressFill', i, src.real.length);
     /* The button under the examples: the activity can name its own text (the
        theory of a menu has no test to start, so it says what it does). */
@@ -333,6 +372,7 @@
     menuHtml: MENU_HTML,
     hasMenu: hasMenu,
     levelOf: levelOf,
+    paintActivityTitle: paintActivityTitle,
 
     setup: function (config) {
       var mode = modes[config.test === 'sheet' || config.test === 'gallery' ? config.test : 'options'];

@@ -94,6 +94,30 @@
     return { answer: answer, showHint: showHint, next: next };
   }
 
+  /* The name of the activity you are in, with its pictogram: the line above
+     the game, so the screen says WHICH activity of the menu it is (the header
+     only says the tool). It is the same line as the one of the three-stage
+     flow (assets/js/activity-flow.js): the element is made here, because the
+     game screen is the same one in all the classic activities. */
+  function paintActivityTitle(id, act) {
+    var screen = document.getElementById('screenGame');
+    if (!screen) return;
+    var title = document.getElementById('activityTitle');
+    if (!title) {
+      title = document.createElement('h2');
+      title.id = 'activityTitle';
+      title.className = 'activity-title';
+      screen.insertBefore(title, screen.firstChild);
+    }
+    var name = (App.i18n.t('activity.' + id + '.name') || '').trim();
+    var picto = (act && act.picto) ? String(act.picto).trim() : '';
+    /* Some tools write the pictogram inside the name of the activity. Then the
+       line takes the name as it is: the pictogram would appear twice. */
+    var label = name;
+    if (picto && label.indexOf(picto) !== 0) label = picto + ' ' + label;
+    title.textContent = label;
+  }
+
   /* host: { container: the element the menu is painted into,
              activities: DATA.activities (its key order is the menu order),
              open(id): called when a button is tapped }
@@ -119,7 +143,11 @@
         picto.setAttribute('aria-hidden', 'true');
         picto.textContent = act.picto;
         btn.insertBefore(picto, btn.firstChild);
-        btn.addEventListener('click', function () { host.open(id); });
+        btn.addEventListener('click', function () {
+          /* The line that names the activity goes with it to the game. */
+          paintActivityTitle(id, act);
+          host.open(id);
+        });
         grid.appendChild(btn);
       });
       cont.appendChild(grid);
