@@ -205,10 +205,8 @@
       var numerator = checked
         ? roundSheets.filter(function (s) { return s.correct === true; }).length
         : roundSheets.filter(function (s) { return s.selected !== null; }).length;
-      /* The bar is the page's one (#progressBar): an activity without it (slideProgress
-         false) has nothing to paint. */
-      if (progressFill) progressFill.style.width = (numerator / total * 100) + '%';
-      if (progressText) progressText.textContent = numerator + ' / ' + total;
+      progressFill.style.width = (numerator / total * 100) + '%';
+      progressText.textContent = numerator + ' / ' + total;
     }
 
     return {

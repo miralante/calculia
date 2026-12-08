@@ -72,8 +72,8 @@
 
   function paintQuizProgress() {
     var total = localeData().perRound;
-    $('#progressFill').style.width = (idxQ / total * 100) + '%';
-    $('#progressText').textContent = '';
+    $('#progressQuizFill').style.width = (idxQ / total * 100) + '%';
+    $('#progressQuizText').textContent = '';
   }
 
   function startQuizRound(level) {
@@ -254,8 +254,8 @@
 
   function paintPayProgress() {
     var total = localeData().perRound;
-    $('#progressFill').style.width = (idxP / total * 100) + '%';
-    $('#progressText').textContent = '';
+    $('#progressPayFill').style.width = (idxP / total * 100) + '%';
+    $('#progressPayText').textContent = '';
   }
 
   function renderPay() {

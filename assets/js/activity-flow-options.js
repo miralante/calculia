@@ -75,14 +75,15 @@
     var rule = isRule(config);
     var visual = config.socratic || config.testVisuals;
     var html = [
-      '<section id="screenTest" data-suite-bar class="hidden stack">'
+      '<section id="screenTest" class="hidden stack">'
     ];
     html.push(
       '  <p class="round-header hidden" id="chainBanner" aria-live="polite"></p>',
       '  <p class="act-difficulty hidden" id="difficulty"></p>',
-      /* The page has ONE bar (the suite's #progressBar, in the learning screen): the
-         test paints that same bar, and the chrome moves the row under the header to
-         the screen that is on. */
+      '  <div class="progress-bar" data-suite-progress>',
+      '    <div class="progress-fill" id="progressFill"></div>',
+      '    <span class="progress-text" id="progressText">0 / 0</span>',
+      '  </div>',
       '  <article class="card centered stack act-card--task">',
       /* Situation block: the problem, its picture and the answers. The response and help
          blocks sit inside it too, so the pause that moves the help keeps the same parent. */
@@ -270,12 +271,8 @@
        App.reinforce.paintBar. With the count of the questions already answered
        the bar was one step behind its own text, and it never reached the end:
        a round of six closed at 5/6 and a «repaso» of two closed at half. */
-    /* The bar is the page's one (#progressBar, in the learning screen): an activity
-       without it (slideProgress false) has nothing to paint. */
-    var fill = $('#progressFill');
-    var text = $('#progressText');
-    if (fill) fill.style.width = (((position + 1) / total) * 100) + '%';
-    if (text) text.textContent = (position + 1) + ' / ' + total;
+    $('#progressFill').style.width = (((position + 1) / total) * 100) + '%';
+    $('#progressText').textContent = (position + 1) + ' / ' + total;
     if (config.audio) {
       /* A spoken question is heard as it comes up, and can be heard again. */
       $('#testReplay').classList.toggle('hidden', !s.question.speak);
