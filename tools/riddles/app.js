@@ -24,7 +24,7 @@
   var progressFill = $('#progressFill');
   var progressText = $('#progressText');
   var starsEl = $('#stars');
-  var screenTest = $('#screenTest');
+  var screenTest = $('#content');
 
   /* Persistent progress (kept across browser closes) */
   var progress = App.storage.progressWith(CONFIG.toolId, { stars: 0 });
