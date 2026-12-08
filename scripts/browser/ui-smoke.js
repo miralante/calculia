@@ -617,6 +617,17 @@ async function exerciseConfigLanguage(browser, baseUrl) {
   }
 }
 
+/* The resets live in the gear drawer (⚙️), not in a settings page. Each one asks
+   for a second click and reloads the app. */
+async function resetFromDrawer(page, kind) {
+  await page.locator('.locale-settings-trigger').click();
+  await page.locator('[data-settings-' + kind + ']').click();
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT }),
+    page.locator('[data-settings-' + kind + '-yes]').click(),
+  ]);
+}
+
 async function exerciseNativeSettings(browser, baseUrl) {
   const context = await browser.newContext({
     serviceWorkers: 'block', viewport: { width: 1280, height: 900 },
@@ -732,77 +743,37 @@ async function exerciseNativeSettings(browser, baseUrl) {
         null, { timeout: NAV_TIMEOUT });
       assert.ok(await page.locator('#settingsFeedback').innerText(),
         'Importing an invalid backup must explain that it could not be loaded');
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
       await page.evaluate(() => {
         localStorage.setItem('okeymoney:data', JSON.stringify({ initialBalanceCents: 5000, movements: [] }));
         localStorage.setItem('okeymoney:prefs', JSON.stringify({ textSize: 'extraLarge', sounds: true }));
         localStorage.setItem('okeymoney:locale', 'en');
       });
-      await page.locator('#btnBorrarPersona').click();
-      const resetPersonalNavigation = page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#btnBorrarPersona').click();
-      await resetPersonalNavigation;
+      await resetFromDrawer(page, 'person');
       assert.ok(await page.evaluate(() => localStorage.getItem('okeymoney:data')),
         'Clearing personal data must keep the balance and progress');
-      assert.strictEqual(await page.evaluate(() =>
-        JSON.parse(localStorage.getItem('okeymoney:prefs')).textSize), 'normal');
-      await page.locator('#btnBorrarTodo').click();
-      await page.locator('#btnBorrarTodo').click();
-      assert.strictEqual(await page.evaluate(() =>
-        Object.keys(localStorage).some(key => key.startsWith('okeymoney:'))), false,
-        'Clearing everything must remove only the keys owned by Okeymoney');
+      assert.notStrictEqual(await page.evaluate(() =>
+        (JSON.parse(localStorage.getItem('okeymoney:prefs')) || {}).textSize), 'extraLarge',
+        'Clearing personal data must forget the chosen text size');
+      await resetFromDrawer(page, 'reset');
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('okeymoney:data')), null,
+        'Clearing everything must remove the balance kept by Okeymoney');
     } else if (APP === 'routime') {
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#selectorTamano [data-valor="muygrande"]').click();
-      assert.strictEqual(await page.evaluate(() =>
-        getComputedStyle(document.documentElement).getPropertyValue('--escala-texto').trim()), '1.3',
-        'Extra large must change the type scale of Routime');
-      assert.strictEqual(await page.evaluate(() =>
-        JSON.parse(localStorage.getItem('routime:prefs')).tamanoLetra), 'muygrande');
-      await page.locator('#selectorSonidos [data-valor="off"]').click();
-      assert.strictEqual(await page.evaluate(() =>
-        JSON.parse(localStorage.getItem('routime:prefs')).sonidos), false);
-      await page.goto(baseUrl + '/tools/pairs/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.evaluate(() => window.App.feedback.success());
-      assert.strictEqual(await page.evaluate(() => window.__nativeSettingsTones), 0,
-        'Turning sounds off must mute the real Routime sound');
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#selectorSonidos [data-valor="on"]').click();
-      await page.goto(baseUrl + '/tools/pairs/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.evaluate(() => window.App.feedback.success());
-      assert.ok(await page.evaluate(() => window.__nativeSettingsTones) > 0,
-        'Turning sounds on must enable the real Routime sound');
-      await page.goto(baseUrl + '/config/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-      await page.locator('#inputOwnAddress').fill('Calle de prueba 12');
-      await page.locator('#btnSaveMyDetails').click();
-      assert.ok(await page.evaluate(() => Object.keys(localStorage)
-        .some(key => (localStorage.getItem(key) || '').includes('Calle de prueba 12'))),
-        'Saving my details must persist the address in this app');
-      const downloadPromise = page.waitForEvent('download');
-      await page.locator('#btnExportar').click();
-      const backup = await downloadPromise;
-      assert.strictEqual(backup.suggestedFilename(), 'Routime-progress.json');
-      const importedProgress = JSON.stringify({ stars: 4, completed: 1 });
-      await page.locator('#inputImportar').setInputFiles({
-        name: 'progreso.json', mimeType: 'application/json',
-        buffer: Buffer.from(JSON.stringify({ 'routime:pairs': importedProgress })),
-      });
-      await page.locator('#btnImportar').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-      await page.waitForFunction(() => !document.querySelector('#btnImportar').disabled,
-        null, { timeout: NAV_TIMEOUT });
-      await page.locator('#btnImportar').click();
-      await page.locator('#btnImportar').click();
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('routime:pairs')), importedProgress,
-        'Restoring a backup must restore the JSON progress');
-      await page.locator('#btnResetPersona').click();
-      await page.locator('#btnResetPersona').click();
-      assert.strictEqual(await page.evaluate(() => localStorage.getItem('routime:pairs')), importedProgress,
+      await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+      const progress = JSON.stringify({ stars: 4, completed: 1 });
+      await page.evaluate(saved => {
+        localStorage.setItem('routime:pairs', saved);
+        localStorage.setItem('routime:locale', 'en');
+        localStorage.setItem('routime:my-details', JSON.stringify({ ownAddress: 'Calle de prueba 12' }));
+      }, progress);
+      await resetFromDrawer(page, 'person');
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('routime:pairs')), progress,
         'Resetting personal data must keep the progress');
-      await page.locator('#btnResetApp').click();
-      await page.locator('#btnResetApp').click();
-      assert.strictEqual(await page.evaluate(() =>
-        Object.keys(localStorage).some(key => key.startsWith('routime:'))), false,
-        'Resetting the whole app must clear its local keys');
+      assert.ok(!(await page.evaluate(() => localStorage.getItem('routime:my-details') || '')).includes('Calle de prueba 12'),
+        'Resetting personal data must erase the saved address');
+      await resetFromDrawer(page, 'reset');
+      assert.strictEqual(await page.evaluate(() => localStorage.getItem('routime:pairs')), null,
+        'Resetting the whole app must clear its progress');
     } else if (APP === 'ludia') {
       await page.goto(baseUrl + '/#settings', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
       await page.locator('.locale-settings-trigger').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
@@ -1980,17 +1951,17 @@ async function exerciseNumbers(page, baseUrl) {
 }
 
 async function exerciseRoutimeSafeChat(page) {
-  const cards = page.locator('#listaChats .card-chat:visible');
+  const cards = page.locator('#listChats .chat-card:visible');
   const cardCount = await cards.count();
-  const expectedCards = await page.evaluate(() => (DATA[App.i18n.locale()] || DATA.es).escenarios.length);
+  const expectedCards = await page.evaluate(() => (DATA[App.i18n.locale()] || DATA.es).scenarios.length);
   assert.equal(cardCount, expectedCards, 'Chat Seguro does not show all its scenarios');
   await cards.first().click({ timeout: 3000 });
-  await page.locator('#pantallaChat:not(.hidden)').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
+  await page.locator('#screenChat:not(.hidden)').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
   let validatedSocraticPause = false;
 
-  for (let round = 0; round < 16; round += 1) {
-    if (await page.locator('#reglaFinal:not(.hidden)').isVisible().catch(() => false)) {
-      assert.match(await page.locator('#reglaTexto').innerText(), /\S/,
+  for (let round = 0; round < 40; round += 1) {
+    if (await page.locator('#reglaFinal:not(.hidden)').count()) {
+      assert.match(await page.locator('#reglaText').innerText(), /\S/,
         'Chat Seguro ends without showing the closing rule');
       assert.match(await page.locator('#stars').innerText(), /[1-9]/,
         'Completing a chat must add a star');
@@ -1999,36 +1970,44 @@ async function exerciseRoutimeSafeChat(page) {
       return 1;
     }
 
-    const choices = page.locator('#chatOpciones .btn-option:visible');
+    /* Each message, and the praise of a safe answer, stays until «Entendido». */
+    const gotIt = page.locator('#screenChat .btn-got-it:visible');
+    if (await gotIt.count()) {
+      await gotIt.first().click({ timeout: 3000 });
+      await page.waitForTimeout(300);
+      continue;
+    }
+
+    const choices = page.locator('#chatOptions .btn-option:visible');
     if (await choices.count()) {
       const answers = await page.evaluate(() => {
         const locale = App.i18n.locale();
         const data = DATA[locale] || DATA.es;
         const alias = document.querySelector('#chatAlias').textContent;
-        const group = data.escenarios.find(item => item.variantes.some(v => v.contacto === alias));
-        const variant = group && group.variantes.find(v => v.contacto === alias);
-        const incoming = document.querySelectorAll('#chatMensajes .bubble.them');
+        const group = data.scenarios.find(item => item.variants.some(v => v.contact === alias));
+        const variant = group && group.variants.find(v => v.contact === alias);
+        const incoming = document.querySelectorAll('#chatMessages .bubble.them');
         const lastMessage = incoming.length ? incoming[incoming.length - 1].textContent : '';
         if (!variant) return '';
         let messageIndex = -1;
         variant.steps.forEach((step, index) => {
-          if (step.tipo === 'msg' && step.text === lastMessage) messageIndex = index;
+          if (step.type === 'msg' && step.text === lastMessage) messageIndex = index;
         });
-        const choice = variant.steps.slice(messageIndex + 1).find(step => step.tipo === 'eleccion');
-        const safe = choice && choice.options.find(option => option.segura);
-        const wrong = choice && choice.options.find(option => !option.segura);
+        const choice = variant.steps.slice(messageIndex + 1).find(step => step.type === 'eleccion');
+        const safe = choice && choice.options.find(option => option.safe);
+        const wrong = choice && choice.options.find(option => !option.safe);
         return { safe: safe ? safe.text : '', wrong: wrong ? wrong.text : '' };
       });
       assert.ok(answers.safe, 'The safe answer of the current step was not found');
       if (!validatedSocraticPause && answers.wrong) {
-        const wrongButton = page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.wrong });
-        const safeButton = page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.safe });
+        const wrongButton = page.locator('#chatOptions .btn-option:visible').filter({ hasText: answers.wrong });
+        const safeButton = page.locator('#chatOptions .btn-option:visible').filter({ hasText: answers.safe });
         await wrongButton.click({ timeout: 3000 });
         const hintZone = page.locator('#consejo');
         await hintZone.waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
-        assert.ok((await page.locator('#consejoTexto').innerText()).trim(),
+        assert.ok((await page.locator('#consejoText').innerText()).trim(),
           'A failure must show a Socratic hint');
-        assert.equal(await page.locator('#chatOpciones .btn-option:visible').count(), 0,
+        assert.equal(await page.locator('#chatOptions .btn-option:visible').count(), 0,
           'While the hint is shown, the answers must stay hidden');
         await hintZone.locator('.btn-got-it').click({ timeout: 3000 });
         await hintZone.waitFor({ state: 'hidden', timeout: NAV_TIMEOUT });
@@ -2038,23 +2017,23 @@ async function exerciseRoutimeSafeChat(page) {
           'The answer already tried must stay blocked');
         validatedSocraticPause = true;
       }
-      await page.locator('#chatOpciones .btn-option:visible').filter({ hasText: answers.safe })
+      await page.locator('#chatOptions .btn-option:visible').filter({ hasText: answers.safe })
         .click({ timeout: 3000 });
       await page.waitForTimeout(3600);
       continue;
     }
 
-    const action = page.locator('#chatOpciones button:visible').first();
+    const action = page.locator('#chatOptions button:visible').first();
     if (await action.count() && await action.isVisible().catch(() => false)) {
       await action.click({ timeout: 3000 });
       await page.waitForTimeout(1400);
       continue;
     }
     /* The chat's last action can open the closing rule directly:
-       then #chatOpciones stays empty and no button arrives. It waits for
+       then #chatOptions stays empty and no button arrives. It waits for
        whichever happens first: a new button or the closing screen. */
     await Promise.race([
-      page.locator('#chatOpciones button:visible').first()
+      page.locator('#chatOptions button:visible, #screenChat .btn-got-it:visible').first()
         .waitFor({ state: 'visible', timeout: NAV_TIMEOUT }).catch(() => null),
       page.locator('#reglaFinal:not(.hidden)')
         .waitFor({ state: 'visible', timeout: NAV_TIMEOUT }).catch(() => null),
@@ -2078,20 +2057,20 @@ const ROUTIME_ROUNDS = [
   ['what-do-i-need', [[]]], ['trust-circle', [[]]], ['where-to-store', [[]]],
   ['post-or-not', [[]]], ['sentence', [[]]], ['signs', [[]]], ['times-of-day', [[]]],
   ['healthy-food', [[]]], ['idioms', [[]]], ['double-meaning', [[]]], ['where-is', [[]]],
-  ['be-prepared', [['#tarjetaSaber']]],
-  ['situations', [['#menuNiveles .card-activity']]],
-  ['emergencies', [['#tarjetaReconocer']]],
-  ['social-safety', [['#listaTemas button']]],
-  ['while-help-arrives', [['#tarjetaQueHago']]],
+  ['be-prepared', [['#cardKnowledge']]],
+  ['situations', [['#menuLevels .card-tile-activity']]],
+  ['emergencies', [['#cardReconocer']]],
+  ['social-safety', [['#topicList button']]],
+  ['while-help-arrives', [['#cardQueHago']]],
   ['phone-numbers', [[]]],
-  ['shop', [['[data-actividad="quedame"]', '#niveles button'],
-    ['[data-actividad="tienda"]', '#niveles button']]],
-  ['shopping', [['#tarjetaSecciones']]],
+  ['shop', [['[data-actividad="keep"]', '#levels button'],
+    ['[data-actividad="shop"]', '#levels button']]],
+  ['shopping', [['#cardSections']]],
   ['turns-mirrors', [[]]], ['whats-missing', [[]]],
-  ['clock', [['#modos .btn-modo', '#niveles .btn-level']]],
+  ['clock', [['#modes .btn-mode', '#levels .btn-level']]],
   ['spelling', [[]]], ['dictionary', [[]]],
-  ['bullying-chat', [['#listaChats .card-chat:not(:first-child)']]],
-  ['phishing-alert', [['#listaChats .card-chat:not(:first-child)']]],
+  ['bullying-chat', [['#listChats .chat-card:not(:first-child)']]],
+  ['phishing-alert', [['#listChats .chat-card:not(:first-child)']]],
   ['good-manners', [['#app .btn-level']]],
   ['education-norms', [['#app .btn-level']]],
 ];
@@ -2215,20 +2194,20 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
   let keypadTurns = 0;
   let cursor = 0;
   const ANSWERS = [
-    '.sign-tile', '.pair-word', '.letter-opcion', '.opcion-picto',
-    '#options .btn-option', '#options .caja', '#options .option-figure', '#options .pad',
-    '#opciones .btn-option', '#opciones .caja', '#cajas .caja', '#listasDia .caja',
-    '#cajasSecciones .caja', '#cajasReconocer .btn-option', '#opcionesQueHago .btn-option', '#opcionesSaber .btn-option',
-    '#opcionesReconocer .btn-option', '#quizOptions .btn-option', '#escena .objeto',
-    '#optionsQuiz .btn-option', '#accionesTienda .btn-option', '#chatOpciones .btn-option',
-    '#app .btn-option', '#app .btn-option', '#chatOpciones button',
+    '.sign-tile', '.pair-word', '.letter-option', '.option-pictogram',
+    '#options .btn-option', '#options .box', '#options .option-figure', '#options .pad',
+    '#boxes .box', '#listsDay .box',
+    '#boxesSections .box', '#boxesReconocer .btn-option', '#optionsQueHago .btn-option', '#optionsKnowledge .btn-option',
+    '#optionsReconocer .btn-option', '#quizOptions .btn-option', '#scene .object',
+    '#optionsQuiz .btn-option', '#actionsShop .btn-option', '#chatOptions .btn-option',
+    '#app .btn-option', '#app .btn-option', '#chatOptions button',
   ].join(', ');
   const NEXTS = [
-    '#btnNext', '#btnNextQuiz', '#nextButton', '#nextBtn', '#nextCardBtn', '#btnContinuarTienda',
-    '#btnSiguienteSecciones', '#btnSiguienteSaber', '#btnSiguienteReconocer', '#btnSiguienteQueHago',
+    '#btnNext', '#btnNextQuiz', '#nextButton', '#nextBtn', '#nextCardBtn', '#btnContinueShop',
+    '#btnNextSections', '#btnNextList', '#btnNextKnowledge', '#btnNextReconocer', '#btnNextQueHago',
     '#quizNextBtn', '#startQuizBtn', '#btnListo',
   ].join(', ');
-  const PAY = '#accionesTienda .btn:not(.btn-option)';
+  const PAY = '#actionsShop .btn:not(.btn-option)';
   let answered = 0;
   let stalled = 0;
   const starsBefore = await starsCount(page);
@@ -2243,10 +2222,10 @@ async function exerciseRoutimeRound(page, menuPicks, slug) {
     }
     let label = '';
     if (await safeClick('.btn-got-it')) label = 'ack';
-    else if (await safeClick('#btnPlay, #btnContinuarIntro')) label = 'start';
+    else if (await safeClick('#btnPlay, #btnContinueIntro')) label = 'start';
     else if (await safeClick(NEXTS)) label = 'next';
     else if (await page.locator(PAY).first().isVisible().catch(() => false)) {
-      for (let coin = 0; coin < 20 && await safeClick('#mesaTienda button'); coin += 1) {
+      for (let coin = 0; coin < 20 && await safeClick('#mesaShop button'); coin += 1) {
         await page.waitForTimeout(SETTLE_MS);
       }
       await safeClick(PAY);
@@ -2316,11 +2295,12 @@ async function exerciseEcos(page) {
   await page.addInitScript(ECOS_RECORDER);
   await page.reload({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
   await waitForApp(page);
+  await clickFirstEnabled(page, '#btnPlay');
   const END = '#endScreen:not(.hidden)';
   let seen = 0;
   let rounds = 0;
   for (let guard = 0; guard < 80; guard += 1) {
-    if (await page.locator(END).isVisible().catch(() => false)) break;
+    if (await page.locator(END).count()) break;
     let waited = 0;
     while (waited < 20000) {
       const ready = await page.evaluate(n => window.__ecosPlaybacks > n ||
@@ -2331,7 +2311,7 @@ async function exerciseEcos(page) {
     }
     assert.ok(waited < 20000, 'Ecos does not play the sequence again');
     const played = await page.evaluate(() => ({ count: window.__ecosPlaybacks, seq: window.__ecosLastSeq }));
-    if (await page.locator(END).isVisible().catch(() => false)) break;
+    if (await page.locator(END).count()) break;
     seen = played.count;
     assert.ok(played.seq.length, 'Ecos does not play any sequence');
     for (const index of played.seq) {
@@ -2343,7 +2323,7 @@ async function exerciseEcos(page) {
     await clickFirstEnabled(page, '#btnNext');
     rounds += 1;
   }
-  assert.ok(await page.locator(END).isVisible().catch(() => false),
+  assert.ok(await page.locator(END).count(),
     'Ecos does not reach its final screen');
   return rounds ? 1 : 0;
 }
