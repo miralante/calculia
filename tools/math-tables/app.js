@@ -231,18 +231,18 @@
     attempts = 0;
     $('#progressFill').style.width = ((index / round.length) * 100) + '%';
     $('#progressText').textContent = '';
+    /* The question has no balls: they come in the help block, after a try (right or wrong). */
+    $('#quizVisual').classList.add('hidden');
+    $('#quizVisual').innerHTML = '';
     /* Equation prompt: always "a sym b = ?" so the same layout serves
        every operation regardless of which input the user uses. */
     if (isAudio()) {
       $('#quizPrompt').textContent = App.i18n.t('audioPrompt');
-      $('#quizVisual').classList.add('hidden');
       $('#quizReplay').classList.remove('hidden');
       speakItem(item);
     } else {
       $('#quizPrompt').textContent = equationText(item, false) + ' = ?';
-      $('#quizVisual').classList.remove('hidden');
       $('#quizReplay').classList.add('hidden');
-      renderVisual($('#quizVisual'), item, false);
     }
     $('#feedback').textContent = '';
     clearHelp();
