@@ -165,9 +165,11 @@
         name: 'Potencias', detail: 'Multiplicar muchas veces el mismo número.',
         intro: {
           1: { title: 'Potencia es multiplicar lo mismo', text: '2³ se lee «2 elevado a 3».' },
-          2: { title: 'El número pequeño cuenta las repeticiones', text: 'Se llama exponente.' },
-          3: { title: 'Las tres partes', text: '' },
-          4: { title: 'El juego', text: 'Pon cada nombre en su sitio.' }
+          2: { title: 'El número de arriba cuenta las veces', text: 'Ese número se llama exponente.' },
+          3: { title: 'Una potencia tiene tres partes', text: '' },
+          /* La última diapositiva es el juego: su título («El juego») no decía nada,
+             así que solo queda la explicación y la instrucción del juego. */
+          4: { title: '', text: 'Pon cada nombre en su sitio.' }
         }
       }
     },
@@ -298,11 +300,11 @@
       parts: { base: 'Base', exp: 'Exponente', pow: 'Potencia' },
       /* El sitio vacío del juego: el nombre que le toca. */
       partsAria: { base: 'Sitio de la base', exp: 'Sitio del exponente', pow: 'Sitio de la potencia' },
-      namesPick: 'Arrastra un nombre a su sitio, o tócalo y luego el sitio.',
-      namesPlace: 'Ahora toca o arrastra el nombre al sitio donde va.',
+      namesPick: 'Toca un nombre y luego el sitio donde va. También puedes arrastrarlo.',
+      namesPlace: 'Ahora toca el sitio donde va.',
       namesRight: '¡Eso es!',
       namesWrong: 'Ese nombre va en otro sitio. Prueba otra vez.',
-      namesDone: '¡Muy bien! Cada parte de la potencia ya tiene su nombre.',
+      namesDone: '¡Muy bien! Cada parte ya tiene su nombre.',
       /* La práctica: las dos maneras de practicar una potencia. */
       practiceTitle: 'Empezar a practicar',
       practiceExp: 'Pon un número entre el 2 y 5 para el exponente.',
@@ -313,7 +315,9 @@
       calc: 'Calcular',
       empty: 'Escribe un número',
       range: 'Pon un número entre el 2 y el 5.',
-      again: 'Otra vez'
+      again: 'Otra vez',
+      /* La pantalla del final de la ronda: las tres potencias ya resueltas. */
+      endTitle: 'Estas son tus potencias:'
     },
 
     answerName: { add: 'Sumar', sub: 'Restar', mul: 'Multiplicar', div: 'Dividir' },

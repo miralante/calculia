@@ -163,9 +163,11 @@
         name: 'Powers', detail: 'Multiply the same number many times.',
         intro: {
           1: { title: 'A power is multiplying the same thing', text: '2³ is read «2 to the power of 3».' },
-          2: { title: 'The small number counts the repetitions', text: 'It is called the exponent.' },
-          3: { title: 'The three parts', text: '' },
-          4: { title: 'The game', text: 'Put each name in its place.' }
+          2: { title: 'The number on top says how many times', text: 'That number is called the exponent.' },
+          3: { title: 'A power has three parts', text: '' },
+          /* The last slide is the game: its title («The game») said nothing, so only
+             the explanation and the game's own instruction are left. */
+          4: { title: '', text: 'Put each name in its place.' }
         }
       }
     },
@@ -293,11 +295,11 @@
       parts: { base: 'Base', exp: 'Exponent', pow: 'Power' },
       /* The empty place of the game: the name that goes in it. */
       partsAria: { base: 'Place for the base', exp: 'Place for the exponent', pow: 'Place for the power' },
-      namesPick: 'Drag a name to its place, or tap it and then the place.',
-      namesPlace: 'Now tap or drag the name to its place.',
+      namesPick: 'Tap a name, then the place it goes. You can also drag it.',
+      namesPlace: 'Now tap the place it goes.',
       namesRight: 'That is it!',
-      namesWrong: 'That name goes somewhere else. Try again.',
-      namesDone: 'Well done! Every part of the power has its name.',
+      namesWrong: 'That name goes in another place. Try again.',
+      namesDone: 'Well done! Each part has its name now.',
       /* The practice: the two ways of practising a power. */
       practiceTitle: 'Start practising',
       practiceExp: 'Put a number between 2 and 5 for the exponent.',
@@ -308,7 +310,9 @@
       calc: 'Calculate',
       empty: 'Type a number',
       range: 'Put a number between 2 and 5.',
-      again: 'Again'
+      again: 'Again',
+      /* The screen at the end of the round: the three powers, already worked out. */
+      endTitle: 'These are your powers:'
     },
 
     answerName: { add: 'Add', sub: 'Subtract', mul: 'Multiply', div: 'Divide' },

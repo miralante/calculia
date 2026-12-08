@@ -383,6 +383,11 @@ Dos opciones permiten usar el modo 'options' sin copiar su flujo:
   uno, bajo «Paso 1 de 3»; la pregunta puntúa una vez, en su último paso, y solo
   si no se falló ningún paso. Divisibilidad lo usa para las reglas (última cifra,
   y después la comprobación).
+- La práctica propia de Potencias cierra con su propia pantalla de resultados: la
+  pantalla de logros (`celebrate`) toma `<main>` mientras está, así que tapa la
+  práctica; el botón «A por más» es su enganche `after`
+  (`celebrate(mensaje, after, línea)`), y al cerrarlo sale la pantalla de los
+  resultados con las tres potencias de la ronda.
 
 #### 2.2.4 Esqueletos de actividad: general, enseñar–vida real–test y juegos
 

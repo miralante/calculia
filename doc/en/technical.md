@@ -364,6 +364,10 @@ Two options let an activity use the 'options' mode without copying its flow:
   instead of its own prompt and options. The steps are answered one at a time,
   under «Step 1 of 3»; the question scores once, at its last step, and only if no
   step was missed. Divisibility uses it for the rules (last digit, then the check).
+- The own practice of Powers ends with its own screen of results. The achievement
+  screen (`celebrate`) takes over `<main>` while it is on screen, so it hides the
+  practice; «A por más» is its `after` hook (`celebrate(message, after, line)`), and
+  closing it brings out the screen of results with the three powers of the round.
 
 #### 2.2.4 Activity skeletons: general, teach–real life–test, and play
 

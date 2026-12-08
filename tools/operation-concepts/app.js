@@ -763,6 +763,18 @@
     '    <button type="button" class="btn btn-secondary" id="powNext">→</button>',
     '  </div>',
     '  <button type="button" class="btn btn-secondary" id="powAgain"></button>',
+    '</section>',
+    '<!-- La pantalla del final de la ronda: las tres potencias ya resueltas. La pantalla de',
+    '     logros toma <main> mientras está, así que esta queda tapada; sale cuando el cierre',
+    '     de la celebración («A por más») la destapa. -->',
+    '<section id="screenPowerEnd" class="hidden stack">',
+    '  <div class="row center-row">',
+    '    <p class="instruction" id="powEndTitle"></p>',
+    '  </div>',
+    '  <article class="card centered stack">',
+    '    <div class="stack" id="powEndList"></div>',
+    '  </article>',
+    '  <button type="button" class="btn" id="powEndAgain"></button>',
     '</section>'
   ].join('\n');
 
@@ -796,6 +808,8 @@
     byId('powBothExp').value = '';
     byId('powBothFeedback').textContent = '';
     byId('powBothResult').innerHTML = '';
+    /* The powers of the round, to write them out on the screen of the results. */
+    powerResults = {};
     resetPowerAnswers();
   }
 
@@ -803,6 +817,9 @@
      answered slides; when the last one is answered, the round ends with the achievement screen. */
   var POWER_SLIDES = 3;
   var powerAnswered = {}, powerAwarded = false;
+  /* The three powers of the round (the base and the exponent of each slide), for the
+     screen of the results. */
+  var powerResults = {};
   function resetPowerAnswers() {
     powerAnswered = {};
     powerAwarded = false;
@@ -830,12 +847,29 @@
     }
     powerCtx.save();
     powerCtx.paintStars();
-    /* No action of its own: «A por más» goes back to the entry point of the activity, as in the others. */
-    App.feedback.celebrate(t('core.roundComplete'), null, App.feedback.starsGoal(progress.stars));
+    /* The achievement screen takes over <main> while it is on screen (the shared CSS hides
+       everything that is not the celebration), so the answers of the practice stay under it.
+       «A por más» is its `after` hook: it closes the celebration and the screen of the
+       results comes out, with the three powers of the round written out. */
+    App.feedback.celebrate(t('core.roundComplete'), showPowerEnd, App.feedback.starsGoal(progress.stars));
+  }
+  /* The screen of the results: the three powers of the round, each one with its
+     multiplication. It comes out when the learner closes the achievement screen. */
+  function showPowerEnd() {
+    var html = '';
+    ['exp', 'base', 'both'].forEach(function (key) {
+      var r = powerResults[key];
+      if (r) html += powerHtml(r.b, r.e, 'exponent');
+    });
+    byId('powEndList').innerHTML = html;
+    powerCtx.show('#screenPowerEnd');
+    byId('powEndAgain').focus();
   }
   function nextPowerRound() {
     newPower();
     showPowerSlide(0);
+    /* The screen of the results is the one visible when this comes from its button. */
+    if (powerCtx) powerCtx.show('#screenPower');
   }
 
   /* The answer of the practice as a plain line, as the sketch writes it: 5 × 5 = 25. */
@@ -855,6 +889,7 @@
     var b = power.base, e = typed.value;
     byId('powExpFeedback').textContent = '';
     byId('powExpResult').innerHTML = powerSumHtml(b, e);
+    powerResults.exp = { b: b, e: e };
     answerPower('exp');
   }
 
@@ -869,6 +904,7 @@
     var b = typed.value, e = power.exp;
     byId('powBaseFeedback').textContent = '';
     byId('powBaseResult').innerHTML = powerSumHtml(b, e);
+    powerResults.base = { b: b, e: e };
     answerPower('base');
   }
 
@@ -883,6 +919,7 @@
     }
     byId('powBothFeedback').textContent = '';
     byId('powBothResult').innerHTML = powerSumHtml(b.value, e.value);
+    powerResults.both = { b: b.value, e: e.value };
     answerPower('both');
   }
 
@@ -912,6 +949,7 @@
       byId('powPrev').addEventListener('click', function () { showPowerSlide(powerSlide - 1); });
       byId('powNext').addEventListener('click', function () { showPowerSlide(powerSlide + 1); });
       byId('powAgain').addEventListener('click', nextPowerRound);
+      byId('powEndAgain').addEventListener('click', nextPowerRound);
     }
     /* The texts are set on every start, so a language change shows in the practice too. */
     byId('powPracticeTitle').textContent = t('power.practiceTitle');
@@ -929,6 +967,8 @@
     byId('powPrev').setAttribute('aria-label', t('power.prev'));
     byId('powNext').setAttribute('aria-label', t('power.next'));
     byId('powAgain').textContent = t('power.again');
+    byId('powEndTitle').textContent = t('power.endTitle');
+    byId('powEndAgain').textContent = t('power.again');
     newPower();
     showPowerSlide(0);
     ctx.show('#screenPower');
@@ -1685,7 +1725,7 @@
     testVisuals: true,
     testVisualClass: 'ops-visual',
     extraMarkup: POWER_HTML + '\n' + FAC_HTML,
-    extraScreens: ['#screenPower', '#screenFactorial'],
+    extraScreens: ['#screenPower', '#screenPowerEnd', '#screenFactorial'],
     visualHtml: drawingHtml,
     gameHtml: gameHtml,
     introCopy: function (i, def) {
