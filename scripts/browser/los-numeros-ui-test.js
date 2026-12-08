@@ -97,7 +97,7 @@ async function readCard(page) {
   const visible = id => page.locator(id).isVisible();
   return {
     title: await page.textContent('#slideTitle'),
-    progress: await page.getAttribute('#slideProgress', 'aria-label'),
+    progress: await page.getAttribute('#progressBar', 'aria-label'),
     eyebrow: await visible('#slideEyebrow'),
     visual: await visible('#slideVisual'),
     visualText: await page.textContent('#slideVisual'),

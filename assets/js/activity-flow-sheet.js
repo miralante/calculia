@@ -43,13 +43,11 @@
   /* The test stage of this mode: the progress, the round, and the two buttons. */
   function sheetHtml(config) {
     var html = [
-      '<section id="screenTest" class="hidden stack">',
-      '  <h2 class="activity-title hidden" id="testActivityTitle"></h2>',
-      '  <div class="progress-bar" data-suite-progress>',
-      '    <div class="progress-fill" id="progressFill"></div>',
-      '    <span class="progress-text" id="progressText">0 / 0</span>' +
-        (config.levelName ? '<span class="act-difficulty" id="difficulty"></span>' : ''),
-      '  </div>',
+      '<section id="screenTest" data-suite-bar class="hidden stack">',
+      /* The page has ONE bar (the suite's #progressBar, in the learning screen): the
+         sheet paints that same bar, and the chrome moves the row under the header to
+         the screen that is on. */
+      (config.levelName ? '<p class="act-difficulty hidden" id="difficulty"></p>' : ''),
       '  <div class="stack test-sheet" id="testSheet" aria-live="polite"></div>'
     ];
     /* The sentence that says what the round was for; it appears when the round is complete. */
