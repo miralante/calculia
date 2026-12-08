@@ -22,7 +22,7 @@
 'use strict';
 
 const path = require('node:path');
-const { startServer } = require('../serve');
+const { startServer } = require('../dev/serve');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 
 const ROOT = path.resolve(__dirname, '..', '..');
