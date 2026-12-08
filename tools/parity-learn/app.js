@@ -258,7 +258,7 @@
     activities: [
       {
         id: 'conoce',
-        picto: '👭',
+        picto: '🧦🧦',
         name: function () { return t('group.conoce.name'); },
         detail: function () { return t('group.conoce.detail'); },
         intro: INTRO,

@@ -12,7 +12,7 @@
    ============================================================ */
 var DATA = {
   activities: [
-    { slug: 'parity-learn', picto: '👭', name: 'group.conoce.name', detail: 'group.conoce.detail' },
+    { slug: 'parity-learn', picto: '🧦🧦', name: 'group.conoce.name', detail: 'group.conoce.detail' },
     { slug: 'parity-group-basic', picto: '9️⃣', tile: 9, name: 'group.agrupaBasic.name', detail: 'group.agrupaBasic.detail' },
     { slug: 'parity-group-big', picto: '🔟', tile: 10, name: 'group.agrupaBig.name', detail: 'group.agrupaBig.detail' }
   ]
