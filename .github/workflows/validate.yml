@@ -109,6 +109,13 @@ jobs:
       - name: Run the UI crawler
         run: npm run test:crawl
 
+      - name: Run the progress-bar gate
+        # One progress bar on screen at a time. The bars of the
+        # three-stage flow are built at run time, so no static check
+        # sees them: this gate drives every tool of the flow and
+        # counts the bars that are really drawn.
+        run: npm run test:progress-bars
+
       - name: Run service-worker smoke
         run: npm run test:sw
 

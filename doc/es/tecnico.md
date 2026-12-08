@@ -439,6 +439,16 @@ El motor tiene tres etapas, cada una opcional en las formas que se indican:
    final. El modo `sheet` (`test: 'sheet'`: la ronda entera en una hoja, con
    «Comprobar» y «Otra ronda», sin pantalla final) sigue en el motor sin uso.
 
+Las tres etapas comparten **una sola barra de progreso** (la de la pantalla
+`#screenLearn`). El cromo compartido (`suite-chrome.js`) mueve cada
+`[data-suite-progress]` a su propia fila bajo la cabecera y la muestra con la
+pantalla en la que estaba (su `<section>`); como las tres etapas son bloques de
+la misma sección, una barra por etapa se verían dos a la vez bajo la cabecera. La
+barra es de la pantalla y cada etapa la pinta (`paintBar`), así que muestra la
+posición dentro de la etapa visible. La puerta `npm run test:progress-bars`
+comprueba, en todas las herramientas del flujo y en tiempo de ejecución, que
+nunca hay dos barras a la vez.
+
 Las claves de configuración que lee el motor:
 
 | Clave | Significado |

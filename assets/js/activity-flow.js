@@ -51,8 +51,9 @@
                      activity's own source.
      introCard       function() -> { title, text, html? }: a card above the slides (html: optional markup under the text)
                      (optional)
-     slideProgress   false hides the progress bars of the slides
-                     (optional; default true)
+     slideProgress   false hides the progress bar of the learning screen
+                     (optional; default true). The slides and the examples share
+                     it: the chrome shows one bar per screen, never two.
      buildRound      function() -> the question types of one round, shuffled
                      (the activity calls App.utils.shuffle here). In 'sheet'
                      it is used when there is one sheet and no config.activities.
@@ -191,6 +192,14 @@
   var LEARN_CLOSE = '</section>';
   var STAGE_IDS = { explain: '#learnExplain', real: '#learnReal', reminder: '#learnReminder' };
 
+  /* The bar of the learning screen. The shared chrome (suite-chrome.js) moves every
+     [data-suite-progress] into its own row under the header and shows it with the
+     screen it sat in (the nearest <section>). The three stages of the flow are
+     blocks of ONE section, so the screen can only carry ONE bar: with two bars the
+     chrome shows both at once, one on top of the other. The stages paint this same
+     bar, so it shows the position inside the stage that is on screen. */
+  var LEARN_BAR = '<div class="progress-bar" id="learnProgress" data-suite-progress role="progressbar" aria-valuemin="0"><div class="progress-fill" id="learnProgressFill"></div></div>';
+
   var STAGES = [
     /* 1. Explanation: a line of text, an optional card, then slides with a
        drawing, one idea each. */
@@ -198,7 +207,6 @@
     '  <div class="row center-row" id="introHeadingRow"><p class="instruction" id="introHeading"></p></div>',
     '  <h2 class="activity-title hidden" id="introActivityTitle"></h2>',
     '  <div class="card ref-card stack act-intro-card" id="introCard"><h2 class="ref-title" id="introCardTitle"></h2><p class="ref-text" id="introCardText"></p><div class="intro-card-html" id="introCardHtml"></div></div>',
-    '  <div class="progress-bar" id="introProgress" data-suite-progress role="progressbar" aria-valuemin="0"><div class="progress-fill" id="introProgressFill"></div></div>',
     '  <article class="card stack gallery-card">',
     '    <div class="ops-visual" id="introVisual"></div>',
     '    <h2 class="act-title" id="introTitle"></h2>',
@@ -218,7 +226,6 @@
     '    <p class="instruction" data-i18n="ui.realLabel">Ejemplos de la vida real</p>',
     '  </div>',
     '  <h2 class="activity-title hidden" id="realActivityTitle"></h2>',
-    '  <div class="progress-bar" id="realProgress" data-suite-progress role="progressbar" aria-valuemin="0"><div class="progress-fill" id="realProgressFill"></div></div>',
     '  <article class="card centered stack act-card--real">',
     '    <h2 class="act-title hidden" id="realTitle"></h2>',
     '    <div class="ops-visual" id="realVisual"></div>',
@@ -308,7 +315,7 @@
     /* A slide can name its own picture (a figure names itself); otherwise the generic label. */
     var label = config.introVisualAria ? config.introVisualAria(i, src) : null;
     $('#introVisual').setAttribute('aria-label', label || t('ui.visualAria'));
-    if (ctx.slideBars) paintBar(ctx, '#introProgress', '#introProgressFill', i, src.intro.length);
+    if (ctx.slideBars) paintBar(ctx, '#learnProgress', '#learnProgressFill', i, src.intro.length);
     /* Two kinds of slide (design.md §3.5): static, or dynamic. A dynamic slide is either an animation (kind: 'animated'
        in its data: the drawing moves when the slide opens) or a game (gameHtml: an interactive frame, full width,
        under the explanation). The kind is written on the explanation so the CSS can style it. */
@@ -341,7 +348,7 @@
     /* The line that names the activity you are in, above the example: the
        examples of «Sumar» must say so, like the slides do. */
     paintActivityTitle(ctx, '#realActivityTitle');
-    if (ctx.slideBars) paintBar(ctx, '#realProgress', '#realProgressFill', i, src.real.length);
+    if (ctx.slideBars) paintBar(ctx, '#learnProgress', '#learnProgressFill', i, src.real.length);
     /* The button under the examples: the activity can name its own text (the
        theory of a menu has no test to start, so it says what it does). */
     if (config.realContinue) {
@@ -453,7 +460,7 @@
 
   function init(ctx) {
     var config = ctx.config;
-    $('#activity').innerHTML = LEARN_OPEN + '\n' + STAGES + '\n' + (config.reminder ? REMINDER + '\n' : '') + LEARN_CLOSE + '\n' +
+    $('#activity').innerHTML = LEARN_OPEN + '\n' + LEARN_BAR + '\n' + STAGES + '\n' + (config.reminder ? REMINDER + '\n' : '') + LEARN_CLOSE + '\n' +
       ctx.mode.markup(ctx) + (config.extraMarkup ? '\n' + config.extraMarkup : '');
     /* One column, top to bottom (design.md §3.5): the explanation, its game under the card when the slide has one
        (gameHtml, placed above the explanation's buttons), then the activity's own practice (pairedPractice) or test (pairedTest). Each game shows alone
@@ -486,8 +493,7 @@
       removeNode('#introCard');
     }
     if (!ctx.slideBars) {
-      removeNode('#introProgress');
-      removeNode('#realProgress');
+      removeNode('#learnProgress');
     }
     App.i18n.apply();
     /* The button under the examples can name its own text (realContinueKey). When it names one it

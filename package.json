@@ -7,6 +7,7 @@
     "lint:markup": "node scripts/checks/suite-markup.js",
     "test:ui": "playwright test",
     "test:crawl": "node scripts/browser/ui-smoke.js",
+    "test:progress-bars": "node scripts/browser/progress-bars-test.js",
     "test:sw": "node scripts/checks/smoke-sw.js",
     "test:sw-redirects": "node scripts/browser/check-sw-redirects.js",
     "test:quantities": "node scripts/browser/quantities-points-test.js",

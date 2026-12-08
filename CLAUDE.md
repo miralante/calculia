@@ -49,7 +49,8 @@ lives in one app can be found in the same place in the others:
 | `scripts/one-off/` | one-shot scripts, kept for the record |
 
 The npm script names are the contract (`npm run lint`, `npm run test:crawl`,
-`npm run test:sw`, `npm run test:sw-redirects`, `npm run test:offline`);
+`npm run test:progress-bars`, `npm run test:sw`, `npm run test:sw-redirects`,
+`npm run test:offline`);
 the folder only says what kind of script it is. `scripts/ingest/` (the content
 pipeline), `scripts/download/` (caches) and `scripts/suite/` (the canonical
 kit in apptonomia) are app-specific.
