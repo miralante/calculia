@@ -340,22 +340,20 @@
   function namesFrameHtml(total, size) {
     return '<div class="ops-names" data-total="' + total + '" data-size="' + size + '">' + namesFrameInner(total, size) + '</div>';
   }
-  /* The names game of the factorial's last slide: the number and the result of n! = n!, each with its place. The
-     reset rebuilds the same box, so it is told apart from the division's by `data-game`. */
-  function factNamesInner(n) {
-    var line = '<div class="div-names">' +
-      '<div class="div-part"><span class="div-num">' + n + '</span><span class="ops-name-slot" data-slot="number"></span></div>' +
-      sign('!') + sign('=') +
-      '<div class="div-part"><span class="div-num">' + factorialOf(n) + '</span><span class="ops-name-slot" data-slot="result"></span></div>' +
-      '</div>';
-    return namesGameInner(line, ['number', 'result'], function (key) { return t('ops.fac.names.' + key); }, t('ui.factNamesDone'));
+  /* The names game of the factorial's last slide: the number, the sign and the result
+     of n! = n!, each with its place. The reset rebuilds the same box, so it is told
+     apart from the division's by `data-game`. */
+  function facNamesInner(n) {
+    var line = facAnatomyHtml(n, true);
+    return namesGameInner(line, ['number', 'sign', 'result'],
+      function (key) { return t('ops.fac.names.' + key); }, t('ui.factNamesDone'));
   }
-  function factNamesFrameHtml(n) {
-    return '<div class="ops-names" data-game="fac" data-total="' + n + '">' + factNamesInner(n) + '</div>';
+  function facNamesFrameHtml(n) {
+    return '<div class="ops-names" data-game="fac" data-total="' + n + '">' + facNamesInner(n) + '</div>';
   }
   /* The inner markup of a names game box, rebuilt by its reset button. */
   function namesInnerOf(box) {
-    if (box.getAttribute('data-game') === 'fac') return factNamesInner(parseInt(box.getAttribute('data-total'), 10));
+    if (box.getAttribute('data-game') === 'fac') return facNamesInner(parseInt(box.getAttribute('data-total'), 10));
     return namesFrameInner(parseInt(box.getAttribute('data-total'), 10), parseInt(box.getAttribute('data-size'), 10));
   }
   /* The apples of the addition games: red for the first group, green for the second. */
@@ -494,7 +492,7 @@
     if (f.kind === 'repeat') return repeatFrameHtml(f.size, f.times, f.icon);
     if (f.kind === 'names') return namesFrameHtml(f.total, f.size);
     if (f.kind === 'powerNames') return powerNamesFrameHtml(f.base, f.exp);
-    if (f.kind === 'factNames') return factNamesFrameHtml(f.n);
+    if (f.kind === 'facNames') return facNamesFrameHtml(f.n);
     if (f.kind === 'join') return joinFrameHtml(f.a, f.b);
     if (f.kind === 'take') return takeFrameHtml(f.n, f.take, f.coin);
     if (f.kind === 'fill') return fillFrameHtml(f.need, f.have, f.mode);
@@ -581,17 +579,59 @@
     for (var k = 0; k < exp; k += 1) list.push(base);
     return list;
   }
-  /* A row of factors, then = and the result. */
-  function chipLine(parts, result) {
-    var html = '';
-    parts.forEach(function (p, i) {
-      if (i) html += sign('×');
-      html += '<span class="fac-chip">' + p + '</span>';
-    });
-    return '<div class="fac-line">' + html + sign('=') + '<span class="fac-chip fac-result">' + result + '</span></div>';
+  /* n! = 4 × 3 × 2 × 1 = 24, as a line of plain figures (the drawing IS the slide,
+     as in the powers). */
+  function chainHtml(n) {
+    return '<p class="ops-expr fac-chain">' + factorsDown(n, 1).join(' × ') + ' = ' + factorialOf(n) + '</p>';
   }
-  /* n! as 4 × 3 × 2 × 1 = 24. */
-  function chainHtml(n) { return chipLine(factorsDown(n, 1), factorialOf(n)); }
+  /* The factorial written out: n! = n × (n−1) × … × 1 = n!. The «!» rides on the first
+     number, so the notation and the count read in one line. */
+  function facNotationHtml(n) {
+    var html = '<div class="fac-notation">' +
+      '<span class="fac-term">' + n + '<span class="fac-bang">!</span></span>' +
+      sign('=');
+    html += factorsDown(n, 1).map(function (k, i) {
+      return (i ? sign('×') : '') + '<span class="fac-term">' + k + '</span>';
+    }).join('');
+    html += sign('=') + '<span class="fac-term fac-term-res">' + factorialOf(n) + '</span>';
+    return html + '</div>';
+  }
+  /* The count step by step: 4 × 3 = 12, 12 × 2 = 24, 24 × 1 = 24. Each step is the
+     number before it times one less number: the chain grows towards the result. */
+  function facStepsHtml(n) {
+    var html = '<div class="fac-steps">';
+    var prev = n;
+    for (var k = n - 1; k >= 1; k -= 1) {
+      var next = prev * k;
+      html += '<div class="fac-step">' +
+        '<span class="fac-term">' + prev + '</span>' + sign('×') +
+        '<span class="fac-term">' + k + '</span>' + sign('=') +
+        '<span class="fac-term fac-term-res">' + next + '</span>' +
+        '</div>';
+      prev = next;
+    }
+    return html + '</div>';
+  }
+  /* The parts of the notation: 4 ! = 24. With `empty` the names are not written: each
+     one is a place to fill, and the game of the last slide is that anatomy with the
+     names gone. */
+  function facAnatomyHtml(n, empty) {
+    var place = function (key, cls) {
+      return empty
+        ? '<button type="button" class="ops-name-slot fac-place" data-slot="' + key + '" aria-label="' +
+          t('ops.fac.namesAria.' + key) + '"></button>'
+        : '<span class="fac-tag ' + cls + '">' + t('ops.fac.names.' + key) + '</span>';
+    };
+    return '<div class="fac-anatomy">' +
+      '<span class="fac-anat-num">' + n + '</span>' +
+      '<span class="fac-anat-bang">!</span>' +
+      '<span class="fac-anat-eq">=</span>' +
+      '<span class="fac-anat-res">' + factorialOf(n) + '</span>' +
+      place('number', 'fac-anat-name-number') +
+      place('sign', 'fac-anat-name-sign') +
+      place('result', 'fac-anat-name-result') +
+      '</div>';
+  }
   /* The class lets the styles put the title and the text of this slide above its drawing. `mode` 'repeat' writes
      2 × 2 × 2 = 2³ = 8 (the multiplication, then the power); 'exponent' writes 3² = 3 × 3 = 9 (the power first,
      with its exponent boxed, then the multiplication). */
@@ -635,21 +675,13 @@
     }
     return html + '</div>';
   }
-  /* n! as a big number, and below it each small number that divides it with nothing left over. */
-  function chipsHtml(n) {
-    var value = factorialOf(n);
-    var html = '<p class="fac-big">' + n + '! = ' + value + '</p><div class="fac-chips">';
-    for (var k = 1; k <= n; k += 1) {
-      html += '<span class="fac-chip">' + value + ' ÷ ' + k + ' = ' + (value / k) + '</span>';
-    }
-    return html + '</div><p class="fac-note">' + t('ui.noRest') + '</p>';
-  }
-  /* n places in a row, one box each. `counts` writes how many choices that place has (n, n−1 … 1). `result` writes the product under them. */
+  /* n places in a row, one box each, and in each box how many choices that place has
+     (n, n−1 … 1). The product of the row goes under them. */
   function slotsHtml(n, counts, result) {
     var html = '<div class="fac-slots">';
     for (var i = 0; i < n; i += 1) {
-      html += '<div class="fac-slot">' + (counts ? '<span class="fac-slot-count">' + (n - i) + '</span>' : '') +
-        '<span class="fac-box"></span></div>';
+      html += '<div class="fac-slot"><span class="fac-box">' +
+        (counts ? '<span class="fac-slot-count">' + (n - i) + '</span>' : '') + '</span></div>';
     }
     html += '</div>';
     if (result) html += '<p class="fac-expr">' + factorsDown(n, 1).join(' × ') + ' = ' + factorialOf(n) + '</p>';
@@ -661,10 +693,12 @@
     /* A slide with no picture on the left (the game on the right carries it). */
     if (!spec) return '';
     if (spec.kind === 'chain') return chainHtml(spec.n);
+    if (spec.kind === 'facNotation') return facNotationHtml(spec.n);
+    if (spec.kind === 'facSteps') return facStepsHtml(spec.n);
+    if (spec.kind === 'facAnatomy') return facAnatomyHtml(spec.n, false);
     if (spec.kind === 'power') return powerHtml(spec.base, spec.exp, spec.mode);
     if (spec.kind === 'anatomy') return anatomyHtml(spec.base, spec.exp, false);
     if (spec.kind === 'growth') return growthHtml(spec.max);
-    if (spec.kind === 'chips') return chipsHtml(spec.n);
     if (spec.kind === 'slots') return slotsHtml(spec.n, spec.counts, spec.result);
     /* A money drawing (`coin`) is drawn with the currency sign of the locale, not an emoji. */
     var icon = spec.coin ? '<span class="ops-coin" aria-hidden="true">' + t('ui.coin') + '</span>' : (spec.slice ? SLICE : spec.icon);
@@ -1459,6 +1493,8 @@
     if (!selected) { msg.textContent = t('ui.namesPick'); return; }
     if (selected.getAttribute('data-name') === slot.getAttribute('data-slot')) {
       slot.textContent = selected.textContent;
+      /* The place had a name of its own; now it shows the name that was put there. */
+      slot.removeAttribute('aria-label');
       slot.classList.add('is-ok');
       selected.classList.remove('is-selected');
       selected.classList.add('is-placed');
@@ -1467,7 +1503,9 @@
         var done = box.querySelector('.ops-names-done');
         done.hidden = false;
         box.querySelector('[data-names="reset"]').style.visibility = 'visible';
-        msg.textContent = done.textContent;
+        /* The line under the game says what has been achieved; the message above it
+           only says that it went well. Saying the same sentence twice was noise. */
+        msg.textContent = t('ui.namesRight');
       }
     } else {
       selected.classList.remove('is-selected');

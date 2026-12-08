@@ -81,8 +81,7 @@
       realLabel: 'Real-life examples',
       visualAria: 'A drawing with dots or shapes that shows the operation.',
       groupsOf: '{g} groups of {e}',
-      remainder: 'remainder {r}',
-      noRest: 'All the divisions come out exact: nothing is left over.'
+      remainder: 'remainder {r}'
     },
 
     ops: {
@@ -147,12 +146,14 @@
       fac: {
         name: 'Factorial', detail: 'What the sign "!" means, and what it is for.',
         intro: {
-          1: { title: 'What is a factorial?', text: '4! is read «4 factorial». It means 4 × 3 × 2 × 1. The result is 24.' },
-          2: { title: 'It grows very fast', text: '1! = 1, 2! = 2, 3! = 6, 4! = 24, 5! = 120. Each step multiplies by one more number. By agreement, 0! = 1.' },
-          3: { title: 'It helps with divisibility', text: '5! = 120. 120 divides exactly by 1, 2, 3, 4 and 5: nothing is left over. That is why factorials help us understand divisibility.' },
-          4: { title: 'The game', text: 'Put each name in its place.' }
+          1: { title: 'What is a factorial?', text: '3! is read «3 factorial». You multiply backwards, from the number down to 1.' },
+          2: { title: 'Each step multiplies by one less', text: 'First 4 × 3, then 12 × 2 and after that 24 × 1.' },
+          3: { title: 'It grows very fast', text: 'Each factorial multiplies the previous one by a bigger number.' },
+          4: { title: 'The three parts', text: '' },
+          5: { title: 'The game', text: 'Put each name in its place.' }
         },
-        names: { number: 'Number', result: 'Result' },
+        names: { number: 'Number', sign: 'Sign', result: 'Result' },
+        namesAria: { number: 'Place of the number', sign: 'Place of the sign', result: 'Place of the result' },
         real: {
           1: '3 friends line up for a photo. There are 6 different ways to stand.',
           2: 'You have 4 books for a shelf. You can place them in 24 different ways.',

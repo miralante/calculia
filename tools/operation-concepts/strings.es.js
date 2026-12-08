@@ -81,8 +81,7 @@
       realLabel: 'Ejemplos de la vida real',
       visualAria: 'Dibujo con puntos o figuras que cuentan la operación.',
       groupsOf: '{g} grupos de {e}',
-      remainder: 'resto {r}',
-      noRest: 'Todas las divisiones salen exactas: no sobra nada.'
+      remainder: 'resto {r}'
     },
 
     /* Operaciones: nombre, idea en una frase, explicación en slides,
@@ -149,12 +148,14 @@
       fac: {
         name: 'Factorial', detail: 'Qué significa el signo «!» y para qué sirve.',
         intro: {
-          1: { title: '¿Qué es un factorial?', text: '4! se lee «4 factorial». Es multiplicar 4 × 3 × 2 × 1. El resultado es 24.' },
-          2: { title: 'Crece muy deprisa', text: '1! = 1, 2! = 2, 3! = 6, 4! = 24, 5! = 120. Cada paso multiplica por un número más. Por acuerdo, 0! = 1.' },
-          3: { title: 'Sirve para la divisibilidad', text: '5! = 120. Entre 1, 2, 3, 4 y 5 se divide exacto: no sobra nada. Por eso los factoriales ayudan a entender la divisibilidad.' },
-          4: { title: 'El juego', text: 'Pon cada nombre en su sitio.' }
+          1: { title: '¿Qué es un factorial?', text: '3! se lee «3 factorial». Se multiplica hacia atrás, desde el número hasta el 1.' },
+          2: { title: 'Cada paso multiplica por un número menos', text: 'Primero 4 × 3, luego 12 × 2 y después 24 × 1.' },
+          3: { title: 'Crece muy deprisa', text: 'Cada factorial multiplica al anterior por un número más grande.' },
+          4: { title: 'Las tres partes', text: '' },
+          5: { title: 'El juego', text: 'Pon cada nombre en su sitio.' }
         },
-        names: { number: 'Número', result: 'Resultado' },
+        names: { number: 'Número', sign: 'Signo', result: 'Resultado' },
+        namesAria: { number: 'Sitio del número', sign: 'Sitio del signo', result: 'Sitio del resultado' },
         real: {
           1: '3 amigos se ponen en fila para una foto. Hay 6 formas distintas de ponerse.',
           2: 'Tienes 4 libros para un estante. Los puedes colocar de 24 formas distintas.',

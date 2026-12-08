@@ -85,14 +85,16 @@ var DATA = {
         { frame: { kind: 'powerNames', base: 4, exp: 3 } }
       ],
       skipReal: true },
-    /* Four slides, as the powers: what it is, how it grows, what it divides, and the game that puts the
-       names of its parts in their place (the last slide of the powers). */
+    /* Five slides, one idea each, as the powers: what it is, how the count goes step by
+       step, how fast it grows, the parts of the notation and the game that puts the
+       names of those parts in their place. */
     { id: 'fac', symbol: '!', pick: false,
       intro: [
-        { visual: { kind: 'chain', n: 4 } },
+        { visual: { kind: 'facNotation', n: 3 } },
+        { visual: { kind: 'facSteps', n: 4 } },
         { visual: { kind: 'growth', max: 5 } },
-        { visual: { kind: 'chips', n: 5 } },
-        { frame: { kind: 'factNames', n: 5 } }
+        { visual: { kind: 'facAnatomy', n: 4 } },
+        { frame: { kind: 'facNames', n: 4 } }
       ],
       real: [
         { visual: { kind: 'slots', n: 3, counts: true, result: true } },
