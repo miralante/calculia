@@ -17,7 +17,7 @@
    main.stack > section.card, .principios-grid > .principio[style="--acento…"],
    .areas-grid > .area (.area-cifra), .nota-cifras, .pasos, .lista,
    .siblings-grid > a.sibling (.picto, .sibling-texto > .nombre + .detalle,
-   .flecha-externa), footer.pie-about.
+   .flecha-externa), div.pie-about.
    ========================================================================== */
 
 .about {
