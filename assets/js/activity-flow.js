@@ -106,7 +106,7 @@
   /* The menu of activities, shown only when there is more than one. Both modes use it. */
   var MENU_HTML = [
     '<section id="screenMenu" class="hidden stack screen-body">',
-    '  <div class="row center-row"><p class="instruction" data-i18n="ui.menuInstruction">Elige qué quieres practicar</p></div>',
+    '  <div class="row center-row"><p data-suite-instruction class="instruction" data-i18n="ui.menuInstruction">Elige qué quieres practicar</p></div>',
     '  <div id="activitiesMenu"></div>',
     '</section>'
   ].join('\n');
@@ -153,20 +153,22 @@
     if (!def || typeof def.name !== 'function') return null;
     var name = def.name();
     var picto = (def.picto || '').trim();
-    /* Some tools write the pictogram inside the name of the activity. Then the
-       line takes the name as it is: the pictogram would appear twice. */
-    var label = name;
-    if (picto && label.indexOf(picto) !== 0) label = picto + ' ' + label;
     var header = document.querySelector('h1');
     var head = header ? (header.textContent || '').trim() : '';
-    if (head && (head === label || head === name)) return null;
-    return label;
+    /* Some tools write the pictogram inside the name of the activity: the icon is drawn
+       apart, so the name goes without it. */
+    var text = picto && name.indexOf(picto) === 0 ? name.slice(picto.length).trim() : name;
+    if (head && (head === name || head === text || head === picto + ' ' + text)) return null;
+    return { name: text, icon: picto };
   }
 
   /* Paints that name in the SUBTITLE of the header (App.suiteChrome): under the title row,
      not in the body. Empty when the activity is the tool itself, so the header shows no line. */
   function paintActivityTitle(ctx) {
-    if (App.suiteChrome) App.suiteChrome.setSubtitle(activityLabel(ctx));
+    if (!App.suiteChrome) return;
+    var label = activityLabel(ctx);
+    if (label) App.suiteChrome.setSubtitle(label.name, label.icon);
+    else App.suiteChrome.setSubtitle('');
   }
 
   /* The level of an activity rises with the rounds completed in it. A menu entry with no levels
@@ -200,7 +202,7 @@
     /* 1. Explanation: a line of text, an optional card, then slides with a
        drawing, one idea each. */
     '<div id="learnExplain" class="stack">',
-    '  <div class="row center-row" id="introHeadingRow"><p class="instruction" id="introHeading"></p></div>',
+    '  <div class="row center-row" id="introHeadingRow"><p data-suite-instruction class="instruction" id="introHeading"></p></div>',
     '  <div class="card ref-card stack act-intro-card" id="introCard"><h2 class="ref-title" id="introCardTitle"></h2><p class="ref-text" id="introCardText"></p><div class="intro-card-html" id="introCardHtml"></div></div>',
     '  <article class="card stack gallery-card">',
     '    <div class="ops-visual" id="introVisual"></div>',
@@ -218,7 +220,7 @@
     /* 2. Real life: one everyday example at a time. */
     '<div id="learnReal" class="hidden stack">',
     '  <div class="row center-row">',
-    '    <p class="instruction" data-i18n="ui.realLabel">Ejemplos de la vida real</p>',
+    '    <p data-suite-instruction class="instruction" data-i18n="ui.realLabel">Ejemplos de la vida real</p>',
     '  </div>',
     '  <article class="card centered stack act-card--real">',
     '    <h2 class="act-title hidden" id="realTitle"></h2>',

@@ -225,4 +225,5 @@
 }
 
 /* The game's tile, when it names the subactivity in the header subtitle: the size of the text line. */
-.suite-chrome-subtitle .parity-tile { width: 1.6em; height: 1.6em; vertical-align: -0.3em; }
+.suite-chrome-subtitle .parity-tile { width: 1.6em; height: 1.6em; }
+.suite-chrome-title-icon .parity-tile { width: 1.4em; height: 1.4em; }

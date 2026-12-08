@@ -30,7 +30,7 @@
 
   var MARKUP = [
     '<section id="screenAgrupa" class="hidden stack">',
-    '  <div class="row center-row"><p class="instruction" id="agrupaPrompt"></p></div>',
+    '  <div class="row center-row"><p data-suite-instruction class="instruction" id="agrupaPrompt"></p></div>',
       '  <article class="card centered stack act-card--order">',
     '    <div class="parity-universe">',
     '      <span class="parity-universe-label" id="agrupaUniverseLabel"></span>',
@@ -328,13 +328,15 @@
     st.ctx = ctx;
     st.min = range.min;
     st.max = range.max;
-    /* The name of this activity goes to the SUBTITLE of the header. The activities that group
-       numbers draw the tile of the game first, the very one the card of the hub shows, so the
-       icon is the same thing everywhere. The name is the app's own string, escaped here. */
-    var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
-    var lead = ctx.current.tile ? P.tile(ctx.current.tile) + ' ' : '';
-    var label = ctx.current.tile ? ctx.current.name() : ctx.current.picto + ' ' + ctx.current.name();
-    if (App.suiteChrome) App.suiteChrome.setSubtitle(lead + esc(label), true);
+    /* The name of this activity goes to the SUBTITLE of the header, with its icon. The
+       activities that group numbers draw the tile of the game, the very one the card of the
+       hub shows, in the title too, so the icon is the same thing everywhere. */
+    if (App.suiteChrome) {
+      var tile = ctx.current.tile ? P.tile(ctx.current.tile) : '';
+      var heading = document.querySelector('[data-suite-activity] h1');
+      if (tile && heading) App.suiteChrome.setTitle(heading.textContent, tile);
+      App.suiteChrome.setSubtitle(ctx.current.name(), tile || ctx.current.picto);
+    }
     newRound();
     ctx.show('#screenAgrupa');
   }

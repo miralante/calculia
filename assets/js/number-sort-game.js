@@ -86,7 +86,7 @@
   var MARKUP = [
     '<section id="screenGame" class="hidden stack">',
     '  <p class="act-difficulty hidden" id="orderLevel"></p>',
-    '  <div class="row center-row"><p class="instruction" id="orderPrompt" data-i18n="order.prompt"></p></div>',
+    '  <div class="row center-row"><p data-suite-instruction class="instruction" id="orderPrompt" data-i18n="order.prompt"></p></div>',
     '  <article class="card centered stack act-card--order">',
     '    <div class="order-ends" aria-hidden="true"><span data-i18n="order.least"></span><span data-i18n="order.most"></span></div>',
     '    <div class="order-slots" id="orderSlots"></div>',

@@ -102,11 +102,10 @@
   function paintActivityTitle(id, act) {
     var name = (App.i18n.t('activity.' + id + '.name') || '').trim();
     var picto = (act && act.picto) ? String(act.picto).trim() : '';
-    /* Some tools write the pictogram inside the name of the activity. Then the
-       line takes the name as it is: the pictogram would appear twice. */
-    var label = name;
-    if (picto && label.indexOf(picto) !== 0) label = picto + ' ' + label;
-    if (App.suiteChrome) App.suiteChrome.setSubtitle(label);
+    /* Some tools write the pictogram inside the name of the activity: the icon is drawn
+       apart, so the name goes without it. */
+    var text = picto && name.indexOf(picto) === 0 ? name.slice(picto.length).trim() : name;
+    if (App.suiteChrome) App.suiteChrome.setSubtitle(text, picto);
   }
 
   /* host: { container: the element the menu is painted into,

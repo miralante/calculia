@@ -14,20 +14,20 @@
 <body data-suite-kind="activity">
   <div class="container">
     <div data-suite-header data-suite-logo="../../assets/img/icono.svg" data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
-    <div class="suite-chrome-activity" data-suite-activity>
+    <div class="suite-chrome-activity" data-suite-activity data-suite-icon="🧱">
       <a href="../../" class="back-link" data-i18n="core.back">Volver</a>
       <h1 data-i18n="title">🧱 Leer y Escribir Números</h1>
     </div>
     <p class="stars" data-suite-stars id="stars">0 ⭐</p>
 
 
-    <main class="suite-body">
+    <main class="suite-main">
       <!-- Menú principal: las tres prácticas (leer / escribir / poner los puntos).
            Es la ÚNICA pantalla sin "hidden" en el marcado: si app.js no llegara a pintarse,
            la persona ve el menú en vez de una página en blanco. app.js la elige igualmente en init(). -->
       <section id="screenMenu" class="stack screen-body" aria-labelledby="menuTitle">
         <div class="row center-row">
-          <p class="instruction" id="menuTitle" data-i18n="choosePractice">Elige qué quieres practicar</p>
+          <p data-suite-instruction class="instruction" id="menuTitle" data-i18n="choosePractice">Elige qué quieres practicar</p>
         </div>
         <div class="menu-grid" id="practiceGrid"></div>
       </section>
