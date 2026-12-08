@@ -18,8 +18,6 @@
     learnInstruction: 'Toca el signo ? de una operación para ver cómo se cuenta con puntos.',
     demoInstruction: 'Mira cómo se cuenta la operación con los puntos de colores.',
     factAsk: 'Ver cómo se cuenta {eq}',
-    demoPrev: 'Anterior',
-    demoNext: 'Siguiente',
     demoBack: '← Volver a la lista',
     backToModes: '← Elegir otro modo',
     modesInstruction: '¿Cómo quieres practicar?',

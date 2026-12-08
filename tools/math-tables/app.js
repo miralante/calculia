@@ -115,6 +115,14 @@
     else renderAddVisual(container, item, showTotal, numbered);
   }
 
+  /* The balls of the answer, with the total, shown after every try: right or
+     wrong, in both channels (written and audio). As in the test of pares e
+     impares, the balls come with the hint of a wrong try and with the success. */
+  function showBalls(item) {
+    show($('#quizVisual'));
+    renderVisual($('#quizVisual'), item, true);
+  }
+
   function equationText(item, withResult) {
     return item.a + ' ' + item.sym + ' ' + item.b + (withResult ? ' = ' + itemResult(item) : '');
   }
@@ -150,7 +158,7 @@
      Two states. The list shows every operation of the table WITHOUT its
      answer. Tapping one opens its demonstration: the dots are counted out
      with a number on each, the answer is written under the equation, and
-     the arrows move to the previous or next operation of the table. */
+     «← Volver a la lista» goes back to the list. */
 
   var demoIndex = 0;
 
@@ -206,11 +214,6 @@
     /* In the demo the instruction of the list is replaced by one of its own. */
     hide($('#learnInstruction'));
     show($('#demoInstruction'));
-  }
-
-  /* The demo does not loop: ← stops at the first fact and → at the last one. */
-  function demoStep(delta) {
-    showDemo(Math.max(0, Math.min(DATA.factsPerTable - 1, demoIndex + delta)));
   }
 
   /* ---- Quiz screen ---- */
@@ -280,6 +283,7 @@
       App.feedback.encourage(feedback, App.feedback.hintText(
         fillKey(isAudio() ? 'hintAudio' : ('hint' + keySuffix()), itemValues(item)),
         button ? button.textContent : String(value)));
+      showBalls(item);
       App.feedback.lockUntilAck([$('#divideInput'), $('#checkDivide')], feedback, null, feedback);
       /* The answer box is locked until «Entendido», but the person can always
          move on: «Siguiente» is offered after a wrong try too, so an answer
@@ -291,11 +295,8 @@
     saveProgress();
     $('#stars').textContent = '';
     App.feedback.success(feedback);
-    if (isAudio()) {
-      $('#quizPrompt').textContent = equationText(item, true);
-    } else {
-      renderVisual($('#quizVisual'), item, true);
-    }
+    if (isAudio()) $('#quizPrompt').textContent = equationText(item, true);
+    showBalls(item);
     /* For division, the explanation text reflects the remainder; for
        the other three the explain* key alone covers it. The audio module
        has no dots to point at, so it explains with the equation itself. */
@@ -498,8 +499,6 @@
       button.addEventListener('click', function () { startPractice(button); });
     });
     $('#quizReplay').addEventListener('click', function () { speakItem(round[index]); });
-    $('#demoPrev').addEventListener('click', function () { demoStep(-1); });
-    $('#demoNext').addEventListener('click', function () { demoStep(1); });
     /* «← Volver a las tablas» leaves the demo and goes back to the table picker,
        the same place as «← Elegir otra tabla» below the list of operations. */
     $('#demoBack').addEventListener('click', showLearnList);

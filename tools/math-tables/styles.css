@@ -37,12 +37,15 @@
   gap: var(--espacio);
   align-items: start;
 }
-.fact-list { display: flex; flex-direction: column; gap: 8px; }
+/* The list of operations: two columns, so the ten operations of a table fit
+   in five rows. A row wraps its ? button under the equation when the column
+   is too narrow for both on one line (phones). */
+.fact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 /* One learn row: the operation as text and the ? button that opens its demo.
    The button sits right after the equals sign, so the question mark that
    belongs to the operation is the only one on the row. */
 .fact-row {
-  display: flex; align-items: center; justify-content: flex-start; gap: 10px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 10px;
   padding: 8px 12px; border: 2px solid var(--color-borde); border-radius: var(--radio);
   background: var(--color-superficie);
 }
@@ -180,10 +183,6 @@
   /* Learn: the list and the demonstration take the full width on a phone. */
   .learn-layout {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .learn-layout .fact-list {
-    max-height: 60vh;
-    overflow-y: auto;
   }
   /* Operación y tabla: 2 columnas si hay espacio. */
   .operation-grid, .table-grid { grid-template-columns: 1fr 1fr; }

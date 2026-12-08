@@ -18,8 +18,6 @@
     learnInstruction: 'Tap the ? sign next to an operation to see it counted with dots.',
     demoInstruction: 'Here is how the operation is counted with the coloured dots.',
     factAsk: 'See how {eq} is counted',
-    demoPrev: 'Previous',
-    demoNext: 'Next',
     demoBack: '← Back to the list',
     demoCounter: '{i} of {n}',
     channelWritten: 'Written',
