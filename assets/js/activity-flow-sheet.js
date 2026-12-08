@@ -43,13 +43,11 @@
   /* The test stage of this mode: the progress, the round, and the two buttons. */
   function sheetHtml(config) {
     var html = [
-      '<section id="screenTest" class="hidden stack">',
-      '  <h2 class="activity-title hidden" id="testActivityTitle"></h2>',
-      '  <div class="progress-bar" data-suite-progress>',
-      '    <div class="progress-fill" id="progressFill"></div>',
-      '    <span class="progress-text" id="progressText">0 / 0</span>' +
-        (config.levelName ? '<span class="act-difficulty" id="difficulty"></span>' : ''),
-      '  </div>',
+      '<section id="screenTest" data-suite-bar class="hidden stack">',
+      /* The page has ONE bar (the suite's #progressBar, in the learning screen): the
+         sheet paints that same bar, and the chrome moves the row under the header to
+         the screen that is on. */
+      (config.levelName ? '<p class="act-difficulty hidden" id="difficulty"></p>' : ''),
       '  <div class="stack test-sheet" id="testSheet" aria-live="polite"></div>'
     ];
     /* The sentence that says what the round was for; it appears when the round is complete. */
@@ -82,9 +80,8 @@
     s.currentSheet = sheetDef;
     s.currentLevel = level;
     if (config.levelName && level) $('#difficulty').textContent = config.levelName(level);
-    /* The line that names the activity you are in: the slides say it and so does
-       the sheet, so the name does not disappear when the practice starts. */
-    App.activityFlow.paintActivityTitle(ctx, '#testActivityTitle');
+    /* The subtitle of the header names the activity you are in, as in the slides. */
+    App.activityFlow.paintActivityTitle(ctx);
     if (config.transferKey) $('#transfer').classList.add('hidden');
     App.utils.drawRoundReset();
     s.sheet.set(sheetDef.buildRound(level).map(function (type, i) {

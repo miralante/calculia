@@ -31,8 +31,7 @@
   var MARKUP = [
     '<section id="screenAgrupa" class="hidden stack">',
     '  <div class="row center-row"><p class="instruction" id="agrupaPrompt"></p></div>',
-    '  <h2 class="activity-title" id="agrupaTitle"></h2>',
-    '  <article class="card centered stack act-card--order">',
+      '  <article class="card centered stack act-card--order">',
     '    <div class="parity-universe">',
     '      <span class="parity-universe-label" id="agrupaUniverseLabel"></span>',
     '      <div class="parity-venns">',
@@ -329,16 +328,13 @@
     st.ctx = ctx;
     st.min = range.min;
     st.max = range.max;
-    /* The name of this activity under the instruction (activity-title). The
-       activities that group numbers draw the tile of the game, the very one
-       the card of the hub shows, so the icon is the same thing everywhere. */
-    var title = $('#agrupaTitle');
-    if (ctx.current.tile) {
-      title.innerHTML = P.tile(ctx.current.tile);
-      title.appendChild(document.createTextNode(' ' + ctx.current.name()));
-    } else {
-      title.textContent = ctx.current.picto + ' ' + ctx.current.name();
-    }
+    /* The name of this activity goes to the SUBTITLE of the header. The activities that group
+       numbers draw the tile of the game first, the very one the card of the hub shows, so the
+       icon is the same thing everywhere. The name is the app's own string, escaped here. */
+    var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+    var lead = ctx.current.tile ? P.tile(ctx.current.tile) + ' ' : '';
+    var label = ctx.current.tile ? ctx.current.name() : ctx.current.picto + ' ' + ctx.current.name();
+    if (App.suiteChrome) App.suiteChrome.setSubtitle(lead + esc(label), true);
     newRound();
     ctx.show('#screenAgrupa');
   }

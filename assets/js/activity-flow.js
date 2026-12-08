@@ -135,6 +135,8 @@
   function openMenu(ctx) {
     paintMenu(ctx, function (def) { ctx.mode.pick(ctx, def); });
     ctx.show('#screenMenu');
+    /* The menu lists the subactivities: none of them is on screen, so the header names none. */
+    if (App.suiteChrome) App.suiteChrome.setSubtitle('');
   }
 
   /* The slides and the examples: those of the activity picked from the menu when it has its own
@@ -161,17 +163,10 @@
     return label;
   }
 
-  /* Paints that line (or hides it, when there is no activity to name). */
-  function paintActivityTitle(ctx, selector) {
-    var title = $(selector);
-    if (!title) return;
-    var label = activityLabel(ctx);
-    if (label) {
-      title.textContent = label;
-      title.classList.remove('hidden');
-    } else {
-      title.classList.add('hidden');
-    }
+  /* Paints that name in the SUBTITLE of the header (App.suiteChrome): under the title row,
+     not in the body. Empty when the activity is the tool itself, so the header shows no line. */
+  function paintActivityTitle(ctx) {
+    if (App.suiteChrome) App.suiteChrome.setSubtitle(activityLabel(ctx));
   }
 
   /* The level of an activity rises with the rounds completed in it. A menu entry with no levels
@@ -188,24 +183,24 @@
   /* The learning section (screenLearn) has three stages: the explanation, the real-life examples and
      the reminder. One of them shows at a time (ctx.showStage), so the page has one section for all of
      them and the sub-stages are its own blocks, with the ids below. */
-  var LEARN_OPEN = '<section id="screenLearn" class="hidden stack screen-body">';
+  var LEARN_OPEN = '<section id="screenLearn" data-suite-bar class="hidden stack screen-body">';
   var LEARN_CLOSE = '</section>';
   var STAGE_IDS = { explain: '#learnExplain', real: '#learnReal', reminder: '#learnReminder' };
 
-  /* The bar of the learning screen. The shared chrome (suite-chrome.js) moves every
+  /* The bar of the learning screen, and the page's only bar: the suite's
+     #progressBar. The shared chrome (suite-chrome.js) moves every
      [data-suite-progress] into its own row under the header and shows it with the
-     screen it sat in (the nearest <section>). The three stages of the flow are
-     blocks of ONE section, so the screen can only carry ONE bar: with two bars the
-     chrome shows both at once, one on top of the other. The stages paint this same
-     bar, so it shows the position inside the stage that is on screen. */
-  var LEARN_BAR = '<div class="progress-bar" id="learnProgress" data-suite-progress role="progressbar" aria-valuemin="0"><div class="progress-fill" id="learnProgressFill"></div></div>';
+     screen it named. The three stages of the flow are blocks of ONE section, so the
+     screen can only carry ONE bar: with two bars the chrome shows both at once, one
+     on top of the other. The stages paint this same bar, so it shows the position
+     inside the stage that is on screen, and the test paints it too. */
+  var LEARN_BAR = '<div class="progress-bar" id="progressBar" data-suite-progress role="progressbar" aria-valuemin="0"><div class="progress-fill" id="progressFill"></div><span class="progress-text" id="progressText"></span></div>';
 
   var STAGES = [
     /* 1. Explanation: a line of text, an optional card, then slides with a
        drawing, one idea each. */
     '<div id="learnExplain" class="stack">',
     '  <div class="row center-row" id="introHeadingRow"><p class="instruction" id="introHeading"></p></div>',
-    '  <h2 class="activity-title hidden" id="introActivityTitle"></h2>',
     '  <div class="card ref-card stack act-intro-card" id="introCard"><h2 class="ref-title" id="introCardTitle"></h2><p class="ref-text" id="introCardText"></p><div class="intro-card-html" id="introCardHtml"></div></div>',
     '  <article class="card stack gallery-card">',
     '    <div class="ops-visual" id="introVisual"></div>',
@@ -225,7 +220,6 @@
     '  <div class="row center-row">',
     '    <p class="instruction" data-i18n="ui.realLabel">Ejemplos de la vida real</p>',
     '  </div>',
-    '  <h2 class="activity-title hidden" id="realActivityTitle"></h2>',
     '  <article class="card centered stack act-card--real">',
     '    <h2 class="act-title hidden" id="realTitle"></h2>',
     '    <div class="ops-visual" id="realVisual"></div>',
@@ -300,8 +294,8 @@
     var copy = introCopy(ctx, i);
     paintText('#introTitle', copy ? copy.title : null);
     paintText('#introText', copy ? copy.text : null);
-    /* The line that names the activity you are in, above the slide. */
-    paintActivityTitle(ctx, '#introActivityTitle');
+    /* The subtitle of the header names the activity you are in. */
+    paintActivityTitle(ctx);
     /* The line above the slides: the activity's own, when it has one (a
        sub-activity of the menu can have its own heading, like its own
        slides). Without it, the line of the tool stays. */
@@ -315,7 +309,7 @@
     /* A slide can name its own picture (a figure names itself); otherwise the generic label. */
     var label = config.introVisualAria ? config.introVisualAria(i, src) : null;
     $('#introVisual').setAttribute('aria-label', label || t('ui.visualAria'));
-    if (ctx.slideBars) paintBar(ctx, '#learnProgress', '#learnProgressFill', i, src.intro.length);
+    if (ctx.slideBars) paintBar(ctx, '#progressBar', '#progressFill', i, src.intro.length);
     /* Two kinds of slide (design.md §3.5): static, or dynamic. A dynamic slide is either an animation (kind: 'animated'
        in its data: the drawing moves when the slide opens) or a game (gameHtml: an interactive frame, full width,
        under the explanation). The kind is written on the explanation so the CSS can style it. */
@@ -347,8 +341,8 @@
     paintText('#realText', realCopy(ctx, i));
     /* The line that names the activity you are in, above the example: the
        examples of «Sumar» must say so, like the slides do. */
-    paintActivityTitle(ctx, '#realActivityTitle');
-    if (ctx.slideBars) paintBar(ctx, '#learnProgress', '#learnProgressFill', i, src.real.length);
+    paintActivityTitle(ctx);
+    if (ctx.slideBars) paintBar(ctx, '#progressBar', '#progressFill', i, src.real.length);
     /* The button under the examples: the activity can name its own text (the
        theory of a menu has no test to start, so it says what it does). */
     if (config.realContinue) {
@@ -421,6 +415,8 @@
           /* The intro frame belongs to the explanation: it leaves with it (paintIntro shows it again). */
           var introGameEl = $('#introGame');
           if (introGameEl && screen !== '#screenLearn') introGameEl.classList.add('hidden');
+          /* The page has ONE bar (the suite's #progressBar): it follows the screen that
+             is on. The screens that have one say so (data-suite-bar). */
         },
         /* Shows the learning section at one of its stages: 'explain', 'real' or 'reminder'. */
         showStage: function (stage) {
@@ -460,7 +456,13 @@
 
   function init(ctx) {
     var config = ctx.config;
-    $('#activity').innerHTML = LEARN_OPEN + '\n' + LEARN_BAR + '\n' + STAGES + '\n' + (config.reminder ? REMINDER + '\n' : '') + LEARN_CLOSE + '\n' +
+    /* The learning screen has a bar only when the activity wants one (slideProgress):
+       the screen says so with data-suite-bar, and the bar is hidden without it. The
+       test screen has one always: it is the page's only bar. */
+    var learnOpen = ctx.slideBars
+      ? '<section id="screenLearn" data-suite-bar class="hidden stack screen-body">'
+      : '<section id="screenLearn" class="hidden stack screen-body">';
+    $('#activity').innerHTML = learnOpen + '\n' + LEARN_BAR + '\n' + STAGES + '\n' + (config.reminder ? REMINDER + '\n' : '') + LEARN_CLOSE + '\n' +
       ctx.mode.markup(ctx) + (config.extraMarkup ? '\n' + config.extraMarkup : '');
     /* One column, top to bottom (design.md §3.5): the explanation, its game under the card when the slide has one
        (gameHtml, placed above the explanation's buttons), then the activity's own practice (pairedPractice) or test (pairedTest). Each game shows alone
@@ -491,9 +493,6 @@
       $('#introCard').classList.remove('hidden');
     } else {
       removeNode('#introCard');
-    }
-    if (!ctx.slideBars) {
-      removeNode('#learnProgress');
     }
     App.i18n.apply();
     /* The button under the examples can name its own text (realContinueKey). When it names one it

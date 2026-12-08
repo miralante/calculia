@@ -751,11 +751,10 @@
      3. you type both the base and the exponent, and the multiplications and the value appear.
      Numbers from 2 to 5. Little text: the pictures carry it. There is no test and no stars here. ---- */
   var POWER_HTML = [
-    '<section id="screenPower" class="hidden stack">',
+    '<section id="screenPower" data-suite-bar class="hidden stack">',
     '  <div class="row center-row">',
     '    <p class="instruction" id="powPracticeTitle"></p>',
     '  </div>',
-    '  <div class="progress-bar" id="powProgress" data-suite-progress role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div class="progress-fill" id="powProgressFill"></div></div>',
     '  <article class="card centered stack power-card" data-power-slide="0">',
     '    <h3 class="ref-title" id="powExpTitle"></h3>',
     '    <div class="power-try">',
@@ -857,16 +856,16 @@
   function resetPowerAnswers() {
     powerAnswered = {};
     powerAwarded = false;
-    byId('powProgressFill').style.width = '0%';
-    byId('powProgress').setAttribute('aria-valuenow', '0');
-    byId('powProgress').setAttribute('aria-label', fill(t('ui.count'), { i: 0, n: POWER_SLIDES }));
+    byId('progressFill').style.width = '0%';
+    byId('progressBar').setAttribute('aria-valuenow', '0');
+    byId('progressBar').setAttribute('aria-label', fill(t('ui.count'), { i: 0, n: POWER_SLIDES }));
   }
   function answerPower(key) {
     powerAnswered[key] = true;
     var n = Object.keys(powerAnswered).length;
-    byId('powProgressFill').style.width = (n / POWER_SLIDES * 100) + '%';
-    byId('powProgress').setAttribute('aria-valuenow', String(n));
-    byId('powProgress').setAttribute('aria-label', fill(t('ui.count'), { i: n, n: POWER_SLIDES }));
+    byId('progressFill').style.width = (n / POWER_SLIDES * 100) + '%';
+    byId('progressBar').setAttribute('aria-valuenow', String(n));
+    byId('progressBar').setAttribute('aria-label', fill(t('ui.count'), { i: n, n: POWER_SLIDES }));
     if (n === POWER_SLIDES) finishPower();
   }
   /* One star for the round, as the other activities give it; «A por más» starts a new round. */
@@ -1014,11 +1013,10 @@
      3. a number is typed; the slots show the ways its friends can line up (5, 4, 3, 2, 1 choices) and the result.
      Numbers from 2 to 5. The first and third slides show the working; the second checks the answer. One star per round. ---- */
   var FAC_HTML = [
-    '<section id="screenFactorial" class="hidden stack">',
+    '<section id="screenFactorial" data-suite-bar class="hidden stack">',
     '  <div class="row center-row">',
     '    <p class="instruction" id="facPracticeTitle"></p>',
     '  </div>',
-    '  <div class="progress-bar" id="facProgress" data-suite-progress role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div class="progress-fill" id="facProgressFill"></div></div>',
     '  <article class="card centered stack power-card" data-fac-slide="0">',
     '    <h3 class="ref-title" id="facNTitle"></h3>',
     '    <div class="power-try">',
@@ -1083,16 +1081,16 @@
   function resetFacAnswers() {
     facAnswered = {};
     facAwarded = false;
-    byId('facProgressFill').style.width = '0%';
-    byId('facProgress').setAttribute('aria-valuenow', '0');
-    byId('facProgress').setAttribute('aria-label', fill(t('ui.count'), { i: 0, n: FAC_SLIDES }));
+    byId('progressFill').style.width = '0%';
+    byId('progressBar').setAttribute('aria-valuenow', '0');
+    byId('progressBar').setAttribute('aria-label', fill(t('ui.count'), { i: 0, n: FAC_SLIDES }));
   }
   function answerFac(key) {
     facAnswered[key] = true;
     var n = Object.keys(facAnswered).length;
-    byId('facProgressFill').style.width = (n / FAC_SLIDES * 100) + '%';
-    byId('facProgress').setAttribute('aria-valuenow', String(n));
-    byId('facProgress').setAttribute('aria-label', fill(t('ui.count'), { i: n, n: FAC_SLIDES }));
+    byId('progressFill').style.width = (n / FAC_SLIDES * 100) + '%';
+    byId('progressBar').setAttribute('aria-valuenow', String(n));
+    byId('progressBar').setAttribute('aria-label', fill(t('ui.count'), { i: n, n: FAC_SLIDES }));
     if (n === FAC_SLIDES) finishFactorial();
   }
   function finishFactorial() {

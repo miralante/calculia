@@ -20,6 +20,9 @@
      <div data-suite-details>                                  (optional, home pages: the
        <p class="greeting" data-i18n="...">Hola</p>               greeting or tagline row under the brand)
      </div>
+     <p class="suite-chrome-subtitle" data-suite-subtitle hidden></p>   (optional, subactivities:
+                                       the subactivity's name under the title row. Hidden while empty;
+                                       the app fills it and unhides it. Pages with no subactivity omit it.)
      <main> ... </main>
      <footer data-suite-footer
              data-suite-base="./"
@@ -225,7 +228,43 @@
     if (stars) controls.appendChild(stars);
     controls.appendChild(make('div', null, { id: 'locale-picker' }));
     mount.appendChild(controls);
+
+    applySubtitle();
   }
+
+  /* The subtitle of the header: the name of the SUBACTIVITY on screen (such as "Factorial"
+     inside a tool). It sits under the title row, on its own line, and it is hidden while it is
+     empty, so a page with no subactivity shows none. The app sets it with
+     App.suiteChrome.setSubtitle(name), or with '' at the top level. The call may come before
+     the header is drawn: the text is kept and drawn with the header. A page may also write its
+     own node (data-suite-subtitle); the block then fills that node instead of making one. */
+  var subtitleText;
+  var subtitleHtml = false;
+
+  function applySubtitle() {
+    if (subtitleText === undefined) return;
+    var mount = document.querySelector('[data-suite-header]');
+    if (!mount || mount.childNodes.length === 0) return;
+    var node = document.querySelector('[data-suite-subtitle]');
+    if (!node) {
+      node = make('p', 'suite-chrome-subtitle', { 'data-suite-subtitle': '' });
+      mount.appendChild(node);
+    }
+    /* The markup form is for an app's own trusted icon (a tile drawn by the app's code);
+       a name is always text. */
+    if (subtitleHtml) node.innerHTML = subtitleText || '';
+    else node.textContent = subtitleText || '';
+    node.hidden = !subtitleText;
+  }
+
+  window.App.suiteChrome = window.App.suiteChrome || {};
+  /* setSubtitle(name): the name as text. setSubtitle(markup, true): the app's own markup
+     (an icon followed by its name, escaped by the app). An empty value hides the line. */
+  window.App.suiteChrome.setSubtitle = function (text, isMarkup) {
+    subtitleText = text ? String(text) : '';
+    subtitleHtml = !!isMarkup;
+    applySubtitle();
+  };
 
   /* A parent level written as a folder ("../common-group/") is opened at its index.html:
      a server that does not map a folder to its index would otherwise show another page.
@@ -262,18 +301,45 @@
     mount.appendChild(list);
   }
 
-  /* A page's progress bar ([data-suite-progress]) is a component of its own: it is
-     moved to the top of the page body (its <main>), right under the header. Inside
-     the body it keeps the body's width and gutters, the same width as the content
-     below it. A page with no <main> gets it right after the header. It keeps the
-     visibility of the screen it sat in (the nearest <section>): hidden with that
-     screen, shown with it. The node is moved, not copied, so the app keeps its ids
-     and its own updates. */
-  function followScreen(bar, screen) {
-    function sync() { bar.classList.toggle('hidden', screen.classList.contains('hidden')); }
-    sync();
-    if (window.MutationObserver) {
-      new MutationObserver(sync).observe(screen, { attributes: true, attributeFilter: ['class'] });
+  /* A page's progress bar is a component of its own, and there is only ONE per page:
+     the suite's bar, #progressBar. It is moved to the top of the page body (its
+     <main>), right under the header. Inside the body it keeps the body's width and
+     gutters, the same width as the content below it. A page with no <main> gets it
+     right after the header. The node is moved, not copied, so the app keeps its ids
+     and its own updates.
+
+     The row of the bar follows the screen that is on: the visible screen that says
+     it has a bar (data-suite-bar). A page with one screen needs no mark: the row
+     follows the screen the bar sat in (the nearest <section>), hidden with it and
+     shown with it. An activity with several screens that need a bar marks them, and
+     the bar is shown with the one that is on. */
+  function screenOf(node) {
+    var screen = node.parentNode;
+    while (screen && screen.nodeName !== 'SECTION') screen = screen.parentNode;
+    return screen;
+  }
+
+  /* The screen that is on and has a bar: the visible screen that carries the mark. */
+  function activeScreen() {
+    var screens = document.querySelectorAll('section[data-suite-bar]');
+    for (var i = 0; i < screens.length; i++) {
+      if (!screens[i].classList.contains('hidden')) return screens[i];
+    }
+    return null;
+  }
+
+  /* The rows follow the screen that is on: the marked one, or (when the page marks
+     none) the screen the bar sat in. The class of a row is only written when it
+     changes, so the observer that calls this does not call itself again. */
+  function syncRows() {
+    var marked = activeScreen();
+    var rows = document.querySelectorAll('.suite-chrome-progress');
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var screen = marked || row._suiteScreen;
+      var show = !!screen && !screen.classList.contains('hidden');
+      if (row.classList.contains('hidden') === !show) continue;
+      row.classList.toggle('hidden', !show);
     }
   }
 
@@ -284,8 +350,7 @@
     for (var i = 0; i < bars.length; i++) {
       var bar = bars[i];
       if (bar.getAttribute('data-suite-placed') !== null) continue;
-      var screen = bar.parentNode;
-      while (screen && screen.nodeName !== 'SECTION') screen = screen.parentNode;
+      var screen = screenOf(bar);
       var body = bar.parentNode;
       while (body && body.nodeName !== 'MAIN') body = body.parentNode;
       bar.setAttribute('data-suite-placed', '');
@@ -297,8 +362,9 @@
       row.appendChild(bar);
       if (body) body.insertBefore(row, body.firstChild);
       else header.parentNode.insertBefore(row, header.nextSibling);
-      if (screen) followScreen(row, screen);
+      row._suiteScreen = screen || null;
     }
+    syncRows();
   }
 
   /* The one "← Menú" button of the suite, drawn here for every app. With an href it is a link
@@ -400,10 +466,12 @@
   /* A progress bar that an app's own script adds after boot (an activity screen built at
      run time) is placed too, the same way as the ones of the page. placeProgress marks
      each bar it moves, so the observer finds nothing new after its own moves and does
-     not loop. */
+     not loop. The rows follow the screen that is on, so they are synced with every
+     change of the page. */
   if (window.MutationObserver) {
     new MutationObserver(function () {
       if (document.querySelector('[data-suite-progress]:not([data-suite-placed])')) placeProgress();
-    }).observe(document.documentElement, { childList: true, subtree: true });
+      syncRows();
+    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   }
 })();

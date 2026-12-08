@@ -32,8 +32,8 @@
   var slideTraits = $('#slideTraits');
   var slidePrev = $('#slidePrev');
   var slideNext = $('#slideNext');
-  var slideBar = $('#slideProgress');
-  var slideBarFill = $('#slideProgressFill');
+  var slideBar = $('#progressBar');
+  var slideBarFill = $('#progressFill');
   var slideFinish = $('#slideFinish');
   var slideControls = $('#slideControls');
   var slideRestart = $('#slideRestart');

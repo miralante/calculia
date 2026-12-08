@@ -65,10 +65,10 @@
     
 
     <!-- Quiz game screen (shared: count, payWith, change, piggyBank) -->
-    <section id="screenQuizGame" class="hidden stack screen-body">
-      <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressQuizFill"></div>
-        <span class="progress-text" id="progressQuizText">0 / 6</span>
+    <section id="screenQuizGame" data-suite-bar class="hidden stack screen-body">
+      <div class="progress-bar" id="progressBar" data-suite-progress>
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="progress-text" id="progressText">0 / 6</span>
         <span class="act-difficulty" id="difficulty"></span>
       </div>
 
@@ -90,13 +90,9 @@
     </section>
 
     <!-- Pay-exactly game screen (interactive, its own) -->
-    <section id="screenPayGame" class="hidden stack screen-body">
-      <div class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressPayFill"></div>
-        <span class="progress-text" id="progressPayText">0 / 6</span>
-        <span class="act-difficulty" id="difficulty"></span>
-      </div>
-
+    <!-- The bar is the page's one (#progressBar, in the quiz screen): the chrome moves
+         the row under the header to the screen that is on (data-suite-bar). -->
+    <section id="screenPayGame" data-suite-bar class="hidden stack screen-body">
       <div class="situation-block">
         <div class="card centered stack">
           <div class="product" id="product"></div>
