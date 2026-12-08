@@ -135,7 +135,10 @@
             the same view. Hidden in every other operation.
           -->
           <p class="rest-line hidden" id="restLine"></p>
-          <p class="help-block explanation hidden" id="explanation" aria-live="polite"></p>
+          <div class="help-block explanation hidden" id="explanation" aria-live="polite">
+            <p id="explanationText"></p>
+            <div class="explanation-visual" id="explanationVisual" role="img"></div>
+          </div>
           <button type="button" class="btn hidden" id="nextFact" data-i18n="core.next">Siguiente →</button>
         </article>
         <button type="button" class="btn btn-secondary" id="quizBack" data-i18n="backToModes">← Elegir otro modo</button>

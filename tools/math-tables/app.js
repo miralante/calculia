@@ -115,12 +115,20 @@
     else renderAddVisual(container, item, showTotal, numbered);
   }
 
-  /* The balls of the answer, with the total, shown after every try: right or
-     wrong, in both channels (written and audio). As in the test of pares e
-     impares, the balls come with the hint of a wrong try and with the success. */
-  function showBalls(item) {
-    show($('#quizVisual'));
-    renderVisual($('#quizVisual'), item, true);
+  /* The help block of a try, as in the test of pares e impares: the text on the
+     left (the hint of a wrong try, the explanation of a right one) and the balls
+     of the answer, with their total, on the right. Shown after every try, in both
+     channels. The question's own picture stays as it was. */
+  function showHelp(text, item) {
+    $('#explanationText').textContent = text;
+    renderVisual($('#explanationVisual'), item, true);
+    show($('#explanation'));
+  }
+
+  function clearHelp() {
+    $('#explanationText').textContent = '';
+    $('#explanationVisual').innerHTML = '';
+    hide($('#explanation'));
   }
 
   function equationText(item, withResult) {
@@ -237,8 +245,7 @@
       renderVisual($('#quizVisual'), item, false);
     }
     $('#feedback').textContent = '';
-    $('#explanation').textContent = '';
-    hide($('#explanation'));
+    clearHelp();
     hide($('#nextFact'));
     $('#restLine').classList.add('hidden');
 
@@ -258,8 +265,10 @@
     /* A correct answer disables the input (checkAnswer) and a wrong one
        locks it until «Entendido». Each new question starts unlocked: release
        any pause still waiting, then enable the input and its check button. */
-    var feedbackZone = $('#feedback');
-    if (typeof feedbackZone.__suiteRelease === 'function') feedbackZone.__suiteRelease();
+    /* The lock of a wrong try sits in the help block (#explanation), not in #feedback. */
+    [$('#feedback'), $('#explanation')].forEach(function (zone) {
+      if (typeof zone.__suiteRelease === 'function') zone.__suiteRelease();
+    });
     var input = $('#divideInput');
     input.value = '';
     input.disabled = false;
@@ -280,11 +289,11 @@
     if (value !== correct) {
       attempts += 1;
       if (button) button.disabled = true;
-      App.feedback.encourage(feedback, App.feedback.hintText(
+      App.feedback.encourage(feedback);
+      showHelp(App.feedback.hintText(
         fillKey(isAudio() ? 'hintAudio' : ('hint' + keySuffix()), itemValues(item)),
-        button ? button.textContent : String(value)));
-      showBalls(item);
-      App.feedback.lockUntilAck([$('#divideInput'), $('#checkDivide')], feedback, null, feedback);
+        button ? button.textContent : String(value)), item);
+      App.feedback.lockUntilAck([$('#divideInput'), $('#checkDivide')], $('#explanation'), null, feedback);
       /* The answer box is locked until «Entendido», but the person can always
          move on: «Siguiente» is offered after a wrong try too, so an answer
          they do not know never blocks the round. */
@@ -296,7 +305,6 @@
     $('#stars').textContent = '';
     App.feedback.success(feedback);
     if (isAudio()) $('#quizPrompt').textContent = equationText(item, true);
-    showBalls(item);
     /* For division, the explanation text reflects the remainder; for
        the other three the explain* key alone covers it. The audio module
        has no dots to point at, so it explains with the equation itself. */
@@ -304,8 +312,7 @@
       ? fillKey(itemRemainder(item) > 0 ? 'explainSpokenRest' : 'explainSpoken',
           Object.assign({ op: spokenOperation() }, itemValues(item)))
       : fillKey('explain' + keySuffix(), itemValues(item));
-    $('#explanation').textContent = explanation;
-    show($('#explanation'));
+    showHelp(explanation, item);
     $('#divideInput').disabled = true;
     $('#checkDivide').disabled = true;
     /* Show the remainder on its own line so the user sees both the

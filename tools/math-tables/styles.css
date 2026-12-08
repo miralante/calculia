@@ -40,6 +40,8 @@
 /* The list of operations: two columns, so the ten operations of a table fit
    in five rows. A row wraps its ? button under the equation when the column
    is too narrow for both on one line (phones). */
+/* The balls of the help block of a try, on the right of its text (as in pares e impares). */
+.explanation-visual { flex: 0 0 auto; }
 .fact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 /* One learn row: the operation as text and the ? button that opens its demo.
    The button sits right after the equals sign, so the question mark that
@@ -184,6 +186,9 @@
   .learn-layout {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* The help block of a try: the text takes the full width, the balls go under it. */
+  .explanation { flex-wrap: wrap; }
+  .explanation p { flex: 1 1 100%; }
   /* Operación y tabla: 2 columnas si hay espacio. */
   .operation-grid, .table-grid { grid-template-columns: 1fr 1fr; }
   .practice-modes { grid-template-columns: minmax(0, 1fr); }
