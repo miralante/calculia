@@ -68,6 +68,15 @@ de Inclusion Europe. La comprensión prevalece sobre la precisión
 técnica expresada con dificultad.
 
 - Frases cortas, una idea por frase.
+- **Poco texto por pantalla.** Las personas usuarias tienen discapacidad
+  intelectual y leen despacio, así que cada pantalla lleva el menos texto
+  posible:
+  - una diapositiva de explicación tiene como máximo **3 frases**, cada
+    una de como mucho 12 palabras;
+  - un mensaje de respuesta ("Sí. …", "No. …") tiene como máximo **2
+    frases**;
+  - si una pantalla necesita más, se divide en más pantallas;
+  - no se repite en la pantalla lo que ya dicen el dibujo o la leyenda.
 - **Vocabulario cotidiano, sin tecnicismos** (p. ej. "recuerda el valor
   de cada letra", no "recuerda la mecánica"; "fíjate en los colores",
   no "mira la mecánica").

@@ -70,6 +70,10 @@ ningún código.**
       cuadrícula de inicio).
 - [ ] Cadenas añadidas en AMBOS `tools/<slug>/strings.es.js` **y**
       `tools/<slug>/strings.en.js` con las mismas claves.
+- [ ] Texto corto: como máximo 3 frases por diapositiva de explicación
+      y 2 por mensaje de respuesta, cada frase de como mucho 12 palabras
+      (ver [`SPEC.md`](SPEC.md) §3.3). Las personas usuarias tienen
+      discapacidad intelectual.
 - [ ] Niveles (1, 2, 3) configurados con dificultad progresiva.
 - [ ] Escalera de pistas con método socrático (ver la guía de
       Apptonomia, §3).

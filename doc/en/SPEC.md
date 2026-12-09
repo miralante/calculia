@@ -68,6 +68,14 @@ guidelines. Comprehension outweighs technical accuracy expressed with
 difficulty.
 
 - Short sentences, one idea per sentence.
+- **Little text per screen.** The users have intellectual disability and
+  read slowly, so a screen carries as little text as it can:
+  - an explanation slide has at most **3 sentences**, each at most
+    12 words;
+  - an answer message ("Yes. …", "No. …") has at most **2 sentences**;
+  - if a screen needs more, split it into more screens;
+  - do not repeat on the screen what the picture or the legend already
+    says.
 - **Everyday vocabulary, no technical jargon** (e.g. "remember the
   value of each letter", not "remember the mechanics"; "look at the
   colors", not "look at the mechanics").

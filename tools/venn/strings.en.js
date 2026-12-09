@@ -17,19 +17,19 @@
     concept: {
       sets: {
         title: 'Ben diagram',
-        text: 'Each circle is a group. Circle A is the even numbers. Circle B is the multiples of 3. The 6 is in both circles. The 2 is only in A: it is even, but it is not a multiple of 3. This drawing is also called a Venn diagram.'
+        text: 'Circle A is the even numbers. Circle B is the multiples of 3. The 6 is in both.'
       },
       union: {
         title: 'Union: A ∪ B',
-        text: 'The union is the numbers that are in A, in B or in both. Tap the numbers of the union.'
+        text: 'The union is the numbers in A, in B or in both. Tap the numbers of the union.'
       },
       inter: {
         title: 'Intersection: A ∩ B',
-        text: 'The intersection is the numbers that are in A and in B at the same time. It is the part where the circles cross. Tap the numbers of the intersection.'
+        text: 'The intersection is the numbers in A and in B. It is the part where the circles cross. Tap those numbers.'
       },
       outside: {
         title: 'Outside the circles',
-        text: 'Some numbers are not in any circle. Tap the ones that are outside A and B.'
+        text: 'Some numbers are not in any circle. Tap those numbers.'
       }
     },
 
@@ -72,19 +72,19 @@
     },
     mode: {
       union: {
-        start: 'Tap the numbers that are in A, in B or in both.',
-        yes: 'Yes. {s} So it is in the union.',
-        no: 'No. {s} So it is not in the union.'
+        start: 'Tap the numbers that are in A or in B.',
+        yes: 'Yes. {s} It is in the union.',
+        no: 'No. {s} It is not in the union.'
       },
       inter: {
-        start: 'Tap the numbers that are in A and in B at the same time.',
-        yes: 'Yes. {s} So it is in the intersection.',
-        no: 'No. {s} So it is not in the intersection.'
+        start: 'Tap the numbers that are in A and in B.',
+        yes: 'Yes. {s} It is in the intersection.',
+        no: 'No. {s} It is not in the intersection.'
       },
       outside: {
         start: 'Tap the numbers that are in no circle.',
-        yes: 'Yes. {s} So it is outside both circles.',
-        no: 'No. {s} So it is not outside both circles.'
+        yes: 'Yes. {s} It is outside both.',
+        no: 'No. {s} It is not outside both.'
       }
     },
 
@@ -96,7 +96,7 @@
       out: 'Outside both'
     },
     game: {
-      instruction: 'Tap the place where each number goes.',
+      instruction: 'Tap the place of each number.',
       ask: 'Where does this number go?',
       right: 'Yes. {s} It goes in “{where}”.',
       wrong: 'No. {s} It goes in “{where}”. Try again.',

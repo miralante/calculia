@@ -66,6 +66,9 @@ writing any code.**
       home grid).
 - [ ] Strings added to BOTH `tools/<slug>/strings.es.js` **and**
       `tools/<slug>/strings.en.js` with the same keys.
+- [ ] Copy is short: at most 3 sentences per explanation slide and 2
+      per answer message, each sentence at most 12 words (see
+      [`SPEC.md`](SPEC.md) §3.3). Users have intellectual disability.
 - [ ] Levels (1, 2, 3) configured with progressive difficulty.
 - [ ] Hint ladder follows the Socratic method (see Apptonomia's
       guide, §3).

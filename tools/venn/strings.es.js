@@ -17,19 +17,19 @@
     concept: {
       sets: {
         title: 'Diagrama de Ben',
-        text: 'Cada círculo es un grupo. El círculo A son los números pares. El círculo B son los múltiplos de 3. El 6 está en los dos círculos. El 2 está solo en A: es par, pero no es múltiplo de 3. Este dibujo también se llama diagrama de Venn.'
+        text: 'El círculo A son los números pares. El círculo B son los múltiplos de 3. El 6 está en los dos.'
       },
       union: {
         title: 'Unión: A ∪ B',
-        text: 'La unión son los números que están en A, en B o en los dos. Toca los números de la unión.'
+        text: 'La unión son los números de A, de B o de los dos. Toca los números de la unión.'
       },
       inter: {
         title: 'Intersección: A ∩ B',
-        text: 'La intersección son los números que están en A y en B a la vez. Es la parte donde se cruzan los círculos. Toca los números de la intersección.'
+        text: 'La intersección son los números de A y de B. Es la parte donde se cruzan los círculos. Toca esos números.'
       },
       outside: {
         title: 'Fuera de los círculos',
-        text: 'Hay números que no están en ningún círculo. Toca los que están fuera de A y de B.'
+        text: 'Hay números que no están en ningún círculo. Toca esos números.'
       }
     },
 
@@ -72,19 +72,19 @@
     },
     mode: {
       union: {
-        start: 'Toca los números que están en A, en B o en los dos.',
-        yes: 'Sí. {s} Por eso está en la unión.',
-        no: 'No. {s} Por eso no está en la unión.'
+        start: 'Toca los números que están en A o en B.',
+        yes: 'Sí. {s} Está en la unión.',
+        no: 'No. {s} No está en la unión.'
       },
       inter: {
-        start: 'Toca los números que están en A y en B a la vez.',
-        yes: 'Sí. {s} Por eso está en la intersección.',
-        no: 'No. {s} Por eso no está en la intersección.'
+        start: 'Toca los números que están en A y en B.',
+        yes: 'Sí. {s} Está en la intersección.',
+        no: 'No. {s} No está en la intersección.'
       },
       outside: {
         start: 'Toca los números que no están en ningún círculo.',
-        yes: 'Sí. {s} Por eso está fuera de los dos círculos.',
-        no: 'No. {s} Por eso no está fuera de los dos círculos.'
+        yes: 'Sí. {s} Está fuera de los dos.',
+        no: 'No. {s} No está fuera de los dos.'
       }
     },
 
@@ -96,7 +96,7 @@
       out: 'Fuera de los dos'
     },
     game: {
-      instruction: 'Toca el sitio donde va cada número.',
+      instruction: 'Toca el sitio de cada número.',
       ask: '¿Dónde va este número?',
       right: 'Sí. {s} Va en «{where}».',
       wrong: 'No. {s} Va en «{where}». Prueba otra vez.',

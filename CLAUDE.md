@@ -199,6 +199,8 @@ Before finishing:
    canonical files, add its card to `index.html` (+ `strings.*.js`),
    its progress row to `settings/index.html` (+ `settings/strings.*.js`),
    and its 6 files to `sw.js`'s `ARCHIVOS` — then bump `VERSION` in `sw.js`.
+   Its copy is short (SPEC §3.3, "Little text per screen"): at most 3
+   sentences per explanation slide, 2 per answer message.
 4. Report only verifications you actually ran; flag remaining manual tests.
 
 A deploy (even to a preview channel) is a network operation: ask before
