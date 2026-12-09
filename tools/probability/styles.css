@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Calculia — Probabilidad: styles
+   The balls are told apart by shape as well as by colour (round, square,
+   diamond). A right answer is a thick border with a tick; a wrong one a dashed
+   border with a cross, so colour is never the only signal (WCAG 1.4.1).
+   ========================================================================== */
+
+.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
+
+/* ---- Captions of the slides and of the practice ---- */
+.gallery-card,
+.act-card--real {
+  align-items: center;
+  border-color: var(--mod-razonamiento-suave);
+}
+/* The title and the text of a slide take their size from the shared flow
+   (assets/css/components.css). */
+.act-title {
+  max-width: 560px;
+  color: var(--mod-razonamiento);
+  font-weight: 800;
+}
+.act-text {
+  max-width: 560px;
+  color: var(--color-texto-suave);
+  line-height: inherit;
+}
+
+.pr-figure { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.pr-caption { margin: 0; text-align: center; font-weight: 700; }
+
+/* ---- The bag and its balls ---- */
+.pr-bag {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+  min-height: 90px;
+  padding: 14px;
+  border: 3px solid var(--color-texto-suave);
+  border-radius: 40px 40px 24px 24px;
+}
+.pr-ball { display: inline-block; width: 30px; height: 30px; }
+.pr-ball--red { border-radius: 50%; background: #B71C1C; }
+.pr-ball--blue { border-radius: 6px; background: #1565C0; }
+.pr-ball--green { background: #2E7D32; transform: rotate(45deg) scale(0.8); }
+/* The balls of the colour the slide talks about: an outline, not a colour change. */
+.pr-ball.is-mark { outline: 3px solid var(--color-texto); outline-offset: 3px; }
+
+.pr-legend-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pr-legend-list li { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.pr-legend-list .pr-ball { width: 22px; height: 22px; }
+
+/* ---- Fractions: the numerator above a bar, the denominator below ---- */
+.pr-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.pr-num { padding: 0 10px; border-bottom: 3px solid currentColor; }
+.pr-den { padding: 0 10px; }
+.pr-frac--big { font-size: 2.6rem; }
+
+/* ---- The die ---- */
+.pr-dice { display: grid; grid-template-columns: repeat(3, 56px); gap: 8px; }
+.pr-die {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--color-texto-suave);
+  border-radius: 12px;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.pr-die.is-mark {
+  border: 4px solid var(--mod-razonamiento);
+  background: var(--mod-razonamiento-suave);
+  color: var(--mod-razonamiento);
+}
+
+/* ---- The line from 0 to 1 ---- */
+.pr-scale { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
+.pr-scale-bar {
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(to right, #BDBDBD, var(--mod-razonamiento));
+}
+.pr-scale-marks { display: flex; justify-content: space-between; gap: 8px; }
+.pr-scale-marks span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 9em;
+  text-align: center;
+}
+.pr-scale-marks span:first-child { text-align: left; align-items: flex-start; }
+.pr-scale-marks span:last-child { text-align: right; align-items: flex-end; }
+.pr-scale-marks b { font-size: 1.2rem; }
+
+/* ---- Two fractions side by side ---- */
+.pr-compare { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.pr-compare-side { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+/* ---- The practice ---- */
+.pr-game { align-items: center; }
+.pr-ask { margin: 0; font-weight: 800; font-size: var(--texto-grande); text-align: center; }
+.pr-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(96px, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+}
+.pr-pick { min-height: 64px; }
+.pr-pick .pr-frac { font-size: 1.3rem; }
+.pr-pick.is-no { border-style: dashed; }
+.pr-pick.is-ok { border-width: 4px; background: var(--mod-razonamiento-suave); }
+.pr-feedback { margin: 0; min-height: 2.6em; text-align: center; font-weight: 700; }

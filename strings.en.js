@@ -40,6 +40,7 @@
     "linearfunctions": { "name": "Functions", "detail": "A rule that draws a straight line." },
     "geometry": { "name": "Geometry", "detail": "Angles, grid squares and equal sides." },
     "fractionsmeasures": { "name": "Fractions", "detail": "Parts, halves and decimals." },
+    "probability": { "name": "Probability", "detail": "How likely something is, with fractions." },
     "measures": { "name": "Measures", "detail": "Metres, kilos and litres." },
     "mentalmath": { "name": "Subtraction and Mental Math", "detail": "Subtract, big-number math and count in groups." },
     "percent": { "name": "Percentages", "detail": "Sales, recipes and plans." },

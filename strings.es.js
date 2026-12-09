@@ -40,6 +40,7 @@
     "linearfunctions": { "name": "Funciones", "detail": "Una regla que dibuja una recta." },
     "geometry": { "name": "Geometría", "detail": "Ángulos, casillas y lados iguales." },
     "fractionsmeasures": { "name": "Fracciones", "detail": "Partes, mitades y decimales." },
+    "probability": { "name": "Probabilidad", "detail": "Cuánto puede pasar algo, con fracciones." },
     "measures": { "name": "Medidas", "detail": "Metros, kilos y litros." },
     "mentalmath": { "name": "Restar y Cálculo Mental", "detail": "Resta, cuentas grandes y contar en grupos." },
     "percent": { "name": "Porcentajes", "detail": "Rebajas, recetas y planos." },

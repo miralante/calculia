@@ -23,6 +23,7 @@ grouped by the skill they work on, not by screen folder.
 | **Shapes** | Compare a flat shape and a solid through pictures, recognise shapes in real objects, and introduce side, vertex, perimeter, area, volume, symmetry and similarity on eight slides before asking about them in the test. It includes the sub-activity **Fold in half**. |
 | **Trigonometry** | Name the three sides of a right triangle after the job they do, count how many squares it rises for every square it goes along (the ratio), see that two equally steep triangles share it even when one is twice as big, and carry it over to a ladder against a wall. It never computes a sine or a cosine: everything is counted and looked at. |
 | **Fractions** | Recognise, compare and operate with simple fractions and decimals. |
+| **Probability** | Favourable cases out of possible cases, written as a fraction, and the game «Take a ball». |
 | **Measures** | Choose the right unit (cm, m, g, kg, ml, l) and estimate length, weight and capacity. |
 | **Geometry** | Tell a right angle from an acute or obtuse one, find squares on a grid, and count equal sides. |
 | **Math tables** | Practise multiplication and division facts through repetition and short challenges. Every answer is typed on a keypad. |

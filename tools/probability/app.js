@@ -1,0 +1,262 @@
+/* ============================================================
+   Calculia — Probabilidad
+   Two stages: the explanation, then the game (config.pairedPractice), one
+   after the other, never side by side. The explanation slides draw bags of
+   balls, fractions, a die and a scale from 0 to 1 (data.js). The game draws a
+   bag and asks for the probability of one colour: the user picks the fraction
+   from four. A wrong pick shows a hint and stays off, nothing is punished; the
+   bag solved gives one star. The texts are in strings.<locale>.js.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var t = App.i18n.t;
+  var fill = App.utils.fill;
+  var shuffled = App.utils.shuffle;
+  var $ = App.utils.$;
+
+  /* ---- Numbers ----
+     Fractions are compared by cross-multiplying, so 2/4 and 1/2 count as the
+     same answer and only one of them can be offered. */
+  function sameValue(p, q) { return p[0] * q[1] === q[0] * p[1]; }
+  function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+  /* ---- The bag of the game ----
+     `total` balls; `wanted` of the colour asked (at least one, never all). The
+     rest are split between the other colours, and no colour is left empty. */
+  function makeBag() {
+    var colors = shuffled(DATA.colors.slice());
+    var total = DATA.totals[Math.floor(Math.random() * DATA.totals.length)];
+    var wanted = 1 + Math.floor(Math.random() * (total - 1));
+    var rest = total - wanted;
+    var counts = {};
+    counts[colors[0]] = wanted;
+    if (rest === 1) {
+      counts[colors[1]] = 1;
+    } else {
+      var second = 1 + Math.floor(Math.random() * (rest - 1));
+      counts[colors[1]] = second;
+      counts[colors[2]] = rest - second;
+    }
+    return { color: colors[0], total: total, wanted: wanted, counts: counts, options: optionsFor(wanted, total) };
+  }
+
+  /* Four fractions: the right one, and three that do not have its value. The
+     wrong ones come from the usual mistakes: the other part, the whole
+     upside down, a number one too big. */
+  function optionsFor(f, n) {
+    var correct = [f, n];
+    var candidates = [
+      [n - f, n], [f + 1, n], [n, f], [f, n + 1], [f, n - 1], [n - f, f], [f + 2, n]
+    ];
+    var picked = [correct];
+    shuffled(candidates).forEach(function (c) {
+      if (picked.length < 4 && c[1] > 0 && picked.every(function (p) { return !sameValue(p, c); })) picked.push(c);
+    });
+    return shuffled(picked).map(function (p) {
+      return { num: p[0], den: p[1], correct: p[0] === f && p[1] === n };
+    });
+  }
+
+  /* Checked at start-up, so a bag that cannot give four answers fails loudly. */
+  for (var check = 0; check < 200; check += 1) {
+    var sample = makeBag();
+    if (sample.options.length !== 4 || sample.options.filter(function (o) { return o.correct; }).length !== 1) {
+      throw new Error('probability: the options of a bag are not four with one right answer');
+    }
+  }
+
+  /* ---- Drawings ---- */
+  var BALL_CLASS = { red: 'pr-ball--red', blue: 'pr-ball--blue', green: 'pr-ball--green' };
+
+  /* The balls of a bag, grouped by colour. A ball is told apart by its shape too
+     (round, square, diamond), so colour is never the only signal. */
+  function ballsHtml(counts, mark) {
+    var html = '';
+    DATA.colors.forEach(function (color) {
+      var n = counts[color] || 0;
+      for (var i = 0; i < n; i += 1) {
+        html += '<span class="pr-ball ' + BALL_CLASS[color] + (mark === color ? ' is-mark' : '') + '" aria-hidden="true"></span>';
+      }
+    });
+    return html;
+  }
+
+  function bagHtml(counts, mark) {
+    return '<div class="pr-bag" role="img" aria-label="' + t('bag.aria') + '">' + ballsHtml(counts, mark) + '</div>';
+  }
+
+  function fractionHtml(num, den, extra) {
+    return '<span class="pr-frac ' + (extra || '') + '"><span class="pr-num">' + num + '</span><span class="pr-den">' + den + '</span></span>';
+  }
+
+  function caption(text) {
+    return '<p class="pr-caption">' + text + '</p>';
+  }
+
+  function bagSlide(spec) {
+    var total = 0;
+    DATA.colors.forEach(function (color) { total += spec.counts[color] || 0; });
+    var text = '';
+    if (spec.caption === 'possible') text = fill(t('visual.possible'), { n: total });
+    if (spec.caption === 'favorable') text = fill(t('visual.favorable'), { n: spec.counts[spec.mark] });
+    return '<div class="pr-figure">' + bagHtml(spec.counts, spec.mark || null) + (text ? caption(text) : '') + '</div>';
+  }
+
+  function diceSlide(face) {
+    var html = '<div class="pr-dice" role="img" aria-label="' + fill(t('visual.dieAria'), { face: face }) + '">';
+    for (var i = 1; i <= 6; i += 1) {
+      html += '<span class="pr-die' + (i === face ? ' is-mark' : '') + '" aria-hidden="true">' + i + '</span>';
+    }
+    html += '</div>';
+    return '<div class="pr-figure">' + html + caption(fill(t('visual.die'), { face: face, n: 6 })) + '</div>';
+  }
+
+  function scaleSlide() {
+    return '<div class="pr-figure"><div class="pr-scale">' +
+      '<div class="pr-scale-bar" aria-hidden="true"></div>' +
+      '<div class="pr-scale-marks">' +
+      '<span><b>0</b>' + t('scale.zero') + '</span>' +
+      '<span><b>1/2</b>' + t('scale.half') + '</span>' +
+      '<span><b>1</b>' + t('scale.one') + '</span>' +
+      '</div></div></div>';
+  }
+
+  function compareSlide(list) {
+    var html = '<div class="pr-compare">';
+    list.forEach(function (item) {
+      html += '<div class="pr-compare-side">' + caption(fill(t('visual.draw'), { color: t('bag.one.' + item.color) })) +
+        fractionHtml(item.num, item.den, 'pr-frac--big') + '</div>';
+    });
+    return html + '</div>';
+  }
+
+  /* The drawing of an explanation slide. */
+  function visualHtml(spec) {
+    if (spec.kind === 'bag') return bagSlide(spec);
+    if (spec.kind === 'fraction') {
+      return '<div class="pr-figure">' + fractionHtml(spec.num, spec.den, 'pr-frac--big') +
+        caption(t('visual.fraction')) + '</div>';
+    }
+    if (spec.kind === 'dice') return diceSlide(spec.face);
+    if (spec.kind === 'scale') return scaleSlide();
+    if (spec.kind === 'compare') return compareSlide(spec.list);
+    return '';
+  }
+
+  /* ---- Practice: "Saca una bola" ----
+     The bag is on the screen, with its colours named under it but not counted.
+     The user counts and picks the fraction of the colour asked. */
+  var PRACTICE_HTML = [
+    '<section id="screenGame" class="hidden stack">',
+    '  <p class="instruction" data-i18n="practice.pick">Mira la bolsa. Elige la probabilidad.</p>',
+    '  <div class="card centered stack pr-game">',
+    '    <p class="pr-ask" id="prAsk" aria-live="polite"></p>',
+    '    <div class="pr-bag" id="prBag" role="img" data-i18n-aria="bag.aria" aria-label="Bolsa con bolas de colores"></div>',
+    '    <ul class="pr-legend-list" id="prLegend" aria-label="Colores en la bolsa"></ul>',
+    '    <div class="pr-picker" id="prPicker"></div>',
+    '    <p class="pr-feedback" id="prFeedback" aria-live="polite"></p>',
+    '  </div>',
+    '  <button type="button" class="btn btn-secondary" id="practiceOther" data-i18n="practice.other">Otra bolsa</button>',
+    '</section>'
+  ].join('\n');
+
+  /* The context of the activity and the bag on the screen. Set on the first start. */
+  var game = null;
+
+  function legendHtml(counts) {
+    var html = '';
+    DATA.colors.forEach(function (color) {
+      if (counts[color]) {
+        html += '<li><span class="pr-ball ' + BALL_CLASS[color] + '" aria-hidden="true"></span>' + t('bag.many.' + color) + '</li>';
+      }
+    });
+    return html;
+  }
+
+  function paintBag() {
+    var bag = game.bag;
+    $('#prAsk').textContent = fill(t('practice.ask'), { color: t('bag.one.' + bag.color) });
+    $('#prBag').innerHTML = ballsHtml(bag.counts, null);
+    $('#prLegend').innerHTML = legendHtml(bag.counts);
+    var picker = $('#prPicker');
+    picker.innerHTML = '';
+    bag.options.forEach(function (option, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-secondary pr-pick';
+      btn.setAttribute('data-i', String(i));
+      btn.setAttribute('aria-label', fill(t('practice.optionAria'), { n: option.num, d: option.den }));
+      btn.innerHTML = fractionHtml(option.num, option.den);
+      picker.appendChild(btn);
+    });
+    $('#prFeedback').textContent = '';
+  }
+
+  /* The explanation of the right answer: the count, the fraction, and its simplest form when there is one. */
+  function rightText(bag) {
+    var f = bag.wanted;
+    var n = bag.total;
+    var text = f === 1
+      ? fill(t('practice.rightOne'), { color: t('bag.one.' + bag.color), total: n })
+      : fill(t('practice.rightMany'), { n: f, color: t('bag.many.' + bag.color), total: n });
+    var g = gcd(f, n);
+    if (g > 1) text += ' ' + fill(t('practice.same'), { n: f, total: n, sn: f / g, st: n / g });
+    return text;
+  }
+
+  /* A pick: the right fraction wins the star (once per bag) and locks the bag; a wrong one shows a hint and stays off. */
+  function pickOption(button) {
+    if (!game || game.solved || button.disabled) return;
+    var option = game.bag.options[parseInt(button.getAttribute('data-i'), 10)];
+    if (option.correct) {
+      game.solved = true;
+      button.classList.add('is-ok');
+      document.querySelectorAll('#prPicker .pr-pick').forEach(function (b) { b.disabled = true; });
+      $('#prFeedback').textContent = rightText(game.bag);
+      game.ctx.progress.stars += 1;
+      game.ctx.save();
+      game.ctx.paintStars();
+    } else {
+      button.classList.add('is-no');
+      button.disabled = true;
+      $('#prFeedback').textContent = t('practice.hint');
+    }
+  }
+
+  function newBag() {
+    game.bag = makeBag();
+    game.solved = false;
+    paintBag();
+  }
+
+  /* The practice starts with a new bag. The fixed controls are wired once, the first time. */
+  function startPractice(ctx) {
+    if (!game) {
+      game = { ctx: ctx, bag: null, solved: false };
+      $('#practiceOther').addEventListener('click', newBag);
+      $('#prPicker').addEventListener('click', function (event) {
+        var button = event.target && event.target.closest ? event.target.closest('.pr-pick') : null;
+        if (button) pickOption(button);
+      });
+    }
+    newBag();
+    ctx.show('#screenGame');
+  }
+
+  App.activityFlow.setup({
+    toolId: 'probability',
+    pairedPractice: true,
+    real: [],
+    skipReal: true,
+    intro: DATA.concepts.map(function (concept) { return { visual: concept }; }),
+    introCopy: function (i) {
+      var id = DATA.concepts[i].id;
+      return { title: t('concept.' + id + '.title'), text: t('concept.' + id + '.text') };
+    },
+    visualHtml: visualHtml,
+    extraMarkup: PRACTICE_HTML,
+    extraScreens: ['#screenGame'],
+    ownTest: startPractice
+  });
+})();

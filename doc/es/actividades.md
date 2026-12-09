@@ -25,6 +25,7 @@ de pantalla.
 | **Formas** | Comparar con dibujos cómo es una forma plana y un cuerpo, reconocer formas en objetos reales, y presentar en ocho diapositivas los conceptos de lado, vértice, perímetro, área, volumen, simetría y semejanza antes de preguntarlos en el test. Incluye la subactividad **Doblar por la mitad**. |
 | **Trigonometría** | Nombrar los tres lados de un triángulo rectángulo por la faena que hacen, contar cuántos cuadraditos sube por cada uno que avanza (la razón), ver que dos triángulos igual de inclinados la comparten aunque uno sea el doble de grande, y llevarlo a una escalera apoyada en la pared. Nunca calcula un seno ni un coseno: todo se cuenta y se mira. |
 | **Fracciones** | Reconocer, comparar y operar con fracciones sencillas y decimales. |
+| **Probabilidad** | Casos favorables entre casos posibles, escritos como fracción, y el juego «Saca una bola». |
 | **Medidas** | Elegir la unidad adecuada (cm, m, g, kg, ml, l) y estimar longitud, peso y capacidad. |
 | **Geometría** | Distinguir un ángulo recto de uno agudo u obtuso, ubicar casillas en una cuadrícula y contar lados iguales. |
 | **Tablas de multiplicar** | Practicar las tablas de multiplicar y dividir mediante repetición y retos cortos. Cada respuesta se escribe con los botones. |
