@@ -52,7 +52,7 @@
       },
       spinner: {
         title: 'Spinning the prize wheel',
-        text: 'There are 4 gifts, each in an equal part. If you spin the wheel, the probability of each gift is 1/4.'
+        text: 'The wheel has 4 gifts. We want one particular gift: 1 case out of 4. So, 1/4.'
       }
     },
 

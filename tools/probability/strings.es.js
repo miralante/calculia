@@ -52,7 +52,7 @@
       },
       spinner: {
         title: 'Girar la ruleta de regalos',
-        text: 'Hay 4 regalos, cada uno en una parte igual. Si giras la ruleta, la probabilidad de cada regalo es 1/4.'
+        text: 'La ruleta tiene 4 regalos. Queremos un regalo concreto: 1 caso de 4. Entonces, 1/4.'
       }
     },
 

@@ -1,8 +1,9 @@
 /* ==========================================================================
    Calculia — Probabilidad: styles
-   The balls are told apart by shape as well as by colour (round, square,
-   diamond). A right answer is a thick border with a tick; a wrong one a dashed
-   border with a cross, so colour is never the only signal (WCAG 1.4.1).
+   Every ball is round and is told apart by its colour; the colour is also
+   named in words (the question and the legend). A right answer is a thick
+   border with a tick; a wrong one a dashed border with a cross, so colour is
+   never the only signal for the answer (WCAG 1.4.1).
    ========================================================================== */
 
 .suite-chrome-activity h1 { color: var(--mod-razonamiento); }
@@ -43,10 +44,17 @@
   border: 3px solid var(--color-texto-suave);
   border-radius: 40px 40px 24px 24px;
 }
-.pr-ball { display: inline-block; width: 30px; height: 30px; }
-.pr-ball--red { border-radius: 50%; background: #B71C1C; }
-.pr-ball--blue { border-radius: 6px; background: #1565C0; }
-.pr-ball--green { background: #2E7D32; transform: rotate(45deg) scale(0.8); }
+/* A ball: round, with a small shine so it reads as a ball. The colour tells the balls apart. */
+.pr-ball {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.45) 0 12%, transparent 13%), var(--ball-color);
+}
+.pr-ball--red { --ball-color: #B71C1C; }
+.pr-ball--blue { --ball-color: #1565C0; }
+.pr-ball--green { --ball-color: #2E7D32; }
 /* The balls of the colour the slide talks about: an outline, not a colour change. */
 .pr-ball.is-mark { outline: 3px solid var(--color-texto); outline-offset: 3px; }
 

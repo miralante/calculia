@@ -70,8 +70,8 @@
   /* ---- Drawings ---- */
   var BALL_CLASS = { red: 'pr-ball--red', blue: 'pr-ball--blue', green: 'pr-ball--green' };
 
-  /* The balls of a bag, grouped by colour. A ball is told apart by its shape too
-     (round, square, diamond), so colour is never the only signal. */
+  /* The balls of a bag, grouped by colour. Every ball is round; the colour is also named in words
+     (the question and the legend), so colour is never the only signal. */
   function ballsHtml(counts, mark) {
     var html = '';
     DATA.colors.forEach(function (color) {
