@@ -107,10 +107,10 @@
       pick: 'Mira la bolsa. Elige la probabilidad.',
       ask: '¿Qué probabilidad hay de sacar una bola {color}?',
       optionAria: 'Probabilidad {n} de {d}',
-      hint: 'No. Cuenta las bolas del color que piden y luego todas.',
+      hint: 'Cuenta otra vez. Primero las bolas del color que piden, luego todas.',
       rightOne: 'Sí. Hay 1 bola {color} de {total}. La probabilidad es 1/{total}.',
       rightMany: 'Sí. Hay {n} bolas {color} de {total}. La probabilidad es {n}/{total}.',
-      same: '{n}/{total} es lo mismo que {sn}/{st}.',
+      rightSame: 'Sí. Hay {n} bolas {color} de {total}. Es {n}/{total}, lo mismo que {sn}/{st}.',
       other: 'Otra bolsa'
     }
   }, 'es');

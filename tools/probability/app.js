@@ -282,16 +282,15 @@
     feedback.className = 'feedback';
   }
 
-  /* The explanation of the right answer: the count, the fraction, and its simplest form when there is one. */
+  /* The explanation of the right answer, at most two sentences: the count and the fraction;
+     when the fraction can be simplified, its simplest form too. */
   function rightText(bag) {
     var f = bag.wanted;
     var n = bag.total;
-    var text = f === 1
-      ? fill(t('practice.rightOne'), { color: t('bag.one.' + bag.color), total: n })
-      : fill(t('practice.rightMany'), { n: f, color: t('bag.many.' + bag.color), total: n });
+    if (f === 1) return fill(t('practice.rightOne'), { color: t('bag.one.' + bag.color), total: n });
     var g = gcd(f, n);
-    if (g > 1) text += ' ' + fill(t('practice.same'), { n: f, total: n, sn: f / g, st: n / g });
-    return text;
+    if (g > 1) return fill(t('practice.rightSame'), { n: f, color: t('bag.many.' + bag.color), total: n, sn: f / g, st: n / g });
+    return fill(t('practice.rightMany'), { n: f, color: t('bag.many.' + bag.color), total: n });
   }
 
   /* A pick: the right fraction wins the star (once per bag) and locks the bag; a wrong one shows a hint and stays off.

@@ -107,10 +107,10 @@
       pick: 'Look at the bag. Pick the probability.',
       ask: 'What is the probability of taking a {color} ball?',
       optionAria: 'Probability {n} out of {d}',
-      hint: 'No. Count the balls of the colour asked, then all the balls.',
+      hint: 'Count again. First the balls of the colour asked, then all the balls.',
       rightOne: 'Yes. There is 1 {color} ball out of {total}. The probability is 1/{total}.',
       rightMany: 'Yes. There are {n} {color} balls out of {total}. The probability is {n}/{total}.',
-      same: '{n}/{total} is the same as {sn}/{st}.',
+      rightSame: 'Yes. There are {n} {color} balls out of {total}. It is {n}/{total}, the same as {sn}/{st}.',
       other: 'Another bag'
     }
   }, 'en');
