@@ -191,14 +191,35 @@
 .fac-chain { font-size: clamp(1.4rem, 5.5vw, 1.9rem); font-weight: 800; font-variant-numeric: tabular-nums; }
 .fac-steps { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .fac-step { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; }
-/* The factorial game: its working fills one piece at a time (app.js shows the next piece on a short timer).
-   Every piece keeps its place from the start, so the line does not move while it fills. */
-.fac-run { min-height: 3em; display: flex; justify-content: center; }
-.fac-run-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; }
-.fac-run-item { visibility: hidden; opacity: 0; transition: opacity 0.25s ease; }
-.fac-run-item.is-on { visibility: visible; opacity: 1; }
+/* The factorial game, as a stage: the number is typed in a large box, and the working fills the stage one piece
+   at a time (app.js shows the next piece on a short timer). The factors are tiles, the signs are figures, and the
+   result is the one solid tile at the end. A piece keeps its room from the start (opacity, not display), so the
+   line does not move while it fills. */
+.fac-card { max-width: 100%; padding: clamp(20px, 5vw, 32px); gap: 20px; }
+.fac-kicker { margin: 0; align-self: center; padding: 6px 16px; border-radius: 999px; background: var(--mod-razonamiento); color: var(--texto-sobre-acento); font-size: var(--texto-pequeno); font-weight: 800; }
+.fac-prompt { margin: 0; font-size: clamp(1.2rem, 4.5vw, 1.5rem); font-weight: 700; line-height: 1.35; text-align: center; }
+.fac-entry { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; }
+.fac-input { width: 7rem; min-height: 72px; padding: 0; margin: 0; font-size: 2.6rem; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; color: var(--color-texto); background: var(--color-superficie); border: 3px solid var(--mod-razonamiento); border-radius: var(--radio); }
+.fac-input:focus-visible { outline: 3px solid var(--mod-razonamiento); outline-offset: 3px; }
+.fac-calc { min-height: 72px; padding: 0 32px; font-size: var(--texto-grande); }
+.fac-feedback { margin: 0; min-height: 1.4em; }
+.fac-stage { box-sizing: border-box; width: 100%; min-height: 200px; display: flex; align-items: center; justify-content: center; padding: 20px 12px; border-radius: var(--radio); background: var(--mod-razonamiento-suave); }
+.fac-run-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 8px; }
+.fac-tile { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-width: clamp(52px, 13vw, 72px); height: clamp(52px, 13vw, 72px); padding: 0 10px; border: 3px solid var(--mod-razonamiento); border-radius: var(--radio); background: var(--color-superficie); color: var(--color-texto); font-size: clamp(1.8rem, 6.5vw, 2.5rem); font-weight: 800; font-variant-numeric: tabular-nums; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12); }
+.fac-tile-res { min-width: clamp(84px, 22vw, 124px); height: clamp(60px, 15vw, 84px); background: var(--mod-razonamiento); color: var(--texto-sobre-acento); font-size: clamp(2rem, 8vw, 3rem); }
+.fac-op { font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 800; line-height: 1; color: var(--color-texto-suave); }
+.fac-eq { color: var(--mod-razonamiento); }
+.fac-run-item { opacity: 0; transform: translateY(10px) scale(0.85); transition: opacity 0.3s ease, transform 0.3s ease; }
+.fac-run-item.is-on { opacity: 1; transform: none; }
+.fac-run-item.is-result.is-on { animation: fac-pop 0.6s ease-out; }
+@keyframes fac-pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .fac-run-item { transition: none; }
+  .fac-run-item { transition: none; transform: none; }
+  .fac-run-item.is-result.is-on { animation: none; }
 }
 /* The calculator's answer under the grouping drawing: the whole part is marked, the rest reads as the decimal part. */
 .ops-calc { margin-top: 4px; }

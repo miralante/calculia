@@ -954,18 +954,16 @@
      built in front of the learner: the factors and the signs appear one at a time, each on a short timer, and the
      result comes last. Numbers from 2 to 5. Three plays make a round, and the round gives one star. ---- */
   var FAC_HTML = [
-    '<section id="screenFactorial" data-suite-bar class="hidden stack">',
-    '  <div class="row center-row">',
-    '    <p class="instruction" id="facPracticeTitle"></p>',
-    '  </div>',
-    '  <article class="card centered stack power-card">',
-    '    <h3 class="ref-title" id="facNTitle"></h3>',
-    '    <div class="power-try">',
-    '      <input type="number" class="power-try-exp-input" id="facNInput" min="2" max="5" inputmode="numeric" autocomplete="off">',
-    '      <button type="button" class="btn" id="facNCalc"></button>',
+    '<section id="screenFactorial" class="hidden stack">',
+    '  <article class="card centered stack fac-card">',
+    '    <p class="fac-kicker" id="facPracticeTitle"></p>',
+    '    <h3 class="fac-prompt" id="facNTitle"></h3>',
+    '    <div class="fac-entry">',
+    '      <input type="number" class="fac-input" id="facNInput" min="2" max="5" inputmode="numeric" autocomplete="off">',
+    '      <button type="button" class="btn fac-calc" id="facNCalc"></button>',
     '    </div>',
-    '    <div class="response-block"><p class="feedback" id="facNFeedback" aria-live="polite"></p></div>',
-    '    <div class="fac-run" id="facRun" aria-live="polite"></div>',
+    '    <p class="feedback fac-feedback" id="facNFeedback" aria-live="polite"></p>',
+    '    <div class="fac-stage" id="facRun" aria-live="polite"></div>',
     '  </article>',
     '  <button type="button" class="btn btn-secondary" id="facAgain"></button>',
     '</section>'
@@ -987,18 +985,17 @@
   }
 
   /* The pieces of the working, in order: the factors n, n−1 … 1 with a × between them, then = and the result.
-     Every piece is a span; the timer shows them one at a time (its class is-on). */
+     Each piece is a wrapper that the timer shows (is-on): the factors and the result are tiles, the signs are
+     figures. The signs are hidden from the reader, who hears the factors. */
   function facRunHtml(n) {
     var pieces = [];
     factorsDown(n, 1).forEach(function (k, i) {
-      if (i) pieces.push(sign('×'));
-      pieces.push('<span class="fac-term">' + k + '</span>');
+      if (i) pieces.push('<span class="fac-run-item fac-op" aria-hidden="true">×</span>');
+      pieces.push('<span class="fac-run-item"><span class="fac-tile">' + k + '</span></span>');
     });
-    pieces.push(sign('='));
-    pieces.push('<span class="fac-term fac-term-res">' + factorialOf(n) + '</span>');
-    return '<div class="fac-run-line">' + pieces.map(function (piece) {
-      return '<span class="fac-run-item">' + piece + '</span>';
-    }).join('') + '</div>';
+    pieces.push('<span class="fac-run-item fac-op fac-eq" aria-hidden="true">=</span>');
+    pieces.push('<span class="fac-run-item is-result"><span class="fac-tile fac-tile-res">' + factorialOf(n) + '</span></span>');
+    return '<div class="fac-run-line">' + pieces.join('') + '</div>';
   }
 
   function facStopTimer() {
@@ -1006,16 +1003,10 @@
     facTimer = null;
   }
 
-  /* The bar counts the finished plays. The third one ends the round: one star, then the achievement screen. */
-  function paintFacProgress(n) {
-    byId('progressFill').style.width = (n / FAC_PLAYS * 100) + '%';
-    byId('progressBar').setAttribute('aria-valuenow', String(n));
-    byId('progressBar').setAttribute('aria-label', fill(t('ui.count'), { i: n, n: FAC_PLAYS }));
-  }
+  /* A play that ends counts once. The third one ends the round: one star, then the achievement screen. */
   function facPlayDone() {
     if (facAwarded) return;
     facPlays += 1;
-    paintFacProgress(facPlays);
     if (facPlays === FAC_PLAYS) finishFactorial();
   }
 
@@ -1043,7 +1034,7 @@
     tick();
   }
 
-  /* A new round: the typed number, the working and the bar start again. */
+  /* A new round: the typed number and the working start again. */
   function newFactorial() {
     facStopTimer();
     facPlays = 0;
@@ -1051,7 +1042,6 @@
     byId('facNInput').value = '';
     byId('facNFeedback').textContent = '';
     byId('facRun').innerHTML = '';
-    paintFacProgress(0);
   }
 
   function finishFactorial() {
