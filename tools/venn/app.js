@@ -2,12 +2,12 @@
    Calculia — Diagramas de Ben
    Two stages: the explanation, then the game (config.pairedPractice),
    one after the other, never side by side.
-   The explanation draws two circles, A (even numbers) and B (multiples of 3), with
-   the numbers 1 … 12 in fixed spots. The slides ask the user to tap the
-   numbers of the union (A ∪ B), of the intersection (A ∩ B) and of the
+   The explanation draws two circles, A (fruits) and B (red things), with
+   eight everyday objects in fixed spots. The slides ask the user to tap the
+   objects of the union (A ∪ B), of the intersection (A ∩ B) and of the
    outside of both circles.
-   The game draws a pair of rules at random (data.js) and up to perRound
-   numbers; for each number the user taps the region it goes in.
+   The game draws a pair of rules at random (data.js) and objects of each of
+   its four regions; for each object the user taps the region it goes in.
    The data is in data.js and the texts in strings.<locale>.js.
    ============================================================ */
 (function () {
@@ -18,63 +18,72 @@
   var shuffled = App.utils.shuffle;
   var $ = App.utils.$;
 
+  var REGIONS = ['a', 'ab', 'b', 'out'];
+
   /* ---- Rules ----
-     A number follows a rule or it does not. Nothing is stored: the answer
-     is worked out from the number, so the rule and the number cannot disagree. */
-  var RULES = {
-    prime: function (n) {
-      if (n < 2) return false;
-      for (var d = 2; d * d <= n; d += 1) {
-        if (n % d === 0) return false;
-      }
-      return true;
-    },
-    odd: function (n) { return n % 2 === 1; },
-    even: function (n) { return n % 2 === 0; },
-    mult3: function (n) { return n % 3 === 0; }
-  };
+     An object follows a rule or it does not. Each rule is a flag on the
+     object (data.js), so the answer is read from the object and cannot
+     disagree with it. */
+  var RULES = ['fruit', 'animal', 'red', 'yellow', 'flies'];
 
-  function inRule(rule, n) { return RULES[rule](n); }
+  var OBJ = {};
+  DATA.objects.forEach(function (obj) { OBJ[obj.id] = obj; });
 
-  /* The region of a number in the diagram of two rules: 'a' (only in A),
+  var SETS = DATA.sets;
+
+  function inRule(rule, obj) { return obj[rule] === true; }
+
+  /* The region of an object in the diagram of two rules: 'a' (only in A),
      'ab' (in both), 'b' (only in B) or 'out' (in neither). */
-  function regionOf(pair, n) {
-    var inA = inRule(pair.a, n);
-    var inB = inRule(pair.b, n);
+  function regionOf(pair, obj) {
+    var inA = inRule(pair.a, obj);
+    var inB = inRule(pair.b, obj);
     if (inA && inB) return 'ab';
     if (inA) return 'a';
     if (inB) return 'b';
     return 'out';
   }
 
-  /* The sentence that says why: "2 es par y no es múltiplo de 3." */
-  function sentenceOf(pair, n) {
-    var inA = inRule(pair.a, n);
-    var inB = inRule(pair.b, n);
+  /* The sentence that says why: "La manzana tiene color rojo y es una fruta." */
+  function sentenceOf(pair, obj) {
     return fill(t('sentence'), {
-      n: n,
-      ra: t((inA ? 'pos.' : 'neg.') + pair.a),
-      rb: t((inB ? 'pos.' : 'neg.') + pair.b)
+      name: t('obj.' + obj.id),
+      ra: t((inRule(pair.a, obj) ? 'pos.' : 'neg.') + pair.a),
+      rb: t((inRule(pair.b, obj) ? 'pos.' : 'neg.') + pair.b)
     });
+  }
+
+  /* The objects of one region in a pair of rules. */
+  function objectsIn(pair, region) {
+    return DATA.objects.filter(function (obj) { return regionOf(pair, obj) === region; });
   }
 
   /* Checked at start-up, so bad data fails loudly instead of teaching a lie. */
   DATA.pairs.forEach(function (pair) {
-    if (!RULES[pair.a] || !RULES[pair.b]) throw new Error('venn: unknown rule in a pair');
+    if (RULES.indexOf(pair.a) < 0 || RULES.indexOf(pair.b) < 0) throw new Error('venn: unknown rule in a pair');
+    REGIONS.forEach(function (region) {
+      if (objectsIn(pair, region).length < DATA.perRegion) throw new Error('venn: a region of a pair has too few objects');
+    });
+  });
+  REGIONS.forEach(function (region) {
+    DATA.example[region].forEach(function (id) {
+      if (!OBJ[id]) throw new Error('venn: unknown object in the example');
+      if (regionOf(SETS, OBJ[id]) !== region) throw new Error('venn: example object in the wrong region');
+    });
   });
 
   /* ---- The explanation's diagram ----
      A 400 × 280 box. Circle A is centred at (150, 120) and circle B at
-     (250, 120), both with radius 100. Each number of 1 … 12 has a fixed spot
-     with at least 22 units of room to the circle's edge, so its button never
-     sits on a line, and the numbers outside both circles are well away from
-     them. A = even numbers, B = multiples of 3: only 6 and 12 are in both
-     (the middle), 2, 4, 8, 10 are only in A, 3 and 9 only in B, and 1, 5,
-     7, 11 are outside both (the corners). */
+     (250, 120), both with radius 100. Each object has a fixed spot: its
+     button (52 px, about 25 units of radius) stays at least 8 units inside
+     or outside every circle border, and at least 13 units from the next
+     button. The spots of a region are listed in SLOTS, two per region. */
   var BOX = { w: 400, h: 280 };
-  var POSITIONS = {
-    1: [30, 40], 2: [85, 120], 3: [315, 120], 4: [100, 70], 5: [370, 40], 6: [200, 85],
-    7: [30, 200], 8: [100, 170], 9: [300, 70], 10: [135, 45], 11: [370, 200], 12: [200, 155]
+  var SLOTS = {
+    ab: [[200, 85], [200, 155]],
+    a: [[85, 110], [110, 170]],
+    b: [[315, 110], [290, 170]],
+    out: [[40, 240], [360, 40]]
   };
 
   function circlesSvg() {
@@ -90,50 +99,53 @@
       '</span><span class="vn-tag vn-tag-b">' + t('tag.b') + '</span></div>';
   }
 
-  /* The diagram with the numbers. `tap` true: each number is a button (the
-     taps of the slides); false: each number is a plain label (the sketch). */
+  /* The diagram with the objects. `tap` true: each object is a button (the
+     taps of the slides); false: each object is a plain picture (the sketch). */
   function diagramHtml(tap) {
     var html = '<div class="vn-diagram">' + circlesSvg();
-    for (var n = 1; n <= DATA.universe; n += 1) {
-      var p = POSITIONS[n];
-      var style = 'left:' + (p[0] / BOX.w * 100).toFixed(2) + '%;top:' + (p[1] / BOX.h * 100).toFixed(2) + '%';
-      if (tap) {
-        html += '<button type="button" class="vn-cell" data-n="' + n + '" style="' + style + '" aria-label="' + n + '">' + n + '</button>';
-      } else {
-        html += '<span class="vn-num" style="' + style + '">' + n + '</span>';
-      }
-    }
+    REGIONS.forEach(function (region) {
+      DATA.example[region].forEach(function (id, i) {
+        var obj = OBJ[id];
+        var p = SLOTS[region][i];
+        var style = 'left:' + (p[0] / BOX.w * 100).toFixed(2) + '%;top:' + (p[1] / BOX.h * 100).toFixed(2) + '%';
+        if (tap) {
+          html += '<button type="button" class="vn-cell" data-id="' + id + '" style="' + style +
+            '" aria-label="' + t('obj.' + id) + '">' + obj.emoji + '</button>';
+        } else {
+          html += '<span class="vn-num" style="' + style + '" aria-hidden="true">' + obj.emoji + '</span>';
+        }
+      });
+    });
     return html + '</div>';
   }
 
-  /* The explanation's pair: A = even numbers, B = multiples of 3. */
-  var SETS = DATA.sets;
-
-  /* The numbers of a tap slide: 'union' (in A, in B or in both), 'inter' (in both),
+  /* The objects of a tap slide: 'union' (in A, in B or in both), 'inter' (in both),
      'outside' (in neither). */
-  function inTarget(mode, n) {
-    var region = regionOf(SETS, n);
+  function inTarget(mode, obj) {
+    var region = regionOf(SETS, obj);
     if (mode === 'union') return region !== 'out';
     if (mode === 'inter') return region === 'ab';
     return region === 'out';
   }
 
-  /* The tap slide: the diagram with the numbers to tap, the count and the message. */
+  /* "A: frutas. B: cosas rojas." */
+  function legendText(pair) {
+    return fill(t('legend'), { a: t('rule.' + pair.a), b: t('rule.' + pair.b) });
+  }
+
+  /* The tap slide: the diagram with the objects to tap, the count and the message. */
   function pickWidget(mode) {
     var total = 0;
-    for (var n = 1; n <= DATA.universe; n += 1) if (inTarget(mode, n)) total += 1;
+    REGIONS.forEach(function (region) {
+      DATA.example[region].forEach(function (id) { if (inTarget(mode, OBJ[id])) total += 1; });
+    });
     return '<div class="vn-pick" data-mode="' + mode + '" data-total="' + total + '">' +
       '<p class="vn-legend">' + legendText(SETS) + '</p>' +
       tagsHtml() +
       '<p class="vn-count" aria-live="polite">' + fill(t('grid.found'), { i: 0, total: total }) + '</p>' +
       diagramHtml(true) +
-      '<p class="vn-msg" aria-live="polite">' + t('mode.' + mode + '.start') + '</p>' +
+      '<p class="vn-msg feedback" aria-live="polite">' + t('mode.' + mode + '.start') + '</p>' +
       '</div>';
-  }
-
-  /* "A: números pares. B: múltiplos de 3." */
-  function legendText(pair) {
-    return fill(t('legend'), { a: t('rule.' + pair.a), b: t('rule.' + pair.b) });
   }
 
   /* The drawing of an explanation slide. */
@@ -156,21 +168,23 @@
     if (!box || cell.classList.contains('is-ok')) return;
     var mode = box.getAttribute('data-mode');
     var total = parseInt(box.getAttribute('data-total'), 10);
-    var n = parseInt(cell.getAttribute('data-n'), 10);
-    var sentence = sentenceOf(SETS, n);
-    var msg;
-    if (inTarget(mode, n)) {
+    var obj = OBJ[cell.getAttribute('data-id')];
+    var sentence = sentenceOf(SETS, obj);
+    var zone = box.querySelector('.vn-msg');
+    var right = inTarget(mode, obj);
+    if (right) {
       cell.classList.add('is-ok');
       cell.setAttribute('aria-pressed', 'true');
-      msg = fill(t('mode.' + mode + '.yes'), { s: sentence });
     } else {
       cell.classList.add('is-no');
-      msg = fill(t('mode.' + mode + '.no'), { s: sentence });
     }
     var found = box.querySelectorAll('.vn-cell.is-ok').length;
     box.querySelector('.vn-count').textContent = fill(t('grid.found'), { i: found, total: total });
-    if (inTarget(mode, n) && found === total) msg = t('grid.done');
-    box.querySelector('.vn-msg').textContent = msg;
+    /* The praise and the hint come from App.feedback (as in the other activities):
+       a right tap is praised with its reason, a wrong one is encouraged with its hint. */
+    if (!right) App.feedback.encourage(zone, fill(t('mode.' + mode + '.no'), { s: sentence }));
+    else if (found === total) App.feedback.success(zone, t('grid.done'));
+    else App.feedback.success(zone, fill(t('mode.' + mode + '.yes'), { s: sentence }));
   }
 
   document.addEventListener('click', function (event) {
@@ -181,24 +195,22 @@
   });
 
   /* ---- Practice: the game ----
-     A pair of rules is drawn from DATA.pairs, and perRound numbers from
-     1 … max in a random order. For each number the user taps the region it
-     goes in: 'Solo en A', 'En A y B', 'Solo en B' or 'Fuera de los dos'. A
-     wrong region is explained and the number stays; a right one places it
-     and shows the next. The round is a star when every number is placed. */
-  var REGIONS = ['a', 'ab', 'b', 'out'];
-
+     A pair of rules is drawn from DATA.pairs, and perRegion objects from each
+     of its four regions, in a random order. For each object the user taps the
+     region it goes in: 'Solo en A', 'En A y B', 'Solo en B' or 'Fuera de los
+     dos'. A wrong region is explained and the object stays; a right one places
+     it and shows the next. The round is a star when every object is placed. */
   var PRACTICE_HTML = [
     '<section id="screenGame" class="hidden stack">',
-    '  <p class="instruction" data-i18n="game.instruction">Toca el sitio donde va cada número.</p>',
+    '  <p class="instruction" data-i18n="game.instruction">Toca el sitio de cada cosa.</p>',
     '  <div class="card centered stack vn-game">',
     '    <p class="vn-legend" id="vnLegend"></p>',
     '    <div class="vn-tags"><span class="vn-tag vn-tag-a" data-i18n="tag.a">Conjunto A</span><span class="vn-tag vn-tag-b" data-i18n="tag.b">Conjunto B</span></div>',
     '    <div class="vn-diagram vn-diagram--game" aria-hidden="true">' + circlesSvg() + '</div>',
-    '    <p class="vn-ask" data-i18n="game.ask">¿Dónde va este número?</p>',
-    '    <p class="vn-number" id="vnNumber" aria-live="polite"></p>',
+    '    <p class="vn-ask" data-i18n="game.ask">¿Dónde va esta cosa?</p>',
+    '    <div class="vn-number" id="vnNumber" aria-live="polite"></div>',
     '    <div class="vn-regions" id="vnRegions"></div>',
-    '    <p class="vn-msg" id="vnMsg" aria-live="polite"></p>',
+    '    <p class="vn-msg feedback" id="vnMsg" aria-live="polite"></p>',
     '  </div>',
     '  <div class="response-block"></div>',
     '  <button type="button" class="btn hidden" id="vnNext" data-i18n="game.next">Otra ronda →</button>',
@@ -208,22 +220,29 @@
   /* The game's state. Set on the first start. */
   var game = null;
 
-  /* Up to perRound numbers of 1 … max, in a random order (every round starts shuffled). */
+  /* perRegion objects from each region of the pair, in a random order. */
+  function pickRound(pair) {
+    var chosen = [];
+    REGIONS.forEach(function (region) {
+      chosen = chosen.concat(shuffled(objectsIn(pair, region)).slice(0, DATA.perRegion));
+    });
+    return shuffled(chosen);
+  }
+
   function newRound() {
     var pair = App.utils.drawRound('venn-game-pairs', DATA.pairs);
-    var all = [];
-    for (var n = 1; n <= pair.max; n += 1) all.push(n);
     game.pair = pair;
-    game.queue = shuffled(all).slice(0, DATA.perRound);
+    game.queue = pickRound(pair);
     game.index = 0;
     game.placed = { a: [], ab: [], b: [], out: [] };
     game.done = false;
+    $('#vnMsg').className = 'vn-msg feedback';
     $('#vnMsg').textContent = '';
     $('#vnNext').classList.add('hidden');
     paint();
   }
 
-  /* The region buttons: the name of the region and the numbers already placed in it. */
+  /* The region buttons: the name of the region and the pictures already placed in it. */
   function paintRegions() {
     var box = $('#vnRegions');
     box.innerHTML = '';
@@ -236,42 +255,60 @@
       var name = document.createElement('span');
       name.className = 'vn-region-name';
       name.textContent = t('region.' + region);
-      var nums = document.createElement('span');
-      nums.className = 'vn-region-nums';
-      nums.textContent = game.placed[region].join(' · ');
+      var pics = document.createElement('span');
+      pics.className = 'vn-region-nums';
+      pics.setAttribute('aria-hidden', 'true');
+      pics.textContent = game.placed[region].map(function (obj) { return obj.emoji; }).join(' ');
       btn.appendChild(name);
-      btn.appendChild(nums);
+      btn.appendChild(pics);
       box.appendChild(btn);
     });
   }
 
+  /* The object in hand: its picture and its name. */
+  function paintObject() {
+    var box = $('#vnNumber');
+    box.textContent = '';
+    if (game.done) return;
+    var obj = game.queue[game.index];
+    var pic = document.createElement('span');
+    pic.className = 'vn-emoji';
+    pic.setAttribute('aria-hidden', 'true');
+    pic.textContent = obj.emoji;
+    var name = document.createElement('span');
+    name.className = 'vn-name';
+    name.textContent = t('obj.' + obj.id);
+    box.appendChild(pic);
+    box.appendChild(name);
+  }
+
   function paint() {
     $('#vnLegend').textContent = legendText(game.pair);
-    $('#vnNumber').textContent = game.done ? '' : String(game.queue[game.index]);
+    paintObject();
     paintRegions();
   }
 
-  /* The number in hand goes to a region. A right one places it; a wrong one is explained. */
+  /* The object in hand goes to a region. A right one places it; a wrong one is explained. */
   function answer(region) {
     if (game.done) return;
-    var n = game.queue[game.index];
-    var right = regionOf(game.pair, n);
-    var sentence = sentenceOf(game.pair, n);
+    var obj = game.queue[game.index];
+    var right = regionOf(game.pair, obj);
+    var sentence = sentenceOf(game.pair, obj);
     if (region === right) {
-      game.placed[region].push(n);
+      game.placed[region].push(obj);
       game.index += 1;
       var said = fill(t('game.right'), { s: sentence, where: t('region.' + right) });
       if (game.index === game.queue.length) finish(said);
       else {
-        $('#vnMsg').textContent = said;
+        App.feedback.success($('#vnMsg'), said);
         paint();
       }
     } else {
-      $('#vnMsg').textContent = fill(t('game.wrong'), { s: sentence, where: t('region.' + right) });
+      App.feedback.encourage($('#vnMsg'), fill(t('game.wrong'), { s: sentence, where: t('region.' + right) }));
     }
   }
 
-  /* A round with every number placed: a star, and the next round. */
+  /* A round with every object placed: a star, and the next round. */
   function finish(said) {
     var progress = game.ctx.progress;
     game.done = true;
@@ -279,7 +316,7 @@
     progress.completedRounds = (progress.completedRounds || 0) + 1;
     game.ctx.save();
     game.ctx.paintStars();
-    $('#vnMsg').textContent = said + ' ' + fill(t('game.done'), { total: game.queue.length });
+    App.feedback.success($('#vnMsg'), said + ' ' + fill(t('game.done'), { total: game.queue.length }));
     $('#vnNext').classList.remove('hidden');
     paint();
   }

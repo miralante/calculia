@@ -2,8 +2,8 @@
    Calculia — Diagramas de Ben: textos (ES)
    Archivo específico del idioma. Mismas claves que strings.en.js.
    Se carga desde index.html. La explicación va primero; luego el juego.
-   Frases cortas, una idea por frase (UNE 153101). Los números que
-   cambian van entre llaves: {a}, {b}, {n}, {s}…
+   Frases cortas, una idea por frase (UNE 153101). Los datos que
+   cambian van entre llaves: {a}, {b}, {name}, {s}…
    ============================================================ */
 (function () {
   'use strict';
@@ -11,25 +11,25 @@
   App.i18n.register({
     title: '⭕ Diagramas de Ben',
     btnMenu: 'Volver al inicio',
-    instructionIntro: 'Toca los números y mira dónde van.',
+    instructionIntro: 'Toca las cosas y mira dónde van.',
 
     /* La explicación: una idea por diapositiva. */
     concept: {
       sets: {
         title: 'Diagrama de Ben',
-        text: 'El círculo A son los números pares. El círculo B son los múltiplos de 3. El 6 está en los dos.'
+        text: 'El círculo A son las frutas. El círculo B son las cosas rojas. La manzana está en los dos.'
       },
       union: {
         title: 'Unión: A ∪ B',
-        text: 'La unión son los números de A, de B o de los dos. Toca los números de la unión.'
+        text: 'La unión son las cosas de A, de B o de los dos. Toca esas cosas.'
       },
       inter: {
         title: 'Intersección: A ∩ B',
-        text: 'La intersección son los números de A y de B. Es la parte donde se cruzan los círculos. Toca esos números.'
+        text: 'La intersección son las cosas de A y de B. Es la parte donde se cruzan los círculos. Toca esas cosas.'
       },
       outside: {
         title: 'Fuera de los círculos',
-        text: 'Hay números que no están en ningún círculo. Toca esos números.'
+        text: 'Hay cosas que no están en ningún círculo. Toca esas cosas.'
       }
     },
 
@@ -44,47 +44,76 @@
 
     /* Las reglas de los círculos (en plural, para la leyenda). */
     rule: {
-      prime: 'números primos',
-      odd: 'números impares',
-      even: 'números pares',
-      mult3: 'múltiplos de 3'
+      fruit: 'frutas',
+      animal: 'animales',
+      red: 'cosas rojas',
+      yellow: 'cosas amarillas',
+      flies: 'cosas que vuelan'
     },
 
-    /* La frase que dice por qué un número está o no en cada círculo. */
-    sentence: '{n} {ra} y {rb}.',
+    /* La frase que dice por qué una cosa está o no en cada círculo. */
+    sentence: '{name} {ra} y {rb}.',
     pos: {
-      prime: 'es primo',
-      odd: 'es impar',
-      even: 'es par',
-      mult3: 'es múltiplo de 3'
+      fruit: 'es una fruta',
+      animal: 'es un animal',
+      red: 'tiene color rojo',
+      yellow: 'tiene color amarillo',
+      flies: 'puede volar'
     },
     neg: {
-      prime: 'no es primo',
-      odd: 'no es impar',
-      even: 'no es par',
-      mult3: 'no es múltiplo de 3'
+      fruit: 'no es una fruta',
+      animal: 'no es un animal',
+      red: 'no tiene color rojo',
+      yellow: 'no tiene color amarillo',
+      flies: 'no puede volar'
     },
 
-    /* Las preguntas de la explicación: tocar los números de una zona. */
+    /* Los nombres de las cosas, con su artículo. */
+    obj: {
+      apple: 'La manzana',
+      strawberry: 'La fresa',
+      banana: 'El plátano',
+      lemon: 'El limón',
+      grapes: 'La uva',
+      dog: 'El perro',
+      cat: 'El gato',
+      frog: 'La rana',
+      bird: 'El pájaro',
+      butterfly: 'La mariposa',
+      bee: 'La abeja',
+      chick: 'El pollito',
+      crab: 'El cangrejo',
+      ladybug: 'La mariquita',
+      firetruck: 'El camión',
+      balloon: 'El globo',
+      taxi: 'El taxi',
+      sunflower: 'El girasol',
+      ball: 'La pelota',
+      chair: 'La silla',
+      plane: 'El avión',
+      kite: 'La cometa'
+    },
+
+    /* Las preguntas de la explicación: tocar las cosas de una zona. */
     grid: {
-      found: 'Encontrados: {i} de {total}.',
-      done: '¡Muy bien! Los has encontrado todos.'
+      found: 'Has encontrado {i} de {total}.',
+      done: 'Las has encontrado todas.'
     },
     mode: {
       union: {
-        start: 'Toca los números que están en A o en B.',
-        yes: 'Sí, está en la unión. {s}',
-        no: 'No, no está en la unión. {s}'
+        start: 'Toca las cosas que están en A o en B.',
+        yes: 'Está en la unión. {s}',
+        no: 'No está en la unión. {s}'
       },
       inter: {
-        start: 'Toca los números que están en A y en B.',
-        yes: 'Sí, está en la intersección. {s}',
-        no: 'No, no está en la intersección. {s}'
+        start: 'Toca las cosas que están en A y en B.',
+        yes: 'Está en la intersección. {s}',
+        no: 'No está en la intersección. {s}'
       },
       outside: {
-        start: 'Toca los números que no están en ningún círculo.',
-        yes: 'Sí, está fuera de los dos. {s}',
-        no: 'No, no está fuera de los dos. {s}'
+        start: 'Toca las cosas que no están en ningún círculo.',
+        yes: 'Está fuera de los dos. {s}',
+        no: 'No está fuera de los dos. {s}'
       }
     },
 
@@ -96,11 +125,11 @@
       out: 'Fuera de los dos'
     },
     game: {
-      instruction: 'Toca el sitio de cada número.',
-      ask: '¿Dónde va este número?',
-      right: 'Sí, va en «{where}». {s}',
-      wrong: 'No, va en «{where}». {s}',
-      done: '¡Muy bien! Los {total} números están en su sitio.',
+      instruction: 'Toca el sitio de cada cosa.',
+      ask: '¿Dónde va esta cosa?',
+      right: 'Va en «{where}». {s}',
+      wrong: 'No va en «{where}». {s}',
+      done: 'Las {total} cosas están en su sitio.',
       next: 'Otra ronda →'
     }
   }, 'es');

@@ -2,8 +2,8 @@
    Calculia — Ben diagrams: texts (EN)
    Language-specific file. Same keys as strings.es.js.
    Loaded from index.html. The explanation comes first, then the game.
-   Short sentences, one idea per sentence (easy read). The numbers that
-   change in the game go between braces: {a}, {b}, {n}, {s}…
+   Short sentences, one idea per sentence (easy read). The data that
+   change in the game go between braces: {a}, {b}, {name}, {s}…
    ============================================================ */
 (function () {
   'use strict';
@@ -11,25 +11,25 @@
   App.i18n.register({
     title: '⭕ Ben diagrams',
     btnMenu: 'Back to home',
-    instructionIntro: 'Tap the numbers and see where they go.',
+    instructionIntro: 'Tap the things and see where they go.',
 
     /* The explanation: one idea per slide. */
     concept: {
       sets: {
         title: 'Ben diagram',
-        text: 'Circle A is the even numbers. Circle B is the multiples of 3. The 6 is in both.'
+        text: 'Circle A is for fruits. Circle B is for red things. The apple is in both.'
       },
       union: {
         title: 'Union: A ∪ B',
-        text: 'The union is the numbers in A, in B or in both. Tap the numbers of the union.'
+        text: 'The union is the things in A, in B or in both. Tap those things.'
       },
       inter: {
         title: 'Intersection: A ∩ B',
-        text: 'The intersection is the numbers in A and in B. It is the part where the circles cross. Tap those numbers.'
+        text: 'The intersection is the things in A and in B. It is the part where the circles cross. Tap those things.'
       },
       outside: {
         title: 'Outside the circles',
-        text: 'Some numbers are not in any circle. Tap those numbers.'
+        text: 'Some things are not in any circle. Tap those things.'
       }
     },
 
@@ -44,47 +44,76 @@
 
     /* The rules of the circles (plural, for the legend). */
     rule: {
-      prime: 'prime numbers',
-      odd: 'odd numbers',
-      even: 'even numbers',
-      mult3: 'multiples of 3'
+      fruit: 'fruits',
+      animal: 'animals',
+      red: 'red things',
+      yellow: 'yellow things',
+      flies: 'things that fly'
     },
 
-    /* The sentence that says why a number is or is not in each circle. */
-    sentence: '{n} {ra} and {rb}.',
+    /* The sentence that says why a thing is or is not in each circle. */
+    sentence: '{name} {ra} and {rb}.',
     pos: {
-      prime: 'is prime',
-      odd: 'is odd',
-      even: 'is even',
-      mult3: 'is a multiple of 3'
+      fruit: 'is a fruit',
+      animal: 'is an animal',
+      red: 'is red',
+      yellow: 'is yellow',
+      flies: 'can fly'
     },
     neg: {
-      prime: 'is not prime',
-      odd: 'is not odd',
-      even: 'is not even',
-      mult3: 'is not a multiple of 3'
+      fruit: 'is not a fruit',
+      animal: 'is not an animal',
+      red: 'is not red',
+      yellow: 'is not yellow',
+      flies: 'cannot fly'
     },
 
-    /* The taps of the explanation: the numbers of one region. */
+    /* The names of the things, with their article. */
+    obj: {
+      apple: 'The apple',
+      strawberry: 'The strawberry',
+      banana: 'The banana',
+      lemon: 'The lemon',
+      grapes: 'The grapes',
+      dog: 'The dog',
+      cat: 'The cat',
+      frog: 'The frog',
+      bird: 'The bird',
+      butterfly: 'The butterfly',
+      bee: 'The bee',
+      chick: 'The chick',
+      crab: 'The crab',
+      ladybug: 'The ladybird',
+      firetruck: 'The fire engine',
+      balloon: 'The balloon',
+      taxi: 'The taxi',
+      sunflower: 'The sunflower',
+      ball: 'The ball',
+      chair: 'The chair',
+      plane: 'The plane',
+      kite: 'The kite'
+    },
+
+    /* The taps of the explanation: the things of one region. */
     grid: {
       found: 'Found: {i} of {total}.',
-      done: 'Well done! You have found them all.'
+      done: 'You have found them all.'
     },
     mode: {
       union: {
-        start: 'Tap the numbers that are in A or in B.',
-        yes: 'Yes, it is in the union. {s}',
-        no: 'No, it is not in the union. {s}'
+        start: 'Tap the things that are in A or in B.',
+        yes: 'It is in the union. {s}',
+        no: 'It is not in the union. {s}'
       },
       inter: {
-        start: 'Tap the numbers that are in A and in B.',
-        yes: 'Yes, it is in the intersection. {s}',
-        no: 'No, it is not in the intersection. {s}'
+        start: 'Tap the things that are in A and in B.',
+        yes: 'It is in the intersection. {s}',
+        no: 'It is not in the intersection. {s}'
       },
       outside: {
-        start: 'Tap the numbers that are in no circle.',
-        yes: 'Yes, it is outside both. {s}',
-        no: 'No, it is not outside both. {s}'
+        start: 'Tap the things that are in no circle.',
+        yes: 'It is outside both. {s}',
+        no: 'It is not outside both. {s}'
       }
     },
 
@@ -96,11 +125,11 @@
       out: 'Outside both'
     },
     game: {
-      instruction: 'Tap the place of each number.',
-      ask: 'Where does this number go?',
-      right: 'Yes, it goes in “{where}”. {s}',
-      wrong: 'No, it goes in “{where}”. {s}',
-      done: 'Well done! All {total} numbers are in their place.',
+      instruction: 'Tap the place of each thing.',
+      ask: 'Where does this thing go?',
+      right: 'It goes in “{where}”. {s}',
+      wrong: 'It does not go in “{where}”. {s}',
+      done: 'All {total} things are in their place.',
       next: 'Another round →'
     }
   }, 'en');
