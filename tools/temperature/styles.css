@@ -260,8 +260,7 @@
   gap: var(--espacio);
   width: 100%;
 }
-.step-row,
-.play-actions {
+.step-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -287,11 +286,6 @@
   cursor: not-allowed;
   background: var(--color-fondo, #f0f0f0);
 }
-.play-actions .btn {
-  min-height: 44px;
-  padding: 8px 14px;
-  font-size: var(--texto-base);
-}
 
 /* Wide screens: the order, the step buttons and the result on the left,
    the building on the right, so the whole game fits without scrolling. */
@@ -316,8 +310,7 @@
   .play-result { max-width: none; margin: 0; }
   .play-stage { text-align: left; }
   .play-controls { align-items: flex-start; }
-  .step-row,
-  .play-actions { justify-content: flex-start; }
+  .step-row { justify-content: flex-start; }
   .scale { height: clamp(240px, calc(100vh - 300px), 440px); }
 }
 

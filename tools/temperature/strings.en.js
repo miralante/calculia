@@ -32,9 +32,7 @@
       /* Result, shown when the marker reaches the target. The praise is the
          shared one (App.feedback.success), so it says the same in every app. */
       nextOrder:    'Keep going →',
-      finishRound:  '🏁 Finish the round',
-
-      btnReset:     '↺ Try again'
+      finishRound:  '🏁 Finish the round'
     },
 
     /* Game 1: the elevator. */

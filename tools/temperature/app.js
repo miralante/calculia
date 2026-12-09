@@ -239,8 +239,7 @@
     resultNote: q('result-note'),
     next: q('next'),
     controls: q('controls'),
-    steps: q('steps'),
-    reset: q('reset')
+    steps: q('steps')
   };
 
   function unit(prefix, n) {
@@ -553,17 +552,6 @@
     else nextOrder();
   }
 
-  /* Puts the marker back where this order started, to try it again. */
-  function resetOrder() {
-    if (resultShown || !order) return;
-    now = order.from;
-    /* Going back is not a change of state: the live line stays quiet. */
-    stateChange = null;
-    paintPosition();
-    paintLive();
-    paintButtons();
-  }
-
   /* A full round: then the achievement screen. */
   function finishRound() {
     App.feedback.celebrate(t('core.roundComplete'), null, App.feedback.starsGoal(progress.stars));
@@ -602,7 +590,6 @@
     buildScale();
     buildSteps(stage.data, stage.prefix);
     els.stage.textContent = t(stage.prefix + '.name');
-    els.reset.textContent = t('game.btnReset');
 
     showScreen(screenPlay);
     nextOrder();
@@ -615,7 +602,6 @@
   Array.prototype.forEach.call(screenMenu.querySelectorAll('[data-stage]'), function (card) {
     card.addEventListener('click', function () { openStage(card.getAttribute('data-stage')); });
   });
-  els.reset.addEventListener('click', resetOrder);
   els.next.addEventListener('click', advance);
 
   /* Keyboard: arrows or + / − move the marker one step. */
