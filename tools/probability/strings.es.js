@@ -48,11 +48,11 @@
       },
       coin: {
         title: 'Cara o cruz',
-        text: 'Una moneda de 1 euro tiene 2 caras: cara y cruz. Queremos cara: 1 de 2. Entonces, 1/2.'
+        text: 'Una moneda de 1 euro tiene 2 lados: cara y cruz. Queremos que salga cara: 1 de 2 lados. Entonces, 1/2.'
       },
       spinner: {
         title: 'Girar la ruleta de regalos',
-        text: 'La ruleta tiene 4 regalos. Queremos un regalo concreto: 1 caso de 4. Entonces, 1/4.'
+        text: 'La ruleta tiene {total} regalos. Queremos un regalo concreto: 1 caso de {total}. Entonces, 1/{total}.'
       }
     },
 
@@ -61,27 +61,34 @@
       book: 'Libro',
       ball: 'Pelota',
       paints: 'Pinturas',
-      cookie: 'Galleta'
+      cookie: 'Galleta',
+      puzzle: 'Puzle',
+      balloon: 'Globo',
+      sticker: 'Pegatina',
+      medal: 'Medalla'
     },
 
     /* Los textos de los dibujos. */
     visual: {
       possible: '{n} casos posibles',
       favorable: '{n} casos favorables',
-      fraction: 'Arriba: favorables. Abajo: posibles.',
       die: 'Sacar un {face}: 1 de {n} caras.',
       dieAria: 'Dado de seis caras. La cara {face} es la que cuenta.',
       coinHeads: 'Cara',
       coinTails: 'Cruz',
       coinSymbol: '€',
       coinUnit: 'EURO',
-      coin: 'Cara: 1 de 2 caras.',
-      coinAria: 'Moneda de 1 euro con dos caras: cara y cruz. La cara que cuenta es cara.',
+      coin: 'Cara: 1 de 2 lados.',
+      coinAria: 'Moneda de 1 euro con dos lados: cara y cruz. Queremos el lado de cara.',
       spinner: 'Cada regalo: 1 de {total} partes.',
       spinnerAria: 'Ruleta de {total} regalos. Cada regalo tiene una parte igual.',
       spin: 'Girar',
       spinAria: 'Girar la ruleta',
       spinResult: 'Te ha tocado: {prize}.',
+      countAria: 'Número de regalos',
+      countLess: 'Quitar un regalo',
+      countMore: 'Añadir un regalo',
+      count: '{n} regalos',
       draw: 'Sacar una bola {color}'
     },
 

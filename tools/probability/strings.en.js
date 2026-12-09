@@ -52,7 +52,7 @@
       },
       spinner: {
         title: 'Spinning the prize wheel',
-        text: 'The wheel has 4 gifts. We want one particular gift: 1 case out of 4. So, 1/4.'
+        text: 'The wheel has {total} gifts. We want one particular gift: 1 case out of {total}. So, 1/{total}.'
       }
     },
 
@@ -61,14 +61,17 @@
       book: 'Book',
       ball: 'Ball',
       paints: 'Paints',
-      cookie: 'Biscuit'
+      cookie: 'Biscuit',
+      puzzle: 'Puzzle',
+      balloon: 'Balloon',
+      sticker: 'Sticker',
+      medal: 'Medal'
     },
 
     /* The texts of the drawings. */
     visual: {
       possible: '{n} possible cases',
       favorable: '{n} favourable cases',
-      fraction: 'Top: favourable. Bottom: possible.',
       die: 'Rolling a {face}: 1 out of {n} faces.',
       dieAria: 'Die with six faces. Face {face} is the one that counts.',
       coinHeads: 'Heads',
@@ -82,6 +85,10 @@
       spin: 'Spin',
       spinAria: 'Spin the wheel',
       spinResult: 'You won: {prize}.',
+      countAria: 'Number of gifts',
+      countLess: 'Remove a gift',
+      countMore: 'Add a gift',
+      count: '{n} gifts',
       draw: 'Taking a {color} ball'
     },
 

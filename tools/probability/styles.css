@@ -164,39 +164,55 @@
 }
 .pr-spin-btn { min-width: 160px; }
 .pr-spin-result { margin: 0; min-height: 1.5em; text-align: center; font-weight: 700; }
+/* With six or more gifts the segments are too narrow for the names, so each part shows only its icon. */
+.pr-spinner.is-dense .pr-spin-name { display: none; }
+.pr-spinner.is-dense .pr-spin-label { font-size: 1.1rem; }
+/* The gift buttons: minus, the count, plus. */
+.pr-count { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.pr-count-btn { min-width: 48px; font-size: 1.3rem; font-weight: 800; }
+.pr-count-num { min-width: 7rem; text-align: center; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .pr-spinner { transition-duration: 0.01s; } }
 
 /* ---- The line from 0 to 1 ---- */
-.pr-scale { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 10px; }
+/* The line has room at both ends, so the marks 0/10 and 10/10 are not cut.
+   Each mark sits under its tick, at the same % of the line. */
+.pr-scale { box-sizing: border-box; width: 100%; max-width: 600px; margin: 0 auto; padding: 0 52px; display: flex; flex-direction: column; gap: 10px; }
+.pr-scale-line { position: relative; height: 14px; }
 .pr-scale-bar {
-  height: 14px;
+  height: 100%;
   border-radius: 7px;
   background: linear-gradient(to right, #BDBDBD, var(--mod-razonamiento));
 }
-.pr-scale-marks {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+.pr-scale-tick {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--color-texto);
 }
-.pr-scale-marks > span {
+.pr-scale-marks { position: relative; height: 4.5rem; }
+.pr-scale-mark {
+  position: absolute;
+  top: 0;
+  width: 6.5rem;
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 2px;
-  min-width: 0;
   font-size: 1rem;
   text-align: center;
 }
+.pr-scale-mark b { font-size: 1.2rem; }
 .pr-scale-name { font-weight: 700; }
-.pr-scale-ex { font-size: 0.85rem; color: var(--color-texto-suave); }
-/* On a phone the five marks wrap into three columns, so no word is cut. */
+/* On a phone the five marks go under the line in three columns, so no word is cut. */
 @media (max-width: 480px) {
-  .pr-scale-marks { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 10px; }
-  .pr-scale-marks > span,
-  .pr-scale-marks > span:first-child,
-  .pr-scale-marks > span:last-child { align-items: center; text-align: center; font-size: 0.9rem; }
-  .pr-scale-ex { font-size: 0.8rem; }
+  .pr-scale { padding: 0 12px; }
+  .pr-scale-marks { height: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; }
+  .pr-scale-mark { position: static; transform: none; width: auto; min-width: 0; font-size: 0.9rem; }
 }
-.pr-scale-marks b { font-size: 1.2rem; }
 
 /* ---- Two fractions side by side ---- */
 .pr-compare { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }

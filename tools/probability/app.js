@@ -136,11 +136,17 @@
     return '<div class="pr-figure">' + html + caption(t('visual.coin')) + '</div>';
   }
 
-  /* The prize wheel: one equal part per prize, a pointer at the top and a spin button. */
-  var PRIZE_ICON = { book: '📚', ball: '⚽', paints: '🎨', cookie: '🍪' };
-  var PRIZE_COLOR = ['#2E7D32', '#1565C0', '#8E24AA', '#C62828'];
+  /* The prize wheel: one equal part per prize, a pointer at the top, a spin button, and two buttons to take a gift
+     away or add one (from 2 to 8 gifts), so the chance 1/n changes on the screen. */
+  var PRIZE_ICON = { book: '📚', ball: '⚽', paints: '🎨', cookie: '🍪', puzzle: '🧩', balloon: '🎈', sticker: '⭐', medal: '🏅' };
+  var PRIZE_COLOR = ['#2E7D32', '#1565C0', '#8E24AA', '#C62828', '#B45309', '#00838F', '#5D4037', '#AD1457'];
+  var PRIZE_ORDER = ['book', 'ball', 'paints', 'cookie', 'puzzle', 'balloon', 'sticker', 'medal'];
+  var PRIZE_MIN = 2;
+  var PRIZE_MAX = 8;
 
-  function spinnerSlide(prizes) {
+  /* The inside of the wheel's figure: the wheel for these prizes (turned `rot` degrees so far), the spin button,
+     the gift buttons, the chance 1/n and its caption. */
+  function spinnerInner(prizes, rot) {
     var n = prizes.length;
     var seg = 360 / n;
     var stops = [];
@@ -150,15 +156,44 @@
       var to = (i + 1) * seg;
       stops.push(PRIZE_COLOR[i] + ' ' + from + 'deg ' + (to - 1) + 'deg', '#FFFFFF ' + (to - 1) + 'deg ' + to + 'deg');
       labels += '<span class="pr-spin-seg" style="transform: rotate(' + (from + seg / 2) + 'deg)"><span class="pr-spin-label">' +
-        PRIZE_ICON[id] + ' ' + t('prize.' + id) + '</span></span>';
+        PRIZE_ICON[id] + '<span class="pr-spin-name"> ' + t('prize.' + id) + '</span></span></span>';
     });
     var html = '<div class="pr-spin-wrap"><div class="pr-spin-pointer" aria-hidden="true"></div>' +
-      '<div class="pr-spinner" role="img" aria-label="' + fill(t('visual.spinnerAria'), { total: n }) +
-      '" data-prizes="' + prizes.join(',') + '" data-rot="0" style="background: conic-gradient(' + stops.join(', ') + ')">' +
-      labels + '</div></div>';
+      '<div class="pr-spinner' + (n >= 6 ? ' is-dense' : '') + '" role="img" aria-label="' + fill(t('visual.spinnerAria'), { total: n }) +
+      '" data-prizes="' + prizes.join(',') + '" data-rot="' + rot + '" style="background: conic-gradient(' + stops.join(', ') +
+      '); transform: rotate(' + rot + 'deg)">' + labels + '</div></div>';
     html += '<button type="button" class="btn btn-secondary pr-spin-btn" aria-label="' + t('visual.spinAria') + '">' + t('visual.spin') + '</button>';
     html += '<p class="pr-spin-result" aria-live="polite"></p>';
-    return '<div class="pr-figure">' + html + caption(fill(t('visual.spinner'), { total: n })) + '</div>';
+    html += '<div class="pr-count" role="group" aria-label="' + t('visual.countAria') + '">' +
+      '<button type="button" class="btn btn-secondary pr-count-btn" data-dir="-1" aria-label="' + t('visual.countLess') + '"' +
+      (n <= PRIZE_MIN ? ' disabled' : '') + '>&minus;</button>' +
+      '<span class="pr-count-num">' + fill(t('visual.count'), { n: n }) + '</span>' +
+      '<button type="button" class="btn btn-secondary pr-count-btn" data-dir="1" aria-label="' + t('visual.countMore') + '"' +
+      (n >= PRIZE_MAX ? ' disabled' : '') + '>+</button></div>';
+    html += fractionHtml(1, n, 'pr-frac--big');
+    return html + caption(fill(t('visual.spinner'), { total: n }));
+  }
+
+  function spinnerSlide(prizes) {
+    return '<div class="pr-figure">' + spinnerInner(prizes, 0) + '</div>';
+  }
+
+  /* One gift more or less: the figure is drawn again with the new wheel, keeping the turn it has. The buttons stop at 2 and 8. */
+  function changeCount(button) {
+    var figure = button.closest('.pr-figure');
+    var wheel = figure.querySelector('.pr-spinner');
+    if (figure.querySelector('.pr-spin-btn').disabled) return;
+    var dir = parseInt(button.getAttribute('data-dir'), 10);
+    var prizes = wheel.getAttribute('data-prizes').split(',');
+    var next = Math.min(PRIZE_MAX, Math.max(PRIZE_MIN, prizes.length + dir));
+    if (next === prizes.length) return;
+    figure.innerHTML = spinnerInner(PRIZE_ORDER.slice(0, next), parseFloat(wheel.getAttribute('data-rot')) || 0);
+    /* The example's text above the wheel names the same number of gifts. */
+    var article = figure.closest('article');
+    var copy = article ? article.querySelector('.real-text') : null;
+    if (copy) copy.textContent = fill(t('real.spinner.text'), { total: next });
+    var again = figure.querySelector('.pr-count-btn[data-dir="' + dir + '"]:not([disabled])') || figure.querySelector('.pr-count-btn:not([disabled])');
+    if (again) again.focus();
   }
 
   /* The spin: the wheel turns five times and stops with a random prize under the pointer. The result comes after the turn. */
@@ -179,25 +214,33 @@
     button.disabled = true;
     result.textContent = '';
     setTimeout(function () {
-      result.textContent = fill(t('visual.spinResult'), { prize: PRIZE_ICON[prizes[win]] + ' ' + t('prize.' + prizes[win]) });
-      button.disabled = false;
+      /* Read again: the figure may have been drawn again meanwhile. */
+      figure.querySelector('.pr-spin-result').textContent = fill(t('visual.spinResult'), { prize: PRIZE_ICON[prizes[win]] + ' ' + t('prize.' + prizes[win]) });
+      figure.querySelector('.pr-spin-btn').disabled = false;
     }, 3100);
   }
 
   document.addEventListener('click', function (event) {
-    var button = event.target && event.target.closest ? event.target.closest('.pr-spin-btn') : null;
+    var target = event.target && event.target.closest ? event.target : null;
+    var button = target ? target.closest('.pr-spin-btn') : null;
     if (button) spin(button);
+    var count = target ? target.closest('.pr-count-btn') : null;
+    if (count && !count.disabled) changeCount(count);
   });
 
-  /* The line from 0 to 1 in tenths, with five marks: impossible, unlikely, equally likely, very likely, certain. */
+  /* The line from 0 to 1 in tenths, with five marks: impossible, unlikely, equally likely, very likely, certain.
+     Each mark sits at its place on the line (left %), with a tick on the bar. */
   function scaleSlide() {
-    var marks = [['0/10', 'zero'], ['2/10', 'low'], ['5/10', 'half'], ['8/10', 'high'], ['10/10', 'one']];
+    var marks = [['0/10', 'zero', 0], ['2/10', 'low', 20], ['5/10', 'half', 50], ['8/10', 'high', 80], ['10/10', 'one', 100]];
+    var ticks = '';
     var html = '';
     marks.forEach(function (m) {
-      html += '<span><b>' + m[0] + '</b><span class="pr-scale-name">' + t('scale.' + m[1]) + '</span></span>';
+      ticks += '<i class="pr-scale-tick" style="left:' + m[2] + '%" aria-hidden="true"></i>';
+      html += '<span class="pr-scale-mark" style="left:' + m[2] + '%"><b>' + m[0] + '</b>' +
+        '<span class="pr-scale-name">' + t('scale.' + m[1]) + '</span></span>';
     });
-    return '<div class="pr-figure"><div class="pr-scale">' +
-      '<div class="pr-scale-bar" aria-hidden="true"></div>' +
+    return '<div class="pr-figure"><div class="pr-scale"><div class="pr-scale-line">' +
+      '<div class="pr-scale-bar" aria-hidden="true"></div>' + ticks + '</div>' +
       '<div class="pr-scale-marks">' + html + '</div></div></div>';
   }
 
@@ -217,7 +260,7 @@
     if (spec.kind === 'bag') return bagSlide(spec);
     if (spec.kind === 'fraction') {
       return '<div class="pr-figure">' + (spec.counts ? bagHtml(spec.counts, spec.mark || null) : '') +
-        fractionHtml(spec.num, spec.den, 'pr-frac--big') + caption(t('visual.fraction')) + '</div>';
+        fractionHtml(spec.num, spec.den, 'pr-frac--big') + '</div>';
     }
     if (spec.kind === 'dice') return diceSlide(spec.face);
     if (spec.kind === 'coin') return coinSlide(spec.face);
@@ -324,7 +367,11 @@
     },
     real: DATA.real.map(function (example) { return { visual: example }; }),
     realTitle: function (i) { return t('real.' + DATA.real[i].id + '.title'); },
-    realText: function (i) { return t('real.' + DATA.real[i].id + '.text'); },
+    /* The text of the wheel names its number of gifts: the same as the wheel shows. */
+    realText: function (i) {
+      var example = DATA.real[i];
+      return fill(t('real.' + example.id + '.text'), example.prizes ? { total: example.prizes.length } : {});
+    },
     visualHtml: visualHtml,
     extraMarkup: PRACTICE_HTML,
     extraScreens: ['#screenGame'],
