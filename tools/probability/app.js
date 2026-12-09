@@ -146,14 +146,12 @@
     var seg = 360 / n;
     var stops = [];
     var labels = '';
-    var legend = '';
     prizes.forEach(function (id, i) {
       var from = i * seg;
       var to = (i + 1) * seg;
       stops.push(PRIZE_COLOR[i] + ' ' + from + 'deg ' + (to - 1) + 'deg', '#FFFFFF ' + (to - 1) + 'deg ' + to + 'deg');
       labels += '<span class="pr-spin-seg" style="transform: rotate(' + (from + seg / 2) + 'deg)"><span class="pr-spin-label">' +
         PRIZE_ICON[id] + ' ' + t('prize.' + id) + '</span></span>';
-      legend += '<li>' + PRIZE_ICON[id] + ' ' + t('prize.' + id) + '</li>';
     });
     var html = '<div class="pr-spin-wrap"><div class="pr-spin-pointer" aria-hidden="true"></div>' +
       '<div class="pr-spinner" role="img" aria-label="' + fill(t('visual.spinnerAria'), { total: n }) +
@@ -161,7 +159,6 @@
       labels + '</div></div>';
     html += '<button type="button" class="btn btn-secondary pr-spin-btn" aria-label="' + t('visual.spinAria') + '">' + t('visual.spin') + '</button>';
     html += '<p class="pr-spin-result" aria-live="polite"></p>';
-    html += '<ul class="pr-legend-list" aria-label="' + t('visual.prizes') + '">' + legend + '</ul>';
     return '<div class="pr-figure">' + html + caption(fill(t('visual.spinner'), { total: n })) + '</div>';
   }
 
@@ -240,7 +237,6 @@
     '  <div class="card centered stack pr-game">',
     '    <p class="pr-ask" id="prAsk" aria-live="polite"></p>',
     '    <div class="pr-bag" id="prBag" role="img" data-i18n-aria="bag.aria" aria-label="Bolsa con bolas de colores"></div>',
-    '    <ul class="pr-legend-list" id="prLegend" aria-label="Colores en la bolsa"></ul>',
     '    <div class="pr-picker" id="prPicker"></div>',
     '    <p class="feedback" id="prFeedback" aria-live="polite"></p>',
     '  </div>',
@@ -251,21 +247,10 @@
   /* The context of the activity and the bag on the screen. Set on the first start. */
   var game = null;
 
-  function legendHtml(counts) {
-    var html = '';
-    DATA.colors.forEach(function (color) {
-      if (counts[color]) {
-        html += '<li><span class="pr-ball ' + BALL_CLASS[color] + '" aria-hidden="true"></span>' + t('bag.many.' + color) + '</li>';
-      }
-    });
-    return html;
-  }
-
   function paintBag() {
     var bag = game.bag;
     $('#prAsk').textContent = fill(t('practice.ask'), { color: t('bag.one.' + bag.color) });
     $('#prBag').innerHTML = ballsHtml(bag.counts, null);
-    $('#prLegend').innerHTML = legendHtml(bag.counts);
     var picker = $('#prPicker');
     picker.innerHTML = '';
     bag.options.forEach(function (option, i) {

@@ -82,7 +82,6 @@
       spin: 'Spin',
       spinAria: 'Spin the wheel',
       spinResult: 'You won: {prize}.',
-      prizes: 'Prizes on the wheel',
       draw: 'Taking a {color} ball'
     },
 

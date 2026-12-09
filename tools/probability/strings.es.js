@@ -82,7 +82,6 @@
       spin: 'Girar',
       spinAria: 'Girar la ruleta',
       spinResult: 'Te ha tocado: {prize}.',
-      prizes: 'Regalos de la ruleta',
       draw: 'Sacar una bola {color}'
     },
 
