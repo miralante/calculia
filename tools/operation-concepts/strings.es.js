@@ -297,7 +297,7 @@
       prev: 'Anterior',
       next: 'Siguiente',
       calc: 'Calcular',
-      empty: 'Escribe un número',
+      empty: 'Elige un número',
       range: 'Pon un número entre el 2 y el 5.',
       again: 'Otra vez',
       /* La pantalla del final de la ronda: las tres potencias ya resueltas. */

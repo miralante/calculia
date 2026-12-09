@@ -703,7 +703,10 @@
     '    <div class="power-try">',
     '      <span class="power-try-group">',
     '        <span class="power-try-num" id="powExpBase" aria-live="polite"></span>',
-    '        <input type="number" class="power-try-exp-input" id="powExpInput" min="2" max="5" inputmode="numeric" autocomplete="off">',
+    '        <select class="power-try-exp-input" id="powExpInput">',
+    '          <option value="">—</option>', '          <option value="2">2</option>', '          <option value="3">3</option>', '          <option value="4">4</option>', '          <option value="5">5</option>',
+    '        </select>',
+    '        <span class="power-shown power-shown-exp" id="powExpShown" hidden></span>',
     '      </span>',
     '      <button type="button" class="btn" id="powExpCalc"></button>',
     '    </div>',
@@ -714,7 +717,10 @@
     '    <h3 class="ref-title" id="powBaseTitle"></h3>',
     '    <div class="power-try">',
     '      <span class="power-try-group">',
-    '        <input type="number" class="power-try-base" id="powBaseInput" min="2" max="5" inputmode="numeric" autocomplete="off">',
+    '        <select class="power-try-base" id="powBaseInput">',
+    '          <option value="">—</option>', '          <option value="2">2</option>', '          <option value="3">3</option>', '          <option value="4">4</option>', '          <option value="5">5</option>',
+    '        </select>',
+    '        <span class="power-shown power-shown-base" id="powBaseShown" hidden></span>',
     '        <span class="power-try-exp" id="powBaseExp" aria-live="polite"></span>',
     '      </span>',
     '      <button type="button" class="btn" id="powBaseCalc"></button>',
@@ -726,8 +732,14 @@
     '    <h3 class="ref-title" id="powBothTitle"></h3>',
     '    <div class="power-try">',
     '      <span class="power-try-group">',
-    '        <input type="number" class="power-try-base" id="powBothBase" min="2" max="5" inputmode="numeric" autocomplete="off">',
-    '        <input type="number" class="power-try-exp-input" id="powBothExp" min="2" max="5" inputmode="numeric" autocomplete="off">',
+    '        <select class="power-try-base" id="powBothBase">',
+    '          <option value="">—</option>', '          <option value="2">2</option>', '          <option value="3">3</option>', '          <option value="4">4</option>', '          <option value="5">5</option>',
+    '        </select>',
+    '        <span class="power-shown power-shown-base" id="powBothBaseShown" hidden></span>',
+    '        <select class="power-try-exp-input" id="powBothExp">',
+    '          <option value="">—</option>', '          <option value="2">2</option>', '          <option value="3">3</option>', '          <option value="4">4</option>', '          <option value="5">5</option>',
+    '        </select>',
+    '        <span class="power-shown power-shown-exp" id="powBothExpShown" hidden></span>',
     '      </span>',
     '      <button type="button" class="btn" id="powBothCalc"></button>',
     '    </div>',
@@ -774,14 +786,20 @@
     power.exp = rint(2, 5);
     byId('powExpBase').textContent = String(power.base);
     byId('powBaseExp').textContent = String(power.exp);
-    byId('powExpInput').value = '';
-    byId('powBaseInput').value = '';
+    /* A new round unlocks every slide: the dropdowns and «Calcular» come back, the numbers as text go. */
+    ['powExpInput', 'powBaseInput', 'powBothBase', 'powBothExp'].forEach(function (id) {
+      byId(id).value = '';
+      byId(id).hidden = false;
+    });
+    ['powExpCalc', 'powBaseCalc', 'powBothCalc'].forEach(function (id) { byId(id).hidden = false; });
+    ['powExpShown', 'powBaseShown', 'powBothBaseShown', 'powBothExpShown'].forEach(function (id) {
+      byId(id).hidden = true;
+      byId(id).textContent = '';
+    });
     byId('powExpFeedback').textContent = '';
     byId('powBaseFeedback').textContent = '';
     byId('powExpResult').innerHTML = '';
     byId('powBaseResult').innerHTML = '';
-    byId('powBothBase').value = '';
-    byId('powBothExp').value = '';
     byId('powBothFeedback').textContent = '';
     byId('powBothResult').innerHTML = '';
     /* The powers of the round, to write them out on the screen of the results. */
@@ -856,6 +874,8 @@
   /* The first way: the base is given and the exponent is typed. The answer shows the
      base written as many times as the exponent says. */
   function checkExponent() {
+    /* Once calculated the slide is locked until «Otra vez»: only the new round starts another. */
+    if (byId('powExpCalc').hidden) return;
     var typed = typedNumber('powExpInput');
     if (typed.error) {
       byId('powExpFeedback').textContent = typed.error;
@@ -866,11 +886,16 @@
     byId('powExpFeedback').textContent = '';
     byId('powExpResult').innerHTML = powerSumHtml(b, e);
     powerResults.exp = { b: b, e: e };
+    byId('powExpShown').textContent = String(e);
+    byId('powExpShown').hidden = false;
+    byId('powExpInput').hidden = true;
+    byId('powExpCalc').hidden = true;
     answerPower('exp');
   }
 
   /* The second way: the exponent is given and the base is typed. */
   function checkBase() {
+    if (byId('powBaseCalc').hidden) return;
     var typed = typedNumber('powBaseInput');
     if (typed.error) {
       byId('powBaseFeedback').textContent = typed.error;
@@ -881,11 +906,16 @@
     byId('powBaseFeedback').textContent = '';
     byId('powBaseResult').innerHTML = powerSumHtml(b, e);
     powerResults.base = { b: b, e: e };
+    byId('powBaseShown').textContent = String(b);
+    byId('powBaseShown').hidden = false;
+    byId('powBaseInput').hidden = true;
+    byId('powBaseCalc').hidden = true;
     answerPower('base');
   }
 
   /* The third slide: both numbers are typed, the base and the exponent, and the answer shows the multiplications. */
   function checkBoth() {
+    if (byId('powBothCalc').hidden) return;
     var b = typedNumber('powBothBase'), e = typedNumber('powBothExp');
     var error = b.error || e.error;
     if (error) {
@@ -896,6 +926,13 @@
     byId('powBothFeedback').textContent = '';
     byId('powBothResult').innerHTML = powerSumHtml(b.value, e.value);
     powerResults.both = { b: b.value, e: e.value };
+    byId('powBothBaseShown').textContent = String(b.value);
+    byId('powBothExpShown').textContent = String(e.value);
+    byId('powBothBaseShown').hidden = false;
+    byId('powBothExpShown').hidden = false;
+    byId('powBothBase').hidden = true;
+    byId('powBothExp').hidden = true;
+    byId('powBothCalc').hidden = true;
     answerPower('both');
   }
 

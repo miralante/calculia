@@ -292,7 +292,7 @@
       prev: 'Previous',
       next: 'Next',
       calc: 'Calculate',
-      empty: 'Type a number',
+      empty: 'Choose a number',
       range: 'Put a number between 2 and 5.',
       again: 'Again',
       /* The screen at the end of the round: the three powers, already worked out. */

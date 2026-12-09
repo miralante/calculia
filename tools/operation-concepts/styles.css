@@ -360,9 +360,16 @@
 .power-try-exp { font-size: 1.1rem; font-weight: 800; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; line-height: 1; }
 .power-result { width: 100%; }
 /* The box for the number is big enough to read and to tap. */
-.power-card input[type="number"] { width: 5rem; min-height: var(--boton-min); font-size: 1.6rem; text-align: center; }
+.power-card select { width: 5rem; min-height: var(--boton-min); font-size: 1.6rem; text-align: center; text-align-last: center; cursor: pointer; }
 /* The box of the exponent sits at the top right of the base, small, as a superscript: its top edge
    lines up with the top of the base and it keeps the same look as the other boxes (dark text, not green). */
-.power-card input.power-try-exp-input { width: 3.2rem; height: 44px; min-height: 44px; padding: 0; margin-top: 0; font-size: 1.3rem; font-weight: 700; line-height: 1; color: var(--color-texto); }
+.power-card select.power-try-exp-input { width: 4.2rem; height: 44px; min-height: 44px; padding: 0 0 0 6px; margin-top: 0; font-size: 1.3rem; font-weight: 700; line-height: 1; color: var(--color-texto); }
 /* The box of the base is as tall as the big number beside the exponent it is given with. */
-.power-card input.power-try-base { min-height: 56px; }
+.power-card select.power-try-base { min-height: 56px; }
+/* The number once its slide is calculated: the same box as its dropdown, but text, not a choice. */
+.power-shown { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 5rem; min-height: var(--boton-min); border: 3px solid var(--mod-razonamiento); border-radius: var(--radio); background: var(--color-superficie); color: var(--color-texto); font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.power-shown.power-shown-exp { width: 4.2rem; height: 44px; min-height: 44px; font-size: 1.3rem; }
+.power-shown.power-shown-base { min-height: 56px; }
+.power-shown[hidden], .power-card select[hidden] { display: none; }
+/* .btn sets its own display, so the attribute needs its own rule to hide «Calcular» once the slide is locked. */
+.power-try .btn[hidden] { display: none; }
