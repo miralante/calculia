@@ -92,6 +92,83 @@
   background: var(--mod-razonamiento-suave);
   color: var(--mod-razonamiento);
 }
+/* The dots: a 3 by 3 grid, a dot is a filled round cell. */
+.pr-pips { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); width: 72%; height: 72%; }
+.pr-pips i { display: block; }
+.pr-pips i.on { background: currentColor; border-radius: 50%; }
+
+/* ---- The coin: two sides ---- */
+.pr-coins { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+.pr-coin-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pr-coin-name { font-weight: 700; }
+/* A coin: a gold ring around a silver centre, as a real coin. */
+.pr-coin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 104px;
+  border: 3px solid #7A6A3A;
+  border-radius: 50%;
+  background: radial-gradient(circle, #C9D1D9 0 56%, #D4A84B 60% 100%);
+  color: #3D2F0C;
+}
+.pr-coin-sym { font-size: 2.4rem; font-weight: 800; line-height: 1; }
+.pr-coin-unit { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; }
+/* The side that counts: a thick outline, the colour of the slide. */
+.pr-coin.is-mark { border: 6px solid var(--mod-razonamiento); }
+
+/* ---- The prize wheel: the parts are drawn by the gradient in app.js; it turns with a transition ---- */
+.pr-spin-wrap { position: relative; width: 200px; height: 200px; }
+.pr-spin-wrap::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  border: 3px solid #5D4037;
+  border-radius: 50%;
+  background: #FFFFFF;
+  z-index: 2;
+}
+.pr-spinner {
+  position: absolute;
+  inset: 0;
+  border: 6px solid #5D4037;
+  border-radius: 50%;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  transition: transform 3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pr-spin-seg { position: absolute; inset: 0; }
+.pr-spin-label {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pr-spin-pointer {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 24px solid #263238;
+}
+.pr-spin-btn { min-width: 160px; }
+.pr-spin-result { margin: 0; min-height: 1.5em; text-align: center; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .pr-spinner { transition-duration: 0.01s; } }
 
 /* ---- The line from 0 to 1 ---- */
 .pr-scale { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 10px; }

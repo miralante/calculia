@@ -28,7 +28,7 @@
       },
       fraction: {
         title: 'Es una fracción',
-        text: 'Arriba: casos favorables. Abajo: casos posibles. Aquí hay 3 bolas rojas de 4. Entonces, 3/4.'
+        text: 'Arriba: casos favorables. Abajo: casos posibles. Aquí hay 3 bolas rojas de 4, así que 3/4.'
       },
       scale: {
         title: 'Entre 0 y 1',
@@ -46,18 +46,22 @@
         title: 'Sacar un 4',
         text: 'Un dado tiene 6 caras. Queremos un 4: 1 caso de 6. Entonces, 1/6.'
       },
-      bag: {
-        title: 'Sacar una bola azul',
-        text: 'Hay 2 bolas rojas y 3 azules. Sacamos una. La probabilidad de azul es 3/5.'
-      },
       coin: {
         title: 'Cara o cruz',
-        text: 'Una moneda tiene 2 caras. Queremos cara: 1 de 2. Entonces, 1/2.'
+        text: 'Una moneda de 1 euro tiene 2 caras: cara y cruz. Queremos cara: 1 de 2. Entonces, 1/2.'
       },
-      week: {
-        title: 'Un día de la semana',
-        text: 'La semana tiene 7 días. Elegimos uno. 2 son de fin de semana. Entonces, 2/7.'
+      spinner: {
+        title: 'Girar la ruleta de regalos',
+        text: 'Hay 4 regalos, cada uno en una parte igual. Si giras la ruleta, la probabilidad de cada regalo es 1/4.'
       }
+    },
+
+    /* Los regalos de la ruleta. */
+    prize: {
+      book: 'Libro',
+      ball: 'Pelota',
+      paints: 'Pinturas',
+      cookie: 'Galleta'
     },
 
     /* Los textos de los dibujos. */
@@ -67,21 +71,28 @@
       fraction: 'Arriba: favorables. Abajo: posibles.',
       die: 'Sacar un {face}: 1 de {n} caras.',
       dieAria: 'Dado de seis caras. La cara {face} es la que cuenta.',
+      coinHeads: 'Cara',
+      coinTails: 'Cruz',
+      coinSymbol: '€',
+      coinUnit: 'EURO',
+      coin: 'Cara: 1 de 2 caras.',
+      coinAria: 'Moneda de 1 euro con dos caras: cara y cruz. La cara que cuenta es cara.',
+      spinner: 'Cada regalo: 1 de {total} partes.',
+      spinnerAria: 'Ruleta de {total} regalos. Cada regalo tiene una parte igual.',
+      spin: 'Girar',
+      spinAria: 'Girar la ruleta',
+      spinResult: 'Te ha tocado: {prize}.',
+      prizes: 'Regalos de la ruleta',
       draw: 'Sacar una bola {color}'
     },
 
     /* La recta de 0 a 1. */
     scale: {
       zero: 'Imposible',
-      zeroEx: 'Sacar un 7 con un dado.',
       low: 'Poco probable',
-      lowEx: '2 bolas rojas de 10.',
       half: 'Igual de probable',
-      halfEx: 'Salir cara al lanzar una moneda.',
       high: 'Muy probable',
-      highEx: '8 partes verdes de 10 en una ruleta.',
-      one: 'Seguro',
-      oneEx: 'Un número del 1 al 6 con un dado.'
+      one: 'Seguro'
     },
 
     /* Las bolas de la bolsa: el nombre del color, en singular y en plural. */
@@ -96,7 +107,7 @@
       pick: 'Mira la bolsa. Elige la probabilidad.',
       ask: '¿Qué probabilidad hay de sacar una bola {color}?',
       optionAria: 'Probabilidad {n} de {d}',
-      hint: 'No. Cuenta las bolas del color que piden. Luego cuenta todas.',
+      hint: 'No. Cuenta las bolas del color que piden y luego todas.',
       rightOne: 'Sí. Hay 1 bola {color} de {total}. La probabilidad es 1/{total}.',
       rightMany: 'Sí. Hay {n} bolas {color} de {total}. La probabilidad es {n}/{total}.',
       same: '{n}/{total} es lo mismo que {sn}/{st}.',

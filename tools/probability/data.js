@@ -10,8 +10,9 @@
      scale     the line from 0 (impossible) to 1 (certain)
      compare   two fractions side by side, each under the same bag of `counts`
                with its own colour outlined: `list` of { color, num, den }
-   The real-life examples (`real`) use the same drawings, one each: a die, a
-   bag, a coin and a week. The practice draws its bags from `colors` and
+   The real-life examples (`real`) each have their own drawing: a die (`face`
+   is the one that counts), a coin (`face` is 'heads' or 'tails') and a prize wheel
+   (`prizes`: the ids of its prizes, one equal part each; the user spins it). The practice draws its bags from `colors` and
    `totals` (see app.js). The texts are in strings.<locale>.js
    (concept.<id>.title and .text; real.<id>.title and .text).
    ============================================================ */
@@ -30,8 +31,7 @@ var DATA = {
 
   real: [
     { id: 'dice', kind: 'dice', face: 4 },
-    { id: 'bag', kind: 'bag', counts: { red: 2, blue: 3 }, mark: 'blue' },
-    { id: 'coin', kind: 'fraction', num: 1, den: 2 },
-    { id: 'week', kind: 'fraction', num: 2, den: 7 }
+    { id: 'coin', kind: 'coin', face: 'heads' },
+    { id: 'spinner', kind: 'spinner', prizes: ['book', 'ball', 'paints', 'cookie'] }
   ]
 };
