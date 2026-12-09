@@ -20,7 +20,9 @@
     ruleLastDigit: 'If it ends in 0, 2, 4, 6 or 8: even. If it ends in 1, 3, 5, 7 or 9: odd.',
     reminderTitle: 'Remember the rule',
     reminderLastDigit: 'Look at the last digit:',
-    reminderExample: 'Example: 18 ends in 8, so it is even. 27 ends in 7, so it is odd.',
+    reminderEven: 'even',
+    reminderOdd: 'odd',
+    reminderExample: 'Example: {n1} ends in {d1}, so it is {p1}. {n2} ends in {d2}, so it is {p2}.',
     reminderNext: 'Start practising →',
 
     /* Root-menu key: the "Pares e impares" / "Even and odd"

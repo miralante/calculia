@@ -29,7 +29,9 @@
     ruleLastDigit: 'Si termina en 0, 2, 4, 6 u 8: par. Si termina en 1, 3, 5, 7 o 9: impar.',
     reminderTitle: 'Recuerda la regla',
     reminderLastDigit: 'Mira la última cifra:',
-    reminderExample: 'Ejemplo: 18 termina en 8, así que es par. 27 termina en 7, así que es impar.',
+    reminderEven: 'par',
+    reminderOdd: 'impar',
+    reminderExample: 'Ejemplo: {n1} termina en {d1}, así que es {p1}. {n2} termina en {d2}, así que es {p2}.',
     reminderNext: 'Empezar a practicar →',
 
     /* Tecla del menú raíz: la palabra "Pares e impares" que sale

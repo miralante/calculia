@@ -240,11 +240,32 @@
   }
 
   /* ---- Reminder: the rule, read once more before the test ---- */
+  /* A colour chip of a parity: blue for even, orange for odd (the same colours as the sets). */
+  function parityChip(text, even) {
+    return '<span class="parity-chip parity-chip-' + (even ? 'even' : 'odd') + '">' + text + '</span>';
+  }
+
+  /* The example under the rule: the last digit and the parity word of each number take the colour of
+     their parity, so the sentence shows the rule at a glance (colour reinforces the words, it does not replace them). */
+  function reminderExampleHtml(n1, n2) {
+    function part(n) {
+      var even = isEven(n);
+      return {
+        n: String(n),
+        d: parityChip(String(n % 10), even),
+        p: parityChip(t(even ? 'reminderEven' : 'reminderOdd'), even)
+      };
+    }
+    var a = part(n1);
+    var b = part(n2);
+    return fill(t('reminderExample'), { n1: a.n, d1: a.d, p1: a.p, n2: b.n, d2: b.d, p2: b.p });
+  }
+
   function reminderHtml() {
     return '<p class="parity-last-title">' + t('reminderLastDigit') + '</p>' +
       '<p class="parity-last-line"><span class="parity-chip parity-chip-even">0 · 2 · 4 · 6 · 8</span> → <strong>' + t('evenLabel') + '</strong></p>' +
       '<p class="parity-last-line"><span class="parity-chip parity-chip-odd">1 · 3 · 5 · 7 · 9</span> → <strong>' + t('oddLabel') + '</strong></p>' +
-      '<p class="ref-text">' + t('reminderExample') + '</p>';
+      '<p class="ref-text">' + reminderExampleHtml(18, 27) + '</p>';
   }
 
   /* The slides and the examples of «Conoce los pares e impares». */
