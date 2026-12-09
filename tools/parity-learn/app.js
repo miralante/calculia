@@ -261,10 +261,17 @@
     return fill(t('reminderExample'), { n1: a.n, d1: a.d, p1: a.p, n2: b.n, d2: b.d, p2: b.p });
   }
 
+  /* A set of numbered balls, one colour per parity (the colours of the sets and the examples). */
+  function setBallsHtml(numbers, even) {
+    var color = even ? P.pairColors[0] : P.leftoverColor;
+    return '<span class="parity-set">' + numbers.map(function (n) { return P.ballHtml(n, color, false); }).join('') + '</span>';
+  }
+
+  /* The two sets of the rule, as balls with their numbers: the even ones make the PAR set, the odd ones the IMPAR set. */
   function reminderHtml() {
     return '<p class="parity-last-title">' + t('reminderLastDigit') + '</p>' +
-      '<p class="parity-last-line"><span class="parity-chip parity-chip-even">0 · 2 · 4 · 6 · 8</span> → <strong>' + t('evenLabel') + '</strong></p>' +
-      '<p class="parity-last-line"><span class="parity-chip parity-chip-odd">1 · 3 · 5 · 7 · 9</span> → <strong>' + t('oddLabel') + '</strong></p>' +
+      '<p class="parity-last-line">' + setBallsHtml([0, 2, 4, 6, 8], true) + ' → <strong>' + t('evenLabel') + '</strong></p>' +
+      '<p class="parity-last-line">' + setBallsHtml([1, 3, 5, 7, 9], false) + ' → <strong>' + t('oddLabel') + '</strong></p>' +
       '<p class="ref-text">' + reminderExampleHtml(18, 27) + '</p>';
   }
 

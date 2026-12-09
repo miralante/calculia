@@ -122,6 +122,8 @@
 .parity-chip-even { background: #1565C0; color: #fff; }
 .parity-chip-odd { background: #E65100; color: #111; }
 .parity-rule .parity-last-line { margin-top: var(--espacio); }
+/* A set of the rule: its numbered balls in a row (even blue, odd orange), wrapping on phones. */
+.parity-set { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 
 /* The reminder box: the title, the two digit lines and the example, spaced apart. */
 #reminderBody { display: flex; flex-direction: column; gap: 12px; }
