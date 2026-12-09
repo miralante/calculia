@@ -9,7 +9,7 @@
   'use strict';
 
   App.i18n.register({
-    title: '⭕ Diagramas de Ben',
+    title: 'Diagramas de Ben',
     btnMenu: 'Volver al inicio',
     instructionIntro: 'Toca las cosas y mira dónde van.',
 
