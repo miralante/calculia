@@ -240,20 +240,20 @@
   }
 
   /* ---- Reminder: the rule, read once more before the test ---- */
-  /* A colour chip of a parity: blue for even, orange for odd (the same colours as the sets). */
-  function parityChip(text, even) {
-    return '<span class="parity-chip parity-chip-' + (even ? 'even' : 'odd') + '">' + text + '</span>';
+  /* Text in the colour of a parity: blue for even, orange for odd. Colour only, no ball or box around it. */
+  function parityText(text, even) {
+    return '<span class="parity-num parity-num-' + (even ? 'even' : 'odd') + '">' + text + '</span>';
   }
 
-  /* The example under the rule: the last digit and the parity word of each number take the colour of
+  /* The example under the rule: the number, its last digit and the parity word take the colour of
      their parity, so the sentence shows the rule at a glance (colour reinforces the words, it does not replace them). */
   function reminderExampleHtml(n1, n2) {
     function part(n) {
       var even = isEven(n);
       return {
-        n: String(n),
-        d: parityChip(String(n % 10), even),
-        p: parityChip(t(even ? 'reminderEven' : 'reminderOdd'), even)
+        n: parityText(String(n), even),
+        d: parityText(String(n % 10), even),
+        p: parityText(t(even ? 'reminderEven' : 'reminderOdd'), even)
       };
     }
     var a = part(n1);

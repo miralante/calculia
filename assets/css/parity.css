@@ -124,6 +124,11 @@
 .parity-rule .parity-last-line { margin-top: var(--espacio); }
 /* A set of the rule: its numbered balls in a row (even blue, odd orange), wrapping on phones. */
 .parity-set { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+/* The example's numbers and parity words: colour only, no ball or box. The darker shades keep
+   the text above 7:1 on the card (WCAG AAA); the ball colours are for shapes, not for small text. */
+.parity-num { font-weight: 700; }
+.parity-num-even { color: #0D47A1; }
+.parity-num-odd { color: #993000; }
 
 /* The reminder box: the title, the two digit lines and the example, spaced apart. */
 #reminderBody { display: flex; flex-direction: column; gap: 12px; }
