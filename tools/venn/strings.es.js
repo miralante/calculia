@@ -17,15 +17,15 @@
     concept: {
       sets: {
         title: 'Diagrama de Ben',
-        text: 'El círculo A son las frutas. El círculo B son las cosas rojas. La manzana está en los dos.'
+        text: 'Un círculo son las frutas. El otro son las cosas rojas. La manzana está en los dos.'
       },
       union: {
-        title: 'Unión: A ∪ B',
-        text: 'La unión son las cosas de A, de B o de los dos. Toca esas cosas.'
+        title: 'Unión',
+        text: 'La unión son todas las cosas de los círculos. Toca esas cosas.'
       },
       inter: {
-        title: 'Intersección: A ∩ B',
-        text: 'La intersección son las cosas de A y de B. Es la parte donde se cruzan los círculos. Toca esas cosas.'
+        title: 'Intersección',
+        text: 'La intersección son las cosas de los dos círculos. Es la parte donde se cruzan. Toca esas cosas.'
       },
       outside: {
         title: 'Fuera de los círculos',
@@ -34,12 +34,15 @@
     },
 
     /* La leyenda de los dos círculos. */
-    legend: 'A: {a}. B: {b}.',
+    legend: 'Los círculos son: {a} y {b}.',
 
-    /* Las etiquetas de los dos círculos, encima del dibujo. */
+    /* Las etiquetas de los dos círculos, encima del dibujo: el nombre de la regla. */
     tag: {
-      a: 'Conjunto A',
-      b: 'Conjunto B'
+      fruit: 'Fruta',
+      animal: 'Animal',
+      red: 'Rojo',
+      yellow: 'Amarillo',
+      flies: 'Voladores'
     },
 
     /* Las reglas de los círculos (en plural, para la leyenda). */
@@ -101,14 +104,14 @@
     },
     mode: {
       union: {
-        start: 'Toca las cosas que están en A o en B.',
-        yes: 'Está en la unión. {s}',
-        no: 'No está en la unión. {s}'
+        start: 'Toca las cosas que están en algún círculo.',
+        yes: 'Está en algún círculo. {s}',
+        no: 'No está en ningún círculo. {s}'
       },
       inter: {
-        start: 'Toca las cosas que están en A y en B.',
-        yes: 'Está en la intersección. {s}',
-        no: 'No está en la intersección. {s}'
+        start: 'Toca las cosas que están en los dos círculos.',
+        yes: 'Está en los dos círculos. {s}',
+        no: 'No está en los dos círculos. {s}'
       },
       outside: {
         start: 'Toca las cosas que no están en ningún círculo.',
@@ -117,11 +120,11 @@
       }
     },
 
-    /* El juego: las cuatro zonas del diagrama. */
+    /* El juego: las cuatro zonas del diagrama. {a} y {b} son las reglas (plural). */
     region: {
-      a: 'Solo en A',
-      ab: 'En A y B',
-      b: 'Solo en B',
+      a: 'Solo {a}',
+      ab: 'En los dos',
+      b: 'Solo {b}',
       out: 'Fuera de los dos'
     },
     game: {

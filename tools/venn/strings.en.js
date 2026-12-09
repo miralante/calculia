@@ -17,15 +17,15 @@
     concept: {
       sets: {
         title: 'Ben diagram',
-        text: 'Circle A is for fruits. Circle B is for red things. The apple is in both.'
+        text: 'One circle is for fruits. The other is for red things. The apple is in both.'
       },
       union: {
-        title: 'Union: A ∪ B',
-        text: 'The union is the things in A, in B or in both. Tap those things.'
+        title: 'Union',
+        text: 'The union is all the things in the circles. Tap those things.'
       },
       inter: {
-        title: 'Intersection: A ∩ B',
-        text: 'The intersection is the things in A and in B. It is the part where the circles cross. Tap those things.'
+        title: 'Intersection',
+        text: 'The intersection is the things in both circles. It is the part where the circles cross. Tap those things.'
       },
       outside: {
         title: 'Outside the circles',
@@ -34,12 +34,15 @@
     },
 
     /* The legend of the two circles. */
-    legend: 'A: {a}. B: {b}.',
+    legend: 'The circles are: {a} and {b}.',
 
-    /* The labels of the two circles, above the drawing. */
+    /* The labels of the two circles, above the drawing: the name of the rule. */
     tag: {
-      a: 'Set A',
-      b: 'Set B'
+      fruit: 'Fruit',
+      animal: 'Animal',
+      red: 'Red',
+      yellow: 'Yellow',
+      flies: 'Flyers'
     },
 
     /* The rules of the circles (plural, for the legend). */
@@ -101,14 +104,14 @@
     },
     mode: {
       union: {
-        start: 'Tap the things that are in A or in B.',
-        yes: 'It is in the union. {s}',
-        no: 'It is not in the union. {s}'
+        start: 'Tap the things that are in a circle.',
+        yes: 'It is in a circle. {s}',
+        no: 'It is in no circle. {s}'
       },
       inter: {
-        start: 'Tap the things that are in A and in B.',
-        yes: 'It is in the intersection. {s}',
-        no: 'It is not in the intersection. {s}'
+        start: 'Tap the things that are in both circles.',
+        yes: 'It is in both circles. {s}',
+        no: 'It is not in both circles. {s}'
       },
       outside: {
         start: 'Tap the things that are in no circle.',
@@ -117,11 +120,11 @@
       }
     },
 
-    /* The game: the four regions of the diagram. */
+    /* The game: the four regions of the diagram. {a} and {b} are the rules (plural). */
     region: {
-      a: 'Only in A',
-      ab: 'In A and B',
-      b: 'Only in B',
+      a: 'Only {a}',
+      ab: 'In both',
+      b: 'Only {b}',
       out: 'Outside both'
     },
     game: {

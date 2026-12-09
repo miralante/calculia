@@ -81,7 +81,7 @@ test.describe('venn: the explanation, the taps and the game', () => {
     await page.goto('tools/venn/');
     await expect(page.locator('.vn-sketch .vn-circle')).toHaveCount(2);
     await expect(page.locator('.vn-sketch .vn-num')).toHaveCount(8);
-    await expect(page.locator('.vn-sketch .vn-tag')).toHaveText(['Conjunto A', 'Conjunto B']);
+    await expect(page.locator('.vn-sketch .vn-tag')).toHaveText(['Fruta', 'Rojo']);
     expect(errors).toEqual([]);
   });
 
@@ -99,12 +99,12 @@ test.describe('venn: the explanation, the taps and the game', () => {
 
     await slide.locator('.vn-cell[data-id="banana"]').click();
     await expect(msg).toHaveClass(/encourage/);
-    await expect(msg).toContainText('No está en la intersección.');
+    await expect(msg).toContainText('No está en los dos círculos.');
     await expect(msg).toContainText('El plátano es una fruta y no tiene color rojo.');
 
     await slide.locator('.vn-cell[data-id="apple"]').click();
     await expect(msg).toHaveClass(/success/);
-    await expect(msg).toContainText('Está en la intersección.');
+    await expect(msg).toContainText('Está en los dos círculos.');
     await expect(slide.locator('.vn-count')).toHaveText('Has encontrado 1 de 2.');
 
     await slide.locator('.vn-cell[data-id="strawberry"]').click();
@@ -117,9 +117,12 @@ test.describe('venn: the explanation, the taps and the game', () => {
     const errors = watchErrors(page);
     await openPractice(page);
 
+    await expect(page.locator('#vnDiagram .vn-num')).toHaveCount(0);
     for (let placed = 0; placed < 8; placed++) {
       await expect(page.locator('#vnNumber .vn-name')).toHaveText(/^(La|El) /);
       await placeCurrent(page);
+      /* A right answer draws the picture in the diagram, in its spot. */
+      await expect(page.locator('#vnDiagram .vn-num')).toHaveCount(placed + 1);
     }
 
     await expect(page.locator('#vnMsg')).toContainText('Las 8 cosas están en su sitio.');

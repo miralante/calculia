@@ -2,10 +2,10 @@
    Calculia — Diagramas de Ben
    Two stages: the explanation, then the game (config.pairedPractice),
    one after the other, never side by side.
-   The explanation draws two circles, A (fruits) and B (red things), with
+   The explanation draws two circles, fruits and red things (DATA.sets), with
    eight everyday objects in fixed spots. The slides ask the user to tap the
-   objects of the union (A ∪ B), of the intersection (A ∩ B) and of the
-   outside of both circles.
+   objects of the union, of the intersection and of the outside of both circles.
+   Each circle is labelled with its rule, never with a letter.
    The game draws a pair of rules at random (data.js) and objects of each of
    its four regions; for each object the user taps the region it goes in.
    The data is in data.js and the texts in strings.<locale>.js.
@@ -33,8 +33,8 @@
 
   function inRule(rule, obj) { return obj[rule] === true; }
 
-  /* The region of an object in the diagram of two rules: 'a' (only in A),
-     'ab' (in both), 'b' (only in B) or 'out' (in neither). */
+  /* The region of an object in the diagram of two rules: 'a' (only in the
+     first rule), 'ab' (in both), 'b' (only in the second) or 'out' (in neither). */
   function regionOf(pair, obj) {
     var inA = inRule(pair.a, obj);
     var inB = inRule(pair.b, obj);
@@ -93,21 +93,25 @@
       '</svg>';
   }
 
-  /* The tags "Conjunto A" and "Conjunto B", above the drawing. */
-  function tagsHtml() {
-    return '<div class="vn-tags"><span class="vn-tag vn-tag-a">' + t('tag.a') +
-      '</span><span class="vn-tag vn-tag-b">' + t('tag.b') + '</span></div>';
+  /* The tags above the drawing: the name of each rule ("Fruta", "Rojo"). */
+  function tagsHtml(pair) {
+    return '<div class="vn-tags"><span class="vn-tag vn-tag-a">' + t('tag.' + pair.a) +
+      '</span><span class="vn-tag vn-tag-b">' + t('tag.' + pair.b) + '</span></div>';
   }
 
   /* The diagram with the objects. `tap` true: each object is a button (the
      taps of the slides); false: each object is a plain picture (the sketch). */
+  /* The inline position of a spot [x, y] in the box, in percent. */
+  function spotStyle(p) {
+    return 'left:' + (p[0] / BOX.w * 100).toFixed(2) + '%;top:' + (p[1] / BOX.h * 100).toFixed(2) + '%';
+  }
+
   function diagramHtml(tap) {
     var html = '<div class="vn-diagram">' + circlesSvg();
     REGIONS.forEach(function (region) {
       DATA.example[region].forEach(function (id, i) {
         var obj = OBJ[id];
-        var p = SLOTS[region][i];
-        var style = 'left:' + (p[0] / BOX.w * 100).toFixed(2) + '%;top:' + (p[1] / BOX.h * 100).toFixed(2) + '%';
+        var style = spotStyle(SLOTS[region][i]);
         if (tap) {
           html += '<button type="button" class="vn-cell" data-id="' + id + '" style="' + style +
             '" aria-label="' + t('obj.' + id) + '">' + obj.emoji + '</button>';
@@ -128,9 +132,14 @@
     return region === 'out';
   }
 
-  /* "A: frutas. B: cosas rojas." */
+  /* "Los círculos son: frutas y cosas rojas." */
   function legendText(pair) {
     return fill(t('legend'), { a: t('rule.' + pair.a), b: t('rule.' + pair.b) });
+  }
+
+  /* The name of a region in the game: "Solo frutas", "En los dos", ... */
+  function regionName(pair, region) {
+    return fill(t('region.' + region), { a: t('rule.' + pair.a), b: t('rule.' + pair.b) });
   }
 
   /* The tap slide: the diagram with the objects to tap, the count and the message. */
@@ -141,7 +150,7 @@
     });
     return '<div class="vn-pick" data-mode="' + mode + '" data-total="' + total + '">' +
       '<p class="vn-legend">' + legendText(SETS) + '</p>' +
-      tagsHtml() +
+      tagsHtml(SETS) +
       '<p class="vn-count" aria-live="polite">' + fill(t('grid.found'), { i: 0, total: total }) + '</p>' +
       diagramHtml(true) +
       '<p class="vn-msg feedback" aria-live="polite">' + t('mode.' + mode + '.start') + '</p>' +
@@ -153,7 +162,7 @@
     if (spec.kind === 'sets') {
       return '<div class="vn-pick vn-sketch">' +
         '<p class="vn-legend">' + legendText(SETS) + '</p>' +
-        tagsHtml() +
+        tagsHtml(SETS) +
         diagramHtml(false) +
         '</div>';
     }
@@ -197,16 +206,16 @@
   /* ---- Practice: the game ----
      A pair of rules is drawn from DATA.pairs, and perRegion objects from each
      of its four regions, in a random order. For each object the user taps the
-     region it goes in: 'Solo en A', 'En A y B', 'Solo en B' or 'Fuera de los
-     dos'. A wrong region is explained and the object stays; a right one places
+     region it goes in: the first rule only, both, the second rule only, or
+     neither (the names come from regionName). A wrong region is explained and the object stays; a right one places
      it and shows the next. The round is a star when every object is placed. */
   var PRACTICE_HTML = [
     '<section id="screenGame" class="hidden stack">',
     '  <p class="instruction" data-i18n="game.instruction">Toca el sitio de cada cosa.</p>',
     '  <div class="card centered stack vn-game">',
     '    <p class="vn-legend" id="vnLegend"></p>',
-    '    <div class="vn-tags"><span class="vn-tag vn-tag-a" data-i18n="tag.a">Conjunto A</span><span class="vn-tag vn-tag-b" data-i18n="tag.b">Conjunto B</span></div>',
-    '    <div class="vn-diagram vn-diagram--game" aria-hidden="true">' + circlesSvg() + '</div>',
+    '    <div class="vn-tags"><span class="vn-tag vn-tag-a" id="vnTagA"></span><span class="vn-tag vn-tag-b" id="vnTagB"></span></div>',
+    '    <div class="vn-diagram vn-diagram--game" id="vnDiagram" aria-hidden="true">' + circlesSvg() + '</div>',
     '    <p class="vn-ask" data-i18n="game.ask">¿Dónde va esta cosa?</p>',
     '    <div class="vn-number" id="vnNumber" aria-live="polite"></div>',
     '    <div class="vn-regions" id="vnRegions"></div>',
@@ -242,7 +251,7 @@
     paint();
   }
 
-  /* The region buttons: the name of the region and the pictures already placed in it. */
+  /* The region buttons: the name of each region. */
   function paintRegions() {
     var box = $('#vnRegions');
     box.innerHTML = '';
@@ -254,14 +263,25 @@
       btn.disabled = game.done;
       var name = document.createElement('span');
       name.className = 'vn-region-name';
-      name.textContent = t('region.' + region);
-      var pics = document.createElement('span');
-      pics.className = 'vn-region-nums';
-      pics.setAttribute('aria-hidden', 'true');
-      pics.textContent = game.placed[region].map(function (obj) { return obj.emoji; }).join(' ');
+      name.textContent = regionName(game.pair, region);
       btn.appendChild(name);
-      btn.appendChild(pics);
       box.appendChild(btn);
+    });
+  }
+
+  /* The pictures already placed, drawn in their spots of the game's diagram.
+     A picture appears only after its right answer. */
+  function paintPlaced() {
+    var box = $('#vnDiagram');
+    box.innerHTML = circlesSvg();
+    REGIONS.forEach(function (region) {
+      game.placed[region].forEach(function (obj, i) {
+        var pic = document.createElement('span');
+        pic.className = 'vn-num';
+        pic.setAttribute('style', spotStyle(SLOTS[region][i]));
+        pic.textContent = obj.emoji;
+        box.appendChild(pic);
+      });
     });
   }
 
@@ -284,8 +304,11 @@
 
   function paint() {
     $('#vnLegend').textContent = legendText(game.pair);
+    $('#vnTagA').textContent = t('tag.' + game.pair.a);
+    $('#vnTagB').textContent = t('tag.' + game.pair.b);
     paintObject();
     paintRegions();
+    paintPlaced();
   }
 
   /* The object in hand goes to a region. A right one places it; a wrong one is explained. */
@@ -297,14 +320,14 @@
     if (region === right) {
       game.placed[region].push(obj);
       game.index += 1;
-      var said = fill(t('game.right'), { s: sentence, where: t('region.' + right) });
+      var said = fill(t('game.right'), { s: sentence, where: regionName(game.pair, right) });
       if (game.index === game.queue.length) finish(said);
       else {
         App.feedback.success($('#vnMsg'), said);
         paint();
       }
     } else {
-      App.feedback.encourage($('#vnMsg'), fill(t('game.wrong'), { s: sentence, where: t('region.' + right) }));
+      App.feedback.encourage($('#vnMsg'), fill(t('game.wrong'), { s: sentence, where: regionName(game.pair, right) }));
     }
   }
 

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Calculia — Diagramas de Ben: styles
-   Two circles on a box, each with its tag ("Conjunto A", "Conjunto B") and
+   Two circles on a box, each with its tag (the name of its rule, "Fruta", "Rojo") and
    its own tint, so the sets are told apart without colour alone (WCAG
    1.4.1). The objects (a picture each) are positioned in percent of the box,
    so the diagram scales with the screen. A right tap is a thick border with
@@ -60,10 +60,10 @@
   height: 100%;
   overflow: visible;
 }
-/* Each set has its own colour: teal for A, orange for B (the two stay apart
+/* Each circle has its own colour: teal for the first rule, orange for the second (the two stay apart
    for colour-blind readers). The fill is translucent, so where the circles
    cross the two colours show through each other, and the numbers sit on the
-   opaque white/cream of their button. The tags "Conjunto A" and "Conjunto B"
+   opaque white/cream of their button. The tags with the rule names
    name each set too, so the colour is never the only signal. */
 .vn-circle { stroke-width: 4; }
 .vn-circle-a {
@@ -76,7 +76,7 @@
   fill-opacity: 0.28;
   stroke: var(--mod-memoria);
 }
-/* The tags above the diagram: "Conjunto A" (teal) and "Conjunto B" (orange).
+/* The tags above the diagram: the rule names, "Fruta" (teal) and "Rojo" (orange).
    The colour is a border and a dot; the text stays dark for contrast. */
 .vn-tags {
   display: flex;
@@ -109,14 +109,15 @@
 .vn-tag-b { border-color: var(--mod-memoria); }
 .vn-tag-b::before { background: var(--mod-memoria); }
 
-/* An object of the diagram in the sketch: a plain picture. */
+/* An object of the diagram in the sketch and in the game (once placed): a plain picture.
+   Its width is a share of the diagram, so it shrinks with it and never overlaps its neighbour. */
 .vn-num {
   position: absolute;
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 13%;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   background: var(--color-superficie);
   color: var(--color-texto);
