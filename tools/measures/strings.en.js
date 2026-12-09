@@ -71,7 +71,7 @@
     },
     activity: {
       medidas: { name: 'Measures', detail: 'Metres, kilos and litres.', instruction: 'Think how long, how heavy or how much it holds. Tap the answer.' },
-      escalera: { name: 'The ladder', detail: 'Each step, times 10.', instruction: 'The units sit on a ladder. The top rung is the biggest one. Every time you go down a rung, it is multiplied by 10. That 10 is written between each rung and the next: count them.' }
+      escalera: { name: 'The ladder', detail: 'Each step, times 10.', instruction: 'The units sit on a ladder, and the top rung is the biggest. Every time you go down a rung, it is multiplied by 10. That 10 is written between one rung and the next.' }
     },
     level: {
       es3: 'Change the unit',

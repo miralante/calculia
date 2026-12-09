@@ -33,7 +33,7 @@
       },
       compositeMult: {
         title: 'Se puede escribir como multiplicación',
-        text: '4 = 2 × 2. 6 = 2 × 3. 8 = 2 × 4. 9 = 3 × 3. Todos son compuestos.'
+        text: '4 = 2 × 2, 6 = 2 × 3, 8 = 2 × 4 y 9 = 3 × 3. Todos son compuestos.'
       },
       factorTree: {
         title: 'Se descompone en primos',

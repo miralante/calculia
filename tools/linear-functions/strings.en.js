@@ -21,7 +21,7 @@
       },
       regla: {
         title: 'The rule is a machine',
-        text: 'A number goes in. The rule changes it. Another number comes out. A table is made with every number that goes in.'
+        text: 'A number goes in. The rule changes it and another number comes out. A table is made with every number that goes in.'
       },
       pendiente: {
         title: 'How much it goes up',

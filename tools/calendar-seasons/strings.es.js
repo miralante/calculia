@@ -52,7 +52,7 @@
       unidades: { name: 'Cuánto dura', detail: 'Días, semanas, meses y años.', instruction: 'Una semana son 7 días. Un año son 12 meses y también 4 estaciones. Cuéntalos en la tira: no hay que aprendérselo de memoria.' },
       semana: { name: 'Los días de la semana', detail: 'De lunes a domingo.', instruction: 'La semana tiene 7 días y siempre van en el mismo orden: lunes, martes, miércoles, jueves, viernes, sábado y domingo. Sábado y domingo son el fin de semana. Mira la tira de días: la respuesta está ahí.' },
       meses: { name: 'Los meses del año', detail: 'De enero a diciembre.', instruction: 'El año tiene 12 meses y siempre van en el mismo orden: empieza en enero y termina en diciembre. Después de diciembre vuelve a empezar enero. Mira el cuadro de meses: la respuesta está ahí.' },
-      estaciones: { name: 'Las estaciones', detail: 'Primavera, verano, otoño e invierno.', instruction: 'El año tiene 4 estaciones. En invierno hace frío (enero, febrero). En primavera salen las flores (abril, mayo). En verano hace calor (julio, agosto). En otoño caen las hojas (octubre, noviembre).' }
+      estaciones: { name: 'Las estaciones', detail: 'Primavera, verano, otoño e invierno.', instruction: 'El año tiene 4 estaciones: invierno (enero, febrero), primavera (abril, mayo), verano (julio, agosto) y otoño (octubre, noviembre). En invierno hace frío y en verano hace calor. En primavera salen las flores y en otoño caen las hojas.' }
     },
     level: {
     },

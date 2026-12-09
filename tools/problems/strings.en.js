@@ -26,7 +26,7 @@
       sub: 'take away'
     },
     activity: {
-      operacion: { name: 'What needs doing?', detail: 'Add or take away.', instruction: 'Read the problem and decide what needs doing. If things come together, you add. If things leave or are taken away, you take away. Here you do not have to work anything out.' },
+      operacion: { name: 'What needs doing?', detail: 'Add or take away.', instruction: 'Read the problem and decide what needs doing; here you do not have to work anything out. If things come together, you add. If things leave or are taken away, you take away.' },
       dosPasos: { name: 'Two steps', detail: 'Two things happen in a row.', instruction: 'Here two things happen, one after the other. Do it in parts: first what happens at the start, then the second thing. The easy mistake is forgetting the second step and answering halfway through.' },
       resultado: { name: 'How many?', detail: 'Solve the problem.', instruction: 'Read the problem and say how many there are. You have the picture in front of you: you can count. What is crossed out has already gone.' }
     },

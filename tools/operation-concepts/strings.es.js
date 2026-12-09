@@ -130,7 +130,7 @@
         name: 'Dividir', symbolName: 'Dividir', detail: 'Repartir en partes iguales, o contar cuántos grupos caben.',
         names: { dividend: 'dividendo', divisor: 'divisor', quotient: 'cociente', rest: 'resto', leftOver: 'sobra' },
         intro: {
-          1: { title: 'Cada parte de la división tiene nombre', text: '7 es el dividendo: lo que se reparte. 3 es el divisor. 2 es el cociente: el resultado. 1 es el resto: lo que sobra.' },
+          1: { title: 'Cada parte de la división tiene nombre', text: '7 es el dividendo: lo que se reparte. 3 es el divisor, y 2 es el cociente: el resultado. 1 es el resto: lo que sobra.' },
           2: { title: 'Dividir es repartir en partes iguales', text: 'Reparte 6 bolas entre 2 amigos: a cada uno le tocan 3.' },
           3: { title: 'Dividir también es agrupar y contar cuántos grupos salen', text: '6 bolas en paquetes de 2: salen 3 paquetes.' },
           4: { title: 'Puede sobrar', text: '7 bolas en paquetes de 3: salen 2 paquetes llenos y sobra 1. Es la división con resto.' },

@@ -39,8 +39,8 @@
       crecer: { name: 'How it grows', detail: 'The same or more each time.', instruction: 'Something can grow by the same each time (in twos, in fives) or faster and faster. Above the bars is written how much it climbs each time: if all the jumps are the same, it grows by the same each time.' },
       balanza: { name: 'The balance', detail: 'How much does the bag weigh?', instruction: 'Both pans of the balance weigh the same. Each weight is 1 kilo. The bag weighs something you do not know: look at what is missing on its side so both weigh the same.' },
       letras: { name: 'Letters', detail: 'A number you do not know.', instruction: 'When you do not know a number, it gets a letter, almost always x. If they later tell you what x is worth, you can work the rest out. And 3x means three times x.' },
-      piezas: { name: 'The pieces', detail: 'Writing and building.', instruction: 'There are three pieces. The big one is a square and its side is x long. The strip is x long and 1 wide. The little one is a 1. A pile of pieces can be written down, and the pieces can be built into squares and rectangles.' },
-      graficas: { name: 'Graphs', detail: 'Whether it goes up or down.', instruction: 'A graph draws how something changes through the hours. If the bars grow, it goes up. If they shrink, it goes down. If they are the same, it stays the same.' }
+      piezas: { name: 'The pieces', detail: 'Writing and building.', instruction: 'There are three pieces: a square with side x, a strip of x by 1 and a small piece of 1. With them you can make squares and rectangles.' },
+      graficas: { name: 'Graphs', detail: 'Whether it goes up or down.', instruction: 'A graph shows how something changes. If the bars grow, it goes up; if they shrink, it goes down; if they are the same, it stays the same.' }
     },
     level: {
     },

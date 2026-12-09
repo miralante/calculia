@@ -45,13 +45,13 @@
       day: { name: 'Day', text: 'A day is 24 hours.' },
       hour: { name: 'Hour', text: 'If the arrow goes one full turn, one hour passes. An hour is 60 minutes.' },
       halfHour: { name: 'Half an hour', text: 'If the arrow goes half a turn, half an hour passes. Half an hour is 30 minutes. Two halves make one hour: 30 + 30 = 60.' },
-      quarterHour: { name: 'Quarter of an hour', text: 'If the arrow goes a quarter turn, a quarter of an hour passes. A quarter of an hour is 15 minutes. Two quarters make half an hour: 15 + 15 = 30. Four quarters make one hour: 15 + 15 + 15 + 15 = 60.' },
+      quarterHour: { name: 'Quarter of an hour', text: 'If the arrow goes a quarter turn, a quarter of an hour passes: that is 15 minutes. Two quarters make half an hour: 15 + 15 = 30. Four quarters make an hour: 15 + 15 + 15 + 15 = 60.' },
       minute: { name: 'Minute', text: 'A minute is 60 seconds.' },
       second: { name: 'Second', text: 'The second is the smallest unit in this list.' }
     },
 
     example: {
-      century: 'The 20th century ran from 1901 to 2000. In 1969 a person walked on the Moon. The 21st century started in 2001. It is the century you live in.',
+      century: 'The 20th century ran from 1901 to 2000. In 1969 a person walked on the Moon. The 21st century started in 2001, and it is the one you live in.',
       decade: 'From 1960 to 1970 is one decade. In 1964 the Summer Olympics were held in Tokyo.',
       year: 'Your birthday comes once a year.',
       yearMonths: 'December, January and February are the winter months.',
@@ -98,7 +98,7 @@
 
     /* Socratic hint of each question: a step to try, never the answer. */
     hint: {
-      century: 'A decade is 10 years. How many decades fit in a century? Count in tens.',
+      century: 'A decade is 10 years: how many decades fit in a century? Count in tens.',
       decade: 'A lustrum is 5 years. How many lustrums fit in a decade?',
       lustro: 'A decade has two equal lustrums. How many years is each one?',
       year: 'A year is split into four trimesters. Count the months in each trimester and add them.',
@@ -111,7 +111,7 @@
       day: 'A wall clock goes round twice, 12 hours each time, in one day. How many hours do they add up to?',
       hour: 'The minute hand goes round once in an hour. Count its marks in fives.',
       halfHour: 'An hour is 60 minutes. Half an hour is half of that hour.',
-      quarterHour: 'An hour is 60 minutes. A quarter of an hour is a quarter of it. Share the 60 into four equal parts.',
+      quarterHour: 'An hour is 60 minutes. Share those 60 into four equal parts: each part is a quarter of an hour.',
       minute: 'One full turn of the second hand is a minute. Count the marks of one turn.'
     },
 

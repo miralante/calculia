@@ -33,7 +33,7 @@
     centenaSingular: 'centena',
     centenaPlural: 'centenas',
     activity: {
-      unidades: { name: 'Unidades, decenas, centenas', detail: '¿Qué número es?', instruction: 'Cada color ayuda a leer el número. Azul: unidades. Verde: decenas. Morado: centenas.' },
+      unidades: { name: 'Unidades, decenas, centenas', detail: '¿Qué número es?', instruction: 'Cada color ayuda a leer el número. Azul: unidades. Verde: decenas, morado: centenas.' },
       comparar: { name: 'Mayor, menor o igual', detail: 'Los signos <, > y =.', instruction: 'Mira los dos números. El signo se abre hacia el número más grande. Si los dos son iguales, el signo es =.' }
     },
     /* Exposition + real-life screens for the sub-activities that don't
@@ -241,7 +241,7 @@
     /* Mismo mensaje, pero con lo que la persona escribió delante de la
        solución, para que pueda comparar las dos cifras. Si no escribió
        nada, se usa typedSolution. */
-    typedSolutionMine: '👀 Tú has escrito: {typed}. Así se escribe: {n}. Se lee: {words}. Escríbelo tú en la casilla.',
+    typedSolutionMine: '👀 Tú has escrito: {typed}. Así se escribe: {n}, y se lee: {words}. Escríbelo tú.',
     typedSolution: '👀 Así se escribe: {n}. Se lee: {words}. Escríbelo tú en la casilla.'
 }, 'es');
 })();

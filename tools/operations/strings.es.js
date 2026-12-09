@@ -34,7 +34,7 @@
     expo: {
       placevalue: {
         title: 'Cuentas rápidas',
-        intro: '10 unidades forman 1 decena. 10 decenas forman 1 centena. 10 centenas forman 1 millar. Y así sigue.',
+        intro: '10 unidades forman 1 decena. 10 decenas forman 1 centena. 10 centenas forman 1 millar, y así sigue.',
         bullets: [
           '10 × 1 = 1 decena (10)',
           '10 × 10 = 1 centena (100)',

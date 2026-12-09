@@ -86,7 +86,7 @@
       barras: { name: 'Bar chart', detail: 'Read the length.', instruction: 'In a bar chart there are no pictures to count: you look at how far the bar reaches and read the number below. The longest bar is the one with most.' },
       tabla: { name: 'Tables', detail: 'Numbers only.', instruction: 'A table says the same as the chart, but only with numbers. You find the row and read its number.' },
       media: { name: 'Share equally', detail: 'Everyone the same.', instruction: 'Sharing equally means putting it all together and giving it out again so everyone has the same. That is what the average is.' },
-      probabilidad: { name: 'Can it happen?', detail: 'Certain, it might, impossible.', instruction: 'Look at what is in the bag. If everything is that colour, taking it out is certain. If some are, it might happen. If there are none, it is impossible.' }
+      probabilidad: { name: 'Can it happen?', detail: 'Certain, it might, impossible.', instruction: 'Look at what is in the bag. If everything is that colour, taking one out is certain. If some are, it might happen; if none are, it is impossible.' }
     },
     level: {
     },

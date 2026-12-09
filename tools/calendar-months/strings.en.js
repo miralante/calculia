@@ -52,7 +52,7 @@
       unidades: { name: 'How long it lasts', detail: 'Days, weeks, months and years.', instruction: 'A week is 7 days. A year is 12 months and also 4 seasons. Count them on the strip: there is nothing to learn by heart.' },
       semana: { name: 'The days of the week', detail: 'Monday to Sunday.', instruction: 'The week has 7 days and they always come in the same order: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday. Saturday and Sunday are the weekend. Look at the strip of days: the answer is there.' },
       meses: { name: 'The months of the year', detail: 'January to December.', instruction: 'The year has 12 months and they always come in the same order: it starts in January and ends in December. After December, January starts again. Look at the grid of months: the answer is there.' },
-      estaciones: { name: 'The seasons', detail: 'Spring, summer, autumn and winter.', instruction: 'The year has 4 seasons. In winter it is cold (January, February). In spring the flowers come out (April, May). In summer it is hot (July, August). In autumn the leaves fall (October, November).' }
+      estaciones: { name: 'The seasons', detail: 'Spring, summer, autumn and winter.', instruction: 'The year has 4 seasons: winter (January, February), spring (April, May), summer (July, August) and autumn (October, November). In winter it is cold and in summer it is hot. In spring the flowers come out and in autumn the leaves fall.' }
     },
     level: {
     },

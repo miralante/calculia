@@ -51,9 +51,9 @@
     },
     activity: {
       porcentaje: { name: 'What percentage is it?', detail: 'Out of a hundred.', instruction: 'A percentage says how many there are out of every hundred. The grid has 100 little squares: count the coloured ones and you have the percentage. If 30 are coloured, it is 30 per cent.' },
-      dinero: { name: 'Sales', detail: 'How much it is and what is left.', instruction: '50 per cent is half. 25 per cent is a quarter. 10 per cent is one coin out of every ten. With the coins in front of you it can be counted.' },
-      proporcion: { name: 'For every so much', detail: 'Recipes that grow.', instruction: 'In a recipe, if you put in twice as much of one thing you have to put in twice as much of the other. If not, it does not taste the same. Look at the servings drawn. Some things go the other way: if there are more of you on the same job, it takes less time.' },
-      limite: { name: 'What my money reaches', detail: 'How many I can buy.', instruction: 'You have some money and each thing has its price. Take the price of one off at a time. When what is left no longer reaches for another one, that is the number. And what is left is what you have over.' },
+      dinero: { name: 'Sales', detail: 'How much it is and what is left.', instruction: '50 per cent is half, and 25 per cent is a quarter. 10 per cent is one coin out of every ten. With the coins in front of you it can be counted.' },
+      proporcion: { name: 'For every so much', detail: 'Recipes that grow.', instruction: 'In a recipe, if you double one thing, double the other; if not, it does not taste the same. Look at the servings drawn. Some things go the other way: if there are more of you on the same job, it takes less time.' },
+      limite: { name: 'What my money reaches', detail: 'How many I can buy.', instruction: 'You have some money and each thing has its price. Take off the price of one at a time. When what is left no longer reaches for another one, that is the number: what is left is what you have over.' },
       escala: { name: 'Plans', detail: 'One square is worth metres.', instruction: 'On a plan everything is smaller than it really is. Each square of the plan is worth some real metres: if each one is 2 metres and there are 3 squares, that is 6 metres.' }
     },
     level: {
@@ -77,7 +77,7 @@
       workAria: '{people} rows, one per person, of {hours} hours each.',
       howManyFit: 'You have {budget} euros. Each of those {thing} costs {price} euros. How many can you buy?',
       fitHint: 'Take the price of one off at a time, until it no longer reaches.',
-      whatIsLeft: 'You have {budget} euros. Each of those {thing} costs {price} euros. You buy as many as you can. How much money have you got left?',
+      whatIsLeft: 'You have {budget} euros, and each {thing} costs {price} euros. You buy as many as you can. How much money have you got left?',
       leftHint: 'What is left is never enough for one more.',
       budgetAria: '{budget} euro coins, and below them the price of one: {price} coins.',
       scalePrompt: 'On the plan it takes up {n} squares. How long is it really?',

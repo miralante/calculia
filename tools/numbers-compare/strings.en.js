@@ -34,7 +34,7 @@
     centenaPlural: 'hundreds',
 
     activity: {
-      unidades: { name: 'Ones, tens, hundreds', detail: 'What number is it?', instruction: 'Each colour helps read the number. Blue: ones. Green: tens. Purple: hundreds.' },
+      unidades: { name: 'Ones, tens, hundreds', detail: 'What number is it?', instruction: 'Each colour helps read the number. Blue: ones. Green: tens, purple: hundreds.' },
       comparar: { name: 'Greater, smaller or equal', detail: 'The signs <, > and =.', instruction: 'Look at the two numbers. The sign opens towards the bigger number. If both are the same, the sign is =.' }
     },
     /* Exposition + real-life screens for the sub-activities that don't
@@ -242,7 +242,7 @@
     /* Same message, with what the person wrote shown before the
        solution so they can compare the two numbers. With nothing
        written, typedSolution is used. */
-    typedSolutionMine: '👀 You wrote: {typed}. This is how it is written: {n}. It is read: {words}. Write it yourself in the box.',
+    typedSolutionMine: '👀 You wrote: {typed}. It is written {n}, and read: {words}. Write it yourself.',
     typedSolution: '👀 This is how it is written: {n}. It is read: {words}. Write it yourself in the box.'
 }, 'en');
 })();

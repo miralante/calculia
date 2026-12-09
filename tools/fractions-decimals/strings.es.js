@@ -21,7 +21,7 @@
     leyendaPartesTotalTxt: 'partes en total',
     activity: {
       fracciones: { name: 'Fracciones', detail: 'Las partes de algo.', instruction: 'Una fracción es una parte de algo. Mira las partes pintadas de la figura.' },
-      decimales: { name: 'Decimales', detail: 'Los números con coma.', instruction: 'Un número decimal lleva una coma. Antes de la coma van las unidades enteras. Después de la coma van las partes. Si la tarta tiene 10 partes, cada parte es 0,1. Media tarta es 0,5. Lo ves en los precios (1,50 €) y en las medidas (0,5 litros).' },
+      decimales: { name: 'Decimales', detail: 'Los números con coma.', instruction: 'Un número decimal lleva una coma: antes van las unidades enteras y después, las partes. Si la tarta tiene 10 partes, cada parte es 0,1 y media tarta es 0,5. Lo ves en los precios (1,50 €).' },
       coma: { name: 'Poner la coma decimal', detail: 'Coloca la coma entre la parte entera y los decimales.', instruction: 'Toca un hueco para poner la coma. Cuenta las cifras desde la derecha: la coma va dejando tantas cifras decimales como diga el número.' }
     },
     level: {                

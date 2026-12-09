@@ -86,7 +86,7 @@
       barras: { name: 'Gráfico de barras', detail: 'Leer la altura.', instruction: 'En un gráfico de barras ya no hay dibujos que contar: hay que mirar hasta dónde llega la barra y leer el número de abajo. La barra más larga es la que más tiene.' },
       tabla: { name: 'Tablas', detail: 'Solo números.', instruction: 'Una tabla dice lo mismo que el gráfico, pero solo con números. Se busca la fila y se lee su número.' },
       media: { name: 'Repartir igual', detail: 'Que todos tengan lo mismo.', instruction: 'Repartir a partes iguales es juntarlo todo y volver a darlo para que cada uno tenga lo mismo. A eso se le llama la media.' },
-      probabilidad: { name: '¿Puede pasar?', detail: 'Seguro, puede ser o imposible.', instruction: 'Mira lo que hay en la bolsa. Si todo es de ese color, sacarlo es seguro. Si hay algunos, puede ser. Si no hay ninguno, es imposible.' }
+      probabilidad: { name: '¿Puede pasar?', detail: 'Seguro, puede ser o imposible.', instruction: 'Mira lo que hay en la bolsa. Si todo es de ese color, sacarlo es seguro. Si hay algunos, puede ser; si no hay ninguno, es imposible.' }
     },
     level: {
     },

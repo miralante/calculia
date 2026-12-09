@@ -29,7 +29,7 @@
     },
     activity: {
       clasificar: { name: 'Lados iguales', detail: 'Contar y dar nombre.', instruction: 'Los lados iguales llevan la misma marca. Cuenta las marcas iguales y sabrás cuántos lados miden lo mismo. Después le pondrás nombre a la figura.' },
-      angulos: { name: 'Los ángulos', detail: 'Recto, agudo u obtuso.', instruction: 'Un ángulo es lo abierta que está una esquina. El ángulo recto es como la esquina de una hoja de papel: en el dibujo lo tienes marcado con una raya gris. Si la línea llega justo a la raya gris, el ángulo es recto. Si se queda antes, es agudo: está más cerrado. Si se pasa, es obtuso: está más abierto.' },
+      angulos: { name: 'Los ángulos', detail: 'Recto, agudo u obtuso.', instruction: 'Un ángulo es lo abierta que está una esquina. El ángulo recto es como la esquina de una hoja de papel, marcada con una raya gris. Si la línea llega a la raya gris, es recto; si se queda antes, es agudo; si se pasa, es obtuso.' },
     },
     level: {
     },

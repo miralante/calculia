@@ -50,7 +50,7 @@
       'second-minute-back': '¿Cuántos minutos son {n} segundos?'
     },
     gen: {
-      hint: '🤔 Piensa en cuántas pequeñas caben en una grande. Para pasar a una pequeña, multiplica. Para pasar a una grande, divide.',
+      hint: '🤔 Piensa en cuántas pequeñas caben en una grande. Para pasar a una pequeña, multiplica; a una grande, divide.',
       explainMultiply: '{shown} × {factor} = {answer}. Para pasar a una unidad pequeña, multiplica.',
       explainDivide: '{shown} ÷ {factor} = {answer}. Para pasar a una unidad grande, divide.'
     }

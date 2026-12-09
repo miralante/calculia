@@ -40,8 +40,8 @@
       crecer: { name: 'Cómo crece', detail: 'Siempre igual o cada vez más.', instruction: 'Algo puede crecer siempre lo mismo (de 2 en 2, de 5 en 5) o cada vez más deprisa. Encima de las barras está escrito cuánto sube cada vez: si todos los saltos son iguales, crece siempre igual.' },
       balanza: { name: 'La balanza', detail: '¿Cuánto pesa la bolsa?', instruction: 'Los dos platos de la balanza pesan lo mismo. Cada pesa vale 1 kilo. La bolsa tiene un peso que no sabes: mira qué falta en su lado para que los dos pesen igual.' },
       letras: { name: 'Las letras', detail: 'Un número que no sabes.', instruction: 'Cuando no sabes un número se le pone una letra, casi siempre la x. Si luego te dicen cuánto vale la x, ya puedes calcular lo demás. Y 3x quiere decir tres veces x.' },
-      piezas: { name: 'Las piezas', detail: 'Escribir y montar.', instruction: 'Hay tres piezas. La grande es un cuadrado y su lado mide x. La tira mide x de largo y 1 de ancho. La pequeña es un 1. Un montón de piezas se puede escribir, y con las piezas se pueden montar cuadrados y rectángulos.' },
-      graficas: { name: 'Las gráficas', detail: 'Si sube o si baja.', instruction: 'Una gráfica dibuja cómo cambia algo con las horas. Si las barras van creciendo, sube. Si van bajando, baja. Si son iguales, se queda igual.' }
+      piezas: { name: 'Las piezas', detail: 'Escribir y montar.', instruction: 'Hay tres piezas: un cuadrado de lado x, una tira de x por 1 y una pieza pequeña de 1. Con ellas se hacen cuadrados y rectángulos.' },
+      graficas: { name: 'Las gráficas', detail: 'Si sube o si baja.', instruction: 'Una gráfica muestra cómo cambia algo. Si las barras crecen, sube; si bajan, baja; si son iguales, se queda igual.' }
     },
     level: {
     },

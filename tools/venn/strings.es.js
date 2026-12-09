@@ -73,18 +73,18 @@
     mode: {
       union: {
         start: 'Toca los números que están en A o en B.',
-        yes: 'Sí. {s} Está en la unión.',
-        no: 'No. {s} No está en la unión.'
+        yes: 'Sí, está en la unión. {s}',
+        no: 'No, no está en la unión. {s}'
       },
       inter: {
         start: 'Toca los números que están en A y en B.',
-        yes: 'Sí. {s} Está en la intersección.',
-        no: 'No. {s} No está en la intersección.'
+        yes: 'Sí, está en la intersección. {s}',
+        no: 'No, no está en la intersección. {s}'
       },
       outside: {
         start: 'Toca los números que no están en ningún círculo.',
-        yes: 'Sí. {s} Está fuera de los dos.',
-        no: 'No. {s} No está fuera de los dos.'
+        yes: 'Sí, está fuera de los dos. {s}',
+        no: 'No, no está fuera de los dos. {s}'
       }
     },
 
@@ -98,8 +98,8 @@
     game: {
       instruction: 'Toca el sitio de cada número.',
       ask: '¿Dónde va este número?',
-      right: 'Sí. {s} Va en «{where}».',
-      wrong: 'No. {s} Va en «{where}». Prueba otra vez.',
+      right: 'Sí, va en «{where}». {s}',
+      wrong: 'No, va en «{where}». {s}',
       done: '¡Muy bien! Los {total} números están en su sitio.',
       next: 'Otra ronda →'
     }

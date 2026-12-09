@@ -73,18 +73,18 @@
     mode: {
       union: {
         start: 'Tap the numbers that are in A or in B.',
-        yes: 'Yes. {s} It is in the union.',
-        no: 'No. {s} It is not in the union.'
+        yes: 'Yes, it is in the union. {s}',
+        no: 'No, it is not in the union. {s}'
       },
       inter: {
         start: 'Tap the numbers that are in A and in B.',
-        yes: 'Yes. {s} It is in the intersection.',
-        no: 'No. {s} It is not in the intersection.'
+        yes: 'Yes, it is in the intersection. {s}',
+        no: 'No, it is not in the intersection. {s}'
       },
       outside: {
         start: 'Tap the numbers that are in no circle.',
-        yes: 'Yes. {s} It is outside both.',
-        no: 'No. {s} It is not outside both.'
+        yes: 'Yes, it is outside both. {s}',
+        no: 'No, it is not outside both. {s}'
       }
     },
 
@@ -98,8 +98,8 @@
     game: {
       instruction: 'Tap the place of each number.',
       ask: 'Where does this number go?',
-      right: 'Yes. {s} It goes in “{where}”.',
-      wrong: 'No. {s} It goes in “{where}”. Try again.',
+      right: 'Yes, it goes in “{where}”. {s}',
+      wrong: 'No, it goes in “{where}”. {s}',
       done: 'Well done! All {total} numbers are in their place.',
       next: 'Another round →'
     }

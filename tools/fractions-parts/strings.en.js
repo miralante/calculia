@@ -21,7 +21,7 @@
     leyendaPartesTotalTxt: 'parts in total',
     activity: {
       fracciones: { name: 'Fractions', detail: 'Parts of something.', instruction: 'A fraction is a part of something. Look at the painted parts of the figure.' },
-      decimales: { name: 'Decimals', detail: 'Numbers with a point.', instruction: 'A decimal number has a point. Before the point are the whole units. After the point are the parts. If the pie has 10 parts, each part is 0.1. Half a pie is 0.5. You see this on prices (1.50 €) and on measures (0.5 litres).' },
+      decimales: { name: 'Decimals', detail: 'Numbers with a point.', instruction: 'A decimal number has a point: before it are the whole units, after it are the parts. If the pie has 10 parts, each part is 0.1 and half a pie is 0.5. You see this on prices (1.50 €).' },
       coma: { name: 'Put the decimal point', detail: 'Place the decimal point between the whole part and the decimals.', instruction: 'Tap a gap to put the point. Count the digits from the right: the point goes after the whole part.' }
     },
     level: {                

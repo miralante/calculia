@@ -26,7 +26,7 @@
       sub: 'restar'
     },
     activity: {
-      operacion: { name: '¿Qué hay que hacer?', detail: 'Sumar o restar.', instruction: 'Lee el problema y decide qué hay que hacer. Si las cosas se juntan, hay que sumar. Si las cosas se van o se quitan, hay que restar. Aquí no tienes que calcular nada.' },
+      operacion: { name: '¿Qué hay que hacer?', detail: 'Sumar o restar.', instruction: 'Lee el problema y decide qué hay que hacer; aquí no tienes que calcular. Si las cosas se juntan, hay que sumar. Si se van o se quitan, hay que restar.' },
       dosPasos: { name: 'Dos pasos', detail: 'Pasan dos cosas seguidas.', instruction: 'Aquí pasan dos cosas, una detrás de otra. Hazlo por partes: primero lo que pasa al principio, y después lo segundo. Lo fácil es olvidarse del segundo paso y contestar a mitad de camino.' },
       resultado: { name: '¿Cuánto es?', detail: 'Resuelve el problema.', instruction: 'Lee el problema y di cuántos quedan. Tienes el dibujo delante: puedes contar. Lo tachado es lo que ya se ha ido.' }
     },

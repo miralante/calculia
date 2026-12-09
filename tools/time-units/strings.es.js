@@ -45,13 +45,13 @@
       day: { name: 'Día', text: 'Un día son 24 horas.' },
       hour: { name: 'Hora', text: 'Si la flecha da una vuelta completa, pasa una hora. Una hora son 60 minutos.' },
       halfHour: { name: 'Media hora', text: 'Si la flecha da media vuelta, pasa media hora. Media hora son 30 minutos. Dos medias horas hacen una hora: 30 + 30 = 60.' },
-      quarterHour: { name: 'Cuarto de hora', text: 'Si la flecha da un cuarto de vuelta, pasa un cuarto de hora. Un cuarto de hora son 15 minutos. Dos cuartos de hora hacen media hora: 15 + 15 = 30. Cuatro cuartos de hora hacen una hora: 15 + 15 + 15 + 15 = 60.' },
+      quarterHour: { name: 'Cuarto de hora', text: 'Si la flecha da un cuarto de vuelta, pasa un cuarto de hora: son 15 minutos. Dos cuartos hacen media hora: 15 + 15 = 30. Cuatro cuartos hacen una hora: 15 + 15 + 15 + 15 = 60.' },
       minute: { name: 'Minuto', text: 'Un minuto son 60 segundos.' },
       second: { name: 'Segundo', text: 'El segundo es la unidad más pequeña de esta lista.' }
     },
 
     example: {
-      century: 'El siglo XX va de 1901 a 2000. En 1969 una persona pisó la Luna. El siglo XXI empezó en 2001. Es el siglo en que vives.',
+      century: 'El siglo XX va de 1901 a 2000. En 1969 una persona pisó la Luna. El siglo XXI empezó en 2001, y es el que vives.',
       decade: 'Entre 1960 y 1970 pasa una década. En 1964 se celebraron los Juegos Olímpicos de Tokio.',
       year: 'Tu cumpleaños llega una vez al año.',
       yearMonths: 'Diciembre, enero y febrero son los meses de invierno.',
@@ -98,7 +98,7 @@
 
     /* Socratic hint of each question: a step to try, never the answer. */
     hint: {
-      century: 'Una década son 10 años. ¿Cuántas décadas caben en un siglo? Cuenta de diez en diez.',
+      century: 'Una década son 10 años: ¿cuántas décadas caben en un siglo? Cuenta de diez en diez.',
       decade: 'Un lustro son 5 años. ¿Cuántos lustros caben en una década?',
       lustro: 'Una década tiene dos lustros iguales. ¿Cuántos años tiene cada uno?',
       year: 'Un año se divide en cuatro trimestres. Cuenta los meses de cada trimestre y suma.',
@@ -111,7 +111,7 @@
       day: 'Un reloj de pared da dos vueltas de 12 horas en un día. ¿Cuántas horas suman?',
       hour: 'La aguja de los minutos da una vuelta en una hora. Cuenta sus marcas de cinco en cinco.',
       halfHour: 'Una hora son 60 minutos. Media hora es la mitad de esa hora.',
-      quarterHour: 'Una hora son 60 minutos. Un cuarto de hora es la cuarta parte. Reparte los 60 en cuatro partes iguales.',
+      quarterHour: 'Una hora son 60 minutos. Reparte esos 60 en cuatro partes iguales: cada parte es un cuarto de hora.',
       minute: 'Una vuelta completa de la aguja de segundos es un minuto. Cuenta las marcas de una vuelta.'
     },
 

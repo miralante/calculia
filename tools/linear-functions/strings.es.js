@@ -22,7 +22,7 @@
       },
       regla: {
         title: 'La regla es una máquina',
-        text: 'Entra un número. La regla lo cambia. Sale otro número. Con cada número que entra se hace una tabla.'
+        text: 'Entra un número. La regla lo cambia y sale otro número. Con cada número que entra se hace una tabla.'
       },
       pendiente: {
         title: 'Cuánto sube',

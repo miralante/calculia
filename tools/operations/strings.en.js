@@ -33,7 +33,7 @@
     expo: {
       placevalue: {
         title: 'Quick sums',
-        intro: '10 ones make 1 ten. 10 tens make 1 hundred. 10 hundreds make 1 thousand. And so on.',
+        intro: '10 ones make 1 ten. 10 tens make 1 hundred. 10 hundreds make 1 thousand, and so on.',
         bullets: [
           '10 × 1 = 1 ten (10)',
           '10 × 10 = 1 hundred (100)',

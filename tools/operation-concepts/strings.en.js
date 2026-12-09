@@ -128,7 +128,7 @@
         name: 'Divide', symbolName: 'Divide', detail: 'Share into equal parts, or count how many groups fit.',
         names: { dividend: 'dividend', divisor: 'divisor', quotient: 'quotient', rest: 'remainder', leftOver: 'left over' },
         intro: {
-          1: { title: 'Each part of a division has a name', text: '7 is the dividend: what is shared. 3 is the divisor. 2 is the quotient: the result. 1 is the remainder: what is left over.' },
+          1: { title: 'Each part of a division has a name', text: '7 is the dividend: what is shared. 3 is the divisor, and 2 is the quotient: the result. 1 is the remainder: what is left over.' },
           2: { title: 'Dividing is sharing into equal parts', text: 'Share 6 balls between 2 friends: each friend gets 3.' },
           3: { title: 'Dividing also means grouping and counting how many groups come out', text: '6 balls in packs of 2: 3 packs.' },
           4: { title: 'Some can be left over', text: '7 balls in packs of 3: 2 full packs and 1 is left over. This is division with a remainder.' },

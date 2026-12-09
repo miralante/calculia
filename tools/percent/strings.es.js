@@ -51,9 +51,9 @@
     },
     activity: {
       porcentaje: { name: '¿Qué porcentaje es?', detail: 'De cada cien.', instruction: 'Un porcentaje dice cuántos son de cada cien. La cuadrícula tiene 100 cuadraditos: cuenta los pintados y ya tienes el porcentaje. Si hay 30 pintados, es el 30 por ciento.' },
-      dinero: { name: 'Rebajas', detail: 'Cuánto es y cuánto queda.', instruction: 'Un 50 por ciento es la mitad. Un 25 por ciento es la cuarta parte. Un 10 por ciento es una moneda de cada diez. Con las monedas delante se puede contar.' },
-      proporcion: { name: 'Por cada tanto', detail: 'Recetas que crecen.', instruction: 'En una receta, si pones el doble de una cosa tienes que poner el doble de la otra. Si no, ya no sabe igual. Mira las raciones dibujadas. Hay cosas que van al revés: si sois más para el mismo trabajo, se tarda menos.' },
-      limite: { name: 'Lo que me llega', detail: 'Cuántas puedo comprar.', instruction: 'Tienes un dinero y cada cosa tiene su precio. Ve quitando el precio de una cada vez. Cuando lo que queda ya no llega para otra, ese es el número. Y lo que queda te sobra.' },
+      dinero: { name: 'Rebajas', detail: 'Cuánto es y cuánto queda.', instruction: 'Un 50 por ciento es la mitad, y un 25 por ciento, la cuarta parte. Un 10 por ciento es una moneda de cada diez. Con las monedas delante se puede contar.' },
+      proporcion: { name: 'Por cada tanto', detail: 'Recetas que crecen.', instruction: 'En una receta, si pones el doble de una cosa, pon el doble de la otra; si no, ya no sabe igual. Mira las raciones dibujadas. Hay cosas que van al revés: si sois más para el mismo trabajo, se tarda menos.' },
+      limite: { name: 'Lo que me llega', detail: 'Cuántas puedo comprar.', instruction: 'Tienes un dinero y cada cosa tiene su precio. Ve quitando el precio de una cada vez. Cuando lo que queda ya no llega para otra, ese es el número: lo que queda te sobra.' },
       escala: { name: 'Planos', detail: 'Un cuadrado vale metros.', instruction: 'En un plano todo está más pequeño de verdad. Cada cuadrado del plano vale unos metros de verdad: si cada uno vale 2 metros y hay 3 cuadrados, son 6 metros.' }
     },
     level: {
@@ -77,7 +77,7 @@
       workAria: '{people} filas, una por persona, de {hours} horas cada una.',
       howManyFit: 'Tienes {budget} euros. Cada una de esas {thing} cuesta {price} euros. ¿Cuántas puedes comprar?',
       fitHint: 'Ve quitando el precio de una cada vez, hasta que ya no llegue.',
-      whatIsLeft: 'Tienes {budget} euros. Cada una de esas {thing} cuesta {price} euros. Compras todas las que puedas. ¿Cuánto dinero te sobra?',
+      whatIsLeft: 'Tienes {budget} euros y cada {thing} cuesta {price} euros. Compras todas las que puedas. ¿Cuánto dinero te sobra?',
       leftHint: 'Lo que sobra nunca llega para otra más.',
       budgetAria: '{budget} monedas de euro, y debajo el precio de una: {price} monedas.',
       scalePrompt: 'En el plano ocupa {n} cuadrados. ¿Cuánto mide de verdad?',

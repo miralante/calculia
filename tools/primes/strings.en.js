@@ -33,7 +33,7 @@
       },
       compositeMult: {
         title: 'It can be written as a multiplication',
-        text: '4 = 2 × 2. 6 = 2 × 3. 8 = 2 × 4. 9 = 3 × 3. They are all composite.'
+        text: '4 = 2 × 2, 6 = 2 × 3, 8 = 2 × 4 and 9 = 3 × 3. They are all composite.'
       },
       factorTree: {
         title: 'It breaks into primes',
