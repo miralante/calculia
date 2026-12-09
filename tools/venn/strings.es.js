@@ -94,7 +94,26 @@
       ball: 'La pelota',
       chair: 'La silla',
       plane: 'El avión',
-      kite: 'La cometa'
+      kite: 'La cometa',
+      fish: 'El pez',
+      boat: 'El barco',
+      bicycle: 'La bicicleta',
+      tree: 'El árbol',
+      rose: 'La rosa',
+      mushroom: 'La seta',
+      cloud: 'La nube',
+      teddy: 'El osito',
+      drum: 'El tambor',
+      cake: 'La tarta',
+      pizza: 'La pizza',
+      carrot: 'La zanahoria',
+      icecream: 'El helado',
+      shoe: 'El zapato',
+      umbrella: 'El paraguas',
+      hat: 'El sombrero',
+      clock: 'El reloj',
+      lamp: 'La lámpara',
+      book: 'El libro'
     },
 
     /* Las preguntas de la explicación: tocar las cosas de una zona. */

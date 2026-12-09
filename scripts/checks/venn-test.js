@@ -89,16 +89,25 @@ check('the landing card has no «Demo» badge', () => {
   assert.doesNotMatch(card[0], /demo-badge/);
 });
 
-check('the objects have unique ids, an emoji and a flag for every rule they follow', () => {
+check('the objects have unique ids, an SVG picture, a theme and a flag for every rule they follow', () => {
   const ids = DATA.objects.map(o => o.id);
   assert.equal(new Set(ids).size, ids.length, 'object ids are unique');
   for (const obj of DATA.objects) {
-    assert.ok(obj.emoji, `${obj.id} has an emoji`);
+    assert.ok(/^<svg viewBox="0 0 100 100"/.test(obj.pic), `${obj.id} has an SVG picture`);
+    assert.ok(typeof obj.theme === 'string' && obj.theme.length > 0, `${obj.id} has a theme`);
     for (const key of Object.keys(obj)) {
-      if (key === 'id' || key === 'emoji') continue;
+      if (['id', 'pic', 'theme'].includes(key)) continue;
       assert.equal(obj[key], true, `${obj.id}.${key} is true when present`);
     }
   }
+});
+
+check('the objects come from at least five themes, with at least three objects each', () => {
+  const count = {};
+  for (const obj of DATA.objects) count[obj.theme] = (count[obj.theme] || 0) + 1;
+  const themes = Object.keys(count);
+  assert.ok(themes.length >= 5, `${themes.length} themes`);
+  for (const theme of themes) assert.ok(count[theme] >= 3, `theme ${theme} has ${count[theme]} objects`);
 });
 
 check('every pair draws from known rules and has enough objects in each region', () => {

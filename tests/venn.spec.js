@@ -120,6 +120,7 @@ test.describe('venn: the explanation, the taps and the game', () => {
     await expect(page.locator('#vnDiagram .vn-num')).toHaveCount(0);
     for (let placed = 0; placed < 8; placed++) {
       await expect(page.locator('#vnNumber .vn-name')).toHaveText(/^(La|El) /);
+      await expect(page.locator('#vnNumber .vn-emoji svg')).toHaveCount(1);
       await placeCurrent(page);
       /* A right answer draws the picture in the diagram, in its spot. */
       await expect(page.locator('#vnDiagram .vn-num')).toHaveCount(placed + 1);

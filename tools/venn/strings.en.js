@@ -94,7 +94,26 @@
       ball: 'The ball',
       chair: 'The chair',
       plane: 'The plane',
-      kite: 'The kite'
+      kite: 'The kite',
+      fish: 'The fish',
+      boat: 'The boat',
+      bicycle: 'The bicycle',
+      tree: 'The tree',
+      rose: 'The rose',
+      mushroom: 'The mushroom',
+      cloud: 'The cloud',
+      teddy: 'The teddy bear',
+      drum: 'The drum',
+      cake: 'The cake',
+      pizza: 'The pizza',
+      carrot: 'The carrot',
+      icecream: 'The ice cream',
+      shoe: 'The shoe',
+      umbrella: 'The umbrella',
+      hat: 'The hat',
+      clock: 'The clock',
+      lamp: 'The lamp',
+      book: 'The book'
     },
 
     /* The taps of the explanation: the things of one region. */

@@ -114,9 +114,9 @@
         var style = spotStyle(SLOTS[region][i]);
         if (tap) {
           html += '<button type="button" class="vn-cell" data-id="' + id + '" style="' + style +
-            '" aria-label="' + t('obj.' + id) + '">' + obj.emoji + '</button>';
+            '" aria-label="' + t('obj.' + id) + '">' + obj.pic + '</button>';
         } else {
-          html += '<span class="vn-num" style="' + style + '" aria-hidden="true">' + obj.emoji + '</span>';
+          html += '<span class="vn-num" style="' + style + '" aria-hidden="true">' + obj.pic + '</span>';
         }
       });
     });
@@ -229,11 +229,20 @@
   /* The game's state. Set on the first start. */
   var game = null;
 
-  /* perRegion objects from each region of the pair, in a random order. */
+  /* perRegion objects from each region of the pair, in a random order. Each object
+     of a round comes from a theme the round has not used yet, when the region has one,
+     so a round mixes fruit, animals, vehicles and so on. */
   function pickRound(pair) {
     var chosen = [];
+    var used = {};
     REGIONS.forEach(function (region) {
-      chosen = chosen.concat(shuffled(objectsIn(pair, region)).slice(0, DATA.perRegion));
+      var list = shuffled(objectsIn(pair, region));
+      var fresh = list.filter(function (obj) { return !used[obj.theme]; });
+      var repeated = list.filter(function (obj) { return used[obj.theme]; });
+      fresh.concat(repeated).slice(0, DATA.perRegion).forEach(function (obj) {
+        used[obj.theme] = true;
+        chosen.push(obj);
+      });
     });
     return shuffled(chosen);
   }
@@ -279,7 +288,7 @@
         var pic = document.createElement('span');
         pic.className = 'vn-num';
         pic.setAttribute('style', spotStyle(SLOTS[region][i]));
-        pic.textContent = obj.emoji;
+        pic.innerHTML = obj.pic;
         box.appendChild(pic);
       });
     });
@@ -294,7 +303,7 @@
     var pic = document.createElement('span');
     pic.className = 'vn-emoji';
     pic.setAttribute('aria-hidden', 'true');
-    pic.textContent = obj.emoji;
+    pic.innerHTML = obj.pic;
     var name = document.createElement('span');
     name.className = 'vn-name';
     name.textContent = t('obj.' + obj.id);
