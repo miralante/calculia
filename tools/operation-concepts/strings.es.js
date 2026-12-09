@@ -69,7 +69,6 @@
       checkFillSubQ: '¿Cuántas monedas faltan para llegar a {n}?',
       checkSwapQ: '¿Cambia el total si cambias el orden?',
       namesDone: '¡Muy bien! Cada parte de la división ya tiene su nombre.',
-      factNamesDone: '¡Muy bien! Cada parte del factorial ya tiene su nombre.',
       dealResult: '{T} ÷ {g} = {e}',
       friend: 'Amigo {n}',
       pack: 'Paquete {n}',
@@ -146,20 +145,11 @@
         }
       },
       fac: {
-        name: 'Factorial', detail: 'Qué significa el signo «!» y para qué sirve.',
+        name: 'Factorial', detail: 'Qué significa el signo «!» y cómo se calcula.',
         intro: {
           1: { title: '¿Qué es un factorial?', text: '3! se lee «3 factorial». Se multiplica hacia atrás, desde el número hasta el 1.' },
           2: { title: 'Cada paso multiplica por un número menos', text: 'Primero 4 × 3, luego 12 × 2 y después 24 × 1.' },
-          3: { title: 'Crece muy deprisa', text: 'Cada factorial multiplica al anterior por un número más grande.' },
-          4: { title: 'Las tres partes', text: '' },
-          5: { title: 'El juego', text: 'Pon cada nombre en su sitio.' }
-        },
-        names: { number: 'Número', sign: 'Signo', result: 'Resultado' },
-        namesAria: { number: 'Sitio del número', sign: 'Sitio del signo', result: 'Sitio del resultado' },
-        real: {
-          1: '3 amigos se ponen en fila para una foto. Hay 6 formas distintas de ponerse.',
-          2: 'Tienes 4 libros para un estante. Los puedes colocar de 24 formas distintas.',
-          3: '5 amigos se sientan en un banco. Hay 120 formas distintas de sentarse.'
+          3: { title: 'Recuérdalo', text: 'Empiezas por el número y bajas de uno en uno hasta el 1. Luego multiplicas todos esos números.' }
         }
       },
       pow: {
@@ -278,21 +268,15 @@
       }
     },
 
-    /* La práctica de Factorial (sin test), como la de Potencias: se escribe un número y se ve su cuenta. */
+    /* La práctica de Factorial (sin test): se escribe un número y su cuenta aparece paso a paso. */
     factorial: {
       practiceTitle: 'Empezar a practicar',
       practiceN: 'Escribe un número entre el 2 y el 5. Mira cómo se calcula su factorial.',
-      practiceValue: 'Este es el factorial de un número. Escribe ese número.',
-      practiceSlots: 'Escribe un número entre el 2 y el 5. Mira de cuántas formas se pueden poner en fila sus amigos.',
       numberAria: 'Número',
-      right: '¡Eso es!',
-      wrong: 'Ese número da {r}, no {v}. Prueba otra vez.',
       empty: 'Escribe un número',
       range: 'Pon un número entre el 2 y el 5.',
       calc: 'Calcular',
-      again: 'Otra vez',
-      prev: 'Anterior',
-      next: 'Siguiente'
+      again: 'Otra vez'
     },
 
     /* La práctica de Potencias (sin test): pocas palabras, las figuras cuentan. */

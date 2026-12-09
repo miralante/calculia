@@ -68,7 +68,6 @@
       checkFillSubQ: 'How many coins are missing to reach {n}?',
       checkSwapQ: 'Does the total change if you swap the order?',
       namesDone: 'Well done! Every part of the division has its name.',
-      factNamesDone: 'Well done! Every part of the factorial has its name.',
       dealResult: '{T} ÷ {g} = {e}',
       friend: 'Friend {n}',
       pack: 'Package {n}',
@@ -144,20 +143,11 @@
         }
       },
       fac: {
-        name: 'Factorial', detail: 'What the sign "!" means, and what it is for.',
+        name: 'Factorial', detail: 'What the sign "!" means, and how it is worked out.',
         intro: {
           1: { title: 'What is a factorial?', text: '3! is read «3 factorial». You multiply backwards, from the number down to 1.' },
           2: { title: 'Each step multiplies by one less', text: 'First 4 × 3, then 12 × 2 and after that 24 × 1.' },
-          3: { title: 'It grows very fast', text: 'Each factorial multiplies the previous one by a bigger number.' },
-          4: { title: 'The three parts', text: '' },
-          5: { title: 'The game', text: 'Put each name in its place.' }
-        },
-        names: { number: 'Number', sign: 'Sign', result: 'Result' },
-        namesAria: { number: 'Place of the number', sign: 'Place of the sign', result: 'Place of the result' },
-        real: {
-          1: '3 friends line up for a photo. There are 6 different ways to stand.',
-          2: 'You have 4 books for a shelf. You can place them in 24 different ways.',
-          3: '5 friends sit on a bench. There are 120 different ways to sit.'
+          3: { title: 'Remember it', text: 'Start with the number and go down one at a time to 1. Then multiply all those numbers.' }
         }
       },
       pow: {
@@ -273,21 +263,15 @@
       }
     },
 
-    /* The Factorial practice (no test), as the Powers one: a number is typed and its working shows. */
+    /* The Factorial practice (no test): a number is typed and its working appears step by step. */
     factorial: {
       practiceTitle: 'Start practising',
       practiceN: 'Type a number from 2 to 5. See how its factorial is worked out.',
-      practiceValue: 'This is the factorial of a number. Type that number.',
-      practiceSlots: 'Type a number from 2 to 5. See in how many ways its friends can line up.',
       numberAria: 'Number',
-      right: 'That is it!',
-      wrong: 'That number gives {r}, not {v}. Try again.',
       empty: 'Type a number',
       range: 'Type a number from 2 to 5.',
       calc: 'Work it out',
-      again: 'Again',
-      prev: 'Previous',
-      next: 'Next'
+      again: 'Again'
     },
 
     /* The Powers practice (no test): few words, the pictures count. */

@@ -340,20 +340,8 @@
   function namesFrameHtml(total, size) {
     return '<div class="ops-names" data-total="' + total + '" data-size="' + size + '">' + namesFrameInner(total, size) + '</div>';
   }
-  /* The names game of the factorial's last slide: the number, the sign and the result
-     of n! = n!, each with its place. The reset rebuilds the same box, so it is told
-     apart from the division's by `data-game`. */
-  function facNamesInner(n) {
-    var line = facAnatomyHtml(n, true);
-    return namesGameInner(line, ['number', 'sign', 'result'],
-      function (key) { return t('ops.fac.names.' + key); }, t('ui.factNamesDone'));
-  }
-  function facNamesFrameHtml(n) {
-    return '<div class="ops-names" data-game="fac" data-total="' + n + '">' + facNamesInner(n) + '</div>';
-  }
   /* The inner markup of a names game box, rebuilt by its reset button. */
   function namesInnerOf(box) {
-    if (box.getAttribute('data-game') === 'fac') return facNamesInner(parseInt(box.getAttribute('data-total'), 10));
     return namesFrameInner(parseInt(box.getAttribute('data-total'), 10), parseInt(box.getAttribute('data-size'), 10));
   }
   /* The apples of the addition games: red for the first group, green for the second. */
@@ -492,7 +480,6 @@
     if (f.kind === 'repeat') return repeatFrameHtml(f.size, f.times, f.icon);
     if (f.kind === 'names') return namesFrameHtml(f.total, f.size);
     if (f.kind === 'powerNames') return powerNamesFrameHtml(f.base, f.exp);
-    if (f.kind === 'facNames') return facNamesFrameHtml(f.n);
     if (f.kind === 'join') return joinFrameHtml(f.a, f.b);
     if (f.kind === 'take') return takeFrameHtml(f.n, f.take, f.coin);
     if (f.kind === 'fill') return fillFrameHtml(f.need, f.have, f.mode);
@@ -612,26 +599,6 @@
     }
     return html + '</div>';
   }
-  /* The parts of the notation: 4 ! = 24. With `empty` the names are not written: each
-     one is a place to fill, and the game of the last slide is that anatomy with the
-     names gone. */
-  function facAnatomyHtml(n, empty) {
-    var place = function (key, cls) {
-      return empty
-        ? '<button type="button" class="ops-name-slot fac-place" data-slot="' + key + '" aria-label="' +
-          t('ops.fac.namesAria.' + key) + '"></button>'
-        : '<span class="fac-tag ' + cls + '">' + t('ops.fac.names.' + key) + '</span>';
-    };
-    return '<div class="fac-anatomy">' +
-      '<span class="fac-anat-num">' + n + '</span>' +
-      '<span class="fac-anat-bang">!</span>' +
-      '<span class="fac-anat-eq">=</span>' +
-      '<span class="fac-anat-res">' + factorialOf(n) + '</span>' +
-      place('number', 'fac-anat-name-number') +
-      place('sign', 'fac-anat-name-sign') +
-      place('result', 'fac-anat-name-result') +
-      '</div>';
-  }
   /* The class lets the styles put the title and the text of this slide above its drawing. `mode` 'repeat' writes
      2 × 2 × 2 = 2³ = 8 (the multiplication, then the power); 'exponent' writes 3² = 3 × 3 = 9 (the power first,
      with its exponent boxed, then the multiplication). */
@@ -667,27 +634,6 @@
       powerTagHtml('base', empty, 'power-below') +
     '</div>';
   }
-  /* The first few factorials, one card each: the value grows fast. */
-  function growthHtml(max) {
-    var html = '<div class="fac-growth">';
-    for (var n = 1; n <= max; n += 1) {
-      html += '<div class="fac-card"><span class="fac-name">' + n + '!</span><span class="fac-value">' + factorialOf(n) + '</span></div>';
-    }
-    return html + '</div>';
-  }
-  /* n places in a row, one box each, and in each box how many choices that place has
-     (n, n−1 … 1). The product of the row goes under them. */
-  function slotsHtml(n, counts, result) {
-    var html = '<div class="fac-slots">';
-    for (var i = 0; i < n; i += 1) {
-      html += '<div class="fac-slot"><span class="fac-box">' +
-        (counts ? '<span class="fac-slot-count">' + (n - i) + '</span>' : '') + '</span></div>';
-    }
-    html += '</div>';
-    if (result) html += '<p class="fac-expr">' + factorsDown(n, 1).join(' × ') + ' = ' + factorialOf(n) + '</p>';
-    return html;
-  }
-
   /* A drawing from its visual spec: intro slides and real-life examples. */
   function drawingHtml(spec) {
     /* A slide with no picture on the left (the game on the right carries it). */
@@ -695,11 +641,8 @@
     if (spec.kind === 'chain') return chainHtml(spec.n);
     if (spec.kind === 'facNotation') return facNotationHtml(spec.n);
     if (spec.kind === 'facSteps') return facStepsHtml(spec.n);
-    if (spec.kind === 'facAnatomy') return facAnatomyHtml(spec.n, false);
     if (spec.kind === 'power') return powerHtml(spec.base, spec.exp, spec.mode);
     if (spec.kind === 'anatomy') return anatomyHtml(spec.base, spec.exp, false);
-    if (spec.kind === 'growth') return growthHtml(spec.max);
-    if (spec.kind === 'slots') return slotsHtml(spec.n, spec.counts, spec.result);
     /* A money drawing (`coin`) is drawn with the currency sign of the locale, not an emoji. */
     var icon = spec.coin ? '<span class="ops-coin" aria-hidden="true">' + t('ui.coin') + '</span>' : (spec.slice ? SLICE : spec.icon);
     if (spec.kind === 'join') return joinHtml(spec.a, spec.b, icon, true, spec.iconB, spec.alt);
@@ -1007,92 +950,110 @@
     ctx.show('#screenPower');
   }
 
-  /* ---- Factorials: the practice that replaces the test, as the powers' one. Three slides, one at a time, with the same arrows:
-     1. a number is typed; its factorial is worked out as the chain 4 × 3 × 2 × 1 = 24;
-     2. the factorial is given; the number it comes from is typed, and the chain shows when it is right;
-     3. a number is typed; the slots show the ways its friends can line up (5, 4, 3, 2, 1 choices) and the result.
-     Numbers from 2 to 5. The first and third slides show the working; the second checks the answer. One star per round. ---- */
+  /* ---- Factorials: the practice that replaces the test, as the powers' one. A number is typed and its working is
+     built in front of the learner: the factors and the signs appear one at a time, each on a short timer, and the
+     result comes last. Numbers from 2 to 5. Three plays make a round, and the round gives one star. ---- */
   var FAC_HTML = [
     '<section id="screenFactorial" data-suite-bar class="hidden stack">',
     '  <div class="row center-row">',
     '    <p class="instruction" id="facPracticeTitle"></p>',
     '  </div>',
-    '  <article class="card centered stack power-card" data-fac-slide="0">',
+    '  <article class="card centered stack power-card">',
     '    <h3 class="ref-title" id="facNTitle"></h3>',
     '    <div class="power-try">',
     '      <input type="number" class="power-try-exp-input" id="facNInput" min="2" max="5" inputmode="numeric" autocomplete="off">',
     '      <button type="button" class="btn" id="facNCalc"></button>',
     '    </div>',
     '    <div class="response-block"><p class="feedback" id="facNFeedback" aria-live="polite"></p></div>',
-    '    <div class="power-result" id="facNResult" aria-live="polite"></div>',
+    '    <div class="fac-run" id="facRun" aria-live="polite"></div>',
     '  </article>',
-    '  <article class="card centered stack power-card" data-fac-slide="1">',
-    '    <h3 class="ref-title" id="facValueTitle"></h3>',
-    '    <div class="power-try">',
-    '      <span class="power-try-num" id="facValueGiven" aria-live="polite"></span>',
-    '      <input type="number" class="power-try-exp-input" id="facValueInput" min="2" max="5" inputmode="numeric" autocomplete="off">',
-    '      <button type="button" class="btn" id="facValueCalc"></button>',
-    '    </div>',
-    '    <div class="response-block"><p class="feedback" id="facValueFeedback" aria-live="polite"></p></div>',
-    '    <div class="power-result" id="facValueResult" aria-live="polite"></div>',
-    '  </article>',
-    '  <article class="card centered stack power-card" data-fac-slide="2">',
-    '    <h3 class="ref-title" id="facSlotsTitle"></h3>',
-    '    <div class="power-try">',
-    '      <input type="number" class="power-try-exp-input" id="facSlotsInput" min="2" max="5" inputmode="numeric" autocomplete="off">',
-    '      <button type="button" class="btn" id="facSlotsCalc"></button>',
-    '    </div>',
-    '    <div class="response-block"><p class="feedback" id="facSlotsFeedback" aria-live="polite"></p></div>',
-    '    <div class="power-result" id="facSlotsResult" aria-live="polite"></div>',
-    '  </article>',
-    '  <div class="row sheet-actions">',
-    '    <button type="button" class="btn btn-secondary" id="facPrev">←</button>',
-    '    <button type="button" class="btn btn-secondary" id="facNext">→</button>',
-    '  </div>',
     '  <button type="button" class="btn btn-secondary" id="facAgain"></button>',
     '</section>'
   ].join('\n');
 
-  var FAC_SLIDES = 3;
-  var facCtx = null, facWired = false, facSlide = 0;
-  var facValueN = 0;                 /* the number whose factorial the second slide gives */
-  var facAnswered = {}, facAwarded = false;
+  var FAC_PLAYS = 3;            /* plays of a round: the third one ends the round, with one star */
+  var FAC_STEP_MS = 600;        /* the pause between two pieces of the working */
+  var facCtx = null, facWired = false;
+  var facPlays = 0, facAwarded = false;
+  var facTimer = null;
 
   /* A whole number from 2 to 5 typed in the box, or an error text. */
-  function facTyped(id) {
-    var raw = byId(id).value.trim();
+  function facTyped() {
+    var raw = byId('facNInput').value.trim();
     if (raw === '') return { error: t('factorial.empty') };
     var n = Number(raw);
     if (!Number.isInteger(n) || n < 2 || n > 5) return { error: t('factorial.range') };
     return { value: n };
   }
 
-  /* A new round: a new number for the second slide, and the boxes are empty again. */
-  function newFactorial() {
-    facValueN = rint(2, 5);
-    byId('facValueGiven').textContent = String(factorialOf(facValueN));
-    ['facNInput', 'facValueInput', 'facSlotsInput'].forEach(function (id) { byId(id).value = ''; });
-    ['facNFeedback', 'facValueFeedback', 'facSlotsFeedback'].forEach(function (id) { byId(id).textContent = ''; });
-    ['facNResult', 'facValueResult', 'facSlotsResult'].forEach(function (id) { byId(id).innerHTML = ''; });
-    resetFacAnswers();
+  /* The pieces of the working, in order: the factors n, n−1 … 1 with a × between them, then = and the result.
+     Every piece is a span; the timer shows them one at a time (its class is-on). */
+  function facRunHtml(n) {
+    var pieces = [];
+    factorsDown(n, 1).forEach(function (k, i) {
+      if (i) pieces.push(sign('×'));
+      pieces.push('<span class="fac-term">' + k + '</span>');
+    });
+    pieces.push(sign('='));
+    pieces.push('<span class="fac-term fac-term-res">' + factorialOf(n) + '</span>');
+    return '<div class="fac-run-line">' + pieces.map(function (piece) {
+      return '<span class="fac-run-item">' + piece + '</span>';
+    }).join('') + '</div>';
   }
 
-  /* The bar counts the answered slides. The round is done when the three are answered: one star, then the achievement screen. */
-  function resetFacAnswers() {
-    facAnswered = {};
-    facAwarded = false;
-    byId('progressFill').style.width = '0%';
-    byId('progressBar').setAttribute('aria-valuenow', '0');
-    byId('progressBar').setAttribute('aria-label', fill(t('ui.count'), { i: 0, n: FAC_SLIDES }));
+  function facStopTimer() {
+    if (facTimer) clearTimeout(facTimer);
+    facTimer = null;
   }
-  function answerFac(key) {
-    facAnswered[key] = true;
-    var n = Object.keys(facAnswered).length;
-    byId('progressFill').style.width = (n / FAC_SLIDES * 100) + '%';
+
+  /* The bar counts the finished plays. The third one ends the round: one star, then the achievement screen. */
+  function paintFacProgress(n) {
+    byId('progressFill').style.width = (n / FAC_PLAYS * 100) + '%';
     byId('progressBar').setAttribute('aria-valuenow', String(n));
-    byId('progressBar').setAttribute('aria-label', fill(t('ui.count'), { i: n, n: FAC_SLIDES }));
-    if (n === FAC_SLIDES) finishFactorial();
+    byId('progressBar').setAttribute('aria-label', fill(t('ui.count'), { i: n, n: FAC_PLAYS }));
   }
+  function facPlayDone() {
+    if (facAwarded) return;
+    facPlays += 1;
+    paintFacProgress(facPlays);
+    if (facPlays === FAC_PLAYS) finishFactorial();
+  }
+
+  /* The working of the number, one piece per tick: the timer shows the next piece each time, and the result
+     is the last one. Reduced motion shows the pieces without the pause. */
+  function facPlay(n) {
+    facStopTimer();
+    var run = byId('facRun');
+    run.innerHTML = facRunHtml(n);
+    var items = run.querySelectorAll('.fac-run-item');
+    var delay = App.utils.reducedMotion() ? 0 : FAC_STEP_MS;
+    var shown = 0;
+    function tick() {
+      facTimer = null;
+      /* The learner left the practice (its screen is not on any more): the working stops and no play counts. */
+      if (run.offsetParent === null) return;
+      items[shown].classList.add('is-on');
+      shown += 1;
+      if (shown < items.length) {
+        facTimer = setTimeout(tick, delay);
+      } else {
+        facPlayDone();
+      }
+    }
+    tick();
+  }
+
+  /* A new round: the typed number, the working and the bar start again. */
+  function newFactorial() {
+    facStopTimer();
+    facPlays = 0;
+    facAwarded = false;
+    byId('facNInput').value = '';
+    byId('facNFeedback').textContent = '';
+    byId('facRun').innerHTML = '';
+    paintFacProgress(0);
+  }
+
   function finishFactorial() {
     if (facAwarded || !facCtx) return;
     facAwarded = true;
@@ -1104,65 +1065,20 @@
     }
     facCtx.save();
     facCtx.paintStars();
-    App.feedback.celebrate(t('core.roundComplete'), nextFactorialRound, App.feedback.starsGoal(progress.stars));
-  }
-  function nextFactorialRound() {
-    newFactorial();
-    showFacSlide(0);
+    App.feedback.celebrate(t('core.roundComplete'), newFactorial, App.feedback.starsGoal(progress.stars));
   }
 
-  /* First slide: the typed number is worked out as the chain, with its factorial at the end. */
-  function checkFacN() {
-    var typed = facTyped('facNInput');
+  /* The button or Enter: the typed number starts its working. A wrong number says why and stops the working. */
+  function playFac() {
+    var typed = facTyped();
     if (typed.error) {
+      facStopTimer();
       byId('facNFeedback').textContent = typed.error;
-      byId('facNResult').innerHTML = '';
+      byId('facRun').innerHTML = '';
       return;
     }
     byId('facNFeedback').textContent = '';
-    byId('facNResult').innerHTML = chainHtml(typed.value);
-    answerFac('n');
-  }
-
-  /* Second slide: the typed number must be the one the factorial comes from. A wrong number says what it gives. */
-  function checkFacValue() {
-    var typed = facTyped('facValueInput');
-    if (typed.error) {
-      byId('facValueFeedback').textContent = typed.error;
-      byId('facValueResult').innerHTML = '';
-      return;
-    }
-    var given = factorialOf(facValueN), gives = factorialOf(typed.value);
-    if (gives !== given) {
-      byId('facValueFeedback').textContent = fill(t('factorial.wrong'), { r: gives, v: given });
-      byId('facValueResult').innerHTML = '';
-      return;
-    }
-    byId('facValueFeedback').textContent = t('factorial.right');
-    byId('facValueResult').innerHTML = chainHtml(typed.value);
-    answerFac('value');
-  }
-
-  /* Third slide: the typed number's ways to line up its friends, slot by slot, and the result. */
-  function checkFacSlots() {
-    var typed = facTyped('facSlotsInput');
-    if (typed.error) {
-      byId('facSlotsFeedback').textContent = typed.error;
-      byId('facSlotsResult').innerHTML = '';
-      return;
-    }
-    byId('facSlotsFeedback').textContent = '';
-    byId('facSlotsResult').innerHTML = slotsHtml(typed.value, true, true);
-    answerFac('slots');
-  }
-
-  function showFacSlide(i) {
-    facSlide = Math.max(0, Math.min(FAC_SLIDES - 1, i));
-    document.querySelectorAll('[data-fac-slide]').forEach(function (el) {
-      el.classList.toggle('hidden', Number(el.getAttribute('data-fac-slide')) !== facSlide);
-    });
-    byId('facPrev').disabled = facSlide === 0;
-    byId('facNext').disabled = facSlide === FAC_SLIDES - 1;
+    facPlay(typed.value);
   }
 
   /* The factorial practice of the menu entry (ownTest): it replaces the test, as the powers' practice does. */
@@ -1170,28 +1086,17 @@
     facCtx = ctx;
     if (!facWired) {
       facWired = true;
-      byId('facNCalc').addEventListener('click', checkFacN);
-      byId('facValueCalc').addEventListener('click', checkFacValue);
-      byId('facSlotsCalc').addEventListener('click', checkFacSlots);
-      [['facNInput', checkFacN], ['facValueInput', checkFacValue], ['facSlotsInput', checkFacSlots]].forEach(function (pair) {
-        byId(pair[0]).addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); pair[1](); } });
-      });
-      byId('facPrev').addEventListener('click', function () { showFacSlide(facSlide - 1); });
-      byId('facNext').addEventListener('click', function () { showFacSlide(facSlide + 1); });
-      byId('facAgain').addEventListener('click', nextFactorialRound);
+      byId('facNCalc').addEventListener('click', playFac);
+      byId('facNInput').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); playFac(); } });
+      byId('facAgain').addEventListener('click', newFactorial);
     }
     /* The texts are set on every start, so a language change shows in the practice too. */
     byId('facPracticeTitle').textContent = t('factorial.practiceTitle');
     byId('facNTitle').textContent = t('factorial.practiceN');
-    byId('facValueTitle').textContent = t('factorial.practiceValue');
-    byId('facSlotsTitle').textContent = t('factorial.practiceSlots');
-    ['facNInput', 'facValueInput', 'facSlotsInput'].forEach(function (id) { byId(id).setAttribute('aria-label', t('factorial.numberAria')); });
-    ['facNCalc', 'facValueCalc', 'facSlotsCalc'].forEach(function (id) { byId(id).textContent = t('factorial.calc'); });
-    byId('facPrev').setAttribute('aria-label', t('factorial.prev'));
-    byId('facNext').setAttribute('aria-label', t('factorial.next'));
+    byId('facNInput').setAttribute('aria-label', t('factorial.numberAria'));
+    byId('facNCalc').textContent = t('factorial.calc');
     byId('facAgain').textContent = t('factorial.again');
     newFactorial();
-    showFacSlide(0);
     ctx.show('#screenFactorial');
   }
 

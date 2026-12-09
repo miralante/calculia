@@ -4,7 +4,7 @@
    las potencias (^). Cada una tiene su explicación (slides con dibujo),
    sus ejemplos de la vida real y su prueba. Factorial y potencias no
    tienen prueba: tienen su práctica propia (`ownTest`, con números
-   escritos). Las potencias no tienen ejemplos (`skipReal`). No hay
+   escritos). Las potencias y el factorial no tienen ejemplos (`skipReal`). No hay
    cálculo difícil: se trata de entender qué
    significa cada operación y cuándo se usa.
    `pick: false` quita la operación de las preguntas «¿qué operación
@@ -85,22 +85,15 @@ var DATA = {
         { frame: { kind: 'powerNames', base: 4, exp: 3 } }
       ],
       skipReal: true },
-    /* Five slides, one idea each, as the powers: what it is, how the count goes step by
-       step, how fast it grows, the parts of the notation and the game that puts the
-       names of those parts in their place. */
+    /* Two slides present the operation (what it is, and how the count goes step by step), and one
+       reinforces it with the whole chain. No real-life examples: the practice comes straight after. */
     { id: 'fac', symbol: '!', pick: false,
       intro: [
         { visual: { kind: 'facNotation', n: 3 } },
         { visual: { kind: 'facSteps', n: 4 } },
-        { visual: { kind: 'growth', max: 5 } },
-        { visual: { kind: 'facAnatomy', n: 4 } },
-        { frame: { kind: 'facNames', n: 4 } }
+        { visual: { kind: 'chain', n: 5 } }
       ],
-      real: [
-        { visual: { kind: 'slots', n: 3, counts: true, result: true } },
-        { visual: { kind: 'slots', n: 4, counts: true, result: true } },
-        { visual: { kind: 'slots', n: 5, counts: true, result: true } }
-      ] }
+      skipReal: true }
   ],
 
   /* Pregunta «¿qué operación usarías?». `op` es la respuesta. */
