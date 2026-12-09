@@ -270,10 +270,9 @@
 
     /* La práctica de Factorial (sin test): se escribe un número y su cuenta aparece paso a paso. */
     factorial: {
-      practiceTitle: 'Empezar a practicar',
-      practiceN: 'Escribe un número entre el 2 y el 5. Mira cómo se calcula su factorial.',
+      practiceN: 'Elige un número entre el 2 y el 5. Mira cómo se calcula su factorial.',
       numberAria: 'Número',
-      empty: 'Escribe un número',
+      empty: 'Elige un número',
       range: 'Pon un número entre el 2 y el 5.',
       calc: 'Calcular',
       again: 'Otra vez'

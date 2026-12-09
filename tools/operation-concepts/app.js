@@ -956,11 +956,17 @@
   var FAC_HTML = [
     '<section id="screenFactorial" class="hidden stack">',
     '  <article class="card centered stack fac-card">',
-    '    <p class="fac-kicker" id="facPracticeTitle"></p>',
     '    <h3 class="fac-prompt" id="facNTitle"></h3>',
     '    <div class="fac-entry">',
-    '      <input type="number" class="fac-input" id="facNInput" min="2" max="5" inputmode="numeric" autocomplete="off">',
+    '      <select class="fac-input fac-select" id="facNInput">',
+    '        <option value="">—</option>',
+    '        <option value="2">2</option>',
+    '        <option value="3">3</option>',
+    '        <option value="4">4</option>',
+    '        <option value="5">5</option>',
+    '      </select>',
     '      <button type="button" class="btn fac-calc" id="facNCalc"></button>',
+    '      <span class="fac-number" id="facNShown" hidden></span>',
     '    </div>',
     '    <p class="feedback fac-feedback" id="facNFeedback" aria-live="polite"></p>',
     '    <div class="fac-stage" id="facRun" aria-live="polite"></div>',
@@ -1034,12 +1040,16 @@
     tick();
   }
 
-  /* A new round: the typed number and the working start again. */
+  /* A new round: the dropdown and the button come back, the number shown as text goes, and the working is cleared. */
   function newFactorial() {
     facStopTimer();
     facPlays = 0;
     facAwarded = false;
     byId('facNInput').value = '';
+    byId('facNInput').hidden = false;
+    byId('facNCalc').hidden = false;
+    byId('facNShown').hidden = true;
+    byId('facNShown').textContent = '';
     byId('facNFeedback').textContent = '';
     byId('facRun').innerHTML = '';
   }
@@ -1060,6 +1070,8 @@
 
   /* The button or Enter: the typed number starts its working. A wrong number says why and stops the working. */
   function playFac() {
+    /* While the number is locked (its working is on, or done) only «Otra vez» starts another one. */
+    if (byId('facNCalc').hidden) return;
     var typed = facTyped();
     if (typed.error) {
       facStopTimer();
@@ -1068,6 +1080,11 @@
       return;
     }
     byId('facNFeedback').textContent = '';
+    /* The number is locked as text, and the button goes: only «Otra vez» starts another number. */
+    byId('facNShown').textContent = String(typed.value);
+    byId('facNShown').hidden = false;
+    byId('facNInput').hidden = true;
+    byId('facNCalc').hidden = true;
     facPlay(typed.value);
   }
 
@@ -1077,11 +1094,9 @@
     if (!facWired) {
       facWired = true;
       byId('facNCalc').addEventListener('click', playFac);
-      byId('facNInput').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); playFac(); } });
       byId('facAgain').addEventListener('click', newFactorial);
     }
     /* The texts are set on every start, so a language change shows in the practice too. */
-    byId('facPracticeTitle').textContent = t('factorial.practiceTitle');
     byId('facNTitle').textContent = t('factorial.practiceN');
     byId('facNInput').setAttribute('aria-label', t('factorial.numberAria'));
     byId('facNCalc').textContent = t('factorial.calc');

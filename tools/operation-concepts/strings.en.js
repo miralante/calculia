@@ -265,10 +265,9 @@
 
     /* The Factorial practice (no test): a number is typed and its working appears step by step. */
     factorial: {
-      practiceTitle: 'Start practising',
-      practiceN: 'Type a number from 2 to 5. See how its factorial is worked out.',
+      practiceN: 'Choose a number from 2 to 5. See how its factorial is worked out.',
       numberAria: 'Number',
-      empty: 'Type a number',
+      empty: 'Choose a number',
       range: 'Type a number from 2 to 5.',
       calc: 'Work it out',
       again: 'Again'

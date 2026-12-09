@@ -196,12 +196,17 @@
    result is the one solid tile at the end. A piece keeps its room from the start (opacity, not display), so the
    line does not move while it fills. */
 .fac-card { max-width: 100%; padding: clamp(20px, 5vw, 32px); gap: 20px; }
-.fac-kicker { margin: 0; align-self: center; padding: 6px 16px; border-radius: 999px; background: var(--mod-razonamiento); color: var(--texto-sobre-acento); font-size: var(--texto-pequeno); font-weight: 800; }
 .fac-prompt { margin: 0; font-size: clamp(1.2rem, 4.5vw, 1.5rem); font-weight: 700; line-height: 1.35; text-align: center; }
 .fac-entry { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; }
 .fac-input { width: 7rem; min-height: 72px; padding: 0; margin: 0; font-size: 2.6rem; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; color: var(--color-texto); background: var(--color-superficie); border: 3px solid var(--mod-razonamiento); border-radius: var(--radio); }
+.fac-select { width: 8rem; cursor: pointer; text-align-last: center; }
+/* The number once it is calculated: the same box as the dropdown, but text, not a choice. */
+.fac-number { box-sizing: border-box; width: 8rem; min-height: 72px; display: inline-flex; align-items: center; justify-content: center; border: 3px solid var(--mod-razonamiento); border-radius: var(--radio); background: var(--color-superficie); color: var(--color-texto); font-size: 2.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fac-number[hidden] { display: none; }
 .fac-input:focus-visible { outline: 3px solid var(--mod-razonamiento); outline-offset: 3px; }
 .fac-calc { min-height: 72px; padding: 0 32px; font-size: var(--texto-grande); }
+/* .btn sets its own display, so the attribute needs its own rule to hide the button once the number is locked. */
+.fac-calc[hidden], .fac-input[hidden] { display: none; }
 .fac-feedback { margin: 0; min-height: 1.4em; }
 .fac-stage { box-sizing: border-box; width: 100%; min-height: 200px; display: flex; align-items: center; justify-content: center; padding: 20px 12px; border-radius: var(--radio); background: var(--mod-razonamiento-suave); }
 .fac-run-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 8px; }
