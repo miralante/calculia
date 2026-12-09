@@ -1,15 +1,19 @@
 /* ============================================================
    Calculia — Probabilidad — datos
-   The explanation has seven slides, each with a drawing (`kind`):
+   The explanation has six slides, each with a drawing (`kind`):
      bag       a bag of balls: `counts` per colour; `mark` outlines the balls of
                one colour; `caption` is 'possible' or 'favorable' (the count is
                worked out in app.js)
-     fraction  one fraction: `num` over `den`
+     fraction  one fraction: `num` over `den`, under a bag of `counts` (its
+               `mark` colour is outlined) when it has one
      dice      a die of six faces; `face` is the one that counts
      scale     the line from 0 (impossible) to 1 (certain)
-     compare   two fractions side by side: `list` of { color, num, den }
-   The practice draws its bags from `colors` and `totals` (see app.js).
-   The texts are in strings.<locale>.js (concept.<id>.title and .text).
+     compare   two fractions side by side, each under the same bag of `counts`
+               with its own colour outlined: `list` of { color, num, den }
+   The real-life examples (`real`) use the same drawings, one each: a die, a
+   bag, a coin and a week. The practice draws its bags from `colors` and
+   `totals` (see app.js). The texts are in strings.<locale>.js
+   (concept.<id>.title and .text; real.<id>.title and .text).
    ============================================================ */
 var DATA = {
   colors: ['red', 'blue', 'green'],
@@ -19,9 +23,15 @@ var DATA = {
     { id: 'chance', kind: 'bag', counts: { red: 3, blue: 1 } },
     { id: 'possible', kind: 'bag', counts: { red: 3, blue: 1 }, caption: 'possible' },
     { id: 'favorable', kind: 'bag', counts: { red: 3, blue: 1 }, mark: 'red', caption: 'favorable' },
-    { id: 'fraction', kind: 'fraction', num: 3, den: 4 },
+    { id: 'fraction', kind: 'fraction', num: 3, den: 4, counts: { red: 3, blue: 1 }, mark: 'red' },
+    { id: 'compare', kind: 'compare', counts: { red: 3, blue: 1 }, list: [{ color: 'red', num: 3, den: 4 }, { color: 'blue', num: 1, den: 4 }] },
+    { id: 'scale', kind: 'scale' }
+  ],
+
+  real: [
     { id: 'dice', kind: 'dice', face: 4 },
-    { id: 'scale', kind: 'scale' },
-    { id: 'compare', kind: 'compare', list: [{ color: 'red', num: 3, den: 4 }, { color: 'blue', num: 1, den: 4 }] }
+    { id: 'bag', kind: 'bag', counts: { red: 2, blue: 3 }, mark: 'blue' },
+    { id: 'coin', kind: 'fraction', num: 1, den: 2 },
+    { id: 'week', kind: 'fraction', num: 2, den: 7 }
   ]
 };

@@ -30,10 +30,6 @@
         title: 'La probabilidad es una fracción',
         text: 'Arriba van los casos favorables. Abajo van los casos posibles. Aquí: 3 de 4 bolas son rojas, así que la probabilidad es 3/4.'
       },
-      dice: {
-        title: 'Con un dado',
-        text: 'Un dado tiene 6 caras. Si queremos un 4, hay 1 caso favorable. Por eso la probabilidad es 1/6.'
-      },
       scale: {
         title: 'Entre 0 y 1',
         text: '0 quiere decir imposible. 1 quiere decir seguro. Cuanto más cerca de 1, más probable es.'
@@ -41,6 +37,26 @@
       compare: {
         title: '¿Cuál es más probable?',
         text: '3/4 es mayor que 1/4. Sacar una bola roja es más probable que sacar una bola azul.'
+      }
+    },
+
+    /* Casos reales: un ejemplo de la vida diaria por diapositiva. */
+    real: {
+      dice: {
+        title: 'Sacar un 4',
+        text: 'Un dado tiene 6 caras. Si queremos un 4, hay 1 caso favorable. Por eso la probabilidad es 1/6.'
+      },
+      bag: {
+        title: 'Sacar una bola azul',
+        text: 'Hay 2 bolas rojas y 3 azules. Si sacamos una, la probabilidad de que sea azul es 3/5.'
+      },
+      coin: {
+        title: 'Cara o cruz',
+        text: 'Una moneda tiene 2 caras. Si queremos cara, hay 1 caso favorable de 2 posibles. Por eso la probabilidad es 1/2.'
+      },
+      week: {
+        title: 'Un día de la semana',
+        text: 'La semana tiene 7 días. Si elegimos uno al azar, 2 son de fin de semana. Por eso la probabilidad es 2/7.'
       }
     },
 
@@ -57,8 +73,15 @@
     /* La recta de 0 a 1. */
     scale: {
       zero: 'Imposible',
+      zeroEx: 'Sacar un 7 con un dado.',
+      low: 'Poco probable',
+      lowEx: '2 bolas rojas de 10.',
       half: 'Igual de probable',
-      one: 'Seguro'
+      halfEx: 'Salir cara al lanzar una moneda.',
+      high: 'Muy probable',
+      highEx: '8 partes verdes de 10 en una ruleta.',
+      one: 'Seguro',
+      oneEx: 'Un número del 1 al 6 con un dado.'
     },
 
     /* Las bolas de la bolsa: el nombre del color, en singular y en plural. */

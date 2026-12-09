@@ -5,7 +5,8 @@
    balls, fractions, a die and a scale from 0 to 1 (data.js). The game draws a
    bag and asks for the probability of one colour: the user picks the fraction
    from four. A wrong pick shows a hint and stays off, nothing is punished; the
-   bag solved gives one star. The texts are in strings.<locale>.js.
+   bag solved gives one star. Between the two come the real-life examples (a
+   die, a bag, a coin, a week). The texts are in strings.<locale>.js.
    ============================================================ */
 (function () {
   'use strict';
@@ -112,20 +113,26 @@
     return '<div class="pr-figure">' + html + caption(fill(t('visual.die'), { face: face, n: 6 })) + '</div>';
   }
 
+  /* The line from 0 to 1 in tenths, with five marks: impossible, unlikely, equally likely, very likely, certain.
+     Each mark has a short everyday example under its name. */
   function scaleSlide() {
+    var marks = [['0/10', 'zero'], ['2/10', 'low'], ['5/10', 'half'], ['8/10', 'high'], ['10/10', 'one']];
+    var html = '';
+    marks.forEach(function (m) {
+      html += '<span><b>' + m[0] + '</b><span class="pr-scale-name">' + t('scale.' + m[1]) + '</span>' +
+        '<span class="pr-scale-ex">' + t('scale.' + m[1] + 'Ex') + '</span></span>';
+    });
     return '<div class="pr-figure"><div class="pr-scale">' +
       '<div class="pr-scale-bar" aria-hidden="true"></div>' +
-      '<div class="pr-scale-marks">' +
-      '<span><b>0</b>' + t('scale.zero') + '</span>' +
-      '<span><b>1/2</b>' + t('scale.half') + '</span>' +
-      '<span><b>1</b>' + t('scale.one') + '</span>' +
-      '</div></div></div>';
+      '<div class="pr-scale-marks">' + html + '</div></div></div>';
   }
 
-  function compareSlide(list) {
+  /* Two sides, each with the same bag and the colour asked outlined. */
+  function compareSlide(spec) {
     var html = '<div class="pr-compare">';
-    list.forEach(function (item) {
-      html += '<div class="pr-compare-side">' + caption(fill(t('visual.draw'), { color: t('bag.one.' + item.color) })) +
+    spec.list.forEach(function (item) {
+      html += '<div class="pr-compare-side">' + bagHtml(spec.counts, item.color) +
+        caption(fill(t('visual.draw'), { color: t('bag.one.' + item.color) })) +
         fractionHtml(item.num, item.den, 'pr-frac--big') + '</div>';
     });
     return html + '</div>';
@@ -135,12 +142,12 @@
   function visualHtml(spec) {
     if (spec.kind === 'bag') return bagSlide(spec);
     if (spec.kind === 'fraction') {
-      return '<div class="pr-figure">' + fractionHtml(spec.num, spec.den, 'pr-frac--big') +
-        caption(t('visual.fraction')) + '</div>';
+      return '<div class="pr-figure">' + (spec.counts ? bagHtml(spec.counts, spec.mark || null) : '') +
+        fractionHtml(spec.num, spec.den, 'pr-frac--big') + caption(t('visual.fraction')) + '</div>';
     }
     if (spec.kind === 'dice') return diceSlide(spec.face);
     if (spec.kind === 'scale') return scaleSlide();
-    if (spec.kind === 'compare') return compareSlide(spec.list);
+    if (spec.kind === 'compare') return compareSlide(spec);
     return '';
   }
 
@@ -155,7 +162,7 @@
     '    <div class="pr-bag" id="prBag" role="img" data-i18n-aria="bag.aria" aria-label="Bolsa con bolas de colores"></div>',
     '    <ul class="pr-legend-list" id="prLegend" aria-label="Colores en la bolsa"></ul>',
     '    <div class="pr-picker" id="prPicker"></div>',
-    '    <p class="pr-feedback" id="prFeedback" aria-live="polite"></p>',
+    '    <p class="feedback" id="prFeedback" aria-live="polite"></p>',
     '  </div>',
     '  <button type="button" class="btn btn-secondary" id="practiceOther" data-i18n="practice.other">Otra bolsa</button>',
     '</section>'
@@ -190,7 +197,9 @@
       btn.innerHTML = fractionHtml(option.num, option.den);
       picker.appendChild(btn);
     });
-    $('#prFeedback').textContent = '';
+    var feedback = $('#prFeedback');
+    feedback.textContent = '';
+    feedback.className = 'feedback';
   }
 
   /* The explanation of the right answer: the count, the fraction, and its simplest form when there is one. */
@@ -205,22 +214,24 @@
     return text;
   }
 
-  /* A pick: the right fraction wins the star (once per bag) and locks the bag; a wrong one shows a hint and stays off. */
+  /* A pick: the right fraction wins the star (once per bag) and locks the bag; a wrong one shows a hint and stays off.
+     The words and the icon come from App.feedback, the same as in the tests: the praise with 👍, the encouragement with 👀. */
   function pickOption(button) {
     if (!game || game.solved || button.disabled) return;
     var option = game.bag.options[parseInt(button.getAttribute('data-i'), 10)];
+    var feedback = $('#prFeedback');
     if (option.correct) {
       game.solved = true;
       button.classList.add('is-ok');
-      document.querySelectorAll('#prPicker .pr-pick').forEach(function (b) { b.disabled = true; });
-      $('#prFeedback').textContent = rightText(game.bag);
+      App.feedback.success(feedback, rightText(game.bag));
+      App.feedback.markCorrect(button, document.querySelectorAll('#prPicker .pr-pick'));
       game.ctx.progress.stars += 1;
       game.ctx.save();
       game.ctx.paintStars();
     } else {
       button.classList.add('is-no');
       button.disabled = true;
-      $('#prFeedback').textContent = t('practice.hint');
+      App.feedback.encourage(feedback, t('practice.hint'));
     }
   }
 
@@ -247,13 +258,14 @@
   App.activityFlow.setup({
     toolId: 'probability',
     pairedPractice: true,
-    real: [],
-    skipReal: true,
     intro: DATA.concepts.map(function (concept) { return { visual: concept }; }),
     introCopy: function (i) {
       var id = DATA.concepts[i].id;
       return { title: t('concept.' + id + '.title'), text: t('concept.' + id + '.text') };
     },
+    real: DATA.real.map(function (example) { return { visual: example }; }),
+    realTitle: function (i) { return t('real.' + DATA.real[i].id + '.title'); },
+    realText: function (i) { return t('real.' + DATA.real[i].id + '.text'); },
     visualHtml: visualHtml,
     extraMarkup: PRACTICE_HTML,
     extraScreens: ['#screenGame'],

@@ -30,10 +30,6 @@
         title: 'Probability is a fraction',
         text: 'The top is the favourable cases. The bottom is the possible cases. Here: 3 of 4 balls are red, so the probability is 3/4.'
       },
-      dice: {
-        title: 'With a die',
-        text: 'A die has 6 faces. If we want a 4, there is 1 favourable case. So the probability is 1/6.'
-      },
       scale: {
         title: 'Between 0 and 1',
         text: '0 means impossible. 1 means certain. The closer to 1, the more likely it is.'
@@ -41,6 +37,26 @@
       compare: {
         title: 'Which is more likely?',
         text: '3/4 is more than 1/4. Taking a red ball is more likely than taking a blue ball.'
+      }
+    },
+
+    /* Real cases: one everyday example per slide. */
+    real: {
+      dice: {
+        title: 'Rolling a 4',
+        text: 'A die has 6 faces. If we want a 4, there is 1 favourable case. So the probability is 1/6.'
+      },
+      bag: {
+        title: 'Taking a blue ball',
+        text: 'There are 2 red balls and 3 blue ones. If we take one, the probability that it is blue is 3/5.'
+      },
+      coin: {
+        title: 'Heads or tails',
+        text: 'A coin has 2 faces. If we want heads, there is 1 favourable case out of 2 possible. So the probability is 1/2.'
+      },
+      week: {
+        title: 'A day of the week',
+        text: 'A week has 7 days. If we pick one at random, 2 are weekend days. So the probability is 2/7.'
       }
     },
 
@@ -57,8 +73,15 @@
     /* The line from 0 to 1. */
     scale: {
       zero: 'Impossible',
+      zeroEx: 'Rolling a 7 with a die.',
+      low: 'Unlikely',
+      lowEx: '2 red balls out of 10.',
       half: 'Equally likely',
-      one: 'Certain'
+      halfEx: 'Heads when you flip a coin.',
+      high: 'Very likely',
+      highEx: '8 green parts out of 10 on a spinner.',
+      one: 'Certain',
+      oneEx: 'A number from 1 to 6 with a die.'
     },
 
     /* The balls of the bag: the name of the colour, singular and plural. */

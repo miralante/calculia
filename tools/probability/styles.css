@@ -94,27 +94,41 @@
 }
 
 /* ---- The line from 0 to 1 ---- */
-.pr-scale { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
+.pr-scale { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 10px; }
 .pr-scale-bar {
   height: 14px;
   border-radius: 7px;
   background: linear-gradient(to right, #BDBDBD, var(--mod-razonamiento));
 }
-.pr-scale-marks { display: flex; justify-content: space-between; gap: 8px; }
-.pr-scale-marks span {
+.pr-scale-marks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.pr-scale-marks > span {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  max-width: 9em;
+  min-width: 0;
+  font-size: 1rem;
   text-align: center;
 }
-.pr-scale-marks span:first-child { text-align: left; align-items: flex-start; }
-.pr-scale-marks span:last-child { text-align: right; align-items: flex-end; }
+.pr-scale-name { font-weight: 700; }
+.pr-scale-ex { font-size: 0.85rem; color: var(--color-texto-suave); }
+/* On a phone the five marks wrap into three columns, so no word is cut. */
+@media (max-width: 480px) {
+  .pr-scale-marks { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 10px; }
+  .pr-scale-marks > span,
+  .pr-scale-marks > span:first-child,
+  .pr-scale-marks > span:last-child { align-items: center; text-align: center; font-size: 0.9rem; }
+  .pr-scale-ex { font-size: 0.8rem; }
+}
 .pr-scale-marks b { font-size: 1.2rem; }
 
 /* ---- Two fractions side by side ---- */
 .pr-compare { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
 .pr-compare-side { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pr-compare-side .pr-bag { width: 200px; min-height: 0; }
 
 /* ---- The practice ---- */
 .pr-game { align-items: center; }
@@ -130,4 +144,3 @@
 .pr-pick .pr-frac { font-size: 1.3rem; }
 .pr-pick.is-no { border-style: dashed; }
 .pr-pick.is-ok { border-width: 4px; background: var(--mod-razonamiento-suave); }
-.pr-feedback { margin: 0; min-height: 2.6em; text-align: center; font-weight: 700; }
