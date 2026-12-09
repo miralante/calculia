@@ -1,7 +1,7 @@
 /* ==========================================================================
    Calculia — Probabilidad: styles
    Every ball is round and is told apart by its colour; the colour is also
-   named in words (the question and the legend). A right answer is a thick
+   named in words (the question and the wheel's gifts). A right answer is a thick
    border with a tick; a wrong one a dashed border with a cross, so colour is
    never the only signal for the answer (WCAG 1.4.1).
    ========================================================================== */
@@ -57,18 +57,6 @@
 .pr-ball--green { --ball-color: #2E7D32; }
 /* The balls of the colour the slide talks about: an outline, not a colour change. */
 .pr-ball.is-mark { outline: 3px solid var(--color-texto); outline-offset: 3px; }
-
-.pr-legend-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.pr-legend-list li { display: flex; align-items: center; gap: 8px; font-weight: 700; }
-.pr-legend-list .pr-ball { width: 22px; height: 22px; }
 
 /* ---- Fractions: the numerator above a bar, the denominator below ---- */
 .pr-frac {
@@ -228,4 +216,3 @@
 .pr-pick { min-height: 64px; }
 .pr-pick .pr-frac { font-size: 1.3rem; }
 .pr-pick.is-no { border-style: dashed; }
-.pr-pick.is-ok { border-width: 4px; background: var(--mod-razonamiento-suave); }

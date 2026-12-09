@@ -20,7 +20,6 @@
      Fractions are compared by cross-multiplying, so 2/4 and 1/2 count as the
      same answer and only one of them can be offered. */
   function sameValue(p, q) { return p[0] * q[1] === q[0] * p[1]; }
-  function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
 
   /* ---- The bag of the game ----
      `total` balls; `wanted` of the colour asked (at least one, never all). The
@@ -267,14 +266,11 @@
     feedback.className = 'feedback';
   }
 
-  /* The explanation of the right answer, at most two sentences: the count and the fraction;
-     when the fraction can be simplified, its simplest form too. */
+  /* The explanation of the right answer, one sentence for the count and the fraction. */
   function rightText(bag) {
     var f = bag.wanted;
     var n = bag.total;
     if (f === 1) return fill(t('practice.rightOne'), { color: t('bag.one.' + bag.color), total: n });
-    var g = gcd(f, n);
-    if (g > 1) return fill(t('practice.rightSame'), { n: f, color: t('bag.many.' + bag.color), total: n, sn: f / g, st: n / g });
     return fill(t('practice.rightMany'), { n: f, color: t('bag.many.' + bag.color), total: n });
   }
 
@@ -286,7 +282,6 @@
     var feedback = $('#prFeedback');
     if (option.correct) {
       game.solved = true;
-      button.classList.add('is-ok');
       App.feedback.success(feedback, rightText(game.bag));
       App.feedback.markCorrect(button, document.querySelectorAll('#prPicker .pr-pick'));
       game.ctx.progress.stars += 1;

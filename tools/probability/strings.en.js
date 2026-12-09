@@ -109,7 +109,6 @@
       hint: 'Count again. First the balls of the colour asked, then all the balls.',
       rightOne: 'There is 1 {color} ball out of {total}. The probability is 1/{total}.',
       rightMany: 'There are {n} {color} balls out of {total}. The probability is {n}/{total}.',
-      rightSame: 'There are {n} {color} balls out of {total}. It is {n}/{total}, the same as {sn}/{st}.',
       other: 'Another bag'
     }
   }, 'en');

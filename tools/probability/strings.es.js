@@ -109,7 +109,6 @@
       hint: 'Cuenta otra vez. Primero las bolas del color que piden, luego todas.',
       rightOne: 'Hay 1 bola {color} de {total}. La probabilidad es 1/{total}.',
       rightMany: 'Hay {n} bolas {color} de {total}. La probabilidad es {n}/{total}.',
-      rightSame: 'Hay {n} bolas {color} de {total}. Es {n}/{total}, lo mismo que {sn}/{st}.',
       other: 'Otra bolsa'
     }
   }, 'es');
