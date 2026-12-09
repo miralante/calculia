@@ -55,6 +55,7 @@
     "demo": { "badge": "Demo" },
     "parity": { "name": "Even and odd", "detail": "The rule, with examples and its test." },
     "primes": { "name": "Primes and composites", "detail": "Is it only divided by 1 and by itself?" },
+    "venn": { "name": "Ben diagrams", "detail": "Union and intersection of groups with circles." },
     "common-group": { "name": "Divisors and multiples", "detail": "Greatest common divisor and least common multiple." },
     "common-divisor": { "name": "Greatest common divisor", "detail": "The biggest number that divides two." },
     "common-multiple": { "name": "Least common multiple", "detail": "The smallest number that is a multiple of two." },

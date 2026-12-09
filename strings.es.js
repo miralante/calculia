@@ -55,6 +55,7 @@
     "demo": { "badge": "Demo" },
     "parity": { "name": "Pares e impares", "detail": "La regla, con ejemplos y su prueba." },
     "primes": { "name": "Primos y compuestos", "detail": "¿Se divide solo entre 1 y entre él mismo?" },
+    "venn": { "name": "Diagramas de Ben", "detail": "Unión e intersección de grupos con círculos." },
     "common-group": { "name": "Divisores y múltiplos", "detail": "Máximo común divisor y mínimo común múltiplo." },
     "common-divisor": { "name": "Máximo común divisor", "detail": "El mayor número que divide a dos." },
     "common-multiple": { "name": "Mínimo común múltiplo", "detail": "El menor número que es múltiplo de dos." },

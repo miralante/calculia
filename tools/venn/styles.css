@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Calculia — Diagramas de Ben: styles
+   Two circles on a box: A is a solid ring, B a dashed ring with another
+   tint, and each has its letter, so the sets are told apart without colour
+   (WCAG 1.4.1). The numbers are positioned in percent of the box, so the
+   diagram scales with the screen. A right tap is a thick border with a
+   tick, a wrong one a dashed border with a cross.
+   ========================================================================== */
+
+.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
+
+/* ---- Captions of the slides ---- */
+.gallery-card,
+.act-card--real {
+  align-items: center;
+  border-color: var(--mod-razonamiento-suave);
+}
+.act-title {
+  max-width: 560px;
+  color: var(--mod-razonamiento);
+  font-weight: 800;
+}
+.act-text {
+  max-width: 560px;
+  color: var(--color-texto-suave);
+  line-height: inherit;
+}
+
+/* ---- The diagram: two circles in a box, the numbers placed on it ---- */
+.vn-pick,
+.vn-sketch,
+.vn-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.vn-legend,
+.vn-ask,
+.vn-msg,
+.vn-count { margin: 0; text-align: center; }
+.vn-legend { font-weight: 700; color: var(--color-texto-suave); }
+.vn-count { font-weight: 700; }
+.vn-msg { min-height: 2.6em; font-size: 1.1rem; font-weight: 700; }
+.vn-ask { font-weight: 700; }
+
+.vn-diagram {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 400 / 280;
+  margin: 0 auto;
+}
+.vn-diagram--game { max-width: 300px; }
+.vn-circles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* Each set has its own colour: teal for A, orange for B (the two stay apart
+   for colour-blind readers). The fill is translucent, so where the circles
+   cross the two colours show through each other, and the numbers sit on the
+   opaque white/cream of their button. The tags "Conjunto A" and "Conjunto B"
+   name each set too, so the colour is never the only signal. */
+.vn-circle { stroke-width: 4; }
+.vn-circle-a {
+  fill: var(--mod-razonamiento);
+  fill-opacity: 0.28;
+  stroke: var(--mod-razonamiento);
+}
+.vn-circle-b {
+  fill: var(--mod-memoria);
+  fill-opacity: 0.28;
+  stroke: var(--mod-memoria);
+}
+/* The tags above the diagram: "Conjunto A" (teal) and "Conjunto B" (orange).
+   The colour is a border and a dot; the text stays dark for contrast. */
+.vn-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+}
+.vn-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.25em 0.8em;
+  border: 2px solid;
+  border-radius: 999px;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.vn-tag::before {
+  content: '';
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.vn-tag-a { border-color: var(--mod-razonamiento); }
+.vn-tag-a::before { background: var(--mod-razonamiento); }
+.vn-tag-b { border-color: var(--mod-memoria); }
+.vn-tag-b::before { background: var(--mod-memoria); }
+
+/* A number of the diagram in the sketch: a plain label. */
+.vn-num {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A number to tap: a round button, with a tick or a cross once tapped. */
+.vn-cell {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid var(--color-texto-suave);
+  border-radius: 50%;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.vn-cell:focus-visible { outline: 3px solid var(--color-foco); outline-offset: 2px; }
+.vn-cell.is-ok {
+  border: 4px solid var(--color-acierto);
+  background: var(--color-acierto-suave);
+}
+.vn-cell.is-no { border: 2px dashed var(--color-animo); }
+.vn-cell.is-ok::after,
+.vn-cell.is-no::after {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+.vn-cell.is-ok::after { content: '✓'; }
+.vn-cell.is-no::after { content: '✕'; }
+
+/* ---- The game: the number in hand and the four regions ---- */
+.vn-game { max-width: 560px; margin: 0 auto; }
+.vn-number {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--mod-razonamiento);
+  font-variant-numeric: tabular-nums;
+}
+.vn-regions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.vn-region {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 72px;
+}
+.vn-region-name { font-weight: 800; }
+.vn-region-nums {
+  min-height: 1.2em;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
