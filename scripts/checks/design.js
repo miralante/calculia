@@ -1,5 +1,6 @@
 'use strict';
-/* Checks: the explanation carousel and the test sheet are defined once, in assets/css/components.css,
+/* Checks: the explanation carousel and the test sheet are defined once (the test sheet in assets/css/components.css, the carousel in
+   the suite template assets/css/suite-base.css),
    and the carousel wiring once, in App.utils (assets/js/utils.js). Runs with the shared context of
    scripts/checks/check.js. */
 module.exports = function (ctx) {
@@ -31,7 +32,7 @@ module.exports = function (ctx) {
     var css = fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     var hit = SHEET_OPENING_RE.exec(css);
     if (hit) {
-      failures.push(file + ': define «' + hit[0].trim() + '», que es de assets/css/components.css ' +
+      failures.push(file + ': define «' + hit[0].trim() + '», que es de assets/css/components.css o de assets/css/suite-base.css ' +
         '(el carrusel de explicación y la hoja de prueba tienen una sola definición).');
     }
   });
@@ -44,7 +45,7 @@ module.exports = function (ctx) {
       var css = fs.readFileSync(cssFile, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
       var hit = SHARED_CSS_RE.exec(css);
       if (hit) {
-        failures.push('tools/' + slug + '/styles.css: define «' + hit[0] + '», que es de assets/css/components.css ' +
+        failures.push('tools/' + slug + '/styles.css: define «' + hit[0] + '», que es de assets/css/components.css o de assets/css/suite-base.css ' +
           '(el carrusel de explicación y la hoja de prueba tienen una sola definición). Usa esa clase; si esta ' +
           'actividad necesita algo propio, una clase nueva para lo específico, no una copia de la regla.');
       }
