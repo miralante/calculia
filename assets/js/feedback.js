@@ -573,7 +573,8 @@
      of the activity's content inside <main> (the header and the back link stay), and
      it shows a congratulation, the progress line ("Ya tienes X · A por las Y") and
      the button "A por más". There is no timer: it stays until the person presses
-     the button.
+     the button. While it shows, <body> carries .is-celebrating and the page's flow row
+     and progress bar are hidden: the achievement screen has neither (celebrate.css).
 
      "A por más" returns the person to the entry point of the activity (the page as
      it starts: navigation.entry()), unless the activity passes its own action. The
@@ -719,6 +720,7 @@
       if (after) {
         layer.classList.add('hidden');
         stage.classList.remove('is-celebrating');
+        document.body.classList.remove('is-celebrating');
         after();
       } else {
         // Leaving the activity: the achievement stays on screen until the page changes,
@@ -728,6 +730,7 @@
     };
     holdBackStep();
     stage.classList.add('is-celebrating');
+    document.body.classList.add('is-celebrating');
     layer.classList.remove('hidden');
     playCelebrationSound();
     button.focus();
