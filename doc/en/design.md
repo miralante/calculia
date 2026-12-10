@@ -209,14 +209,15 @@ The `:not(...)` is there so secondary and audio buttons are not repainted.
 The card that explains one idea at a time, with ← and → under it, is the same
 in every activity. Its classes (`.carousel-card`, `.carousel-display`,
 `.carousel-figure`, `.carousel-name`, `.carousel-caption`, `.gallery-note`,
-`.carousel-controls`, `.intro-buttons`) live in `components.css` and nowhere
-else, and the arrows are centred there. The wiring (← and → buttons, and Enter
+`.carousel-controls`, `.intro-buttons`) live in the suite template's `carousel` block,
+`assets/css/suite-base.css`, and nowhere else; the arrows are centred there. The wiring (← and → buttons, and Enter
 or Space on the card) is `App.utils.bindCarousel`, and the wrap-around index is
 `App.utils.wrapIndex`. Both are in `assets/js/carousel.js`, a copy of
 `apptonomia/scripts/suite/carousel.js`; the styles are the `carousel` block of
-`apptonomia/scripts/suite/carousel.css`, copied into `assets/css/components.css`. Neither
-the stylesheet nor the JS is copied by hand: `apptonomia/scripts/suite/sync-carousel.js`
-and `sync-suite-blocks.js` keep them in step.
+`apptonomia/scripts/suite/carousel.css`, copied into the template and from there into
+`assets/css/suite-base.css`. Neither the stylesheet nor the JS is copied by hand:
+`apptonomia/scripts/suite/sync-suite-blocks.js` (CSS) and `sync-whole-files.js` (JS) keep
+them in step.
 
 What is specific to one card (a month grid, a symbol, a row of balls) gets its
 own class in the activity's `styles.css`, as `.symbol-display` does in Roman

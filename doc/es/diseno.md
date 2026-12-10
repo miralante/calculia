@@ -207,14 +207,14 @@ de audio.
 La tarjeta que explica una idea cada vez, con ← y → debajo, es la misma en
 todas las actividades. Sus clases (`.carousel-card`, `.carousel-display`,
 `.carousel-figure`, `.carousel-name`, `.carousel-caption`, `.gallery-note`,
-`.carousel-controls`, `.intro-buttons`) viven en `components.css` y en ningún
-otro sitio, y las flechas se centran ahí. El cableado (los botones ← y →, y
+`.carousel-controls`, `.intro-buttons`) viven en el bloque `carousel` de la plantilla de la suite,
+`assets/css/suite-base.css`, y en ningún otro sitio; las flechas se centran ahí. El cableado (los botones ← y →, y
 Enter o Espacio sobre la tarjeta) es `App.utils.bindCarousel`, y el índice que
 da la vuelta es `App.utils.wrapIndex`. Los dos están en `assets/js/carousel.js`, copia
 de `apptonomia/scripts/suite/carousel.js`, y los estilos son el bloque `carousel` de
-`apptonomia/scripts/suite/carousel.css`, copiado en `assets/css/components.css`. Ni la
-hoja ni el JS se copian a mano: los sincroniza `apptonomia/scripts/suite/sync-carousel.js`
-y `sync-suite-blocks.js`.
+`apptonomia/scripts/suite/carousel.css`, copiado en la plantilla y de ahí a
+`assets/css/suite-base.css`. Ni la hoja ni el JS se copian a mano: los sincronizan
+`apptonomia/scripts/suite/sync-suite-blocks.js` (CSS) y `sync-whole-files.js` (JS).
 
 Lo que es propio de una tarjeta (una cuadrícula de meses, un símbolo, una fila
 de bolas) lleva su propia clase en el `styles.css` de la actividad, como hace

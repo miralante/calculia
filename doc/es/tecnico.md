@@ -324,7 +324,8 @@ el aspecto del flujo en páginas que no usan el motor: es una decisión por pág
 (migrarlas al motor o mantener la variante), no algo que el script cambie.
 
 El carrusel de explicación (la tarjeta ← → de las diapositivas y de los ejemplos)
-está definido una sola vez, en `components.css` (`.carousel-*`, `.intro-buttons`).
+está definido una sola vez, en `assets/css/suite-base.css`, la plantilla de la suite
+(`.carousel-*`, `.intro-buttons`).
 Su cableado es `App.utils.bindCarousel` y `App.utils.wrapIndex` en `utils.js`.
 La comprobación 18 (`scripts/checks/design.js`) rechaza una copia de esas reglas
 en el `styles.css` de una actividad. Ver [diseno.md](diseno.md) §3.3.

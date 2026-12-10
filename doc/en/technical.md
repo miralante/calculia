@@ -310,7 +310,7 @@ flow look on pages that do not use the flow engine: that is a per-page decision
 (migrate them to the engine, or keep the variant), not something the script changes.
 
 The explanation carousel (the ← → card of the slides and the examples) is defined
-once, in `components.css` (`.carousel-*`, `.intro-buttons`). Its wiring is
+once, in the suite template's `assets/css/suite-base.css` (`.carousel-*`, `.intro-buttons`). Its wiring is
 `App.utils.bindCarousel` and `App.utils.wrapIndex` in `utils.js`. Check 18
 (`scripts/checks/design.js`) rejects a copy of those rules in an activity's
 `styles.css`. See [design.md](design.md) §3.3.
