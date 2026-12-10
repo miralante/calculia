@@ -14,7 +14,7 @@
    the load with net::ERR_FAILED ("No se puede acceder a este sitio")
    on every activity link. Reproduced against production with a one-off probe (removed; see git history).
    ============================================================ */
-var VERSION = 'calculia-v922';
+var VERSION = 'calculia-v924';
 
 var FILES = [
   './',
@@ -717,6 +717,12 @@ var FILES = [
   './tools/numbers-units/strings.en.js',
   './tools/numbers-units/strings.es.js',
   './tools/numbers-units/styles.css',
+  './tools/count-numbers/',
+  './tools/count-numbers/app.js',
+  './tools/count-numbers/data.js',
+  './tools/count-numbers/strings.en.js',
+  './tools/count-numbers/strings.es.js',
+  './tools/count-numbers/styles.css',
   // shared shell files added by scripts/dev/sync-sw-files.js
   './assets/js/classic-quiz.js',
   // shared shell files added by scripts/dev/sync-sw-files.js

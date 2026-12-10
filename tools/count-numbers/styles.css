@@ -1,0 +1,51 @@
+/* ============================================================
+   Calculia — Contar números: styles.
+   Lo compartido (tarjetas, botones, cifras por posición y contador)
+   vive en assets/css/. Aquí solo lo propio de esta actividad: la fila
+   de la serie, la cifra de las décimas y la marca de las cifras que
+   cambian al dar el salto.
+   ============================================================ */
+
+.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
+
+/* La cifra de las décimas: naranja, el color de lo decimal en la suite. */
+.pv-digit--dec { color: var(--mod-memoria); }
+
+/* Las cifras que cambian al dar el salto, subrayadas. */
+.count-changed { text-decoration: underline; text-underline-offset: 6px; }
+
+/* El número de antes, encima del grande: el salto se lee de un vistazo. */
+.count-before {
+  margin: 0;
+  font-size: var(--texto-grande);
+  font-weight: 700;
+  color: var(--color-texto-suave);
+  text-align: center;
+}
+.count-before-label { font-size: var(--texto-pequeno); margin-right: 8px; }
+
+/* El botón del salto: el número del salto, bien grande. */
+.count-jump { min-width: 140px; font-size: var(--texto-grande); }
+
+/* La serie: cuatro números y el hueco del que falta. */
+.seq-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: clamp(24px, 6vw, 40px);
+}
+.seq-item {
+  padding: 6px 10px;
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+}
+.seq-gap {
+  min-width: 2.4em;
+  text-align: center;
+  font-weight: 800;
+  color: var(--mod-razonamiento);
+  border: 3px dashed var(--mod-razonamiento);
+}

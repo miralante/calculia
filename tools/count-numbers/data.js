@@ -1,0 +1,83 @@
+/* ============================================================
+   Calculia — Contar números — datos
+   Formato:
+   - DATA.activities[id]: picto, tipo, step, min, max y levels[]. Cada
+     nivel: { id, dir }. `dir` es 'up' (hacia delante) o 'down' (hacia
+     atrás): los dos niveles de cada juego.
+     Object.keys(DATA.activities) fija el orden del menú.
+   - El `tipo` elige el generador de preguntas de app.js:
+       'secuencia' — una serie de cuatro números y el que falta.
+       'salto9'    — la misma serie, pero el número que falta está justo
+                     después de una cifra que llega a 9 (9 → 10, 99 → 100).
+       'decimal'   — la misma serie, contada de décima en décima. Aquí los
+                     valores son DÉCIMAS: 1 es 0,1 y 20 es 2,0.
+   - `step` es el salto; `min` y `max` el primer y el último número con los
+     que puede empezar una serie hacia delante. Hacia atrás la serie sale
+     de max + 4 · step para que los cinco números entren en el rango.
+   Ningún resultado está guardado: la serie, el número que falta y las
+   opciones los calcula app.js con estos números, así que el dibujo y la
+   respuesta no pueden decir cosas distintas.
+   Los textos NO están aquí: viven en strings.<locale>.js.
+   ============================================================ */
+var DATA = {
+  perRound: 10,
+
+  activities: {
+    /* De uno en uno: el salto más pequeño. */
+    uno: {
+      picto: '1️⃣', tipo: 'secuencia', step: 1, min: 1, max: 20,
+      levels: [{ id: 'uno1', dir: 'up' }, { id: 'uno2', dir: 'down' }]
+    },
+
+    /* De dos en dos: los números pares. */
+    dos: {
+      picto: '2️⃣', tipo: 'secuencia', step: 2, min: 2, max: 20,
+      levels: [{ id: 'dos1', dir: 'up' }, { id: 'dos2', dir: 'down' }]
+    },
+
+    /* De cinco en cinco: los números que acaban en 0 o en 5. */
+    cinco: {
+      picto: '5️⃣', tipo: 'secuencia', step: 5, min: 5, max: 50,
+      levels: [{ id: 'cinco1', dir: 'up' }, { id: 'cinco2', dir: 'down' }]
+    },
+
+    /* De diez en diez: cambia la cifra de las decenas. */
+    diez: {
+      picto: '🔟', tipo: 'secuencia', step: 10, min: 10, max: 100,
+      levels: [{ id: 'diez1', dir: 'up' }, { id: 'diez2', dir: 'down' }]
+    },
+
+    /* De cien en cien: cambia la cifra de las centenas. */
+    cien: {
+      picto: '💯', tipo: 'secuencia', step: 100, min: 100, max: 1000,
+      levels: [{ id: 'cien1', dir: 'up' }, { id: 'cien2', dir: 'down' }]
+    },
+
+    /* De mil en mil: cambia la cifra de los miles. */
+    mil: {
+      picto: '🏦', tipo: 'secuencia', step: 1000, min: 1000, max: 10000,
+      levels: [{ id: 'mil1', dir: 'up' }, { id: 'mil2', dir: 'down' }]
+    },
+
+    /* Contar millones: el salto es un millón entero. */
+    millones: {
+      picto: '🌐', tipo: 'secuencia', step: 1000000, min: 1000000, max: 10000000,
+      levels: [{ id: 'millones1', dir: 'up' }, { id: 'millones2', dir: 'down' }]
+    },
+
+    /* El salto del 9 al 0: la serie acaba en una cifra que llega a 9 y la
+       que falta es la que la lleva (9 → 10, 19 → 20, 99 → 100, 999 → 1000).
+       `limites` son los números a los que se llega dando ese salto. */
+    salto9: {
+      picto: '🔄', tipo: 'salto9', step: 1, min: 1, max: 10000,
+      limites: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 1000, 10000],
+      levels: [{ id: 'salto9_1', dir: 'up' }, { id: 'salto9_2', dir: 'down' }]
+    },
+
+    /* Contar decimales: de décima en décima. Los valores son décimas. */
+    decimales: {
+      picto: '📏', tipo: 'decimal', step: 1, min: 1, max: 20,
+      levels: [{ id: 'decimales1', dir: 'up' }, { id: 'decimales2', dir: 'down' }]
+    }
+  }
+};
