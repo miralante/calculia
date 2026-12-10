@@ -22,6 +22,15 @@
   --color-text-soft: var(--color-texto-suave);
   --color-border: var(--color-borde);
 
+  /* Names the shared base stylesheet (suite-base.css, loaded before this file)
+     also defines. Each one points at this app's own value, so the shared
+     vocabulary does not repaint the app: the page background, the focus ring
+     and the sizes of the radius and of the touch targets. */
+  --color-bg: var(--color-fondo);
+  --color-focus: var(--color-foco);
+  --radius: var(--radio);
+  --button-min: var(--boton-min);
+
   /* The two hands of a clock, the same in every activity: the hour hand
      (short and thick) and the minute hand (long and thin). The colour is
      never the only cue; the shape is too. */
