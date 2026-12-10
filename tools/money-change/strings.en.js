@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Money',
     title: '💰 Money',
     instructionMenu: 'Choose what you want to practise',
     notaMonederoLink: 'The Wallet',

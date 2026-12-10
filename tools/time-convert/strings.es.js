@@ -8,6 +8,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Tiempo y reloj',
     btnMenu: 'Volver al inicio',
     title: '🔁 Cambia de unidad',
     instructionIntro: 'Lee la explicación.',

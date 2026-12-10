@@ -8,6 +8,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Divisors and multiples',
     title: '🔗 Greatest common divisor',
     btnMenu: 'Back to the start',
 

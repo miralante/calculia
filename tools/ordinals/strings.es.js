@@ -23,6 +23,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: '🔢 Los números',
     title: '🥇 Números ordinales',
     instruction: 'Aprende qué lugar ocupa cada uno.',
 

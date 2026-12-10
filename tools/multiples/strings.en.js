@@ -8,7 +8,8 @@
   'use strict';
 
   App.i18n.register({
-    title: '🔢 Multiples',
+    hubTitle: 'Divisors and multiples',
+    title: '🧮 Multiples',
     btnMenu: 'Back to the start',
 
     ui: {

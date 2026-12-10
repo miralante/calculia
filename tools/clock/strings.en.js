@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Time and clock',
     title: '🕐 The Clock',
     instruction: 'Look at the clock. Choose the right time.',
     modesTitle: 'Choose an activity',
@@ -38,6 +39,7 @@
     setIncrement: 'Increment',
     setDecrement: 'Decrement',
     setConfirm: 'Check',
+    hubSubtitleElapsed: 'How much time passes?',
     elapsedFrom: 'Before',
     elapsedTo: 'After',
     elapsedNow: 'Now',

@@ -17,9 +17,9 @@
   <div class="container">
     <header>
       <div data-suite-header data-suite-logo="../../assets/img/icono.svg" data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
-      <div class="suite-chrome-activity" data-suite-activity data-suite-icon="🌳">
+      <div class="suite-chrome-activity" data-suite-activity data-suite-icon="➗">
         <a href="../common-group/" class="back-link" data-i18n="core.back">Volver</a>
-        <h1 data-i18n="title">Factorización</h1>
+        <h1 data-i18n="hubTitle" data-hub-subtitle="title" data-hub-subtitle-icon="🌳">Divisores y múltiplos</h1>
       </div>
       <span class="stars" data-suite-stars id="stars">0 ⭐</span>
     </header>
@@ -37,12 +37,13 @@
         <div class="response-block"><p class="feedback hidden" id="feedback" aria-live="polite"></p></div>
       </article>
       <div class="row sheet-actions">
-        <button type="button" class="btn hidden" id="btnNext" data-i18n="next">Siguiente →</button>
+        <button type="button" class="btn hidden" id="btnNext" data-i18n="next" data-suite-flow-button>Siguiente →</button>
       </div>
     </section>
 
 
     </main>
+    <div data-suite-flow-block></div>
     <footer data-suite-footer data-suite-base="../../" data-suite-contact="hello@apptonomia.uk"></footer>
   </div>
 
@@ -58,6 +59,7 @@
   <script src="strings.en.js"></script>
   <script src="data.js"></script>
   <script src="../../assets/js/word-problems.js"></script>
+  <script src="../../assets/js/hub-subtitle.js"></script>
   <script src="app.js"></script>
   <script src="../../assets/js/sw-register.js"></script>
   <script src="../../assets/js/locale-picker-config.js"></script>

@@ -253,6 +253,8 @@
       html: function () { return V.reminder(); },
       next: function () { return t('start'); }
     },
+    /* The title is the hub («Los números»); this activity's own name goes to the subtitle. */
+    subtitleName: function () { return t('title'); },
     buildRound: buildEntries,
     makeQuestion: makeQuestion
   });

@@ -2,9 +2,9 @@
   "name": "calculia-ui-tests",
   "private": true,
   "scripts": {
-    "lint": "node scripts/checks/i18n.js && node scripts/checks/check.js && node scripts/checks/check-config.js && npm run lint:markup",
+    "lint": "node scripts/checks/i18n.js && node scripts/checks/check.js && node scripts/checks/check-config.js && npm run lint:markup && node scripts/checks/hub-titles.js",
     "test:i18n": "node scripts/checks/i18n.js",
-    "lint:markup": "node scripts/checks/suite-markup.js",
+    "lint:markup": "node scripts/checks/suite-markup.js && node scripts/checks/suite-branding.js",
     "test:ui": "playwright test",
     "test:crawl": "node scripts/browser/ui-smoke.js",
     "test:progress-bars": "node scripts/browser/progress-bars-test.js",
@@ -13,12 +13,14 @@
     "test:quantities": "node scripts/browser/quantities-points-test.js",
     "test:probability": "node scripts/checks/probability-test.js && playwright test tests/probability.spec.js",
     "test:venn": "node scripts/checks/venn-test.js && playwright test tests/venn.spec.js",
-    "test:los-numeros":"node scripts/checks/los-numeros-test.js && node scripts/browser/los-numeros-ui-test.js",
+    "test:los-numeros": "node scripts/checks/los-numeros-test.js && node scripts/browser/los-numeros-ui-test.js",
     "test:ordinals-ui": "node scripts/browser/ordinals-ui-test.js",
     "test:quantities-words": "node scripts/browser/quantities-words-test.js",
     "test:parity-ui": "node scripts/browser/parity-ui-test.js",
     "test:action-row": "node scripts/browser/action-row-smoke.js",
     "test:parity-split": "node scripts/browser/parity-split-test.js",
+    "test:header": "node scripts/browser/header-test.js",
+    "test:hub-header": "node scripts/browser/hub-header-test.js",
     "test:contrast": "powershell -ExecutionPolicy Bypass -File ..\\contrast\\check-contrast.ps1"
   },
   "devDependencies": {

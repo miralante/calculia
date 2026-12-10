@@ -8,6 +8,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Divisores y múltiplos',
     title: '✅ Divisibilidad',
     btnMenu: 'Volver al inicio',
 

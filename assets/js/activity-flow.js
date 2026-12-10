@@ -120,9 +120,7 @@
     var grid = document.createElement('div');
     grid.className = 'menu-grid';
     ctx.config.activities.forEach(function (def) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn-activity';
+      var btn = App.buttons.create('btn-activity');
       btn.innerHTML = '<span class="picto" aria-hidden="true">' + def.picto + '</span>' +
         '<span>' + def.name() + '</span>' +
         '<span class="detail-card">' + def.detail() + '</span>';
@@ -150,9 +148,20 @@
      repeat the title and its picture. */
   function activityLabel(ctx) {
     var def = ctx.current;
-    if (!def || typeof def.name !== 'function') return null;
-    var name = def.name();
-    var picto = (def.picto || '').trim();
+    var name = '';
+    var picto = '';
+    if (def && typeof def.name === 'function') {
+      name = def.name() || '';
+      picto = (def.picto || '').trim();
+    }
+    /* No name of its own (a page with one unnamed entry, or none): the page names its activity
+       in config.subtitleName, or in its h1 through data-hub-subtitle (see assets/js/hub-subtitle.js). */
+    if (!name && ctx.config.subtitleName) name = ctx.config.subtitleName();
+    if (!name) {
+      var hubHeading = document.querySelector('[data-suite-activity] h1[data-hub-subtitle]');
+      if (hubHeading) name = App.i18n.t(hubHeading.getAttribute('data-hub-subtitle'));
+    }
+    if (!name) return null;
     var header = document.querySelector('h1');
     var head = header ? (header.textContent || '').trim() : '';
     /* Some tools write the pictogram inside the name of the activity: the icon is drawn

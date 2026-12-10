@@ -5,6 +5,7 @@
      that section) and link to parity-learn, parity-group-basic and parity-group-big.
    - tools/parity-group-basic and tools/parity-group-big load with no page error and start
      the sets game at once: eight number tiles in #screenAgrupa.
+   Their header (title, logo, subtitle) is checked by scripts/browser/hub-header-test.js.
    Run with: npm run test:parity-split
    Like parity-ui-test.js, it serves the static files itself, with no preview server. */
 
@@ -17,6 +18,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright')
 const ROOT = path.resolve(__dirname, '..', '..');
 const HUB = '/tools/parity/';
 const HUB_LINKS = ['../parity-learn/', '../parity-group-basic/', '../parity-group-big/'];
+/* The two sets games. */
 const GROUP_PAGES = ['/tools/parity-group-basic/index.html', '/tools/parity-group-big/index.html'];
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',

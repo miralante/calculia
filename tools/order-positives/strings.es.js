@@ -6,7 +6,8 @@
   'use strict';
 
   App.i18n.register({
-    title: '🔢 Ordenar positivos',
+    hubTitle: 'Ordenar números',
+    title: '➕ Ordenar positivos',
     instructionIntro: 'Pon los números de menor a mayor.',
     transfer: 'Lo usas cada vez que buscas el precio más bajo o la puntuación más alta de una lista.',
 

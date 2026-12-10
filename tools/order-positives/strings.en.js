@@ -6,7 +6,8 @@
   'use strict';
 
   App.i18n.register({
-    title: '🔢 Order positives',
+    hubTitle: 'Order numbers',
+    title: '➕ Order positives',
     instructionIntro: 'Put the numbers from smallest to largest.',
     transfer: 'You use this every time you look for the lowest price or the highest score on a list.',
 

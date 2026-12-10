@@ -359,6 +359,8 @@
   /* Estado inicial: arranca en el primer slide. */
   renderSlide();
   paintStars();
+  /* The title is the hub («Los números»); this activity's own name goes to the subtitle. */
+  if (App.suiteChrome) App.suiteChrome.setSubtitle(App.i18n.t('title'), '🔢');
   /* End screen: the only button is "Volver al inicio", which goes back
      to the Calculia landing. The end screen is a closing card, not a
      second menu: picking another activity is a tap away on the home

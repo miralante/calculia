@@ -2,7 +2,8 @@
   'use strict';
 
   App.i18n.register({
-    title: '🧠 Head Math',
+    hubTitle: 'Mental Math',
+    title: '🧠 Mental Math',
     btnMenu: 'Back to the start',
     instruction: 'Count in your head, make 10 first or split into 10s with colored dots.',
     chooseOperation: 'Choose what you want to practise.',

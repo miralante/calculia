@@ -26,7 +26,7 @@
     slideVsEnterosTitle: 'Naturales y Enteros',
     slideVsDecimalesTitle: 'Naturales y Decimales',
     title: 'Tipos de Números',
-    titleH1: '🔢 Tipos de Números',
+    hubTitle: '🔢 Los números',
 
     galleryIntro: 'Mira y pasa las tarjetas.',
     slideCount: '{i} de {n}',

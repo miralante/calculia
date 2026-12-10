@@ -8,6 +8,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Divisores y múltiplos',
     title: '➗ Divisores',
     btnMenu: 'Volver al inicio',
 

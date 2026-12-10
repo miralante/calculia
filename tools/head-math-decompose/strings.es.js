@@ -2,6 +2,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Cálculo de cabeza',
     title: '🧠 Cálculo de cabeza',
     btnMenu: 'Volver al inicio',
     instruction: 'Cuenta de cabeza, llega a 10 primero o reparte entre 10 con puntos de colores.',

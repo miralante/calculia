@@ -3,10 +3,10 @@
 
   App.i18n.register({
     title: '🔢 Math Tables',
-    titleAdd: '🔢 Addition Tables',
-    titleMultiply: '🔢 Multiplication Tables',
-    titleSubtract: '🔢 Subtraction Tables',
-    titleDivide: '🔢 Division Tables',
+    titleAdd: '➕ Addition Tables',
+    titleMultiply: '✖️ Multiplication Tables',
+    titleSubtract: '➖ Subtraction Tables',
+    titleDivide: '➗ Division Tables',
     instruction: 'Choose what you want to practise',
     instructionAdd: '➕ Choose the addition table you want to practise.',
     instructionMultiply: '✖️ Choose the multiplication table you want to practise.',

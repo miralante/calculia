@@ -21,17 +21,28 @@
      same answer and only one of them can be offered. */
   function sameValue(p, q) { return p[0] * q[1] === q[0] * p[1]; }
 
+  /* One game in four is an edge bag: half of them have none of the colour asked
+     (probability 0, impossible), the other half are all of that colour (probability 1, certain). */
+  var EDGE_CHANCE = 0.25;
+
   /* ---- The bag of the game ----
-     `total` balls; `wanted` of the colour asked (at least one, never all). The
-     rest are split between the other colours, and no colour is left empty. */
+     `total` balls; `wanted` of the colour asked. Most bags have at least one and
+     never all of them: the rest are split between the other colours, and no
+     colour is left empty. The edge bags (see EDGE_CHANCE) have 0 or all of them. */
   function makeBag() {
     var colors = shuffled(DATA.colors.slice());
     var total = DATA.totals[Math.floor(Math.random() * DATA.totals.length)];
+    var roll = Math.random();
     var wanted = 1 + Math.floor(Math.random() * (total - 1));
+    if (roll < EDGE_CHANCE / 2) wanted = 0;
+    else if (roll < EDGE_CHANCE) wanted = total;
     var rest = total - wanted;
     var counts = {};
     counts[colors[0]] = wanted;
-    if (rest === 1) {
+    if (rest === 0) {
+      counts[colors[1]] = 0;
+      counts[colors[2]] = 0;
+    } else if (rest === 1) {
       counts[colors[1]] = 1;
     } else {
       var second = 1 + Math.floor(Math.random() * (rest - 1));
@@ -43,11 +54,11 @@
 
   /* Four fractions: the right one, and three that do not have its value. The
      wrong ones come from the usual mistakes: the other part, the whole
-     upside down, a number one too big. */
+     upside down, a number one too big, one too few of the whole. */
   function optionsFor(f, n) {
     var correct = [f, n];
     var candidates = [
-      [n - f, n], [f + 1, n], [n, f], [f, n + 1], [f, n - 1], [n - f, f], [f + 2, n]
+      [n - f, n], [f + 1, n], [n, f], [f, n + 1], [f, n - 1], [n - f, f], [f + 2, n], [n - 1, n], [n - 2, n]
     ];
     var picked = [correct];
     shuffled(candidates).forEach(function (c) {
@@ -313,6 +324,8 @@
   function rightText(bag) {
     var f = bag.wanted;
     var n = bag.total;
+    if (f === 0) return fill(t('practice.rightNone'), { color: t('bag.one.' + bag.color), total: n });
+    if (f === n) return fill(t('practice.rightAll'), { color: t('bag.many.' + bag.color), total: n });
     if (f === 1) return fill(t('practice.rightOne'), { color: t('bag.one.' + bag.color), total: n });
     return fill(t('practice.rightMany'), { n: f, color: t('bag.many.' + bag.color), total: n });
   }

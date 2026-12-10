@@ -263,9 +263,7 @@
     options.innerHTML = '';
     var choices = answerOptions(item).map(function (v) { return { value: v, label: String(v) }; });
     choices.forEach(function (choice) {
-      var button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'btn option-btn';
+      var button = App.buttons.create('btn option-btn');
       button.textContent = choice.label;
       button.addEventListener('click', function () { checkAnswer(item, choice.value, button); });
       options.appendChild(button);
@@ -330,9 +328,7 @@
     var grid = $('#levelGrid');
     grid.innerHTML = '';
     HEAD_MATH_DATA.stepLevels.forEach(function (value) {
-      var button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'btn-activity';
+      var button = App.buttons.create('btn-activity');
       button.innerHTML = '<span class="picto" aria-hidden="true">🔢</span><span>' +
         App.i18n.t('stepLevel').replace('{n}', value) + '</span>';
       button.addEventListener('click', function () {

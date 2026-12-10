@@ -8,6 +8,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Time and clock',
     title: '🏁 Which lasts longer?',
     instructionIntro: 'Read the explanation.',
     btnMenu: 'Back to start',

@@ -166,9 +166,7 @@
     optionsEl.innerHTML = '';
     optionsEl.classList.toggle('options-row', !!round.question.inline);
     round.question.options.forEach(function (op) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'option-btn';
+      var btn = App.buttons.create('option-btn');
       btn.innerHTML = op.html;
       if (op.aria) btn.setAttribute('aria-label', op.aria);
       btn.addEventListener('click', function () { answer(op, btn); });
@@ -205,9 +203,7 @@
     optionsEl.innerHTML = '';
     optionsEl.classList.toggle('options-row', !!round.question.inline);
     round.question.options.forEach(function (op) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'option-btn';
+      var btn = App.buttons.create('option-btn');
       btn.innerHTML = op.html;
       if (op.aria) btn.setAttribute('aria-label', op.aria);
       btn.addEventListener('click', function () { answer(op, btn); });

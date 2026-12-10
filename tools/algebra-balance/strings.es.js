@@ -12,6 +12,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Álgebra',
     title: '⚖️ La balanza',
     instructionMenu: 'Elige qué quieres practicar',
     btnMenu: 'Volver al inicio',

@@ -7,7 +7,7 @@
   'use strict';
 
   App.i18n.register({
-    title: '🧮 Los Números',
+    title: '📶 Ordenar números',
     instructionMenu: 'Elige qué quieres practicar',
     expoInstruction: 'Antes de jugar, lee la explicación.',
     realInstruction: 'Esto se usa en la vida real.',

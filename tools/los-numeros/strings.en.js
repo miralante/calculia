@@ -26,7 +26,7 @@
     slideVsEnterosTitle: 'Natural and Integers',
     slideVsDecimalesTitle: 'Natural and Decimals',
     title: 'Number Types',
-    titleH1: '🔢 Number Types',
+    hubTitle: '🔢 The numbers',
 
     galleryIntro: 'Look and flip the cards.',
     slideCount: '{i} of {n}',

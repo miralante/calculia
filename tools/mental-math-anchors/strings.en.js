@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Subtraction and Mental Math',
     answerIs: 'The answer is {answer}.',
     title: '🧠 Subtraction and Mental Math',
     instructionMenu: 'Choose what you want to practise',

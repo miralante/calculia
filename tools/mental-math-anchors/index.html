@@ -17,9 +17,9 @@
   <div class="container">
     <header>
       <div data-suite-header data-suite-logo="../../assets/img/icono.svg" data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
-      <div class="suite-chrome-activity" data-suite-activity data-suite-icon="🖐️">
+      <div class="suite-chrome-activity" data-suite-activity data-suite-icon="🧠">
         <a href="../mental-math/" class="back-link" data-i18n="core.back">Volver</a>
-        <h1 data-i18n="activity.anchors.name">Sumar y restar 1, 5 y 10</h1>
+        <h1 data-i18n="hubTitle" data-hub-subtitle="activity.anchors.name" data-hub-subtitle-icon="🖐️">Restar y Cálculo Mental</h1>
       </div>
       <span class="stars" data-suite-stars id="stars">0 ⭐</span>
     </header>
@@ -49,11 +49,12 @@
           <p id="explanation" aria-live="polite"></p>
         </div>
       </div>
-      <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next">Siguiente →</button>
+      <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next" data-suite-flow-button>Siguiente →</button>
     </section>
 
 
     </main>
+    <div data-suite-flow-block></div>
     <footer data-suite-footer data-suite-base="../../" data-suite-contact="hello@apptonomia.uk"></footer>
   </div>
 
@@ -73,6 +74,7 @@
   <script src="../../assets/js/activity-glue.js"></script>
   <script src="../../assets/js/classic-quiz.js"></script>
   <script src="../../assets/js/mental-math-activity.js"></script>
+  <script src="../../assets/js/hub-subtitle.js"></script>
   <script src="app.js"></script>
     <script src="../../assets/js/sw-register.js"></script>
   <script src="../../assets/js/locale-picker-config.js"></script>

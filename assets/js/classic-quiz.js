@@ -120,9 +120,7 @@
       grid.className = 'menu-grid';
       Object.keys(host.activities).forEach(function (id) {
         var act = host.activities[id];
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn-activity';
+        var btn = App.buttons.create('btn-activity');
         btn.innerHTML = '<span>' + App.i18n.t('activity.' + id + '.name') + '</span>' +
           '<span class="detail-card">' + App.i18n.t('activity.' + id + '.detail') + '</span>';
         /* The pictogram goes in as text, never as markup: some of them are
@@ -191,9 +189,7 @@
       el.options.innerHTML = '';
       el.options.classList.toggle('options-row', !!q.inline);
       q.options.forEach(function (op) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'option-btn';
+        var btn = App.buttons.create('option-btn');
         btn.innerHTML = op.html;
         if (op.aria) btn.setAttribute('aria-label', op.aria);
         btn.addEventListener('click', function () { host.answer(op, btn); });

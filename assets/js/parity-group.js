@@ -204,9 +204,7 @@
 
   /* A tile of the tray: a button of the ordering game. */
   function tileEl(v, picked) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'btn btn-secondary order-tile' + (picked ? ' is-selected' : '');
+    var b = App.buttons.create('btn btn-secondary order-tile' + (picked ? ' is-selected' : ''));
     b.textContent = String(v);
     b.setAttribute('data-value', String(v));
     return b;
@@ -328,15 +326,9 @@
     st.ctx = ctx;
     st.min = range.min;
     st.max = range.max;
-    /* The name of this activity goes to the SUBTITLE of the header, with its icon. The
-       activities that group numbers draw the tile of the game, the very one the card of the
-       hub shows, in the title too, so the icon is the same thing everywhere. */
-    if (App.suiteChrome) {
-      var tile = ctx.current.tile ? P.tile(ctx.current.tile) : '';
-      var heading = document.querySelector('[data-suite-activity] h1');
-      if (tile && heading) App.suiteChrome.setTitle(heading.textContent, tile);
-      App.suiteChrome.setSubtitle(ctx.current.name(), tile || ctx.current.picto);
-    }
+    /* The subtitle is this activity's card: its name and its picto, as the hub shows them. The
+       title and its logo are the hub's card (written into the page by scripts/build/header-icons.js). */
+    if (App.suiteChrome) App.suiteChrome.setSubtitle(ctx.current.name(), ctx.current.picto);
     newRound();
     ctx.show('#screenAgrupa');
   }

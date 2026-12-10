@@ -9,6 +9,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Divisores y múltiplos',
     title: '🔎 Primo o compuesto',
     btnMenu: 'Volver al inicio',
 

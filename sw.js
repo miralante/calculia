@@ -14,7 +14,7 @@
    the load with net::ERR_FAILED ("No se puede acceder a este sitio")
    on every activity link. Reproduced against production with a one-off probe (removed; see git history).
    ============================================================ */
-var VERSION = 'calculia-v920';
+var VERSION = 'calculia-v922';
 
 var FILES = [
   './',
@@ -726,6 +726,7 @@ var FILES = [
   // shared shell files added by scripts/dev/sync-sw-files.js
   './assets/js/parity-shared.js',
   './assets/js/parity-group.js',
+  './assets/js/hub-subtitle.js',
   './assets/css/parity.css',
   // shared shell files added by scripts/dev/sync-sw-files.js
   './assets/js/algebra-questions.js',

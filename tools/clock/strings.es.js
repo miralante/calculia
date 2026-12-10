@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Tiempo y reloj',
     title: '🕐 El Reloj',
     instruction: 'Mira el reloj. Elige la hora correcta.',
     modesTitle: 'Elige una actividad',
@@ -38,6 +39,7 @@
     setIncrement: 'Subir',
     setDecrement: 'Bajar',
     setConfirm: 'Comprobar',
+    hubSubtitleElapsed: '¿Cuánto tiempo pasa?',
     elapsedFrom: 'Antes',
     elapsedTo: 'Después',
     elapsedNow: 'Ahora',

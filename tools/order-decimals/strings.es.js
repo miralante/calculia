@@ -6,6 +6,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Ordenar números',
     title: '🔹 Ordenar decimales',
     instructionIntro: 'Pon los decimales de menor a mayor.',
     transfer: 'Lo usas para comparar tiempos, precios y pesos con céntimos y décimas.',

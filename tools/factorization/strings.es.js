@@ -6,6 +6,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Divisores y múltiplos',
     title: '🌳 Factorización',
     instruction: 'Elige la descomposición en factores primos.',
     explain: '{a} = {r}: sus factores primos son {r}.',

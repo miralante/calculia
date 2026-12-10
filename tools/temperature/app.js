@@ -616,5 +616,7 @@
 
   paintStars();
   showMenu();
+  /* The title is the hub («Los números»); this activity's own name goes to the subtitle. */
+  if (App.suiteChrome) App.suiteChrome.setSubtitle(App.i18n.t('title'));
 
 })();

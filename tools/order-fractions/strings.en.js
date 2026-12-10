@@ -8,7 +8,8 @@
   'use strict';
 
   App.i18n.register({
-    title: '🍰 Ordering fractions',
+    hubTitle: 'Order numbers',
+    title: '🍰 Order fractions',
     instructionIntro: 'Put the fractions from smallest to largest.',
     transfer: 'You use it to tell which part of a pizza, a cake or an hour is bigger.',
 

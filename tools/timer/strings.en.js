@@ -8,6 +8,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Time and clock',
     title: '⏲️ Timer',
     instruction: 'Choose how long you want to measure. The count goes up from zero.',
     choice: {

@@ -8,6 +8,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Tiempo y reloj',
     title: '🏁 ¿Cuál dura más?',
     instructionIntro: 'Lee la explicación.',
     btnMenu: 'Volver al inicio',

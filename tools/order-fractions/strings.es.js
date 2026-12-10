@@ -8,6 +8,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Ordenar números',
     title: '🍰 Ordenar fracciones',
     instructionIntro: 'Pon las fracciones de menor a mayor.',
     transfer: 'Lo usas para saber qué parte de una pizza, una tarta o una hora es más grande.',

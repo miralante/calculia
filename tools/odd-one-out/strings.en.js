@@ -7,7 +7,7 @@
   'use strict';
 
   App.i18n.register({
-    title: '🔎 What does not belong?',
+    title: '🔎 What doesn\'t belong?',
     instruction: 'Look at the three pictures. Tap the one that does not go with the others.',
     startButton: 'Start practising →',
     question: 'Which one does not belong?',

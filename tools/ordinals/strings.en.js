@@ -17,6 +17,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: '🔢 The numbers',
     title: '🥇 Ordinal Numbers',
     instruction: 'Learn which place each one takes.',
 

@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Fracciones y decimales',
     title: '🍕 Fracciones',
     instructionMenu: 'Elige qué quieres practicar',
     btnBackToMenu: '← Otras actividades',

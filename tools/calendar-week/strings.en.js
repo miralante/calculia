@@ -10,6 +10,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'The Calendar',
     title: '📅 The Calendar',
     instructionMenu: 'Choose what you want to practise',
     btnMenu: 'Back to start',

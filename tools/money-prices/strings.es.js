@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Dinero',
     title: '💰 Dinero',
     instructionMenu: 'Elige qué quieres practicar',
     notaMonedero: '💶 Para pagar con monedas de verdad, entra en {link}.',

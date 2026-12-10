@@ -62,9 +62,7 @@
     function comaGapButton(i) {
       var isPlaced = comaPlaced === i;
       var isWrong = comaWrongGap === i;
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'comma-gap' + (isPlaced ? ' is-placed' : '') + (isWrong ? ' is-wrong' : '');
+      var btn = App.buttons.create('comma-gap' + (isPlaced ? ' is-placed' : '') + (isWrong ? ' is-wrong' : ''));
       btn.setAttribute('data-gap', String(i));
       btn.setAttribute('aria-label', comaT(isPlaced ? 'gapFilledAria' : 'gapEmptyAria'));
       btn.disabled = !comaWaiting;

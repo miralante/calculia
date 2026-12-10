@@ -12,6 +12,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Datos y gráficos',
     title: '📊 Datos y gráficos',
     instructionMenu: 'Elige qué quieres practicar',
     btnMenu: 'Volver al inicio',

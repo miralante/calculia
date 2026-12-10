@@ -8,6 +8,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Tiempo y reloj',
     title: '⌛ Unidades de tiempo',
     instructionIntro: 'Lee la explicación.',
     btnMenu: 'Volver al inicio',

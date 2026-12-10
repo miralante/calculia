@@ -98,9 +98,7 @@
         optionsEl.className = 'stack options';
         if (sheet.question.inline) optionsEl.classList.add('options-row');
         sheet.question.options.forEach(function (op, j) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'option-btn';
+          var btn = App.buttons.create('option-btn');
           btn.innerHTML = op.html;
           if (op.aria) btn.setAttribute('aria-label', op.aria);
           btn.addEventListener('click', function () { selectOption(i, j); });

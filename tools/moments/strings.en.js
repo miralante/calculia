@@ -8,6 +8,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Time and clock',
     title: '🌅 Moments of the day',
     instructionIntro: 'Read the explanation.',
     btnMenu: 'Back to start',

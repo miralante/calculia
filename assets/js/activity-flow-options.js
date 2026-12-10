@@ -342,9 +342,7 @@
        activity or the question keeps their order. A typed answer has no options. */
     var options = typed ? [] : App.shuffle.options(view.options, ctx.config.keepOrder || view.keepOrder);
     options.forEach(function (option) {
-      var button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'btn option-btn';
+      var button = App.buttons.create('btn option-btn');
       button.innerHTML = option.html;
       button.setAttribute('aria-label', option.aria);
       button.addEventListener('click', function () {

@@ -110,6 +110,8 @@
     },
 
     group: {
+      /* The activity's own name: the title of its page (the subactivity goes to the subtitle). */
+      title: 'Pares e impares',
       conoce: { name: 'Conoce los pares e impares', detail: 'Mira los puntos: ¿sobra uno o van todos en parejas?' },
       agrupaBasic: { name: 'Agrupa los números del 0 al 9', detail: 'Pares e impares con los números básicos.' },
       agrupaBig: { name: 'Agrupa los números mayores que 9', detail: 'Pares e impares con números de dos cifras o más.' }

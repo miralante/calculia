@@ -6,6 +6,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Order numbers',
     title: '➖ Order negatives',
     instructionIntro: 'Put the negative numbers from smallest to largest.',
     transfer: 'You use this to read a thermometer or the floors of a car park.',

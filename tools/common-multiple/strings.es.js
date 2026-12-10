@@ -9,6 +9,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Divisores y múltiplos',
     title: '🔁 Mínimo común múltiplo',
     btnMenu: 'Volver al inicio',
 

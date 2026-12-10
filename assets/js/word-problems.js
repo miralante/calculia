@@ -74,9 +74,7 @@
 
       function renderOptions(p) {
         p.options.forEach(function (value) {
-          var button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'btn btn-secondary problem-option';
+          var button = App.buttons.create('btn btn-secondary problem-option');
           button.textContent = String(value);
           button.addEventListener('click', function () { choose(p, value, button); });
           optionsEl.appendChild(button);
@@ -97,9 +95,7 @@
         pad.className = 'answer-pad';
         var keys = [];
         function addKey(label, aria, action, extraClass) {
-          var key = document.createElement('button');
-          key.type = 'button';
-          key.className = 'btn btn-secondary answer-key' + (extraClass ? ' ' + extraClass : '');
+          var key = App.buttons.create('btn btn-secondary answer-key' + (extraClass ? ' ' + extraClass : ''));
           key.textContent = label;
           if (aria) key.setAttribute('aria-label', aria);
           key.addEventListener('click', action);

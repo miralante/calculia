@@ -11,6 +11,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Algebra',
     title: '⚖️ The balance',
     instructionMenu: 'Choose what you want to practise',
     btnMenu: 'Back to start',

@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Restar y Cálculo Mental',
     answerIs: 'La respuesta es {answer}.',
     title: '🧠 Restar y Cálculo Mental',
     instructionMenu: 'Elige qué quieres practicar',

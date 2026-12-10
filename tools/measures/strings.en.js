@@ -10,7 +10,7 @@
   'use strict';
 
   App.i18n.register({
-    title: '📏 Measures',
+    title: '📏 Measures and scales',
     instruction: 'Choose what you want to practise',
     btnMenu: 'Back to start',
     endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',

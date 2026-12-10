@@ -6,6 +6,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Order numbers',
     title: '🔹 Order decimals',
     instructionIntro: 'Put the decimals from smallest to largest.',
     transfer: 'You use this to compare times, prices and weights with cents and tenths.',

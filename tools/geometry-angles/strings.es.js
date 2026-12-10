@@ -11,6 +11,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Geometría',
     title: '📐 Geometría',
     instructionMenu: 'Elige qué quieres practicar',
     btnMenu: 'Volver al inicio',

@@ -230,9 +230,7 @@
       var cont = $('#levelsGrid');
       cont.innerHTML = '';
       GROUPS_DATA.levels.forEach(function (level) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn-activity';
+        var btn = App.buttons.create('btn-activity');
         var done = groupsLevelDone(level);
         btn.innerHTML =
           '<span class="picto" aria-hidden="true">' + (level.icon || groupsLevelIcon(level)) + '</span>' +
@@ -548,13 +546,11 @@
       var gridEl = $('#groupsOptions');
       gridEl.innerHTML = '';
       roundData.options.forEach(function (value) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
+        var btn = App.buttons.create('option-btn' + (/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(String(value)) ? ' option-btn--word' : ''));
         /* Una frase ("4 decenas", "3 medias docenas") no cabe en una
            celda de tres columnas a 375px con el tamaño de titular: se
            salía del botón. Los dígitos sí caben, así que el tamaño sólo
            baja cuando la opción es texto. */
-        btn.className = 'option-btn' + (/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(String(value)) ? ' option-btn--word' : '');
         btn.textContent = value;
         btn.addEventListener('click', function () { groupsAnswer(btn, value, roundData); });
         gridEl.appendChild(btn);

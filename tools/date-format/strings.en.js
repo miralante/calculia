@@ -8,6 +8,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Time and clock',
     ui: { realLabel: 'Real-life examples' },
     btnMenu: 'Back to start',
     title: '📅 Read dates',

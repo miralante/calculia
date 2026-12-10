@@ -116,6 +116,8 @@
       hint: 'Count again. First the balls of the colour asked, then all the balls.',
       rightOne: 'There is 1 {color} ball out of {total}. The probability is 1/{total}.',
       rightMany: 'There are {n} {color} balls out of {total}. The probability is {n}/{total}.',
+      rightNone: 'There are no {color} balls. The probability is 0/{total}: it is impossible.',
+      rightAll: 'All the balls are {color}. The probability is {total}/{total}: it is certain.',
       other: 'Another bag'
     }
   }, 'en');

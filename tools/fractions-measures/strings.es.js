@@ -6,7 +6,7 @@
   'use strict';
 
   App.i18n.register({
-    title: '🍕 Fracciones',
+    title: '🍕 Fracciones y decimales',
     instruction: 'Elige qué quieres practicar',
 
     activity: {

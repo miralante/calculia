@@ -3,10 +3,10 @@
 
   App.i18n.register({
     title: '🔢 Las Tablas',
-    titleAdd: '🔢 Las Tablas de sumar',
-    titleMultiply: '🔢 Las Tablas de multiplicar',
-    titleSubtract: '🔢 Las Tablas de restar',
-    titleDivide: '🔢 Las Tablas de dividir',
+    titleAdd: '➕ Tablas de sumar',
+    titleMultiply: '✖️ Tablas de multiplicar',
+    titleSubtract: '➖ Tablas de restar',
+    titleDivide: '➗ Tablas de dividir',
     instruction: 'Elige qué quieres practicar',
     instructionAdd: '➕ Elige la tabla de sumar que quieres practicar.',
     instructionMultiply: '✖️ Elige la tabla de multiplicar que quieres practicar.',

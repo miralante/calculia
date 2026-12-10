@@ -182,30 +182,9 @@
   function start(id) {
     activity = NUMBERS_DATA.activities[id];
     activity.id = id;
-    /* The heading next to the back link names the sub-activity we are in
-       (the sub-activity's own name from strings.<locale>.js), not the tool. */
-    var heading = document.querySelector('[data-suite-activity] h1');
-    if (heading) {
-      /* The picto goes in the heading next to the name. The name has its own
-         span with data-i18n, so the locale pass changes only the text and
-         keeps the picto. */
-      /* The page marks the h1 as data-i18n="title" (the tool name); this
-         heading now holds the activity, so the mark must go or the locale
-         pass would put the tool name back. */
-      heading.removeAttribute('data-i18n');
-      heading.innerHTML = '';
-      if (activity.picto) {
-        var pictoEl = document.createElement('span');
-        pictoEl.className = 'activity-icon';
-        pictoEl.setAttribute('aria-hidden', 'true');
-        pictoEl.textContent = activity.picto;
-        heading.appendChild(pictoEl);
-      }
-      var nameEl = document.createElement('span');
-      nameEl.setAttribute('data-i18n', 'activity.' + id + '.name');
-      nameEl.textContent = App.i18n.t('activity.' + id + '.name');
-      heading.appendChild(nameEl);
-    }
+    /* The title (h1) is the hub's name, written by the page (its data-i18n). The sub-activity
+       we are in goes to the SUBTITLE of the header, with its picto, as in the other activities. */
+    if (App.suiteChrome) App.suiteChrome.setSubtitle(App.i18n.t('activity.' + id + '.name'), activity.picto);
     if (activity.hasExpoReal) {
       startExpoScreen(id);
       return;
@@ -299,9 +278,7 @@
     optionsEl.innerHTML = '';
     optionsEl.classList.toggle('options-row', !!round.question.inline);
     round.question.options.forEach(function (op) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'option-btn';
+      var btn = App.buttons.create('option-btn');
       btn.innerHTML = op.html;
       if (op.aria) btn.setAttribute('aria-label', op.aria);
       btn.addEventListener('click', function () { answer(op, btn); });

@@ -12,6 +12,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Data and charts',
     title: '📊 Data and charts',
     instructionMenu: 'Choose what you want to practise',
     btnMenu: 'Back to start',

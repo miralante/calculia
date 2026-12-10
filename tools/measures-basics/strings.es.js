@@ -10,6 +10,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Medidas y escalas',
     title: '📏 Medidas',
     instructionMenu: 'Elige qué quieres practicar',
     btnMenu: 'Volver al inicio',

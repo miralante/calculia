@@ -7,7 +7,8 @@
   'use strict';
 
   App.i18n.register({
-    title: '🛗 Sube y baja',
+    hubTitle: '🔢 Los números',
+    title: '🌡️ Sube y baja',
 
     menu: {
       intro: '¿Qué quieres practicar?'

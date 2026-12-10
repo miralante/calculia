@@ -6,6 +6,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Divisors and multiples',
     title: '🌳 Factorization',
     instruction: 'Choose the breakdown into prime factors.',
     explain: '{a} = {r}: its prime factors are {r}.',

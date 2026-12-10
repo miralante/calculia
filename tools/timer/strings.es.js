@@ -8,6 +8,7 @@
   'use strict';
 
   App.i18n.register({
+    hubTitle: 'Tiempo y reloj',
     title: '⏲️ Temporizador',
     instruction: 'Elige cuánto tiempo quieres medir. Pulsa Empezar cuando quieras; la cuenta sube desde cero.',
     choice: {
