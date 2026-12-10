@@ -14,6 +14,7 @@
     demo: { badge: 'Demo' },
     group: {
       types: { name: 'Number types', detail: 'Natural numbers, integers, decimals and fractions.' },
+      contar: { name: 'Counting numbers', detail: 'One by one, two by two, five by five…' },
       temperature: { name: 'Up and down', detail: 'Numbers below zero: the elevator and the water thermometer.' },
       unidades: { name: 'Ones, tens, hundreds', detail: 'What number is it?' },
       ordinals: { name: 'Ordinal Numbers', detail: 'First, second, third…' }

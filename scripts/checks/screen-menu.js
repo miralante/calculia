@@ -12,7 +12,8 @@
 /* The 10 pages with a menu of several activities, not yet split (slugs under tools/). */
 var LEGACY = [
   'operations', 'percent', 'problems', 'quantities',
-  'temperature', 'wallet', 'linear-functions', 'operation-concepts', 'scale', 'shapes'
+  'temperature', 'wallet', 'linear-functions', 'operation-concepts', 'scale', 'shapes',
+  'count-numbers'
 ];
 
 /* The page types that may list activity cards. */
