@@ -181,6 +181,12 @@
     return out;
   }
 
+  /* One whole unit of the game: 1 for «uno», 2 for «dos», 1000 for «mil»;
+     10 or 100 in the decimal games (1,0 or 1,00). */
+  function wholeUnit() {
+    return isDecimal() ? Math.pow(10, places()) : activity.step;
+  }
+
   /* The whole numbers from `from` to `to` units (x,0 or x,00 in the smallest
      unit). */
   function wholeStarts(unit, from, to) {
@@ -198,37 +204,19 @@
   function startCounter(level) {
     var step = activity.step;
     counter.min = 0;
-    if (isDecimal()) {
-      /* Empieza en un entero aleatorio (x,0 o x,00) entre 2 y 8, y el
-         contador va de 0 a 10: se puede subir y bajar dos unidades o más
-         sin salirse. */
-      var unit = Math.pow(10, places());
-      counter.max = 10 * unit;
-      counter.start = drawRound('contador:' + activity.id + ':' + level.id, wholeStarts(unit, 2, 8));
-    } else {
-      counter.max = activity.max + 4 * step;
-      if (activity.tipo === 'salto9') {
-        /* Empieza en la cifra que llega a 9 (o en la que acaba de saltar):
-           el primer toque del botón es justo el salto que se quiere ver. */
-        var limite = App.utils.drawRound('contador:' + activity.id + ':' + level.id, activity.limites);
-        counter.start = level.dir === 'up' ? limite - 1 : limite;
-      } else {
-        counter.start = level.dir === 'up' ? activity.min : counter.max;
-      }
-    }
+    counter.max = activity.tipo === 'salto9' ? activity.max + 4 * step : 10 * wholeUnit();
+    counter.start = drawStart(level);
     counter.value = counter.start;
     counter.before = null;
     show(screenCounter);
     paintCounter();
   }
 
-  /* The decimal games have two jump buttons, +0,1 (or +0,01) and −0,1 (or
-     −0,01). The other games jump in the direction of their level. */
+  /* Two jump buttons, − and +, both visible: the child goes up and down
+     in the same game. */
   function paintCounter() {
-    var up = round.level.dir === 'up';
     var decimal = isDecimal();
-    var step = activity.step;
-    counterInstruction.textContent = App.i18n.t(decimal ? 'counterBoth' : (up ? 'counterUp' : 'counterDown'), { step: stepText() });
+    counterInstruction.textContent = App.i18n.t('counterBoth', { step: stepText() });
     counterNumber.innerHTML = paintValue(counter.value, changedPositions(counter.before, counter.value));
     var words = decimal ? '' : numberToWords(counter.value);
     counterWords.textContent = words;
@@ -237,11 +225,9 @@
       '<span class="count-before-label">' + App.i18n.t('counterBefore') + '</span>' +
       paintValue(counter.before, null);
     counterBefore.classList.toggle('hidden', counter.before === null);
-    var upSign = decimal || up ? 1 : -1;
-    counterJump.textContent = (upSign > 0 ? '+' : '−') + stepText();
-    counterJump.disabled = blocked(upSign);
+    counterJump.textContent = '+' + stepText();
+    counterJump.disabled = blocked(1);
     counterJumpDown.textContent = '−' + stepText();
-    counterJumpDown.classList.toggle('hidden', !decimal);
     counterJumpDown.disabled = blocked(-1);
   }
 
@@ -258,7 +244,23 @@
     paintCounter();
   }
 
+  /* A random start for the counter, drawn again each time («Empezar de
+     nuevo» gives another one). In the decimal games it is always a whole
+     number (x,0 or x,00). */
+  function drawStart(level) {
+    var key = 'contador:' + activity.id + ':' + level.id;
+    if (activity.tipo === 'salto9') {
+      /* Empieza justo antes de la cifra que llega a 9: el primer toque de +
+         es el salto que se quiere ver, y el de − lo deshace. */
+      return drawRound(key, activity.limites) - 1;
+    }
+    /* Entre 2 y 8 unidades enteras: se puede subir y bajar dos unidades o
+       más sin salirse del contador (0 a 10 unidades). */
+    return drawRound(key, wholeStarts(wholeUnit(), 2, 8));
+  }
+
   function resetCounter() {
+    counter.start = drawStart(round.level);
     counter.value = counter.start;
     counter.before = null;
     paintCounter();
@@ -468,7 +470,7 @@
 
   /* ---- Eventos ---- */
   btnNext.addEventListener('click', next);
-  counterJump.addEventListener('click', function () { jump(isDecimal() || round.level.dir === 'up' ? 1 : -1); });
+  counterJump.addEventListener('click', function () { jump(1); });
   counterJumpDown.addEventListener('click', function () { jump(-1); });
   $('#counterReset').addEventListener('click', resetCounter);
   $('#counterPlay').addEventListener('click', beginRound);
