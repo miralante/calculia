@@ -32,7 +32,7 @@ var DATA = {
     { id: 'Fracciones',   kind: 'expo',    visual: 'typeFraccion' },
     { id: 'Fracciones',   kind: 'real',    pics: ['pizza', 'clock'] },
     { id: 'Decimales',    kind: 'expo',    visual: 'typeDecimal' },
-    { id: 'Decimales',    kind: 'real',    pics: ['coin', 'ruler', 'pi'] },
+    { id: 'Decimales',    kind: 'real',    pics: ['coin', 'ruler', 'kilo'] },
     { id: 'VsEnteros',    kind: 'compare', visual: 'compNE' },
     { id: 'VsDecimales',  kind: 'compare', visual: 'compND' }
   ],
@@ -118,10 +118,10 @@ var DATA = {
       '<line x1="14" y1="34" x2="14" y2="46"/><line x1="26" y1="34" x2="26" y2="42"/><line x1="38" y1="34" x2="38" y2="46"/>' +
       '<line x1="50" y1="34" x2="50" y2="42"/><line x1="62" y1="34" x2="62" y2="46"/><line x1="74" y1="34" x2="74" y2="42"/><line x1="86" y1="34" x2="86" y2="46"/>' +
       '</g></svg>',
-    pi: '<svg viewBox="0 0 100 100" aria-hidden="true">' +
-      '<circle cx="50" cy="50" r="38" fill="#EDE7F6" stroke="#7E57C2" stroke-width="4"/>' +
-      '<line x1="12" y1="50" x2="88" y2="50" stroke="#5E35B1" stroke-width="3" stroke-linecap="round"/>' +
-      '<text x="50" y="42" text-anchor="middle" font-size="24" font-weight="800" fill="#5E35B1" font-family="Nunito, sans-serif">π</text>' +
+    kilo: '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+      '<path d="M36 32 Q36 10 50 10 Q64 10 64 32" fill="none" stroke="#8D6E63" stroke-width="5"/>' +
+      '<rect x="10" y="30" width="80" height="60" rx="10" fill="#FFCC80" stroke="#E65100" stroke-width="3"/>' +
+      '<text x="50" y="68" text-anchor="middle" font-size="20" font-weight="800" fill="#E65100" font-family="Nunito, sans-serif">0,5 kg</text>' +
       '</svg>'
   }
 };

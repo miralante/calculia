@@ -44,7 +44,7 @@ const LESSON = [
     traits: [['Tienen una coma (,)', 'Lo que va después de la coma vale menos de 1'],
       ['They have a decimal point (.)', 'What comes after the point is less than 1']] },
   { kind: 'real', title: ['Decimales', 'Decimals'],
-    examples: [['1,99 €', '1,5 m', '3,14'], ['$1.99', '1.5 m', '3.14']] },
+    examples: [['1,99 €', '1,5 m', '0,5 kg'], ['$1.99', '1.5 m', '0.5 kg']] },
   { kind: 'compare', title: ['Naturales y Enteros', 'Natural and Integers'] },
   { kind: 'compare', title: ['Naturales y Decimales', 'Natural and Decimals'] },
 ];
@@ -221,13 +221,13 @@ async function testStartOverFromTheLastSlide(browser, base) {
   }
 }
 
-async function testBackFromTheFirstSlideWrapsToTheLast(browser, base) {
-  /* The arrows wrap, as app.js documents: ← on the first slide shows the last one.
-     On the last slide the arrows leave, so the way forward is «Terminar» or «Empezar otra vez». */
+async function testBackFromTheFirstSlideStays(browser, base) {
+  /* No loop, as app.js documents (goSlide clamps the index): ← on the first slide stays on it.
+     The way round is «→», and on the last slide the way forward is «Terminar» or «Empezar otra vez». */
   const { context, page } = await openGallery(browser, base, 'es');
   try {
     await page.locator('#slidePrev').click();
-    await checkCard(page, TOTAL - 1, 'es');
+    await checkCard(page, 0, 'es');
   } finally {
     await context.close();
   }
@@ -261,7 +261,7 @@ const TESTS = [
   ['walks the ten slides in English', testEnglishCards],
   ['finishing gives one star, kept after a reload', testFinishGivesOneStarAndKeepsIt],
   ['"Empezar otra vez" goes back to the first slide', testStartOverFromTheLastSlide],
-  ['← on the first slide goes to the last one', testBackFromTheFirstSlideWrapsToTheLast],
+  ['← on the first slide stays on the first one', testBackFromTheFirstSlideStays],
   ['no sideways scroll at 320, 375, 768 or 1280 px', testNoHorizontalScrollOnAnyWidth],
 ];
 

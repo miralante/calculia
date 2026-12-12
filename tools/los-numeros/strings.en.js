@@ -15,7 +15,7 @@
     slideFraccionesTitle: 'Fractions',
     slideFraccionesReal: '1/4 pizza · 1/2 hour',
     slideDecimalesTitle: 'Decimals',
-    slideDecimalesReal: '$1.99 · 1.5 m · 3.14',
+    slideDecimalesReal: '$1.99 · 1.5 m · 0.5 kg',
 
     /* Characteristics of each type: shown on the exposition card,
        under the drawing. Each trait is separated by « · ». */

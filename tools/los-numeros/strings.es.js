@@ -15,7 +15,7 @@
     slideFraccionesTitle: 'Fracciones',
     slideFraccionesReal: '1/4 pizza · 1/2 de hora',
     slideDecimalesTitle: 'Decimales',
-    slideDecimalesReal: '1,99 € · 1,5 m · 3,14',
+    slideDecimalesReal: '1,99 € · 1,5 m · 0,5 kg',
 
     /* Características de cada tipo: se muestran en la card de
        exposición, debajo del dibujo. Cada rasgo va separado por « · ». */
