@@ -9,8 +9,12 @@
        'secuencia' — una serie de cuatro números y el que falta.
        'salto9'    — la misma serie, pero el número que falta está justo
                      después de una cifra que llega a 9 (9 → 10, 99 → 100).
-       'decimal'   — la misma serie, contada de décima en décima. Aquí los
-                     valores son DÉCIMAS: 1 es 0,1 y 20 es 2,0.
+       'decimal'   — la misma serie, contada de décima en décima (places 1)
+                     o de centésima en centésima (places 2). Aquí los valores
+                     son la unidad más pequeña: con places 1, 1 es 0,1 y 20
+                     es 2,0; con places 2, 1 es 0,01. Cada ronda tiene una
+                     pregunta que cruza de ,9 a la unidad y otra que cruza de
+                     la unidad a ,1 (ver app.js).
    - `step` es el salto; `min` y `max` el primer y el último número con los
      que puede empezar una serie hacia delante. Hacia atrás la serie sale
      de max + 4 · step para que los cinco números entren en el rango.
@@ -74,10 +78,18 @@ var DATA = {
       levels: [{ id: 'salto9_1', dir: 'up' }, { id: 'salto9_2', dir: 'down' }]
     },
 
-    /* Contar decimales: de décima en décima. Los valores son décimas. */
+    /* Contar decimales: de décima en décima. Los valores son décimas
+       (places 1) y el contador va de 0,1 en 0,1 desde un entero. */
     decimales: {
-      picto: '📏', tipo: 'decimal', step: 1, min: 1, max: 20,
+      picto: '📏', tipo: 'decimal', places: 1, step: 1, min: 1, max: 100,
       levels: [{ id: 'decimales1', dir: 'up' }, { id: 'decimales2', dir: 'down' }]
+    },
+
+    /* Contar centésimas: la misma pantalla, de centésima en centésima
+       (places 2). El contador va de 0,01 en 0,01. */
+    centesimas: {
+      picto: '🔍', tipo: 'decimal', places: 2, step: 1, min: 1, max: 1000,
+      levels: [{ id: 'centesimas1', dir: 'up' }, { id: 'centesimas2', dir: 'down' }]
     }
   }
 };

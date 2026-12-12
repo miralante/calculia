@@ -18,7 +18,8 @@
       mil: { name: 'Thousand by thousand', detail: '1,000, 2,000, 3,000…' },
       millones: { name: 'Counting millions', detail: '1,000,000, 2,000,000…' },
       salto9: { name: 'The jump from 9 to 0', detail: 'When a digit reaches 9, it jumps to 0.' },
-      decimales: { name: 'Counting decimals', detail: '0.1 · 0.2 · 0.3…' }
+      decimales: { name: 'Counting decimals', detail: '0.1 · 0.2 · 0.3…' },
+      centesimas: { name: 'Counting hundredths', detail: '0.01 · 0.02 · 0.03…' }
     },
 
     /* Counter: the screen where the jump is seen before playing. */
@@ -40,6 +41,11 @@
     hintUp: 'Look at how much it goes up from one number to the next and make the same jump.',
     hintDown: 'Look at how much it goes down from one number to the next and make the same jump.',
     hintSalto: 'The digit that reaches 9 jumps to 0, and the digit on its left adds 1.',
+    /* Hints for the questions that cross the unit (from .9 to the unit and from the unit to .1). */
+    hintCruceUpNueve: 'When the decimals reach {nines}, the next number goes up to the unit.',
+    hintCruceUpUnidad: 'Right after the unit, the decimals start at {first}.',
+    hintCruceDownNueve: 'When the unit goes down, the decimals go to {nines}.',
+    hintCruceDownUnidad: 'When the decimals go down to 0, the number stays at the unit.',
     hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
 
     correctExplanation: '✅ Correct! The answer is: ',

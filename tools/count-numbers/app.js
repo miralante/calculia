@@ -6,12 +6,16 @@
    Los datos y los niveles están en data.js; el motor de la ronda
    (respuesta, pista, siguiente y refuerzo) es el compartido de
    assets/js/classic-quiz.js.
+   Contar decimales y centésimas (tipo 'decimal'): el contador empieza en
+   un entero aleatorio (x,0 o x,00) y sube o baja de una unidad mínima en
+   una unidad mínima. En cada ronda hay siempre una pregunta que cruza de
+   ,9 a la unidad y otra que cruza de la unidad a ,1.
    ============================================================ */
 (function () {
   'use strict';
 
   var TOOL_ID = 'count-numbers';
-  var $ = App.utils.$, shuffle = App.utils.shuffle;
+  var $ = App.utils.$, shuffle = App.utils.shuffle, drawRound = App.utils.drawRound;
   var POS_CLASS = App.placeValue.PLACE_CLASS;
   var numberToWords = App.numbersModel.numberToWords;
 
@@ -41,6 +45,9 @@
 
   var activity = null;
   var round = { level: null, index: 0, roundCorrect: 0, answered: false, attempts: 0, question: null };
+  /* The positions of the two boundary questions in the round being played
+     (see planRound). Null in the games that are not decimal. */
+  var roundPlan = null;
   var reinforcement = App.reinforce.session({
     titleKey: 'refuerzoTitulo',
     introKey: 'refuerzoIntro',
@@ -74,7 +81,7 @@
       explanationWrap: explanationWrap, explanation: explanationEl, btnNext: btnNext,
       progressFill: progressFill, progressText: progressText },
     perRound: DATA.perRound,
-    generate: function (level) { return generate(level); },
+    generate: function (level, index) { return generate(level, index); },
     answer: answer,
     paintStars: function () { paintStars(); },
     showGame: function () { show(screenTest); }
@@ -87,6 +94,27 @@
 
   function decimalSeparator() { return App.i18n.locale() === 'en' ? '.' : ','; }
 
+  function isDecimal() { return activity.tipo === 'decimal'; }
+
+  /* Decimal places of the game: 1 in «contar decimales», 2 in «centésimas».
+     0 in the games with whole numbers. */
+  function places() { return isDecimal() ? activity.places : 0; }
+
+  /* The jump of the counter: in the decimal games one whole unit (1,0 or
+     1,00 in the smallest unit), the series step otherwise. */
+  function counterStep() { return isDecimal() ? Math.pow(10, places()) : activity.step; }
+
+  /* The jump as the screen writes it: «1» for one whole unit. */
+  function counterStepText() {
+    return isDecimal() ? formatInt(counterStep() / Math.pow(10, places())) : stepText();
+  }
+
+  /* A string padded with leading zeros up to `len` characters. */
+  function padTo(s, len) {
+    while (s.length < len) s = '0' + s;
+    return s;
+  }
+
   /* A whole number with the thousands separator of the locale. */
   function formatInt(n) {
     var sep = App.utils.thousandsSeparator();
@@ -98,33 +126,40 @@
     return out;
   }
 
-  /* The value as it is read. In the decimals game the values are tenths:
-     1 is «0,1» and 20 is «2,0». */
+  /* The value as it is read. In the decimal games the values are the
+     smallest unit: with 1 decimal place 1 is «0,1» and 20 is «2,0»; with
+     2 places 1 is «0,01». */
   function textOf(v) {
-    if (activity.tipo !== 'decimal') return formatInt(v);
-    return formatInt(Math.floor(v / 10)) + decimalSeparator() + (v % 10);
+    if (!isDecimal()) return formatInt(v);
+    var p = places(), unit = Math.pow(10, p);
+    return formatInt(Math.floor(v / unit)) + decimalSeparator() + padTo(String(v % unit), p);
   }
 
   function stepText() { return textOf(activity.step); }
 
   /* The digits of a value, coloured by place, with the positions in
-     `changed` (0 = the rightmost digit) underlined. In the decimals game
-     the tenths digit is position 0 and wears its own colour. */
+     `changed` (0 = the rightmost digit) underlined. In the decimal games the
+     decimal digits are positions 0 to places-1 and wear their own colour;
+     the whole part goes on from there with the usual groups of three. */
   function paintValue(v, changed) {
-    var isDec = activity.tipo === 'decimal';
+    var isDec = isDecimal(), p = places();
     var s = digitsOf(v);
     var html = '<span class="pv-number">';
     for (var i = 0; i < s.length; i++) {
       var pos = s.length - 1 - i;
-      var cls = isDec && pos === 0 ? 'pv-digit--dec' : POS_CLASS[(isDec ? pos - 1 : pos) % 3];
+      var decimalDigit = isDec && pos < p;
+      var cls = decimalDigit ? 'pv-digit--dec' : POS_CLASS[(isDec ? pos - p : pos) % 3];
       if (changed && changed.indexOf(pos) !== -1) cls += ' count-changed';
       /* El separador va delante de la cifra que abre un grupo de tres
-         (posiciones 2, 5, 8… en un entero; en un decimal, la posición 0 es
-         la coma y los grupos del entero empiezan en 3, 6, 9…). */
-      var separator = isDec ? (pos === 0 || pos % 3 === 0) : (pos % 3 === 2);
+         (posiciones 2, 5, 8… en un entero). En un decimal, la coma va delante
+         de la primera cifra decimal (posición p-1) y los grupos del entero
+         empiezan contando desde la posición p. */
+      var separator = isDec
+        ? (pos === p - 1 || (!decimalDigit && (pos - p) % 3 === 2))
+        : (pos % 3 === 2);
       if (i > 0 && separator) {
         html += '<span class="pv-digit--sep">' +
-          (isDec && pos === 0 ? decimalSeparator() : App.utils.thousandsSeparator()) + '</span>';
+          (isDec && pos === p - 1 ? decimalSeparator() : App.utils.thousandsSeparator()) + '</span>';
       }
       html += '<span class="' + cls + '">' + s.charAt(i) + '</span>';
     }
@@ -132,11 +167,12 @@
   }
 
   /* The digits of a value as they are painted. A decimal always keeps its
-     whole part, so 0,1 is painted as «01»: without the leading zero the
-     comma would have nothing to sit on. */
+     whole part and every decimal place, so 0,1 is painted as «01» and 0,01
+     as «001»: without the leading zeros the comma would have nothing to
+     sit on. */
   function digitsOf(v) {
     var s = String(v);
-    return activity.tipo === 'decimal' && s.length < 2 ? '0' + s : s;
+    return isDecimal() ? padTo(s, places() + 1) : s;
   }
 
   /* Which digit positions change between two values (0 = the rightmost). */
@@ -152,6 +188,14 @@
     return out;
   }
 
+  /* The whole numbers from `from` to `to` units (x,0 or x,00 in the smallest
+     unit). */
+  function wholeStarts(unit, from, to) {
+    var list = [];
+    for (var d = from; d <= to; d++) list.push(d * unit);
+    return list;
+  }
+
   /* ============================================================
      Contador: ver el salto antes de jugar
      ============================================================ */
@@ -161,14 +205,23 @@
   function startCounter(level) {
     var step = activity.step;
     counter.min = 0;
-    counter.max = activity.max + 4 * step;
-    if (activity.tipo === 'salto9') {
-      /* Empieza en la cifra que llega a 9 (o en la que acaba de saltar):
-         el primer toque del botón es justo el salto que se quiere ver. */
-      var limite = App.utils.drawRound('contador:' + activity.id + ':' + level.id, activity.limites);
-      counter.start = level.dir === 'up' ? limite - 1 : limite;
+    if (isDecimal()) {
+      /* Empieza en un entero aleatorio (x,0 o x,00) entre 2 y 8, y el
+         contador va de 0 a 10: se puede subir y bajar dos unidades o más
+         sin salirse. */
+      var unit = Math.pow(10, places());
+      counter.max = 10 * unit;
+      counter.start = drawRound('contador:' + activity.id + ':' + level.id, wholeStarts(unit, 2, 8));
     } else {
-      counter.start = level.dir === 'up' ? activity.min : counter.max;
+      counter.max = activity.max + 4 * step;
+      if (activity.tipo === 'salto9') {
+        /* Empieza en la cifra que llega a 9 (o en la que acaba de saltar):
+           el primer toque del botón es justo el salto que se quiere ver. */
+        var limite = App.utils.drawRound('contador:' + activity.id + ':' + level.id, activity.limites);
+        counter.start = level.dir === 'up' ? limite - 1 : limite;
+      } else {
+        counter.start = level.dir === 'up' ? activity.min : counter.max;
+      }
     }
     counter.value = counter.start;
     counter.before = null;
@@ -178,23 +231,23 @@
 
   function paintCounter() {
     var up = round.level.dir === 'up';
-    var step = activity.step;
-    counterInstruction.textContent = App.i18n.t(up ? 'counterUp' : 'counterDown', { step: stepText() });
+    var step = counterStep();
+    counterInstruction.textContent = App.i18n.t(up ? 'counterUp' : 'counterDown', { step: counterStepText() });
     counterNumber.innerHTML = paintValue(counter.value, changedPositions(counter.before, counter.value));
-    var words = activity.tipo === 'decimal' ? '' : numberToWords(counter.value);
+    var words = isDecimal() ? '' : numberToWords(counter.value);
     counterWords.textContent = words;
     counterWords.classList.toggle('hidden', !words);
     counterBefore.innerHTML = counter.before === null ? '' :
       '<span class="count-before-label">' + App.i18n.t('counterBefore') + '</span>' +
       paintValue(counter.before, null);
     counterBefore.classList.toggle('hidden', counter.before === null);
-    counterJump.textContent = (up ? '+' : '−') + stepText();
+    counterJump.textContent = (up ? '+' : '−') + counterStepText();
     var after = counter.value + (up ? step : -step);
     counterJump.disabled = after < counter.min || after > counter.max;
   }
 
   function jump() {
-    var step = activity.step;
+    var step = counterStep();
     var after = counter.value + (round.level.dir === 'up' ? step : -step);
     if (after < counter.min || after > counter.max) return;
     counter.before = counter.value;
@@ -229,10 +282,36 @@
     return list;
   }
 
-  function generate(level) {
+  /* The two boundary questions of a decimal game: the series that goes from
+     ,9 to the unit («nine») and the one that goes from the unit to ,1
+     («unit»). Going down, the same two boundaries are crossed the other way. */
+  function crossingAt(index) {
+    if (!roundPlan || !isDecimal()) return null;
+    if (index === roundPlan.nine) return 'nine';
+    if (index === roundPlan.unit) return 'unit';
+    return null;
+  }
+
+  /* Every round of a decimal game has, at two random positions, the question
+     that crosses from ,9 to the unit and the one that crosses from the unit
+     to ,1. The positions are chosen when the round starts. */
+  function planRound() {
+    roundPlan = null;
+    if (!isDecimal()) return;
+    var positions = [];
+    for (var i = 0; i < DATA.perRound; i++) positions.push(i);
+    var order = shuffle(positions);
+    roundPlan = { nine: order[0], unit: order[1] };
+  }
+
+  /* The question at one position of the round. */
+  function generate(level, index) {
     var up = level.dir === 'up';
     var step = activity.step;
-    var start = App.utils.drawRound(activity.id + ':' + level.id, startsFor(level));
+    var cruce = crossingAt(index);
+    if (cruce) return generateCrossing(level, cruce);
+
+    var start = drawRound(activity.id + ':' + level.id, startsFor(level));
     var terms = [];
     for (var i = 0; i < 4; i++) terms.push(start + (up ? i : -i) * step);
     var correct = start + (up ? 4 : -4) * step;
@@ -241,18 +320,49 @@
     var wrongs = activity.tipo === 'salto9'
       ? shuffle([correct - 10, correct + 10, correct - 1, correct + 1])
       : shuffle([correct + step, correct - step, correct + 2 * step, correct - 2 * step]);
+    var hintKey = activity.tipo === 'salto9' ? 'hintSalto' : (up ? 'hintUp' : 'hintDown');
+    return questionOf(level, terms, correct, wrongs, hintKey, {});
+  }
 
+  /* A series that crosses the unit. Its five numbers (four shown and the
+     answer) hold the two values of the boundary in consecutive places: the
+     pair is at position j (0 to 3), so the crossing is seen in the series
+     or, when j is 3, it is the missing number. */
+  function generateCrossing(level, cruce) {
+    var up = level.dir === 'up';
+    var step = activity.step;
+    var unit = Math.pow(10, places());
+    /* whole = the unit (1,0 or 1,00). The boundary is whole-1 → whole (nine)
+       or whole → whole+1 (unit). */
+    var whole = drawRound('cruce:' + activity.id + ':' + level.id, wholeStarts(unit, 1, 9));
+    var lo = cruce === 'nine' ? whole - step : whole;
+    var hi = lo + step;
+    var j = drawRound('cruce-pos:' + activity.id + ':' + level.id, [0, 1, 2, 3]);
+    var base = up ? lo - j * step : hi + j * step;
+    var terms = [];
+    for (var i = 0; i < 4; i++) terms.push(base + (up ? i : -i) * step);
+    var correct = base + (up ? 4 : -4) * step;
+    var wrongs = shuffle([correct + step, correct - step, correct + 2 * step, correct - 2 * step]);
+
+    var hintKey, nines = '', first = padTo('1', places());
+    for (var k = 0; k < places(); k++) nines += '9';
+    if (up) hintKey = cruce === 'nine' ? 'hintCruceUpNueve' : 'hintCruceUpUnidad';
+    else hintKey = cruce === 'nine' ? 'hintCruceDownNueve' : 'hintCruceDownUnidad';
+    return questionOf(level, terms, correct, wrongs, hintKey, { nines: nines, first: first });
+  }
+
+  /* The question object the classic painter shows. */
+  function questionOf(level, terms, correct, wrongs, hintKey, hintParams) {
+    var up = level.dir === 'up';
     var promptKey = activity.tipo === 'salto9'
       ? (up ? 'promptSaltoUp' : 'promptSaltoDown')
       : (up ? 'promptUp' : 'promptDown');
-    var hintKey = activity.tipo === 'salto9' ? 'hintSalto' : (up ? 'hintUp' : 'hintDown');
-
     return {
       prompt: App.i18n.t(promptKey, { step: stepText() }),
       visual: sequenceHtml(terms),
       visualAria: App.i18n.t('seqAria', { list: terms.map(textOf).join(', ') }),
       legend: activity.tipo === 'salto9' ? App.i18n.t('legendSalto') : '',
-      hint: App.i18n.t(hintKey),
+      hint: App.i18n.t(hintKey, hintParams),
       /* La respuesta escrita, para el mensaje que explica cuál era. */
       answerText: textOf(correct),
       options: buildOptions(correct, wrongs)
@@ -303,6 +413,12 @@
     startCounter(level);
   }
 
+  /* «Empezar a jugar»: prepara las posiciones de la ronda y la empieza. */
+  function beginRound() {
+    planRound();
+    startRound(round.level);
+  }
+
   function openActivity(id) {
     activity = DATA.activities[id];
     if (!activity) return;
@@ -345,7 +461,7 @@
   btnNext.addEventListener('click', next);
   counterJump.addEventListener('click', jump);
   $('#counterReset').addEventListener('click', resetCounter);
-  $('#counterPlay').addEventListener('click', function () { startRound(round.level); });
+  $('#counterPlay').addEventListener('click', beginRound);
 
   activityMenu.paint();
   paintStars();

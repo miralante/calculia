@@ -18,7 +18,8 @@
       mil: { name: 'De 1.000 en 1.000', detail: '1.000, 2.000, 3.000…' },
       millones: { name: 'Contar millones', detail: '1.000.000, 2.000.000…' },
       salto9: { name: 'El salto del 9 al 0', detail: 'Cuando una cifra llega a 9, salta a 0.' },
-      decimales: { name: 'Contar decimales', detail: '0,1 · 0,2 · 0,3…' }
+      decimales: { name: 'Contar decimales', detail: '0,1 · 0,2 · 0,3…' },
+      centesimas: { name: 'Contar centésimas', detail: '0,01 · 0,02 · 0,03…' }
     },
 
     /* Contador: la pantalla donde se ve el salto antes de jugar. */
@@ -40,6 +41,11 @@
     hintUp: 'Mira cuánto sube de un número al siguiente y da el mismo salto.',
     hintDown: 'Mira cuánto baja de un número al siguiente y da el mismo salto.',
     hintSalto: 'La cifra que llega a 9 salta a 0, y la cifra de su izquierda suma 1.',
+    /* Pistas de las preguntas que cruzan la unidad (de ,9 a la unidad y de la unidad a ,1). */
+    hintCruceUpNueve: 'Cuando los decimales llegan a {nines}, el siguiente número sube a la unidad.',
+    hintCruceUpUnidad: 'Justo después de la unidad, los decimales empiezan en {first}.',
+    hintCruceDownNueve: 'Cuando la unidad baja, los decimales pasan a {nines}.',
+    hintCruceDownUnidad: 'Cuando los decimales bajan a 0, el número se queda en la unidad.',
     hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
 
     correctExplanation: '✅ ¡Correcto! La respuesta es: ',
