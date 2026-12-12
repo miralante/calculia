@@ -28,6 +28,11 @@
   var counterWords = $('#counterWords');
   var counterJump = $('#counterJump');
   var counterJumpDown = $('#counterJumpDown');
+  var countLine = $('#countLine');
+  var countTrack = $('#countLineTrack');
+  /* How many numbers the number line shows at once, and where its window starts. */
+  var LINE_VISIBLE = 7;
+  var lineWin = 0;
   var promptEl = $('#prompt');
   var visualEl = $('#visual');
   var legendEl = $('#legend');
@@ -212,6 +217,52 @@
     paintCounter();
   }
 
+  /* The number line of «De dos en dos» (activity.line): every whole number
+     of the counter in a row, a highlighted arc for the last jump that passes
+     over the number in between, and the row slides when the jump comes near
+     one of its ends. */
+  function paintLine() {
+    countLine.classList.toggle('hidden', !activity.line);
+    if (!activity.line) return;
+    var lo = counter.min, n = counter.max - counter.min + 1;
+    var i = counter.value - lo;
+    if (counter.before === null) {
+      /* Start or reset: the counter starts in the middle of the window. */
+      lineWin = i - Math.floor(LINE_VISIBLE / 2);
+    } else {
+      /* Keep the value inside the window, one number from each edge. */
+      if (i > lineWin + LINE_VISIBLE - 2) lineWin = i - (LINE_VISIBLE - 2);
+      if (i < lineWin + 1) lineWin = i - 1;
+    }
+    lineWin = Math.max(0, Math.min(n - LINE_VISIBLE, lineWin));
+    countTrack.style.width = (n * 100 / LINE_VISIBLE) + '%';
+    countTrack.style.transform = 'translateX(' + (-lineWin * 100 / n) + '%)';
+
+    countTrack.innerHTML = '';
+    var mid = counter.before === null ? null : (counter.before + counter.value) / 2;
+    for (var k = 0; k < n; k++) {
+      var cell = document.createElement('div');
+      cell.className = 'count-line-cell';
+      cell.style.left = (k * 100 / n) + '%';
+      cell.style.width = (100 / n) + '%';
+      if (k === i) cell.classList.add('is-here');
+      if (mid !== null && lo + k === mid) cell.classList.add('is-mid');
+      var label = document.createElement('span');
+      label.textContent = formatInt(lo + k);
+      cell.appendChild(label);
+      countTrack.appendChild(cell);
+    }
+    if (counter.before !== null) {
+      var from = Math.min(counter.before, counter.value) - lo;
+      var to = Math.max(counter.before, counter.value) - lo;
+      var arc = document.createElement('div');
+      arc.className = 'count-line-arc';
+      arc.style.left = ((from + 0.5) * 100 / n) + '%';
+      arc.style.width = ((to - from) * 100 / n) + '%';
+      countTrack.appendChild(arc);
+    }
+  }
+
   /* Two jump buttons, − and +, both visible: the child goes up and down
      in the same game. */
   function paintCounter() {
@@ -229,6 +280,7 @@
     counterJump.disabled = blocked(1);
     counterJumpDown.textContent = '−' + stepText();
     counterJumpDown.disabled = blocked(-1);
+    paintLine();
   }
 
   /* True when a jump of `sign` (+1 or −1 steps) would leave the counter. */
@@ -370,7 +422,7 @@
       : (up ? 'promptUp' : 'promptDown');
     return {
       prompt: App.i18n.t(promptKey, { step: stepText() }),
-      visual: sequenceHtml(terms),
+      visual: sequenceHtml(terms) + (activity.line ? lineHtml(terms, correct) : ''),
       visualAria: App.i18n.t('seqAria', { list: terms.map(textOf).join(', ') }),
       legend: activity.tipo === 'salto9' ? App.i18n.t('legendSalto') : '',
       hint: App.i18n.t(hintKey, hintParams),
@@ -378,6 +430,34 @@
       answerText: textOf(correct),
       options: buildOptions(correct, wrongs)
     };
+  }
+
+  /* The number line of a question (activity.line): the four numbers of the
+     series, an arc for each jump with the number in between highlighted, and
+     a dashed arc to the missing number, which is shown as «?» so the line
+     does not give the answer away. The labels of the other numbers are left
+     out for the same reason. */
+  function lineHtml(terms, answer) {
+    var all = terms.concat([answer]);
+    var lo = Math.min.apply(null, all) - 1, hi = Math.max.apply(null, all) + 1;
+    var n = hi - lo + 1, mids = [], j, v, k;
+    for (j = 0; j + 1 < all.length; j++) mids.push((all[j] + all[j + 1]) / 2);
+    var html = '<div class="count-line count-line--test"><div class="count-line-viewport">' +
+      '<div class="count-line-track" style="width:100%">';
+    for (k = 0; k < n; k++) {
+      v = lo + k;
+      var label = terms.indexOf(v) !== -1 ? formatInt(v) : (v === answer ? '?' : '');
+      var cls = 'count-line-cell' + (mids.indexOf(v) !== -1 ? ' is-mid' : '') + (v === answer ? ' is-ask' : '');
+      html += '<div class="' + cls + '" style="left:' + (k * 100 / n) + '%;width:' + (100 / n) + '%">' +
+        '<span>' + label + '</span></div>';
+    }
+    for (j = 0; j + 1 < all.length; j++) {
+      var from = Math.min(all[j], all[j + 1]) - lo, to = Math.max(all[j], all[j + 1]) - lo;
+      var ask = j + 2 === all.length ? ' count-line-arc--ask' : '';
+      html += '<div class="count-line-arc' + ask + '" style="left:' + ((from + 0.5) * 100 / n) +
+        '%;width:' + ((to - from) * 100 / n) + '%"></div>';
+    }
+    return html + '</div></div></div>';
   }
 
   function sequenceHtml(terms) {

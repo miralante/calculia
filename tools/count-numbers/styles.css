@@ -27,6 +27,91 @@
 /* El botón del salto: el número del salto, bien grande. */
 .count-jump { min-width: 140px; font-size: var(--texto-grande); }
 
+/* La recta numerada (De dos en dos): la línea con los números, y un arco
+   por cada salto que pasa por encima del número intermedio. La recta se
+   desplaza con transform al acercarse el salto a un extremo. */
+.count-line { width: 100%; margin: 0 0 8px; }
+.count-line-viewport {
+  position: relative;
+  overflow: hidden;
+  height: 7rem;
+  padding-top: 3.2rem;
+}
+.count-line-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  transition: transform 0.35s ease;
+}
+.count-line-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4.4rem;
+  height: 3px;
+  background: var(--color-borde);
+}
+.count-line-cell {
+  position: absolute;
+  top: 3.2rem;
+  height: 3.2rem;
+  text-align: center;
+  font-size: var(--texto-pequeno);
+  color: var(--color-texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+.count-line-cell::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 1.2rem;
+  width: 2px;
+  height: 0.6rem;
+  background: var(--color-borde);
+}
+.count-line-cell span {
+  position: absolute;
+  top: 1.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.count-line-cell.is-mid span {
+  color: var(--mod-memoria);
+  font-weight: 800;
+}
+.count-line-cell.is-here { color: var(--color-texto); font-weight: 800; }
+/* El número del medio de un salto: un punto sobre la recta. */
+.count-line-cell.is-mid::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0.95rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-left: -0.35rem;
+  border-radius: 50%;
+  background: var(--mod-memoria);
+}
+/* El número que falta en el test: «?» y un arco de trazos. */
+.count-line-cell.is-ask span { color: var(--mod-razonamiento); font-weight: 800; }
+.count-line-arc--ask { border-style: dashed; }
+.count-line--test { margin: 0.5rem 0 0; }
+.count-line-cell.is-here::before { background: var(--mod-razonamiento); width: 4px; }
+.count-line-arc {
+  position: absolute;
+  top: 1.4rem;
+  height: 3rem;
+  border: 3px solid var(--mod-memoria);
+  border-bottom: none;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .count-line-track { transition: none; }
+}
+
 /* La serie: cuatro números y el hueco del que falta. */
 .seq-row {
   display: flex;

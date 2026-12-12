@@ -37,7 +37,7 @@ var DATA = {
 
     /* De dos en dos: los números pares. */
     dos: {
-      picto: '2️⃣', tipo: 'secuencia', step: 2, min: 2, max: 20,
+      picto: '2️⃣', tipo: 'secuencia', step: 2, min: 2, max: 20, line: true,
       levels: [{ id: 'dos1', dir: 'both' }]
     },
 
