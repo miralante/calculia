@@ -27,6 +27,7 @@
   var counterNumber = $('#counterNumber');
   var counterWords = $('#counterWords');
   var counterJump = $('#counterJump');
+  var counterJumpDown = $('#counterJumpDown');
   var promptEl = $('#prompt');
   var visualEl = $('#visual');
   var legendEl = $('#legend');
@@ -100,14 +101,6 @@
      0 in the games with whole numbers. */
   function places() { return isDecimal() ? activity.places : 0; }
 
-  /* The jump of the counter: in the decimal games one whole unit (1,0 or
-     1,00 in the smallest unit), the series step otherwise. */
-  function counterStep() { return isDecimal() ? Math.pow(10, places()) : activity.step; }
-
-  /* The jump as the screen writes it: «1» for one whole unit. */
-  function counterStepText() {
-    return isDecimal() ? formatInt(counterStep() / Math.pow(10, places())) : stepText();
-  }
 
   /* A string padded with leading zeros up to `len` characters. */
   function padTo(s, len) {
@@ -229,29 +222,39 @@
     paintCounter();
   }
 
+  /* The decimal games have two jump buttons, +0,1 (or +0,01) and −0,1 (or
+     −0,01). The other games jump in the direction of their level. */
   function paintCounter() {
     var up = round.level.dir === 'up';
-    var step = counterStep();
-    counterInstruction.textContent = App.i18n.t(up ? 'counterUp' : 'counterDown', { step: counterStepText() });
+    var decimal = isDecimal();
+    var step = activity.step;
+    counterInstruction.textContent = App.i18n.t(decimal ? 'counterBoth' : (up ? 'counterUp' : 'counterDown'), { step: stepText() });
     counterNumber.innerHTML = paintValue(counter.value, changedPositions(counter.before, counter.value));
-    var words = isDecimal() ? '' : numberToWords(counter.value);
+    var words = decimal ? '' : numberToWords(counter.value);
     counterWords.textContent = words;
     counterWords.classList.toggle('hidden', !words);
     counterBefore.innerHTML = counter.before === null ? '' :
       '<span class="count-before-label">' + App.i18n.t('counterBefore') + '</span>' +
       paintValue(counter.before, null);
     counterBefore.classList.toggle('hidden', counter.before === null);
-    counterJump.textContent = (up ? '+' : '−') + counterStepText();
-    var after = counter.value + (up ? step : -step);
-    counterJump.disabled = after < counter.min || after > counter.max;
+    var upSign = decimal || up ? 1 : -1;
+    counterJump.textContent = (upSign > 0 ? '+' : '−') + stepText();
+    counterJump.disabled = blocked(upSign);
+    counterJumpDown.textContent = '−' + stepText();
+    counterJumpDown.classList.toggle('hidden', !decimal);
+    counterJumpDown.disabled = blocked(-1);
   }
 
-  function jump() {
-    var step = counterStep();
-    var after = counter.value + (round.level.dir === 'up' ? step : -step);
-    if (after < counter.min || after > counter.max) return;
+  /* True when a jump of `sign` (+1 or −1 steps) would leave the counter. */
+  function blocked(sign) {
+    var after = counter.value + sign * activity.step;
+    return after < counter.min || after > counter.max;
+  }
+
+  function jump(sign) {
+    if (blocked(sign)) return;
     counter.before = counter.value;
-    counter.value = after;
+    counter.value += sign * activity.step;
     paintCounter();
   }
 
@@ -265,19 +268,19 @@
      La serie: cuatro números y el que falta
      ============================================================ */
 
-  /* The numbers each series can start from, for the direction of the level. */
-  function startsFor(level) {
+  /* The numbers each series can start from, for the direction of the question. */
+  function startsFor(up) {
     var step = activity.step, list = [], v;
     if (activity.tipo === 'salto9') {
       /* Hacia delante la serie acaba en la cifra que llega a 9; hacia atrás
          empieza en la que acaba de saltar y baja hasta la cifra 9. */
       activity.limites.forEach(function (limite) {
-        list.push(level.dir === 'up' ? limite - 4 : limite + 3);
+        list.push(up ? limite - 4 : limite + 3);
       });
       return list;
     }
-    var from = level.dir === 'up' ? activity.min : activity.min + 4 * step;
-    var to = level.dir === 'up' ? activity.max : activity.max + 4 * step;
+    var from = up ? activity.min : activity.min + 4 * step;
+    var to = up ? activity.max : activity.max + 4 * step;
     for (v = from; v <= to; v += step) list.push(v);
     return list;
   }
@@ -306,12 +309,12 @@
 
   /* The question at one position of the round. */
   function generate(level, index) {
-    var up = level.dir === 'up';
+    var up = directionOf(level);
     var step = activity.step;
     var cruce = crossingAt(index);
-    if (cruce) return generateCrossing(level, cruce);
+    if (cruce) return generateCrossing(level, up, cruce);
 
-    var start = drawRound(activity.id + ':' + level.id, startsFor(level));
+    var start = drawRound(activity.id + ':' + level.id + ':' + (up ? 'up' : 'down'), startsFor(up));
     var terms = [];
     for (var i = 0; i < 4; i++) terms.push(start + (up ? i : -i) * step);
     var correct = start + (up ? 4 : -4) * step;
@@ -321,15 +324,22 @@
       ? shuffle([correct - 10, correct + 10, correct - 1, correct + 1])
       : shuffle([correct + step, correct - step, correct + 2 * step, correct - 2 * step]);
     var hintKey = activity.tipo === 'salto9' ? 'hintSalto' : (up ? 'hintUp' : 'hintDown');
-    return questionOf(level, terms, correct, wrongs, hintKey, {});
+    return questionOf(level, up, terms, correct, wrongs, hintKey, {});
+  }
+
+  /* True when a question counts up. A level with dir 'both' (the decimal
+     games) mixes the two directions inside the round: each question draws
+     its own. */
+  function directionOf(level) {
+    if (level.dir !== 'both') return level.dir === 'up';
+    return drawRound('sentido:' + activity.id + ':' + level.id, [true, false]);
   }
 
   /* A series that crosses the unit. Its five numbers (four shown and the
      answer) hold the two values of the boundary in consecutive places: the
      pair is at position j (0 to 3), so the crossing is seen in the series
      or, when j is 3, it is the missing number. */
-  function generateCrossing(level, cruce) {
-    var up = level.dir === 'up';
+  function generateCrossing(level, up, cruce) {
     var step = activity.step;
     var unit = Math.pow(10, places());
     /* whole = the unit (1,0 or 1,00). The boundary is whole-1 → whole (nine)
@@ -348,12 +358,11 @@
     for (var k = 0; k < places(); k++) nines += '9';
     if (up) hintKey = cruce === 'nine' ? 'hintCruceUpNueve' : 'hintCruceUpUnidad';
     else hintKey = cruce === 'nine' ? 'hintCruceDownNueve' : 'hintCruceDownUnidad';
-    return questionOf(level, terms, correct, wrongs, hintKey, { nines: nines, first: first });
+    return questionOf(level, up, terms, correct, wrongs, hintKey, { nines: nines, first: first });
   }
 
   /* The question object the classic painter shows. */
-  function questionOf(level, terms, correct, wrongs, hintKey, hintParams) {
-    var up = level.dir === 'up';
+  function questionOf(level, up, terms, correct, wrongs, hintKey, hintParams) {
     var promptKey = activity.tipo === 'salto9'
       ? (up ? 'promptSaltoUp' : 'promptSaltoDown')
       : (up ? 'promptUp' : 'promptDown');
@@ -459,7 +468,8 @@
 
   /* ---- Eventos ---- */
   btnNext.addEventListener('click', next);
-  counterJump.addEventListener('click', jump);
+  counterJump.addEventListener('click', function () { jump(isDecimal() || round.level.dir === 'up' ? 1 : -1); });
+  counterJumpDown.addEventListener('click', function () { jump(-1); });
   $('#counterReset').addEventListener('click', resetCounter);
   $('#counterPlay').addEventListener('click', beginRound);
 

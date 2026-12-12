@@ -3,7 +3,9 @@
    Formato:
    - DATA.activities[id]: picto, tipo, step, min, max y levels[]. Cada
      nivel: { id, dir }. `dir` es 'up' (hacia delante) o 'down' (hacia
-     atrás): los dos niveles de cada juego.
+     atrás): los dos niveles de cada juego. Los juegos de decimales tienen
+     un único nivel con dir 'both': cada pregunta sube o baja al azar,
+     dentro de la misma ronda.
      Object.keys(DATA.activities) fija el orden del menú.
    - El `tipo` elige el generador de preguntas de app.js:
        'secuencia' — una serie de cuatro números y el que falta.
@@ -82,14 +84,14 @@ var DATA = {
        (places 1) y el contador va de 0,1 en 0,1 desde un entero. */
     decimales: {
       picto: '📏', tipo: 'decimal', places: 1, step: 1, min: 1, max: 100,
-      levels: [{ id: 'decimales1', dir: 'up' }, { id: 'decimales2', dir: 'down' }]
+      levels: [{ id: 'decimales1', dir: 'both' }]
     },
 
     /* Contar centésimas: la misma pantalla, de centésima en centésima
        (places 2). El contador va de 0,01 en 0,01. */
     centesimas: {
       picto: '🔍', tipo: 'decimal', places: 2, step: 1, min: 1, max: 1000,
-      levels: [{ id: 'centesimas1', dir: 'up' }, { id: 'centesimas2', dir: 'down' }]
+      levels: [{ id: 'centesimas1', dir: 'both' }]
     }
   }
 };

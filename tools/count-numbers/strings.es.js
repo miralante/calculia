@@ -25,6 +25,7 @@
     /* Contador: la pantalla donde se ve el salto antes de jugar. */
     counterUp: 'Suma {step} cada vez.',
     counterDown: 'Resta {step} cada vez.',
+    counterBoth: 'Sube o baja {step} cada vez.',
     counterBefore: 'Antes:',
     counterReset: '🔄 Empezar de nuevo',
     counterPlay: 'A jugar →',

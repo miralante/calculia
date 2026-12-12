@@ -25,6 +25,7 @@
     /* Counter: the screen where the jump is seen before playing. */
     counterUp: 'Add {step} each time.',
     counterDown: 'Take away {step} each time.',
+    counterBoth: 'Go up or down by {step} each time.',
     counterBefore: 'Before:',
     counterReset: '🔄 Start again',
     counterPlay: 'Let’s play →',
