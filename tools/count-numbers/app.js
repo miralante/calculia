@@ -209,7 +209,9 @@
   function startCounter(level) {
     var step = activity.step;
     counter.min = 0;
-    counter.max = activity.tipo === 'salto9' ? activity.max + 4 * step : 10 * wholeUnit();
+    /* The counter goes on for 50 whole units (10 in the decimal games, which
+       stay within a single whole unit range). */
+    counter.max = activity.tipo === 'salto9' ? activity.max + 4 * step : (isDecimal() ? 10 : 50) * wholeUnit();
     counter.start = drawStart(level);
     counter.value = counter.start;
     counter.before = null;
@@ -239,14 +241,16 @@
     countTrack.style.transform = 'translateX(' + (-lineWin * 100 / n) + '%)';
 
     countTrack.innerHTML = '';
-    var mid = counter.before === null ? null : (counter.before + counter.value) / 2;
     for (var k = 0; k < n; k++) {
       var cell = document.createElement('div');
       cell.className = 'count-line-cell';
       cell.style.left = (k * 100 / n) + '%';
       cell.style.width = (100 / n) + '%';
       if (k === i) cell.classList.add('is-here');
-      if (mid !== null && lo + k === mid) cell.classList.add('is-mid');
+      /* The ends of the last jump: where it starts and where it lands. */
+      if (counter.before !== null && (lo + k === counter.before || lo + k === counter.value)) {
+        cell.classList.add('is-jump');
+      }
       var label = document.createElement('span');
       label.textContent = formatInt(lo + k);
       cell.appendChild(label);
@@ -306,8 +310,8 @@
          es el salto que se quiere ver, y el de − lo deshace. */
       return drawRound(key, activity.limites) - 1;
     }
-    /* Entre 2 y 8 unidades enteras: se puede subir y bajar dos unidades o
-       más sin salirse del contador (0 a 10 unidades). */
+    /* Entre 2 y 8 unidades enteras: se puede subir y bajar varias veces
+       sin salirse del contador. */
     return drawRound(key, wholeStarts(wholeUnit(), 2, 8));
   }
 
@@ -440,14 +444,14 @@
   function lineHtml(terms, answer) {
     var all = terms.concat([answer]);
     var lo = Math.min.apply(null, all) - 1, hi = Math.max.apply(null, all) + 1;
-    var n = hi - lo + 1, mids = [], j, v, k;
-    for (j = 0; j + 1 < all.length; j++) mids.push((all[j] + all[j + 1]) / 2);
+    var n = hi - lo + 1, j, v, k;
     var html = '<div class="count-line count-line--test"><div class="count-line-viewport">' +
       '<div class="count-line-track" style="width:100%">';
     for (k = 0; k < n; k++) {
       v = lo + k;
       var label = terms.indexOf(v) !== -1 ? formatInt(v) : (v === answer ? '?' : '');
-      var cls = 'count-line-cell' + (mids.indexOf(v) !== -1 ? ' is-mid' : '') + (v === answer ? ' is-ask' : '');
+      /* Every shown number is the origin or the end of a jump: they are the highlighted ones. */
+      var cls = 'count-line-cell' + (all.indexOf(v) !== -1 ? ' is-jump' : '') + (v === answer ? ' is-ask' : '');
       html += '<div class="' + cls + '" style="left:' + (k * 100 / n) + '%;width:' + (100 / n) + '%">' +
         '<span>' + label + '</span></div>';
     }

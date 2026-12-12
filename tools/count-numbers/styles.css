@@ -78,13 +78,13 @@
   transform: translateX(-50%);
   white-space: nowrap;
 }
-.count-line-cell.is-mid span {
+.count-line-cell.is-jump span {
   color: var(--mod-memoria);
   font-weight: 800;
 }
 .count-line-cell.is-here { color: var(--color-texto); font-weight: 800; }
-/* El número del medio de un salto: un punto sobre la recta. */
-.count-line-cell.is-mid::after {
+/* El origen y el fin del salto: un punto sobre la recta. */
+.count-line-cell.is-jump::after {
   content: '';
   position: absolute;
   left: 50%;
