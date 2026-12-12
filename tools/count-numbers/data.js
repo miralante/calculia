@@ -31,7 +31,7 @@ var DATA = {
   activities: {
     /* De uno en uno: el salto más pequeño. */
     uno: {
-      picto: '1️⃣', tipo: 'secuencia', step: 1, min: 1, max: 20,
+      picto: '1️⃣', tipo: 'secuencia', step: 1, min: 1, max: 20, line: true,
       levels: [{ id: 'uno1', dir: 'both' }]
     },
 
@@ -39,6 +39,12 @@ var DATA = {
     dos: {
       picto: '2️⃣', tipo: 'secuencia', step: 2, min: 2, max: 20, line: true,
       levels: [{ id: 'dos1', dir: 'both' }]
+    },
+
+    /* De tres en tres: los múltiplos de 3. */
+    tres: {
+      picto: '3️⃣', tipo: 'secuencia', step: 3, min: 3, max: 30, line: true,
+      levels: [{ id: 'tres1', dir: 'both' }]
     },
 
     /* De cinco en cinco: los números que acaban en 0 o en 5. */

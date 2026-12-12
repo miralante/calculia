@@ -12,6 +12,7 @@
     activity: {
       uno: { name: 'One by one', detail: '1, 2, 3, 4…' },
       dos: { name: 'Two by two', detail: '2, 4, 6, 8…' },
+      tres: { name: 'Three by three', detail: '3, 6, 9, 12…' },
       cinco: { name: 'Five by five', detail: '5, 10, 15, 20…' },
       diez: { name: 'Ten by ten', detail: '10, 20, 30, 40…' },
       cien: { name: 'Hundred by hundred', detail: '100, 200, 300…' },

@@ -12,6 +12,7 @@
     activity: {
       uno: { name: 'De uno en uno', detail: '1, 2, 3, 4…' },
       dos: { name: 'De dos en dos', detail: '2, 4, 6, 8…' },
+      tres: { name: 'De tres en tres', detail: '3, 6, 9, 12…' },
       cinco: { name: 'De 5 en 5', detail: '5, 10, 15, 20…' },
       diez: { name: 'De 10 en 10', detail: '10, 20, 30, 40…' },
       cien: { name: 'De 100 en 100', detail: '100, 200, 300…' },
