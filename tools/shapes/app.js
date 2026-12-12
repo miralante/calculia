@@ -58,7 +58,7 @@
      rounded heater shield with no pentagon in it, the stop sign comes
      without the word inside, and a cardboard parcel is not a cereal box.
      Anything drawn with a fixed colour (a yellow sign, a red stop sign)
-     keeps its own ink instead of following --color-texto, because the
+     keeps its own ink instead of following --color-text, because the
      background it sits on does not change with the theme either. */
   /* ---- Concept slides ----
      More than one, and the number is CONCEPT_SLIDES: both the carousel
@@ -73,7 +73,7 @@
      would be drawn on the card as well as on the shape, and there is no
      single colour that reads on both: the shape's fill is dark teal in
      light and pale teal in dark, so a mark that suits one is invisible on
-     the other. --color-superficie is the one that works on the fill in all
+     the other. --color-surface is the one that works on the fill in all
      three themes (the perimeter mark measures the same), and on the card it
      is simply the card, so the line is only ever seen on the figure. */
   /* A dashed fold line through the figure. Used by symmetry, and by nothing

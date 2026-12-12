@@ -10,25 +10,25 @@
   min-height: 170px;
 }
 .line-box {
-  fill: var(--color-superficie);
-  stroke: var(--color-borde);
+  fill: var(--color-surface);
+  stroke: var(--color-border);
   stroke-width: 2;
 }
 .pair-line {
   stroke-width: 4;
   stroke-linecap: round;
 }
-.pair-line.is-first { stroke: var(--mod-secuencia, var(--color-texto)); }
+.pair-line.is-first { stroke: var(--mod-secuencia, var(--color-text)); }
 .pair-line.is-second {
-  stroke: var(--mod-razonamiento, var(--color-texto));
+  stroke: var(--mod-razonamiento, var(--color-text));
   stroke-dasharray: 9 5;
 }
 /* The point where two lines meet, and the square corner of a
    perpendicular. Both are drawn, so the eye can find them without colour. */
-.meet-dot { fill: var(--color-texto); }
+.meet-dot { fill: var(--color-text); }
 .corner-mark {
   fill: none;
-  stroke: var(--color-texto);
+  stroke: var(--color-text);
   stroke-width: 2.5;
 }
 
@@ -42,7 +42,7 @@
 }
 /* The title and the text of a slide take their size from the shared flow
    (assets/css/components.css): the title leads the slide and the text is
-   --texto-grande. The min-heights that reserved empty lines are gone: they
+   --text-large. The min-heights that reserved empty lines are gone: they
    left a hole of empty paper under a one-line title. */
 .act-title {
   max-width: 560px;
@@ -51,7 +51,7 @@
 }
 .act-text {
   max-width: 560px;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   line-height: inherit;
 }
 .real-text { max-width: 560px;

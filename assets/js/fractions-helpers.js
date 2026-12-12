@@ -19,10 +19,10 @@
       var y0 = (cy + r * Math.sin(a0)).toFixed(1);
       var x1 = (cx + r * Math.cos(a1)).toFixed(1);
       var y1 = (cy + r * Math.sin(a1)).toFixed(1);
-      var fill = i < num ? 'var(--mod-razonamiento)' : 'var(--color-superficie)';
+      var fill = i < num ? 'var(--mod-razonamiento)' : 'var(--color-surface)';
       paths += '<path d="M' + cx + ' ' + cy + ' L' + x0 + ' ' + y0 +
         ' A' + r + ' ' + r + ' 0 0 1 ' + x1 + ' ' + y1 + ' Z" fill="' + fill +
-        '" stroke="var(--color-texto)" stroke-width="2"/>';
+        '" stroke="var(--color-text)" stroke-width="2"/>';
     }
     return '<svg viewBox="0 0 120 120" width="' + size + '" height="' + size + '" aria-hidden="true">' + paths + '</svg>';
   }

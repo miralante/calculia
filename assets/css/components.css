@@ -22,61 +22,28 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
 }
 
 /* ---- Buttons ---- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: var(--boton-min);
-  min-width: var(--boton-min);
-  padding: 12px 28px;
-  border: 3px solid transparent;
-  border-radius: var(--radio);
-  background: var(--accent);
-  color: var(--color-on-accent, #FFFFFF);
-  font-size: var(--texto-base);
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.btn:hover { transform: scale(1.03); box-shadow: var(--sombra); }
+/* The button's size and branding are the template's (suite-base.css, .btn). Here: its states. */
 .btn:active { transform: scale(0.98); }
 
 /* Secondary buttons take the progress bar's colour (--accent, the same token as .progress-fill),
    so the arrows and the secondary actions read as one set with the bar. That colour is the
    BRANDING colour of the app (brand.css), not a module colour: the module colours mark the
    identity of an activity (its title, its cards), never the interface. The text uses the
-   token that reads on accents in each theme (--texto-sobre-acento: white on the light theme's
+   token that reads on accents in each theme (--color-on-accent: white on the light theme's
    teal, dark on dark). */
 .btn-secondary {
   background: var(--accent);
-  color: var(--texto-sobre-acento);
+  color: var(--color-on-accent);
   border-color: var(--accent);
 }
 
-.btn-acierto { background: var(--color-acierto); }
-
-/* En pantallas altas (escritorio típico) los botones se compactan:
-   no hay touch, así que min-height 64px deja de ser obligatorio
-   (CLAUDE.md regla 2 es para táctil). El padding y font bajan
-   para reducir desperdicio vertical sin perder clicabilidad
-   (ratón: ~32px de altura es cómodo). */
-@media (min-height: 720px) {
-  .btn {
-    min-height: 40px;
-    min-width: 40px;
-    padding: 6px 18px;
-    font-size: var(--texto-pequeno);
-    border-width: 2px;
-  }
-}
+.btn-acierto { background: var(--color-success); }
 
 /* Audio button (CLAUDE.md rule 4) */
 .btn-audio {
-  background: var(--color-superficie);
-  color: var(--color-texto);
-  border: 3px solid var(--color-borde);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 3px solid var(--color-border);
 }
 
 .btn-audio[aria-pressed="true"],
@@ -88,12 +55,12 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
 /* Answer options (multiple choice) */
 .option-btn {
   width: 100%;
-  min-height: var(--boton-min);
+  min-height: var(--button-min);
   padding: 16px 24px;
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
-  color: var(--color-texto);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: var(--texto-base);
   font-weight: 600;
   text-align: left;
@@ -103,8 +70,8 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
 .option-btn:hover { border-color: var(--accent); }
 
 .option-btn.correct {
-  border-color: var(--color-acierto);
-  background: var(--color-acierto-suave);
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
 }
 
 .option-btn.encourage {
@@ -119,9 +86,9 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
    todas las activities (regla de CLAUDE.md: mantener la "shared
    core" intacta, no per-tool). */
 .card {
-  background: var(--color-superficie);
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
   padding: var(--espacio);
 }
 
@@ -133,24 +100,9 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
 
 /* Ludia's compact progress track: informational, never a touch target. */
 .progress-bar {
-  position: relative;
-  height: 6px;
-  background: var(--color-borde);
-  border: 0;
-  border-radius: 4px;
-  overflow: hidden;
+  background: var(--color-border);
 }
 
-.progress-fill {
-  position: absolute;
-  inset: 0 auto 0 0;
-  height: 100%;
-  width: 0%;
-  background: var(--accent);
-  background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.18) 0 3px, transparent 3px 6px);
-  border-radius: 4px;
-  transition: width 0.4s ease;
-}
 
 /* Ocultar números (estilo runtime: barra limpia sin presión) */
 .progress-text {
@@ -159,22 +111,8 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
   pointer-events: none;
 }
 
-/* ---- Stars ---- */
-.stars {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--texto-grande);
-  font-weight: 700;
-  color: var(--color-estrella);
-}
 
-/* Next goal under the stars counter (stars-engine.js). */
-.stars-goal {
-  display: block;
-  font-size: 0.9em;
-  font-weight: 600;
-}
+
 
 /* ---- Feedback zone (aria-live) ---- */
 
@@ -189,9 +127,9 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
   max-width: none;
   margin: 0;
   padding: 12px var(--espacio);
-  background: var(--color-superficie);
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
   font-size: var(--texto-base);
   align-items: center;
   gap: 8px;
@@ -247,8 +185,8 @@ button.locked {
   border: 1px solid var(--color-animo);
   border-radius: 999px;
   background: var(--color-animo-suave);
-  color: var(--color-texto);
-  font-size: var(--texto-pequeno);
+  color: var(--color-text);
+  font-size: var(--text-small);
   font-weight: 600;
   line-height: 1.4;
 }
@@ -270,7 +208,7 @@ button.locked {
   margin: 0;
   font-weight: 700;
   font-size: 1.1rem;
-  color: var(--color-texto);
+  color: var(--color-text);
   text-align: center;
 }
 .test-sheet-card .visual {
@@ -281,24 +219,24 @@ button.locked {
 }
 .test-sheet-card .option-btn.selected {
   background: var(--accent);
-  color: var(--texto-sobre-acento, #FFFFFF);
+  color: var(--color-on-accent, #FFFFFF);
   border-color: var(--accent);
 }
 .test-sheet-card .option-btn.correct {
-  background: var(--color-acierto);
-  color: var(--texto-sobre-acento, #FFFFFF);
-  border-color: var(--color-acierto);
+  background: var(--color-success);
+  color: var(--color-on-accent, #FFFFFF);
+  border-color: var(--color-success);
 }
 .test-sheet-card .option-btn.incorrect {
   background: var(--color-error, #B0413E);
-  color: var(--texto-sobre-acento, #FFFFFF);
+  color: var(--color-on-accent, #FFFFFF);
   border-color: var(--color-error, #B0413E);
 }
 .test-sheet-card .feedback {
   margin: 0;
   font-weight: 700;
 }
-.test-sheet-card .feedback.success { color: var(--color-acierto); }
+.test-sheet-card .feedback.success { color: var(--color-success); }
 .test-sheet-card .feedback.error { color: var(--color-error, #B0413E); }
 @keyframes test-sheet-shake {
   0%, 100% { transform: translateX(0); }
@@ -347,17 +285,17 @@ button.locked {
   text-align: center;
   gap: 4px;
   padding: 12px 8px;
-  border-radius: var(--radio);
-  border: 2px solid var(--color-borde);
-  background: var(--color-superficie);
+  border-radius: var(--radius);
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
 }
 
 .achievement-badge.locked { border-style: dashed; }
 .achievement-badge.locked .achievement-badge-icon { filter: grayscale(1); opacity: 0.5; }
 
 .achievement-badge.unlocked {
-  border-color: var(--color-estrella);
-  background: var(--color-acierto-suave);
+  border-color: var(--color-star);
+  background: var(--color-success-soft);
 }
 
 .achievement-badge-icon { font-size: 36px; line-height: 1.2; }
@@ -365,24 +303,24 @@ button.locked {
 .achievement-badge-name {
   font-size: var(--texto-base);
   font-weight: 700;
-  color: var(--color-texto);
+  color: var(--color-text);
   line-height: 1.2;
 }
 
 .achievement-badge-desc {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave);
+  font-size: var(--text-small);
+  color: var(--color-text-soft);
   line-height: 1.3;
 }
 
 .achievement-badge-status {
-  font-size: var(--texto-pequeno);
+  font-size: var(--text-small);
   font-weight: 700;
-  color: var(--color-texto);
+  color: var(--color-text);
   margin-top: 4px;
 }
 
-.achievement-badge.locked .achievement-badge-status { color: var(--color-texto-suave); }
+.achievement-badge.locked .achievement-badge-status { color: var(--color-text-soft); }
 
 /* Utilities */
 .centered { text-align: center; }
@@ -420,7 +358,7 @@ button.locked {
   font-weight: 800;
   color: #3A2E1E;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
-  box-shadow: var(--sombra);
+  box-shadow: var(--shadow);
 }
 
 /* Coins: round, >= 64 px (rule 2) */
@@ -458,7 +396,7 @@ button.money:hover { transform: scale(1.05); }
 button.money:disabled { cursor: default; }
 
 .money.correct {
-  outline: 4px solid var(--color-acierto);
+  outline: 4px solid var(--color-success);
   outline-offset: 3px;
 }
 
@@ -472,9 +410,9 @@ button.money:disabled { cursor: default; }
   align-items: center;
   gap: var(--espacio);
   padding: var(--espacio-grande);
-  background: var(--color-superficie);
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
+  background: var(--color-surface);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -494,9 +432,7 @@ button.money:disabled { cursor: default; }
     padding-top: var(--espacio);
   }
   .card { margin-block: 8px; }
-  .options, .stack { gap: 8px; }
-  .btn { padding: 10px 20px; }
-}
+  .options, .stack { gap: 8px; }}
 
 /* ---- Responsive: tablet (641px–1023px) ----
    Ajustes intermedios: tipografía algo mayor, padding cómodo. No
@@ -549,28 +485,36 @@ button.money:disabled { cursor: default; }
   padding-block: 4px;
 }
 
-/* The app's own colour, resolved once for the header's back link (hidden once the flow block
-   draws the menu). The filled button is painted with the brand slot the app sets: --accent,
-   the name the suite uses for it. The ink on that fill is --color-on-accent, so a light accent
-   in the dark theme keeps a dark ink. Both names are English: a token of the app's own palette
-   is named in the language of the code, not in Spanish. An app that sets no brand slot gets a
-   neutral outline button that inherits the page's own ink: never the colour of another app.
-   The "← Menú" button takes the app's own .btn instead: it paints nothing here. */
-.back-link {
-  --suite-brand-fill: var(--accent, transparent);
-  --suite-brand-line: var(--accent, currentColor);
-  --suite-brand-ink: var(--color-on-accent, currentColor);
-}
-
+/* The brand: the mark or the logo on the left, the name and the byline stacked on its right.
+   The name and the byline are direct children of the brand (there is no wrapper). Without a
+   mark the text takes the whole width. */
 .suite-chrome-brand {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: 8px;
+  column-gap: 8px;
   min-width: 0;
 }
 
-.suite-chrome-brand-copy {
+.suite-chrome-brand:has(> .suite-chrome-logo, > .suite-chrome-mark) {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.suite-chrome-brand > .suite-chrome-logo,
+.suite-chrome-brand > .suite-chrome-mark {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.suite-chrome-brand > .suite-chrome-name,
+.suite-chrome-brand > .suite-chrome-byline {
+  grid-column: 1;
   min-width: 0;
+}
+
+.suite-chrome-brand:has(> .suite-chrome-logo, > .suite-chrome-mark) > .suite-chrome-name,
+.suite-chrome-brand:has(> .suite-chrome-logo, > .suite-chrome-mark) > .suite-chrome-byline {
+  grid-column: 2;
 }
 
 .suite-chrome-mark {
@@ -580,7 +524,7 @@ button.money:disabled { cursor: default; }
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: var(--accent-soft, #e8f3ee);
+  background: var(--accent-soft);
   font-weight: 800;
 }
 
@@ -609,17 +553,12 @@ button.money:disabled { cursor: default; }
   font-weight: 700;
 }
 
-/* The subpage's activity block: the back link and the title stay on one row, the title
-   starting right after the back link (the same x on every subpage). It takes the room
-   left over (flex-basis 0), so the stars and the gear keep the first row; a long title
-   wraps inside its own space instead of dropping under the back link. */
+/* The subpage's activity block: the icon and the title on one row. It takes the room left over
+   (flex-basis 0), so the stars and the gear keep the first row; a long title wraps inside its
+   own space instead of dropping under the controls. */
 .suite-chrome-activity {
   display: flex;
-  /* 0 basis: the block takes the room left beside the controls, so a long title wraps on the
-     left inside its own space and the stars and the gear keep the first row. min-width keeps
-     the title from being squeezed to nothing when the row is full. */
   flex: 1 1 0;
-  min-width: min(100%, 12rem);
   flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-start;
@@ -628,14 +567,12 @@ button.money:disabled { cursor: default; }
   text-align: start;
 }
 
-.suite-chrome-activity .back-link { flex: none; }
-
 /* The title's icon (data-suite-icon): one size in every app, beside the heading. */
 .suite-chrome-title-icon {
   flex: none;
   display: inline-flex;
   align-items: center;
-  font-size: var(--texto-grande, 1.5rem);
+  font-size: var(--text-large, 1.5rem);
   line-height: 1.2;
   white-space: nowrap;
   font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
@@ -652,41 +589,15 @@ button.money:disabled { cursor: default; }
   flex: 1 1 0;
   min-width: 0;
   text-align: start;
-  font-size: var(--texto-grande, 1.5rem);
+  font-size: var(--text-large, 1.5rem);
   line-height: 1.2;
   color: var(--accent, inherit);
   /* The title may start with an emoji (the activity's picto). The text font has no
      colour emoji glyphs, so the emoji fonts are listed after it: otherwise the picto
      can render as a blank square. */
-  font-family: var(--fuente), 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-family: var(--font-text), 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
 }
 
-/* The back link of a subpage: a bordered button, the same in every suite app.
-   Each colour and size comes from the app's tokens; the names after the first
-   one are the older names some apps use, and the last value is the neutral
-   fallback. A tool may still set its own module colour on the title (it loads
-   after this block and wins). */
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: var(--button-min, var(--boton-min, var(--tocable, 44px)));
-  padding: 6px 16px;
-  border-radius: var(--radius, var(--radio, 12px));
-  background: var(--suite-brand-fill);
-  border: 2px solid var(--suite-brand-line);
-  color: var(--suite-brand-ink);
-  font-size: var(--text-small, var(--texto-pequeno, var(--texto-300, 1rem)));
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.back-link:hover { filter: brightness(1.08); }
-
-.back-link:focus-visible {
-  outline: 2px solid var(--suite-brand-line);
-  outline-offset: 3px;
-}
 
 /* The controls come before the details row in the flex order: on a home page the stars
    and the gear stay on the brand's row, and the greeting or tagline takes the row below. */
@@ -720,7 +631,7 @@ button.money:disabled { cursor: default; }
   font-size: var(--suite-tagline-size, 18px);
   line-height: 1.35;
   text-align: start;
-  color: var(--suite-tagline-color, var(--color-text-soft, var(--color-texto-suave, var(--texto-secundario, inherit))));
+  color: var(--suite-tagline-color, var(--color-text-soft, inherit));
 }
 
 /* The subtitle of the header (data-suite-subtitle): the name of a subactivity, on its own line
@@ -738,8 +649,8 @@ button.money:disabled { cursor: default; }
   font-size: var(--suite-subtitle-size, 1.1rem);
   line-height: 1.3;
   text-align: start;
-  color: var(--suite-subtitle-color, var(--color-text-soft, var(--color-texto-suave, var(--texto-secundario, inherit))));
-  font-family: var(--fuente), 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  color: var(--suite-subtitle-color, var(--color-text-soft, inherit));
+  font-family: var(--font-text), 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -776,7 +687,7 @@ button.money:disabled { cursor: default; }
 }
 
 .suite-chrome-nav a[aria-current="page"] {
-  background: var(--suite-nav-current, var(--green-light, #eae6fc));
+  background: var(--suite-nav-current, var(--accent-soft));
 }
 
 .suite-chrome-nav a:focus-visible {
@@ -790,6 +701,25 @@ button.money:disabled { cursor: default; }
 @media (max-width: 650px) {
   .locale-full { display: none; }
   .locale-short { display: inline; }
+}
+
+/* The star counter and its goal line. They sit in the header controls. The colour is the
+   token --color-star; an app that sets none inherits the text colour. The sizes below
+   are the defaults; the header rules that follow set the counter's size in the bar. */
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: calc(28px * var(--escala-texto, 1));
+  font-weight: 700;
+  color: var(--color-star, inherit);
+}
+
+.stars-goal {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.9em;
+  font-weight: 600;
 }
 
 /* The stars counter in the header: the same size in every app (the star and the number
@@ -808,7 +738,7 @@ button.money:disabled { cursor: default; }
   line-height: 1.3;
   white-space: nowrap;
   border-radius: 999px;
-  background: var(--accent-2-soft, var(--acento-2-suave, var(--accent-soft, #F7EFDD)));
+  background: var(--accent-2-soft);
 }
 
 /* The number and the star share the counter's size. The number takes the app's display
@@ -823,16 +753,12 @@ button.money:disabled { cursor: default; }
   font-weight: 800;
 }
 
-/* The "← Menú" button (teclatlon's top-bar button, drawn for every suite page) is the app's own
-   .btn: its colour, size, hover and focus come from the app's branding stylesheet, not from here.
-   The shared block only places it. The page's own back link is hidden once the menu button
-   stands in for it (see suite-chrome.js). */
-.suite-chrome-activity .back-link[hidden] { display: none; }
-
+/* The footer: a rule above the links (about, legal, and the contact address when the app has
+   one). The layout is the block's; the rule takes the app's border colour from its tokens. */
 .suite-chrome-footer {
   margin-block-start: 32px;
   padding-block: 16px;
-  border-top: 1px solid var(--color-border, #d7dde0);
+  border-top: 1px solid var(--color-border);
 }
 
 .suite-chrome-links {
@@ -860,12 +786,11 @@ button.money:disabled { cursor: default; }
   .suite-chrome-activity h1,
   .suite-chrome-title-icon { font-size: 1.25rem; }
   /* Phones: the brand gives up width (its byline wraps) so the stars and the gear keep
-     the first row. The activity block takes the row below: the back link keeps its
-     size and the title text wraps inside the space that is left beside it. */
+     the first row. The activity block takes the row below, and its title text wraps
+     inside the space that is left beside the icon. */
   .suite-chrome-brand { flex: 1 1 0; }
   .suite-chrome-controls { margin-inline-start: auto; order: 1; }
   .suite-chrome-activity { flex: 1 0 100%; order: 2; flex-wrap: nowrap; justify-content: flex-start; }
-  .suite-chrome-activity .back-link { flex: none; }
   .suite-chrome-activity h1 { flex: 1 1 0; min-width: 0; text-align: start; }
 }
 
@@ -945,13 +870,11 @@ button.money:disabled { cursor: default; }
   margin-inline-end: auto;
 }
 
-/* The buttons of the row take their size from the row, not from the app's full-width .btn: the
-   app keeps its colours; the row keeps the menu and the screen's buttons side by side. */
+/* The size and the paint of the row's buttons (the menu and the screen's) are the template's .btn
+   in suite-base.css, the same in every app. The row only lets them be as wide as their text,
+   instead of an app's full-width .btn, so they sit side by side. */
 .suite-chrome-flow > .btn {
   width: auto;
-  /* The menu is a link (<a class="btn">), and a link takes the body's line height, which made it
-     2px taller than the buttons of the row. A button keeps the normal line height: so does the link. */
-  line-height: normal;
 }
 
 /* A moved button is hidden while the screen it came from is hidden (see suite-chrome.js). */
@@ -959,34 +882,13 @@ button.money:disabled { cursor: default; }
   display: none !important;
 }
 
-/* The skip link: out of sight above the page until the keyboard reaches it. */
-.suite-chrome-skip {
-  position: fixed;
-  z-index: 1000;
-  inset-block-start: 8px;
-  inset-inline-start: 8px;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 6px 16px;
-  border-radius: var(--radius, var(--radio, 12px));
-  background: var(--accent, #1a1a1a);
-  color: var(--color-on-accent, #fff);
-  font-weight: 700;
-  text-decoration: none;
-  transform: translateY(-200%);
-}
-
-.suite-chrome-skip:focus {
-  transform: none;
-  outline: 3px solid var(--accent, #1a1a1a);
-  outline-offset: 2px;
-}
+/* The skip link's geometry and colour live in the shared template (suite-base.css), since it
+   sits outside the header. suite-chrome.js only creates it. */
 /* suite:suite-chrome:end */
 
 /* Shared by the tools: one definition here, moved from the tool sheets. */
-.task-detail { margin: 0; color: var(--color-texto-suave); }
-.visual-card { display: flex; flex-direction: column; gap: var(--espacio); align-items: flex-start; padding: var(--espacio); border: 3px solid var(--mod-razonamiento-suave); border-radius: var(--radio); background: var(--color-superficie); }
+.task-detail { margin: 0; color: var(--color-text-soft); }
+.visual-card { display: flex; flex-direction: column; gap: var(--espacio); align-items: flex-start; padding: var(--espacio); border: 3px solid var(--mod-razonamiento-suave); border-radius: var(--radius); background: var(--color-surface); }
 .option-row { display: flex; gap: var(--espacio); justify-content: center; flex-wrap: wrap; }
 .concept-card {
   align-items: center;
@@ -995,22 +897,22 @@ button.money:disabled { cursor: default; }
 .real-note {
   max-width: 30rem;
   margin: 0;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   font-size: 0.95rem;
   text-align: center;
 }
 .reminder-buttons { justify-content: center; margin-top: var(--espacio-grande); }
-.progress-step { font-size: var(--texto-pequeno); font-weight: 700; color: var(--color-texto-suave); }
+.progress-step { font-size: var(--text-small); font-weight: 700; color: var(--color-text-soft); }
 .big-emoji { font-size: 96px; }
-.extra-note { text-align: center; color: var(--color-texto-suave); margin-top: var(--espacio-grande); }
+.extra-note { text-align: center; color: var(--color-text-soft); margin-top: var(--espacio-grande); }
 
 /* Shared base of the tool styles: one definition here. */
 .famosos-card { border-color: var(--mod-razonamiento-suave); }
 .famoso-ejemplo-row { display: flex; align-items: center; justify-content: center; gap: var(--espacio); width: 100%; flex-wrap: wrap; }
-.famoso-ejemplo { font-weight: 800; padding: var(--espacio) var(--espacio-grande); border: 3px solid var(--mod-razonamiento-suave); border-radius: var(--radio); background: var(--color-superficie); text-align: center; width: 100%; max-width: 480px; }
-.famous-text { margin: 0; color: var(--color-texto); text-align: center; }
+.famoso-ejemplo { font-weight: 800; padding: var(--espacio) var(--espacio-grande); border: 3px solid var(--mod-razonamiento-suave); border-radius: var(--radius); background: var(--color-surface); text-align: center; width: 100%; max-width: 480px; }
+.famous-text { margin: 0; color: var(--color-text); text-align: center; }
 .rule-card { border-color: var(--mod-razonamiento-suave); }
-.context-text { margin: 0; text-align: center; color: var(--color-texto-suave); font-size: var(--texto-pequeno); max-width: 480px; }
+.context-text { margin: 0; text-align: center; color: var(--color-text-soft); font-size: var(--text-small); max-width: 480px; }
 .options-grid { display: grid; width: min(100%, 480px); }
 
 /* Shared base of the tool styles: one definition here. */
@@ -1020,8 +922,8 @@ button.money:disabled { cursor: default; }
 /* Shared base of the tool styles: one definition here. */
 .answer-name { display: block; }
 .answer-text { font-size: 1.3rem; font-weight: 700; }
-.practice-stars { font-size: var(--texto-pequeno); letter-spacing: 2px; }
-.practice-done { font-size: var(--texto-pequeno); font-weight: 700; background: var(--color-acierto-suave); color: var(--color-acierto); border-radius: var(--radio); padding: 2px 12px; margin-top: 4px; }
+.practice-stars { font-size: var(--text-small); letter-spacing: 2px; }
+.practice-done { font-size: var(--text-small); font-weight: 700; background: var(--color-success-soft); color: var(--color-success); border-radius: var(--radius); padding: 2px 12px; margin-top: 4px; }
 
 /* ---- Three-stage flow: the text and the drawing of a stage (assets/js/activity-flow.js) ----
    Moved from activity-flow.css. Only the flow uses these classes (no other tool's markup has them). */
@@ -1034,7 +936,7 @@ button.money:disabled { cursor: default; }
 .act-title, .concept-count, .act-text, .real-text { text-align: center; margin: 0; }
 /* The title of a slide LEADS its own slide: it is bigger than the text it
    introduces. It used to inherit the h2 of the base sheet (0.85 of
-   --texto-grande, 23.8px), so it came out SMALLER than the text of its own
+   --text-large, 23.8px), so it came out SMALLER than the text of its own
    slide (28px). The size is the one of the shared carousel's name
    (suite-base.css, carousel), so both kinds of slide read alike. */
 .act-title {
@@ -1043,10 +945,10 @@ button.money:disabled { cursor: default; }
   line-height: 1.15;
   color: var(--mod-razonamiento);
 }
-.act-text, .real-text { font-size: var(--texto-grande); line-height: 1.45; }
-.concept-count { color: var(--color-texto-suave); }
-.real-text { font-size: var(--texto-grande); }
-.step-label { margin: 0; text-align: center; font-weight: 700; color: var(--color-texto-suave); }
+.act-text, .real-text { font-size: var(--text-large); line-height: 1.45; }
+.concept-count { color: var(--color-text-soft); }
+.real-text { font-size: var(--text-large); }
+.step-label { margin: 0; text-align: center; font-weight: 700; color: var(--color-text-soft); }
 
 /* suite:screen-body:begin
    The body of a screen, styles. ONE definition for every suite app.
@@ -1101,12 +1003,12 @@ button.money:disabled { cursor: default; }
   gap: 8px;
   min-height: 180px;
   padding: 16px;
-  border: 3px solid var(--color-border, var(--color-borde, #C9CED3));
-  border-radius: var(--radius, var(--radio, 12px));
-  background: var(--color-surface, var(--color-superficie, #FFFFFF));
-  color: var(--color-text, var(--color-texto, #1A1A2E));
+  border: 3px solid var(--color-border, #C9CED3);
+  border-radius: var(--radius, 12px);
+  background: var(--color-surface, #FFFFFF);
+  color: var(--color-text, #1A1A2E);
   font: inherit;
-  font-size: var(--texto-grande, 1.5rem);
+  font-size: var(--text-large, 1.5rem);
   font-weight: 800;
   text-align: center;
   text-decoration: none;
@@ -1123,23 +1025,23 @@ button.money:disabled { cursor: default; }
 .btn-activity .detail-card {
   font-weight: 400;
   font-size: var(--texto-base, 1.25rem);
-  color: var(--color-text-soft, var(--color-texto-suave, #4A4A5A));
+  color: var(--color-text-soft, #4A4A5A);
 }
 .card-menu { width: 100%; min-width: 0; }
 .card-menu .card-menu {
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 2px solid var(--color-border, var(--color-borde, #C9CED3));
+  border-top: 2px solid var(--color-border, #C9CED3);
 }
 .card-menu-title {
   margin: 0 0 8px;
   text-align: center;
-  font-size: var(--texto-grande, 1.5rem);
+  font-size: var(--text-large, 1.5rem);
   font-weight: 800;
 }
 .card-menu[data-level="2"] > .card-menu-title { font-size: var(--texto-base, 1.25rem); }
 .card-menu[data-level="3"] > .card-menu-title,
 .card-menu[data-level="4"] > .card-menu-title,
-.card-menu[data-level="5"] > .card-menu-title { font-size: var(--texto-pequeno, 1rem); font-weight: 700; }
+.card-menu[data-level="5"] > .card-menu-title { font-size: var(--text-small, 1rem); font-weight: 700; }
 /* suite:screen-menu:end */
 

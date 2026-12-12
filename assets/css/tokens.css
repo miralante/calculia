@@ -5,36 +5,16 @@
 
 :root {
   /* Base colors — accessible light theme */
-  --color-fondo: #FAF7F2;
-  --color-superficie: #FFFFFF;
-  --color-texto: #1A1A2E;
-  --color-texto-suave: #4A4A68;
-  --color-borde: #D8D2C8;
-
-  /* Alias en inglés de la paleta propia, para el componente compartido
-     (cajón de ajustes). Sin ellos el cajón se quedaba blanco con texto
-     oscuro en TODOS los temas, y en oscuro la opción pulsada quedaba con
-     el azul marino de --accent-soft debajo del texto azul marino: 1.26:1,
-     ilegible. Con el alias el cajón sigue al tema, como en las demás apps
-     de la suite. */
-  --color-surface: var(--color-superficie);
-  --color-text: var(--color-texto);
-  --color-text-soft: var(--color-texto-suave);
-  --color-border: var(--color-borde);
-
-  /* Names the shared base stylesheet (suite-base.css, loaded before this file)
-     also defines. Each one points at this app's own value, so the shared
-     vocabulary does not repaint the app: the page background, the focus ring
-     and the sizes of the radius and of the touch targets. */
-  --color-bg: var(--color-fondo);
-  --color-focus: var(--color-foco);
-  --radius: var(--radio);
-  --button-min: var(--boton-min);
+  --color-bg: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-text: #1A1A2E;
+  --color-text-soft: #4A4A68;
+  --color-border: #D8D2C8;
 
   /* The two hands of a clock, the same in every activity: the hour hand
      (short and thick) and the minute hand (long and thin). The colour is
      never the only cue; the shape is too. */
-  --color-aguja-hora: var(--color-foco);
+  --color-aguja-hora: var(--color-focus);
   --color-aguja-minutos: var(--color-animo);
 
   /* Module colors */
@@ -54,49 +34,49 @@
   --mod-cuerpo-suave: #F8E9E3;
 
   /* Feedback */
-  --color-acierto: #2E7D32;
-  --color-acierto-suave: #E6F2E6;
+  --color-success: #2E7D32;
+  --color-success-soft: #E6F2E6;
   --color-animo: #C05621;        /* never an aggressive red for mistakes */
   --color-animo-suave: #F9EBE2;
   /* El dorado de estrella necesita ser legible como TEXTO sobre crema:
      #B8860B original daba 2.84:1. Este dorado oscuro da 4.6:1 y sigue
      leyendose como estrella. */
-  --color-estrella: #8A6208;
+  --color-star: #8A6208;
   /* Fondo de la píldora de estrellas. Tiene que existir en TODOS los
      temas: si falta en dark, la píldora cae al valor del tema claro
      (crema) y el dorado claro encima queda ilegible. */
-  --acento-2-suave: #F7EFDD;
+  --accent-2-soft: #F7EFDD;
 
   /* Typography. --escala-texto is applied by assets/js/storage.js based
      on the preference saved in /settings/ (Normal=1/Large/Extra large);
      defaults to 1, so anyone who hasn't touched that preference sees
      no change. */
-  --fuente: 'Atkinson Hyperlegible', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-text: 'Atkinson Hyperlegible', 'Nunito', system-ui, -apple-system, sans-serif;
   --escala-texto: 1;
   --texto-base: calc(20px * var(--escala-texto));
-  --texto-pequeno: calc(17px * var(--escala-texto));
-  --texto-grande: calc(28px * var(--escala-texto));
+  --text-small: calc(17px * var(--escala-texto));
+  --text-large: calc(28px * var(--escala-texto));
   --texto-titulo: calc(36px * var(--escala-texto));
 
   /* Touch and spacing */
-  --boton-min: 64px;
+  --button-min: 64px;
   --espacio: 16px;
   --espacio-grande: 24px;
-  --radio: 16px;
-  --sombra: 0 2px 8px rgba(26, 26, 46, 0.12);
+  --radius: 16px;
+  --shadow: 0 2px 8px rgba(26, 26, 46, 0.12);
 
   /* Visible focus. The ring is interface, so it follows the branding colour of
      the app (the teal of brand.css), not a module colour. The literal value is
      repeated here on purpose: tokens.css must not depend on brand.css being
      loaded, or the ring would fall back to the inherited outline. */
-  --color-foco: #00695C;
+  --color-focus: #00695C;
 
   /* Texto legible ENCIMA de los acentos sólidos (botones primarios).
      En claro los acentos son oscuros y va texto blanco; en oscuro y
      contraste se aclaran, así que el texto tiene que volverse oscuro
      o sería ilegible. Sin este token los botones quedan con #FFFFFF
      fijo sobre un azul claro y no se leen. */
-  --texto-sobre-acento: #FFFFFF;
+  --color-on-accent: #FFFFFF;
   --texto-sobre-acierto: #FFFFFF;
 }
 
@@ -106,12 +86,12 @@
    dejaba el atributo sin poner y delegaba en prefers-color-scheme, con lo
    que en un equipo en oscuro el sitio salía oscuro sin haberlo pedido. */
 [data-theme="dark"] {
-  --color-fondo: #14161E;
-  --color-superficie: #1E2230;
-  --color-superficie-2: #262B3C;
-  --color-texto: #F2F0EA;
-  --color-texto-suave: #B3B0C8;
-  --color-borde: #39405A;
+  --color-bg: #14161E;
+  --color-surface: #1E2230;
+  --color-surface-2: #262B3C;
+  --color-text: #F2F0EA;
+  --color-text-soft: #B3B0C8;
+  --color-border: #39405A;
 
   --mod-coordinacion: #6BB4F2;
   --mod-coordinacion-suave: #19354D;
@@ -128,21 +108,21 @@
   --mod-cuerpo: #EFA189;
   --mod-cuerpo-suave: #3A2820;
 
-  --color-acierto: #7BD389;
-  --color-acierto-suave: #1E3D24;
+  --color-success: #7BD389;
+  --color-success-soft: #1E3D24;
   --color-animo: #F2B07A;
   --color-animo-suave: #3A2C1E;
-  --color-estrella: #E0B85C;
+  --color-star: #E0B85C;
   /* Fondo de la píldora de estrellas: sin esto caía al crema claro del
-     tema claro (--acento-2-suave no existe en dark) y el dorado claro
+     tema claro (--accent-2-soft no existe en dark) y el dorado claro
      encima quedaba ilegible. */
-  --acento-2-suave: #3A2C1E;
+  --accent-2-soft: #3A2C1E;
 
-  --sombra: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --color-foco: #6FD0C4;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --color-focus: #6FD0C4;
 
   /* Acentos claros -> texto oscuro encima. */
-  --texto-sobre-acento: #14161E;
+  --color-on-accent: #14161E;
   --texto-sobre-acierto: #14161E;
 }
 
@@ -150,12 +130,12 @@
    Negro puro con texto blanco. El conmutador de ajustes lo activa
    como data-theme="contrast" (manda sobre el tema). */
 [data-theme="contrast"] {
-  --color-fondo: #000000;
-  --color-superficie: #000000;
-  --color-superficie-2: #000000;
-  --color-texto: #FFFFFF;
-  --color-texto-suave: #FFFFFF;
-  --color-borde: #FFFFFF;
+  --color-bg: #000000;
+  --color-surface: #000000;
+  --color-surface-2: #000000;
+  --color-text: #FFFFFF;
+  --color-text-soft: #FFFFFF;
+  --color-border: #FFFFFF;
 
   --mod-coordinacion: #FFFF00;
   --mod-coordinacion-suave: #000000;
@@ -172,18 +152,18 @@
   --mod-cuerpo: #FFAA88;
   --mod-cuerpo-suave: #000000;
 
-  --color-acierto: #00FF66;
-  --color-acierto-suave: #000000;
+  --color-success: #00FF66;
+  --color-success-soft: #000000;
   --color-animo: #FF8800;
   --color-animo-suave: #000000;
-  --color-estrella: #FFFF00;
-  --acento-2-suave: #000000;
+  --color-star: #FFFF00;
+  --accent-2-soft: #000000;
 
-  --sombra: none;
-  --color-foco: #FFFF00;
+  --shadow: none;
+  --color-focus: #FFFF00;
 
   /* Amarillo y verde puros: cualquier texto claro desaparece. */
-  --texto-sobre-acento: #000000;
+  --color-on-accent: #000000;
   --texto-sobre-acierto: #000000;
 }
 

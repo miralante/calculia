@@ -17,15 +17,15 @@
 /* El número de antes, encima del grande: el salto se lee de un vistazo. */
 .count-before {
   margin: 0;
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   text-align: center;
 }
-.count-before-label { font-size: var(--texto-pequeno); margin-right: 8px; }
+.count-before-label { font-size: var(--text-small); margin-right: 8px; }
 
 /* El botón del salto: el número del salto, bien grande. */
-.count-jump { min-width: 140px; font-size: var(--texto-grande); }
+.count-jump { min-width: 140px; font-size: var(--text-large); }
 
 /* La recta numerada (De dos en dos): la línea con los números, y un arco
    por cada salto que pasa por encima del número intermedio. La recta se
@@ -51,15 +51,15 @@
   right: 0;
   top: 4.4rem;
   height: 3px;
-  background: var(--color-borde);
+  background: var(--color-border);
 }
 .count-line-cell {
   position: absolute;
   top: 3.2rem;
   height: 3.2rem;
   text-align: center;
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave);
+  font-size: var(--text-small);
+  color: var(--color-text-soft);
   font-variant-numeric: tabular-nums;
 }
 .count-line-cell::before {
@@ -69,7 +69,7 @@
   top: 1.2rem;
   width: 2px;
   height: 0.6rem;
-  background: var(--color-borde);
+  background: var(--color-border);
 }
 .count-line-cell span {
   position: absolute;
@@ -82,7 +82,7 @@
   color: var(--mod-memoria);
   font-weight: 800;
 }
-.count-line-cell.is-here { color: var(--color-texto); font-weight: 800; }
+.count-line-cell.is-here { color: var(--color-text); font-weight: 800; }
 /* El origen y el fin del salto: un punto sobre la recta. */
 .count-line-cell.is-jump::after {
   content: '';
@@ -103,7 +103,7 @@
   position: absolute;
   top: 0;
   transform: translateX(-50%);
-  font-size: var(--texto-pequeno);
+  font-size: var(--text-small);
   font-weight: 700;
   color: var(--mod-memoria);
   white-space: nowrap;
@@ -112,9 +112,9 @@
 .count-line-total {
   margin: 0 0 0.2rem;
   text-align: center;
-  font-size: var(--texto-pequeno);
+  font-size: var(--text-small);
   font-weight: 700;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
 }
 .count-line-total:empty { display: none; }
 
@@ -132,9 +132,9 @@
   display: inline-flex;
   gap: 5px;
   padding: 6px 8px;
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
 }
 .frame5.is-last { border-color: var(--mod-memoria); }
 .frame5--ask { border-style: dashed; border-color: var(--mod-razonamiento); }
@@ -167,7 +167,7 @@
 }
 .units-sep {
   font-weight: 800;
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   line-height: 1;
 }
 .units--tenths { --u-cell: 12px; }
@@ -180,7 +180,7 @@
 .u-cell {
   width: var(--u-cell);
   height: var(--u-cell);
-  border: 1px solid var(--color-borde);
+  border: 1px solid var(--color-border);
   border-radius: 2px;
   box-sizing: border-box;
 }
@@ -197,7 +197,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--color-texto);
+  background: var(--color-text);
 }
 .count-line--test { margin: 0.5rem 0 0; }
 .count-line-cell.is-here::before { background: var(--mod-razonamiento); width: 4px; }
@@ -224,9 +224,9 @@
 }
 .seq-item {
   padding: 6px 10px;
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
 }
 .seq-gap {
   min-width: 2.4em;

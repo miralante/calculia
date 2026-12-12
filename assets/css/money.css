@@ -5,8 +5,8 @@
 .instruction { font-size: var(--texto-base); }
 
 .act-difficulty {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
+  font-size: var(--text-small);
+  color: var(--color-text-soft, #666);
 }
 
 
@@ -26,15 +26,15 @@
 .act-prompt { font-weight: 700 }
 .visual { flex-direction: column; gap: var(--espacio); }
 .visual-number { font-size: 52px; }
-.act-legend { font-size: var(--texto-pequeno); font-weight: 700; }
-.act-hint { color: var(--color-texto-suave); font-size: var(--texto-base); }
+.act-legend { font-size: var(--text-small); font-weight: 700; }
+.act-hint { color: var(--color-text-soft); font-size: var(--texto-base); }
 
 /* Is it enough? / The change */
 .llega-caja {
-  background: var(--color-superficie); border: 3px solid var(--color-borde);
-  border-radius: var(--radio); padding: var(--espacio); text-align: center;
+  background: var(--color-surface); border: 3px solid var(--color-border);
+  border-radius: var(--radius); padding: var(--espacio); text-align: center;
 }
-.llega-etq { font-weight: 700; margin-bottom: 8px; color: var(--color-texto-suave); }
+.llega-etq { font-weight: 700; margin-bottom: 8px; color: var(--color-text-soft); }
 .llega-fila { display: flex; gap: var(--espacio); flex-wrap: wrap; justify-content: center; }
 .llega-row { display: flex; gap: var(--espacio); flex-wrap: wrap; justify-content: center; }
 
@@ -53,6 +53,6 @@
 #screenEnd .act-transfer {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }

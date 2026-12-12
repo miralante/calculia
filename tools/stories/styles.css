@@ -7,21 +7,21 @@
 
 
 .act-difficulty {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
+  font-size: var(--text-small);
+  color: var(--color-text-soft, #666);
 }
 
 .progress-bar { margin-top: var(--espacio); }
 
 .story-title {
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
   color: var(--mod-razonamiento);
 }
 
 .etiqueta {
   font-weight: 700;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   margin-top: var(--espacio);
 }
 
@@ -39,15 +39,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 3px dashed var(--color-borde);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
+  border: 3px dashed var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
 }
 
 .act-slot.lleno {
   border-style: solid;
-  border-color: var(--color-acierto);
-  background: var(--color-acierto-suave);
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
 }
 
 .vineta {
@@ -55,7 +55,7 @@
   min-height: 64px;
   font-size: 32px;
   background: var(--mod-razonamiento-suave);
-  color: var(--color-texto);
+  color: var(--color-text);
   border: 3px solid var(--mod-razonamiento);
 }
 
@@ -71,7 +71,7 @@
 #screenEnd .act-transfer {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 }

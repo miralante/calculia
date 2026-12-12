@@ -91,13 +91,13 @@
          ya usan el rojo de «menos», y llevan el signo «−» escrito. */
       var textFill = c;
       ticks += '<text x="' + x + '" y="' + (midY + 52) + '" text-anchor="middle" font-size="30" font-weight="700" fill="' + textFill + '">' + label + '</text>';
-      ticks += '<circle cx="' + x + '" cy="' + midY + '" r="9" fill="' + c + '" stroke="var(--color-fondo)" stroke-width="3"/>';
+      ticks += '<circle cx="' + x + '" cy="' + midY + '" r="9" fill="' + c + '" stroke="var(--color-bg)" stroke-width="3"/>';
     });
 
     var axis =
-      '<line x1="' + (x0 - 12) + '" y1="' + midY + '" x2="' + (x1 + 12) + '" y2="' + midY + '" stroke="var(--color-texto)" stroke-width="4" stroke-linecap="round"/>' +
-      '<polygon points="' + (x1 + 12) + ',' + (midY - 9) + ' ' + (x1 + 26) + ',' + midY + ' ' + (x1 + 12) + ',' + (midY + 9) + '" fill="var(--color-texto)"/>' +
-      '<polygon points="' + (x0 - 12) + ',' + (midY - 9) + ' ' + (x0 - 26) + ',' + midY + ' ' + (x0 - 12) + ',' + (midY + 9) + '" fill="var(--color-texto)"/>';
+      '<line x1="' + (x0 - 12) + '" y1="' + midY + '" x2="' + (x1 + 12) + '" y2="' + midY + '" stroke="var(--color-text)" stroke-width="4" stroke-linecap="round"/>' +
+      '<polygon points="' + (x1 + 12) + ',' + (midY - 9) + ' ' + (x1 + 26) + ',' + midY + ' ' + (x1 + 12) + ',' + (midY + 9) + '" fill="var(--color-text)"/>' +
+      '<polygon points="' + (x0 - 12) + ',' + (midY - 9) + ' ' + (x0 - 26) + ',' + midY + ' ' + (x0 - 12) + ',' + (midY + 9) + '" fill="var(--color-text)"/>';
 
     return '' +
       '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">' +
@@ -158,12 +158,12 @@
     for (var i = 0; i < 4; i++) {
       var start = -Math.PI / 2 + i * (Math.PI / 2);
       var end = start + Math.PI / 2;
-      slices += '<path d="' + slice(start, end) + '" fill="' + fill[i] + '" stroke="var(--color-texto)" stroke-width="2"/>';
+      slices += '<path d="' + slice(start, end) + '" fill="' + fill[i] + '" stroke="var(--color-text)" stroke-width="2"/>';
     }
     return '' +
       '<svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">' +
         slices +
-        '<text x="' + cx + '" y="' + (cy + r + 32) + '" text-anchor="middle" font-size="24" font-weight="700" fill="var(--color-texto)" data-i18n="fraccionOneQuarter">1/4</text>' +
+        '<text x="' + cx + '" y="' + (cy + r + 32) + '" text-anchor="middle" font-size="24" font-weight="700" fill="var(--color-text)" data-i18n="fraccionOneQuarter">1/4</text>' +
       '</svg>';
   }
 

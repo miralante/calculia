@@ -6,8 +6,8 @@
 .instruction { font-size: var(--texto-base); }
 
 .act-difficulty {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
+  font-size: var(--text-small);
+  color: var(--color-text-soft, #666);
 }
 
 
@@ -25,7 +25,7 @@
 .act-prompt { font-weight: 700 }
 .visual { flex-direction: column; gap: var(--espacio); width: 100%; }
 .visual-number { font-size: 52px; }
-.words-number { font-size: var(--texto-grande); font-weight: 800; }
+.words-number { font-size: var(--text-large); font-weight: 800; }
 
 /* Expressions (×10 ladder) */
 .expression {
@@ -41,7 +41,7 @@
 
 .floor-row {
   height: 32px; display: flex; align-items: center; justify-content: center;
-  border-top: 1px solid var(--color-borde); font-size: 18px;
+  border-top: 1px solid var(--color-border); font-size: 18px;
 }
 .floor-row:first-child { border-top: none; }
 .ground-floor {
@@ -60,7 +60,7 @@
 #screenEnd .act-transfer {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 
@@ -86,29 +86,29 @@
 .btn-counter {
   min-width: 88px; min-height: 56px;
   padding: 8px 16px;
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
-  color: var(--color-texto);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: var(--texto-base); font-weight: 700;
   cursor: pointer;
 }
 .btn-counter:hover:not(:disabled) { border-color: var(--mod-razonamiento); }
 .btn-counter:disabled {
   opacity: 0.4; cursor: not-allowed;
-  background: var(--color-fondo, #f0f0f0);
+  background: var(--color-bg, #f0f0f0);
 }
-.btn-counter.btn-secondary { background: var(--color-fondo, #f0f0f0); }
+.btn-counter.btn-secondary { background: var(--color-bg, #f0f0f0); }
 .btn-counter-icon { min-width: 64px; }
 .counter-instruction {
   text-align: center; max-width: 560px; margin: 0 auto;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
 }
 .counter-written {
   max-width: 760px;
   margin: 0 auto;
   color: var(--mod-razonamiento);
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 800;
   text-align: center;
 }
@@ -143,10 +143,10 @@
   font-size: 1.8rem;
   font-weight: 700;
   text-align: center;
-  color: var(--color-texto-suave);
-  border: 3px dashed var(--color-borde);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
+  color: var(--color-text-soft);
+  border: 3px dashed var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
 }
 /* Two stacked rows of blocks, one per side, so the amounts line up
    vertically and can be compared by length. The rows start at the LEFT of
@@ -225,7 +225,7 @@
      generated, and the "no words yet" idle state. */
   margin: 0;
   font-size: var(--texto-base);
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
 }
 
 .lectura-input {
@@ -243,11 +243,11 @@
   padding: 14px 18px;
   min-width: 320px;
   width: min(100%, 480px);
-  min-height: var(--boton-min);
+  min-height: var(--button-min);
   border: 3px solid var(--mod-razonamiento);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
-  color: var(--color-texto);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
   font-family: inherit;
 }
 
@@ -267,7 +267,7 @@
   /* The big "Generate" button is the entry point of the question
      — wider than the others so it reads as "click me first". */
   min-width: 220px;
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
 }
 
 @media (max-width: 480px) {

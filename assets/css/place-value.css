@@ -14,23 +14,23 @@
 .pv-digit--u { color: var(--mod-coordinacion); }   /* blue — units */
 .pv-digit--d { color: var(--mod-secuencia); }      /* green — tens */
 .pv-digit--c { color: var(--mod-emocional); }      /* purple — hundreds */
-.pv-digit--sep { color: var(--color-texto-suave); }
+.pv-digit--sep { color: var(--color-text-soft); }
 .pv-digit--hl { text-decoration: underline; text-underline-offset: 6px; }
 /* A group of three digits with its label under it (thousands, millions…). */
 .place-group { display: inline-flex; flex-direction: column; align-items: center; }
-.group-label { font-size: 14px; font-weight: 700; color: var(--color-texto-suave); letter-spacing: 0; }
+.group-label { font-size: 14px; font-weight: 700; color: var(--color-text-soft); letter-spacing: 0; }
 
 /* ---- Legend and hint under a question ---- */
-.act-legend { font-size: var(--texto-pequeno); font-weight: 700; }
-.act-hint { color: var(--color-texto-suave); font-size: var(--texto-base); }
+.act-legend { font-size: var(--text-small); font-weight: 700; }
+.act-hint { color: var(--color-text-soft); font-size: var(--texto-base); }
 
 /* ---- Signs and empty boxes (orange signs, as in the number scale) ---- */
 .act-sign { font-size: 40px; font-weight: 800; color: var(--mod-memoria); }
 .pv-box {
   min-width: 64px; min-height: 64px; padding: 8px 12px;
   display: inline-flex; align-items: center; justify-content: center;
-  border: 3px solid var(--color-borde); border-radius: var(--radio);
-  background: var(--color-superficie); font-size: 30px; font-weight: 800;
+  border: 3px solid var(--color-border); border-radius: var(--radius);
+  background: var(--color-surface); font-size: 30px; font-weight: 800;
 }
 .pv-box.pv-box--empty { border-style: dashed; border-color: var(--mod-razonamiento); color: var(--mod-razonamiento); }
 
@@ -62,5 +62,5 @@
 /* Ten small blocks framed together: ready to trade for 1 big one. */
 .trade-group {
   display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: flex-end; justify-content: center;
-  max-width: 200px; padding: 8px; border: 3px dashed var(--mod-razonamiento); border-radius: var(--radio);
+  max-width: 200px; padding: 8px; border: 3px dashed var(--mod-razonamiento); border-radius: var(--radius);
 }

@@ -23,7 +23,7 @@
   display: flex; flex-wrap: wrap; gap: 6px;
   /* No fixed cap: on a wide screen all the pairs sit in one row; the wrap is for phones only. */
   padding: var(--espacio);
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   background: var(--mod-razonamiento-suave);
 }
 /* A pair is a column: its two balls stack vertically, and the parent
@@ -41,9 +41,9 @@
   box-shadow: 0 0 0 3px var(--color-foco-suave);
 }
 .parity-options { display: flex; gap: var(--espacio); flex-wrap: wrap; }
-.parity-options .option-btn { min-width: 120px; font-size: var(--texto-grande); }
+.parity-options .option-btn { min-width: 120px; font-size: var(--text-large); }
 .parity-options .option-btn:disabled { opacity: 0.45; }
-#parityPrompt { font-size: var(--texto-grande); color: var(--mod-razonamiento); }
+#parityPrompt { font-size: var(--text-large); color: var(--mod-razonamiento); }
 
 /* En 320px las opciones bajarían a 1×2 en lugar de 2×1 si no forzamos
    `flex` nowrap. 120px mínimo × 2 + hueco = 256px < 320px. */
@@ -93,13 +93,13 @@
 }
 
 /* The rule card above the slides: PAR and IMPAR, each with its condition. */
-.parity-rule-line { margin: 0; font-size: var(--texto-grande); line-height: 1.45; }
+.parity-rule-line { margin: 0; font-size: var(--text-large); line-height: 1.45; }
 .parity-rule-line strong { text-transform: uppercase; color: var(--mod-razonamiento); }
 
 /* pantalla 4: la regla, plegada para no distraer durante la práctica */
 .parity-rule {
   border: 1px solid var(--mod-razonamiento-suave);
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   padding: var(--espacio);
 }
 .parity-rule summary {
@@ -141,11 +141,11 @@
 .parity-mark-odd { color: #A84300; }
 
 /* pantalla final */
-.act-transfer  { color: var(--color-texto-suave); max-width: 480px; }
+.act-transfer  { color: var(--color-text-soft); max-width: 480px; }
 
 /* The review slide after the numbers: the rule, then the even and the odd numbers, one line each. */
 .parity-review { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; max-width: 100%; }
-.parity-review-line { margin: 0; font-size: var(--texto-grande); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.parity-review-line { margin: 0; font-size: var(--text-large); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
 /* The help of a question: the number with its last digit highlighted, then the balls of that digit. */
 .parity-help-number { margin: 0 0 var(--espacio); text-align: center; font-size: clamp(2rem, 8vw, 2.75rem); font-weight: 800; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; }
@@ -153,7 +153,7 @@
 
 /* 0 has no balls: its label stands in their place, in the same space. */
 .parity-zero-text {
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 800;
   color: var(--mod-razonamiento);
   align-self: center;
@@ -169,7 +169,7 @@
   border: 2px solid var(--mod-razonamiento);
   border-radius: 16px;
   padding: 1.5rem 1rem 1rem;
-  background: var(--color-superficie);
+  background: var(--color-surface);
 }
 .parity-universe-label {
   position: absolute;

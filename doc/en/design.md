@@ -69,7 +69,7 @@ exists** — that is what makes all three themes work.
 | Dark | `"dark"` | `#14161E` | `#F2F0EA` |
 | High contrast | `"contrast"` | `#000000` | `#FFFFFF` |
 
-`--texto-sobre-acento` is the token that **inverts** per theme (white on
+`--color-on-accent` is the token that **inverts** per theme (white on
 light, dark on dark and contrast) because the accents get lighter. A
 primary button whose background does not come from `--mod-*` breaks that.
 
@@ -95,7 +95,7 @@ now in the shared file).
 **The activity menu is a component, and its measures are the standard:**
 `.menu-grid` and `.btn-activity` (shared) draw one 720px column — the
 measure of the text — with cards 180px tall, a 56px pictogram, the name in
-`--texto-grande` and the detail in `--texto-base`. The grid uses `auto-fit`
+`--text-large` and the detail in `--texto-base`. The grid uses `auto-fit`
 and not `auto-fill`: with `auto-fill` a menu of two activities left a third
 empty column. «Sube y baja» (`tools/temperature`) no longer keeps a private
 copy of these rules: it uses the shared ones.
@@ -170,15 +170,15 @@ styles.css`, `.shape-part-area-*`). The measures that carry a number
 
 | Token | Light value | What for |
 |---|---|---|
-| `--boton-min` | `64px` | minimum side of any control |
+| `--button-min` | `64px` | minimum side of any control |
 | `--espacio` | `16px` | minimum separation between controls |
 | `--espacio-grande` | `24px` | separation between blocks |
-| `--radio` | `16px` | corner radius |
-| `--color-borde` | `#D8D2C8` | card and secondary-button border |
-| `--color-texto-suave` | `#4A4A68` | secondary text |
-| `--color-acierto` | `#2E7D32` | success |
+| `--radius` | `16px` | corner radius |
+| `--color-border` | `#D8D2C8` | card and secondary-button border |
+| `--color-text-soft` | `#4A4A68` | secondary text |
+| `--color-success` | `#2E7D32` | success |
 | `--color-animo` | `#C05621` | encouragement — **never an aggressive red** |
-| `--texto-sobre-acento` | `#FFFFFF` | text on top of a solid accent |
+| `--color-on-accent` | `#FFFFFF` | text on top of a solid accent |
 
 ### 3.2 Each activity's accent: the table to respect
 
@@ -356,7 +356,7 @@ These are the ones that get verified. The normative source is
    the ratio is measured against **what is behind it**, not against paper.
 6. **Colour is never the only code.** Every signal (success, zero,
    positive/negative) is reinforced with shape, icon or text.
-7. **Visible focus** on everything focusable (`--color-foco`).
+7. **Visible focus** on everything focusable (`--color-focus`).
 8. **Errors never punish** and there is **no time pressure**.
 9. **`prefers-reduced-motion`** respected.
 10. **At most 4–6 options** per screen.
@@ -449,7 +449,7 @@ Apptonomia, where the stylesheet was copied from.
 A `var()` that does not resolve **does not error**: the browser marks the
 declaration invalid at computed-value time and falls back to its initial
 value. For `background` that means **transparent**. But `.btn` in
-`components.css` sets its label colour from `--texto-sobre-acento`
+`components.css` sets its label colour from `--color-on-accent`
 (white), which **still applies**. Result:
 
 ```
@@ -507,7 +507,7 @@ It was fixed with activity-local tokens (`--pn-pos-*`, `--pn-neg-*`)
 defined **once per theme**. The important part is not the token name but
 the rule: *if the background changes with the theme, the text inside it
 must be a token too.* Making the background theme-aware let the labels go
-back to `--color-texto` / `--color-texto-suave` and come out correct in
+back to `--color-text` / `--color-text-soft` and come out correct in
 all three themes with nothing else changed.
 
 Verification:

@@ -18,7 +18,7 @@
    Prácticas de escritura
    ============================================================ */
 .act-card--task { display: flex; flex-direction: column; align-items: center; gap: var(--espacio); text-align: center }
-.act-card--task h2 { margin: 0; color: var(--mod-razonamiento); font-size: var(--texto-grande); }
+.act-card--task h2 { margin: 0; color: var(--mod-razonamiento); font-size: var(--text-large); }
 
 #nextTask { align-self: center; }
 
@@ -28,7 +28,7 @@
   letter-spacing: 2px;
   text-align: center;
   padding: 12px 16px;
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   background: var(--mod-razonamiento-suave);
   border: 3px solid var(--mod-razonamiento);
   min-width: 220px;
@@ -55,9 +55,9 @@
   align-items: center;
   max-width: 100%;
   padding: 12px 16px;
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   border: 3px solid var(--mod-razonamiento);
-  background: var(--color-superficie);
+  background: var(--color-surface);
   font-size: clamp(22px, 6.8vw, 46px);
   font-weight: 800;
   line-height: 1.2;
@@ -244,11 +244,11 @@
   text-align: center;
   padding: 12px 16px;
   min-width: 240px;
-  min-height: var(--boton-min);
+  min-height: var(--button-min);
   border: 3px solid var(--mod-razonamiento);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
-  color: var(--color-texto);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
   font-family: inherit;
 }
 
@@ -259,8 +259,8 @@
 
 #listenBtn {
   font-size: 28px;
-  min-width: var(--boton-min);
-  min-height: var(--boton-min);
+  min-width: var(--button-min);
+  min-height: var(--button-min);
   align-self: center;
 }
 
@@ -271,7 +271,7 @@
 .dot-group-1 { color: var(--mod-coordinacion); }
 .dot-group-2 { color: var(--mod-secuencia); }
 .dot-group-3 { color: var(--mod-emocional); }
-.pv-digit--sep { color: var(--color-texto-suave); }
+.pv-digit--sep { color: var(--color-text-soft); }
 .act-sign { color: var(--mod-memoria); }
 
 /* Caja de la respuesta en palabras: ancha, como un procesador de
@@ -312,8 +312,8 @@
 /* Solo las palabras que hay que escribir van resaltadas, en el color de la
    caja de respuesta: se copian de un vistazo. */
 .solution-words {
-  background: var(--mod-razonamiento-suave, var(--color-superficie));
-  color: var(--mod-razonamiento, var(--color-texto));
+  background: var(--mod-razonamiento-suave, var(--color-surface));
+  color: var(--mod-razonamiento, var(--color-text));
   border-radius: 6px;
   padding: 0 6px;
   -webkit-box-decoration-break: clone;
@@ -322,8 +322,8 @@
 
 /* --- Pantalla final de las prácticas de escritura --- */
 
-.act-transfer { color: var(--color-texto-suave); max-width: 480px; }
-.contexto, .explanation { color: var(--color-texto-suave); }
+.act-transfer { color: var(--color-text-soft); max-width: 480px; }
+.contexto, .explanation { color: var(--color-text-soft); }
 
 /* ============================================================
    Responsive — 320 / 375 / 768 / desktop

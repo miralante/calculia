@@ -7,8 +7,8 @@
 
 
 .act-difficulty {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
+  font-size: var(--text-small);
+  color: var(--color-text-soft, #666);
 }
 
 .progress-bar { margin-top: var(--espacio); }
@@ -34,11 +34,11 @@
 
 .act-symbol.empty {
   border: 3px dashed var(--mod-razonamiento);
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   background: var(--mod-razonamiento-suave);
 }
 
-.act-question { color: var(--color-texto-suave); }
+.act-question { color: var(--color-text-soft); }
 
 .option-symbol {
   text-align: center;
@@ -53,7 +53,7 @@
 #screenEnd .act-transfer {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 }

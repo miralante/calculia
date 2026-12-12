@@ -15,18 +15,18 @@
 
 
 /* Test answers */
-:where(#activity) .option-btn { min-width: 96px; min-height: var(--boton-min); display: flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--texto-grande); font-variant-numeric: tabular-nums; }
-:where(#activity) .option-btn.correct { background: var(--mod-razonamiento); color: var(--texto-sobre-acento); border-color: var(--mod-razonamiento); }
+:where(#activity) .option-btn { min-width: 96px; min-height: var(--button-min); display: flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--text-large); font-variant-numeric: tabular-nums; }
+:where(#activity) .option-btn.correct { background: var(--mod-razonamiento); color: var(--color-on-accent); border-color: var(--mod-razonamiento); }
 .option-btn.incorrect { opacity: 0.5; text-decoration: line-through; }
 .option-btn:disabled { opacity: 0.6; }
-.option-btn .op-sym { font-size: var(--texto-grande); }
+.option-btn .op-sym { font-size: var(--text-large); }
 .act-card--task { border-color: var(--mod-razonamiento-suave); }
-.act-prompt { margin: 0; text-align: center; font-size: var(--texto-grande); }
+.act-prompt { margin: 0; text-align: center; font-size: var(--text-large); }
 :where(#activity) .feedback { margin: 0; text-align: center; min-height: 1.4em; }
 /* The message of a right try keeps the suite's green (.feedback.success, in
    components.css): this sheet is loaded after it, so an override here would
    win and the flow would show the praise in black, unlike every other page. */
-.feedback.error { color: var(--color-texto-suave); }
+.feedback.error { color: var(--color-text-soft); }
 /* «Paso 1 de 3» (.step-label) is in components.css. */
 
 /* A question whose options sit in one row (inline: true). Without this

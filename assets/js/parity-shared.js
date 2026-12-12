@@ -106,7 +106,7 @@
     return '<svg class="parity-tile" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false">' +
       '<rect x="0" y="0" width="56" height="56" rx="13" style="fill: var(--accent)"></rect>' +
       '<text x="28" y="29" text-anchor="middle" dominant-baseline="central" ' +
-      'style="fill: var(--texto-sobre-acento); font-family: var(--fuente); font-size: 34px; font-weight: 700">' +
+      'style="fill: var(--color-on-accent); font-family: var(--font-text); font-size: 34px; font-weight: 700">' +
       n + '</text></svg>';
   }
 

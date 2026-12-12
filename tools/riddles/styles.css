@@ -10,14 +10,14 @@
 main { margin-top: var(--espacio-grande); }
 
 .body-text {
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
   margin: 0 auto;
 }
 
 .card { border-color: var(--mod-razonamiento-suave); }
 
-.act-question { color: var(--color-texto-suave); }
+.act-question { color: var(--color-text-soft); }
 
 .emoji-large { font-size: 96px; }
 
@@ -27,7 +27,7 @@ main { margin-top: var(--espacio-grande); }
 #screenEnd .act-transfer {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 }

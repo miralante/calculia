@@ -34,7 +34,7 @@
   align-items: center;
   justify-content: center;
   font-size: 1.7rem;
-  color: var(--color-texto);
+  color: var(--color-text);
 }
 
 .op-sign {
@@ -52,4 +52,4 @@
 .op-name { display: block; }
 
 .emoji-large { font-size: 96px; }
-.act-transfer { margin: 8px auto 24px; font-size: 1.1rem; color: var(--color-texto-suave, #555); max-width: 480px; }
+.act-transfer { margin: 8px auto 24px; font-size: 1.1rem; color: var(--color-text-soft, #555); max-width: 480px; }

@@ -22,15 +22,15 @@
 
 /* The result line of a frame, and the choice of the divisor (the one in use is pressed). */
 .ops-div-result { margin-top: 4px; }
-.ops-div-choice[aria-pressed="true"] { background: var(--mod-razonamiento); color: var(--color-superficie); }
+.ops-div-choice[aria-pressed="true"] { background: var(--mod-razonamiento); color: var(--color-surface); }
 
 /* The rule of the game, written above its numbers. */
 .div-rule-card {
   margin: 0;
   padding: 12px 14px;
   border: 2px solid var(--mod-razonamiento);
-  border-radius: var(--radio);
-  font-size: var(--texto-grande);
+  border-radius: var(--radius);
+  font-size: var(--text-large);
   font-weight: 700;
   line-height: 1.4;
   text-align: center;
@@ -42,16 +42,16 @@
 /* The divisions, one per line: the expression, then the tag that says whether it comes out exact. */
 .div-ladder { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
 .div-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
-.div-label { font-size: var(--texto-grande); font-weight: 700; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; text-align: center; }
+.div-label { font-size: var(--text-large); font-weight: 700; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; text-align: center; }
 .div-tag {
   padding: 2px 10px;
-  border-radius: var(--radio);
-  font-size: var(--texto-pequeno);
+  border-radius: var(--radius);
+  font-size: var(--text-small);
   font-weight: 700;
   white-space: nowrap;
 }
-.div-exact-tag { background: var(--mod-razonamiento); color: var(--color-superficie); }
-.div-rest-tag { border: 2px solid var(--mod-razonamiento); color: var(--color-texto); }
+.div-exact-tag { background: var(--mod-razonamiento); color: var(--color-surface); }
+.div-rest-tag { border: 2px solid var(--mod-razonamiento); color: var(--color-text); }
 
 /* The balls frame: the groups are boxes, the balls in each one are dots. A full group is a solid
    box with its tick; the balls left over sit apart in a dashed box, with the number left written. */
@@ -62,11 +62,11 @@
   align-items: center;
   gap: 6px;
   padding: 8px 10px;
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   border: 2px solid var(--mod-razonamiento);
-  font-size: var(--texto-pequeno);
+  font-size: var(--text-small);
   font-weight: 700;
-  color: var(--color-texto);
+  color: var(--color-text);
 }
 .ball-frame .ball-groups { width: 100%; }
 .ball-group.is-full { border-style: solid; }
@@ -84,16 +84,16 @@
 /* The calculator frame: each division is a line, the screen shows what the calculator shows. */
 .calc-frame { width: 100%; }
 .calc-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; width: 100%; }
-.calc-expr { font-size: var(--texto-grande); font-weight: 700; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; }
+.calc-expr { font-size: var(--text-large); font-weight: 700; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; }
 .calc-screen {
   min-width: 7em;
   max-width: 100%;
   padding: 6px 12px;
-  border: 3px solid var(--color-texto);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
-  color: var(--color-texto);
-  font-size: var(--texto-grande);
+  border: 3px solid var(--color-text);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-large);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: right;

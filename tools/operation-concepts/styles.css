@@ -24,22 +24,22 @@
   justify-content: center;
   font-size: 30px;
   font-weight: 900;
-  color: var(--color-texto);
-  text-shadow: 0 0 3px var(--color-superficie), 0 0 3px var(--color-superficie);
+  color: var(--color-text);
+  text-shadow: 0 0 3px var(--color-surface), 0 0 3px var(--color-surface);
 }
 /* The parts of a division under their numbers (the names slide): 7 ÷ 3 = 2, sobra 1. */
 .div-names { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 12px; }
 .div-part { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.div-num { font-size: 40px; font-weight: 800; line-height: 1; color: var(--color-texto); font-variant-numeric: tabular-nums; }
-.div-name { font-size: var(--texto-pequeno); font-weight: 700; color: var(--color-texto-suave); }
+.div-num { font-size: 40px; font-weight: 800; line-height: 1; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.div-name { font-size: var(--text-small); font-weight: 700; color: var(--color-text-soft); }
 
 /* What is left over after the full groups (division with remainder). */
 /* An answer drawn as groups: the drawing above its «g × e» name. Small icons, so three answers fit one row or wrap. */
 .ops-option { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 100%; }
 .ops-mini { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 100%; }
-.ops-mini-group { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 1px; padding: 2px 4px; border: 2px solid var(--mod-razonamiento); border-radius: var(--radio); }
+.ops-mini-group { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 1px; padding: 2px 4px; border: 2px solid var(--mod-razonamiento); border-radius: var(--radius); }
 .ops-mini .ops-item { min-width: 18px; min-height: 18px; font-size: 16px; }
-.ops-option-name { font-size: var(--texto-pequeno); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ops-option-name { font-size: var(--text-small); font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* One slice of a pizza: the inline SVG from app.js, at a size that reads on a phone. */
 
@@ -49,7 +49,7 @@
 .ops-deal-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 /* The name of a group (Amigo, Paquete, Estante, Caja): a small auxiliary style, uppercase and spaced, so the names
    identify the groups without competing with the numbers of the drawing. */
-.ops-tag { font-family: var(--fuente); font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-texto); line-height: 1.2; }
+.ops-tag { font-family: var(--font-text); font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text); line-height: 1.2; }
 .ops-group-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .ops-deal-group { min-width: 120px; min-height: 80px; }
 /* «Empezar de nuevo» is hidden until the first slice is dealt. The hidden attribute must win over .btn's display. */
@@ -89,9 +89,9 @@
 .ops-fill-apple { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; font-size: 40px; line-height: 1; }
 .ops-join-a, .ops-join-b, .ops-join-all { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 4px; }
 /* A ball taken away: light, with a dashed edge and a cross; its number stays readable under the cross. */
-.ops-take .ops-cross { opacity: 1; background: var(--color-superficie); border: 3px dashed var(--color-texto-suave); }
-.ops-take .ops-cross b { color: var(--color-texto-suave); }
-.ops-take .ops-cross::after { color: var(--color-texto); text-shadow: none; }
+.ops-take .ops-cross { opacity: 1; background: var(--color-surface); border: 3px dashed var(--color-text-soft); }
+.ops-take .ops-cross b { color: var(--color-text-soft); }
+.ops-take .ops-cross::after { color: var(--color-text); text-shadow: none; }
 /* A coin in the take game: a 64px touch target, so the cross sits over the whole coin. */
 .ops-take-coin { width: 64px; height: 64px; margin-bottom: 0; justify-content: center; align-items: center; }
 .ops-take-coin .ops-coin { width: 56px; height: 56px; font-size: 28px; }
@@ -100,7 +100,7 @@
 .ops-fill, .ops-swap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .ops-fill-row { gap: 8px; }
 .ops-fill-left { margin: 0; }
-.ops-fill-empty { display: inline-block; width: 64px; height: 64px; box-sizing: border-box; border: 2px dashed var(--color-texto-suave); border-radius: 50%; }
+.ops-fill-empty { display: inline-block; width: 64px; height: 64px; box-sizing: border-box; border: 2px dashed var(--color-text-soft); border-radius: 50%; }
 .ops-fill-coin { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; }
 /* The swap game: the two groups side by side, with the plus between them. */
 .ops-swap-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
@@ -119,9 +119,9 @@
   min-width: 110px;
   min-height: 44px;
   padding: 4px 8px;
-  border: 2px dashed var(--color-texto-suave);
-  border-radius: var(--radio);
-  font-size: var(--texto-pequeno);
+  border: 2px dashed var(--color-text-soft);
+  border-radius: var(--radius);
+  font-size: var(--text-small);
   font-weight: 700;
 }
 .ops-name-slot.is-ok { border: 2px solid var(--mod-razonamiento); background: var(--mod-razonamiento-suave); }
@@ -135,10 +135,10 @@
   .ops-name-slot.is-wrong { animation: none; }
 }
 /* A slice in the deal is drawn large, with its number on the lower edge. It is a tap target to deal it. */
-.ops-deal-piece { position: relative; margin-bottom: 8px; cursor: pointer; border-radius: var(--radio); }
+.ops-deal-piece { position: relative; margin-bottom: 8px; cursor: pointer; border-radius: var(--radius); }
 .ops-deal-piece:focus-visible { outline: 3px solid var(--mod-razonamiento); outline-offset: 3px; }
 /* The numbered balls of the sharing game beside the division slides: 64px touch targets, the number inside. */
-.ops-deal-ball { width: 64px; height: 64px; margin-bottom: 0; justify-content: center; align-items: center; border-radius: 50%; background: var(--mod-razonamiento); color: var(--texto-sobre-acento); font-size: var(--texto-grande); font-weight: 800; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15); }
+.ops-deal-ball { width: 64px; height: 64px; margin-bottom: 0; justify-content: center; align-items: center; border-radius: 50%; background: var(--mod-razonamiento); color: var(--color-on-accent); font-size: var(--text-large); font-weight: 800; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15); }
 .ops-deal-ball b { font-weight: 800; }
 .ops-deal-piece .ops-slice { width: 64px; height: 64px; }
 /* The grouping game: each group's balls take one colour (data-group 1…4). The number stays on the ball, so the colour
@@ -149,7 +149,7 @@
 .ops-pack .ops-deal-ball[data-group="4"] { background: #7c4a03; color: #fff; }
 /* The single ball left over after the last group blinks, and its «resto» label sits beside it. */
 .ops-blink { animation: ops-blink 0.8s ease-in-out 3; }
-.ops-rest-tag { color: var(--color-texto); }
+.ops-rest-tag { color: var(--color-text); }
 @keyframes ops-blink {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.35; transform: scale(1.12); }
@@ -173,7 +173,7 @@
 /* Factorials and powers: the plain figures of the drawings, and the working of the factorial game. */
 .fac-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
 /* The power as plain figures, with no frames: the exponent is raised and coloured, the result is bold. */
-.power-term { display: inline-flex; align-items: flex-start; font-size: var(--texto-grande); font-weight: 800; font-variant-numeric: tabular-nums; }
+.power-term { display: inline-flex; align-items: flex-start; font-size: var(--text-large); font-weight: 800; font-variant-numeric: tabular-nums; }
 /* The power on a slide IS the drawing of the slide: it reads at the size of
    the text of the slide, not one step below it, so it fills its stage instead
    of floating in the middle of it. */
@@ -198,21 +198,21 @@
 .fac-card { max-width: 100%; padding: clamp(20px, 5vw, 32px); gap: 20px; }
 .fac-prompt { margin: 0; font-size: clamp(1.2rem, 4.5vw, 1.5rem); font-weight: 700; line-height: 1.35; text-align: center; }
 .fac-entry { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; }
-.fac-input { width: 7rem; min-height: 72px; padding: 0; margin: 0; font-size: 2.6rem; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; color: var(--color-texto); background: var(--color-superficie); border: 3px solid var(--mod-razonamiento); border-radius: var(--radio); }
+.fac-input { width: 7rem; min-height: 72px; padding: 0; margin: 0; font-size: 2.6rem; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; color: var(--color-text); background: var(--color-surface); border: 3px solid var(--mod-razonamiento); border-radius: var(--radius); }
 .fac-select { width: 8rem; cursor: pointer; text-align-last: center; }
 /* The number once it is calculated: the same box as the dropdown, but text, not a choice. */
-.fac-number { box-sizing: border-box; width: 8rem; min-height: 72px; display: inline-flex; align-items: center; justify-content: center; border: 3px solid var(--mod-razonamiento); border-radius: var(--radio); background: var(--color-superficie); color: var(--color-texto); font-size: 2.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fac-number { box-sizing: border-box; width: 8rem; min-height: 72px; display: inline-flex; align-items: center; justify-content: center; border: 3px solid var(--mod-razonamiento); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); font-size: 2.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .fac-number[hidden] { display: none; }
 .fac-input:focus-visible { outline: 3px solid var(--mod-razonamiento); outline-offset: 3px; }
-.fac-calc { min-height: 72px; padding: 0 32px; font-size: var(--texto-grande); }
+.fac-calc { min-height: 72px; padding: 0 32px; font-size: var(--text-large); }
 /* .btn sets its own display, so the attribute needs its own rule to hide the button once the number is locked. */
 .fac-calc[hidden], .fac-input[hidden] { display: none; }
 .fac-feedback { margin: 0; min-height: 1.4em; }
-.fac-stage { box-sizing: border-box; width: 100%; min-height: 200px; display: flex; align-items: center; justify-content: center; padding: 20px 12px; border-radius: var(--radio); background: var(--mod-razonamiento-suave); }
+.fac-stage { box-sizing: border-box; width: 100%; min-height: 200px; display: flex; align-items: center; justify-content: center; padding: 20px 12px; border-radius: var(--radius); background: var(--mod-razonamiento-suave); }
 .fac-run-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 8px; }
-.fac-tile { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-width: clamp(52px, 13vw, 72px); height: clamp(52px, 13vw, 72px); padding: 0 10px; border: 3px solid var(--mod-razonamiento); border-radius: var(--radio); background: var(--color-superficie); color: var(--color-texto); font-size: clamp(1.8rem, 6.5vw, 2.5rem); font-weight: 800; font-variant-numeric: tabular-nums; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12); }
-.fac-tile-res { min-width: clamp(84px, 22vw, 124px); height: clamp(60px, 15vw, 84px); background: var(--mod-razonamiento); color: var(--texto-sobre-acento); font-size: clamp(2rem, 8vw, 3rem); }
-.fac-op { font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 800; line-height: 1; color: var(--color-texto-suave); }
+.fac-tile { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-width: clamp(52px, 13vw, 72px); height: clamp(52px, 13vw, 72px); padding: 0 10px; border: 3px solid var(--mod-razonamiento); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); font-size: clamp(1.8rem, 6.5vw, 2.5rem); font-weight: 800; font-variant-numeric: tabular-nums; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12); }
+.fac-tile-res { min-width: clamp(84px, 22vw, 124px); height: clamp(60px, 15vw, 84px); background: var(--mod-razonamiento); color: var(--color-on-accent); font-size: clamp(2rem, 8vw, 3rem); }
+.fac-op { font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 800; line-height: 1; color: var(--color-text-soft); }
 .fac-eq { color: var(--mod-razonamiento); }
 .fac-run-item { opacity: 0; transform: translateY(10px) scale(0.85); transition: opacity 0.3s ease, transform 0.3s ease; }
 .fac-run-item.is-on { opacity: 1; transform: none; }
@@ -275,7 +275,7 @@
   gap: 6px 8px;
 }
 .power-anat-power { grid-area: 2 / 1; display: inline-flex; align-items: flex-start; }
-.power-anat-equal { grid-area: 2 / 2; font-size: var(--texto-grande); font-weight: 800; color: var(--color-texto-suave); }
+.power-anat-equal { grid-area: 2 / 2; font-size: var(--text-large); font-weight: 800; color: var(--color-text-soft); }
 .power-anat-res { grid-area: 2 / 3; }
 .power-num { font-size: clamp(2.4rem, 9vw, 3.6rem); font-weight: 800; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; line-height: 1; }
 .power-sup { font-size: clamp(1.2rem, 5vw, 1.8rem); font-weight: 800; color: var(--mod-razonamiento); margin-left: 2px; line-height: 1; }
@@ -284,10 +284,10 @@
   display: inline-block;
   padding: 3px 10px;
   border: 2px solid var(--mod-razonamiento);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
+  border-radius: var(--radius);
+  background: var(--color-surface);
   color: var(--mod-razonamiento);
-  font-size: var(--texto-pequeno);
+  font-size: var(--text-small);
   font-weight: 700;
   letter-spacing: .02em;
   text-transform: uppercase;
@@ -324,10 +324,10 @@
   transform: translate(-50%, -50%);
   padding: 6px 14px;
   border: 2px solid var(--mod-razonamiento);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
+  border-radius: var(--radius);
+  background: var(--color-surface);
   color: var(--mod-razonamiento);
-  font-size: var(--texto-pequeno);
+  font-size: var(--text-small);
   font-weight: 700;
   text-transform: uppercase;
   box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
@@ -339,11 +339,11 @@
   min-width: 96px;
   min-height: 44px;
   padding: 3px 10px;
-  border: 2px dashed var(--color-texto-suave);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
+  border: 2px dashed var(--color-text-soft);
+  border-radius: var(--radius);
+  background: var(--color-surface);
   color: var(--mod-razonamiento);
-  font-size: var(--texto-pequeno);
+  font-size: var(--text-small);
   font-weight: 700;
   letter-spacing: .02em;
   text-transform: uppercase;
@@ -360,14 +360,14 @@
 .power-try-exp { font-size: 1.1rem; font-weight: 800; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; line-height: 1; }
 .power-result { width: 100%; }
 /* The box for the number is big enough to read and to tap. */
-.power-card select { width: 5rem; min-height: var(--boton-min); font-size: 1.6rem; text-align: center; text-align-last: center; cursor: pointer; }
+.power-card select { width: 5rem; min-height: var(--button-min); font-size: 1.6rem; text-align: center; text-align-last: center; cursor: pointer; }
 /* The box of the exponent sits at the top right of the base, small, as a superscript: its top edge
    lines up with the top of the base and it keeps the same look as the other boxes (dark text, not green). */
-.power-card select.power-try-exp-input { width: 4.2rem; height: 44px; min-height: 44px; padding: 0 0 0 6px; margin-top: 0; font-size: 1.3rem; font-weight: 700; line-height: 1; color: var(--color-texto); }
+.power-card select.power-try-exp-input { width: 4.2rem; height: 44px; min-height: 44px; padding: 0 0 0 6px; margin-top: 0; font-size: 1.3rem; font-weight: 700; line-height: 1; color: var(--color-text); }
 /* The box of the base is as tall as the big number beside the exponent it is given with. */
 .power-card select.power-try-base { min-height: 56px; }
 /* The number once its slide is calculated: the same box as its dropdown, but text, not a choice. */
-.power-shown { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 5rem; min-height: var(--boton-min); border: 3px solid var(--mod-razonamiento); border-radius: var(--radio); background: var(--color-superficie); color: var(--color-texto); font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.power-shown { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 5rem; min-height: var(--button-min); border: 3px solid var(--mod-razonamiento); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .power-shown.power-shown-exp { width: 4.2rem; height: 44px; min-height: 44px; font-size: 1.3rem; }
 .power-shown.power-shown-base { min-height: 56px; }
 .power-shown[hidden], .power-card select[hidden] { display: none; }

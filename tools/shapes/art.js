@@ -64,17 +64,17 @@
 
     if (id === 'circle') {
       body = '<circle cx="60" cy="60" r="46" fill="' + SHAPE_FILL +
-        '" stroke="var(--color-texto)" stroke-width="' + SW + '"/>';
+        '" stroke="var(--color-text)" stroke-width="' + SW + '"/>';
     } else if (id === 'square') {
       body = '<rect x="18" y="18" width="84" height="84" fill="' + SHAPE_FILL +
-        '" stroke="var(--color-texto)" stroke-width="' + SW + '"/>';
+        '" stroke="var(--color-text)" stroke-width="' + SW + '"/>';
       if (marks) {
         dots = cornerDots([{ x: 18, y: 18 }, { x: 102, y: 18 },
           { x: 102, y: 102 }, { x: 18, y: 102 }]);
       }
     } else if (id === 'rectangle') {
       body = '<rect x="8" y="32" width="104" height="56" fill="' + SHAPE_FILL +
-        '" stroke="var(--color-texto)" stroke-width="' + SW + '"/>';
+        '" stroke="var(--color-text)" stroke-width="' + SW + '"/>';
       if (marks) {
         dots = cornerDots([{ x: 8, y: 32 }, { x: 112, y: 32 },
           { x: 112, y: 88 }, { x: 8, y: 88 }]);
@@ -86,14 +86,14 @@
       body = '<polygon points="' + quad.map(function (p) {
         return p.x + ',' + p.y;
       }).join(' ') + '" fill="' + SHAPE_FILL +
-        '" stroke="var(--color-texto)" stroke-width="' + SW + '"/>';
+        '" stroke="var(--color-text)" stroke-width="' + SW + '"/>';
       if (marks) dots = cornerDots(quad);
     } else {
       var pts = polygonPoints(POLY[id], 60, 62, 48);
       body = '<polygon points="' + pts.map(function (p) {
         return p.x.toFixed(1) + ',' + p.y.toFixed(1);
       }).join(' ') + '" fill="' + SHAPE_FILL +
-        '" stroke="var(--color-texto)" stroke-width="' + SW + '"/>';
+        '" stroke="var(--color-text)" stroke-width="' + SW + '"/>';
       if (marks) dots = cornerDots(pts);
     }
     return '<svg viewBox="0 0 120 120" width="160" height="160" aria-hidden="true">' +
@@ -138,7 +138,7 @@
         '<ellipse cx="60" cy="92" rx="42" ry="13" class="solid-bottom"/>';
     }
     return '<svg viewBox="0 0 120 120" width="160" height="160" aria-hidden="true">' +
-      '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' +
+      '<g stroke="var(--color-text)" stroke-width="3" stroke-linejoin="round">' +
       body + '</g></svg>';
   }
 
@@ -157,9 +157,9 @@
          gallery (id 'square') and the window of the fold sub-activity
          (id 'window'): it is one drawing, not two. */
       return '<svg viewBox="0 0 120 110" aria-hidden="true">' +
-        '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' +
+        '<g stroke="var(--color-text)" stroke-width="3" stroke-linejoin="round">' +
         '<polygon points="18,13 102,13 102,97 18,97" class="solid-left"/>' +
-        '<rect x="27" y="22" width="66" height="66" fill="var(--color-superficie)" ' +
+        '<rect x="27" y="22" width="66" height="66" fill="var(--color-surface)" ' +
         'stroke="none"/>' +
         '<line x1="60" y1="22" x2="60" y2="88" stroke-width="2.5"/>' +
         '<line x1="27" y1="55" x2="93" y2="55" stroke-width="2.5"/>' +
@@ -168,7 +168,7 @@
     if (id === 'triangle') {
       var sign = polygonPoints(3, 60, 58, 46);
       return '<svg viewBox="0 0 120 110" aria-hidden="true">' +
-        '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' +
+        '<g stroke="var(--color-text)" stroke-width="3" stroke-linejoin="round">' +
         '<polygon points="' + pointsAttr(sign) + '" fill="#F4C95D"/></g>' +
         '<text x="60" y="72" text-anchor="middle" font-size="38" font-weight="700" ' +
         'fill="#1E1A12" stroke="none">!</text></svg>';
@@ -183,13 +183,13 @@
          proves the badge has five sides, and a star drawn out of polygons
          would make that check meaningless. */
       return '<svg viewBox="0 0 120 110" aria-hidden="true">' +
-        '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' +
+        '<g stroke="var(--color-text)" stroke-width="3" stroke-linejoin="round">' +
         '<polygon points="26,16 94,16 102,52 60,100 18,52" class="solid-left"/>' +
         '<polygon points="37,27 83,27 88,52 60,86 32,52" class="solid-highlight" ' +
         'stroke="none"/>' +
         '<path d="' + starPath(6, 60, 52, 23, 9.5) + '" class="solid-right" ' +
         'stroke-width="2.5"/>' +
-        '<circle cx="60" cy="52" r="7" fill="var(--color-superficie)" stroke="none"/>' +
+        '<circle cx="60" cy="52" r="7" fill="var(--color-surface)" stroke="none"/>' +
         '</g></svg>';
     }
     if (id === 'octagon') {
@@ -217,7 +217,7 @@
          The label and the bowl of cereal are on the front panel: a bare
          carton could be any box. */
       return '<svg viewBox="0 0 120 110" aria-hidden="true">' +
-        '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' +
+        '<g stroke="var(--color-text)" stroke-width="3" stroke-linejoin="round">' +
         '<polygon points="24,26 40,16 95,16 79,26" class="solid-top"/>' +
         '<polygon points="24,26 79,26 79,104 24,104" class="solid-left"/>' +
         '<polygon points="79,26 95,16 95,94 79,104" class="solid-right"/>' +
@@ -232,7 +232,7 @@
     }
     if (id === 'trapezoid') {
       return '<svg viewBox="0 0 120 110" aria-hidden="true">' +
-        '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' +
+        '<g stroke="var(--color-text)" stroke-width="3" stroke-linejoin="round">' +
         '<path d="M35 36Q60 4 85 36" fill="none"/>' +
         '<polygon points="24,34 96,34 84,92 36,92" fill="#7CC8C3"/>' +
         '<ellipse cx="60" cy="34" rx="36" ry="8" fill="#B6E2DC"/>' +
@@ -280,10 +280,10 @@
          comb is deliberately wide: the smoke measures the bee's box, and a
          rotated wing reports a box wider than the wing. */
       var bee =
-        '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' +
-        '<ellipse cx="107" cy="38" rx="11" ry="6" fill="var(--color-superficie)" ' +
+        '<g stroke="var(--color-text)" stroke-width="3" stroke-linejoin="round">' +
+        '<ellipse cx="107" cy="38" rx="11" ry="6" fill="var(--color-surface)" ' +
         'transform="rotate(-35 107 38)"/>' +
-        '<ellipse cx="135" cy="38" rx="11" ry="6" fill="var(--color-superficie)" ' +
+        '<ellipse cx="135" cy="38" rx="11" ry="6" fill="var(--color-surface)" ' +
         'transform="rotate(35 135 38)"/>' +
         '<ellipse cx="121" cy="53" rx="15" ry="11" fill="#F4C95D"/>' +
         '<path d="M112 44v18M121 42.5v21M130 44v18" fill="none" stroke-width="2.5"/>' +
@@ -292,7 +292,7 @@
         '<circle cx="123.5" cy="34" r="1.6" fill="#F4C95D" stroke="none"/>' +
         '</g>';
       return '<svg viewBox="0 0 156 140" aria-hidden="true">' +
-        '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' +
+        '<g stroke="var(--color-text)" stroke-width="3" stroke-linejoin="round">' +
         cellsSvg + looseSvg + '</g>' + bee + '</svg>';
     }
     if (id === 'triangularPrism') {
@@ -307,7 +307,7 @@
          No ground line: the tent ends on its own feet, and a horizontal
          rule under it reads as a bar of the layout, not as grass. */
       return '<svg viewBox="0 0 120 110" aria-hidden="true">' +
-        '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' +
+        '<g stroke="var(--color-text)" stroke-width="3" stroke-linejoin="round">' +
         '<polygon points="46,28 82,16 100,72 74,90" class="solid-right"/>' +
         '<polygon points="18,90 46,28 74,90" class="solid-top"/>' +
         '<polygon points="38,90 46,56 54,90" class="solid-left"/>' +
@@ -375,7 +375,7 @@
         });
       });
       return '<svg viewBox="0 0 120 110" aria-hidden="true">' +
-        '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' +
+        '<g stroke="var(--color-text)" stroke-width="3" stroke-linejoin="round">' +
         '<polygon points="60,42 12,94 60,104" fill="#E3D3AC"/>' +
         '<polygon points="60,42 60,104 108,94" fill="#BFA274"/>' +
         masonry +
@@ -436,13 +436,13 @@
         'M50 31Q60 40 70 31', 'M55 24Q60 31 65 24'];
       var turnsWide = [9, 7.5, 6, 4.5];
       var swirl = turns.map(function (d, k) {
-        return '<path d="' + d + '" fill="none" stroke="var(--color-texto)" ' +
+        return '<path d="' + d + '" fill="none" stroke="var(--color-text)" ' +
           'stroke-width="' + (turnsWide[k] + 2.4) + '" stroke-linecap="round"/>' +
           '<path d="' + d + '" fill="none" stroke="#FCF0D6" stroke-width="' +
           turnsWide[k] + '" stroke-linecap="round"/>';
       }).join('');
       return '<svg viewBox="0 0 120 110" aria-hidden="true">' +
-        '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' +
+        '<g stroke="var(--color-text)" stroke-width="3" stroke-linejoin="round">' +
         '<path d="' + CONE + '" fill="#D99A2E"/>' +
         '<defs><clipPath id="cucuruchoWaffle"><path d="' + CONE + '"/></clipPath></defs>' +
         '<g clip-path="url(#cucuruchoWaffle)" stroke="#7A4E12" stroke-width="2" ' +

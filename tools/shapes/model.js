@@ -43,7 +43,7 @@
       '<defs><clipPath id="shapesAreaClip"><polygon points="' +
       pointsAttr(pts) + '"/></clipPath></defs>' +
       '<polygon points="' + pointsAttr(pts) + '" fill="var(--mod-razonamiento)" ' +
-      'stroke="var(--color-texto)" stroke-width="4" stroke-linejoin="round"/>' +
+      'stroke="var(--color-text)" stroke-width="4" stroke-linejoin="round"/>' +
       '<g clip-path="url(#shapesAreaClip)" class="area-hatch">' + hatch.join('') + '</g>' +
       '</svg>';
   }
@@ -95,7 +95,7 @@
     /* The right angle is the small square in its corner, as on paper. */
     if (kind === 'right') marks += '<polyline points="20,88 30,88 30,98" fill="none"/>';
     return '<svg viewBox="0 0 120 120" width="160" height="160" aria-hidden="true">' +
-      '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' +
+      '<g stroke="var(--color-text)" stroke-width="3" stroke-linejoin="round">' +
       '<polygon points="' + corners.map(function (c) { return c[0] + ',' + c[1]; }).join(' ') +
       '" fill="' + SHAPE_FILL + '" stroke-width="4"/>' + marks + '</g></svg>';
   }
@@ -123,7 +123,7 @@
         '" y2="' + (top + r * cell) + '"/>';
     }
     return '<svg viewBox="0 0 120 120" width="160" height="160" aria-hidden="true">' +
-      '<g stroke="var(--color-texto)" stroke-width="1" stroke-linejoin="round">' +
+      '<g stroke="var(--color-text)" stroke-width="1" stroke-linejoin="round">' +
       fill + lines + '</g></svg>';
   }
 
@@ -138,14 +138,14 @@
      the one that fits it. */
   function turnedLabel(x, y, text, halo, size) {
     return '<text x="' + x + '" y="' + y + '" transform="rotate(-90 ' + x + ' ' + y +
-      ')" text-anchor="middle" font-size="' + (size || 10) + '" fill="var(--color-texto)" ' +
-      (halo ? 'paint-order="stroke" stroke="var(--color-superficie)" stroke-width="3"'
+      ')" text-anchor="middle" font-size="' + (size || 10) + '" fill="var(--color-text)" ' +
+      (halo ? 'paint-order="stroke" stroke="var(--color-surface)" stroke-width="3"'
         : 'stroke="none"') + '>' + text + '</text>';
   }
 
   function flatLabel(x, y, text, size) {
     return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + (size || 10) + '" ' +
-      'fill="var(--color-texto)" stroke="none">' + text + '</text>';
+      'fill="var(--color-text)" stroke="none">' + text + '</text>';
   }
 
   function areaCalcSvg(shape, base, height, withNumbers) {
@@ -182,7 +182,7 @@
       ? turnedLabel(centre + 7, middle + 5, measure('gen.heightLabel', height), true, labelSize)
       : turnedLabel(left - 7, middle, measure(square ? 'gen.sideLabel' : 'gen.heightLabel', height), false, labelSize);
     return '<svg viewBox="0 0 120 120" width="160" height="160" aria-hidden="true">' +
-      '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' + body + '</g>' +
+      '<g stroke="var(--color-text)" stroke-width="3" stroke-linejoin="round">' + body + '</g>' +
       flatLabel(centre, bottom + 14, measure(square ? 'gen.sideLabel' : 'gen.baseLabel', base), labelSize) +
       heightLabel + '</svg>';
   }
@@ -190,7 +190,7 @@
   function volumeSvg() {
     return '<svg viewBox="0 0 120 120" width="160" height="160" aria-hidden="true">' +
       '<rect x="8" y="8" width="104" height="104" rx="8" class="intro-space-mark"/>' +
-      '<g stroke="var(--color-texto)" stroke-width="3" stroke-linejoin="round">' +
+      '<g stroke="var(--color-text)" stroke-width="3" stroke-linejoin="round">' +
       '<polygon points="28,42 64,24 96,42 60,60" class="solid-top"/>' +
       '<polygon points="28,42 60,60 60,96 28,78" class="solid-left"/>' +
       '<polygon points="60,60 96,42 96,78 60,96" class="solid-right"/>' +
@@ -200,10 +200,10 @@
   function similaritySvg() {
     return '<svg viewBox="0 0 120 120" width="160" height="160" aria-hidden="true">' +
       '<polygon points="' + pointsAttr(polygonPoints(3, 36, 62, 32)) +
-      '" fill="var(--mod-razonamiento)" stroke="var(--color-texto)" stroke-width="4" ' +
+      '" fill="var(--mod-razonamiento)" stroke="var(--color-text)" stroke-width="4" ' +
       'stroke-linejoin="round"/>' +
       '<polygon points="' + pointsAttr(polygonPoints(3, 90, 62, 19)) +
-      '" fill="var(--mod-razonamiento)" stroke="var(--color-texto)" stroke-width="4" ' +
+      '" fill="var(--mod-razonamiento)" stroke="var(--color-text)" stroke-width="4" ' +
       'stroke-linejoin="round"/></svg>';
   }
 
@@ -216,11 +216,11 @@
   function similarityQuestionSvg() {
     var options = [5, 3, 6];
     var body = '<polygon points="' + pointsAttr(polygonPoints(3, 55, 66, 42)) +
-      '" fill="' + SHAPE_FILL + '" stroke="var(--color-texto)" stroke-width="3.5" ' +
+      '" fill="' + SHAPE_FILL + '" stroke="var(--color-text)" stroke-width="3.5" ' +
       'stroke-linejoin="round"/>';
     options.forEach(function (sides, i) {
       body += '<polygon points="' + pointsAttr(polygonPoints(sides, 130 + i * 46, 66, 17)) +
-        '" fill="' + SHAPE_FILL + '" stroke="var(--color-texto)" stroke-width="3" ' +
+        '" fill="' + SHAPE_FILL + '" stroke="var(--color-text)" stroke-width="3" ' +
         'stroke-linejoin="round"/>';
     });
     return '<svg viewBox="0 0 240 132" width="240" height="132" aria-hidden="true">' +
@@ -234,10 +234,10 @@
   function notSimilarSvg() {
     return '<svg viewBox="0 0 120 120" width="160" height="160" aria-hidden="true">' +
       '<polygon points="' + pointsAttr(polygonPoints(3, 36, 62, 32)) +
-      '" fill="var(--mod-razonamiento)" stroke="var(--color-texto)" stroke-width="4" ' +
+      '" fill="var(--mod-razonamiento)" stroke="var(--color-text)" stroke-width="4" ' +
       'stroke-linejoin="round"/>' +
       '<rect x="72" y="52" width="38" height="38" fill="var(--mod-razonamiento)" ' +
-      'stroke="var(--color-texto)" stroke-width="4"/></svg>';
+      'stroke="var(--color-text)" stroke-width="4"/></svg>';
   }
 
   function triangleWith(mark) {
@@ -529,7 +529,7 @@
         '" class="fold-line"/>';
     }
     return '<svg viewBox="0 0 120 120" width="' + size + '" height="' + size +
-      '" aria-hidden="true"><g fill="' + SHAPE_FILL + '" stroke="var(--color-texto)" ' +
+      '" aria-hidden="true"><g fill="' + SHAPE_FILL + '" stroke="var(--color-text)" ' +
       'stroke-width="2" stroke-linejoin="round">' + body + '</g></svg>';
   }
 

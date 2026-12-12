@@ -18,7 +18,7 @@
 .play-stage {
   margin: 0;
   text-align: center;
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 800;
   color: var(--mod-razonamiento);
 }
@@ -49,7 +49,7 @@
   width: 100%;
   margin: 0 auto;
   padding: 12px;
-  border: 4px solid var(--color-borde);
+  border: 4px solid var(--color-border);
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 .act-board.state-ice    { background: #E3F2FD; border-color: #90CAF9; }
@@ -72,20 +72,20 @@
   position: absolute;
   right: 6px;
   transform: translateY(-50%);
-  font-size: var(--texto-pequeno);
+  font-size: var(--text-small);
   font-weight: 700;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.scale-label.is-key { color: var(--color-texto); font-weight: 800; }
+.scale-label.is-key { color: var(--color-text); font-weight: 800; }
 
 .scale-track {
   position: relative;
   margin: 0 22px;
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
 }
 .scale-zone { position: absolute; left: 0; right: 0; }
 /* The basement is hatched, so it reads as the part under the ground. */
@@ -100,10 +100,10 @@
   position: absolute;
   left: 0;
   right: 0;
-  border-top: 1px solid var(--color-borde);
+  border-top: 1px solid var(--color-border);
   transform: translateY(-50%);
 }
-.scale-tick.is-key { border-top: 3px solid var(--color-texto); }
+.scale-tick.is-key { border-top: 3px solid var(--color-text); }
 
 /* The building (vertical line only): a roof over the shaft. The track and the
    labels start below it, so the ground floor and the labels stay aligned. */
@@ -116,7 +116,7 @@
   right: -10px;
   top: -18px;
   height: 18px;
-  background: var(--color-texto-suave);
+  background: var(--color-text-soft);
   border-radius: 12px 12px 0 0;
 }
 
@@ -172,10 +172,10 @@
   left: auto;
   right: auto;
   border-top: 0;
-  border-left: 1px solid var(--color-borde);
+  border-left: 1px solid var(--color-border);
   transform: translateX(-50%);
 }
-.scale.is-horizontal .scale-tick.is-key { border-top: 0; border-left: 3px solid var(--color-texto); }
+.scale.is-horizontal .scale-tick.is-key { border-top: 0; border-left: 3px solid var(--color-text); }
 .scale.is-horizontal .scale-mark { left: auto; top: 50%; }
 .scale.is-horizontal .scale-arrow {
   left: auto;
@@ -203,27 +203,27 @@
   line-height: 1;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  color: var(--color-texto);
+  color: var(--color-text);
 }
 .readout-label {
   margin: 0;
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 700;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
 }
 .live {
   margin: 0;
   min-height: 2.6em;
   font-size: var(--texto-base);
   font-weight: 700;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
 }
 
 /* ---- Result: the value is the highlight, the note explains it ---- */
 
 .play-result {
   border: 4px solid var(--mod-razonamiento);
-  background: var(--color-superficie);
+  background: var(--color-surface);
   padding: 16px;
   max-width: 560px;
   width: 100%;
@@ -231,9 +231,9 @@
 }
 .play-result-title {
   margin: 0;
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-weight: 800;
-  color: var(--color-texto);
+  color: var(--color-text);
   text-align: center;
 }
 .play-result-value {
@@ -247,7 +247,7 @@
 .play-result-note {
   margin: 0;
   font-size: var(--texto-base);
-  color: var(--color-texto);
+  color: var(--color-text);
   text-align: center;
 }
 
@@ -271,11 +271,11 @@
   min-width: 60px;
   min-height: 52px;
   padding: 8px 10px;
-  border: 3px solid var(--color-borde);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
-  color: var(--color-texto);
-  font-size: var(--texto-grande);
+  border: 3px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-large);
   font-weight: 800;
   cursor: pointer;
 }
@@ -284,7 +284,7 @@
 .step-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-  background: var(--color-fondo, #f0f0f0);
+  background: var(--color-bg, #f0f0f0);
 }
 
 /* Wide screens: the order, the step buttons and the result on the left,

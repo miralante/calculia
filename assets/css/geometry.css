@@ -11,17 +11,17 @@
   min-height: 170px;
 }
 .angle-ray {
-  stroke: var(--color-texto);
+  stroke: var(--color-text);
   stroke-width: 5;
   stroke-linecap: round;
 }
 .angle-guide {
-  stroke: var(--color-borde);
+  stroke: var(--color-border);
   stroke-width: 3;
   stroke-dasharray: 6 5;
   fill: none;
 }
-.angle-vertex { fill: var(--color-texto); }
+.angle-vertex { fill: var(--color-text); }
 
 /* ---- Grid figures ---- */
 .grid-stage {
@@ -43,12 +43,12 @@
 
 /* Figures given by their corners, with the standard equal-side marks. */
 .figure-shape {
-  fill: var(--mod-razonamiento, var(--color-texto));
-  stroke: var(--color-texto);
+  fill: var(--mod-razonamiento, var(--color-text));
+  stroke: var(--color-text);
   stroke-width: 4;
 }
 .side-tick {
-  stroke: var(--color-texto);
+  stroke: var(--color-text);
   stroke-width: 3;
   stroke-linecap: round;
 }
@@ -57,15 +57,15 @@
    A tick every ten degrees and a number every thirty, so the angle is read
    off the scale by counting rather than guessed. */
 .deg-tick {
-  stroke: var(--color-borde);
+  stroke: var(--color-border);
   stroke-width: 1.5;
 }
 .deg-tick.is-named {
-  stroke: var(--color-texto);
+  stroke: var(--color-text);
   stroke-width: 2.5;
 }
 .deg-label {
-  fill: var(--color-texto);
+  fill: var(--color-text);
   font-size: 9px;
   font-weight: 700;
   text-anchor: middle;
@@ -73,22 +73,22 @@
 
 /* ---- The clock as a circle of degrees ---- */
 .clock-face {
-  fill: var(--color-superficie);
-  stroke: var(--color-texto);
+  fill: var(--color-surface);
+  stroke: var(--color-text);
   stroke-width: 2.5;
 }
 .clock-num {
-  fill: var(--color-texto);
+  fill: var(--color-text);
   font-size: 11px;
   font-weight: 700;
   text-anchor: middle;
 }
 .clock-tick {
-  stroke: var(--color-texto);
+  stroke: var(--color-text);
   stroke-width: 2;
 }
 .clock-hand {
-  stroke: var(--mod-secuencia, var(--color-texto));
+  stroke: var(--mod-secuencia, var(--color-text));
   stroke-width: 5;
   stroke-linecap: round;
 }
@@ -96,4 +96,4 @@
 /* The answer name sits under its figure, not beside it. */
 
 .emoji-large { font-size: 96px; }
-.act-transfer { margin: 8px auto 24px; font-size: 1.1rem; color: var(--color-texto-suave, #555); max-width: 480px; }
+.act-transfer { margin: 8px auto 24px; font-size: 1.1rem; color: var(--color-text-soft, #555); max-width: 480px; }

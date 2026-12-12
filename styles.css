@@ -24,22 +24,22 @@
 .ancla-modulo {
   display: flex;
   align-items: center;
-  min-height: var(--boton-min);
+  min-height: var(--button-min);
   padding: 8px var(--espacio);
-  font-family: var(--fuente);
-  font-size: var(--texto-pequeno);
+  font-family: var(--font-text);
+  font-size: var(--text-small);
   font-weight: 700;
   text-decoration: none;
-  color: var(--color-texto);
-  background: var(--color-superficie);
-  border: 3px solid var(--acento);
-  border-radius: var(--radio);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 3px solid var(--accent);
+  border-radius: var(--radius);
 }
 
 .ancla-modulo:hover,
 .ancla-modulo:focus-visible {
-  background: var(--acento);
-  color: var(--texto-sobre-acento);
+  background: var(--accent);
+  color: var(--color-on-accent);
 }
 
 /* Shortcuts a las apps hermanas (servicios independientes, mismo equipo) */
@@ -55,16 +55,16 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: var(--boton-min);
+  min-height: var(--button-min);
   padding: 8px var(--espacio);
-  font-family: var(--fuente);
-  font-size: var(--texto-pequeno);
+  font-family: var(--font-text);
+  font-size: var(--text-small);
   font-weight: 700;
   text-decoration: none;
-  color: var(--color-texto);
-  background: var(--color-superficie);
-  border: 3px dashed var(--color-borde);
-  border-radius: var(--radio);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 3px dashed var(--color-border);
+  border-radius: var(--radius);
 }
 
 .ancla-hermana:hover,
@@ -81,10 +81,10 @@
   margin-top: 8px;
 }
 
-/* Cada bloque define --acento y --acento-suave en su style="" */
+/* Cada bloque define --accent y --accent-soft en su style="" */
 .modulo h2 {
-  color: var(--acento);
-  border-left: 6px solid var(--acento);
+  color: var(--accent);
+  border-left: 6px solid var(--accent);
   padding-left: 10px;
   margin-bottom: 4px;
   font-size: var(--texto-base);
@@ -124,20 +124,20 @@
   min-height: 84px;
   min-width: 0;
   padding: 12px var(--espacio);
-  background: var(--color-superficie);
-  border: 3px solid var(--acento-suave);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
+  background: var(--color-surface);
+  border: 3px solid var(--accent-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
   text-decoration: none;
   text-align: left;
-  color: var(--color-texto);
+  color: var(--color-text);
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
 .grid-cards > .card:hover,
 .grid-cards > .card:focus-visible {
   transform: scale(1.02);
-  border-color: var(--acento);
+  border-color: var(--accent);
 }
 
 .grid-cards .picto {
@@ -152,7 +152,7 @@
   align-self: end;
   font-size: var(--texto-base);
   font-weight: 800;
-  color: var(--acento);
+  color: var(--accent);
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
@@ -160,8 +160,8 @@
 .grid-cards .detalle {
   grid-area: detalle;
   align-self: start;
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave);
+  font-size: var(--text-small);
+  color: var(--color-text-soft);
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -213,7 +213,7 @@
     font-size: 26px;
   }
   .grid-cards .name {
-    font-size: var(--texto-pequeno);
+    font-size: var(--text-small);
   }
 }
 

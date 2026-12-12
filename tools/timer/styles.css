@@ -18,7 +18,7 @@
 }
 
 .timer-choice {
-  min-height: var(--boton-min);
+  min-height: var(--button-min);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -32,8 +32,8 @@
 /* The count from 00:00. Digits keep their width while they change. */
 .timer-card { padding: var(--espacio-grande); }
 .timer-goal {
-  color: var(--color-texto-suave);
-  font-size: var(--texto-pequeno);
+  color: var(--color-text-soft);
+  font-size: var(--text-small);
   margin: 0;
 }
 .timer-time {
@@ -52,10 +52,10 @@
   background: var(--color-animo-suave);
   padding: var(--espacio-grande);
 }
-.timer-alarm:focus { outline: 3px solid var(--color-foco); outline-offset: 4px; }
+.timer-alarm:focus { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 .timer-alarm-icon { font-size: 4rem; line-height: 1; }
-.timer-alarm-title { margin: 0; color: var(--color-texto); }
-.timer-alarm-text { margin: 0; font-size: var(--texto-grande); font-weight: 700; }
+.timer-alarm-title { margin: 0; color: var(--color-text); }
+.timer-alarm-text { margin: 0; font-size: var(--text-large); font-weight: 700; }
 
 @media (prefers-reduced-motion: no-preference) {
   .timer-alarm-icon { animation: timer-ring 0.6s ease-in-out infinite alternate; }

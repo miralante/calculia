@@ -10,8 +10,8 @@
 /* Corner dots sit on the outline, so they need to read against both the
    fill and the stroke: white centre, dark ring. */
 .corner-dot {
-  fill: var(--color-superficie);
-  stroke: var(--color-texto);
+  fill: var(--color-surface);
+  stroke: var(--color-text);
   stroke-width: 3;
 }
 /* Everyday objects that stand in for the solids. */
@@ -32,14 +32,14 @@
 }
 .net-svg { overflow: visible; }
 .net-piece {
-  stroke: var(--color-texto);
+  stroke: var(--color-text);
   stroke-width: 2.5;
 }
 /* Each kind of face has its own fill AND its own shape, so they are never
    told apart by colour alone (WCAG 1.4.1). */
-.net-square { fill: var(--mod-razonamiento, var(--color-superficie)); }
-.net-rect { fill: var(--mod-secuencia, var(--color-superficie)); }
-.net-tri { fill: var(--color-superficie); }
+.net-square { fill: var(--mod-razonamiento, var(--color-surface)); }
+.net-rect { fill: var(--mod-secuencia, var(--color-surface)); }
+.net-tri { fill: var(--color-surface); }
 .solid-name {
   display: block;
   font-weight: 700;
@@ -76,7 +76,7 @@
   text-align: center;
 }
 
-.shape-compare-flat { background: var(--color-superficie); }
+.shape-compare-flat { background: var(--color-surface); }
 .shape-compare-solid { background: var(--mod-razonamiento-suave); }
 .shape-compare-visual .shape-stage { min-height: 130px; }
 .shape-compare-visual svg { width: 120px; height: 120px; }
@@ -100,7 +100,7 @@
   padding: 0.75rem;
   border: 2px solid var(--mod-razonamiento-suave);
   border-radius: 1rem;
-  background: var(--color-superficie);
+  background: var(--color-surface);
   text-align: center;
 }
 .shape-part-visual svg { width: 112px; height: 112px; }
@@ -112,7 +112,7 @@
   stroke-linecap: round;
 }
 .intro-corner-mark {
-  fill: var(--color-superficie);
+  fill: var(--color-surface);
   stroke: var(--mod-razonamiento);
   stroke-width: 4;
 }
@@ -123,7 +123,7 @@
    perdía, y la superficie contrasta con los dos temas. */
 .intro-perimeter-mark {
   fill: none;
-  stroke: var(--color-superficie);
+  stroke: var(--color-surface);
   stroke-width: 4.5;
   stroke-dasharray: 9 7;
   stroke-linejoin: round;
@@ -132,13 +132,13 @@
    recortado con un clipPath sobre su propio contorno. Sin el recorte las
    rayas saldrían por fuera y pasarían a ser otro borde más. */
 .area-hatch line {
-  stroke: var(--color-superficie);
+  stroke: var(--color-surface);
   stroke-width: 3;
 }
 /* El hueco del volumen: la caja entera en trazos, con el cuerpo dentro. */
 .intro-space-mark {
   fill: none;
-  stroke: var(--color-texto);
+  stroke: var(--color-text);
   stroke-width: 4;
   stroke-dasharray: 9 7;
 }
@@ -150,7 +150,7 @@
    contraste: una raya invisible. Por eso el eje no sale de la figura. */
 .intro-axis-mark,
 .axis-mark {
-  stroke: var(--color-superficie);
+  stroke: var(--color-surface);
   stroke-width: 4;
   stroke-dasharray: 8 6;
 }
@@ -159,11 +159,11 @@
    The fold line is dashed, so it reads as "fold here" and not as an edge. It
    runs past the figure on both ends, so it is visible on the card too. */
 .fold-halo {
-  stroke: var(--color-superficie);
+  stroke: var(--color-surface);
   stroke-width: 6;
 }
 .fold-line {
-  stroke: var(--color-texto);
+  stroke: var(--color-text);
   stroke-width: 2.5;
   stroke-dasharray: 6 4;
 }
@@ -305,7 +305,7 @@
 .solid-right { fill: var(--mod-razonamiento); }
 .solid-base { fill: var(--mod-secuencia-suave, var(--mod-razonamiento-suave)); }
 .solid-sphere { fill: var(--mod-razonamiento); }
-.solid-highlight { fill: var(--color-superficie); stroke: none; }
+.solid-highlight { fill: var(--color-surface); stroke: none; }
 .solid-side { fill: var(--mod-razonamiento); }
 .solid-bottom { fill: var(--mod-razonamiento-suave); }
 .solid-cylinder-base { fill: var(--mod-razonamiento-suave); fill-opacity: 0.8; stroke: none; }
@@ -315,7 +315,7 @@
   stroke-dasharray: 3 3;
   stroke-width: 2;
 }
-.solid-cylinder-front { fill: none; stroke: var(--color-texto); stroke-width: 3; }
+.solid-cylinder-front { fill: none; stroke: var(--color-text); stroke-width: 3; }
 
 @media (max-width: 600px) {
   .gallery-intro { grid-template-columns: 1fr; }

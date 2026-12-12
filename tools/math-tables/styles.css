@@ -7,7 +7,7 @@
    bien; bajamos a 100px para que las 4 operaciones (+ − × ÷) quepan en
    un viewport típico de móvil sin hacer scroll. */
 .operation-btn { min-height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: var(--mod-razonamiento); text-align: center; padding: 8px; }
-.operation-btn small { font-size: var(--texto-pequeno); font-weight: 400; }
+.operation-btn small { font-size: var(--text-small); font-weight: 400; }
 .operation-icon { font-size: 36px; line-height: 1; }
 
 /* Tabla grid: 10 tablas (1-10) en autofit. minmax(140px,1fr) força 2 cols
@@ -48,13 +48,13 @@
    belongs to the operation is the only one on the row. */
 .fact-row {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 10px;
-  padding: 8px 12px; border: 2px solid var(--color-borde); border-radius: var(--radio);
-  background: var(--color-superficie);
+  padding: 8px 12px; border: 2px solid var(--color-border); border-radius: var(--radius);
+  background: var(--color-surface);
 }
-.fact-text { font-size: var(--texto-grande); font-weight: 700; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; }
+.fact-text { font-size: var(--text-large); font-weight: 700; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; }
 /* The question mark: the same legible font as the numbers, bigger and bolder,
    in the colour of the button instead of an emoji. */
-.fact-ask { min-width: var(--boton-min); min-height: var(--boton-min); padding: 0; font-size: calc(var(--texto-grande) * 0.9); font-weight: 700; line-height: 1; }
+.fact-ask { min-width: var(--button-min); min-height: var(--button-min); padding: 0; font-size: calc(var(--text-large) * 0.9); font-weight: 700; line-height: 1; }
 /* Practice modules: two cards side by side (written, audio), each with its
    two orders (in order, random). One column on narrow screens. */
 .practice-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espacio); }
@@ -62,11 +62,11 @@
 .entry-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--espacio); }
 /* A white card with a teal frame, not a filled button: the choice is read
    as two cards side by side (one above the other on a phone). */
-.entry-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 44px; padding: 28px; border: 3px solid var(--mod-razonamiento); border-radius: 20px; background: var(--color-superficie); color: var(--color-texto); font: inherit; text-align: left; white-space: normal; cursor: pointer; }
+.entry-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 44px; padding: 28px; border: 3px solid var(--mod-razonamiento); border-radius: 20px; background: var(--color-surface); color: var(--color-text); font: inherit; text-align: left; white-space: normal; cursor: pointer; }
 .entry-choice:focus-visible { outline: 3px solid var(--mod-razonamiento); outline-offset: 3px; }
 .entry-choice-icon { font-size: 40px; line-height: 1; }
 .entry-choice-name { font-size: 28px; font-weight: 700; color: var(--mod-razonamiento); }
-.entry-choice-text { font-size: 18px; font-weight: 400; color: var(--color-texto-suave); }
+.entry-choice-text { font-size: 18px; font-weight: 400; color: var(--color-text-soft); }
 
 /* The practice modes, as in the model: left-aligned cards, each mode a
    full-width row framed in the card's colour. */
@@ -76,18 +76,18 @@
 .practice-channel-written .practice-channel-name { color: var(--mod-razonamiento); }
 .practice-channel-audio .practice-channel-name { color: var(--mod-memoria); }
 .practice-channel-buttons { display: flex; flex-direction: column; gap: 12px; }
-.mode-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px; padding: 14px 18px; border: 2px solid; border-radius: 14px; background: var(--color-superficie); color: var(--color-texto); font: inherit; text-align: left; cursor: pointer; }
+.mode-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px; padding: 14px 18px; border: 2px solid; border-radius: 14px; background: var(--color-surface); color: var(--color-text); font: inherit; text-align: left; cursor: pointer; }
 .practice-channel-written .mode-choice { border-color: var(--mod-razonamiento); }
 .practice-channel-audio .mode-choice { border-color: var(--mod-memoria); }
 .mode-choice:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .mode-choice-name { font-size: 20px; font-weight: 700; }
-.mode-choice-text { font-size: 15px; color: var(--color-texto-suave); }
+.mode-choice-text { font-size: 15px; color: var(--color-text-soft); }
 .practice-channel { display: flex; flex-direction: column; gap: var(--espacio); align-items: stretch; min-width: 0; }
 .practice-channel-name { margin: 0; text-align: center; font-weight: 700; color: var(--mod-razonamiento); }
 .practice-channel-buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .practice-channel-buttons .btn { flex: 1 1 120px; }
 #quizReplay { align-self: center; }
-.fact-row.activa { background: var(--mod-razonamiento); color: var(--texto-sobre-acento); border-color: var(--mod-razonamiento); }
+.fact-row.activa { background: var(--mod-razonamiento); color: var(--color-on-accent); border-color: var(--mod-razonamiento); }
 
 /* Dots visual (shared by learn and quiz) */
 .visual-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -104,7 +104,7 @@
    shrink on narrow screens so 7 of them still fit in one line. */
 .mult-grid .dot-row { flex-wrap: nowrap; gap: 4px; }
 .mult-grid .dot-cell-num { --d: clamp(20px, calc((100vw - 150px) / 7), 30px); }
-.mult-factor { font-size: var(--texto-grande); font-weight: 700; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; }
+.mult-factor { font-size: var(--text-large); font-weight: 700; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; }
 .dot-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 /* A dot is a cell: the circle, and when it carries a number, the number
    inside it (--d 30px) or under it (subtraction). */
@@ -114,18 +114,18 @@
 .dot-removed { opacity: 0.35; }
 /* The number of a dot: centred on it, or under it for subtraction. */
 .dot-label { position: absolute; top: 0; left: 0; width: var(--d); height: var(--d); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 0 2px rgba(0, 0, 0, 0.45); font-variant-numeric: tabular-nums; pointer-events: none; }
-.dot-cell-below .dot-label { position: static; height: auto; width: auto; margin-top: 2px; font-size: 13px; color: var(--color-texto); text-shadow: none; }
+.dot-cell-below .dot-label { position: static; height: auto; width: auto; margin-top: 2px; font-size: 13px; color: var(--color-text); text-shadow: none; }
 /* The cross over a crossed-out dot: dark, bold and outlined in the card
    colour, so it stays visible on any of the dot colours. */
-.dot-cross { position: absolute; top: 0; left: 0; width: var(--d); height: var(--d); display: flex; align-items: center; justify-content: center; font-size: calc(var(--d) * 0.85); font-weight: 900; line-height: 1; color: var(--color-texto); text-shadow: 0 0 3px var(--color-superficie), 0 0 3px var(--color-superficie), 0 0 2px var(--color-superficie); pointer-events: none; }
+.dot-cross { position: absolute; top: 0; left: 0; width: var(--d); height: var(--d); display: flex; align-items: center; justify-content: center; font-size: calc(var(--d) * 0.85); font-weight: 900; line-height: 1; color: var(--color-text); text-shadow: 0 0 3px var(--color-surface), 0 0 3px var(--color-surface), 0 0 2px var(--color-surface); pointer-events: none; }
 .dot-cell-below .dot-cross { height: var(--d); }
-.demo-equation { margin: 0; color: var(--mod-razonamiento); font-size: var(--texto-grande); font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
+.demo-equation { margin: 0; color: var(--mod-razonamiento); font-size: var(--text-large); font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
 .learn-demo { align-items: stretch; }
 .learn-demo .visual-card { align-items: center; }
-.ten-frame { padding: 6px; border: 3px solid var(--mod-razonamiento); border-radius: var(--radio); background: var(--mod-razonamiento-suave); }
-.visual-sign { font-size: var(--texto-grande); font-weight: 700; color: var(--color-texto-suave); }
-.equation { margin: 0; color: var(--mod-razonamiento); font-size: var(--texto-grande); font-variant-numeric: tabular-nums; }
-.explanation { color: var(--color-texto-suave) }
+.ten-frame { padding: 6px; border: 3px solid var(--mod-razonamiento); border-radius: var(--radius); background: var(--mod-razonamiento-suave); }
+.visual-sign { font-size: var(--text-large); font-weight: 700; color: var(--color-text-soft); }
+.equation { margin: 0; color: var(--mod-razonamiento); font-size: var(--text-large); font-variant-numeric: tabular-nums; }
+.explanation { color: var(--color-text-soft) }
 #nextFact { align-self: center; }
 
 /* ---- Division input ---- */
@@ -139,13 +139,13 @@
 .input-row input[type="number"] {
   width: 7em;
   text-align: center;
-  font-size: var(--texto-grande);
+  font-size: var(--text-large);
   font-variant-numeric: tabular-nums;
   padding: 8px 10px;
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
-  color: var(--color-texto);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 .input-row input[type="number"]:disabled { opacity: 0.45; }
 .input-row .btn:disabled { opacity: 0.45; }
@@ -165,18 +165,18 @@
 .rest-line {
   margin: 0;
   font-size: var(--texto-base);
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
 }
-.rest-line strong { color: var(--mod-razonamiento); font-size: var(--texto-grande); font-variant-numeric: tabular-nums; }
+.rest-line strong { color: var(--mod-razonamiento); font-size: var(--text-large); font-variant-numeric: tabular-nums; }
 
 #pantallaFinalScreen .transferencia {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 
@@ -203,5 +203,5 @@
 .emoji-large { font-size: 96px; }
 
 /* Option and feedback rules of this activity (kept per page; see scripts/checks/css-drift.js). */
-.option-btn { min-width: 96px; font-size: var(--texto-grande); font-variant-numeric: tabular-nums; }
+.option-btn { min-width: 96px; font-size: var(--text-large); font-variant-numeric: tabular-nums; }
 .option-btn:disabled { opacity: 0.45; }

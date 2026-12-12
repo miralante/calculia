@@ -69,7 +69,7 @@ es lo que hace que los tres temas funcionen.
 | Oscuro | `"dark"` | `#14161E` | `#F2F0EA` |
 | Alto contraste | `"contrast"` | `#000000` | `#FFFFFF` |
 
-`--texto-sobre-acento` es el token que **se invierte** según el tema
+`--color-on-accent` es el token que **se invierte** según el tema
 (blanco en claro, oscuro en oscuro y contraste) porque los acentos se
 aclaran. Un botón primario cuyo color no venga de `--mod-*` rompe eso.
 
@@ -95,7 +95,7 @@ mismas reglas, verbatim, están ahora en el compartido).
 **El menú de actividades es un componente, y sus medidas son el estándar:**
 `.menu-grid` y `.btn-activity` (compartidos) dibujan una columna de 720px —la
 medida del texto—, con tarjetas de 180px de alto, pictograma de 56px, el
-nombre en `--texto-grande` y el detalle en `--texto-base`. La rejilla va con
+nombre en `--text-large` y el detalle en `--texto-base`. La rejilla va con
 `auto-fit` y no con `auto-fill`: con `auto-fill` un menú de dos actividades
 dejaba una tercera columna vacía. «Sube y baja» (`tools/temperature`) ya no
 guarda una copia propia de estas reglas: usa las del compartido.
@@ -167,15 +167,15 @@ quedan con el tamaño pequeño, que es el que las cabe.
 
 | Token | Valor claro | Para qué |
 |---|---|---|
-| `--boton-min` | `64px` | lado mínimo de cualquier control |
+| `--button-min` | `64px` | lado mínimo de cualquier control |
 | `--espacio` | `16px` | separación mínima entre controles |
 | `--espacio-grande` | `24px` | separación de bloques |
-| `--radio` | `16px` | radio de esquinas |
-| `--color-borde` | `#D8D2C8` | borde de tarjeta y botón secundario |
-| `--color-texto-suave` | `#4A4A68` | texto secundario |
-| `--color-acierto` | `#2E7D32` | acierto |
+| `--radius` | `16px` | radio de esquinas |
+| `--color-border` | `#D8D2C8` | borde de tarjeta y botón secundario |
+| `--color-text-soft` | `#4A4A68` | texto secundario |
+| `--color-success` | `#2E7D32` | acierto |
 | `--color-animo` | `#C05621` | ánimos — **nunca un rojo agresivo** |
-| `--texto-sobre-acento` | `#FFFFFF` | texto encima de un acento sólido |
+| `--color-on-accent` | `#FFFFFF` | texto encima de un acento sólido |
 
 ### 3.2 El acento de cada actividad: la tabla que hay que respetar
 
@@ -360,7 +360,7 @@ Estas son las que se comprueban. La fuente normativa es
    el contraste se mide contra **lo que hay detrás**, no contra el papel.
 6. **El color nunca es el único código.** Toda señal (acierto, cero,
    positivo/negativo) se refuerza con forma, icono o texto.
-7. **Foco visible** en todo lo enfocable (`--color-foco`).
+7. **Foco visible** en todo lo enfocable (`--color-focus`).
 8. **El error no castiga** y **no hay presión temporal**.
 9. **`prefers-reduced-motion`** respetado.
 10. **Máximo 4–6 opciones** por pantalla.
@@ -453,7 +453,7 @@ de donde se copió la hoja.
 Un `var()` que no resuelve **no da error**: el navegador marca la
 declaración como inválida en tiempo de cómputo y la propaga a su valor
 inicial. Para `background` eso es **transparente**. Pero `.btn` en
-`components.css` pone su color de etiqueta en `--texto-sobre-acento`
+`components.css` pone su color de etiqueta en `--color-on-accent`
 (blanco), que **sigue aplicando**. Resultado:
 
 ```
@@ -512,7 +512,7 @@ La arreglo con tokens propios de la actividad (`--pn-pos-*`,
 nombre del token sino la regla: *si el fondo cambia con el tema, el texto
 que va dentro tiene que ser un token también*. Al hacer el fondo
 sensible al tema, las etiquetas pudieron volver a
-`--color-texto` / `--color-texto-suave` y quedaron correctas en los tres
+`--color-text` / `--color-text-soft` y quedaron correctas en los tres
 temas sin tocar nada más.
 
 Comprobación:

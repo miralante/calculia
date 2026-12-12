@@ -69,9 +69,9 @@
   min-height: 48px;
   padding: 6px 14px;
   border: 3px solid var(--mod-razonamiento-suave);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
-  color: var(--color-texto);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: 1.4rem;
   font-weight: 800;
   white-space: nowrap;
@@ -82,7 +82,7 @@
   color: var(--mod-razonamiento);
 }
 .ns-sep {
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   font-size: 1.3rem;
   font-weight: 800;
 }
@@ -93,8 +93,8 @@
   padding: 8px 12px 0;
   border: 3px solid var(--mod-razonamiento-suave);
   border-bottom: 0;
-  border-radius: var(--radio) var(--radio) 0 0;
-  background: var(--color-superficie);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--color-surface);
 }
 .ns-floor {
   display: flex;
@@ -103,7 +103,7 @@
   border-bottom: 2px solid var(--mod-razonamiento-suave);
 }
 .ns-floor.ns-underground {
-  background: var(--color-acierto-suave, #eef3ee);
+  background: var(--color-success-soft, #eef3ee);
 }
 .ns-building .ns-chip {
   min-width: 72px;
@@ -118,7 +118,7 @@
 .ns-ground {
   height: 6px;
   margin: 0 -12px;
-  background: var(--color-texto-suave);
+  background: var(--color-text-soft);
 }
 
 /* The number line needs the whole width of the card. The drawing box of the
@@ -137,13 +137,13 @@
   max-width: 460px;
   height: auto;
 }
-.ns-axis { stroke: var(--color-texto-suave); stroke-width: 3; stroke-linecap: round; }
-.ns-tick { stroke: var(--color-texto-suave); stroke-width: 2; }
-.ns-tick-label { fill: var(--color-texto-suave); font-size: 20px; font-weight: 600; }
+.ns-axis { stroke: var(--color-text-soft); stroke-width: 3; stroke-linecap: round; }
+.ns-tick { stroke: var(--color-text-soft); stroke-width: 2; }
+.ns-tick-label { fill: var(--color-text-soft); font-size: 20px; font-weight: 600; }
 /* A label of four characters ("-100") is written smaller so it does not
    touch its neighbour. */
 .ns-tick-label.ns-long { font-size: 15px; }
-.ns-mark { fill: var(--mod-razonamiento); stroke: var(--color-superficie); stroke-width: 2; }
+.ns-mark { fill: var(--mod-razonamiento); stroke: var(--color-surface); stroke-width: 2; }
 .ns-mark-label { fill: var(--mod-razonamiento); font-size: 22px; font-weight: 800; }
 /* Negative numbers on a signed number line (spec.signed). Red, but a
    deep one in light mode and a lighter one in dark mode, so the text
@@ -198,7 +198,7 @@
 .act-transfer {
   max-width: 480px;
   margin: 0 auto;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   text-align: center;
 }
 .act-difficulty {
@@ -212,9 +212,9 @@
    numerator, the slices are the denominator. */
 .ns-pie-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .ns-pie { width: 96px; height: 96px; display: block; }
-.ns-pie-base { fill: var(--color-superficie); stroke: var(--color-borde); stroke-width: 2; }
-.ns-pie-on { fill: var(--mod-razonamiento); stroke: var(--color-superficie); stroke-width: 1.5; }
-.ns-pie-off { fill: var(--color-superficie); stroke: var(--color-borde); stroke-width: 1.5; }
+.ns-pie-base { fill: var(--color-surface); stroke: var(--color-border); stroke-width: 2; }
+.ns-pie-on { fill: var(--mod-razonamiento); stroke: var(--color-surface); stroke-width: 1.5; }
+.ns-pie-off { fill: var(--color-surface); stroke: var(--color-border); stroke-width: 1.5; }
 
 /* A real-life example that also shows its comparison (fractions as circles). */
 .act-visual--real { display: flex; justify-content: center; }
@@ -229,7 +229,7 @@
   justify-content: space-between;
   width: 100%;
   max-width: 560px;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   font-weight: 700;
 }
 .order-slots {
@@ -249,9 +249,9 @@
   min-height: 88px;
   padding: 8px 10px;
   border: 3px dashed var(--mod-razonamiento-suave);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
-  color: var(--color-texto);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: 1.5rem;
   font-weight: 800;
 }
@@ -259,10 +259,10 @@
   position: absolute;
   top: 4px;
   left: 8px;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   font-size: 0.85rem;
 }
-.order-slot-empty { color: var(--color-texto-suave); }
+.order-slot-empty { color: var(--color-text-soft); }
 .order-slot.is-target { border-style: solid; border-color: var(--mod-razonamiento); }
 .order-slot.is-selected {
   border-style: solid;
@@ -272,8 +272,8 @@
 }
 .order-slot.is-right {
   border-style: solid;
-  border-color: var(--color-acierto);
-  background: var(--color-acierto-suave);
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
 }
 .order-slot.is-wrong {
   border-style: solid;
@@ -323,9 +323,9 @@
   z-index: 1000;
   padding: 8px 14px;
   border: 3px solid var(--mod-razonamiento);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
-  color: var(--color-texto);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: 1.3rem;
   font-weight: 800;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);

@@ -17,7 +17,7 @@
   align-items: flex-start;
   gap: 0.15rem;
   padding: 0.3rem 0.4rem;
-  border-radius: var(--radio, 12px);
+  border-radius: var(--radius, 12px);
 }
 .row-label {
   display: flex;
@@ -38,7 +38,7 @@
 /* The row being asked about carries an arrow as well as the outline, so
    it is never colour alone (WCAG 1.4.1). */
 .is-asked {
-  outline: 3px solid var(--color-acento, var(--color-texto));
+  outline: 3px solid var(--accent, var(--color-text));
   outline-offset: 2px;
 }
 .row-mark { font-size: 1.1rem; }
@@ -50,28 +50,28 @@
   flex-direction: column;
   gap: 0.2rem;
   padding: 0.3rem 0.4rem;
-  border-radius: var(--radio, 12px);
+  border-radius: var(--radius, 12px);
 }
 .bar-track {
   position: relative;
   display: block;
   width: 100%;
   height: 1.6rem;
-  border: 2px solid var(--color-borde);
+  border: 2px solid var(--color-border);
   border-radius: 6px;
-  background: var(--color-superficie);
+  background: var(--color-surface);
   overflow: hidden;
 }
 .bar-fill {
   display: block;
   height: 100%;
-  background: var(--mod-secuencia, var(--color-texto));
+  background: var(--mod-secuencia, var(--color-text));
 }
 .bar-scale {
   position: relative;
   height: 1.4rem;
   margin-top: 0.2rem;
-  border-top: 2px solid var(--color-borde);
+  border-top: 2px solid var(--color-border);
 }
 .scale-mark {
   position: absolute;
@@ -89,7 +89,7 @@
 .freq-table th,
 .freq-table td {
   padding: 0.45rem 0.5rem;
-  border: 2px solid var(--color-borde);
+  border: 2px solid var(--color-border);
   text-align: left;
 }
 .cell-n {
@@ -106,9 +106,9 @@
   gap: 0.3rem;
   min-height: 110px;
   padding: 0.8rem;
-  border: 3px solid var(--color-borde);
+  border: 3px solid var(--color-border);
   border-radius: 2rem;
-  background: var(--color-superficie);
+  background: var(--color-surface);
 }
 .bag-token {
   font-size: 1.9rem;
@@ -138,9 +138,9 @@
   flex-direction: column;
   align-items: center;
   padding: 0.3rem 0.45rem;
-  border: 2px solid var(--color-borde);
+  border: 2px solid var(--color-border);
   border-radius: 10px;
-  background: var(--color-superficie);
+  background: var(--color-surface);
 }
 .outfit-part {
   font-size: 1.5rem;
@@ -168,7 +168,7 @@
 .spread-line {
   display: flex;
   width: 100%;
-  border-bottom: 3px solid var(--color-texto);
+  border-bottom: 3px solid var(--color-text);
 }
 .spread-slot {
   flex: 1 1 0;
@@ -180,7 +180,7 @@
 .spread-mark {
   font-size: 0.9rem;
   line-height: 1;
-  color: var(--mod-secuencia, var(--color-texto));
+  color: var(--mod-secuencia, var(--color-text));
 }
 
 /* The four results of tossing two coins. */
@@ -196,9 +196,9 @@
   display: flex;
   gap: 0.2rem;
   padding: 0.35rem 0.5rem;
-  border: 2px solid var(--color-borde);
+  border: 2px solid var(--color-border);
   border-radius: 10px;
-  background: var(--color-superficie);
+  background: var(--color-surface);
 }
 /* The mixed results are outlined as well as grouped, so the count never
    depends on colour alone. */
@@ -216,8 +216,8 @@
   gap: 6px;
   width: 100%;
   height: 150px;
-  border-bottom: 3px solid var(--color-texto);
-  border-left: 3px solid var(--color-texto);
+  border-bottom: 3px solid var(--color-text);
+  border-left: 3px solid var(--color-text);
 }
 .scatter-col {
   position: relative;
@@ -230,9 +230,9 @@
   width: 14px;
   height: 14px;
   margin-left: -7px;
-  border: 2px solid var(--color-texto);
+  border: 2px solid var(--color-text);
   border-radius: 50%;
-  background: var(--mod-secuencia, var(--color-texto));
+  background: var(--mod-secuencia, var(--color-text));
 }
 
 /* The bag before and after, so what is left is counted and not reasoned. */
@@ -286,7 +286,7 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.1rem 0.4rem;
-  border: 2px solid var(--color-texto);
+  border: 2px solid var(--color-text);
   border-radius: 8px;
 }
 .key-item.is-b { border-style: dashed; }
@@ -313,20 +313,20 @@
   display: block;
   width: 100%;
   height: 0.85rem;
-  border: 1px solid var(--color-borde);
+  border: 1px solid var(--color-border);
   border-radius: 4px;
-  background: var(--color-superficie);
+  background: var(--color-surface);
 }
 .pair-fill {
   display: block;
   height: 100%;
   border-radius: 3px;
 }
-.pair-fill.is-a { background: var(--mod-secuencia, var(--color-texto)); }
+.pair-fill.is-a { background: var(--mod-secuencia, var(--color-text)); }
 /* The second series is striped as well as tinted: at the same length the
    two bars still read as different series without any colour. */
 .pair-fill.is-b {
-  background: var(--mod-razonamiento, var(--color-texto));
+  background: var(--mod-razonamiento, var(--color-text));
   background-image: repeating-linear-gradient(
     45deg,
     rgba(255, 255, 255, 0.55) 0 3px,
@@ -336,4 +336,4 @@
 /* The answer name sits under its figure, not beside it. */
 
 .emoji-large { font-size: 96px; }
-.act-transfer { margin: 8px auto 24px; font-size: 1.1rem; color: var(--color-texto-suave, #555); max-width: 480px; }
+.act-transfer { margin: 8px auto 24px; font-size: 1.1rem; color: var(--color-text-soft, #555); max-width: 480px; }

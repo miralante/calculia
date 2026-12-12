@@ -23,7 +23,7 @@
 }
 .act-text {
   max-width: 560px;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   line-height: inherit;
 }
 
@@ -41,7 +41,7 @@
   max-width: 320px;
   min-height: 90px;
   padding: 14px;
-  border: 3px solid var(--color-texto-suave);
+  border: 3px solid var(--color-text-soft);
   border-radius: 40px 40px 24px 24px;
 }
 /* A ball: round, with a small shine so it reads as a ball. The colour tells the balls apart. */
@@ -56,7 +56,7 @@
 .pr-ball--blue { --ball-color: #1565C0; }
 .pr-ball--green { --ball-color: #2E7D32; }
 /* The balls of the colour the slide talks about: an outline, not a colour change. */
-.pr-ball.is-mark { outline: 3px solid var(--color-texto); outline-offset: 3px; }
+.pr-ball.is-mark { outline: 3px solid var(--color-text); outline-offset: 3px; }
 
 /* ---- Fractions: the numerator above a bar, the denominator below ---- */
 .pr-frac {
@@ -78,7 +78,7 @@
   justify-content: center;
   width: 56px;
   height: 56px;
-  border: 2px solid var(--color-texto-suave);
+  border: 2px solid var(--color-text-soft);
   border-radius: 12px;
   font-size: 1.3rem;
   font-weight: 800;
@@ -190,7 +190,7 @@
   width: 3px;
   margin-left: -1.5px;
   border-radius: 2px;
-  background: var(--color-texto);
+  background: var(--color-text);
 }
 .pr-scale-marks { position: relative; height: 4.5rem; }
 .pr-scale-mark {
@@ -221,7 +221,7 @@
 
 /* ---- The practice ---- */
 .pr-game { align-items: center; }
-.pr-ask { margin: 0; font-weight: 800; font-size: var(--texto-grande); text-align: center; }
+.pr-ask { margin: 0; font-weight: 800; font-size: var(--text-large); text-align: center; }
 .pr-picker {
   display: grid;
   grid-template-columns: repeat(2, minmax(96px, 1fr));

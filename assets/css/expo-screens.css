@@ -18,7 +18,7 @@
   margin-top: 12px;
   font-size: var(--texto-base);
   font-style: italic;
-  color: var(--color-texto-suave);
+  color: var(--color-text-soft);
   text-align: left;
   max-width: 620px;
 }
@@ -30,9 +30,9 @@
   align-items: center;
   gap: 14px;
   padding: 14px;
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
 }
 .real-list-item p { margin: 0; line-height: 1.45; font-size: var(--texto-base); }
 .real-list-icon { font-size: 40px; text-align: center; }

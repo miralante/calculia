@@ -26,24 +26,24 @@ var TOKENS = path.join(ROOT, 'assets', 'css', 'tokens.css');
 /* Los pares que de verdad aparecen en los dibujos de la actividad,
    con el mínimo que le toca a cada uno.
 
-   Nota sobre --color-borde: está fuera de la lista a propósito. Sobre
-   --color-superficie mide 1.50:1 en claro y 1.55:1 en oscuro, así que
+   Nota sobre --color-border: está fuera de la lista a propósito. Sobre
+   --color-surface mide 1.50:1 en claro y 1.55:1 en oscuro, así que
    una regla, una jarra o una barra de plano dibujadas con ese token
    son figuras sin borde. Todos los contornos que sostienen la lectura
-   usan --color-texto. */
+   usan --color-text. */
 var PAIRS = [
-  { name: 'rayita de la regla', fg: '--color-texto', bg: '--color-superficie', min: 3 },
-  { name: 'rayita marcada (la que se pregunta)', fg: '--mod-razonamiento', bg: '--color-superficie', min: 3 },
-  { name: 'numero impreso en la regla', fg: '--color-texto', bg: '--color-superficie', min: 4.5 },
-  { name: 'unidad de la regla', fg: '--color-texto-suave', bg: '--color-superficie', min: 4.5 },
-  { name: 'lapiz sobre el fondo', fg: '--mod-secuencia', bg: '--color-fondo', min: 3 },
-  { name: 'punta del lapiz sobre la regla', fg: '--mod-razonamiento', bg: '--color-superficie', min: 3 },
-  { name: 'columna del instrumento', fg: '--mod-secuencia', bg: '--color-superficie', min: 3 },
-  { name: 'rayita del instrumento', fg: '--color-texto', bg: '--color-superficie', min: 3 },
-  { name: 'rayita marcada del instrumento', fg: '--mod-razonamiento', bg: '--color-superficie', min: 3 },
-  { name: 'borde de la barra del plano', fg: '--color-texto', bg: '--color-superficie', min: 3 },
-  { name: 'carretera del plano', fg: '--color-texto', bg: '--color-superficie', min: 3 },
-  { name: 'numero del plano', fg: '--color-texto', bg: '--color-superficie', min: 4.5 }
+  { name: 'rayita de la regla', fg: '--color-text', bg: '--color-surface', min: 3 },
+  { name: 'rayita marcada (la que se pregunta)', fg: '--mod-razonamiento', bg: '--color-surface', min: 3 },
+  { name: 'numero impreso en la regla', fg: '--color-text', bg: '--color-surface', min: 4.5 },
+  { name: 'unidad de la regla', fg: '--color-text-soft', bg: '--color-surface', min: 4.5 },
+  { name: 'lapiz sobre el fondo', fg: '--mod-secuencia', bg: '--color-bg', min: 3 },
+  { name: 'punta del lapiz sobre la regla', fg: '--mod-razonamiento', bg: '--color-surface', min: 3 },
+  { name: 'columna del instrumento', fg: '--mod-secuencia', bg: '--color-surface', min: 3 },
+  { name: 'rayita del instrumento', fg: '--color-text', bg: '--color-surface', min: 3 },
+  { name: 'rayita marcada del instrumento', fg: '--mod-razonamiento', bg: '--color-surface', min: 3 },
+  { name: 'borde de la barra del plano', fg: '--color-text', bg: '--color-surface', min: 3 },
+  { name: 'carretera del plano', fg: '--color-text', bg: '--color-surface', min: 3 },
+  { name: 'numero del plano', fg: '--color-text', bg: '--color-surface', min: 4.5 }
 ];
 
 function hexToRgb(hex) {

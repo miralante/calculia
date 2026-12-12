@@ -38,7 +38,7 @@
         '" y1="' + (50 - inner * Math.cos(a)).toFixed(2) +
         '" x2="' + (50 + outer * Math.sin(a)).toFixed(2) +
         '" y2="' + (50 - outer * Math.cos(a)).toFixed(2) +
-        '" stroke="var(--color-texto)" stroke-width="' + (isHour ? 2 : 0.9) + '"/>';
+        '" stroke="var(--color-text)" stroke-width="' + (isHour ? 2 : 0.9) + '"/>';
     }
     var numbers = '';
     for (var h = 1; h <= 12; h += 1) {
@@ -46,10 +46,10 @@
       var r = 30.5;
       numbers += '<text x="' + (50 + r * Math.sin(ang)).toFixed(2) +
         '" y="' + (50 - r * Math.cos(ang) + 3.6).toFixed(2) + '" text-anchor="middle" ' +
-        'font-size="10" font-weight="700" fill="var(--color-texto)" ' +
-        'style="font-family:var(--fuente)">' + h + '</text>';
+        'font-size="10" font-weight="700" fill="var(--color-text)" ' +
+        'style="font-family:var(--font-text)">' + h + '</text>';
     }
-    return '<circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="var(--color-texto)" stroke-width="4"/>' +
+    return '<circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="var(--color-text)" stroke-width="4"/>' +
       ticks + numbers;
   }
 
@@ -62,7 +62,7 @@
       'stroke-linecap="round" transform="rotate(' + hourAngle + ' 50 50)"/>' +
       '<line x1="50" y1="50" x2="50" y2="24" stroke="var(--color-aguja-minutos)" stroke-width="3.5" ' +
       'stroke-linecap="round" transform="rotate(' + minuteAngle + ' 50 50)"/>' +
-      '<circle cx="50" cy="50" r="3" fill="var(--color-texto)"/>' +
+      '<circle cx="50" cy="50" r="3" fill="var(--color-text)"/>' +
       '</svg>';
   }
 
@@ -78,7 +78,7 @@
       'stroke-linecap="round" transform="rotate(' + hourAngle + ' 50 50)"/>' +
       '<line x1="50" y1="50" x2="50" y2="24" stroke="var(--color-aguja-minutos)" stroke-width="3.5" ' +
       'stroke-linecap="round" transform="rotate(' + minuteAngle + ' 50 50)"/>' +
-      '<circle cx="50" cy="50" r="3" fill="var(--color-texto)"/>' +
+      '<circle cx="50" cy="50" r="3" fill="var(--color-text)"/>' +
       '</svg>';
   }
 

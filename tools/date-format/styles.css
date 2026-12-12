@@ -51,7 +51,7 @@
   min-height: 52px;
   padding: 4px 2px;
   border: 2px solid var(--mod-razonamiento);
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   background: var(--mod-razonamiento-suave);
   text-align: center;
 }
@@ -66,6 +66,6 @@
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.2;
-  color: var(--color-texto);
+  color: var(--color-text);
   white-space: nowrap;
 }

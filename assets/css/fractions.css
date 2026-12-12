@@ -4,8 +4,8 @@
 .instruction { font-size: var(--texto-base); }
 
 .act-difficulty {
-  font-size: var(--texto-pequeno);
-  color: var(--color-texto-suave, #666);
+  font-size: var(--text-small);
+  color: var(--color-text-soft, #666);
 }
 
 
@@ -21,18 +21,18 @@
 .card { border-color: var(--mod-razonamiento-suave); }
 .act-prompt { font-weight: 700 }
 .visual { flex-direction: column; gap: var(--espacio); }
-.act-legend { font-size: var(--texto-pequeno); font-weight: 700; }
-.act-hint { color: var(--color-texto-suave); font-size: var(--texto-base); }
+.act-legend { font-size: var(--text-small); font-weight: 700; }
+.act-hint { color: var(--color-text-soft); font-size: var(--texto-base); }
 
 /* Fractions */
 .frac { display: inline-flex; flex-direction: column; align-items: center; font-weight: 800; font-size: 28px; line-height: 1.2; }
-.frac-num { color: var(--mod-coordinacion); border-bottom: 4px solid var(--color-texto); padding: 0 10px; }
+.frac-num { color: var(--mod-coordinacion); border-bottom: 4px solid var(--color-text); padding: 0 10px; }
 .frac-den { color: var(--mod-secuencia); padding: 0 10px; }
 .op-frac { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; }
 
 /* Measurements */
 .measure-picto { font-size: 64px; }
-.measure-text { font-size: var(--texto-grande); font-weight: 800; }
+.measure-text { font-size: var(--text-large); font-weight: 800; }
 
 /* Answer options */
 .options .option-btn { text-align: center; font-size: 26px; }
@@ -43,7 +43,7 @@
 #screenEnd .act-transfer {
   margin: 8px auto 24px;
   font-size: 1.1rem;
-  color: var(--color-texto-suave, #555);
+  color: var(--color-text-soft, #555);
   max-width: 480px;
 }
 
@@ -77,7 +77,7 @@
 .frac-sign {
   font-size: 1.8rem;
   font-weight: 700;
-  color: var(--mod-coordinacion, var(--color-texto));
+  color: var(--mod-coordinacion, var(--color-text));
 }
 /* Empty slot for the answer: reads as "something goes here". */
 .frac-gap {
@@ -86,10 +86,10 @@
   font-size: 1.7rem;
   font-weight: 700;
   text-align: center;
-  color: var(--color-texto-suave);
-  border: 3px dashed var(--color-borde);
-  border-radius: var(--radio);
-  background: var(--color-superficie);
+  color: var(--color-text-soft);
+  border: 3px dashed var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
 }
 
 /* ---- Decimals: the number itself is the content, so it is set large ---- */
@@ -145,15 +145,15 @@
   gap: 0.15rem;
   max-width: 7rem;
   padding: 0.35rem;
-  border: 2px solid var(--color-borde);
+  border: 2px solid var(--color-border);
   border-radius: 10px;
-  background: var(--color-superficie);
+  background: var(--color-surface);
 }
 /* The pile being taken is dashed and thicker, never colour alone. */
 .is-taken {
   border-style: dashed;
   border-width: 3px;
-  border-color: var(--color-texto);
+  border-color: var(--color-text);
 }
 .frac-token {
   font-size: 1.4rem;
@@ -164,7 +164,7 @@
    Poner la coma decimal (actividad 'coma')
    ============================================================ */
 .act-card--task { display: flex; flex-direction: column; align-items: center; gap: var(--espacio); text-align: center }
-.act-card--task h2 { margin: 0; color: var(--mod-razonamiento); font-size: var(--texto-grande); }
+.act-card--task h2 { margin: 0; color: var(--mod-razonamiento); font-size: var(--text-large); }
 
 #comaNext { align-self: center; }
 
@@ -194,9 +194,9 @@
   align-items: center;
   max-width: 100%;
   padding: 12px 16px;
-  border-radius: var(--radio);
+  border-radius: var(--radius);
   border: 3px solid var(--mod-razonamiento);
-  background: var(--color-superficie);
+  background: var(--color-surface);
   font-size: clamp(22px, 6.8vw, 46px);
   font-weight: 800;
   line-height: 1.2;
