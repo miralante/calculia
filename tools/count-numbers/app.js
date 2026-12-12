@@ -30,6 +30,12 @@
   var counterJumpDown = $('#counterJumpDown');
   var countLine = $('#countLine');
   var countTrack = $('#countLineTrack');
+  var countTotal = $('#countLineTotal');
+
+  /* A jump as it is written on the line: +2, −3 (the sign is a true minus). */
+  function signed(d) {
+    return (d > 0 ? '+' : '−') + formatInt(Math.abs(d));
+  }
   /* How many numbers the number line shows at once, and where its window starts. */
   var LINE_VISIBLE = 7;
   var lineWin = 0;
@@ -256,6 +262,8 @@
       cell.appendChild(label);
       countTrack.appendChild(cell);
     }
+    countTotal.textContent = counter.before === null ? '' :
+      App.i18n.t('lineTotal', { total: signed(counter.value - counter.start) });
     if (counter.before !== null) {
       var from = Math.min(counter.before, counter.value) - lo;
       var to = Math.max(counter.before, counter.value) - lo;
@@ -264,6 +272,12 @@
       arc.style.left = ((from + 0.5) * 100 / n) + '%';
       arc.style.width = ((to - from) * 100 / n) + '%';
       countTrack.appendChild(arc);
+      /* The jump of the arc, written above it. */
+      var jump = document.createElement('span');
+      jump.className = 'count-line-jump';
+      jump.style.left = (((from + to) / 2 + 0.5) * 100 / n) + '%';
+      jump.textContent = signed(counter.value - counter.before);
+      countTrack.appendChild(jump);
     }
   }
 
@@ -382,7 +396,22 @@
       ? shuffle([correct - 10, correct + 10, correct - 1, correct + 1])
       : shuffle([correct + step, correct - step, correct + 2 * step, correct - 2 * step]);
     var hintKey = activity.tipo === 'salto9' ? 'hintSalto' : (up ? 'hintUp' : 'hintDown');
-    return questionOf(level, up, terms, correct, wrongs, hintKey, {});
+    var hintParams = {};
+    /* With two-digit numbers, the hint points at the digit on the right, the
+       one that counts the jump, and at the last number shown. */
+    if (twoDigitsHint(terms.concat([correct]))) {
+      var last = terms[terms.length - 1];
+      hintKey = up ? 'hintUpDigit' : 'hintDownDigit';
+      hintParams = { last: textOf(last) };
+    }
+    return questionOf(level, up, terms, correct, wrongs, hintKey, hintParams);
+  }
+
+  /* True for a whole-number counter with a step under ten (uno, dos, tres,
+     cinco) when the question shows a number of two digits or more. */
+  function twoDigitsHint(all) {
+    if (isDecimal() || activity.tipo !== 'secuencia' || activity.step >= 10) return false;
+    return all.some(function (v) { return Math.abs(v) >= 10; });
   }
 
   /* True when a question counts up. A level with dir 'both' (the decimal
@@ -437,21 +466,32 @@
   }
 
   /* The number line of a question (activity.line): the four numbers of the
-     series, an arc for each jump with the number in between highlighted, and
-     a dashed arc to the missing number, which is shown as «?» so the line
-     does not give the answer away. The labels of the other numbers are left
-     out for the same reason. */
+     series, an arc for each jump, and a dashed arc to the missing number,
+     which is shown as «?» so the line does not give the answer away. The
+     origin and the end of each jump are highlighted. The number in the middle
+     of a jump (when it is a whole number, as in «dos») is written in the grey
+     of the line, so it does not stand out. The other numbers stay unlabelled. */
   function lineHtml(terms, answer) {
     var all = terms.concat([answer]);
     var lo = Math.min.apply(null, all) - 1, hi = Math.max.apply(null, all) + 1;
     var n = hi - lo + 1, j, v, k;
-    var html = '<div class="count-line count-line--test"><div class="count-line-viewport">' +
-      '<div class="count-line-track" style="width:100%">';
+    var mids = [];
+    for (j = 0; j + 1 < all.length; j++) {
+      var mid = (all[j] + all[j + 1]) / 2;
+      if (Number.isInteger(mid) && all.indexOf(mid) === -1) mids.push(mid);
+    }
+    /* The total of the jumps shown (the answer's jump is left out, as it is
+       the one the child must find). */
+    var total = terms[terms.length - 1] - terms[0];
+    var html = '<div class="count-line count-line--test">' +
+      '<p class="count-line-total">' + App.i18n.t('lineTotal', { total: signed(total) }) + '</p>' +
+      '<div class="count-line-viewport"><div class="count-line-track" style="width:100%">';
     for (k = 0; k < n; k++) {
       v = lo + k;
-      var label = terms.indexOf(v) !== -1 ? formatInt(v) : (v === answer ? '?' : '');
+      var label = terms.indexOf(v) !== -1 ? formatInt(v) : (v === answer ? '?' : (mids.indexOf(v) !== -1 ? formatInt(v) : ''));
       /* Every shown number is the origin or the end of a jump: they are the highlighted ones. */
-      var cls = 'count-line-cell' + (all.indexOf(v) !== -1 ? ' is-jump' : '') + (v === answer ? ' is-ask' : '');
+      var cls = 'count-line-cell' + (all.indexOf(v) !== -1 ? ' is-jump' : '') +
+        (v === answer ? ' is-ask' : '') + (mids.indexOf(v) !== -1 ? ' is-between' : '');
       html += '<div class="' + cls + '" style="left:' + (k * 100 / n) + '%;width:' + (100 / n) + '%">' +
         '<span>' + label + '</span></div>';
     }
@@ -460,6 +500,9 @@
       var ask = j + 2 === all.length ? ' count-line-arc--ask' : '';
       html += '<div class="count-line-arc' + ask + '" style="left:' + ((from + 0.5) * 100 / n) +
         '%;width:' + ((to - from) * 100 / n) + '%"></div>';
+      /* The jump written above its arc; the one to the missing number is «?». */
+      html += '<span class="count-line-jump" style="left:' + (((from + to) / 2 + 0.5) * 100 / n) + '%">' +
+        (ask ? '?' : signed(all[j + 1] - all[j])) + '</span>';
     }
     return html + '</div></div></div>';
   }

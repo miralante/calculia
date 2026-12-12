@@ -25,6 +25,7 @@
 
     /* Contador: la pantalla donde se ve el salto antes de jugar. */
     counterBoth: 'Sube o baja {step} cada vez.',
+    lineTotal: 'En total: {total}',
     counterBefore: 'Antes:',
     counterReset: '🔄 Empezar de nuevo',
     counterPlay: 'A jugar →',
@@ -40,6 +41,8 @@
     /* Pistas: nunca dan la respuesta, dicen qué mirar. */
     hintUp: 'Mira cuánto sube de un número al siguiente y da el mismo salto.',
     hintDown: 'Mira cuánto baja de un número al siguiente y da el mismo salto.',
+    hintUpDigit: 'Mira la cifra de la derecha y cuenta hacia delante desde {last}. Mira cuánto sube de un número al siguiente y da el mismo salto.',
+    hintDownDigit: 'Mira la cifra de la derecha y cuenta hacia atrás desde {last}. Mira cuánto baja de un número al siguiente y da el mismo salto.',
     hintSalto: 'La cifra que llega a 9 salta a 0, y la cifra de su izquierda suma 1.',
     /* Pistas de las preguntas que cruzan la unidad (de ,9 a la unidad y de la unidad a ,1). */
     hintCruceUpNueve: 'Cuando los decimales llegan a {nines}, el siguiente número sube a la unidad.',

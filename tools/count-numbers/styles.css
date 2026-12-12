@@ -98,6 +98,25 @@
 /* El número que falta en el test: «?» y un arco de trazos. */
 .count-line-cell.is-ask span { color: var(--mod-razonamiento); font-weight: 800; }
 .count-line-arc--ask { border-style: dashed; }
+/* El salto de cada arco, escrito encima; y el total, encima de la recta. */
+.count-line-jump {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--mod-memoria);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.count-line-total {
+  margin: 0 0 0.2rem;
+  text-align: center;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--color-text-soft);
+}
+.count-line-total:empty { display: none; }
 .count-line--test { margin: 0.5rem 0 0; }
 .count-line-cell.is-here::before { background: var(--mod-razonamiento); width: 4px; }
 .count-line-arc {

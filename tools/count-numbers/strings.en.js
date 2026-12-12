@@ -25,6 +25,7 @@
 
     /* Counter: the screen where the jump is seen before playing. */
     counterBoth: 'Go up or down by {step} each time.',
+    lineTotal: 'In total: {total}',
     counterBefore: 'Before:',
     counterReset: '🔄 Start again',
     counterPlay: 'Let’s play →',
@@ -40,6 +41,8 @@
     /* Hints: they never give the answer, they say what to look at. */
     hintUp: 'Look at how much it goes up from one number to the next and make the same jump.',
     hintDown: 'Look at how much it goes down from one number to the next and make the same jump.',
+    hintUpDigit: 'Look at the digit on the right and count on from {last}. Look at how much it goes up from one number to the next and make the same jump.',
+    hintDownDigit: 'Look at the digit on the right and count back from {last}. Look at how much it goes down from one number to the next and make the same jump.',
     hintSalto: 'The digit that reaches 9 jumps to 0, and the digit on its left adds 1.',
     /* Hints for the questions that cross the unit (from .9 to the unit and from the unit to .1). */
     hintCruceUpNueve: 'When the decimals reach {nines}, the next number goes up to the unit.',

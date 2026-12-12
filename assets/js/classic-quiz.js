@@ -125,11 +125,13 @@
           '<span class="detail-card">' + App.i18n.t('activity.' + id + '.detail') + '</span>';
         /* The pictogram goes in as text, never as markup: some of them are
            signs (the comparison one is «< > =») and the browser would read
-           a raw «<» as the start of a tag. */
+           a raw «<» as the start of a tag. The one exception is a drawing
+           of the app's own, an <svg> (as the subtitle takes it too). */
         var picto = document.createElement('span');
         picto.className = 'picto';
         picto.setAttribute('aria-hidden', 'true');
-        picto.textContent = act.picto;
+        if (/^\s*<svg[\s>]/.test(String(act.picto))) picto.innerHTML = act.picto;
+        else picto.textContent = act.picto;
         btn.insertBefore(picto, btn.firstChild);
         btn.addEventListener('click', function () {
           /* The line that names the activity goes with it to the game. */
