@@ -31,6 +31,8 @@
   var countLine = $('#countLine');
   var countTrack = $('#countLineTrack');
   var countTotal = $('#countLineTotal');
+  var countFrames = $('#countFrames');
+  var countUnits = $('#countUnits');
 
   /* A jump as it is written on the line: +2, −3 (the sign is a true minus). */
   function signed(d) {
@@ -60,6 +62,9 @@
   /* The positions of the two boundary questions in the round being played
      (see planRound). Null in the games that are not decimal. */
   var roundPlan = null;
+  /* The decade each direction is at in the round being played (the salto del 9
+     al 0): up it moves on one decade at a time, down it moves back. */
+  var nineDecade = null;
   var reinforcement = App.reinforce.session({
     titleKey: 'refuerzoTitulo',
     introKey: 'refuerzoIntro',
@@ -217,7 +222,9 @@
     counter.min = 0;
     /* The counter goes on for 50 whole units (10 in the decimal games, which
        stay within a single whole unit range). */
-    counter.max = activity.tipo === 'salto9' ? activity.max + 4 * step : (isDecimal() ? 10 : 50) * wholeUnit();
+    counter.max = activity.tipo === 'salto9' ? activity.max + 4 * step
+      : activity.frame ? 10 * activity.frame
+      : (isDecimal() ? 10 : 50) * wholeUnit();
     counter.start = drawStart(level);
     counter.value = counter.start;
     counter.before = null;
@@ -299,6 +306,72 @@
     counterJumpDown.textContent = '−' + stepText();
     counterJumpDown.disabled = blocked(-1);
     paintLine();
+    paintFrames();
+    paintUnits();
+  }
+
+  /* The unit of a decimal counter (décimas and centésimas): the parts that
+     are reached are filled, so the child sees the unit being completed. */
+  function paintUnits() {
+    countUnits.classList.toggle('hidden', !isDecimal());
+    countUnits.classList.toggle('units--tenths', places() === 1);
+    countUnits.classList.toggle('units--hundredths', places() === 2);
+    countUnits.innerHTML = isDecimal() ? unitsHtml(counter.value) : '';
+  }
+
+  /* The number as a picture, read like the number: the whole part (one solid
+     square for each unit), the decimal separator, and the decimal part (the
+     block of its parts, filled up to the value). */
+  function unitsHtml(value) {
+    var per = Math.pow(10, places());
+    var wholes = Math.floor(value / per), parts = value % per, html = '';
+    for (var u = 0; u < wholes; u++) html += '<span class="u-whole"></span>';
+    html += '<span class="units-sep" aria-hidden="true">' + decimalSeparator() + '</span>';
+    html += unitBlockHtml(per, parts);
+    return '<div class="units-row">' + html + '</div>';
+  }
+
+  /* One unit: per cells, the first `on` of them filled. */
+  function unitBlockHtml(per, on) {
+    var cells = '';
+    for (var k = 0; k < per; k++) cells += '<span class="u-cell' + (k < on ? ' is-on' : '') + '"></span>';
+    return '<span class="unit-block">' + cells + '</span>';
+  }
+
+  /* The same picture for a test question: the units of its last number. */
+  function testUnitsHtml(value) {
+    var cls = places() === 1 ? 'units--tenths' : 'units--hundredths';
+    return '<div class="units ' + cls + '">' + unitsHtml(value) + '</div>';
+  }
+
+  /* The frames of the counter (activity.frame): one frame of five dots for
+     each jump of five. The newest frame is the one with the outline. */
+  function paintFrames() {
+    countFrames.classList.toggle('hidden', !activity.frame);
+    countFrames.innerHTML = activity.frame ? framesHtml(counter.value) : '';
+  }
+
+  /* One frame of five dots: the picture of one jump of five. The dashed one
+     is the jump that is asked in a test. */
+  function frameHtml(last, ask) {
+    var dots = '';
+    for (var d = 0; d < activity.frame; d++) dots += '<span class="dot5' + (ask ? ' dot5--ask' : '') + '"></span>';
+    return '<span class="frame5' + (last ? ' is-last' : '') + (ask ? ' frame5--ask' : '') + '">' + dots + '</span>';
+  }
+
+  /* The frames of a number: value / frame of them, the last one marked. */
+  function framesHtml(value) {
+    var count = Math.max(0, Math.floor(value / activity.frame)), html = '';
+    for (var k = 0; k < count; k++) html += frameHtml(k === count - 1, false);
+    return html;
+  }
+
+  /* The frames of a test: one for each jump shown, and a dashed one for the
+     jump asked. */
+  function testFramesHtml(jumpsShown) {
+    var html = '';
+    for (var k = 0; k < jumpsShown; k++) html += frameHtml(false, false);
+    return html + frameHtml(false, true);
   }
 
   /* True when a jump of `sign` (+1 or −1 steps) would leave the counter. */
@@ -372,6 +445,7 @@
      to ,1. The positions are chosen when the round starts. */
   function planRound() {
     roundPlan = null;
+    nineDecade = { up: 1 + Math.floor(Math.random() * 50), down: 51 + Math.floor(Math.random() * 40) };
     if (!isDecimal()) return;
     var positions = [];
     for (var i = 0; i < DATA.perRound; i++) positions.push(i);
@@ -380,11 +454,30 @@
   }
 
   /* The question at one position of the round. */
+  /* El salto del 9 al 0: cuatro números seguidos que cruzan una decena (la
+     cifra 9 pasa a 0), y se pregunta cuál viene después o antes. Hacia arriba
+     la decena sube de una en una (49, 50, 51 → 52, y luego 59, 60, 61); hacia
+     abajo baja. El cruce puede verse entre los números o ser el que falta. */
+  function generateNineToZero(level, up) {
+    var c, start, i, terms = [], dir = up ? 1 : -1;
+    if (up) { c = nineDecade.up * 10; nineDecade.up += 1; }
+    else { c = nineDecade.down * 10; nineDecade.down -= 1; }
+    var j = drawRound('salto9:pos:' + level.id, [0, 1, 2, 3]);
+    /* Up: c-1 is at index j, so the crossing c-1 → c is in the series or it is
+       the missing number. Down: c is at index j, and c-1 comes after it. */
+    start = up ? c - 1 - j : c + j;
+    for (i = 0; i < 4; i++) terms.push(start + dir * i);
+    var correct = start + dir * 4;
+    var wrongs = shuffle([correct - 10, correct + 10, correct - 1, correct + 1]);
+    return questionOf(level, up, terms, correct, wrongs, up ? 'hintSalto' : 'hintSaltoDown', {});
+  }
+
   function generate(level, index) {
     var up = directionOf(level);
     var step = activity.step;
     var cruce = crossingAt(index);
     if (cruce) return generateCrossing(level, up, cruce);
+    if (activity.tipo === 'salto9') return generateNineToZero(level, up);
 
     var start = drawRound(activity.id + ':' + level.id + ':' + (up ? 'up' : 'down'), startsFor(up));
     var terms = [];
@@ -455,9 +548,11 @@
       : (up ? 'promptUp' : 'promptDown');
     return {
       prompt: App.i18n.t(promptKey, { step: stepText() }),
-      visual: sequenceHtml(terms) + (activity.line ? lineHtml(terms, correct) : ''),
+      visual: sequenceHtml(terms) + (activity.line ? lineHtml(terms, correct) : '') +
+        (activity.frame ? '<div class="frames">' + testFramesHtml(terms.length - 1) + '</div>' : '') +
+        (isDecimal() ? testUnitsHtml(terms[terms.length - 1]) : ''),
       visualAria: App.i18n.t('seqAria', { list: terms.map(textOf).join(', ') }),
-      legend: activity.tipo === 'salto9' ? App.i18n.t('legendSalto') : '',
+      legend: activity.tipo === 'salto9' ? App.i18n.t(up ? 'legendSalto' : 'legendSaltoDown') : '',
       hint: App.i18n.t(hintKey, hintParams),
       /* La respuesta escrita, para el mensaje que explica cuál era. */
       answerText: textOf(correct),

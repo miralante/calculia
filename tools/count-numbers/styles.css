@@ -103,7 +103,7 @@
   position: absolute;
   top: 0;
   transform: translateX(-50%);
-  font-size: var(--text-small);
+  font-size: var(--texto-pequeno);
   font-weight: 700;
   color: var(--mod-memoria);
   white-space: nowrap;
@@ -112,11 +112,93 @@
 .count-line-total {
   margin: 0 0 0.2rem;
   text-align: center;
-  font-size: var(--text-small);
+  font-size: var(--texto-pequeno);
   font-weight: 700;
-  color: var(--color-text-soft);
+  color: var(--color-texto-suave);
 }
 .count-line-total:empty { display: none; }
+
+/* Los marcos de cinco (De 5 en 5 con marcos): cada salto es un marco de
+   cinco puntos. El último marco lleva el borde de color. */
+.frames {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0.5rem 0;
+}
+.frames.hidden { display: none; }
+.frame5 {
+  display: inline-flex;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+}
+.frame5.is-last { border-color: var(--mod-memoria); }
+.frame5--ask { border-style: dashed; border-color: var(--mod-razonamiento); }
+/* La unidad de las décimas y centésimas: cada bloque es una unidad hecha de
+   partes (diez décimas en una fila, o cien centésimas en diez filas). Las
+   partes que ya están ocupadas se llenan; las que faltan se ven vacías. */
+.units {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0.5rem 0;
+}
+.units.hidden { display: none; }
+/* La parte entera: un cuadrado sólido por cada unidad; luego la coma y la
+   parte decimal, en la misma fila. */
+.units-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.u-whole {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--mod-memoria);
+}
+.units-sep {
+  font-weight: 800;
+  font-size: var(--texto-grande);
+  line-height: 1;
+}
+.units--tenths { --u-cell: 12px; }
+.units--hundredths { --u-cell: 6px; }
+.unit-block {
+  display: grid;
+  grid-template-columns: repeat(10, var(--u-cell));
+  gap: 2px;
+}
+.u-cell {
+  width: var(--u-cell);
+  height: var(--u-cell);
+  border: 1px solid var(--color-borde);
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+.u-cell.is-on {
+  background: var(--mod-memoria);
+  border-color: var(--mod-memoria);
+}
+.dot5--ask {
+  background: transparent;
+  border: 2px solid var(--mod-razonamiento);
+  box-sizing: border-box;
+}
+.dot5 {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-texto);
+}
 .count-line--test { margin: 0.5rem 0 0; }
 .count-line-cell.is-here::before { background: var(--mod-razonamiento); width: 4px; }
 .count-line-arc {

@@ -14,6 +14,7 @@
       dos: { name: 'De dos en dos', detail: '2, 4, 6, 8…' },
       tres: { name: 'De tres en tres', detail: '3, 6, 9, 12…' },
       cinco: { name: 'De 5 en 5', detail: '5, 10, 15, 20…' },
+      marcos5: { name: 'De 5 en 5 con marcos', detail: 'Un marco de 5 por salto' },
       diez: { name: 'De 10 en 10', detail: '10, 20, 30, 40…' },
       cien: { name: 'De 100 en 100', detail: '100, 200, 300…' },
       mil: { name: 'De 1.000 en 1.000', detail: '1.000, 2.000, 3.000…' },
@@ -33,10 +34,11 @@
     /* Preguntas de la serie. */
     promptUp: 'Contamos de {step} en {step}. ¿Qué número sigue?',
     promptDown: 'Contamos hacia atrás de {step} en {step}. ¿Qué número sigue?',
-    promptSaltoUp: 'Contamos de 1 en 1. ¿Qué número sigue?',
-    promptSaltoDown: 'Contamos hacia atrás de 1 en 1. ¿Qué número sigue?',
+    promptSaltoUp: '¿Qué número viene después?',
+    promptSaltoDown: '¿Qué número viene antes?',
     seqAria: '{list} y un número que falta',
     legendSalto: 'Cuando una cifra llega a 9, salta a 0 y la cifra de su izquierda suma 1.',
+    legendSaltoDown: 'Cuando una cifra baja de 0, pasa a 9 y la cifra de su izquierda resta 1.',
 
     /* Pistas: nunca dan la respuesta, dicen qué mirar. */
     hintUp: 'Mira cuánto sube de un número al siguiente y da el mismo salto.',
@@ -44,6 +46,7 @@
     hintUpDigit: 'Mira la cifra de la derecha y cuenta hacia delante desde {last}. Mira cuánto sube de un número al siguiente y da el mismo salto.',
     hintDownDigit: 'Mira la cifra de la derecha y cuenta hacia atrás desde {last}. Mira cuánto baja de un número al siguiente y da el mismo salto.',
     hintSalto: 'La cifra que llega a 9 salta a 0, y la cifra de su izquierda suma 1.',
+    hintSaltoDown: 'La cifra que baja de 0 pasa a 9, y la cifra de su izquierda resta 1.',
     /* Pistas de las preguntas que cruzan la unidad (de ,9 a la unidad y de la unidad a ,1). */
     hintCruceUpNueve: 'Cuando los decimales llegan a {nines}, el siguiente número sube a la unidad.',
     hintCruceUpUnidad: 'Justo después de la unidad, los decimales empiezan en {first}.',

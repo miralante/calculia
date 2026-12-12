@@ -14,6 +14,7 @@
       dos: { name: 'Two by two', detail: '2, 4, 6, 8…' },
       tres: { name: 'Three by three', detail: '3, 6, 9, 12…' },
       cinco: { name: 'Five by five', detail: '5, 10, 15, 20…' },
+      marcos5: { name: 'Five by five with frames', detail: 'One frame of 5 per jump' },
       diez: { name: 'Ten by ten', detail: '10, 20, 30, 40…' },
       cien: { name: 'Hundred by hundred', detail: '100, 200, 300…' },
       mil: { name: 'Thousand by thousand', detail: '1,000, 2,000, 3,000…' },
@@ -33,10 +34,11 @@
     /* Sequence questions. */
     promptUp: 'We count by {step}. What number comes next?',
     promptDown: 'We count back by {step}. What number comes next?',
-    promptSaltoUp: 'We count one by one. What number comes next?',
-    promptSaltoDown: 'We count back one by one. What number comes next?',
+    promptSaltoUp: 'What number comes next?',
+    promptSaltoDown: 'What number comes before?',
     seqAria: '{list} and one number missing',
     legendSalto: 'When a digit reaches 9, it jumps to 0 and the digit on its left adds 1.',
+    legendSaltoDown: 'When a digit goes down from 0, it becomes 9 and the digit on its left takes away 1.',
 
     /* Hints: they never give the answer, they say what to look at. */
     hintUp: 'Look at how much it goes up from one number to the next and make the same jump.',
@@ -44,6 +46,7 @@
     hintUpDigit: 'Look at the digit on the right and count on from {last}. Look at how much it goes up from one number to the next and make the same jump.',
     hintDownDigit: 'Look at the digit on the right and count back from {last}. Look at how much it goes down from one number to the next and make the same jump.',
     hintSalto: 'The digit that reaches 9 jumps to 0, and the digit on its left adds 1.',
+    hintSaltoDown: 'The digit that goes down from 0 becomes 9, and the digit on its left takes away 1.',
     /* Hints for the questions that cross the unit (from .9 to the unit and from the unit to .1). */
     hintCruceUpNueve: 'When the decimals reach {nines}, the next number goes up to the unit.',
     hintCruceUpUnidad: 'Right after the unit, the decimals start at {first}.',
