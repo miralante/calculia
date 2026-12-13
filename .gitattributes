@@ -3,3 +3,4 @@
 # differ from the bytes the site serves.
 * text=auto eol=lf
 *.woff2 binary
+.githooks/* text eol=lf
