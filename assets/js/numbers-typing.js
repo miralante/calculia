@@ -38,15 +38,15 @@
     var lecturaReveal = $('#lecturaReveal');
     var lecturaNext = $('#lecturaNext');
     var lecturaHint = $('#lecturaHint');
-    var escribirUI = $('#escribirUI');
-    var escribirNumber = $('#escribirNumber');
-    var escribirInput = $('#escribirInput');
-    var escribirGenerate = $('#escribirGenerate');
-    var escribirReplay = $('#escribirReplay');
-    var escribirCheck = $('#escribirCheck');
-    var escribirReveal = $('#escribirReveal');
-    var escribirNext = $('#escribirNext');
-    var escribirHint = $('#escribirHint');
+    var writeUI = $('#writeUI');
+    var writeNumber = $('#writeNumber');
+    var writeInput = $('#writeInput');
+    var writeGenerate = $('#writeGenerate');
+    var writeReplay = $('#writeReplay');
+    var writeCheck = $('#writeCheck');
+    var writeReveal = $('#writeReveal');
+    var writeNext = $('#writeNext');
+    var writeHint = $('#writeHint');
 
     /* ============================================================
        Free-exploration counter (no quiz)
@@ -120,7 +120,7 @@
       return row;
     }
 
-    /* Wrong typed answer (lecturaInput and escribirInput). A hint does
+    /* Wrong typed answer (lecturaInput and writeInput). A hint does
        not help with a number, so the solution is shown instead: the
        digits and how they are read in words. The input and the answer
        buttons are locked until "Entendido" is pressed
@@ -309,9 +309,9 @@
        "answer in the input" affordance as lecturaInput).
        ============================================================ */
 
-    /* Local state for the current escribirInput question. Held in
+    /* Local state for the current writeInput question. Held in
        a closure so re-entering the level starts fresh. */
-    var escribirAnswered = false;
+    var writeAnswered = false;
 
     /* Speak the current number aloud via App.tts. The audio is
        the same numberToWords(n) used by the lecturaInput flow -
@@ -319,7 +319,7 @@
        when App.tts is missing (some test environments) - the
        function is a no-op then. */
     function speakQuestion() {
-      if (!current().question || current().question.tipo !== "escribirInput") return;
+      if (!current().question || current().question.tipo !== "writeInput") return;
       if (App.tts && App.tts.speak) {
         App.tts.speak(current().question.words);
       }
@@ -333,7 +333,7 @@
       optionsEl.classList.add("hidden");
       counterUI.classList.add("hidden");
       lecturaUI.classList.add("hidden");
-      escribirUI.classList.remove("hidden");
+      writeUI.classList.remove("hidden");
       btnNext.classList.add("hidden");
 
       feedbackEl.textContent = "";
@@ -341,33 +341,33 @@
       explanationWrap.classList.add("hidden");
       explanationEl.textContent = "";
       /* Reset local state. */
-      escribirAnswered = false;
-      escribirInput.value = "";
-      escribirInput.disabled = false;
+      writeAnswered = false;
+      writeInput.value = "";
+      writeInput.disabled = false;
       /* No number visible yet - the user must click "Generar"
          to hear the audio. */
-      escribirNumber.textContent = "";
-      escribirNumber.classList.add("hidden");
-      escribirGenerate.classList.remove("hidden");
-      escribirReplay.classList.add("hidden");
-      escribirCheck.classList.add("hidden");
-      escribirReveal.classList.add("hidden");
-      escribirNext.classList.add("hidden");
-      escribirInput.classList.add("hidden");
+      writeNumber.textContent = "";
+      writeNumber.classList.add("hidden");
+      writeGenerate.classList.remove("hidden");
+      writeReplay.classList.add("hidden");
+      writeCheck.classList.add("hidden");
+      writeReveal.classList.add("hidden");
+      writeNext.classList.add("hidden");
+      writeInput.classList.add("hidden");
       /* Localized labels. */
-      escribirGenerate.textContent = App.i18n.t("gen.escribirInputGenerate");
-      escribirReplay.textContent = App.i18n.t("gen.escribirInputReplay");
-      escribirCheck.textContent = App.i18n.t("gen.escribirInputCheck");
-      escribirReveal.textContent = App.i18n.t("gen.escribirInputReveal");
-      escribirNext.textContent = App.i18n.t("core.next");
+      writeGenerate.textContent = App.i18n.t("gen.escribirInputGenerate");
+      writeReplay.textContent = App.i18n.t("gen.escribirInputReplay");
+      writeCheck.textContent = App.i18n.t("gen.escribirInputCheck");
+      writeReveal.textContent = App.i18n.t("gen.escribirInputReveal");
+      writeNext.textContent = App.i18n.t("core.next");
       promptEl.textContent = current().question.prompt;
       /* Idle hint: tell the user the next click will play audio. */
       if (App.tts && App.tts.speak) {
-        escribirHint.textContent = App.i18n.t("gen.escribirInputIdleHint");
+        writeHint.textContent = App.i18n.t("gen.escribirInputIdleHint");
       } else {
-        escribirHint.textContent = App.i18n.t("gen.escribirInputNoAudio");
+        writeHint.textContent = App.i18n.t("gen.escribirInputNoAudio");
       }
-      escribirHint.classList.remove("hidden");
+      writeHint.classList.remove("hidden");
       progressFill.style.width = ((current().index / NUMBERS_DATA.perRound) * 100) + "%";
       progressText.textContent = "";
       paintStars();
@@ -378,20 +378,20 @@
        flow but the trigger is audio (App.tts.speak) instead of
        painting the number in words. */
     function showEscribirInput() {
-      escribirNumber.textContent = "";
-      escribirNumber.classList.add("hidden");
-      escribirInput.value = "";
-      escribirInput.disabled = false;
-      escribirInput.classList.remove("hidden");
-      escribirGenerate.classList.add("hidden");
-      escribirReplay.classList.remove("hidden");
-      escribirCheck.classList.remove("hidden");
-      escribirReveal.classList.remove("hidden");
-      escribirNext.classList.add("hidden");
-      escribirHint.classList.add("hidden");
+      writeNumber.textContent = "";
+      writeNumber.classList.add("hidden");
+      writeInput.value = "";
+      writeInput.disabled = false;
+      writeInput.classList.remove("hidden");
+      writeGenerate.classList.add("hidden");
+      writeReplay.classList.remove("hidden");
+      writeCheck.classList.remove("hidden");
+      writeReveal.classList.remove("hidden");
+      writeNext.classList.add("hidden");
+      writeHint.classList.add("hidden");
       /* Speak the number aloud (the whole point of this level). */
       speakQuestion();
-      escribirInput.focus();
+      writeInput.focus();
     }
 
     /* Click on "🔊 Reproducir": re-speak the current number. The
@@ -399,7 +399,7 @@
        button never picks a new value - it only re-says the same
        one. */
     function replayEscribir() {
-      if (escribirAnswered) return;
+      if (writeAnswered) return;
       speakQuestion();
     }
 
@@ -407,24 +407,24 @@
        Same logic as checkLecturaInput - whitespace-tolerant digit
        compare, +1 star on success, encourage + retry on miss. */
     function checkEscribirInput() {
-      if (escribirAnswered) return;
-      if (!current().question || current().question.tipo !== "escribirInput") return;
-      var raw = escribirInput.value || "";
+      if (writeAnswered) return;
+      if (!current().question || current().question.tipo !== "writeInput") return;
+      var raw = writeInput.value || "";
       var clean = raw.trim().replace(/\s+/g, "");
       if (clean === current().question.correct) {
-        escribirAnswered = true;
+        writeAnswered = true;
         progress.stars += 1;
         host.roundCorrect();
         save();
         paintStars();
         App.feedback.success(feedbackEl,
           App.i18n.t("escribirInputCorrect").replace("{n}", current().question.correct));
-        escribirInput.disabled = true;
-        escribirCheck.classList.add("hidden");
-        escribirReveal.classList.add("hidden");
-        escribirReplay.classList.add("hidden");
-        escribirNext.classList.remove("hidden");
-        escribirNext.focus();
+        writeInput.disabled = true;
+        writeCheck.classList.add("hidden");
+        writeReveal.classList.add("hidden");
+        writeReplay.classList.add("hidden");
+        writeNext.classList.remove("hidden");
+        writeNext.focus();
       } else {
         var attemptNo = host.wrong();
         if (attemptNo === 1) {
@@ -433,57 +433,57 @@
         App.feedback.encourage(feedbackEl);
         /* No hint here: the solution is shown and the user writes the
            number again after pressing "Entendido". */
-        showTypedSolution(escribirInput, [escribirCheck, escribirReveal]);
+        showTypedSolution(writeInput, [writeCheck, writeReveal]);
       }
     }
 
     /* Click on "Ver resultado": fill the input with the canonical
        answer and show "Siguiente". Same shape as revealLecturaInput. */
     function revealEscribirInput() {
-      if (escribirAnswered) return;
-      if (!current().question || current().question.tipo !== "escribirInput") return;
-      escribirAnswered = true;
-      escribirInput.value = current().question.correct;
-      escribirInput.disabled = false;
-      escribirCheck.classList.add("hidden");
-      escribirReveal.classList.add("hidden");
-      escribirReplay.classList.add("hidden");
-      escribirNext.classList.remove("hidden");
+      if (writeAnswered) return;
+      if (!current().question || current().question.tipo !== "writeInput") return;
+      writeAnswered = true;
+      writeInput.value = current().question.correct;
+      writeInput.disabled = false;
+      writeCheck.classList.add("hidden");
+      writeReveal.classList.add("hidden");
+      writeReplay.classList.add("hidden");
+      writeNext.classList.remove("hidden");
       feedbackEl.textContent = App.i18n.t("escribirInputRevealed")
         .replace("{n}", current().question.correct);
       feedbackEl.className = "feedback";
       feedbackEl.classList.add("success");
-      escribirNext.focus();
+      writeNext.focus();
     }
 
-    /* Wire up the escribirInput controls (elements persist across
+    /* Wire up the writeInput controls (elements persist across
        questions). Same pattern as the lecturaInput wire-up: one
        addEventListener per button, the current question is read
        from the closure each click. */
-    if (escribirGenerate) {
-      escribirGenerate.addEventListener("click", showEscribirInput);
+    if (writeGenerate) {
+      writeGenerate.addEventListener("click", showEscribirInput);
     }
-    if (escribirReplay) {
-      escribirReplay.addEventListener("click", replayEscribir);
+    if (writeReplay) {
+      writeReplay.addEventListener("click", replayEscribir);
     }
-    if (escribirCheck) {
-      escribirCheck.addEventListener("click", checkEscribirInput);
+    if (writeCheck) {
+      writeCheck.addEventListener("click", checkEscribirInput);
     }
-    if (escribirReveal) {
-      escribirReveal.addEventListener("click", revealEscribirInput);
+    if (writeReveal) {
+      writeReveal.addEventListener("click", revealEscribirInput);
     }
-    if (escribirInput) {
+    if (writeInput) {
       /* Enter triggers "Comprobar" so the user does not have to
          mouse back to the button. */
-      escribirInput.addEventListener("keydown", function (e) {
+      writeInput.addEventListener("keydown", function (e) {
         if (e.key === "Enter") {
           e.preventDefault();
           checkEscribirInput();
         }
       });
     }
-    if (escribirNext) {
-      escribirNext.addEventListener("click", function () { next(); });
+    if (writeNext) {
+      writeNext.addEventListener("click", function () { next(); });
     }
 
     return { renderLecturaInput: renderLecturaInput, renderEscribirInput: renderEscribirInput };

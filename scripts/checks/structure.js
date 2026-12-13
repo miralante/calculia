@@ -149,11 +149,11 @@ module.exports = function (ctx) {
            "./tools/<slug>/index.html" form is answered by Cloudflare with a
            307, and caching the followed redirect is what broke navigation
            (see check 15). Every other file keeps its real path. */
-        var ruta = archivo === 'index.html'
+        var routePath = archivo === 'index.html'
           ? './tools/' + slug + '/'
           : './tools/' + slug + '/' + archivo;
-        if (swPaths.indexOf(ruta) === -1) {
-          failures.push('sw.js: falta ' + ruta + ' en FILES');
+        if (swPaths.indexOf(routePath) === -1) {
+          failures.push('sw.js: falta ' + routePath + ' en FILES');
         }
       });
   });

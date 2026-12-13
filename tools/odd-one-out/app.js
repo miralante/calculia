@@ -39,7 +39,7 @@
   /* La pista de la pregunta que está en pantalla. Los grupos vienen de
      data.js y no se construyen aquí, así que no hay un objeto pregunta
      al que añadirle un campo: se guarda solo la pista que le toca. */
-  var pistaActual = null;
+  var currentHint = null;
   var reinforcement = App.reinforce.session({
     titleKey: 'refuerzoTitulo',
     introKey: 'refuerzoIntro',
@@ -91,14 +91,14 @@
      harder to tell apart, so one good hint covers all of them and it
      says what to do —compare the three and find the pair— without
      naming the intruder. */
-  function pistaPara() {
+  function hintFor() {
     return App.i18n.t('pistaIntruso');
   }
 
   function render() {
     var group = currentGroup || groups[index];
     currentGroup = null;
-    pistaActual = pistaPara();
+    currentHint = hintFor();
     resolved = false;
     attempts = 0;
     feedbackEl.textContent = '';
@@ -149,7 +149,7 @@
      fallback, for a question that forgot to bring its own. */
   function showHint(btn) {
     explanationEl.textContent = App.feedback.hintText(
-      pistaActual || App.i18n.t('pista'),
+      currentHint || App.i18n.t('pista'),
       btn ? (btn.getAttribute('aria-label') || btn.textContent) : '');
     explanationWrap.classList.remove('hidden');
   }

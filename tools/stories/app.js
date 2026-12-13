@@ -39,7 +39,7 @@
      de data.js y no se construyen aquí, así que no hay un objeto
      pregunta al que añadirle un campo: se guarda solo la pista que le
      toca a esta pregunta. */
-  var pistaActual = null;
+  var currentHint = null;
 
   var glue = App.activityGlue({
     toolId: TOOL_ID,
@@ -75,13 +75,13 @@
      time. The levels only add a panel, so one good hint covers all of
      them and it says what to do with THIS story —find the panel that
      can come first and go on from there— without naming it. */
-  function pistaPara() {
+  function hintFor() {
     return App.i18n.t('pistaOrden');
   }
 
   function render() {
     var story = stories[index];
-    pistaActual = pistaPara();
+    currentHint = hintFor();
     nextExpected = 0;
     attempts = 0;
     feedbackEl.textContent = '';
@@ -156,7 +156,7 @@
      forgot to bring its own. */
   function showHint(btn) {
     explanationEl.textContent = App.feedback.hintText(
-      pistaActual || App.i18n.t('pista'),
+      currentHint || App.i18n.t('pista'),
       btn ? (btn.getAttribute('aria-label') || btn.textContent) : '');
     explanationWrap.classList.remove('hidden');
   }

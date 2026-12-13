@@ -94,14 +94,14 @@
     /* ES */
     if (n === 0) return 'cero';
     if (n === 100) return 'cien';
-    var partsES = [];
+    var partsEs = [];
     var cES = Math.floor(n / 100);
     var restES = n % 100;
-    if (cES) partsES.push(HUNDREDS_ES[cES]);
+    if (cES) partsEs.push(HUNDREDS_ES[cES]);
     if (restES < 10) {
-      if (restES) partsES.push(UNITS_ES[restES]);
+      if (restES) partsEs.push(UNITS_ES[restES]);
     } else if (restES < 20) {
-      partsES.push(TEENS_ES[restES - 10]);
+      partsEs.push(TEENS_ES[restES - 10]);
     } else if (restES < 30) {
       /* 21-29: veinti + uno/dos/... (with accent on 22-29) */
       var uES = restES - 20;
@@ -116,15 +116,15 @@
       else if (uES === 7) txtES += 'siete';
       else if (uES === 8) txtES += 'ocho';
       else if (uES === 9) txtES += 'nueve';
-      partsES.push(txtES);
+      partsEs.push(txtES);
     } else {
       var dES = Math.floor(restES / 10);
       var uuES = restES % 10;
       var tES = TENS_ES[dES];
       if (uuES) tES += ' y ' + UNITS_ES[uuES];
-      partsES.push(tES);
+      partsEs.push(tES);
     }
-    return partsES.join(' ');
+    return partsEs.join(' ');
   }
 
   /* Apocope (es): a number that ends in "uno" loses the "o" before a
@@ -197,9 +197,9 @@
     var restES = abs % 1000000;
     var thousandsES = Math.floor(restES / 1000);
     var unitsES = restES % 1000;
-    var partsES = [];
+    var partsEs = [];
     if (millionsES) {
-      partsES.push(readGroup(millionsES, 'es', 'millón', 'millones'));
+      partsEs.push(readGroup(millionsES, 'es', 'millón', 'millones'));
       var restFullES = '';
       if (thousandsES) {
         restFullES += (thousandsES === 1 ? 'mil' : apocopeES(threeDigits(thousandsES, 'es')) + ' mil');
@@ -208,14 +208,14 @@
         if (thousandsES) restFullES += ' ';
         restFullES += threeDigits(unitsES, 'es');
       }
-      if (restFullES) partsES.push(restFullES);
+      if (restFullES) partsEs.push(restFullES);
     } else if (thousandsES) {
-      partsES.push(thousandsES === 1 ? 'mil' : apocopeES(threeDigits(thousandsES, 'es')) + ' mil');
-      if (unitsES) partsES.push(threeDigits(unitsES, 'es'));
+      partsEs.push(thousandsES === 1 ? 'mil' : apocopeES(threeDigits(thousandsES, 'es')) + ' mil');
+      if (unitsES) partsEs.push(threeDigits(unitsES, 'es'));
     } else {
-      partsES.push(threeDigits(unitsES, 'es'));
+      partsEs.push(threeDigits(unitsES, 'es'));
     }
-    var outES = partsES.join(' ');
+    var outES = partsEs.join(' ');
     return negative ? 'menos ' + outES : outES;
   }
 

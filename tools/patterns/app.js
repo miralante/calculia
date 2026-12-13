@@ -12,7 +12,7 @@
   var $ = App.utils.$;
 
   /* Spoken names of the symbols, for the audio button (per language) */
-  var NOMBRES = {
+  var NAMES = {
     es: {
       '🔵': 'círculo azul', '🔴': 'círculo rojo', '🟢': 'círculo verde',
       '🟡': 'círculo amarillo', '🟣': 'círculo morado', '🟠': 'círculo naranja',
@@ -70,7 +70,7 @@
      construyen aquí (vienen de data.js), así que no hay un objeto
      pregunta al que añadirle un campo: se guarda solo la pista que
      le toca a la serie de este nivel. */
-  var pistaActual = null;
+  var currentHint = null;
   var reinforcement = App.reinforce.session({
     titleKey: 'refuerzoTitulo',
     introKey: 'refuerzoIntro',
@@ -88,7 +88,7 @@
 
   function readableText(symbol) {
     var loc = App.i18n.locale();
-    var names = NOMBRES[loc] || NOMBRES.es;
+    var names = NAMES[loc] || NAMES.es;
     return names[symbol] || symbol;
   }
 
@@ -132,7 +132,7 @@
      grupos de tres, números que cuentan, códigos símbolo-letra), así
      que cada uno tiene su pista: la que dice qué mirar en ESA serie.
      No dice qué símbolo va después. */
-  function pistaPara(nv) {
+  function hintFor(nv) {
     if (nv.id === 2) return App.i18n.t('pistaGrupos');
     if (nv.id === 3) return App.i18n.t('pistaNumeros');
     if (nv.id === 4) return App.i18n.t('pistaCodigo');
@@ -142,7 +142,7 @@
   function render() {
     var item = currentItem || items[index];
     currentItem = null;
-    pistaActual = pistaPara(level);
+    currentHint = hintFor(level);
     resolved = false;
     attempts = 0;
     feedbackEl.textContent = '';
@@ -203,7 +203,7 @@
      for a question that forgot to bring its own. */
   function showHint(btn) {
     explanationEl.textContent = App.feedback.hintText(
-      pistaActual || App.i18n.t('pista'),
+      currentHint || App.i18n.t('pista'),
       btn ? (btn.getAttribute('aria-label') || btn.textContent) : '');
     explanationWrap.classList.remove('hidden');
   }

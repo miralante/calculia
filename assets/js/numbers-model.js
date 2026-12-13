@@ -217,7 +217,7 @@
        string, so the comparison is identical to lecturaInput. The
        number is decided up front by the generator so the "Reproducir"
        and "Ver resultado" buttons can replay/reveal the same value. */
-    escribirInput: function (nv) {
+    writeInput: function (nv) {
       var minD = (typeof nv.minDigits === 'number') ? nv.minDigits : 1;
       var maxD = (typeof nv.maxDigits === 'number') ? nv.maxDigits : 10;
       var digits = rint(minD, maxD);
@@ -231,7 +231,7 @@
         n = parseInt(first + rest, 10);
       }
       return {
-        tipo: 'escribirInput',
+        tipo: 'writeInput',
         n: n,
         words: numberToWords(n),
         correct: String(n),

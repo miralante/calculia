@@ -56,22 +56,22 @@
   var lecturaReveal = $('#lecturaReveal');
   var lecturaNext = $('#lecturaNext');
   var lecturaHint = $('#lecturaHint');
-  /* Interactive "escribir números" level (see data.js: 'escribirInput').
+  /* Interactive "escribir números" level (see data.js: 'writeInput').
      Sibling of #lecturaUI with the same shape: a "Generar" button,
      a wide input, "Comprobar" / "Ver resultado" / "Siguiente". The
      difference is that "Generar" plays the number aloud via Web
      Speech (no visual representation), and a "🔊 Reproducir" button
      replays the audio so the user can hear it again before
      answering. */
-  var escribirUI = $('#escribirUI');
-  var escribirNumber = $('#escribirNumber');
-  var escribirInput = $('#escribirInput');
-  var escribirGenerate = $('#escribirGenerate');
-  var escribirReplay = $('#escribirReplay');
-  var escribirCheck = $('#escribirCheck');
-  var escribirReveal = $('#escribirReveal');
-  var escribirNext = $('#escribirNext');
-  var escribirHint = $('#escribirHint');
+  var writeUI = $('#writeUI');
+  var writeNumber = $('#writeNumber');
+  var writeInput = $('#writeInput');
+  var writeGenerate = $('#writeGenerate');
+  var writeReplay = $('#writeReplay');
+  var writeCheck = $('#writeCheck');
+  var writeReveal = $('#writeReveal');
+  var writeNext = $('#writeNext');
+  var writeHint = $('#writeHint');
   /* Persistent progress */
   /* completedRounds counts every round of the tool (lifetime, achievements).
      roundsByActivity counts them per sub-activity, which is what picks the
@@ -244,7 +244,7 @@
        but the number is played as AUDIO when "Generar" is
        clicked, with no visual representation. Hands off to
        renderEscribirInput. */
-    if (round.question.tipo === 'escribirInput') {
+    if (round.question.tipo === 'writeInput') {
       typing.renderEscribirInput(round.question);
       return;
     }
@@ -255,7 +255,7 @@
     optionsEl.classList.remove('hidden');
     counterUI.classList.add('hidden');
     lecturaUI.classList.add('hidden');
-    escribirUI.classList.add('hidden');
+    writeUI.classList.add('hidden');
 
     promptEl.textContent = round.question.prompt;
     visualEl.innerHTML = round.question.visual || '';

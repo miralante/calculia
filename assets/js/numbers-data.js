@@ -48,7 +48,7 @@ var NUMBERS_DATA = {
       levels: [
         { id: 'u99', tipo: 'bloques', max: 99 },
         { id: 'u999', tipo: 'bloques', max: 999 },
-        { id: 'escribirNumeros', tipo: 'escribirInput', minDigits: 1, maxDigits: 10 },
+        { id: 'escribirNumeros', tipo: 'writeInput', minDigits: 1, maxDigits: 10 },
         { id: 'leerNumeros', tipo: 'lecturaInput', minDigits: 1, maxDigits: 10 },
         { id: 'counter', tipo: 'counter', max: 1000000000000 }
       ]

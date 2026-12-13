@@ -129,7 +129,7 @@
         </div>
       </div>
 
-      <!-- Interactive "escribir números" level (data.js: 'escribirInput').
+      <!-- Interactive "escribir números" level (data.js: 'writeInput').
            Sibling of #lecturaUI with the same shape (Generar / input /
            Comprobar / Ver resultado / Siguiente) but NO visual number:
            "Generar" plays the number aloud via Web Speech, and a
@@ -138,12 +138,12 @@
            the digits by filling the input, just like #lecturaUI. The
            quiz card and standard #btnNext are hidden by app.js in
            this mode. -->
-      <div id="escribirUI" class="hidden stack">
+      <div id="writeUI" class="hidden stack">
         <div class="card centered stack lectura-card">
-          <p class="lectura-words hidden" id="escribirNumber" aria-live="polite"></p>
-          <p class="help-block lectura-hint" id="escribirHint"></p>
+          <p class="lectura-words hidden" id="writeNumber" aria-live="polite"></p>
+          <p class="help-block lectura-hint" id="writeHint"></p>
           <input type="text"
-                 id="escribirInput"
+                 id="writeInput"
                  class="act-answer-input lectura-input hidden"
                  inputmode="numeric"
                  autocomplete="off"
@@ -153,11 +153,11 @@
                  maxlength="20"
                  aria-label="Escribe el número que has oído">
           <div class="lectura-actions">
-            <button type="button" class="btn lectura-btn-generate" id="escribirGenerate">🎲 Generar número</button>
-            <button type="button" class="btn btn-secondary hidden" id="escribirReplay">🔊 Reproducir</button>
-            <button type="button" class="btn hidden" id="escribirCheck">✅ Comprobar</button>
-            <button type="button" class="btn btn-secondary hidden" id="escribirReveal">👁 Ver resultado</button>
-            <button type="button" class="btn hidden" id="escribirNext">Siguiente →</button>
+            <button type="button" class="btn lectura-btn-generate" id="writeGenerate">🎲 Generar número</button>
+            <button type="button" class="btn btn-secondary hidden" id="writeReplay">🔊 Reproducir</button>
+            <button type="button" class="btn hidden" id="writeCheck">✅ Comprobar</button>
+            <button type="button" class="btn btn-secondary hidden" id="writeReveal">👁 Ver resultado</button>
+            <button type="button" class="btn hidden" id="writeNext">Siguiente →</button>
           </div>
         </div>
       </div>

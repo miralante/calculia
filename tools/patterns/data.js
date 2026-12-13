@@ -1022,7 +1022,7 @@ const DESCRIPCION_NIVEL = {
   en: { 1: 'Colours and shapes', 2: 'Sets of 3 and sizes', 3: 'Numbers', 4: 'Crack the code' }
 };
 
-function nivelesPatrones(loc) {
+function patternLevels(loc) {
   var descripciones = DESCRIPCION_NIVEL[loc] || DESCRIPCION_NIVEL.es;
   return LEVELS_BASE.map(function (n) {
     return {
@@ -1035,6 +1035,6 @@ function nivelesPatrones(loc) {
 }
 
 const DATA = {
-  es: { levels: nivelesPatrones('es') },
-  en: { levels: nivelesPatrones('en') }
+  es: { levels: patternLevels('es') },
+  en: { levels: patternLevels('en') }
 };

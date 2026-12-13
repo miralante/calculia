@@ -122,7 +122,7 @@
 
     precios: function () {
       var prod = App.utils.drawRound('prod', MONEY_DATA.productos);
-      var nombreProd = App.i18n.t('producto.' + prod.id);
+      var productName = App.i18n.t('producto.' + prod.id);
       var e = rint(1, 9);
       var c = [5, 10, 25, 50, 75, 90][rint(0, 5)];
       var cent = e * 100 + c;
@@ -146,15 +146,15 @@
 
     comparaPrecios: function () {
       var prods = App.utils.shuffle(MONEY_DATA.productos).slice(0, 2);
-      var nombres = prods.map(function (p) { return App.i18n.t('producto.' + p.id); });
+      var names = prods.map(function (p) { return App.i18n.t('producto.' + p.id); });
       var e = rint(1, 4);
-      var pares = [
+      var evens = [
         [e * 100 + 5, e * 100 + 50],
         [e * 100 + 90, (e + 1) * 100 + 10],
         [e * 100, e * 100 + 50],
         [e * 100 + 25, e * 100 + 75]
       ];
-      var par = App.utils.shuffle(pares[rint(0, pares.length - 1)]);
+      var par = App.utils.shuffle(evens[rint(0, evens.length - 1)]);
       var caro = Math.max(par[0], par[1]);
       return {
         prompt: App.i18n.t('gen.comparaPreciosEnunciado'),
@@ -164,8 +164,8 @@
         options: prods.map(function (p, i) {
           return {
             html: '<span class="price-tag"><span class="option-picto">' + p.picto + '</span>' +
-              '<span>' + nombres[i] + '</span>' + priceHTML(par[i]) + '</span>',
-            aria: nombres[i] + ': ' + wordsPrice(par[i]),
+              '<span>' + names[i] + '</span>' + priceHTML(par[i]) + '</span>',
+            aria: names[i] + ': ' + wordsPrice(par[i]),
             correct: par[i] === caro
           };
         }),
@@ -176,14 +176,14 @@
     llegaUno: function () {
       var caso = App.utils.drawRound('llegaUno', MONEY_DATA.llegaUno);
       var prod = App.utils.drawRound('prodLlegaUno', MONEY_DATA.productos);
-      var nombreProd = App.i18n.t('producto.' + prod.id);
+      var productName = App.i18n.t('producto.' + prod.id);
       var llega = caso.precio <= caso.tiene;
       return {
         prompt: App.i18n.t('gen.llegaUnoEnunciado'),
         hint: App.i18n.t('gen.socraticOneEnough'),
         visual:
           '<div class="llega-caja"><p class="llega-etq">' + App.i18n.t('gen.etqTienes') + '</p>' + priceHTML(caso.tiene) + '</div>' +
-          '<div class="llega-caja"><p class="llega-etq">' + prod.picto + ' ' + nombreProd + ':</p>' +
+          '<div class="llega-caja"><p class="llega-etq">' + prod.picto + ' ' + productName + ':</p>' +
           priceHTML(caso.precio) + '</div>',
         legend: legendPrice(),
         options: App.utils.shuffle([
@@ -197,7 +197,7 @@
     llegaDos: function () {
       var caso = App.utils.drawRound('llegaDos', MONEY_DATA.llegaDos);
       var prods = App.utils.shuffle(MONEY_DATA.productos).slice(0, 2);
-      var nombres = prods.map(function (p) { return App.i18n.t('producto.' + p.id); });
+      var names = prods.map(function (p) { return App.i18n.t('producto.' + p.id); });
       var total = caso.precios[0] + caso.precios[1];
       var llega = total <= caso.tiene;
       return {
@@ -206,9 +206,9 @@
         visual:
           '<div class="llega-caja"><p class="llega-etq">' + App.i18n.t('gen.etqTienes') + '</p>' + priceHTML(caso.tiene) + '</div>' +
           '<div class="llega-row">' +
-          '<div class="llega-caja"><p class="llega-etq">' + prods[0].picto + ' ' + nombres[0] + ':</p>' +
+          '<div class="llega-caja"><p class="llega-etq">' + prods[0].picto + ' ' + names[0] + ':</p>' +
           priceHTML(caso.precios[0]) + '</div>' +
-          '<div class="llega-caja"><p class="llega-etq">' + prods[1].picto + ' ' + nombres[1] + ':</p>' +
+          '<div class="llega-caja"><p class="llega-etq">' + prods[1].picto + ' ' + names[1] + ':</p>' +
           priceHTML(caso.precios[1]) + '</div>' +
           '</div>',
         legend: legendPrice(),
