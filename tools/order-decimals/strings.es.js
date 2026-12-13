@@ -44,7 +44,13 @@
       explainLargestNeg: '{v} es el más grande: está más cerca del cero.',
       explainOrder: 'De menor a mayor: {list}.',
       explainBetween: '{v} está entre {a} y {b}.',
-      explainMissing: 'Va {v}. La fila, de menor a mayor: {list}.'
+      explainMissing: 'Va {v}. La fila, de menor a mayor: {list}.',
+      /* The Socratic hint of the practice: one per way of telling two decimals apart (number-sort.js, methodOf). */
+      socratic: {
+        whole: 'Mira primero lo que hay antes de la coma. ¿Cuál tiene la parte entera más pequeña? Por ejemplo, 2,9 es más pequeño que 3,1, porque 2 es menos que 3.',
+        tenths: 'Las dos tienen la misma parte entera. Mira la primera cifra después de la coma, las décimas. ¿Cuál tiene menos décimas? Por ejemplo, 3,4 es más pequeño que 3,7.',
+        hundredths: 'Las dos tienen la misma parte entera y las mismas décimas. Mira la segunda cifra después de la coma, las centésimas. ¿Cuál es más pequeña ahí? Por ejemplo, 2,46 es más pequeño que 2,49.'
+      }
     },
 
     level: {
@@ -55,11 +61,14 @@
     },
 
     concept: {
-      1: { title: 'La parte entera y la decimal', text: 'En 3,47, la parte entera es 3: lo que va antes de la coma. La parte decimal es 47: 4 décimas y 7 centésimas. Cada cifra decimal vale menos que la anterior.' },
-      2: { title: 'La coma separa', text: 'La coma separa la parte entera de la parte decimal. 2,5 está en medio, entre el 2 y el 3.' },
-      3: { title: 'Primero la parte entera', text: 'Mira primero lo que hay antes de la coma. 3,9 es más pequeño que 4,1, aunque tenga más décimas.' },
-      4: { title: 'Si empatan, las décimas', text: 'Si la parte entera es igual, mira las décimas. 3,4 es más pequeño que 3,7.' },
-      5: { title: 'Si empatan, las centésimas', text: 'Si también empatan las décimas, mira las centésimas. 2,46 es más pequeño que 2,49.' }
+      6: { title: 'De menor a mayor', text: 'Ordenar es poner primero el más pequeño.\nAl final va el más grande.\nEn la fila, lo que está a la izquierda es más pequeño.' },
+      7: { title: 'De mayor a menor', text: 'De mayor a menor es poner primero el más grande.\nAl final va el más pequeño.\nEn la fila, lo que está a la derecha es más grande.' },
+      8: { title: 'El signo <', text: 'El signo < es como un pico.\nEl pico siempre apunta al número más pequeño.\nEn 2,5 < 3,2, el pico apunta al 2,5.' },
+      1: { title: 'La parte entera y la decimal', text: 'En 3,47, la parte entera es 3.\nEs lo que va antes de la coma.\nLa parte decimal es 47: 4 décimas y 7 centésimas.\nCada cifra decimal vale menos que la anterior.' },
+      2: { title: 'La coma separa', text: 'La coma separa la parte entera de la parte decimal.\n2,5 está en medio, entre el 2 y el 3.' },
+      3: { title: 'Primero la parte entera', text: 'Mira primero lo que hay antes de la coma.\n3,9 es más pequeño que 4,1, aunque tenga más décimas.' },
+      4: { title: 'Si empatan, las décimas', text: 'Si la parte entera es igual, mira las décimas.\n3,4 es más pequeño que 3,7.' },
+      5: { title: 'Si empatan, las centésimas', text: 'Si también empatan las décimas, mira las centésimas.\n2,46 es más pequeño que 2,49.' }
     },
 
     real: {

@@ -44,7 +44,13 @@
       explainLargestNeg: '{v} is the largest: it is closest to zero.',
       explainOrder: 'From smallest to largest: {list}.',
       explainBetween: '{v} is between {a} and {b}.',
-      explainMissing: 'It goes {v}. The row, from smallest to largest: {list}.'
+      explainMissing: 'It goes {v}. The row, from smallest to largest: {list}.',
+      /* The Socratic hint of the practice: one per way of telling two numbers apart (number-sort.js, methodOf). Here "far from zero" is the rule. */
+      socratic: {
+        digits: 'Look at how many digits each number has. Which one is further from zero? For example, −100 has more digits than −20, and it is further from zero, so it is smaller.',
+        first: 'Both have the same number of digits. Look at the first digit. Which one is further from zero? For example, in −30 and −20, 3 is bigger than 2, so −30 is smaller.',
+        next: 'Both start the same. Look at the next digit, from left to right, where they first differ. Which one is further from zero? For example, in −25 and −21, 5 is bigger than 1, so −25 is smaller.'
+      }
     },
 
     level: {
@@ -55,11 +61,13 @@
     },
 
     concept: {
-      1: { title: 'Below zero', text: 'Negative numbers are on the left of zero. They are less than zero.' },
-      2: { title: 'Further away, smaller', text: 'Among negatives, the one furthest from zero is the smallest. −9 is less than −2.' },
-      3: { title: 'More digits, further away', text: 'If a negative has more digits, it is further from zero. So −100 is less than −20.' },
-      4: { title: 'The < sign', text: 'The < sign is like a beak that always points to the smaller number. In −30 < −5, the beak points to −30.' },
-      5: { title: 'Zero in the middle', text: 'Any negative is less than zero, and zero is less than any positive number.' }
+      1: { title: 'Below zero', text: 'Negative numbers are on the left of zero.\nThey are less than zero.' },
+      2: { title: 'Further away, smaller', text: 'Among negatives, the one furthest from zero is the smallest.\n−9 is less than −2.' },
+      3: { title: 'More digits, further away', text: 'If a negative has more digits, it is further from zero.\nSo −100 is less than −20.' },
+      4: { title: 'The < sign', text: 'The < sign is like a beak.\nThe beak always points to the smaller number.\nIn −30 < −5, the beak points to −30.' },
+      5: { title: 'Zero in the middle', text: 'Any negative is less than zero.\nZero is less than any positive number.' },
+      6: { title: 'From smallest to largest', text: 'To order is to put the smallest first.\nAmong negatives, the smallest is the one furthest from zero.\nThe one closest to zero goes last.' },
+      7: { title: 'From largest to smallest', text: 'From largest to smallest is to put the largest first.\nAmong negatives, the largest is the one closest to zero.\nThe one furthest from zero goes last.' }
     },
 
     real: {

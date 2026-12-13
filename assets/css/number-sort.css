@@ -29,6 +29,8 @@
   margin: 0;
   max-width: 560px;
   text-align: center;
+  /* One sentence per line: the concept texts use line breaks (see strings files). */
+  white-space: pre-line;
 }
 
 .gallery-caption {
@@ -239,6 +241,7 @@
   gap: 10px;
   width: 100%;
 }
+/* Each slot is a square hole. */
 .order-slot {
   position: relative;
   display: flex;
@@ -255,14 +258,13 @@
   font-size: 1.5rem;
   font-weight: 800;
 }
-.order-slot-no {
-  position: absolute;
-  top: 4px;
-  left: 8px;
-  color: var(--color-text-soft);
-  font-size: 0.85rem;
+/* The sign between two eggs: the left number is the smaller one. */
+.order-sign {
+  align-self: center;
+  color: var(--mod-razonamiento);
+  font-size: 1.6rem;
+  font-weight: 800;
 }
-.order-slot-empty { color: var(--color-text-soft); }
 .order-slot.is-target { border-style: solid; border-color: var(--mod-razonamiento); }
 .order-slot.is-selected {
   border-style: solid;
@@ -309,7 +311,8 @@
 }
 @media (max-width: 380px) {
   .order-slots { gap: 8px; }
-  .order-slot { min-width: 64px; min-height: 80px; padding: 8px 6px; font-size: 1.3rem; }
+  .order-slot { min-width: 64px; min-height: 64px; padding: 8px 6px; font-size: 1.3rem; }
+  .order-sign { font-size: 1.2rem; }
   .order-tile { min-width: 64px; font-size: 1.25rem; }
 }
 

@@ -121,10 +121,42 @@
       var pool = pools[rint(0, pools.length - 1)];
       var v = NS.drawDistinct(pool, 1)[0];
       if (items.some(function (it) { return it.v === v; })) continue;
-      items.push({ v: v, text: NS.show(v, pool.kind) });
+      items.push({ v: v, text: NS.show(v, pool.kind), kind: pool.kind });
     }
     if (items.length < 2) throw new Error('number-sort-game: the level has too few numbers to order');
     return items;
+  }
+
+  /* How many different ways of telling numbers apart the pairs of a sorted round show
+     (up to three with four numbers). A round is a set of examples: the game draws a few
+     and keeps the one that shows the most, so the person meets each way, and each one
+     has its Socratic hint (q.socratic in the strings of the activity). */
+  function methodCount(sorted) {
+    var seen = {};
+    for (var s = 0; s + 1 < sorted.length; s += 1) {
+      seen[NS.methodOf(sorted[s].v, sorted[s + 1].v, sorted[s].kind)] = true;
+    }
+    return Object.keys(seen).length;
+  }
+
+  function drawSorted(level) {
+    var best = null, bestCount = -1;
+    for (var tries = 0; tries < 30; tries += 1) {
+      var sorted = drawItems(level).sort(byValue);
+      var count = methodCount(sorted);
+      if (count > bestCount) { best = sorted; bestCount = count; }
+      if (count >= 3) break;
+    }
+    return best;
+  }
+
+  /* The Socratic hint for a wrong slot: the way that tells apart the number of that slot
+     from its neighbour in the row (the one on the right, or on the left at the end). */
+  function socraticFor(s) {
+    var pair = s + 1 < st.sorted.length
+      ? [st.sorted[s], st.sorted[s + 1]]
+      : [st.sorted[s - 1], st.sorted[s]];
+    return t('q.socratic.' + NS.methodOf(pair[0].v, pair[1].v, pair[0].kind));
   }
 
   function byValue(a, b) { return a.v - b.v; }
@@ -135,7 +167,7 @@
 
   function newRound() {
     var level = App.activityFlow.levelOf(st.ctx, st.ctx.current);
-    var sorted = drawItems(level).sort(byValue);
+    var sorted = drawSorted(level);
     var tiles = App.utils.shuffle(sorted.slice());
     /* A round never starts already in order: the tiles would give the answer. */
     if (sameOrder(tiles, sorted)) tiles.reverse();
@@ -318,7 +350,7 @@
     });
     st.wrong = wrong;
     if (wrong.length === 0) finish();
-    else say(fill(t('order.wrong'), { n: wrong.length }));
+    else say(fill(t('order.wrong'), { n: wrong.length }) + ' ' + socraticFor(wrong[0]));
     paint();
   }
 
@@ -356,6 +388,8 @@
     var box = $('#orderSlots');
     box.innerHTML = '';
     st.slots.forEach(function (idx, s) {
+      /* The sign between two eggs says which one is the smaller: the left one. */
+      if (s > 0) box.appendChild(el('span', 'order-sign', '<'));
       var item = idx === -1 ? null : st.items[idx];
       var locked = st.locked[s];
       var bad = st.wrong.indexOf(s) !== -1;
@@ -374,8 +408,7 @@
         ? fill(t('order.slotFilled'), { n: s + 1, total: st.count, v: item.text }) + t(locked ? 'order.slotRight' : (bad ? 'order.slotWrong' : ''))
         : fill(t('order.slotEmpty'), { n: s + 1, total: st.count });
       btn.setAttribute('aria-label', label);
-      btn.appendChild(el('span', 'order-slot-no', String(s + 1)));
-      btn.appendChild(item ? el('span', 'order-slot-val', item.text) : el('span', 'order-slot-empty', '·'));
+      if (item) btn.appendChild(el('span', 'order-slot-val', item.text));
       if (locked) btn.appendChild(el('span', 'order-mark', '✓'));
       else if (bad) btn.appendChild(el('span', 'order-mark', '✗'));
       box.appendChild(btn);

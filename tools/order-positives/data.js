@@ -33,21 +33,26 @@ var DATA = {
   ],
 
   concepts: [
+    { title: 'concept.5.title', text: 'concept.5.text',
+      visual: { kind: 'line', from: 0, to: 10, step: 1, dec: 0, marks: [2, 5, 9] } },
+    { title: 'concept.6.title', text: 'concept.6.text',
+      visual: { kind: 'chips', dec: 0, values: [100, 10, 9], greater: true } },
+    { title: 'concept.4.title', text: 'concept.4.text',
+      visual: { kind: 'chips', dec: 0, values: [2, 5] } },
     { title: 'concept.1.title', text: 'concept.1.text',
       visual: { kind: 'chips', dec: 0, values: [9, 10, 100] } },
     { title: 'concept.2.title', text: 'concept.2.text',
       visual: { kind: 'chips', dec: 0, values: [213, 301] } },
     { title: 'concept.3.title', text: 'concept.3.text',
-      visual: { kind: 'chips', dec: 0, values: [245, 263] } },
-    { title: 'concept.4.title', text: 'concept.4.text',
-      visual: { kind: 'chips', dec: 0, values: [2, 5] } },
-    { title: 'concept.5.title', text: 'concept.5.text',
-      visual: { kind: 'line', from: 0, to: 10, step: 1, dec: 0, marks: [2, 5, 9] } }
+      visual: { kind: 'chips', dec: 0, values: [245, 263] } }
   ],
 
   examples: [
-    { emoji: '🏷️', caption: 'real.price' },
-    { emoji: '🏆', caption: 'real.score' },
-    { emoji: '📚', caption: 'real.pages' }
+    { emoji: '🏷️', caption: 'real.price',
+      visual: { kind: 'chips', dec: 0, values: [3, 12, 40], labels: ['3 €', '12 €', '40 €'] } },
+    { emoji: '🏆', caption: 'real.score',
+      visual: { kind: 'chips', dec: 0, values: [20, 15, 12], labels: ['20 puntos', '15 puntos', '12 puntos'], greater: true } },
+    { emoji: '📚', caption: 'real.pages',
+      visual: { kind: 'chips', dec: 0, values: [99, 150], labels: ['pág. 99', 'pág. 150'] } }
   ]
 };

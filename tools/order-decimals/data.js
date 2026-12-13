@@ -30,6 +30,12 @@ var DATA = {
   ],
 
   concepts: [
+    { title: 'concept.6.title', text: 'concept.6.text',
+      visual: { kind: 'chips', dec: 1, values: [1.3, 2.5, 3.1] } },
+    { title: 'concept.7.title', text: 'concept.7.text',
+      visual: { kind: 'chips', dec: 1, values: [3.1, 2.5, 1.3], greater: true } },
+    { title: 'concept.8.title', text: 'concept.8.text',
+      visual: { kind: 'chips', dec: 1, values: [2.5, 3.2] } },
     { title: 'concept.1.title', text: 'concept.1.text',
       visual: { kind: 'chips', dec: 2, values: [3.47] } },
     { title: 'concept.2.title', text: 'concept.2.text',
@@ -43,9 +49,13 @@ var DATA = {
   ],
 
   examples: [
-    { emoji: '⏱️', caption: 'real.race' },
-    { emoji: '💶', caption: 'real.price' },
-    { emoji: '⚖️', caption: 'real.weight' },
-    { emoji: '🥛', caption: 'real.milk' }
+    { emoji: '⏱️', caption: 'real.race',
+      visual: { kind: 'chips', dec: 2, values: [9.85, 9.92] } },
+    { emoji: '💶', caption: 'real.price',
+      visual: { kind: 'chips', dec: 2, values: [1.25, 1.5] } },
+    { emoji: '⚖️', caption: 'real.weight',
+      visual: { kind: 'chips', dec: 2, values: [2.75, 2.8] } },
+    { emoji: '🥛', caption: 'real.milk',
+      visual: { kind: 'chips', dec: 2, values: [0.5, 0.75] } }
   ]
 };

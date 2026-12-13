@@ -313,6 +313,46 @@
     return out;
   }
 
+  /* ---- Ways of telling two numbers apart (the Socratic hints) ----------
+     methodOf(a, b, kind): a and b are two different stored values of one
+     family, a < b in the order of the game. It returns the id of the way that
+     decides which of them is smaller (the hints of each activity name them):
+       whole numbers, and negatives by their distance from zero:
+         digits  one of them has more digits;
+         first   the same digits, and the first one differs;
+         next    the same start, and the first digit that differs comes later;
+       decimals:  whole (the part before the comma), tenths, hundredths;
+       fractions: sameDen (same bottom number), sameNum (same top number), parts. */
+  function familyOf(kind) {
+    if (KINDS[kind].format) return 'frac';
+    return KINDS[kind].scale === 100 ? 'dec' : 'whole';
+  }
+  function fracParts(units) {
+    var g = gcd(units, FRACTION_UNIT);
+    return { num: units / g, den: FRACTION_UNIT / g };
+  }
+  function methodOf(a, b, kind) {
+    var family = familyOf(kind);
+    if (family === 'frac') {
+      var fa = fracParts(a), fb = fracParts(b);
+      if (fa.den === fb.den) return 'sameDen';
+      if (fa.num === fb.num) return 'sameNum';
+      return 'parts';
+    }
+    if (family === 'dec') {
+      var x = Math.abs(a), y = Math.abs(b);
+      if (Math.floor(x / 100) !== Math.floor(y / 100)) return 'whole';
+      if (Math.floor(x / 10) % 10 !== Math.floor(y / 10) % 10) return 'tenths';
+      return 'hundredths';
+    }
+    var s = String(Math.abs(a)), r = String(Math.abs(b));
+    if (s.length !== r.length) return 'digits';
+    for (var i = 0; i < s.length; i += 1) {
+      if (s.charAt(i) !== r.charAt(i)) return i === 0 ? 'first' : 'next';
+    }
+    return 'next';
+  }
+
   /* ---- Visuals for the concept slides --------------------------------- */
   /* The number line is drawn wide (420 units) so the numbers under the ticks
      can be big enough to be read without effort (the font sizes live in
@@ -345,14 +385,15 @@
   }
 
   /* A row of chips in the order given. The sign between two chips is "<"
-     unless spec.signs says "eq" for that gap (signs[k] is the sign between
-     chip k and chip k+1). */
+     unless spec.greater is true (then ">", for a row read from largest to
+     smallest) or spec.signs says "eq" for that gap (signs[k] is the sign
+     between chip k and chip k+1). */
   function chipsHtml(spec) {
     return '<div class="ns-row">' + spec.values.map(function (v, k) {
       var text = spec.labels ? spec.labels[k] : fmtPlain(v, spec.dec);
       var chip = '<span class="ns-chip">' + text + '</span>';
       if (k === 0) return chip;
-      var sign = spec.signs && spec.signs[k - 1] === 'eq' ? SIGN_HTML.eq : SIGN_HTML.less;
+      var sign = spec.signs && spec.signs[k - 1] === 'eq' ? SIGN_HTML.eq : (spec.greater ? SIGN_HTML.greater : SIGN_HTML.less);
       return '<span class="ns-sep" aria-hidden="true">' + sign + '</span>' + chip;
     }).join('') + '</div>';
   }
@@ -395,7 +436,7 @@
       var cell = '<span class="ns-pie-cell">' + pieSvg(f[0], f[1]) +
         '<span class="ns-chip">' + spec.labels[k] + '</span></span>';
       if (k === 0) return cell;
-      var sign = spec.signs && spec.signs[k - 1] === 'eq' ? SIGN_HTML.eq : SIGN_HTML.less;
+      var sign = spec.signs && spec.signs[k - 1] === 'eq' ? SIGN_HTML.eq : (spec.greater ? SIGN_HTML.greater : SIGN_HTML.less);
       return '<span class="ns-sep" aria-hidden="true">' + sign + '</span>' + cell;
     }).join('') + '</div>';
   }
@@ -485,6 +526,7 @@
     makeRound: makeRound,
     drawDistinct: drawDistinct,
     show: show,
+    methodOf: methodOf,
     visualHtml: visualHtml,
     columnHtml: columnHtml,
     setup: setup

@@ -39,7 +39,13 @@
       explainLargest: '{v} is the largest.',
       explainOrder: 'From smallest to largest: {list}.',
       explainBetween: '{v} is between {a} and {b}.',
-      explainMissing: 'It goes {v}. The row, from smallest to largest: {list}.'
+      explainMissing: 'It goes {v}. The row, from smallest to largest: {list}.',
+      /* The Socratic hint of the practice: one per way of telling two numbers apart (number-sort.js, methodOf). */
+      socratic: {
+        digits: 'Look at how many digits each number has. Which one has more digits? For example, 9 has one digit and 10 has two, so 10 is bigger.',
+        first: 'Both have the same number of digits. Look at the first digit. Which one has the smaller first digit? For example, in 213 and 301, 2 is smaller than 3.',
+        next: 'Both start the same. Look at the next digit, from left to right, where they first differ. Which one has the smaller digit there? For example, in 245 and 263, 4 is smaller than 6.'
+      }
     },
 
     level: {
@@ -50,17 +56,18 @@
     },
 
     concept: {
-      1: { title: 'More digits, bigger', text: 'A number with more digits is bigger. 9 is less than 10, and 10 is less than 100.' },
-      2: { title: 'Look at the first digit', text: 'If they have the same number of digits, look at the first one. 213 is less than 301, because 2 is less than 3.' },
-      3: { title: 'If they tie, go on', text: '245 and 263 start the same: 2. Look at the second digit: 4 is less than 6. So 245 is less than 263.' },
-      4: { title: 'The < sign', text: 'The < sign is like a beak that always points to the smaller number. In 2 < 5, the beak points to 2.' },
-      5: { title: 'From smallest to largest', text: 'To order is to put the smallest first and the largest last. On a line, the one on the left is smaller.' }
+      1: { title: 'More digits, bigger', text: 'A number with more digits is bigger.\n9 is less than 10.\n10 is less than 100.' },
+      2: { title: 'Look at the first digit', text: 'If they have the same number of digits, look at the first one.\n213 is less than 301.\nBecause 2 is less than 3.' },
+      3: { title: 'If they tie, go on', text: '245 and 263 start the same, with 2.\nLook at the second digit: 4 is less than 6.\nSo 245 is less than 263.' },
+      4: { title: 'The < sign', text: 'The < sign is like a beak.\nThe beak always points to the smaller number.\nIn 2 < 5, the beak points to 2.' },
+      5: { title: 'From smallest to largest', text: 'To order is to put the smallest first.\nThe largest goes last.\nOn a line, the one on the left is smaller.' },
+      6: { title: 'From largest to smallest', text: 'From largest to smallest is to put the largest first.\nThe smallest goes last.\nOn a line, the one on the right is bigger.' }
     },
 
     real: {
       price: 'Prices: the cheapest one is the smallest number.',
       score: 'Championship: the one with more points is higher up.',
-      pages: 'Book pages: page 150 comes after page 99.'
+      pages: 'Book pages: page 99 comes first, then page 150.'
     }
   }, 'en');
 })();

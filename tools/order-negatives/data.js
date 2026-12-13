@@ -30,20 +30,25 @@ var DATA = {
   ],
 
   concepts: [
+    { title: 'concept.6.title', text: 'concept.6.text',
+      visual: { kind: 'chips', dec: 0, values: [-9, -5, -2] } },
+    { title: 'concept.7.title', text: 'concept.7.text',
+      visual: { kind: 'chips', dec: 0, values: [-2, -5, -9], greater: true } },
+    { title: 'concept.4.title', text: 'concept.4.text',
+      visual: { kind: 'chips', dec: 0, values: [-30, -5] } },
     { title: 'concept.1.title', text: 'concept.1.text',
       visual: { kind: 'line', from: -5, to: 5, step: 1, dec: 0, marks: [-3], signed: true } },
     { title: 'concept.2.title', text: 'concept.2.text',
       visual: { kind: 'line', from: -10, to: 0, step: 1, dec: 0, marks: [-9, -2], signed: true } },
     { title: 'concept.3.title', text: 'concept.3.text',
       visual: { kind: 'line', from: -100, to: 0, step: 10, dec: 0, marks: [-100, -20], signed: true } },
-    { title: 'concept.4.title', text: 'concept.4.text',
-      visual: { kind: 'chips', dec: 0, values: [-30, -5] } },
     { title: 'concept.5.title', text: 'concept.5.text',
       visual: { kind: 'line', from: -3, to: 3, step: 1, dec: 0, marks: [-2, 2] } }
   ],
 
   examples: [
-    { emoji: '🌡️', caption: 'real.thermometer' },
+    { emoji: '🌡️', caption: 'real.thermometer',
+      visual: { kind: 'chips', dec: 0, values: [-10, -2], labels: ['−10 °C', '−2 °C'] } },
     { emoji: '🏢', caption: 'real.parking', column: { values: [2, 1, 0, -1, -2, -3], mark: -3, ground: 0 } }
   ]
 };

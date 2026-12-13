@@ -44,7 +44,13 @@
       explainLargestNeg: '{v} es el más grande: está más cerca del cero.',
       explainOrder: 'De menor a mayor: {list}.',
       explainBetween: '{v} está entre {a} y {b}.',
-      explainMissing: 'Va {v}. La fila, de menor a mayor: {list}.'
+      explainMissing: 'Va {v}. La fila, de menor a mayor: {list}.',
+      /* The Socratic hint of the practice: one per way of telling two numbers apart (number-sort.js, methodOf). Here "far from zero" is the rule. */
+      socratic: {
+        digits: 'Mira cuántas cifras tiene cada número. ¿Cuál está más lejos del cero? Por ejemplo, −100 tiene más cifras que −20, y está más lejos del cero, así que es más pequeño.',
+        first: 'Los dos tienen las mismas cifras. Mira la primera. ¿Cuál está más lejos del cero? Por ejemplo, en −30 y −20, el 3 es más grande que el 2, así que −30 es más pequeño.',
+        next: 'Los dos empiezan igual. Mira la siguiente cifra, de izquierda a derecha, la primera en la que cambian. ¿Cuál está más lejos del cero? Por ejemplo, en −25 y −21, el 5 es más grande que el 1, así que −25 es más pequeño.'
+      }
     },
 
     level: {
@@ -55,11 +61,13 @@
     },
 
     concept: {
-      1: { title: 'Bajo cero', text: 'Los números negativos están a la izquierda del cero. Son más pequeños que cero.' },
-      2: { title: 'Más lejos, más pequeño', text: 'Entre negativos, el que está más lejos del cero es el más pequeño. −9 es más pequeño que −2.' },
-      3: { title: 'Más cifras, más lejos', text: 'Si un negativo tiene más cifras, está más lejos del cero. Por eso −100 es más pequeño que −20.' },
-      4: { title: 'El signo <', text: 'El signo < es como un pico que siempre apunta al número más pequeño. En −30 < −5, el pico apunta al −30.' },
-      5: { title: 'El cero separa', text: 'Cualquier negativo es más pequeño que cero, y cero es más pequeño que cualquier número positivo.' }
+      1: { title: 'Bajo cero', text: 'Los números negativos están a la izquierda del cero.\nSon más pequeños que cero.' },
+      2: { title: 'Más lejos, más pequeño', text: 'Entre negativos, el que está más lejos del cero es el más pequeño.\n−9 es más pequeño que −2.' },
+      3: { title: 'Más cifras, más lejos', text: 'Si un negativo tiene más cifras, está más lejos del cero.\nPor eso −100 es más pequeño que −20.' },
+      4: { title: 'El signo <', text: 'El signo < es como un pico.\nEl pico siempre apunta al número más pequeño.\nEn −30 < −5, el pico apunta al −30.' },
+      5: { title: 'El cero separa', text: 'Cualquier negativo es más pequeño que cero.\nCero es más pequeño que cualquier número positivo.' },
+      6: { title: 'De menor a mayor', text: 'Ordenar es poner primero el más pequeño.\nEntre negativos, el más pequeño está más lejos del cero.\nAl final va el que está más cerca del cero.' },
+      7: { title: 'De mayor a menor', text: 'De mayor a menor es poner primero el más grande.\nEntre negativos, el más grande está más cerca del cero.\nAl final va el que está más lejos del cero.' }
     },
 
     real: {

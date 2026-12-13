@@ -30,6 +30,12 @@ var DATA = {
 
   /* The values are in 120ths of a whole: 1/2 is 60, 1/4 is 30, 1/8 is 15. */
   concepts: [
+    { title: 'concept.5.title', text: 'concept.5.text',
+      visual: { kind: 'pies', fractions: [[1, 4], [1, 2], [3, 4]], labels: ['1/4', '1/2', '3/4'] } },
+    { title: 'concept.6.title', text: 'concept.6.text',
+      visual: { kind: 'pies', fractions: [[3, 4], [1, 2], [1, 4]], labels: ['3/4', '1/2', '1/4'], greater: true } },
+    { title: 'concept.7.title', text: 'concept.7.text',
+      visual: { kind: 'pies', fractions: [[1, 4], [1, 2]], labels: ['1/4', '1/2'] } },
     { title: 'concept.1.title', text: 'concept.1.text',
       visual: { kind: 'pies', fractions: [[1, 8], [1, 4], [1, 2]], labels: ['1/8', '1/4', '1/2'] } },
     { title: 'concept.2.title', text: 'concept.2.text',
