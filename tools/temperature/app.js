@@ -616,7 +616,7 @@
 
   paintStars();
   showMenu();
-  /* The title is the hub («Los números»); this activity's own name goes to the subtitle. */
-  if (App.suiteChrome) App.suiteChrome.setSubtitle(App.i18n.t('title'));
+  /* The title is the hub («Los números»); this activity's own name is the subtitle, written by
+     the h1 (data-hub-subtitle, assets/js/hub-subtitle.js) and kept by App.menuSubtitle. */
 
 })();

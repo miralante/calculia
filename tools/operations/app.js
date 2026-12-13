@@ -491,6 +491,7 @@
   App.backStep = function () {
     if (!screenTest.classList.contains('hidden') || !screenLearn.classList.contains('hidden')) {
       show(screenMenu);
+      App.menuSubtitle();
       return true;
     }
     return false;

@@ -7,6 +7,8 @@
 
   App.i18n.register({
     title: '🔢 Los números',
+    /* The subtitle on the menu: this page's card in the numbers hub. */
+    hubSubtitle: 'Contar números',
     instructionMenu: 'Elige cómo quieres contar',
 
     activity: {

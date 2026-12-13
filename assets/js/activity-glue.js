@@ -45,7 +45,16 @@
     var sections = [].slice.call(document.querySelectorAll('main section'));
     sections.forEach(function (s) { s.classList.toggle('hidden', s !== menu); });
     menu.classList.remove('hidden');
+    App.menuSubtitle();
     return true;
+  };
+
+  /* The header's subtitle on a menu screen: the page's own name when its h1 names one (its hub card,
+     assets/js/hub-subtitle.js), otherwise none. Every time the menu is shown again, so the name of
+     the sub-activity played last does not stay in the header. */
+  App.menuSubtitle = function () {
+    if (!App.suiteChrome) return;
+    if (!(App.hubSubtitle && App.hubSubtitle.apply())) App.suiteChrome.setSubtitle('');
   };
 
   /* The default step of every activity with a menu screen (#screenMenu). An activity that

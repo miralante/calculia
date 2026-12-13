@@ -306,6 +306,10 @@
     max-width: none;
     margin: 0;
   }
+  /* The achievement screen takes the place of the play screen: suite-base.css hides the screens
+     of <main> with `main.is-celebrating > :not(.celebration)`, which the #screenPlay rule above
+     (an id selector, more specific) would undo on wide screens. This one is more specific still. */
+  main.is-celebrating > #screenPlay { display: none; }
   .act-card--order,
   .play-result { max-width: none; margin: 0; }
   .play-stage { text-align: left; }
