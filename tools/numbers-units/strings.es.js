@@ -54,6 +54,26 @@
       unidades: {
         slides: [
           {
+            /* La primera diapositiva presenta las posiciones sobre un número
+               (el dibujo lo pone places.js) y la segunda es el juego de
+               colocar las etiquetas. */
+            kind: 'placesLesson',
+            title: 'Un número y sus posiciones',
+            intro: 'Mira el 345: cada cifra ocupa un lugar, y cada lugar tiene su nombre.',
+            bullets: [
+              'El 3 está en las centenas.',
+              'El 4 está en las decenas.',
+              'El 5 está en las unidades.'
+            ],
+            note: 'El color de cada cifra dice en qué posición está.'
+          },
+          {
+            kind: 'placesGame',
+            title: 'Ahora tú: coloca las etiquetas',
+            intro: 'Toca una etiqueta y después el sitio donde va. También puedes arrastrarla con el dedo.',
+            note: 'Cuenta desde la derecha: unidades, decenas y centenas.'
+          },
+          {
             title: 'Las unidades',
             intro: 'Las unidades son la cifra de más a la derecha. Cuentan cosas sueltas.',
             bullets: [
@@ -151,6 +171,16 @@
     expoProgress: '{n} / {total}',
     realBack: '← Volver a la explicación',
     realNext: 'Empezar a practicar →',
+    /* El juego de las posiciones (places.js): los textos de la pantalla y
+       los de las etiquetas. */
+    places: {
+      pick: 'Toca una etiqueta.',
+      place: 'Ahora toca el sitio donde va.',
+      hint: 'Cuenta desde la derecha: unidades, decenas y centenas.',
+      done: 'Las tres etiquetas están en su sitio.',
+      again: '🎲 Otro número',
+      slotAria: 'Sitio de las {label}'
+    },
     level: {          
       n1: 'Hasta 10',
       n2: 'Hasta 20',

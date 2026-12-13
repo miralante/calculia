@@ -361,13 +361,18 @@
     else startRound(levelFromProgress());
   });
 
-  /* The exposition and the real-life screens are shared (assets/js/expo-screens.js). */
+  /* The exposition and the real-life screens are shared (assets/js/expo-screens.js).
+     A slide may carry a drawing and a game: the page that has them (the units
+     page, with App.numbersPlaces) says which one it wants in the slide's `kind`. */
   var expositions = App.expoScreens({
     show: show,
     showStage: showStage,
     current: function () { return activity; },
     startCurrentRound: function () { startRound(levelFromProgress()); },
-    screens: { menu: null, expo: screenExpo, real: screenReal }
+    screens: { menu: null, expo: screenExpo, real: screenReal },
+    slideExtra: function (id, block) {
+      return (App.numbersPlaces && App.numbersPlaces.slideExtra(id, block)) || null;
+    }
   });
   var startExpoScreen = expositions.startExpoScreen, startRealScreen = expositions.startRealScreen;
 

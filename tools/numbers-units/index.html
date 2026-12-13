@@ -45,6 +45,9 @@
           <p id="expoIntroEl"></p>
           <ul id="expoBulletsEl"></ul>
         </div>
+        <!-- The drawing of the slide (the number with the name of every place
+             under its digit). Painted by places.js through the engine. -->
+        <div id="expoVisualEl" class="expo-visual hidden"></div>
         <p class="expo-note" id="expoNoteEl"></p>
         <p class="carousel-caption" id="expoProgressEl" aria-live="polite"></p>
         <div class="carousel-controls">
@@ -52,6 +55,9 @@
           <button type="button" class="btn btn-secondary" id="expoNext">→</button>
         </div>
       </div>
+      <!-- The game of the slide (put the labels in their place). It goes
+           below the card, full width, as in the powers of the operations. -->
+      <div id="expoGameEl" class="expo-game hidden stack"></div>
       <div class="row intro-buttons">
         <button type="button" class="btn btn-secondary hidden" id="expoReal"></button>
       </div>
@@ -222,6 +228,7 @@
   <script src="../../assets/js/learn-stages.js"></script>
   <script src="../../assets/js/classic-quiz.js"></script>
   <script src="../../assets/js/numbers-activity.js"></script>
+  <script src="places.js"></script>
   <script src="app.js"></script>
   <script src="../../assets/js/sw-register.js"></script>
   <script src="../../assets/js/locale-picker-config.js"></script>

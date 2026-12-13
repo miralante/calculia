@@ -55,6 +55,26 @@
       unidades: {
         slides: [
           {
+            /* The first slide presents the places on a number (places.js
+               draws it) and the second one is the game of putting the labels
+               in their place. */
+            kind: 'placesLesson',
+            title: 'A number and its places',
+            intro: 'Look at 345: every digit has its place, and every place has its name.',
+            bullets: [
+              'The 3 is in the hundreds.',
+              'The 4 is in the tens.',
+              'The 5 is in the ones.'
+            ],
+            note: 'The colour of each digit says which place it is in.'
+          },
+          {
+            kind: 'placesGame',
+            title: 'Your turn: put the labels in their place',
+            intro: 'Tap a label and then the place where it goes. You can also drag it with your finger.',
+            note: 'Count from the right: ones, tens and hundreds.'
+          },
+          {
             title: 'Ones',
             intro: 'Ones are the digit furthest to the right. They count single things.',
             bullets: [
@@ -152,6 +172,16 @@
     expoProgress: '{n} / {total}',
     realBack: '← Back to the explanation',
     realNext: 'Start practising →',
+    /* The places game (places.js): the texts of the screen and of the
+       labels. */
+    places: {
+      pick: 'Tap a label.',
+      place: 'Now tap the place where it goes.',
+      hint: 'Count from the right: ones, tens and hundreds.',
+      done: 'All three labels are in their place.',
+      again: '🎲 Another number',
+      slotAria: 'Place for the {label}'
+    },
     level: {          
       n1: 'Up to 10',
       n2: 'Up to 20',

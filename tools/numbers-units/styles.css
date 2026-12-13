@@ -1,1 +1,149 @@
-/* This page has no styles of its own: the shared sheet is assets/css/numbers.css. */
+/* ============================================================
+   Calculia — Unidades, decenas, centenas: el dibujo de las posiciones
+   y el juego de colocar las etiquetas.
+
+   The page's own styles. The shared sheets (assets/css/place-value.css and
+   assets/css/expo-screens.css) paint the rest of the exposition.
+   ============================================================ */
+
+/* ---- El dibujo: el número con el nombre de cada posición debajo ---- */
+/* A grid, not a row of boxes: the three places of the number always fit in
+   one line, even on the narrowest phone. */
+.places-drawing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin: var(--espacio) 0;
+}
+.places-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.places-digit {
+  font-size: clamp(2.6rem, 12vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.places-label {
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--color-text-soft);
+  text-align: center;
+}
+/* The colours of the legend of the activity: blue ones, green tens,
+   purple hundreds. */
+.places-cell--u .places-digit { color: var(--mod-coordinacion); }
+.places-cell--d .places-digit { color: var(--mod-secuencia); }
+.places-cell--c .places-digit { color: var(--mod-emocional); }
+
+/* ---- El juego: las etiquetas y los sitios donde van ---- */
+.expo-visual { width: 100%; }
+.expo-game { width: 100%; }
+
+.places-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio);
+  width: 100%;
+}
+/* The message of the game uses the suite's feedback (the same phrase and the
+   same praise as every other activity), but it is a line of the game, not the
+   response zone of a question. */
+.places-msg.feedback {
+  display: block;
+  min-height: 0;
+  font-size: var(--texto-base);
+  font-weight: 700;
+  text-align: center;
+}
+.places-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+/* The empty place where a label goes. */
+.places-slot {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--button-min);
+  padding: 4px 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px dashed var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: break-word;
+  cursor: pointer;
+}
+.places-slot.is-ok {
+  border-style: solid;
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+}
+/* A wrong place shakes: the label stays free and nothing is punished. */
+.places-slot.is-wrong {
+  animation: places-shake 0.35s;
+  border-color: var(--color-animo);
+}
+@keyframes places-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* The button that offers another number, under the labels. */
+.places-again { align-self: center; }
+
+/* The labels to pick. */
+.places-chips {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.places-chip {
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.places-chip.is-selected {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.places-chip.is-placed { visibility: hidden; }
+.places-chip.is-dragging { opacity: 0.4; }
+/* The place a dragged label would go into. */
+.places-slot.is-target {
+  border-style: solid;
+  border-color: var(--color-focus);
+  background: var(--mod-razonamiento-suave);
+}
+/* The label that follows the pointer while it is dragged. */
+.places-ghost {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  border: 2px solid var(--color-focus);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}

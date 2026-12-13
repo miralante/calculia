@@ -4,20 +4,30 @@
    This file owns them and their buttons. The page gives it what it needs in the host object: the
    screens, show(), showStage(stage) ('explain' or 'real', the stages of screenLearn),
    the current activity, and the start of the round of this activity.
+   A slide may also carry a drawing and a game (see the optional slideExtra of the host):
+   the drawing goes inside the card and the game below it.
    ============================================================ */
 (function () {
   'use strict';
 
   var $ = App.utils.$;
 
-  /* host: { show(screen), showStage(stage), current(), startCurrentRound(), screens: { menu, expo, real } }
-     expo and real are the stage blocks (learnExplain, learnReal), used for their labels. */
+  /* host: { show(screen), showStage(stage), current(), startCurrentRound(), screens: { menu, expo, real },
+             slideExtra(id, block) }
+     expo and real are the stage blocks (learnExplain, learnReal), used for their labels.
+     slideExtra is optional: a page whose slides carry a drawing or a game returns
+     { visual, game } with the html of each; the rest return nothing. */
   App.expoScreens = function (host) {
     var show = host.show;
     var showStage = host.showStage;
     var screenMenu = host.screens.menu;
     var screenExpo = host.screens.expo;
     var screenReal = host.screens.real;
+    /* Where the extra content of a slide goes: the drawing inside the card and
+       the game below it. A page that has no extra content simply does not have
+       these containers. */
+    var visualEl = $('#expoVisualEl');
+    var gameEl = $('#expoGameEl');
 
     /* Slide the exposition is on. A block is one slide, or has a `slides`
        array of blocks with the same shape (one idea per slide). */
@@ -36,6 +46,23 @@
       var block = blockOf('expo', id);
       if (!block) return null;
       return block.slides || [block];
+    }
+
+    /* The extra content of a slide: a drawing inside the card and a game
+       below it. Both are optional, and a slide that has neither leaves the
+       containers empty. */
+    function paintExtra(id, block) {
+      var extra = host.slideExtra ? host.slideExtra(id, block, expoIndex) : null;
+      var visual = extra && extra.visual ? extra.visual : '';
+      var game = extra && extra.game ? extra.game : '';
+      if (visualEl) {
+        visualEl.innerHTML = visual;
+        visualEl.classList.toggle('hidden', !visual);
+      }
+      if (gameEl) {
+        gameEl.innerHTML = game;
+        gameEl.classList.toggle('hidden', !game);
+      }
     }
 
     function paintExpo(id, index) {
@@ -80,6 +107,7 @@
       }
       screenExpo.setAttribute('aria-label',
         (block.title || '') + ' — ' + (App.i18n.t('activity.' + id + '.name') || ''));
+      paintExtra(id, block);
     }
 
     function paintReal(id) {
