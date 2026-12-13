@@ -1860,10 +1860,11 @@ async function exerciseNumbers(page, baseUrl) {
   await catalogCard.click();
   await page.waitForURL('**/tools/numbers-group/', { timeout: NAV_TIMEOUT });
 
-  /* The group no longer offers Positivos y negativos or Cuentas rápidas (now inside Cuentas rápidas): four activities remain. */
+  /* The group no longer offers Positivos y negativos: five activities remain
+     (Los números, Contar números, Temperatura, Números y unidades, Ordinales). */
   await page.waitForSelector('#screenMenu a.btn-activity', { timeout: NAV_TIMEOUT });
-  assert.equal(await page.locator('#screenMenu a.btn-activity').count(), 4,
-    'The Números group does not show the four expected activities');
+  assert.equal(await page.locator('#screenMenu a.btn-activity').count(), 5,
+    'The Números group does not show the five expected activities');
   assert.equal(await page.locator('#screenMenu a.btn-activity[href*="positivos"]').count(), 0,
     'The Números group still links Positivos y negativos');
   actions += 1;
@@ -1892,8 +1893,8 @@ async function exerciseNumbers(page, baseUrl) {
   await page.evaluate(() => localStorage.setItem('calculia:locale', 'en'));
   await page.goto(baseUrl + '/tools/numbers-group/');
   await page.waitForSelector('#screenMenu a.btn-activity', { timeout: NAV_TIMEOUT });
-  assert.equal(await page.locator('#screenMenu a.btn-activity').count(), 4,
-    'The numbers group does not show the four expected activities');
+  assert.equal(await page.locator('#screenMenu a.btn-activity').count(), 5,
+    'The numbers group does not show the five expected activities');
   actions += 1;
 
   return actions ? 1 : 0;
