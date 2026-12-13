@@ -20,10 +20,4 @@
     grid.appendChild(link);
   });
   menu.appendChild(grid);
-
-  var note = document.createElement('p');
-  note.className = 'extra-note';
-  note.innerHTML = App.i18n.t('notaTablas')
-    .replace('{link}', '<a href="../math-tables/">' + App.i18n.t('notaTablasLink') + '</a>');
-  menu.appendChild(note);
 })();
