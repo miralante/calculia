@@ -1,5 +1,6 @@
 {
   "name": "Calculia",
+  "shape": "multi-activity",
   "domain": "calculia.apptonomia.uk",
   "title": "Calculia — Cálculo y razonamiento lógico a tu ritmo",
   "description": "Calculia es una aplicación web gratuita y sin registro con actividades cortas y visuales de cálculo y razonamiento lógico: números, formas, fracciones, medidas, suma y resta, dinero, tablas, cantidades, números romanos, acertijos, patrones, el calendario y puzzles. Parte de la suite Apptonomia.",
