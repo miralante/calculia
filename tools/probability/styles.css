@@ -176,6 +176,9 @@
 /* ---- The line from 0 to 1 ---- */
 /* The line has room at both ends, so the marks 0/10 and 10/10 are not cut.
    Each mark sits under its tick, at the same % of the line. */
+/* The drawing box (.ops-visual) centres its children, so it shrinks to fit them. The marks are
+   absolutely placed and add no width, so the box is widened here or the line collapses to the padding. */
+.ops-visual:has(.pr-scale), .pr-figure:has(.pr-scale) { width: 100%; }
 .pr-scale { box-sizing: border-box; width: 100%; max-width: 600px; margin: 0 auto; padding: 0 52px; display: flex; flex-direction: column; gap: 10px; }
 .pr-scale-line { position: relative; height: 14px; }
 .pr-scale-bar {
@@ -196,7 +199,7 @@
 .pr-scale-mark {
   position: absolute;
   top: 0;
-  width: 6.5rem;
+  width: 5.5rem;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
