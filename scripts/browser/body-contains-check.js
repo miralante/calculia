@@ -214,11 +214,17 @@ async function walkPage(browser, base, route) {
       await page.goto(base + route, { waitUntil: 'domcontentloaded' });
       await page.waitForLoadState('load').catch(() => null);
       landed = new URL(page.url()).pathname;
-      for (const index of trail) {
-        await page.evaluate(candidates, skipSource);
-        await pressCandidate(page, index);
+      try {
+        for (const index of trail) {
+          await page.evaluate(candidates, skipSource);
+          await pressCandidate(page, index);
+        }
+        return await page.evaluate(candidates, skipSource);
+      } catch (error) {
+        /* A press that navigates away (a link, a redirect) leaves no screen of this page to measure. */
+        if (/Execution context was destroyed|navigation/i.test(error.message)) return [];
+        throw error;
       }
-      return page.evaluate(candidates, skipSource);
     }
 
     /* Measures a state once: the same screen and buttons are not measured twice. */
