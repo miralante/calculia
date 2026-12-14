@@ -33,8 +33,8 @@
 
     /* Ejemplos de la vida real: una situación por pantalla. */
     real: {
-      1: 'Un autobús pasa cada 4 minutos y otro cada 6. Los dos pasan a la vez a los 12 minutos. Después vuelven a coincidir cada 12 minutos.',
-      2: 'Tienes cajas de 6 huevos y cajas de 8. Quieres un número de huevos que llene los dos tipos de caja. Son 24: 4 cajas de 6 o 3 cajas de 8.',
+      1: 'Un autobús pasa cada 4 minutos y otro cada 6. Los dos coinciden a los 12 minutos.',
+      2: 'Tienes cajas de 6 huevos y de 8. El número que llena las dos es 24: 4 cajas de 6 o 3 de 8.',
       3: 'Una luz roja se enciende cada 6 segundos. Una azul, cada 9. Las dos se encienden a la vez a los 18 segundos.'
     },
 
@@ -46,7 +46,7 @@
         explain: '{m} es el primero que coincide. Sale al contar de {a} en {a} y de {b} en {b}.'
       },
       story: {
-        prompt: 'Tienes paquetes de {a} caramelos y paquetes de {b} caramelos. ¿Cuál es el menor número de caramelos que llena los dos tipos?',
+        prompt: 'Tienes paquetes de {a} y de {b} caramelos. ¿Cuál es el menor número de caramelos que llena los dos?',
         hint: '🤔 Cuenta de {a} en {a} y de {b} en {b}. ¿Cuál es el primero que coincide?'
       },
       common: {

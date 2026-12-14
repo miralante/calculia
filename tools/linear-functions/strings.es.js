@@ -26,7 +26,7 @@
       },
       pendiente: {
         title: 'Cuánto sube',
-        text: 'Une los puntos y salen en línea recta. Cada vez que avanzas una casilla, la recta sube lo mismo. Ese cuánto es la m.'
+        text: 'Une los puntos: salen en línea recta. Lo que sube por cada casilla es la m.'
       },
       origen: {
         title: 'Dónde empieza',

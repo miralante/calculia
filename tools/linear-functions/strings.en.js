@@ -21,15 +21,15 @@
       },
       regla: {
         title: 'The rule is a machine',
-        text: 'A number goes in. The rule changes it and another number comes out. A table is made with every number that goes in.'
+        text: 'A number goes in, the rule changes it and another comes out.'
       },
       pendiente: {
         title: 'How much it goes up',
-        text: 'Join the points and they make a straight line. Each time you move one square to the right, the line goes up the same. That amount is the m.'
+        text: 'Join the points: they make a straight line. The rise for each square is the m.'
       },
       origen: {
         title: 'Where it starts',
-        text: 'If the line goes through zero, it is linear. If it starts at another number, it is affine. The n is that starting number.'
+        text: 'If the line goes through zero, it is linear. If not, it is affine. The n is where it starts.'
       }
     },
 

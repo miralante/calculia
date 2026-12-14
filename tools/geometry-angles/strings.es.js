@@ -29,8 +29,8 @@
       obtuse: { name: 'obtuso', gloss: 'más abierto' }
     },
     activity: {
-      clasificar: { name: 'Lados iguales', detail: 'Contar y dar nombre.', instruction: 'Los lados iguales llevan la misma marca. Cuenta las marcas iguales y sabrás cuántos lados miden lo mismo. Después le pondrás nombre a la figura.' },
-      angulos: { name: 'Los ángulos', detail: 'Recto, agudo u obtuso.', instruction: 'Un ángulo es lo abierta que está una esquina. El recto es como la esquina de una hoja. Si se queda antes es agudo; si se pasa, obtuso.' },
+      clasificar: { name: 'Lados iguales', detail: 'Contar y dar nombre.', instruction: 'Los lados iguales llevan la misma marca. Cuenta las marcas iguales.' },
+      angulos: { name: 'Los ángulos', detail: 'Recto, agudo u obtuso.', instruction: 'Un ángulo mide lo abierta que está una esquina. El recto es como la esquina de una hoja. Menos es agudo; más, obtuso.' },
     },
     level: {
     },

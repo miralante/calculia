@@ -50,11 +50,11 @@
       fold: 'folding the clothes'
     },
     activity: {
-      porcentaje: { name: 'What percentage is it?', detail: 'Out of a hundred.', instruction: 'A percentage says how many out of every hundred. The grid has 100 small squares. If 30 are coloured, that is 30 per cent.' },
+      porcentaje: { name: 'What percentage is it?', detail: 'Out of a hundred.', instruction: 'A percentage says how many out of every hundred. If you count 30 of 100 squares, that is 30 per cent.' },
       dinero: { name: 'Sales', detail: 'How much it is and what is left.', instruction: '50 per cent is half. 10 per cent is one coin out of ten. Count the coins in front of you.' },
-      proporcion: { name: 'For every so much', detail: 'Recipes that grow.', instruction: 'In a recipe, if you double one thing, double everything. Some things work the other way round. If more people share the same job, it takes less time.' },
-      limite: { name: 'What my money reaches', detail: 'How many I can buy.', instruction: 'You have some money, and each thing has a price. Take away one price at a time. Count how many things you can buy before you run out of money.' },
-      escala: { name: 'Plans', detail: 'One square is worth metres.', instruction: 'On a map everything is smaller. Each square stands for real metres. If each square is 2 metres, 3 squares make 6 metres.' }
+      proporcion: { name: 'For every so much', detail: 'Recipes that grow.', instruction: 'In a recipe, if you double one thing, double everything. If more people share the same job, it takes less time.' },
+      limite: { name: 'What my money reaches', detail: 'How many I can buy.', instruction: 'With some money and prices, buy until you run out. Count how many things you buy.' },
+      escala: { name: 'Plans', detail: 'One square is worth metres.', instruction: 'On a map everything is smaller. If each square is 2 metres, 3 squares make 6 metres.' }
     },
     level: {
     },
@@ -69,7 +69,7 @@
       moneyHint: 'The marked coins are the part the percentage takes.',
       coinsAria: '{total} coins, {part} of them marked.',
       euro: ' €',
-      ratioPrompt: 'For every {a} of {first} you put in {b} of {second}. If you put in {many} of {first}, how much {second} do you need?',
+      ratioPrompt: 'For every {a} of {first} you put in {b} of {second}. You put in {many} of {first}. How much {second}?',
       ratioHint: 'Count the second thing across all the servings drawn.',
       servingsAria: '{times} servings of {a} and {b}.',
       inversePrompt: '{from} people take {hours} hours {job}. How many hours will {to} people take?',
@@ -77,7 +77,7 @@
       workAria: '{people} rows, one per person, of {hours} hours each.',
       howManyFit: 'You have {budget} euros. Each of those {thing} costs {price} euros. How many can you buy?',
       fitHint: 'Take away one price at a time, until you cannot afford another.',
-      whatIsLeft: 'You have {budget} euros, and each {thing} costs {price} euros. You buy as many as you can. How much money have you got left?',
+      whatIsLeft: 'You have {budget} euros. Each {thing} costs {price} euros. Buy as many as you can. How much is left?',
       leftHint: 'What is left is never enough for one more.',
       budgetAria: '{budget} euro coins, and below them the price of one: {price} coins.',
       scalePrompt: 'On the plan it takes up {n} squares. How long is it really?',

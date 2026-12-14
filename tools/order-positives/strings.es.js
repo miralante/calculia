@@ -30,8 +30,8 @@
       explainCompare: '{a} es {rel} {b}.',
       hintCompare: '🤔 Mira cuál está más a la derecha en la recta. Con negativos, el más cerca del cero es el mayor.',
       rowAria: 'Fila de números: {row}. Falta el número del hueco.',
-      hintSmallest: 'Mira cuántas cifras tiene cada número. El que tiene menos cifras suele ser el más pequeño. Si empatan, compara la siguiente cifra.',
-      hintLargest: 'Mira cuántas cifras tiene cada número. El que tiene más cifras suele ser el más grande. Si empatan, compara la siguiente cifra.',
+      hintSmallest: 'Mira cuántas cifras tiene cada número. El que tiene menos suele ser el más pequeño.',
+      hintLargest: 'Mira cuántas cifras tiene cada número. El que tiene más suele ser el más grande.',
       hintOrder: 'Busca primero el número más pequeño de la lista. ¿Qué fila lo pone al principio?',
       hintBetween: 'Busca un número más grande que {a} y más pequeño que {b}.',
       hintMissing: 'Mira el número de la izquierda y el de la derecha. ¿Cuál cabe entre los dos?',
@@ -44,7 +44,7 @@
       socratic: {
         digits: 'Mira cuántas cifras tiene cada número. ¿Cuál tiene más cifras? Por ejemplo: 9 es más pequeño que 10.',
         first: 'Los dos tienen las mismas cifras. Mira la primera: ¿cuál es más pequeña? Por ejemplo: 213 es más pequeño que 301.',
-        next: 'Los dos empiezan igual. Mira la primera cifra que cambia: ¿cuál es más pequeña? Por ejemplo: 245 es más pequeño que 263.'
+        next: 'Los dos empiezan igual. Mira la cifra que cambia: ¿cuál es más pequeña? Por ejemplo: 245 es más pequeño que 263.'
       }
     },
 
@@ -56,12 +56,12 @@
     },
 
     concept: {
-      1: { title: 'Más cifras, más grande', text: 'Un número con más cifras es más grande.\n9 es más pequeño que 10.\n10 es más pequeño que 100.' },
-      2: { title: 'Mira la primera cifra', text: 'Si tienen las mismas cifras, mira la primera.\n213 es más pequeño que 301.\nPorque 2 es más pequeño que 3.' },
-      3: { title: 'Si empatan, sigue', text: '245 y 263 empiezan igual, con 2. Compara las cifras siguientes. El 4 es más pequeño que el 6: 245 es más pequeño que 263.' },
-      4: { title: 'El signo <', text: 'El signo < es como un pico.\nEl pico siempre apunta al número más pequeño.\nEn 2 < 5, el pico apunta al 2.' },
-      5: { title: 'De menor a mayor', text: 'Ordenar es poner primero el más pequeño.\nAl final va el más grande.\nEn la recta, lo que está a la izquierda es más pequeño.' },
-      6: { title: 'De mayor a menor', text: 'De mayor a menor es poner primero el más grande.\nAl final va el más pequeño.' }
+      1: { title: 'Más cifras, más grande', text: 'Un número con más cifras es más grande.' },
+      2: { title: 'Mira la primera cifra', text: 'Si tienen las mismas cifras, mira la primera.\n2 es más pequeño que 3.' },
+      3: { title: 'Si empatan, sigue', text: 'Si la primera cifra empata, mira la siguiente.\n4 es más pequeño que 6.' },
+      4: { title: 'El signo <', text: 'El pico de < siempre apunta al número más pequeño.' },
+      5: { title: 'De menor a mayor', text: 'Primero va el más pequeño. Al final, el más grande.\nEn la recta, lo de la izquierda es más pequeño.' },
+      6: { title: 'De mayor a menor', text: 'Primero va el más grande. Al final, el más pequeño.' }
     },
 
     real: {

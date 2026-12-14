@@ -71,7 +71,7 @@
     },
     activity: {
       medidas: { name: 'Medidas', detail: 'Metros, kilos y litros.', instruction: 'Piensa cuánto mide, cuánto pesa o cuánto cabe. Toca la respuesta.' },
-      escalera: { name: 'La escalera', detail: 'Cada escalón, por 10.', instruction: 'Las unidades forman una escalera. El escalón de arriba es el más grande. Cada escalón vale diez veces el de abajo.' }
+      escalera: { name: 'La escalera', detail: 'Cada escalón, por 10.', instruction: 'Las unidades forman una escalera. Cada escalón vale diez veces el de abajo.' }
     },
     level: {
       es3: 'Cambiar de unidad',

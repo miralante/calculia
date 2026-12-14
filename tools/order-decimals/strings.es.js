@@ -30,9 +30,9 @@
       explainCompare: '{a} es {rel} {b}.',
       hintCompare: '🤔 Mira cuál está más a la derecha en la recta. Con negativos, el más cerca del cero es el mayor.',
       rowAria: 'Fila de números: {row}. Falta el número del hueco.',
-      hintSmallest: 'Mira primero la parte entera, lo que va antes de la coma. Si es igual, compara las décimas, y después las centésimas.',
+      hintSmallest: 'Mira primero lo que va antes de la coma. Si es igual, compara las décimas.',
       hintSmallestNeg: 'Todos son negativos. El que está más lejos del cero es el más pequeño.',
-      hintLargest: 'Mira primero la parte entera, lo que va antes de la coma. El que tiene la parte entera mayor es el más grande. Si empatan, compara las décimas.',
+      hintLargest: 'Mira primero lo que va antes de la coma. El que tiene más unidades es el más grande.',
       hintLargestNeg: 'Todos son negativos. El que está más cerca del cero es el más grande.',
       hintOrder: 'Busca primero el número con la parte entera más pequeña. Si empatan, mira las décimas.',
       hintOrderNeg: 'Todos son negativos. El que está más lejos del cero va primero.',
@@ -47,9 +47,9 @@
       explainMissing: 'Va {v}. La fila, de menor a mayor: {list}.',
       /* The Socratic hint of the practice: one per way of telling two decimals apart (number-sort.js, methodOf). */
       socratic: {
-        whole: 'Mira primero la parte antes de la coma. ¿Cuál tiene la parte entera más pequeña? Por ejemplo: 2,9 es más pequeño que 3,1.',
-        tenths: 'Las dos tienen la misma parte entera. Mira la primera cifra decimal: ¿cuál tiene menos décimas? Por ejemplo: 3,4 es más pequeño que 3,7.',
-        hundredths: 'Las dos tienen las mismas décimas. Mira la segunda cifra decimal: ¿cuál es menor? Por ejemplo: 2,46 es más pequeño que 2,49.'
+        whole: 'Mira lo que va antes de la coma. ¿Cuál es más pequeño? Por ejemplo: 2,9 es más pequeño que 3,1.',
+        tenths: 'Las dos tienen la misma parte entera. Mira las décimas: ¿cuál tiene menos? Por ejemplo: 3,4 es más pequeño que 3,7.',
+        hundredths: 'Las dos tienen las mismas décimas. Mira las centésimas: ¿cuál es menor? Por ejemplo: 2,46 es más pequeño que 2,49.'
       }
     },
 
@@ -61,11 +61,11 @@
     },
 
     concept: {
-      6: { title: 'De menor a mayor', text: 'Ordenar es poner primero el más pequeño.\nAl final va el más grande.\nEn la fila, lo que está a la izquierda es más pequeño.' },
-      7: { title: 'De mayor a menor', text: 'De mayor a menor es poner primero el más grande.\nAl final va el más pequeño.\nEn la fila, lo que está a la derecha es más grande.' },
-      8: { title: 'El signo <', text: 'El signo < es como un pico.\nEl pico siempre apunta al número más pequeño.\nEn 2,5 < 3,2, el pico apunta al 2,5.' },
-      1: { title: 'La parte entera y la decimal', text: 'En 3,47, la parte entera es 3. La parte decimal, 47, son 4 décimas y 7 centésimas. Cada cifra decimal vale menos que la anterior.' },
-      2: { title: 'La coma separa', text: 'La coma separa la parte entera de la parte decimal.\n2,5 está en medio, entre el 2 y el 3.' },
+      6: { title: 'De menor a mayor', text: 'Primero va el más pequeño. Al final, el más grande.' },
+      7: { title: 'De mayor a menor', text: 'Primero va el más grande. Al final, el más pequeño.' },
+      8: { title: 'El signo <', text: 'El pico de < siempre apunta al número más pequeño.' },
+      1: { title: 'La parte entera y la decimal', text: 'En 3,47, la parte entera es 3. Los decimales, 47, son 4 décimas y 7 centésimas.' },
+      2: { title: 'La coma separa', text: 'La coma separa la parte entera de los decimales.\n2,5 está entre el 2 y el 3.' },
       3: { title: 'Primero la parte entera', text: 'Mira primero lo que hay antes de la coma.\n3,9 es más pequeño que 4,1, aunque tenga más décimas.' },
       4: { title: 'Si empatan, las décimas', text: 'Si la parte entera es igual, mira las décimas.\n3,4 es más pequeño que 3,7.' },
       5: { title: 'Si empatan, las centésimas', text: 'Si también empatan las décimas, mira las centésimas.\n2,46 es más pequeño que 2,49.' }

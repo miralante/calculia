@@ -66,8 +66,8 @@
       trigonometria: {
         name: 'Trigonometry',
         instruction: 'The ladder, wall and floor form a triangle. The ladder is the sloping side: the hypotenuse.',
-        lessonRule: 'The wall shows how high the ladder goes. The floor shows how far it reaches. Compare the two measures to see the slope.',
-        lessonRampRule: 'Look at how much each ramp climbs for every step it goes along. The one that climbs more for each step climbs faster.'
+        lessonRule: 'The wall shows how high the ladder goes. The floor, how far. Compare the two measures.',
+        lessonRampRule: 'Look at how much each ramp climbs for each step along. More climb means a steeper ramp.'
       }
     },
     level: {
@@ -85,9 +85,9 @@
       cornerB: 'at the bottom, in the floor corner',
       cornerC: 'at the top, in the wall corner',
       whichOpposite: 'Look at the angle in the corner {where}. Which side is across from that angle?',
-      whichAdjacent: 'Look at the angle in the corner {where}. The hypotenuse does not count, because it touches that angle too. Which of the other two sides touches it?',
+      whichAdjacent: 'Look at the corner {where}. The hypotenuse does not count, even though it touches it. Which other side touches it?',
       oppositeHint: 'The opposite side does not touch the marked angle.',
-      adjacentHint: 'Each straight side touches one corner. Look at which one touches the marked angle. The slanted one stays out of it.',
+      adjacentHint: 'Each straight side touches one corner. Which one touches the marked angle? The slanted one is left out.',
       reason: 'Rises {up} and goes {along}',
       countReason: 'Count how far the ramp rises and how far it goes.',
       reasonHint: 'Count the squares on the side that rises and the one that goes along.',

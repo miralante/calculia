@@ -54,7 +54,7 @@
     introCountRectangleTitle: 'Rectangle',
     introCountRectangleText: 'Count the small squares inside. See how many there are in each row.',
     introCountTriangleTitle: 'Triangle',
-    introCountTriangleText: 'The small squares cut by the diagonal are halves. Two halves make one whole. So the triangle covers half of the square.',
+    introCountTriangleText: 'The small squares cut by the diagonal are halves. Two halves make one whole.',
     introSolidTitle: 'Solid',
     introSolidText: 'It is not flat. You can hold it, like a ball.',
     /* Screen texts (shared by the flow engine, assets/js/activity-flow.js). */
@@ -259,7 +259,7 @@
       socraticNet: '🤔 Fold each piece in your head: what solid comes out when it closes up?',
       socraticSolid: '🤔 Look at the shape of the object. Not at its colour or its use.',
       socraticTriangleSides: '🤔 Look at the marks on the sides. Sides with the same mark are equal. A side with no mark is different.',
-      socraticTriangleAngles: '🤔 Look at the widest corner. If it is square, it is right-angled. If wider, it is obtuse; if all are narrow, acute.',
+      socraticTriangleAngles: '🤔 Look at the widest corner. Square: right-angled. Wider: obtuse. If all are narrow: acute.',
       socraticAreaCalc: '🤔 Multiply the two measures. If it is a triangle, divide the result by 2.',
       foldPrompt: 'If you fold along the line, do the two sides match?',
       foldPickPrompt: 'Which of the two matches when folded along the line?',

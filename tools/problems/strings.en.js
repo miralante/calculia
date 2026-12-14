@@ -28,7 +28,7 @@
     activity: {
       operacion: { name: 'What needs doing?', detail: 'Add or take away.', instruction: 'Read the problem and decide what to do. If things join, add. If they go or are taken away, subtract.' },
       dosPasos: { name: 'Two steps', detail: 'Two things happen in a row.', instruction: 'Two things happen here, one after another. Do it in parts: first the start. Do not forget the second step.' },
-      resultado: { name: 'How many?', detail: 'Solve the problem.', instruction: 'Read the problem and say how many there are. You have the picture in front of you: you can count. What is crossed out has already gone.' }
+      resultado: { name: 'How many?', detail: 'Solve the problem.', instruction: 'Read the problem and say how many are left. What is crossed out has already gone.' }
     },
     level: {
     },

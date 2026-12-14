@@ -27,16 +27,16 @@
     /* La explicación: una idea por diapositiva. El dibujo está en data.js. */
     intro: {
       1: { title: 'El máximo común divisor (MCD)', text: 'Tienes 12 manzanas y 18 naranjas. Puedes hacer 6 cestas iguales, sin que sobre nada. El MCD de 12 y 18 es 6.' },
-      2: { title: 'Números que caben exacto', text: 'El 12 cabe exacto en 1, 2, 3, 4, 6 y 12. El 18 cabe exacto en 1, 2, 3, 6, 9 y 18. Los que caben en los dos están marcados.' },
+      2: { title: 'Números que caben exacto', text: 'El 12 y el 18 se dividen exactos entre 1, 2, 3 y 6. Esos son sus divisores comunes.' },
       3: { title: 'Elige el mayor de los marcados', text: 'Los divisores comunes de 8 y 20 son 1, 2 y 4. El mayor es el 4. Por eso el MCD de 8 y 20 es 4.' },
       4: { title: 'Si uno cabe exacto en el otro, el MCD es el menor', text: 'El 4 cabe exacto en el 12. Por eso el MCD de 4 y 12 es 4.' }
     },
 
     /* Ejemplos de la vida real: una situación por pantalla. */
     real: {
-      1: 'Tienes 8 caramelos de fresa y 20 de limón. Haces 4 bolsas iguales, sin que sobre ninguno. Cada una tiene 2 de fresa y 5 de limón.',
-      2: 'Quieres cubrir un suelo de 12 × 18 cm con baldosas iguales. Cada baldosa mide 6 × 6 cm y no sobra ningún trozo.',
-      3: 'Tienes 12 libros y 18 cuadernos. Haces lotes iguales, sin que sobre nada. Salen 6 lotes: en cada uno hay 2 libros y 3 cuadernos.'
+      1: 'Tienes 8 caramelos de fresa y 20 de limón. Haces 4 bolsas iguales. Cada una tiene 2 de fresa y 5 de limón.',
+      2: 'Un suelo de 12 × 18 cm se cubre con baldosas de 6 × 6 cm. No sobra ningún trozo.',
+      3: 'Tienes 12 libros y 18 cuadernos. Haces 6 lotes iguales: 2 libros y 3 cuadernos en cada uno.'
     },
 
     /* La prueba: enunciado, pista (sin dar la respuesta) y explicación al acertar. */

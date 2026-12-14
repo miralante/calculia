@@ -50,10 +50,10 @@
       winter: 'invierno'
     },
     activity: {
-      unidades: { name: 'Cuánto dura', detail: 'Días, semanas, meses y años.', instruction: 'Una semana son 7 días. Un año son 12 meses y también 4 estaciones. Cuéntalos en la tira: no hay que aprendérselo de memoria.' },
-      semana: { name: 'Los días de la semana', detail: 'De lunes a domingo.', instruction: 'La semana tiene 7 días, en este orden: de lunes a domingo. Sábado y domingo son el fin de semana. Mira la tira de días: la respuesta está ahí.' },
-      meses: { name: 'Los meses del año', detail: 'De enero a diciembre.', instruction: 'El año tiene 12 meses, de enero a diciembre. Después de diciembre vuelve enero. Mira el cuadro de meses: la respuesta está ahí.' },
-      estaciones: { name: 'Las estaciones', detail: 'Primavera, verano, otoño e invierno.', instruction: 'El año tiene 4 estaciones. En invierno hace frío y en verano, calor. En primavera salen las flores y en otoño caen las hojas.' }
+      unidades: { name: 'Cuánto dura', detail: 'Días, semanas, meses y años.', instruction: 'Una semana son 7 días. Un año son 12 meses. Cuéntalos en la tira.' },
+      semana: { name: 'Los días de la semana', detail: 'De lunes a domingo.', instruction: 'La semana va de lunes a domingo. Sábado y domingo son el fin de semana.' },
+      meses: { name: 'Los meses del año', detail: 'De enero a diciembre.', instruction: 'El año tiene 12 meses, de enero a diciembre. Después de diciembre vuelve enero.' },
+      estaciones: { name: 'Las estaciones', detail: 'Primavera, verano, otoño e invierno.', instruction: 'El año tiene 4 estaciones: invierno, primavera, verano y otoño.' }
     },
     level: {
     },
@@ -107,6 +107,6 @@
       socraticLongerUnit: '🤔 «{elegida}» no es la medida correcta. Mira cuál cabe dentro de la otra.',
       socraticSeasonMonth: '🤔 «{elegida}» no cae en esa estación. Mira qué meses forman la estación del dibujo.'
     },
-    transfer: 'Te servirá para saber qué día es hoy. Puedes apuntar una cita en el calendario. También contar cuánto falta para algo que esperas.'
+    transfer: 'Sirve para saber qué día es hoy y cuánto falta para una cita.'
   }, 'es');
 })();

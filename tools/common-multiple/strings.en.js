@@ -32,8 +32,8 @@
 
     /* Real-life examples: one situation per screen. */
     real: {
-      1: 'A bus leaves every 4 minutes and another every 6. Both leave at the same time at 12 minutes. After that, they meet again every 12 minutes.',
-      2: 'You have boxes of 6 eggs and boxes of 8. You want a number of eggs that fills both kinds of box. It is 24: 4 boxes of 6 or 3 boxes of 8.',
+      1: 'A bus leaves every 4 minutes and another every 6. Both leave together at 12 minutes.',
+      2: 'You have boxes of 6 eggs and of 8. The number that fills both is 24: 4 boxes of 6 or 3 of 8.',
       3: 'A red light turns on every 6 seconds. A blue one, every 9. Both turn on together at 18 seconds.'
     },
 
@@ -45,7 +45,7 @@
         explain: '{m} is the first one to match. It comes up counting by {a}s and by {b}s.'
       },
       story: {
-        prompt: 'You have packs of {a} sweets and packs of {b} sweets. What is the smallest number of sweets that fills both packs?',
+        prompt: 'You have packs of {a} and of {b} sweets. What is the smallest number of sweets that fills both?',
         hint: '🤔 Count up by {a} and by {b}. Which is the first one that matches?'
       },
       common: {

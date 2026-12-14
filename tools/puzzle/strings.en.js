@@ -17,7 +17,7 @@
     hint: '«{elegida}» does not fit that gap. Compare the picture with the model and check its position.',
     endSummary: 'You completed {n} puzzles. You now have {stars} {starsWord}.',
     btnMenu: 'Back to start',
-    contexto: 'When you tidy a room or build furniture, you look at the whole picture. That way you decide where each thing goes.',
+    contexto: 'When you tidy a room, look at the whole picture first. That shows where each thing goes.',
     transfer: 'This helps you look at the whole picture when tidying or building.'
   }, 'en');
 })();

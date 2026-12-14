@@ -22,11 +22,11 @@
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     activity: {
-      consigno: { name: 'With a sign', detail: 'When negatives turn up.', instruction: 'With negative numbers you do not need to learn any rules. On the line, move right to add and left to take away. Where you land is the answer.' },
-      voltear: { name: 'Turn it round', detail: 'The order changes nothing.', instruction: 'In a multiplication the order does not change the total. 3 × 4 and 4 × 3 both make 12. If you know one, you know the other.' },
-      partir: { name: 'Cut the sum', detail: 'Two easy parts.', instruction: 'A hard multiplication is cut into two easy ones. 6 times 7 is 6 times 5 and 6 times 2. You do the two parts and put them together.' },
-      repartir: { name: 'Share out', detail: 'How many each, how many groups.', instruction: 'Dividing is said in two ways. One: share between several and see how many each one gets. The other: make groups of a size and see how many groups come out.' },
-      orden: { name: 'What comes first', detail: 'Times and brackets.', instruction: 'When there are two operations, the multiplication is done before the addition. But if there are brackets, what is inside the brackets goes first. Brackets are in charge.' },
+      consigno: { name: 'With a sign', detail: 'When negatives turn up.', instruction: 'With negatives, look at the line: right goes up and left goes down. Where you land is the answer.' },
+      voltear: { name: 'Turn it round', detail: 'The order changes nothing.', instruction: 'In a multiplication the order does not change the total. 3 × 4 and 4 × 3 both make 12.' },
+      partir: { name: 'Cut the sum', detail: 'Two easy parts.', instruction: 'A hard multiplication is cut into two easy ones. 6 times 7 is 6 times 5 plus 6 times 2.' },
+      repartir: { name: 'Share out', detail: 'How many each, how many groups.', instruction: 'Dividing means sharing among several, or making groups of one size and counting how many there are.' },
+      orden: { name: 'What comes first', detail: 'Times and brackets.', instruction: 'First come the brackets. Then the multiplication. Last, the addition.' },
       placevalue: { name: 'Quick sums', detail: '10 small ones become 1 big one.', instruction: 'When you put 10 of the same together, they form 1 of the next group. The digit moves one position to the left.' }
     },
     /* Explanation and real-life screen of «placevalue» (hasExpoReal). */
@@ -115,8 +115,8 @@
       escaleraEnunciado: 'How much is 10 × this number?',
       escaleraPista: 'Times 10: each digit moves one place left. Add a zero.',
       socraticTradeUp: '🤔 «{elegida}» is not the number of groups. Look at the blocks and group them in tens: count the groups.',
-      socraticTradeDown: '🤔 «{elegida}» is not how many small blocks fit. Look at each big block and count how many small ones fit inside.',
-      socraticLadder: '🤔 «{elegida}» does not have the right number of zeros. Look at the number: it is a one followed by zeros, count how many.'
+      socraticTradeDown: '🤔 «{elegida}» is not the number of small blocks. Count how many small ones fit in each big block.',
+      socraticLadder: '🤔 «{elegida}» has the wrong number of zeros. Count the zeros after the 1.'
     },
     transfer: 'It helps you do big sums in your head. It also helps you share things among several people.'
   }, 'en');

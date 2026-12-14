@@ -54,7 +54,7 @@
     introCountRectangleTitle: 'Rectángulo',
     introCountRectangleText: 'Cuenta los cuadraditos de dentro. Mira cuántos hay en cada fila.',
     introCountTriangleTitle: 'Triángulo',
-    introCountTriangleText: 'Los cuadraditos cortados por la diagonal son medios. Dos medios forman uno entero. Por eso el triángulo cubre la mitad.',
+    introCountTriangleText: 'Los cuadraditos cortados por la diagonal son medios. Dos medios forman un entero.',
     introSolidTitle: 'Cuerpo',
     introSolidText: 'No es plana. Es como una pelota que puedes coger.',
     /* Textos de la pantalla (los comparte el motor assets/js/activity-flow.js). */
@@ -258,7 +258,7 @@
       socraticNet: '🤔 Dobla cada pieza en la cabeza: ¿qué cuerpo sale cuando se cierra?',
       socraticSolid: '🤔 Fíjate en la forma del objeto. No en su color ni en su uso.',
       socraticTriangleSides: '🤔 Mira las marcas de los lados. Los que tienen la misma marca miden igual. Un lado sin marca es distinto.',
-      socraticTriangleAngles: '🤔 Mira la esquina más abierta. Si es recta, es rectángulo. Si es más abierta, obtusángulo; si son cerradas, acutángulo.',
+      socraticTriangleAngles: '🤔 Mira la esquina más abierta. Si es recta, rectángulo. Si es más abierta, obtusángulo. Si todas son cerradas, acutángulo.',
       socraticAreaCalc: '🤔 Multiplica las dos medidas. Si es un triángulo, divide el resultado entre 2.',
       foldPrompt: 'Si doblas por la raya, ¿coinciden los dos lados?',
       foldPickPrompt: '¿Cuál de las dos coincide al doblarla por la raya?',

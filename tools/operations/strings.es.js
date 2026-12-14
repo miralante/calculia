@@ -22,11 +22,11 @@
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     activity: {
-      consigno: { name: 'Con signo', detail: 'Cuando hay negativos.', instruction: 'Con números negativos no hace falta aprender reglas. En la recta, sube a la derecha o baja a la izquierda. Donde llegas está la respuesta.' },
-      voltear: { name: 'Dar la vuelta', detail: 'El orden no cambia nada.', instruction: 'En una multiplicación, el orden no cambia el total. 3 por 4 y 4 por 3 son lo mismo: 12 puntos. Si te sabes una, ya te sabes la otra.' },
-      partir: { name: 'Partir la cuenta', detail: 'Dos trozos fáciles.', instruction: 'Una multiplicación difícil se parte en dos fáciles. 6 por 7 son 6 por 5 y 6 por 2. Haces los dos trozos y los juntas.' },
-      repartir: { name: 'Repartir', detail: 'Cuánto toca y cuántos grupos.', instruction: 'Dividir se dice de dos maneras. Una: repartir entre varios y ver cuánto le toca a cada uno. Otra: hacer grupos de un tamaño y ver cuántos grupos salen.' },
-      orden: { name: 'Qué va primero', detail: 'Multiplicar y los paréntesis.', instruction: 'Cuando hay dos operaciones, la multiplicación se hace antes que la suma. Pero si hay paréntesis, lo de dentro del paréntesis va primero. Los paréntesis mandan.' },
+      consigno: { name: 'Con signo', detail: 'Cuando hay negativos.', instruction: 'Con negativos, mira la recta: a la derecha sube y a la izquierda baja. Donde llegas está la respuesta.' },
+      voltear: { name: 'Dar la vuelta', detail: 'El orden no cambia nada.', instruction: 'En una multiplicación, el orden no cambia el total. 3 por 4 y 4 por 3 son 12.' },
+      partir: { name: 'Partir la cuenta', detail: 'Dos trozos fáciles.', instruction: 'Una multiplicación difícil se parte en dos fáciles. 6 por 7 son 6 por 5 más 6 por 2.' },
+      repartir: { name: 'Repartir', detail: 'Cuánto toca y cuántos grupos.', instruction: 'Dividir es repartir entre varios, o hacer grupos de un tamaño y contar cuántos salen.' },
+      orden: { name: 'Qué va primero', detail: 'Multiplicar y los paréntesis.', instruction: 'Primero va lo que está entre paréntesis. Después, la multiplicación. Por último, la suma.' },
       placevalue: { name: 'Cuentas rápidas', detail: '10 pequeños se cambian por 1 grande.', instruction: 'Cuando juntas 10 iguales, forman 1 del grupo siguiente. La cifra se mueve una posición a la izquierda.' }
     },
     /* Explicación y vida real de «placevalue» (hasExpoReal): la pantalla
@@ -116,7 +116,7 @@
       escaleraEnunciado: '¿Cuánto es 10 × este número?',
       escaleraPista: 'Por 10: cada cifra se mueve un sitio a la izquierda. Se añade un cero.',
       socraticTradeUp: '🤔 «{elegida}» no es el número de grupos. Mira los bloques y agrúpalos de diez en diez: cuenta los grupos.',
-      socraticTradeDown: '🤔 «{elegida}» no es cuántos bloques pequeños entran. Mira cada bloque grande y cuenta cuántos pequeños caben dentro.',
+      socraticTradeDown: '🤔 «{elegida}» no es el número de bloques pequeños. Cuenta cuántos pequeños caben en cada bloque grande.',
       socraticLadder: '🤔 «{elegida}» no tiene los ceros que toca. Mira el número: es un uno seguido de ceros, cuenta cuántos hay.'
     },
     transfer: 'Te servirá para hacer cuentas grandes de cabeza. También para repartir cosas entre varias personas.'

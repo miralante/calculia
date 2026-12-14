@@ -29,8 +29,8 @@
       obtuse: { name: 'obtuse', gloss: 'more open' }
     },
     activity: {
-      clasificar: { name: 'Equal sides', detail: 'Count them and name it.', instruction: 'Sides that are equal carry the same mark. Count the matching marks and you will know how many sides are the same length. Then you will name the figure.' },
-      angulos: { name: 'Angles', detail: 'Right, acute or obtuse.', instruction: 'An angle is how open a corner is. A right angle is like the corner of a sheet of paper. If it stops short it is acute; if it goes past, obtuse.' },
+      clasificar: { name: 'Equal sides', detail: 'Count them and name it.', instruction: 'Equal sides have the same mark. Count the matching marks.' },
+      angulos: { name: 'Angles', detail: 'Right, acute or obtuse.', instruction: 'An angle is how open a corner is. A right angle is like the corner of a sheet of paper. Less is acute; more is obtuse.' },
     },
     level: {
     },

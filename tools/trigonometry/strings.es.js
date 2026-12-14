@@ -40,7 +40,7 @@
     realExampleAria: {
       ladder: 'Escalera con peldaños, apoyada en una pared y sobre el suelo.',
       roof: 'Casa con puerta y ventana. Una línea marca la horizontal. Un arco marca el ángulo del tejado.',
-      cars: 'Dos coches apoyados sobre rampas de distinta inclinación. Los arcos marcan los ángulos entre las rampas y el suelo.'
+      cars: 'Dos rampas con distinta inclinación. Los arcos marcan el ángulo entre cada rampa y el suelo.'
     },
     realExampleLabel: {
       gentle: 'Suave',
@@ -68,7 +68,7 @@
       trigonometria: {
         name: 'Trigonometría',
         instruction: 'La escalera, la pared y el suelo forman un triángulo. La escalera es el lado inclinado: la hipotenusa.',
-        lessonRule: 'La pared muestra cuánto sube la escalera. El suelo muestra cuánto avanza. Compara las dos medidas para ver la inclinación.',
+        lessonRule: 'La pared muestra cuánto sube la escalera. El suelo, cuánto avanza. Compara las dos medidas.',
         lessonRampRule: 'Mira cuánto sube cada rampa por cada paso que avanza. La que sube más por cada paso sube más rápido.'
       }
     },
@@ -113,7 +113,7 @@
       ladderOptionHint: 'mira la letra que lleva',
       ladderTaller: 'Las tres escaleras miden lo mismo. ¿Cuál llega más alto por la pared?',
       ladderTallerHint: 'Mira hasta dónde llega cada una en la pared.',
-      ladderAllAria: 'Tres escaleras iguales, apoyadas en una pared. La de la letra {a} está pegada a ella. La de la {b} y la de la {c} se alejan más.',
+      ladderAllAria: 'Tres escaleras apoyadas en una pared. La de {a} está pegada. La de {b} y la de {c} se alejan más.',
       /* La pista que sale al fallar. Una por tipo de pregunta, y todas
          dicen qué mirar o qué hacer con lo que hay en pantalla: la frase
          única que había antes («Prueba otra vez…») era la misma para

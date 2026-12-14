@@ -31,6 +31,6 @@
     pistaCodigo: '🤔 «{elegida}» no es la letra que acompaña al símbolo. Mira qué letra va siempre con cada símbolo.',
     refuerzoTitulo: 'Refuerzo',
     refuerzoIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
-    transfer: 'Te servirá para ver patrones en el día a día. Por ejemplo, en los días de la semana o en los azulejos del baño.'
+    transfer: 'Sirve para ver patrones en el día a día: en los días de la semana o en los azulejos.'
   }, 'es');
 })();

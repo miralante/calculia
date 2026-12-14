@@ -42,17 +42,17 @@
       days31: { name: 'Months with 31 days', text: 'January, March, May, July, August, October and December have 31 days.' },
       februaryCase: { name: 'February: the special case', text: 'February has 28 days. Every 4 years, in a leap year, it has 29.' },
       fortnight: { name: 'Fortnight', text: 'A fortnight is 15 days. It is half a month.' },
-      week: { name: 'Week', text: 'A week is 7 days. They are Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday. Two weeks and one day make a fortnight.' },
+      week: { name: 'Week', text: 'A week is 7 days, from Monday to Sunday. Two weeks and one day make a fortnight.' },
       day: { name: 'Day', text: 'A day is 24 hours.' },
       hour: { name: 'Hour', text: 'If the arrow goes one full turn, one hour passes. An hour is 60 minutes.' },
-      halfHour: { name: 'Half an hour', text: 'If the arrow goes half a turn, half an hour passes. Half an hour is 30 minutes. Two halves make one hour: 30 + 30 = 60.' },
+      halfHour: { name: 'Half an hour', text: 'If the arrow goes half a turn, 30 minutes pass. Two halves make one hour: 30 + 30 = 60.' },
       quarterHour: { name: 'Quarter of an hour', text: 'A quarter turn is 15 minutes. Two quarters make half an hour: 15 + 15 = 30. Four quarters make one hour.' },
       minute: { name: 'Minute', text: 'A minute is 60 seconds.' },
       second: { name: 'Second', text: 'The second is the smallest unit in this list.' }
     },
 
     example: {
-      century: 'The 20th century ran from 1901 to 2000. In 1969 a person walked on the Moon. The 21st century started in 2001, and it is the one you live in.',
+      century: 'The 20th century ran from 1901 to 2000. The 21st century started in 2001: it is the one you live in.',
       decade: 'From 1960 to 1970 is one decade. In 1964 the Summer Olympics were held in Tokyo.',
       year: 'Your birthday comes once a year.',
       yearMonths: 'December, January and February are the winter months.',

@@ -30,9 +30,9 @@
       explainCompare: '{a} is {rel} {b}.',
       hintCompare: '🤔 Look at which one is furthest right on the line. With negatives, the one closest to zero is the biggest.',
       rowAria: 'Row of numbers: {row}. The gap needs a number.',
-      hintSmallest: 'Look at the whole part first, the digits before the decimal point. If they are equal, compare the tenths, then the hundredths.',
+      hintSmallest: 'Look first at what is before the decimal point. If it is equal, compare the tenths.',
       hintSmallestNeg: 'They are all negative. The one furthest from zero is the smallest.',
-      hintLargest: 'Look at the whole part first, the digits before the decimal point. The one with the bigger whole part is the largest. If they tie, compare the tenths.',
+      hintLargest: 'Look first at what is before the decimal point. The one with more whole units is the largest.',
       hintLargestNeg: 'They are all negative. The one closest to zero is the largest.',
       hintOrder: 'Find the number with the smallest whole part first. If they tie, look at the tenths.',
       hintOrderNeg: 'They are all negative. The one furthest from zero goes first.',
@@ -48,8 +48,8 @@
       /* The Socratic hint of the practice: one per way of telling two decimals apart (number-sort.js, methodOf). */
       socratic: {
         whole: 'First look at the part before the comma. Which has the smaller whole part? For example: 2.9 is less than 3.1.',
-        tenths: 'Both have the same whole part. Look at the first decimal digit: which has fewer tenths? For example: 3.4 is less than 3.7.',
-        hundredths: 'Both have the same tenths. Look at the second decimal digit: which is smaller? For example: 2.46 is less than 2.49.'
+        tenths: 'Both have the same whole part. Look at the tenths: which has fewer? For example: 3.4 is less than 3.7.',
+        hundredths: 'Both have the same tenths. Look at the hundredths: which is smaller? For example: 2.46 is less than 2.49.'
       }
     },
 
@@ -61,11 +61,11 @@
     },
 
     concept: {
-      6: { title: 'From smallest to largest', text: 'To order is to put the smallest first.\nThe largest goes last.\nIn the row, the one on the left is smaller.' },
-      7: { title: 'From largest to smallest', text: 'From largest to smallest is to put the largest first.\nThe smallest goes last.\nIn the row, the one on the right is bigger.' },
-      8: { title: 'The < sign', text: 'The < sign is like a beak.\nThe beak always points to the smaller number.\nIn 2.5 < 3.2, the beak points to 2.5.' },
-      1: { title: 'The whole part and the decimal part', text: 'In 3.47, the whole part is 3. The decimal part, 47, is 4 tenths and 7 hundredths. Each decimal digit is worth less than the one before.' },
-      2: { title: 'The point separates', text: 'The decimal point separates the whole part from the decimal part.\n2.5 is in the middle, between 2 and 3.' },
+      6: { title: 'From smallest to largest', text: 'The smallest goes first. The largest goes last.' },
+      7: { title: 'From largest to smallest', text: 'The largest goes first. The smallest goes last.' },
+      8: { title: 'The < sign', text: 'The beak of < always points to the smaller number.' },
+      1: { title: 'The whole part and the decimal part', text: 'In 3.47, the whole part is 3. The decimals, 47, are 4 tenths and 7 hundredths.' },
+      2: { title: 'The point separates', text: 'The point separates the whole part from the decimals.\n2.5 is between 2 and 3.' },
       3: { title: 'Whole part first', text: 'Look first at what is before the point.\n3.9 is less than 4.1, even though it has more tenths.' },
       4: { title: 'If they tie, tenths', text: 'If the whole part is the same, look at the tenths.\n3.4 is less than 3.7.' },
       5: { title: 'If they tie, hundredths', text: 'If the tenths tie too, look at the hundredths.\n2.46 is less than 2.49.' }

@@ -29,7 +29,7 @@
     concept: {
       composite: {
         title: 'Número compuesto',
-        text: 'Toca un número de filas. Si no sobra ningún punto, las filas salen iguales. El 6 sale en 2 filas de 3, así que es compuesto.'
+        text: 'Toca un número de filas. Si no sobra ningún punto, es compuesto. El 6 sale en 2 filas de 3.'
       },
       compositeMult: {
         title: 'Se puede escribir como multiplicación',

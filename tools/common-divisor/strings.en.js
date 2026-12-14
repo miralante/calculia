@@ -25,17 +25,17 @@
 
     /* The explanation: one idea per slide. The drawing is in data.js. */
     intro: {
-      1: { title: 'The greatest common divisor (GCD)', text: 'You have 12 apples and 18 oranges. You can make 6 equal baskets, with nothing left over. The GCD of 12 and 18 is 6.' },
-      2: { title: 'Numbers that fit exactly', text: '12 fits exactly into 1, 2, 3, 4, 6 and 12. 18 fits exactly into 1, 2, 3, 6, 9 and 18. The ones that fit both are marked.' },
+      1: { title: 'The greatest common divisor (GCD)', text: 'You have 12 apples and 18 oranges. You make 6 equal baskets. The GCD of 12 and 18 is 6.' },
+      2: { title: 'Numbers that fit exactly', text: '12 and 18 both divide exactly by 1, 2, 3 and 6. Those are their common divisors.' },
       3: { title: 'Choose the biggest of the marked ones', text: 'The common divisors of 8 and 20 are 1, 2 and 4. The largest is 4. So the GCD of 8 and 20 is 4.' },
       4: { title: 'If one fits exactly into the other, the GCD is the smaller one', text: '4 fits exactly into 12. So the GCD of 4 and 12 is 4.' }
     },
 
     /* Real-life examples: one situation per screen. */
     real: {
-      1: 'You have 8 strawberry sweets and 20 lemon ones. You make 4 equal bags with none left over. Each bag has 2 strawberry and 5 lemon.',
+      1: 'You have 8 strawberry sweets and 20 lemon ones. You make 4 equal bags. Each has 2 strawberry and 5 lemon.',
       2: 'Cover a 12 × 18 cm floor with equal square tiles. Each tile is 6 × 6 cm, with no pieces left.',
-      3: 'You have 12 books and 18 notebooks. You make equal sets, with nothing left over. You get 6 sets: each one has 2 books and 3 notebooks.'
+      3: 'You have 12 books and 18 notebooks. You make 6 equal sets: 2 books and 3 notebooks in each.'
     },
 
     /* The test: the question, a hint (without the answer) and the explanation when right. */

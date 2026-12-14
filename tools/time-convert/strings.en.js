@@ -51,7 +51,7 @@
       'second-minute-back': 'How many minutes are {n} seconds?'
     },
     gen: {
-      hint: '🤔 Think how many small units fit in a big one. To change into a small unit, multiply; into a big unit, divide.',
+      hint: '🤔 How many small units fit in a big one? To go to small units, multiply; to big units, divide.',
       explainMultiply: '{shown} × {factor} = {answer}. To change into a small unit, multiply.',
       explainDivide: '{shown} ÷ {factor} = {answer}. To change into a big unit, divide.'
     }

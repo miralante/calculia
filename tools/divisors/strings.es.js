@@ -22,7 +22,7 @@
 
     /* La explicación: una idea por diapositiva. Las divisiones están en data.js. */
     intro: {
-      1: { title: 'Un divisor divide exacto', text: '12 ÷ 3 = 4: la división es entera, no sobra nada. Por eso 3 es divisor de 12. En cambio 12 ÷ 5 no es entera: sobra 2.' },
+      1: { title: 'Un divisor divide exacto', text: '12 ÷ 3 = 4, no sobra nada. Por eso 3 es divisor de 12. En cambio 12 ÷ 5 sobra 2.' },
       2: { title: 'Divide el 12 entre 1, 2, 3…', text: 'Si la división sale exacta, es divisor. Si sobra, no lo es.' },
       3: { title: 'Ejemplo: divide el 6 entre 1, 2, 3…', text: 'Si la división sale exacta, es divisor. Si sobra, no lo es.' },
       4: { title: 'Ejemplo: divide el 8 entre 1, 2, 3…', text: 'Si la división sale exacta, es divisor. Si sobra, no lo es.' }

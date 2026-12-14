@@ -40,8 +40,8 @@
     intro: {
       1: { title: 'Divisible: sale exacto', text: '12 ÷ 3 = 4: no sobra nada. Por eso 12 es divisible entre 3.' },
       2: { title: 'No divisible: sobra algo', text: '13 ÷ 3 = 4 y sobra 1. Ese 1 es el resto. Por eso 13 no es divisible entre 3.' },
-      3: { title: 'La calculadora: mira los decimales', text: 'Divide con la calculadora. Si la pantalla muestra un número sin decimales, es divisible. Si muestra decimales, no lo es.' },
-      4: { title: 'Regla del 2: termina en cifra par', text: 'Si acaba en par, se divide exacto entre 2. Yo elijo un número. Tú eliges el divisor, y yo te digo si sale exacto.' },
+      3: { title: 'La calculadora: mira los decimales', text: 'Divide con la calculadora. Sin decimales, es divisible. Con decimales, no.' },
+      4: { title: 'Regla del 2: termina en cifra par', text: 'Si acaba en par, se divide exacto entre 2. Yo elijo un número. Tú eliges el divisor, y yo digo si sale exacto.' },
       5: { title: 'Regla del 3: suma las cifras', text: 'Suma las cifras. Si la suma se divide entre 3, el número también. Yo elijo un número y tú eliges el divisor.' },
       6: { title: 'Regla del 5: termina en 0 o en 5', text: 'Si termina en 0 o en 5, se divide exacto entre 5. Yo elijo un número y tú eliges el divisor.' },
       7: { title: 'Regla del 10: termina en 0', text: 'Si termina en 0, se divide exacto entre 10. Yo elijo un número y tú eliges el divisor.' },

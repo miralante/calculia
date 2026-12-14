@@ -22,7 +22,7 @@
     leyendaPartesTotalTxt: 'partes en total',
     activity: {
       fracciones: { name: 'Fracciones', detail: 'Las partes de algo.', instruction: 'Una fracción es una parte de algo. Mira las partes pintadas de la figura.' },
-      decimales: { name: 'Decimales', detail: 'Los números con coma.', instruction: 'Un decimal lleva una coma. Antes van las unidades enteras y después, las partes. Si la tarta tiene 10 partes, cada una vale 0,1.' },
+      decimales: { name: 'Decimales', detail: 'Los números con coma.', instruction: 'La coma separa las unidades enteras de las partes. Si la tarta tiene 10 partes, cada una vale 0,1.' },
       coma: { name: 'Poner la coma decimal', detail: 'Coloca la coma entre la parte entera y los decimales.', instruction: 'Toca un hueco para poner la coma. Deja tantas cifras decimales como diga el número.' }
     },
     level: {                
@@ -116,7 +116,7 @@
       decimales: {
         instruction: 'Antes de jugar, mira cómo se escribe un decimal.',
         title: 'Qué es un número decimal',
-        text: 'Un decimal es otra forma de escribir una parte. Lleva una coma. Antes van las unidades enteras y después, las partes.',
+        text: 'Un decimal es otra forma de escribir una parte. La coma separa las unidades enteras de las partes.',
         whole: 'La parte entera va antes de la coma. En 3,47 es el 3.',
         decimal: 'La parte decimal va después de la coma. En 3,47 son 4 décimas y 7 centésimas.',
         tenths: 'Una tarta tiene 10 partes iguales. Cada parte es 0,1. Tres partes son 0,3.',

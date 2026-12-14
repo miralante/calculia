@@ -36,13 +36,13 @@
       rain: 'la lluvia'
     },
     activity: {
-      dosBalanzas: { name: 'Dos balanzas', detail: 'Dos cosas a la vez.', instruction: 'Con dos cosas que no sabes, hacen falta dos balanzas. Busca la pareja de pesos que sirve en las dos. Si una balanza está torcida, pesa más el lado que baja.' },
-      cuadrado: { name: 'El cuadrado', detail: 'Si x por x es tanto...', instruction: 'Si multiplicas un número por sí mismo, sale un cuadrado. Te damos los cuadraditos. Buscar el lado es deshacer el cuadrado.' },
-      crecer: { name: 'Cómo crece', detail: 'Siempre igual o cada vez más.', instruction: 'Algo puede crecer siempre igual, o cada vez más deprisa. Encima de cada barra está cuánto sube. Si todos los saltos son iguales, crece igual.' },
-      balanza: { name: 'La balanza', detail: '¿Cuánto pesa la bolsa?', instruction: 'Los dos platos pesan lo mismo, y cada pesa vale 1 kilo. La bolsa pesa algo que no sabes. Mira qué le falta a un lado para pesar igual.' },
-      letras: { name: 'Las letras', detail: 'Un número que no sabes.', instruction: 'Si no sabes un número, ponle una letra, casi siempre x. Cuando sepas cuánto vale la x, calcula lo demás. 3x quiere decir tres veces x.' },
-      piezas: { name: 'Las piezas', detail: 'Escribir y montar.', instruction: 'Hay tres piezas: un cuadrado, una tira y un cuadradito. El cuadrado mide x por x, y la tira, x por 1. El cuadradito mide 1 por 1.' },
-      graficas: { name: 'Las gráficas', detail: 'Si sube o si baja.', instruction: 'Una gráfica muestra cómo cambia algo. Si las barras suben, sube; si bajan, baja. Si son iguales, se queda igual.' }
+      dosBalanzas: { name: 'Dos balanzas', detail: 'Dos cosas a la vez.', instruction: 'Con dos cosas que no sabes, usa dos balanzas. Busca los pesos que sirven en las dos.' },
+      cuadrado: { name: 'El cuadrado', detail: 'Si x por x es tanto...', instruction: 'Un cuadrado es un número multiplicado por sí mismo. Buscar el lado es deshacerlo.' },
+      crecer: { name: 'Cómo crece', detail: 'Siempre igual o cada vez más.', instruction: 'Si todos los saltos son iguales, crece igual. Si no, crece cada vez más deprisa.' },
+      balanza: { name: 'La balanza', detail: '¿Cuánto pesa la bolsa?', instruction: 'Los dos platos pesan lo mismo. Cada pesa vale 1 kilo. Averigua cuánto pesa la bolsa.' },
+      letras: { name: 'Las letras', detail: 'Un número que no sabes.', instruction: 'Un número que no sabes se escribe con una letra, casi siempre x. 3x quiere decir tres veces x.' },
+      piezas: { name: 'Las piezas', detail: 'Escribir y montar.', instruction: 'Hay tres piezas: el cuadrado (x por x), la tira (x por 1) y el cuadradito (1 por 1).' },
+      graficas: { name: 'Las gráficas', detail: 'Si sube o si baja.', instruction: 'Una gráfica muestra cómo cambia algo. Si sube, aumenta; si baja, disminuye.' }
     },
     level: {
     },
@@ -120,6 +120,6 @@
       socraticUpOrDown: '🤔 «{elegida}» no compara bien las alturas. Mira las dos barras señaladas.',
       socraticHighestPoint: '🤔 «{elegida}» no es la hora de la barra más alta. Busca esa barra y mira su hora.'
     },
-    transfer: 'Te servirá para entender las gráficas del periódico o del móvil. Una letra en una cuenta es un número que aún no conoces. Así ves que las cuentas con letras se pueden montar y separar.'
+    transfer: 'Sirve para leer gráficas del periódico o del móvil. Una letra es un número que aún no conoces.'
   }, 'es');
 })();

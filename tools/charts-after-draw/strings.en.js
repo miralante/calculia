@@ -79,15 +79,15 @@
       yellow: 'a yellow ball'
     },
     activity: {
-      dosCosas: { name: 'Two things at once', detail: 'Do they go together.', instruction: 'If you measure two things at once, they may go together. If the dots go up, both go up. If they go down, when one goes up, the other goes down.' },
+      dosCosas: { name: 'Two things at once', detail: 'Do they go together.', instruction: 'If the dots go up together, both things grow together. If one goes up and the other goes down, they go opposite ways.' },
       despues: { name: 'And then', detail: 'What is left in the bag.', instruction: 'If you do not put a ball back, one less is left. The bag is drawn before and after. Count what is left.' },
-      combinaciones: { name: 'Combinations', detail: 'How many come out.', instruction: 'With several shirts and trousers there are many ways to dress. All of them are drawn here. You only need to count them.' },
+      combinaciones: { name: 'Combinations', detail: 'How many come out.', instruction: 'There are many ways to dress. All of them are drawn here: count them.' },
       reparto: { name: 'Together or spread out', detail: 'How far apart they are.', instruction: 'Two groups can have the same total but be spread out differently. Look at where the marks start and end.' },
-      pictograma: { name: 'Pictograms', detail: 'One picture, one thing.', instruction: 'In a pictogram each picture is one thing. To know how many there are, you count the pictures in that row. The longest row is the one with most.' },
-      barras: { name: 'Bar chart', detail: 'Read the length.', instruction: 'In a bar chart there are no pictures to count. Look how far each bar goes and read its number. The longest bar has the most.' },
+      pictograma: { name: 'Pictograms', detail: 'One picture, one thing.', instruction: 'Each picture is one thing. Count the pictures in each row. The longest row has the most.' },
+      barras: { name: 'Bar chart', detail: 'Read the length.', instruction: 'In a bar chart, look how far each bar goes and read its number. The longest bar has the most.' },
       tabla: { name: 'Tables', detail: 'Numbers only.', instruction: 'A table says the same as the chart, but only with numbers. You find the row and read its number.' },
       media: { name: 'Share equally', detail: 'Everyone the same.', instruction: 'Sharing equally means giving everyone the same amount. That is called the average.' },
-      probabilidad: { name: 'Can it happen?', detail: 'Certain, it might, impossible.', instruction: 'Look at what is in the bag. If everything is that colour, taking one out is certain. If some are, it might happen; if none are, it is impossible.' }
+      probabilidad: { name: 'Can it happen?', detail: 'Certain, it might, impossible.', instruction: 'If everything in the bag is that colour, taking one out is certain. If none is, it is impossible.' }
     },
     level: {
     },
@@ -119,7 +119,7 @@
       spreadAria: 'Two rows of marks on the same line from 1 to 10.',
       groupA: 'The top one',
       groupB: 'The bottom one',
-      twoDraws: 'The bag has {n} colours. You take a ball out, put it back and take another. How many different results can come out?',
+      twoDraws: 'The bag has {n} colours. You take a ball, put it back and take another. How many results can come out?',
       twoDrawsHint: 'Every possible pair is drawn. Count them.',
       coinsResultAria: 'The {n} pairs that can come out.',
       howMany: 'How many {thing} are there?',

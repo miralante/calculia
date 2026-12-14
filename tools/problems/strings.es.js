@@ -27,8 +27,8 @@
     },
     activity: {
       operacion: { name: '¿Qué hay que hacer?', detail: 'Sumar o restar.', instruction: 'Lee el problema y decide qué hay que hacer. Si se juntan, suma. Si se van o se quitan, resta.' },
-      dosPasos: { name: 'Dos pasos', detail: 'Pasan dos cosas seguidas.', instruction: 'Aquí pasan dos cosas, una detrás de otra. Hazlo por partes: primero lo del principio. No olvides el segundo paso.' },
-      resultado: { name: '¿Cuánto es?', detail: 'Resuelve el problema.', instruction: 'Lee el problema y di cuántos quedan. Tienes el dibujo delante: puedes contar. Lo tachado es lo que ya se ha ido.' }
+      dosPasos: { name: 'Dos pasos', detail: 'Pasan dos cosas seguidas.', instruction: 'Aquí pasan dos cosas, una detrás de otra. Haz primero la primera y después la segunda.' },
+      resultado: { name: '¿Cuánto es?', detail: 'Resuelve el problema.', instruction: 'Lee el problema y di cuántos quedan. Lo tachado es lo que ya se ha ido.' }
     },
     level: {
     },

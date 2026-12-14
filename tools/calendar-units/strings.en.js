@@ -50,10 +50,10 @@
       winter: 'winter'
     },
     activity: {
-      unidades: { name: 'How long it lasts', detail: 'Days, weeks, months and years.', instruction: 'A week is 7 days. A year is 12 months and also 4 seasons. Count them on the strip: there is nothing to learn by heart.' },
-      semana: { name: 'The days of the week', detail: 'Monday to Sunday.', instruction: 'The week has 7 days, in this order: Monday to Sunday. Saturday and Sunday are the weekend. Look at the days strip: the answer is there.' },
-      meses: { name: 'The months of the year', detail: 'January to December.', instruction: 'The year has 12 months, from January to December. After December comes January again. Look at the months chart: the answer is there.' },
-      estaciones: { name: 'The seasons', detail: 'Spring, summer, autumn and winter.', instruction: 'The year has 4 seasons. In winter it is cold and in summer it is hot. In spring flowers come out and in autumn leaves fall.' }
+      unidades: { name: 'How long it lasts', detail: 'Days, weeks, months and years.', instruction: 'A week is 7 days. A year is 12 months. Count them on the strip.' },
+      semana: { name: 'The days of the week', detail: 'Monday to Sunday.', instruction: 'The week goes from Monday to Sunday. Saturday and Sunday are the weekend.' },
+      meses: { name: 'The months of the year', detail: 'January to December.', instruction: 'The year has 12 months, from January to December. After December comes January again.' },
+      estaciones: { name: 'The seasons', detail: 'Spring, summer, autumn and winter.', instruction: 'The year has 4 seasons: winter, spring, summer and autumn.' }
     },
     level: {
     },
@@ -107,6 +107,6 @@
       socraticLongerUnit: '🤔 «{elegida}» is not the right measure. See which one fits inside the other.',
       socraticSeasonMonth: '🤔 «{elegida}» does not fall in that season. Look at which months make up the season in the picture.'
     },
-    transfer: 'It helps you know today\'s date. You can write an appointment in the calendar. You can also count how long until something you wait for.'
+    transfer: 'It helps you know today\'s date and how long until an appointment.'
   }, 'en');
 })();

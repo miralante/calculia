@@ -35,13 +35,13 @@
       rain: 'the rain'
     },
     activity: {
-      dosBalanzas: { name: 'Two balances', detail: 'Two things at once.', instruction: 'With two things you do not know, you need two balances. Look for the pair of weights that works on both. If a balance tilts, the side that goes down weighs more.' },
-      cuadrado: { name: 'The square', detail: 'If x times x is this much...', instruction: 'If you multiply a number by itself, you get a square. We give you the little squares. Finding the side undoes the square.' },
-      crecer: { name: 'How it grows', detail: 'The same or more each time.', instruction: 'Something can grow the same each time, or faster and faster. The number above each bar shows how much it goes up. If all jumps are equal, it grows the same way.' },
-      balanza: { name: 'The balance', detail: 'How much does the bag weigh?', instruction: 'Both pans weigh the same, and each weight is 1 kilo. The bag weighs something you do not know. Look at what one side needs to match.' },
+      dosBalanzas: { name: 'Two balances', detail: 'Two things at once.', instruction: 'With two things you do not know, use two balances. Find the weights that work on both.' },
+      cuadrado: { name: 'The square', detail: 'If x times x is this much...', instruction: 'A square is a number multiplied by itself. Finding the side undoes it.' },
+      crecer: { name: 'How it grows', detail: 'The same or more each time.', instruction: 'If all jumps are equal, it grows the same way. If not, it grows faster and faster.' },
+      balanza: { name: 'The balance', detail: 'How much does the bag weigh?', instruction: 'Both pans weigh the same. Each weight is 1 kilo. Find out how much the bag weighs.' },
       letras: { name: 'Letters', detail: 'A number you do not know.', instruction: 'If you do not know a number, call it x. When you know x, work out the rest. 3x means three times x.' },
-      piezas: { name: 'The pieces', detail: 'Writing and building.', instruction: 'There are three pieces: a square, a strip and a small square. The square is x by x, the strip x by 1. The small square is 1 by 1.' },
-      graficas: { name: 'Graphs', detail: 'Whether it goes up or down.', instruction: 'A graph shows how something changes. Bars up mean it goes up; bars down mean it goes down. Equal bars mean it stays the same.' }
+      piezas: { name: 'The pieces', detail: 'Writing and building.', instruction: 'There are three pieces: the square (x by x), the strip (x by 1) and the small square (1 by 1).' },
+      graficas: { name: 'Graphs', detail: 'Whether it goes up or down.', instruction: 'A graph shows how something changes. Up means it goes up; down means it goes down.' }
     },
     level: {
     },
@@ -119,6 +119,6 @@
       socraticUpOrDown: '🤔 «{elegida}» does not compare the heights well. Look at the two marked bars.',
       socraticHighestPoint: '🤔 «{elegida}» is not the time of the tallest bar. Find that bar and look at its time.'
     },
-    transfer: 'It helps you read graphs in the newspaper or on your phone. A letter in a sum is a number you do not know yet. So you see sums with letters can be split and rebuilt.'
+    transfer: 'It helps you read graphs in the newspaper or on your phone. A letter is a number you do not know yet.'
   }, 'en');
 })();

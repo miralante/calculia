@@ -79,15 +79,15 @@
       yellow: 'una bola amarilla'
     },
     activity: {
-      dosCosas: { name: 'Dos cosas a la vez', detail: 'Suben juntas o no.', instruction: 'Si se miden dos cosas a la vez, puede que vayan juntas. Si los puntos suben, las dos suben. Si bajan, cuando una sube, la otra baja.' },
+      dosCosas: { name: 'Dos cosas a la vez', detail: 'Suben juntas o no.', instruction: 'Si los puntos suben juntos, las dos cosas crecen juntas. Si una sube y la otra baja, van al revés.' },
       despues: { name: 'Y después', detail: 'Lo que queda en la bolsa.', instruction: 'Si no devuelves una bola, queda una menos. Están dibujadas la bolsa antes y después. Cuenta lo que queda.' },
-      combinaciones: { name: 'Combinaciones', detail: 'Cuántas salen.', instruction: 'Con varias camisetas y pantalones hay muchos modos de vestirse. Aquí están todas dibujadas. Solo hay que contarlas.' },
+      combinaciones: { name: 'Combinaciones', detail: 'Cuántas salen.', instruction: 'Hay muchos modos de vestirse. Aquí están todos dibujados: cuéntalos.' },
       reparto: { name: 'Juntos o repartidos', detail: 'Cómo están de separados.', instruction: 'Dos grupos pueden tener lo mismo y estar muy separados. Mira dónde empiezan y dónde acaban las marcas.' },
-      pictograma: { name: 'Pictogramas', detail: 'Un dibujo, una cosa.', instruction: 'En un pictograma cada dibujo es una cosa. Para saber cuántos hay, se cuentan los dibujos de esa fila. La fila más larga es la que más tiene.' },
-      barras: { name: 'Gráfico de barras', detail: 'Leer la altura.', instruction: 'En un gráfico de barras no hay dibujos que contar. Mira hasta dónde llega cada barra y lee su número. La barra más larga es la que más tiene.' },
+      pictograma: { name: 'Pictogramas', detail: 'Un dibujo, una cosa.', instruction: 'Cada dibujo es una cosa. Cuenta los dibujos de cada fila. La fila más larga tiene más.' },
+      barras: { name: 'Gráfico de barras', detail: 'Leer la altura.', instruction: 'En un gráfico de barras, mira hasta dónde llega cada barra y lee su número. La más larga tiene más.' },
       tabla: { name: 'Tablas', detail: 'Solo números.', instruction: 'Una tabla dice lo mismo que el gráfico, pero solo con números. Se busca la fila y se lee su número.' },
       media: { name: 'Repartir igual', detail: 'Que todos tengan lo mismo.', instruction: 'Repartir a partes iguales es dar lo mismo a cada uno. A eso se le llama la media.' },
-      probabilidad: { name: '¿Puede pasar?', detail: 'Seguro, puede ser o imposible.', instruction: 'Mira lo que hay en la bolsa. Si todo es de ese color, sacarlo es seguro. Si hay algunos, puede ser; si no hay ninguno, es imposible.' }
+      probabilidad: { name: '¿Puede pasar?', detail: 'Seguro, puede ser o imposible.', instruction: 'Si todo lo que hay en la bolsa es de ese color, sacarlo es seguro. Si no hay ninguno, es imposible.' }
     },
     level: {
     },
@@ -119,7 +119,7 @@
       spreadAria: 'Dos filas de marcas sobre la misma recta del 1 al 10.',
       groupA: 'El de arriba',
       groupB: 'El de abajo',
-      twoDraws: 'En la bolsa hay {n} colores. Sacas una bola, la devuelves y sacas otra. ¿Cuántos resultados distintos pueden salir?',
+      twoDraws: 'Hay {n} colores en la bolsa. Sacas una bola, la devuelves y sacas otra. ¿Cuántos resultados pueden salir?',
       twoDrawsHint: 'Están dibujadas todas las parejas posibles. Cuéntalas.',
       coinsResultAria: 'Las {n} parejas que pueden salir.',
       howMany: '¿Cuántos hay de {thing}?',

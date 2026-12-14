@@ -40,8 +40,8 @@
     intro: {
       1: { title: 'Divisible: it comes out exact', text: '12 ÷ 3 = 4: nothing is left over. So 12 is divisible by 3.' },
       2: { title: 'Not divisible: something is left over', text: '13 ÷ 3 = 4 with 1 left over. That 1 is the remainder. So 13 is not divisible by 3.' },
-      3: { title: 'The calculator: check for decimals', text: 'Divide with the calculator. If the screen shows a number with no decimals, it is divisible. If it shows decimals, it is not.' },
-      4: { title: 'Rule for 2: ends in an even digit', text: 'If it ends in an even digit, it divides exactly by 2. I pick a number. You pick the divisor, and I tell you if it divides exactly.' },
+      3: { title: 'The calculator: check for decimals', text: 'Divide with the calculator. No decimals: it divides exactly. Decimals: it does not.' },
+      4: { title: 'Rule for 2: ends in an even digit', text: 'If it ends in an even digit, it divides exactly by 2. I pick a number. You pick the divisor, and I say if it divides exactly.' },
       5: { title: 'Rule for 3: add the digits', text: 'Add the digits. If the sum divides by 3, so does the number. I pick a number and you pick the divisor.' },
       6: { title: 'Rule for 5: ends in 0 or 5', text: 'If it ends in 0 or 5, it divides exactly by 5. I choose a number and you choose the divisor.' },
       7: { title: 'Rule for 10: ends in 0', text: 'If it ends in 0, it divides exactly by 10. I choose a number and you choose the divisor.' },

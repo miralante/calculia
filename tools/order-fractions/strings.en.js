@@ -26,10 +26,10 @@
       relEqual: 'equal to',
       compareAria: 'Two fractions: {a} and {b}. Which sign goes between them?',
       explainCompare: '{a} is {rel} {b}.',
-      hintCompare: '🤔 Look at which fraction has a bigger part of the whole. With the same denominator, the one with more parts wins.',
+      hintCompare: '🤔 Which fraction has a bigger part of the whole? With the same denominator, more parts wins.',
       /* The Socratic hint of the practice: one per way of telling two fractions apart (number-sort.js, methodOf). */
       socratic: {
-        sameDen: 'Both have the same bottom number. Which has fewer parts? For example: 1/4 is less than 3/4, because it has fewer parts.',
+        sameDen: 'Both have the same bottom number. Which has fewer parts? For example: 1/4 is less than 3/4.',
         sameNum: 'Both have the same top number. Which has bigger parts? For example: 2/3 is bigger than 2/5.',
         parts: 'Both are different. Look at which figure takes up more. For example: 3/4 is bigger than 1/2.'
       },
@@ -43,13 +43,13 @@
     },
 
     concept: {
-      5: { title: 'From smallest to largest', text: 'Ordering means putting the smallest fraction first. The biggest goes last. In the row, the least coloured figure goes first.' },
-      6: { title: 'From largest to smallest', text: 'From biggest to smallest, put the biggest fraction first. The smallest goes last. In the row, the most coloured goes first.' },
-      7: { title: 'The < sign', text: 'The < sign is like a beak.\nThe beak always points to the smaller fraction.\nIn 1/4 < 1/2, the beak points to 1/4.' },
-      1: { title: 'The denominator', text: 'In 1/4, the 4 says how many parts the whole is split into. The more parts there are, the smaller each one is. For example: 1/2 is bigger than 1/4.' },
-      2: { title: 'Same numerator', text: 'If they have the same top number, the one with bigger parts wins. For example: 2/3 is bigger than 2/5.' },
-      3: { title: 'Same denominator', text: 'If both have the same denominator, compare the numerators.\n1/4 is smaller than 3/4, because it has fewer parts.' },
-      4: { title: 'Equal fractions', text: '1/2 and 2/4 are the same amount.\nTwo quarters make one half.\nSo 1/2 = 2/4.' }
+      5: { title: 'From smallest to largest', text: 'The smallest fraction goes first. The biggest goes last.' },
+      6: { title: 'From largest to smallest', text: 'The biggest fraction goes first. The smallest goes last.' },
+      7: { title: 'The < sign', text: 'The beak of < always points to the smaller fraction.' },
+      1: { title: 'The denominator', text: 'The more parts, the smaller each one.\n1/2 is bigger than 1/4.' },
+      2: { title: 'Same numerator', text: 'Same top number: the bigger parts win.\n2/3 is bigger than 2/5.' },
+      3: { title: 'Same denominator', text: 'Same bottom number: compare the top numbers.\n1/4 is smaller than 3/4.' },
+      4: { title: 'Equal fractions', text: '1/2 and 2/4 are the same amount.\nSo 1/2 = 2/4.' }
     },
 
     real: {

@@ -43,11 +43,11 @@
     expo: {
       comparar: {
         title: 'Mayor, menor o igual',
-        intro: 'Para saber cuál es mayor, mira las cifras de izquierda a derecha.',
+        intro: 'Mira las cifras de izquierda a derecha.',
         bullets: [
-          'Si la primera cifra ya es mayor, ese número es mayor.',
-          'Si son iguales en esa cifra, miramos la siguiente.',
-          'Si todas las cifras son iguales, los dos números son iguales.'
+          'Si una cifra es mayor, ese número gana.',
+          'Si empatan, mira la siguiente.',
+          'Si todas son iguales, los números son iguales.'
         ],
         note: 'El signo se abre hacia el número más grande.'
       },
@@ -55,59 +55,59 @@
         slides: [
           {
             title: 'Las unidades',
-            intro: 'Las unidades son la cifra de más a la derecha. Cuentan cosas sueltas.',
+            intro: 'Las unidades son la cifra de más a la derecha.',
             bullets: [
               'Unidades: 1, 2, 3… hasta 9.',
-              'En el número 7 hay 7 unidades.'
+              'En el 7 hay 7 unidades.'
             ],
             note: 'Azul: unidades.'
           },
           {
             title: 'Las decenas',
-            intro: 'Las decenas están a la izquierda de las unidades. Una decena son 10 unidades juntas.',
+            intro: 'Una decena son 10 unidades juntas.',
             bullets: [
               '1 decena = 10 unidades.',
-              'En el número 40 hay 4 decenas y 0 unidades.'
+              'En el 40 hay 4 decenas y 0 unidades.'
             ],
             note: 'Verde: decenas.'
           },
           {
             title: 'Las centenas',
-            intro: 'Las centenas están a la izquierda de las decenas. Una centena son 10 decenas juntas: 100.',
+            intro: 'Una centena son 10 decenas juntas: 100.',
             bullets: [
               '1 centena = 10 decenas = 100.',
-              'En el número 300 hay 3 centenas.'
+              'En el 300 hay 3 centenas.'
             ],
             note: 'Morado: centenas.'
           },
           {
             title: 'Las unidades de millar',
-            intro: 'La cuarta cifra, contando desde la derecha, son las unidades de millar. Una unidad de millar son 10 centenas: 1.000.',
+            intro: 'Una unidad de millar son 10 centenas: 1.000.',
             bullets: [
               '1 unidad de millar = 10 centenas = 1.000.',
-              'En el número 4.000 hay 4 unidades de millar.'
+              'En el 4.000 hay 4 unidades de millar.'
             ],
             note: 'Los números grandes llevan un punto cada tres cifras.'
           },
           {
             title: 'Las decenas de millar',
-            intro: 'Una decena de millar son 10 unidades de millar: 10.000. Está a la izquierda de las unidades de millar.',
+            intro: 'Una decena de millar son 10 unidades de millar: 10.000.',
             bullets: [
               '1 decena de millar = 10 unidades de millar = 10.000.',
-              'En el número 50.000 hay 5 decenas de millar.'
+              'En el 50.000 hay 5 decenas de millar.'
             ]
           },
           {
             title: 'Las centenas de millar',
-            intro: 'Una centena de millar son 10 decenas de millar: 100.000. Está a la izquierda de las decenas de millar.',
+            intro: 'Una centena de millar son 10 decenas de millar: 100.000.',
             bullets: [
               '1 centena de millar = 10 decenas de millar = 100.000.',
-              'En el número 300.000 hay 3 centenas de millar.'
+              'En el 300.000 hay 3 centenas de millar.'
             ]
           },
           {
             title: 'Todas las posiciones',
-            intro: 'Cada cifra vale según su lugar. Así se lee el número 345.678.',
+            intro: 'Cada cifra vale según su lugar: así se lee el 345.678.',
             bullets: [
               '3 centenas de millar = 300.000',
               '4 decenas de millar = 40.000',

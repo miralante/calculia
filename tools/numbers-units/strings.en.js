@@ -44,11 +44,11 @@
     expo: {
       comparar: {
         title: 'Greater, smaller or equal',
-        intro: 'To tell which is bigger, read the digits from left to right.',
+        intro: 'Read the digits from left to right.',
         bullets: [
-          'If the first digit is already greater, that number is greater.',
-          'If the digits are the same, look at the next one.',
-          'If all digits are the same, the two numbers are equal.'
+          'If one digit is greater, that number wins.',
+          'If they tie, look at the next digit.',
+          'If all digits are the same, the numbers are equal.'
         ],
         note: 'The sign opens towards the bigger number.'
       },
@@ -60,7 +60,7 @@
                in their place. */
             kind: 'placesLesson',
             title: 'A number and its places',
-            intro: 'Look at 345. Each digit has a place, and each place has its name.',
+            intro: 'Look at 345. Each digit has its own place.',
             bullets: [
               'The 3 is in the hundreds.',
               'The 4 is in the tens.',
@@ -71,59 +71,59 @@
           {
             kind: 'placesGame',
             title: 'Your turn: put the labels in their place',
-            intro: 'Tap a label and then the place where it goes. You can also drag it with your finger.',
+            intro: 'Tap a label, then its place. You can also drag it.',
             note: 'Count from the right: ones, tens and hundreds.'
           },
           {
             title: 'Ones',
-            intro: 'Ones are the digit furthest to the right. They count single things.',
+            intro: 'Ones are the digit furthest to the right.',
             bullets: [
               'Ones: 1, 2, 3… up to 9.',
-              'In the number 7 there are 7 ones.'
+              'In 7 there are 7 ones.'
             ],
             note: 'Blue: ones.'
           },
           {
             title: 'Tens',
-            intro: 'Tens are to the left of the ones. One ten is 10 ones put together.',
+            intro: 'One ten is 10 ones put together.',
             bullets: [
               '1 ten = 10 ones.',
-              'In the number 40 there are 4 tens and 0 ones.'
+              'In 40 there are 4 tens and 0 ones.'
             ],
             note: 'Green: tens.'
           },
           {
             title: 'Hundreds',
-            intro: 'Hundreds are to the left of the tens. One hundred is 10 tens: 100.',
+            intro: 'One hundred is 10 tens: 100.',
             bullets: [
               '1 hundred = 10 tens = 100.',
-              'In the number 300 there are 3 hundreds.'
+              'In 300 there are 3 hundreds.'
             ],
             note: 'Purple: hundreds.'
           },
           {
             title: 'Thousands',
-            intro: 'The fourth digit from the right is the thousands. One thousand is 10 hundreds: 1,000.',
+            intro: 'One thousand is 10 hundreds: 1,000.',
             bullets: [
               '1 thousand = 10 hundreds = 1,000.',
-              'In the number 4,000 there are 4 thousands.'
+              'In 4,000 there are 4 thousands.'
             ],
             note: 'Big numbers have a comma every three digits.'
           },
           {
             title: 'Ten thousands',
-            intro: 'One ten thousand is 10 thousands: 10,000. It is to the left of the thousands.',
+            intro: 'One ten thousand is 10 thousands: 10,000.',
             bullets: [
               '1 ten thousand = 10 thousands = 10,000.',
-              'In the number 50,000 there are 5 ten thousands.'
+              'In 50,000 there are 5 ten thousands.'
             ]
           },
           {
             title: 'Hundred thousands',
-            intro: 'One hundred thousand is 10 ten thousands: 100,000. It is to the left of the ten thousands.',
+            intro: 'One hundred thousand is 10 ten thousands: 100,000.',
             bullets: [
               '1 hundred thousand = 10 ten thousands = 100,000.',
-              'In the number 300,000 there are 3 hundred thousands.'
+              'In 300,000 there are 3 hundred thousands.'
             ]
           },
           {

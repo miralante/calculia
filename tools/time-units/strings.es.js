@@ -42,17 +42,17 @@
       days31: { name: 'Meses de 31 días', text: 'Enero, marzo, mayo, julio, agosto, octubre y diciembre tienen 31 días.' },
       februaryCase: { name: 'Febrero: el caso especial', text: 'Febrero tiene 28 días. Cada 4 años, en año bisiesto, tiene 29.' },
       fortnight: { name: 'Quincena', text: 'Una quincena son 15 días. Es la mitad de un mes.' },
-      week: { name: 'Semana', text: 'Una semana son 7 días. Son lunes, martes, miércoles, jueves, viernes, sábado y domingo. Dos semanas y un día son una quincena.' },
+      week: { name: 'Semana', text: 'Una semana son 7 días: de lunes a domingo. Dos semanas y un día son una quincena.' },
       day: { name: 'Día', text: 'Un día son 24 horas.' },
       hour: { name: 'Hora', text: 'Si la flecha da una vuelta completa, pasa una hora. Una hora son 60 minutos.' },
-      halfHour: { name: 'Media hora', text: 'Si la flecha da media vuelta, pasa media hora. Media hora son 30 minutos. Dos medias horas hacen una hora: 30 + 30 = 60.' },
+      halfHour: { name: 'Media hora', text: 'Si la flecha da media vuelta, pasan 30 minutos. Dos medias horas hacen una hora: 30 + 30 = 60.' },
       quarterHour: { name: 'Cuarto de hora', text: 'Un cuarto de vuelta son 15 minutos. Dos cuartos hacen media hora: 15 + 15 = 30. Cuatro cuartos hacen una hora.' },
       minute: { name: 'Minuto', text: 'Un minuto son 60 segundos.' },
       second: { name: 'Segundo', text: 'El segundo es la unidad más pequeña de esta lista.' }
     },
 
     example: {
-      century: 'El siglo XX va de 1901 a 2000. En 1969 una persona pisó la Luna. El siglo XXI empezó en 2001, y es el que vives.',
+      century: 'El siglo XX va de 1901 a 2000. El siglo XXI empieza en 2001: es el que vives.',
       decade: 'Entre 1960 y 1970 pasa una década. En 1964 se celebraron los Juegos Olímpicos de Tokio.',
       year: 'Tu cumpleaños llega una vez al año.',
       yearMonths: 'Diciembre, enero y febrero son los meses de invierno.',

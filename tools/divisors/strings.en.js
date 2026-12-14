@@ -22,7 +22,7 @@
 
     /* The explanation: one idea per slide. The divisions are in data.js. */
     intro: {
-      1: { title: 'A divisor divides exactly', text: '12 ÷ 3 = 4: the division is whole, nothing is left over. So 3 is a divisor of 12. But 12 ÷ 5 is not whole: 2 is left over.' },
+      1: { title: 'A divisor divides exactly', text: '12 ÷ 3 = 4, nothing is left over. So 3 is a divisor of 12. But 12 ÷ 5 leaves 2 over.' },
       2: { title: 'Divide 12 by 1, 2, 3…', text: 'If the division comes out exact, it is a divisor. If something is left over, it is not.' },
       3: { title: 'Example: divide 6 by 1, 2, 3…', text: 'If the division comes out exact, it is a divisor. If something is left over, it is not.' },
       4: { title: 'Example: divide 8 by 1, 2, 3…', text: 'If the division comes out exact, it is a divisor. If something is left over, it is not.' }

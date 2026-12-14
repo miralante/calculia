@@ -19,7 +19,7 @@
 
     /* Explanation in slides with a drawing. */
     intro: {
-      1: { title: 'Which lasts longer?', text: 'To compare, change everything to the same unit. For example: 2 hours are 120 minutes. That is more than 90 minutes.' },
+      1: { title: 'Which lasts longer?', text: 'Change everything to the same unit. For example: 2 hours are 120 minutes, more than 90 minutes.' },
       2: { title: 'Look at the units', text: 'There are seconds, minutes, hours, days, weeks and years. A day is 24 hours. That is more than 12 hours.' }
     },
 

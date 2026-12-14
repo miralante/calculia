@@ -50,11 +50,11 @@
       fold: 'doblar la ropa'
     },
     activity: {
-      porcentaje: { name: '¿Qué porcentaje es?', detail: 'De cada cien.', instruction: 'Un porcentaje dice cuántos son de cada cien. La cuadrícula tiene 100 cuadraditos. Si cuentas 30 pintados, es el 30 por ciento.' },
+      porcentaje: { name: '¿Qué porcentaje es?', detail: 'De cada cien.', instruction: 'Un porcentaje dice cuántos son de cada cien. Si cuentas 30 de 100 cuadraditos, es el 30 por ciento.' },
       dinero: { name: 'Rebajas', detail: 'Cuánto es y cuánto queda.', instruction: 'El 50 por ciento es la mitad. Un 10 por ciento es una moneda de cada diez. Cuenta las monedas delante.' },
-      proporcion: { name: 'Por cada tanto', detail: 'Recetas que crecen.', instruction: 'En una receta, si doblas una cosa, dobla todo. Hay cosas que van al revés. Si sois más para el mismo trabajo, se tarda menos.' },
-      limite: { name: 'Lo que me llega', detail: 'Cuántas puedo comprar.', instruction: 'Tienes un dinero y cada cosa tiene un precio. Quita un precio cada vez. Cuenta cuántas cosas puedes comprar antes de quedarte sin dinero.' },
-      escala: { name: 'Planos', detail: 'Un cuadrado vale metros.', instruction: 'En un plano todo está más pequeño. Cada cuadrado vale unos metros de verdad. Si cada cuadrado vale 2 metros, 3 cuadrados son 6 metros.' }
+      proporcion: { name: 'Por cada tanto', detail: 'Recetas que crecen.', instruction: 'En una receta, si doblas una cosa, doblas todo. Si sois más para el mismo trabajo, se tarda menos.' },
+      limite: { name: 'Lo que me llega', detail: 'Cuántas puedo comprar.', instruction: 'Con un dinero y unos precios, compra mientras te alcance. Cuenta cuántas cosas compras.' },
+      escala: { name: 'Planos', detail: 'Un cuadrado vale metros.', instruction: 'En un plano todo está más pequeño. Si cada cuadrado vale 2 metros, 3 cuadrados son 6 metros.' }
     },
     level: {
     },
