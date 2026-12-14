@@ -391,6 +391,11 @@
   function chipsHtml(spec) {
     return '<div class="ns-row">' + spec.values.map(function (v, k) {
       var text = spec.labels ? spec.labels[k] : fmtPlain(v, spec.dec);
+      /* spec.muted = how many leading characters are the same in every chip:
+         they are drawn grey, so the digits to compare stand out. */
+      if (spec.muted && !spec.labels) {
+        text = '<span class="ns-muted">' + text.slice(0, spec.muted) + '</span>' + text.slice(spec.muted);
+      }
       var chip = '<span class="ns-chip">' + text + '</span>';
       if (k === 0) return chip;
       var sign = spec.signs && spec.signs[k - 1] === 'eq' ? SIGN_HTML.eq : (spec.greater ? SIGN_HTML.greater : SIGN_HTML.less);

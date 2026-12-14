@@ -35,8 +35,6 @@ var DATA = {
   concepts: [
     { title: 'concept.5.title', text: 'concept.5.text',
       visual: { kind: 'line', from: 0, to: 10, step: 1, dec: 0, marks: [2, 5, 9] } },
-    { title: 'concept.6.title', text: 'concept.6.text',
-      visual: { kind: 'chips', dec: 0, values: [100, 10, 9], greater: true } },
     { title: 'concept.4.title', text: 'concept.4.text',
       visual: { kind: 'chips', dec: 0, values: [2, 5] } },
     { title: 'concept.1.title', text: 'concept.1.text',
@@ -44,7 +42,9 @@ var DATA = {
     { title: 'concept.2.title', text: 'concept.2.text',
       visual: { kind: 'chips', dec: 0, values: [213, 301] } },
     { title: 'concept.3.title', text: 'concept.3.text',
-      visual: { kind: 'chips', dec: 0, values: [245, 263] } }
+      visual: { kind: 'chips', dec: 0, values: [245, 263], muted: 1 } },
+    { title: 'concept.6.title', text: 'concept.6.text',
+      visual: { kind: 'chips', dec: 0, values: [100, 10, 9], greater: true } }
   ],
 
   examples: [

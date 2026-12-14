@@ -58,10 +58,10 @@
     concept: {
       1: { title: 'Más cifras, más grande', text: 'Un número con más cifras es más grande.\n9 es más pequeño que 10.\n10 es más pequeño que 100.' },
       2: { title: 'Mira la primera cifra', text: 'Si tienen las mismas cifras, mira la primera.\n213 es más pequeño que 301.\nPorque 2 es más pequeño que 3.' },
-      3: { title: 'Si empatan, sigue', text: '245 y 263 empiezan igual, con 2.\nMira la segunda cifra: el 4 es más pequeño que el 6.\nPor eso 245 es más pequeño que 263.' },
+      3: { title: 'Si empatan, sigue', text: '245 y 263 empiezan igual, con 2.\nSi las cifras de la izquierda son iguales, compara las de la derecha.\nEl 4 es más pequeño que el 6, por eso 245 es más pequeño que 263.' },
       4: { title: 'El signo <', text: 'El signo < es como un pico.\nEl pico siempre apunta al número más pequeño.\nEn 2 < 5, el pico apunta al 2.' },
       5: { title: 'De menor a mayor', text: 'Ordenar es poner primero el más pequeño.\nAl final va el más grande.\nEn la recta, lo que está a la izquierda es más pequeño.' },
-      6: { title: 'De mayor a menor', text: 'De mayor a menor es poner primero el más grande.\nAl final va el más pequeño.\nEn la recta, lo que está a la derecha es más grande.' }
+      6: { title: 'De mayor a menor', text: 'De mayor a menor es poner primero el más grande.\nAl final va el más pequeño.' }
     },
 
     real: {

@@ -58,10 +58,10 @@
     concept: {
       1: { title: 'More digits, bigger', text: 'A number with more digits is bigger.\n9 is less than 10.\n10 is less than 100.' },
       2: { title: 'Look at the first digit', text: 'If they have the same number of digits, look at the first one.\n213 is less than 301.\nBecause 2 is less than 3.' },
-      3: { title: 'If they tie, go on', text: '245 and 263 start the same, with 2.\nLook at the second digit: 4 is less than 6.\nSo 245 is less than 263.' },
+      3: { title: 'If they tie, go on', text: '245 and 263 start the same, with 2.\nIf the digits on the left are the same, compare the ones on the right.\nThe 4 is less than the 6, so 245 is less than 263.' },
       4: { title: 'The < sign', text: 'The < sign is like a beak.\nThe beak always points to the smaller number.\nIn 2 < 5, the beak points to 2.' },
       5: { title: 'From smallest to largest', text: 'To order is to put the smallest first.\nThe largest goes last.\nOn a line, the one on the left is smaller.' },
-      6: { title: 'From largest to smallest', text: 'From largest to smallest is to put the largest first.\nThe smallest goes last.\nOn a line, the one on the right is bigger.' }
+      6: { title: 'From largest to smallest', text: 'From largest to smallest is to put the largest first.\nThe smallest goes last.' }
     },
 
     real: {

@@ -83,6 +83,10 @@
   border-color: var(--mod-razonamiento);
   color: var(--mod-razonamiento);
 }
+.ns-muted {
+  color: #767682;
+  color: color-mix(in srgb, var(--color-text) 60%, var(--color-surface));
+}
 .ns-sep {
   color: var(--color-text-soft);
   font-size: 1.3rem;
