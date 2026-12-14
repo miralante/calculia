@@ -35,7 +35,6 @@
   var slideNext = $('#slideNext');
   var slideBar = $('#progressBar');
   var slideBarFill = $('#progressFill');
-  var slideFinish = $('#slideFinish');
   var slideControls = $('#slideControls');
   /* The restart button: built from the one shared definition (assets/js/restart-button.js). */
   var restartSlot = $('#slideRestartSlot');
@@ -372,11 +371,12 @@
     slideBar.setAttribute('aria-valuemax', String(TOTAL));
     slideBar.setAttribute('aria-valuenow', String(slideIndex + 1));
     slideBarFill.style.width = ((slideIndex + 1) / TOTAL * 100) + '%';
-    /* On the last slide the arrows leave: the activity ends there, or starts again from the first slide. */
+    /* On the last slide the arrows leave: «Empezar otra vez» (a flow button, beside «Salir») takes
+       their place and starts again from the first slide. Reaching the last slide is the end. */
     var last = slideIndex === TOTAL - 1;
     slideControls.classList.toggle('hidden', last);
     slideRestart.classList.toggle('hidden', !last);
-    slideFinish.classList.toggle('hidden', !last);
+    if (last) finishActivity();
   }
 
   /* No loop: ← stops at the first slide, and → at the last one (which has no arrows). */
@@ -385,19 +385,17 @@
     renderSlide();
   }
 
-  /* ---- Cierre ---- */
+  /* ---- Cierre ----
+     There is no «Terminar» button: «Salir» (the flow block) is the exit. The star is given
+     the first time the last slide is reached, once per visit to the page. */
   function finishActivity() {
     if (!awardedThisRun) {
       progress.stars += 1;
       progress.completedRounds = (progress.completedRounds || 0) + 1;
       awardedThisRun = true;
       save();
+      paintStars();
     }
-    /* The gallery stays on its last slide. «A por más» only closes the achievement
-       screen: the person stays here («Empezar otra vez» or «← Volver»). Restarting
-       the activity from there made every close show the first slide again and loop. */
-    App.feedback.celebrate(App.i18n.t('endTitle'), null, App.feedback.starsGoal(progress.stars));
-    paintStars();
   }
 
   function restart() {
@@ -408,7 +406,6 @@
 
   /* ---- Eventos ---- */
   App.utils.bindCarousel({ prev: slidePrev, next: slideNext, card: document.querySelector('.slide-card') }, goSlide);
-  slideFinish.addEventListener('click', finishActivity);
   slideRestart.addEventListener('click', function () { slideIndex = 0; renderSlide(); });
   /* btnRepeat was removed during the 25-activity end-stage cleanup
      (memory entry 2026-10-13). If a future batch re-adds the button,

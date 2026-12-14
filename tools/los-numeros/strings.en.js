@@ -45,7 +45,6 @@
     /* ---- Comparison slides: title only ---- */
 
     /* ---- End ---- */
-    finish: 'Finish →',
     endTitle: 'You are done!',
     endSummary: 'You have looked at the four kinds of numbers. You now have {stars} {starsWord}.',
     btnMenu: 'Back to start',

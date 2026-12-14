@@ -106,7 +106,6 @@ async function readCard(page) {
     examples: await visible('#slideReal') ? await page.$$eval('#slideReal li .ex-text', els => els.map(e => e.textContent)) : [],
     examplePictures: await page.$$eval('#slideReal li .ex-pic svg', els => els.length),
     arrows: await visible('#slideControls'),
-    finish: await visible('#slideFinish'),
     restart: await visible('#slideRestart'),
   };
 }
@@ -139,7 +138,6 @@ async function checkCard(page, index, locale) {
 
   const isLast = index === TOTAL - 1;
   assert.equal(got.arrows, !isLast, `${at}: arrows are shown except on the last slide`);
-  assert.equal(got.finish, isLast, `${at}: "Terminar" only on the last slide`);
   assert.equal(got.restart, isLast, `${at}: "Empezar otra vez" only on the last slide`);
   return got;
 }
@@ -197,14 +195,13 @@ async function testFinishGivesOneStarAndKeepsIt(browser, base) {
   const { context, page, errors } = await openGallery(browser, base, 'es');
   try {
     for (let i = 0; i < TOTAL - 1; i++) await page.locator('#slideNext').click();
-    await page.locator('#slideFinish').click();
-    await page.waitForSelector('#app-celebration:not(.hidden)');
-    assert.equal(await page.textContent('#stars'), '1 ⭐', 'finishing gives one star');
+    /* No «Terminar» button: reaching the last slide is the end, and it gives the star. */
+    assert.equal(await page.textContent('#stars'), '1 ⭐', 'reaching the last slide gives one star');
     /* The star is kept after a reload. */
     await page.reload();
     await page.waitForSelector('#slideTitle:not(:empty)');
     assert.equal(await page.textContent('#stars'), '1 ⭐', 'the star is still there after a reload');
-    assert.deepEqual(errors, [], 'no page errors while finishing');
+    assert.deepEqual(errors, [], 'no page errors on the last slide');
   } finally {
     await context.close();
   }
@@ -223,7 +220,7 @@ async function testStartOverFromTheLastSlide(browser, base) {
 
 async function testBackFromTheFirstSlideStays(browser, base) {
   /* No loop, as app.js documents (goSlide clamps the index): ← on the first slide stays on it.
-     The way round is «→», and on the last slide the way forward is «Terminar» or «Empezar otra vez». */
+     The way round is «→», and on the last slide the way forward is «Empezar otra vez» (in the flow block). */
   const { context, page } = await openGallery(browser, base, 'es');
   try {
     await page.locator('#slidePrev').click();

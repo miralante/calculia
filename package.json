@@ -22,6 +22,7 @@
     "test:body": "node scripts/browser/body-contains-check.js",
     "test:parity-split": "node scripts/browser/parity-split-test.js",
     "test:header": "node scripts/browser/header-test.js",
+    "test:flow-order": "node scripts/browser/flow-order-test.js",
     "test:hub-header": "node scripts/browser/hub-header-test.js",
     "test:contrast": "powershell -ExecutionPolicy Bypass -File ..\\contrast\\check-contrast.ps1"
   },

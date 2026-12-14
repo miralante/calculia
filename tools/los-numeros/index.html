@@ -26,8 +26,9 @@
 
     <!-- Explanation (screenLearn): the gallery of 7 slides, one section, no test.
          Mismo flujo que Formas: una sola card visible, ← / → para
-         cambiar. En el último slide las flechas desaparecen y se
-         ven "Empezar otra vez" y "Terminar". -->
+         cambiar. En el último slide las flechas desaparecen y aparece
+         "Empezar otra vez", que es un botón de flujo (va al bloque de
+         flujo, junto a "Salir"). -->
     <section id="screenLearn" data-body="screenLearn" class="stack screen-body">
       <div class="row center-row">
         <p data-suite-instruction class="instruction" data-i18n="galleryIntro">Mira y pasa las tarjetas.</p>
@@ -58,7 +59,6 @@
         <button type="button" class="btn btn-secondary" id="slideNext" aria-label="Siguiente">→</button>
       </div>
       <div id="slideRestartSlot"></div>
-      <button type="button" class="btn hidden" id="slideFinish" data-i18n="finish">Terminar →</button>
     </section>
 
     <!-- Cierre: sin test. +1 estrella por completar la actividad

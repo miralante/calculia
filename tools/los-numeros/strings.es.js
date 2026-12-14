@@ -45,7 +45,6 @@
     /* ---- Slides de comparación: solo título ---- */
 
     /* ---- Cierre ---- */
-    finish: 'Terminar →',
     endTitle: '¡Has terminado!',
     endSummary: 'Has repasado los cuatro tipos de números. Ahora tienes {stars} {starsWord}.',
     btnMenu: 'Volver al inicio',
