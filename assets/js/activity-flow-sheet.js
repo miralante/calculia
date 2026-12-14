@@ -108,7 +108,7 @@
     init: function (ctx) {
       if (ctx.config.skipReal) {
         var start = $('#introContinue');
-        start.textContent = t('ui.startTest');
+        (start.querySelector('span') || start).textContent = t('ui.startTest');
         start.className = 'btn';
       }
     },

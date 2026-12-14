@@ -16,7 +16,7 @@
 
     /* Screen texts (shared by the flow engine, assets/js/activity-flow.js). */
     ui: {
-      seeReal: 'See them in real life →',
+      seeReal: 'See them in real life',
       realLabel: 'Lines are all around us',
       hint: '🤔 Try again. Look at the picture calmly.'
     },

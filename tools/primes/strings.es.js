@@ -16,7 +16,7 @@
 
     /* Textos de la pantalla (los comparte el motor assets/js/activity-flow.js). */
     ui: {
-      seeReal: 'Verlos en la vida real →',
+      seeReal: 'Verlos en la vida real',
       realLabel: 'Los primos y los compuestos están en la vida diaria',
       hint: '🤔 Prueba otra vez. ¿Se puede repartir sin que sobre nada?',
       product: '{k} × {d} = {m}',

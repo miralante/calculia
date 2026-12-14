@@ -207,6 +207,9 @@
      inside the stage that is on screen, and the test paints it too. */
   var LEARN_BAR = '<div class="progress-bar" id="progressBar" data-suite-progress role="progressbar" aria-valuemin="0"><div class="progress-fill" id="progressFill"></div><span class="progress-text" id="progressText"></span></div>';
 
+  /* The arrow after the label of the buttons that go on: a stroke icon like the exit sign of the menu. */
+  var ARROW_ICON = '<svg class="btn-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><polyline points="12 5 19 12 12 19"/></svg>';
+
   var STAGES = [
     /* 1. Explanation: a line of text, an optional card, then slides with a
        drawing, one idea each. */
@@ -222,8 +225,8 @@
     '      <button type="button" class="btn btn-secondary" id="introNext" data-i18n-aria="ui.next" aria-label="Siguiente">→</button>',
     '    </div>',
     '  </article>',
-    '  <button type="button" class="btn btn-secondary hidden" id="introRestart" data-i18n="ui.startOver">Empezar otra vez</button>',
-    '  <button type="button" class="btn btn-secondary" id="introContinue" data-i18n="ui.seeReal">Ver ejemplos reales →</button>',
+    '  ' + App.restartButton.html('introRestart'),
+    '  <button type="button" class="btn btn-secondary" id="introContinue"><span data-i18n="ui.seeReal">Ver ejemplos reales</span>' + ARROW_ICON + '</button>',
     '  <button type="button" class="btn btn-secondary hidden" id="introBack" data-i18n="ui.menuBack">← Volver al menú</button>',
     '</div>',
     /* 2. Real life: one everyday example at a time. */
@@ -240,7 +243,7 @@
     '      <button type="button" class="btn btn-secondary" id="realNext" data-i18n-aria="ui.next" aria-label="Siguiente">→</button>',
     '    </div>',
     '  </article>',
-    '  <button type="button" class="btn btn-secondary hidden" id="realRestart" data-i18n="ui.startOver">Empezar otra vez</button>',
+    '  ' + App.restartButton.html('realRestart'),
     '  <button type="button" class="btn" id="realContinue" data-i18n="ui.startTest">Empezar a practicar →</button>',
     '</div>'
   ].join('\n');

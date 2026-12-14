@@ -36,6 +36,10 @@
   var slideBarFill = $('#progressFill');
   var slideFinish = $('#slideFinish');
   var slideControls = $('#slideControls');
+  /* The restart button: built from the one shared definition (assets/js/restart-button.js). */
+  var restartSlot = $('#slideRestartSlot');
+  restartSlot.innerHTML = App.restartButton.html('slideRestart');
+  App.i18n.apply(restartSlot);
   var slideRestart = $('#slideRestart');
 
   /* ---- Persistencia ---- */

@@ -16,7 +16,7 @@
 
     /* Screen texts (shared by the flow engine, assets/js/activity-flow.js). */
     ui: {
-      seeReal: 'See them in real life →',
+      seeReal: 'See them in real life',
       realLabel: 'Primes and composites are in everyday life',
       hint: '🤔 Try again. Can it be shared with nothing left over?',
       product: '{k} × {d} = {m}',

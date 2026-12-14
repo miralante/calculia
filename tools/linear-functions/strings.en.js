@@ -35,7 +35,7 @@
 
     /* The shared screens (slides, examples, menu, test) take their texts from here. */
     ui: {
-      seeReal: 'See them in real life →',
+      seeReal: 'See them in real life',
       realLabel: 'Functions are all around you',
       menuInstruction: 'Choose what you want to practise',
       menuTitle: 'Practise with one activity',

@@ -16,7 +16,7 @@
 
     /* Textos de la pantalla (los comparte el motor assets/js/activity-flow.js). */
     ui: {
-      seeReal: 'Verlas en la vida real →',
+      seeReal: 'Verlas en la vida real',
       realLabel: 'Las rectas están a nuestro alrededor',
       hint: '🤔 Prueba otra vez. Mira el dibujo con calma.'
     },

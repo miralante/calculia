@@ -59,7 +59,7 @@
     introSolidText: 'It is not flat. You can hold it, like a ball.',
     /* Screen texts (shared by the flow engine, assets/js/activity-flow.js). */
     ui: {
-      seeReal: 'See it in real life →',
+      seeReal: 'See it in real life',
       realLabel: 'Shapes are all around us',
       newRound: 'New round →',
       hint: '🤔 Try again. Look at the picture calmly.',

@@ -148,13 +148,13 @@
   function paintIntroContinue(ctx) {
     var button = $('#introContinue');
     if (skipsReal(ctx)) {
-      button.textContent = t(ctx.config.introContinueKey || 'ui.startTest');
+      (button.querySelector('span') || button).textContent = t(ctx.config.introContinueKey || 'ui.startTest');
       button.className = 'btn';
       return;
     }
     if (!isRule(ctx.config)) return;
     var reviewing = ctx.mode_state.reviewing;
-    button.textContent = t(reviewing ? 'ui.backToPractice' : 'ui.seeReal');
+    (button.querySelector('span') || button).textContent = t(reviewing ? 'ui.backToPractice' : 'ui.seeReal');
     button.className = reviewing ? 'btn' : 'btn btn-secondary';
   }
 

@@ -39,6 +39,19 @@ img, svg, canvas, input, select, textarea, button { max-width: 100%; }
 
 .btn-acierto { background: var(--color-success); }
 
+/* The circular arrow of «Empezar otra vez» (activity-flow.js): sized in the button's own type,
+   like the exit sign of the menu, so the button keeps the height of the other .btn of the row. */
+.btn-restart-icon,
+.btn-arrow-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.2em;
+}
+
+.btn-restart-icon { margin-inline-end: 0.4em; }
+.btn-arrow-icon { margin-inline-start: 0.4em; }
+
 /* Audio button (CLAUDE.md rule 4) */
 .btn-audio {
   background: var(--color-surface);

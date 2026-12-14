@@ -30,7 +30,7 @@
     counterBoth: 'Go up or down by {step} each time.',
     lineTotal: 'In total: {total}',
     counterBefore: 'Before:',
-    counterReset: '🔄 Start again',
+    counterReset: 'Start again',
     counterPlay: 'Let’s play →',
 
     /* Sequence questions. */

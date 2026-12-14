@@ -59,7 +59,7 @@
     introSolidText: 'No es plana. Es como una pelota que puedes coger.',
     /* Textos de la pantalla (los comparte el motor assets/js/activity-flow.js). */
     ui: {
-      seeReal: 'Ver en la vida real →',
+      seeReal: 'Ver en la vida real',
       realLabel: 'Las formas están a nuestro alrededor',
       hint: '🤔 Prueba otra vez. Mira el dibujo con calma.',
       menuInstruction: 'Elige qué quieres practicar.',

@@ -51,7 +51,7 @@
     paintIntro: function (ctx) {
       var last = ctx.state.intro === ctx.config.intro.length - 1;
       var button = $('#introContinue');
-      button.textContent = t(ctx.config.finishKey || 'ui.finish');
+      (button.querySelector('span') || button).textContent = t(ctx.config.finishKey || 'ui.finish');
       button.className = 'btn';
       button.classList.toggle('hidden', !last);
     },
