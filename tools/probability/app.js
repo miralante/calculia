@@ -285,7 +285,7 @@
      The bag is on the screen, with its colours named under it but not counted.
      The user counts and picks the fraction of the colour asked. */
   var PRACTICE_HTML = [
-    '<section id="screenGame" class="hidden stack">',
+    '<section id="screenGame" data-body="screenGame" class="hidden stack">',
     '  <p class="instruction" data-i18n="practice.pick">Mira la bolsa. Elige la probabilidad.</p>',
     '  <div class="card centered stack pr-game">',
     '    <p class="pr-ask" id="prAsk" aria-live="polite"></p>',

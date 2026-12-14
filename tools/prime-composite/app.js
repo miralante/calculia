@@ -187,7 +187,7 @@
      is composite. The first answer for each starting number gives one star.
      «Otro número de partida» draws a new starting number. */
   var PRACTICE_HTML = [
-    '<section id="screenGame" class="hidden stack">',
+    '<section id="screenGame" data-body="screenGame" class="hidden stack">',
     '  <p class="instruction" data-i18n="practice.pick">Elige otro número del 2 al 9.</p>',
     '  <div class="card centered stack pc-game">',
     '    <p data-i18n="practice.start">Número de partida</p>',

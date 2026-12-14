@@ -1041,7 +1041,8 @@
       } : null,
       /* The prefix of its own texts, when it has them (the sub-activities). */
       texts: act.texts || null,
-      buildRound: function (level) { return App.utils.shuffle(level.questions.slice()); }
+      /* A test has ten questions, drawn from the level's battery (diseno.md §14). */
+      buildRound: function (level) { return App.shuffle.draw(level.questions, 10); }
     };
   });
 

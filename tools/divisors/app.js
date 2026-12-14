@@ -49,7 +49,7 @@
      both numbers divide it exactly. The first answer for each starting number
      gives one star. «Otro número de partida» draws a new starting number. */
   var PRACTICE_HTML = [
-    '<section id="screenGame" class="hidden stack">',
+    '<section id="screenGame" data-body="screenGame" class="hidden stack">',
     '  <p class="instruction" data-i18n="practice.pick">Ahora elige tú un número del 1 al 9. Es el divisor.</p>',
     '  <div class="card centered stack div-game">',
     '    <p data-i18n="practice.start">Yo elijo este número</p>',

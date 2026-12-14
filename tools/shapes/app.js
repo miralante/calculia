@@ -458,7 +458,8 @@
     realVisualHtml: realVisualHtml,
     activities: SHEETS,
     /* The questions of the chosen level: each one is one slide of the test. */
-    buildRound: function (def, level) { return App.utils.shuffle(level.questions.slice()); },
+    /* A test has ten questions, drawn from the level's battery (diseno.md §14). */
+    buildRound: function (def, level) { return App.shuffle.draw(level.questions, 10); },
     makeQuestion: makeQuestion
   });
 })();

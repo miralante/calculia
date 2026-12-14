@@ -60,7 +60,7 @@
 
   /* ----------- Elements ----------- */
   var menuScreen = $('#screenMenu');
-  var taskScreen = $('#screenTask');
+  var taskScreen = $('#screenTest');
 
   var starsEl = $('#stars');
 

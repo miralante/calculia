@@ -84,7 +84,7 @@
 
   /* ---- Markup, built by the engine into the test stage ---- */
   var MARKUP = [
-    '<section id="screenGame" class="hidden stack">',
+    '<section id="screenGame" data-body="screenGame" class="hidden stack">',
     '  <p class="act-difficulty hidden" id="orderLevel"></p>',
     '  <div class="row center-row"><p data-suite-instruction class="instruction" id="orderPrompt" data-i18n="order.prompt"></p></div>',
     '  <article class="card centered stack act-card--order">',

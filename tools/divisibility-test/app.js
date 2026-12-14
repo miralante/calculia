@@ -163,7 +163,7 @@
 
   /* ---- Practice: the four games, one under the other, one for each rule ---- */
   var PRACTICE_HTML = [
-    '<section id="screenGame" class="hidden stack">',
+    '<section id="screenGame" data-body="screenGame" class="hidden stack">',
     '  <div class="stack" id="practiceGames"></div>',
     '</section>'
   ].join('\n');

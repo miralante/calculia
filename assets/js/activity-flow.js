@@ -113,6 +113,17 @@
 
   function hasMenu(config) { return !!config.activities && config.activities.length > 1; }
 
+  /* A page whose only practice is its own (ownTest) and that has no explanation (no slide with
+     content, no real-life example, no reminder) has no learning screen: its practice is the page's
+     only body, screenGame. Every other page keeps its explanation. */
+  function hasExplanation(config) {
+    if (!config.ownTest) return true;
+    var slides = config.intro || [];
+    var empty = slides.every(function (slide) { return !slide || Object.keys(slide).length === 0; });
+    var noReal = !config.real || config.real.length === 0;
+    return !(empty && noReal && !config.reminder);
+  }
+
   /* One button per activity; a pick calls onPick with its entry. */
   function paintMenu(ctx, onPick) {
     var cont = $('#activitiesMenu');
@@ -194,7 +205,7 @@
   /* The learning section (screenLearn) has three stages: the explanation, the real-life examples and
      the reminder. One of them shows at a time (ctx.showStage), so the page has one section for all of
      them and the sub-stages are its own blocks, with the ids below. */
-  var LEARN_OPEN = '<section id="screenLearn" data-suite-bar class="hidden stack screen-body">';
+  var LEARN_OPEN = '<section id="screenLearn" data-body="screenLearn" data-suite-bar class="hidden stack screen-body">';
   var LEARN_CLOSE = '</section>';
   var STAGE_IDS = { explain: '#learnExplain', real: '#learnReal', reminder: '#learnReminder' };
 
@@ -226,7 +237,7 @@
     '    </div>',
     '  </article>',
     '  ' + App.restartButton.html('introRestart'),
-    '  <button type="button" class="btn btn-secondary" id="introContinue"><span data-i18n="ui.seeReal">Ver ejemplos reales</span>' + ARROW_ICON + '</button>',
+    '  <button type="button" class="btn btn-secondary" data-suite-flow-button id="introContinue"><span data-i18n="ui.seeReal">Ver ejemplos reales</span>' + ARROW_ICON + '</button>',
     '  <button type="button" class="btn btn-secondary hidden" id="introBack" data-i18n="ui.menuBack">← Volver al menú</button>',
     '</div>',
     /* 2. Real life: one everyday example at a time. */
@@ -244,7 +255,7 @@
     '    </div>',
     '  </article>',
     '  ' + App.restartButton.html('realRestart'),
-    '  <button type="button" class="btn" id="realContinue" data-i18n="ui.startTest">Empezar a practicar →</button>',
+    '  <button type="button" class="btn" data-suite-flow-button id="realContinue" data-i18n="ui.startTest">Empezar a practicar →</button>',
     '</div>'
   ].join('\n');
 
@@ -256,7 +267,7 @@
     '    <h2 class="ref-title" id="reminderTitle"></h2>',
     '    <div class="reminder-body" id="reminderBody"></div>',
     '  </div>',
-    '  <button type="button" class="btn" id="reminderNext"></button>',
+    '  <button type="button" class="btn" data-suite-flow-button id="reminderNext"></button>',
     '</div>'
   ].join('\n');
 
@@ -420,7 +431,10 @@
            so its level and its rounds are counted. */
         current: (config.activities && config.activities.length === 1) ? config.activities[0] : null,
         slideBars: config.slideProgress !== false,
-        screens: mode.screens(config).concat(config.extraScreens || []),
+        explains: hasExplanation(config),
+        screens: mode.screens(config).concat(config.extraScreens || []).filter(function (id) {
+          return hasExplanation(config) || id !== '#screenLearn';
+        }),
         save: function () { App.storage.set(TOOL_ID, progress); },
         paintStars: function () { App.chrome.paintStars(progress.stars, $('#stars')); },
         show: function (screen) {
@@ -474,10 +488,12 @@
        the screen says so with data-suite-bar, and the bar is hidden without it. The
        test screen has one always: it is the page's only bar. */
     var learnOpen = ctx.slideBars
-      ? '<section id="screenLearn" data-suite-bar class="hidden stack screen-body">'
-      : '<section id="screenLearn" class="hidden stack screen-body">';
-    $('#activity').innerHTML = learnOpen + '\n' + LEARN_BAR + '\n' + STAGES + '\n' + (config.reminder ? REMINDER + '\n' : '') + LEARN_CLOSE + '\n' +
-      ctx.mode.markup(ctx) + (config.extraMarkup ? '\n' + config.extraMarkup : '');
+      ? '<section id="screenLearn" data-body="screenLearn" data-suite-bar class="hidden stack screen-body">'
+      : '<section id="screenLearn" data-body="screenLearn" class="hidden stack screen-body">';
+    var learnHtml = ctx.explains
+      ? learnOpen + '\n' + LEARN_BAR + '\n' + STAGES + '\n' + (config.reminder ? REMINDER + '\n' : '') + LEARN_CLOSE + '\n'
+      : '';
+    $('#activity').innerHTML = learnHtml + ctx.mode.markup(ctx) + (config.extraMarkup ? '\n' + config.extraMarkup : '');
     /* One column, top to bottom (design.md §3.5): the explanation, its game under the card when the slide has one
        (gameHtml, placed above the explanation's buttons), then the activity's own practice (pairedPractice) or test (pairedTest). Each game shows alone
        once it starts; the explanation never sits beside it. See .flow-stack in components.css. */
@@ -497,6 +513,8 @@
       if (config.pairedPractice && $('#screenGame')) stack.appendChild($('#screenGame'));
       if (config.pairedTest && $('#screenTest')) stack.appendChild($('#screenTest'));
     }
+    /* The explanation's wiring exists only when the page has an explanation (see hasExplanation). */
+    if (ctx.explains) {
     if (config.introHeading) $('#introHeading').textContent = config.introHeading();
     else removeNode('#introHeadingRow');
     if (config.introCard) {
@@ -516,8 +534,10 @@
       realContinue.textContent = t(config.realContinueKey);
       realContinue.className = 'btn btn-secondary';
     }
+    }
     ctx.paintStars();
 
+    if (ctx.explains) {
     /* Slides stop at the limits: ← stops at the first slide and → at the last one (no loop). */
     $('#introPrev').addEventListener('click', function () {
       ctx.state.intro = Math.max(0, ctx.state.intro - 1);
@@ -553,12 +573,13 @@
       paintReal(ctx);
     });
 
+    }
     ctx.mode.bind(ctx);
     if (ctx.mode.init) ctx.mode.init(ctx);
     /* The mode says where the activity starts: the slides, or the menu of activities. */
     if (ctx.mode.start) {
       ctx.mode.start(ctx);
-    } else {
+    } else if (ctx.explains) {
       paintIntro(ctx);
       ctx.showStage('explain');
     }

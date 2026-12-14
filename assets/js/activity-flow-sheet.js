@@ -43,7 +43,7 @@
   /* The test stage of this mode: the progress, the round, and the two buttons. */
   function sheetHtml(config) {
     var html = [
-      '<section id="screenTest" data-suite-bar class="hidden stack">',
+      '<section id="screenTest" data-body="screenTest" data-suite-bar class="hidden stack">',
       /* The page has ONE bar (the suite's #progressBar, in the learning screen): the
          sheet paints that same bar, and the chrome moves the row under the header to
          the screen that is on. */

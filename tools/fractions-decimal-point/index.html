@@ -30,7 +30,7 @@
     
 
     <!-- Explanation before the first round: what a fraction is, in three slides. -->
-    <section id="screenLearn" class="hidden stack screen-body">
+    <section id="screenLearn" data-body="screenLearn" class="hidden stack screen-body">
     <div id="learnExplain" class="stack">
       <div class="row center-row">
         <p data-suite-instruction class="instruction" id="introInstruction">Antes de jugar, mira cómo se lee una fracción.</p>
@@ -71,7 +71,7 @@
     </div>
     </section>
 
-    <section id="screenTest" class="hidden stack screen-body">
+    <section id="screenTest" data-body="screenTest" class="hidden stack screen-body">
       <div id="progressBar" class="progress-bar" data-suite-progress>
         <div class="progress-fill" id="progressFill"></div>
         <span class="progress-text" id="progressText">0 / 6</span>
@@ -98,7 +98,7 @@
     <!-- Poner la coma decimal (actividad 'coma'): el número sin separadores,
          con un hueco entre cada cifra. #commaBoard son las cifras y los huecos
          (botones); #commaTray es la coma que todavía no tiene sitio. -->
-    <section id="screenGame" class="hidden stack screen-body" aria-live="polite">
+    <section id="screenGame" data-body="screenGame" class="hidden stack screen-body" aria-live="polite">
       <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="comaProgressFill"></div></div>
       <p class="progress-text" id="comaProgressText"></p>
       <article class="card act-card--task">

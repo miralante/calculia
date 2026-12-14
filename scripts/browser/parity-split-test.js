@@ -4,7 +4,7 @@
    - tools/parity is the hub: its three cards sit in #screenMenu (the only page type with
      that section) and link to parity-learn, parity-group-basic and parity-group-big.
    - tools/parity-group-basic and tools/parity-group-big load with no page error and start
-     the sets game at once: eight number tiles in #screenAgrupa.
+     the sets game at once: eight number tiles in #screenGame.
    Their header (title, logo, subtitle) is checked by scripts/browser/hub-header-test.js.
    Run with: npm run test:parity-split
    Like parity-ui-test.js, it serves the static files itself, with no preview server. */
@@ -78,8 +78,8 @@ async function checkHub(browser, base) {
 async function checkGroupPage(browser, base, route) {
   const { context, page, errors } = await openPage(browser, base, route);
   try {
-    await page.waitForSelector('#screenAgrupa .order-tile', { state: 'attached', timeout: 10000 });
-    const tiles = await page.locator('#screenAgrupa .order-tile').count();
+    await page.waitForSelector('#screenGame .order-tile', { state: 'attached', timeout: 10000 });
+    const tiles = await page.locator('#screenGame .order-tile').count();
     assert.equal(tiles, TILES, `${route}: ${TILES} number tiles in the round`);
     assert.deepEqual(errors, [], `${route}: no page errors on load`);
     return `${route}: ${tiles} tiles, no page errors`;
