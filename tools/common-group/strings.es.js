@@ -11,13 +11,13 @@
 
     demo: { badge: 'Demo' },
     group: {
-      factor: { name: 'Factorización', detail: 'Descomponer un número en factores primos.' },
-      multiples: { name: 'Múltiplos', detail: 'Números que salen al multiplicar.' },
-      divisors: { name: 'Divisores', detail: 'Números que dividen a otro exacto.' },
-      primes: { name: 'Primo o compuesto', detail: 'Cuándo un número es primo y cuándo es compuesto.' },
-      divisibility: { name: 'Divisibilidad', detail: 'Cuándo un número se divide exacto.' },
-      divisor: { name: 'Máximo común divisor', detail: 'El mayor número que divide a dos.' },
-      multiple: { name: 'Mínimo común múltiplo', detail: 'El menor número que es múltiplo de dos.' }
+      factor: { name: 'Factorización', detail: 'Parte un número en sus factores primos.' },
+      multiples: { name: 'Múltiplos', detail: '¿Qué números salen al multiplicar?' },
+      divisors: { name: 'Divisores', detail: '¿Qué números caben en otro sin resto?' },
+      primes: { name: 'Primo o compuesto', detail: 'Descubre si un número es primo o compuesto.' },
+      divisibility: { name: 'Divisibilidad', detail: 'Trucos para saber si se divide exacto.' },
+      divisor: { name: 'Máximo común divisor', detail: 'El mayor número que divide a los dos.' },
+      multiple: { name: 'Mínimo común múltiplo', detail: 'El primer número que aparece en las tablas de los dos.' }
     }
   }, 'es');
 })();

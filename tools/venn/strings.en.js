@@ -1,5 +1,5 @@
 /* ============================================================
-   Calculia — Ben diagrams: texts (EN)
+   Calculia — Venn diagrams: texts (EN)
    Language-specific file. Same keys as strings.es.js.
    Loaded from index.html. The explanation comes first, then the game.
    Short sentences, one idea per sentence (easy read). The data that
@@ -9,14 +9,14 @@
   'use strict';
 
   App.i18n.register({
-    title: 'Ben diagrams',
+    title: 'Venn diagrams',
     btnMenu: 'Back to home',
     instructionIntro: 'Tap the things and see where they go.',
 
     /* The explanation: one idea per slide. */
     concept: {
       sets: {
-        title: 'Ben diagram',
+        title: 'Venn diagram',
         text: 'One circle is for fruits. The other is for red things. The apple is in both.'
       },
       union: {

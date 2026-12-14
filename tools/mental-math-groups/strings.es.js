@@ -22,10 +22,10 @@
     leyendaDecenasTxt: 'decenas',
     leyendaCentenasTxt: 'centenas',
     activity: {
-      anchors: { name: 'Sumar y restar 1, 5 y 10', detail: 'Empieza por lo más fácil.', instruction: 'Mira el dibujo. Una barra es 10. Un punto suelto es 1.' },
-      restar: { name: 'Restar', detail: 'Quitar y contar lo que queda.', instruction: 'Restar es quitar. Cuenta los puntos que no tienen una cruz.' },
-      cabeza: { name: 'De cabeza', detail: 'Calcula sin papel.', instruction: 'Piensa el resultado de cabeza. Fíjate en la cifra que cambia.' },
-      groups: { name: 'Contar en grupos', detail: 'Decenas, centenas, millares y docenas.', instruction: 'Mira el grupo y di cuántos hay.' }
+      anchors: { name: 'Sumar y restar 1, 5 y 10', detail: 'Empieza por lo fácil: 1, 5 y 10 te ayudan mucho.', instruction: 'Mira el dibujo. Una barra es 10. Un punto suelto es 1.' },
+      restar: { name: 'Restar', detail: 'Quita y cuenta lo que queda.', instruction: 'Restar es quitar. Cuenta los puntos que no tienen una cruz.' },
+      cabeza: { name: 'De cabeza', detail: '¿Cuánto da? Calcula sin papel.', instruction: 'Piensa el resultado de cabeza. Fíjate en la cifra que cambia.' },
+      groups: { name: 'Contar en grupos', detail: '¿Cuántos grupos hay? Decenas, centenas y más.', instruction: 'Mira el grupo y di cuántos hay.' }
     },
 
     /* ============================================================

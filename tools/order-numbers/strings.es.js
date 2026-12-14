@@ -10,11 +10,11 @@
     instruction: 'Elige qué números quieres ordenar.',
 
     group: {
-      comparar: { name: 'Mayor, menor o igual', detail: 'Los signos <, > y =.' },
-      positives: { name: 'Ordenar positivos', detail: 'Pon los números positivos de menor a mayor.' },
-      negatives: { name: 'Ordenar negativos', detail: 'Pon los números negativos de menor a mayor.' },
-      fractions: { name: 'Ordenar fracciones', detail: 'Pon las fracciones de menor a mayor.' },
-      decimals: { name: 'Ordenar decimales', detail: 'Pon los decimales de menor a mayor.' }
+      comparar: { name: 'Mayor, menor o igual', detail: '¿Qué signo va entre los dos? <, > o =.' },
+      positives: { name: 'Ordenar positivos', detail: 'Pon en fila los positivos, del menor al mayor.' },
+      negatives: { name: 'Ordenar negativos', detail: 'Pon en fila los negativos, del menor al mayor.' },
+      fractions: { name: 'Ordenar fracciones', detail: '¿Qué fracción es la más pequeña? Ordénalas.' },
+      decimals: { name: 'Ordenar decimales', detail: '¿Qué decimal es el más pequeño? Ordénalos.' }
     }
   }, 'es');
 })();

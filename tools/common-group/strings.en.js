@@ -11,13 +11,13 @@
 
     demo: { badge: 'Demo' },
     group: {
-      factor: { name: 'Factorization', detail: 'Break a number into prime factors.' },
-      multiples: { name: 'Multiples', detail: 'Numbers you get by multiplying.' },
-      divisors: { name: 'Divisors', detail: 'Numbers that divide another one exactly.' },
-      primes: { name: 'Prime or composite', detail: 'When a number is prime and when it is composite.' },
-      divisibility: { name: 'Divisibility', detail: 'When a number divides exactly.' },
-      divisor: { name: 'Greatest common divisor', detail: 'The biggest number that divides two.' },
-      multiple: { name: 'Least common multiple', detail: 'The smallest number that is a multiple of two.' }
+      factor: { name: 'Factorization', detail: 'Break a number into its prime factors.' },
+      multiples: { name: 'Multiples', detail: 'Which numbers come out when you multiply?' },
+      divisors: { name: 'Divisors', detail: 'Which numbers fit into another with no remainder?' },
+      primes: { name: 'Prime or composite', detail: 'Find out if a number is prime or composite.' },
+      divisibility: { name: 'Divisibility', detail: 'Tricks to know if it divides exactly.' },
+      divisor: { name: 'Greatest common divisor', detail: 'The biggest number that divides both.' },
+      multiple: { name: 'Least common multiple', detail: 'The first number that appears in both times tables.' }
     }
   }, 'en');
 })();

@@ -122,8 +122,8 @@
       /* The activity's own name: the title of its page (the subactivity goes to the subtitle). */
       title: 'Even and odd',
       conoce: { name: 'Learn about even and odd numbers', detail: 'Look at the dots: one left alone or all paired up?' },
-      agrupaBasic: { name: 'Group the numbers from 0 to 9', detail: 'Even and odd with the basic numbers.' },
-      agrupaBig: { name: 'Group the numbers greater than 9', detail: 'Even and odd with numbers of two digits or more.' }
+      agrupaBasic: { name: 'Group the numbers from 0 to 9', detail: 'Even or odd? Group the small numbers.' },
+      agrupaBig: { name: 'Group the numbers greater than 9', detail: 'Even or odd? Group numbers with two digits or more.' }
     },
 
     /* Group even and odd numbers: the sets game (in app.js). */

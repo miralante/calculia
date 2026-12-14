@@ -1,5 +1,5 @@
 /* ============================================================
-   Calculia — Diagramas de Ben: textos (ES)
+   Calculia — Diagramas de Venn: textos (ES)
    Archivo específico del idioma. Mismas claves que strings.en.js.
    Se carga desde index.html. La explicación va primero; luego el juego.
    Frases cortas, una idea por frase (UNE 153101). Los datos que
@@ -9,7 +9,7 @@
   'use strict';
 
   App.i18n.register({
-    title: 'Diagramas de Ben',
+    title: 'Diagramas de Venn',
     btnMenu: 'Volver al inicio',
     instructionIntro: 'Toca las cosas y mira dónde van.',
 

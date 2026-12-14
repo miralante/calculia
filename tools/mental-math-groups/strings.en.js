@@ -22,10 +22,10 @@
     leyendaDecenasTxt: 'tens',
     leyendaCentenasTxt: 'hundreds',
     activity: {
-      anchors: { name: 'Add and take away 1, 5 and 10', detail: 'Start with the easiest.', instruction: 'Look at the picture. A bar is 10. A loose dot is 1.' },
+      anchors: { name: 'Add and take away 1, 5 and 10', detail: 'Start with the easy part: 1, 5 and 10 help a lot.', instruction: 'Look at the picture. A bar is 10. A loose dot is 1.' },
       restar: { name: 'Subtract', detail: 'Take away and count what is left.', instruction: 'Subtracting is taking away. Count the dots that do not have a cross.' },
-      cabeza: { name: 'Mental math', detail: 'Calculate without paper.', instruction: 'Think of the result in your head. Look at the digit that changes.' },
-      groups: { name: 'Count in groups', detail: 'Tens, hundreds, thousands and dozens.', instruction: 'Look at the group and say how many there are.' }
+      cabeza: { name: 'Mental math', detail: 'What is it? Work it out without paper.', instruction: 'Think of the result in your head. Look at the digit that changes.' },
+      groups: { name: 'Count in groups', detail: 'How many groups? Tens, hundreds and more.', instruction: 'Look at the group and say how many there are.' }
     },
 
     /* ============================================================
