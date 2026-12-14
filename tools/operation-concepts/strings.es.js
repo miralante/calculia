@@ -34,7 +34,7 @@
       calcValue: '{T} ÷ {e} = {v}',
       relationLine: '{g} × {e} = {T}',
       calcWhole: 'Antes de la coma: {q} paquetes llenos.',
-      calcDecimal: 'Después de la coma: {dec}, es decir, {r} de {e} partes de un paquete.',
+      calcDecimal: 'Después de la coma: {dec}. Es {r} de {e} partes.',
       decimalSep: ',',
       fillInstructionAdd: 'Añade manzanas hasta tener {n}.',
       fillInstructionSub: 'Pon monedas hasta tener {n}.',
@@ -95,8 +95,8 @@
         },
         real: {
           1: 'Tienes 3 galletas y te compras 2 más: ahora tienes 5.',
-          2: 'Suben 2 personas en una parada y 2 en la siguiente: van 4.',
-          3: 'Tienes 2 euros en una mano y 5 en la otra: tienes 7 euros.'
+          2: 'Suben 2 personas en una parada y 2 en la siguiente. Van 4.',
+          3: 'Tienes 2 euros en una mano y 5 en la otra. Son 7 euros.'
         }
       },
       sub: {
@@ -115,8 +115,8 @@
         name: 'Multiplicar', symbolName: 'Multiplicar', detail: 'Repetir el mismo grupo muchas veces.',
         intro: {
           1: { title: 'Multiplicar es repetir un grupo', text: 'Este es un grupo de 4 pilas. Repítelo 3 veces.' },
-          2: { title: 'Es sumar lo mismo varias veces', text: '3 × 4 se lee «3 veces 4»: el 4 se repite 3 veces.' },
-          3: { title: 'Cambiar el orden de los grupos', text: '4 grupos de 3 también son 12: 3 + 3 + 3 + 3 = 12.' },
+          2: { title: 'Es sumar lo mismo varias veces', text: '3 × 4 se lee «3 veces 4». El 4 se repite 3 veces.' },
+          3: { title: 'Cambiar el orden de los grupos', text: '4 grupos de 3 también son 12. Es 3 + 3 + 3 + 3.' },
           4: { title: 'El orden no cambia el total', text: '3 × 4 = 4 × 3. El total es 12 en los dos casos.' }
         },
         real: {
@@ -132,24 +132,24 @@
           1: { title: 'Cada parte de la división tiene nombre', text: '7 es el dividendo: lo que se reparte. 3 es el divisor, y 2 es el cociente: el resultado. 1 es el resto: lo que sobra.' },
           2: { title: 'Dividir es repartir en partes iguales', text: 'Reparte 6 bolas entre 2 amigos: a cada uno le tocan 3.' },
           3: { title: 'Dividir también es agrupar y contar cuántos grupos salen', text: '6 bolas en paquetes de 2: salen 3 paquetes.' },
-          4: { title: 'Puede sobrar', text: '7 bolas en paquetes de 3: salen 2 paquetes llenos y sobra 1. Es la división con resto.' },
+          4: { title: 'Puede sobrar', text: 'Con 7 bolas en paquetes de 3, salen 2 paquetes llenos. Sobra 1. Es la división con resto.' },
           5: { title: 'Dividir es lo contrario de multiplicar', text: 'Multiplicas: 4 × 2 = 8. Divides: 8 ÷ 2 = 4. Si sabes una, sabes la otra.' },
           6: { title: 'La parte entera: los paquetes llenos', text: '7 bolas en paquetes de 3: se llenan 2 paquetes. Esos 2 son la parte entera.' },
-          7: { title: 'La calculadora: lo de antes de la coma', text: 'La calculadora dice 2,333… Lo que está antes de la coma es la parte entera: 2 paquetes llenos.' },
-          8: { title: 'Después de la coma: la parte decimal', text: '13 ÷ 5 = 2,6. El 2 son paquetes llenos. El 0,6 es lo que sobra: 3 de 5 partes de un paquete.' }
+          7: { title: 'La calculadora: lo de antes de la coma', text: 'La calculadora dice 2,333… El 2 son paquetes llenos.' },
+          8: { title: 'Después de la coma: la parte decimal', text: '13 ÷ 5 = 2,6. El 2 son paquetes llenos. El 0,6 es lo que sobra: 3 de 5 partes.' }
         },
         real: {
-          1: 'Repartes 8 euros entre 4 amigos: a cada amigo le tocan 2 euros.',
+          1: 'Repartes 8 euros entre 4 amigos. A cada uno le tocan 2.',
           2: 'Tienes 6 libros y pones 2 en cada estante: necesitas 3 estantes.',
-          3: 'Tienes 8 galletas y las metes en cajas de 3: llenas 2 cajas y sobran 2.'
+          3: 'Tienes 8 galletas para meter en cajas de 3. Llenas 2 cajas y sobran 2.'
         }
       },
       fac: {
         name: 'Factorial', detail: 'Qué significa el signo «!» y cómo se calcula.',
         intro: {
           1: { title: '¿Qué es un factorial?', text: '3! se lee «3 factorial». Se multiplica hacia atrás, desde el número hasta el 1.' },
-          2: { title: 'Cada paso multiplica por un número menos', text: 'Primero 4 × 3, luego 12 × 2 y después 24 × 1.' },
-          3: { title: 'Recuérdalo', text: 'Empiezas por el número y bajas de uno en uno hasta el 1. Luego multiplicas todos esos números.' }
+          2: { title: 'Cada paso multiplica por un número menos', text: 'Primero 4 × 3. Luego 12 × 2. Después 24 × 1.' },
+          3: { title: 'Recuérdalo', text: 'Empieza en el número. Baja de uno en uno hasta el 1. Luego multiplica todos esos números.' }
         }
       },
       pow: {
@@ -168,7 +168,7 @@
     /* Preguntas de «¿qué operación usarías?». Cada una describe una situación. */
     picks: {
       prompt: '¿Qué operación usarías?',
-      hint: '🤔 Piensa qué pasa: ¿se juntan, se quitan, se repiten o se reparten?',
+      hint: '🤔 ¿Se juntan, se quitan, se repiten o se reparten?',
       add1: 'En el autobús hay 12 personas y suben 3 más.',
       add2: 'Tienes 2 euros y te dan 5.',
       add3: 'En la tienda hay 9 personas y entran 6 más.',
@@ -184,7 +184,7 @@
       mul3: 'Hay 3 filas de 5 sillas.',
       mul4: 'Cada persona tiene 4 canicas. Hay 6 personas.',
       mul5: 'Una pizza tiene 8 trozos y compras 2 pizzas.',
-      div1: 'Tienes 6 trozos de pizza y los repartes entre 2 amigos, todos igual.',
+      div1: 'Tienes 6 trozos de pizza. Los repartes entre 2 amigos por igual.',
       div2: 'Tienes 8 pegatinas y pones 2 en cada hoja.',
       div3: 'Tienes 12 galletas y las repartes entre 4 amigos, todas igual.',
       div4: 'Tienes 15 caramelos y los metes en bolsas de 3, todas igual.',
@@ -211,22 +211,22 @@
       },
       more: {
         prompt: 'Hay {a} y se añaden {b} más. ¿Cuántos hay ahora?',
-        hint: '🤔 Empieza por lo que ya había y cuenta lo que se añade.',
+        hint: '🤔 Empieza por lo que ya hay. Cuenta lo que se añade.',
         explain: 'Añadimos {b} a los {a} que había: son {T} en total.'
       },
       swap: {
         prompt: '¿Qué suma da lo mismo que {a} + {b}?',
         hint: '🤔 Cambia el orden de los números: ¿cambia el total?',
-        explain: '{a} + {b} es lo mismo que {b} + {a}: el total es {T}.'
+        explain: '{a} + {b} es lo mismo que {b} + {a}. El total es {T}.'
       },
       swapTimes: {
         prompt: '¿Qué multiplicación da lo mismo que {g} × {e}?',
         hint: '🤔 Gira los grupos: ¿cambia el total?',
-        explain: '{g} × {e} es lo mismo que {e} × {g}: el orden no cambia el total.'
+        explain: '{g} × {e} es lo mismo que {e} × {g}. El orden no cambia el total.'
       },
       take: {
         prompt: 'Tenías {n} y quitas {t}. ¿Cuántos quedan?',
-        hint: '🤔 Tacha lo que se va y cuenta lo que queda sin tachar.',
+        hint: '🤔 Tacha lo que se va. Cuenta lo que queda.',
         explain: 'Quitamos {t} de {n}: quedan {r}.'
       },
       gap: {
@@ -242,7 +242,7 @@
       repeat: {
         prompt: '¿Qué suma es lo mismo que {g} × {e}?',
         hint: '🤔 Escribe el grupo tantas veces como grupos hay, y súmalo.',
-        explain: '{g} × {e} es lo mismo que sumar {e} cada vez, {g} veces.'
+        explain: '{g} × {e} es sumar {e} cada vez, {g} veces.'
       },
       share: {
         prompt: 'Tienes {T} y los repartes entre {g} amigos, todos igual. ¿Cuántos le tocan a cada uno?',

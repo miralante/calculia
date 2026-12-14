@@ -122,7 +122,7 @@
       universe: 'Números',
       evenName: 'Pares',
       oddName: 'Impares',
-      prompt: 'Arrastra cada número a su conjunto, o toca un número y luego un conjunto.',
+      prompt: 'Arrastra cada número a su conjunto. O toca un número y luego un conjunto.',
       selected: 'Número {a} elegido: toca Pares o Impares.',
       wrong: '{a} no va en {g}. Mira su última cifra.',
       wrongSingle: '{a} no va en {g}. Haz parejas con sus puntos y mira si sobra uno.',
@@ -138,7 +138,7 @@
        (cuántas parejas), un número de una sola cifra (se empareja entero) o
        un número de dos o más cifras (su última cifra). De una sola cifra no
        se habla de «la última cifra»: el número es su propia última cifra. */
-    explainDotsEven: '{a} es {p}: sus puntos van en {kp} {kw} y no sobra ninguno.',
+    explainDotsEven: '{a} es {p}. Sus puntos van en {kp} {kw}, sin sobrar.',
     explainDotsOdd: '{a} es {p}: sus puntos van en {kp} {kw} y sobra {k}.',
     explainSingleEven: '{a} es {p}: al hacer parejas no sobra ninguno.',
     explainSingleOdd: '{a} es {p}: al hacer parejas sobra {k}.',
@@ -146,6 +146,6 @@
 
     /* ---------- Cierre ---------- */
     parityFinalSummary: 'Has terminado {count} preguntas. Ya tienes {stars} {starsWord}.',
-    parityTransfer: 'Saber si un número es par o impar sirve para repartir en equipos o alternar turnos.'
+    parityTransfer: 'Saber si un número es par o impar sirve para repartir. Sirve también para alternar turnos.'
   }, 'es');
 })();

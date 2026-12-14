@@ -23,9 +23,9 @@
        for every question and said nothing. This one says what to do
        with the three drawings in front of you and never names the
        intruder. */
-    pistaIntruso: '🤔 «{elegida}» is not the odd one out: check whether two of the three go together and which one is left out.',
+    pistaIntruso: '🤔 «{elegida}» is not the odd one out. See which two go together.',
     refuerzoTitulo: 'Reinforcement',
     refuerzoIntro: "Let's repeat the {n} questions you missed until you get them all right.",
-    transfer: 'This will help you spot similarities and differences in real life: at the shop (\"does this go with this?\"), sorting laundry or arranging cutlery.'
+    transfer: 'It helps you spot likenesses and differences in real life.'
   }, 'en');
 })();

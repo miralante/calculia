@@ -28,7 +28,7 @@
       relEqual: 'equal to',
       compareAria: 'Two numbers: {a} and {b}. Which sign goes between them?',
       explainCompare: '{a} is {rel} {b}.',
-      hintCompare: '🤔 Look at which of the two is further right on the number line. With negatives, the one closer to zero is the greater.',
+      hintCompare: '🤔 Look at which one is furthest right on the line. With negatives, the one closest to zero is the biggest.',
       rowAria: 'Row of numbers: {row}. The gap needs a number.',
       hintSmallest: 'Count the digits of each number. The one with fewer digits is usually the smallest.',
       hintSmallestNeg: 'They are all negative. The one furthest from zero is the smallest.',
@@ -36,8 +36,8 @@
       hintLargestNeg: 'They are all negative. The one closest to zero is the largest.',
       hintOrder: 'Find the smallest number in the list first. Which row puts it at the start?',
       hintOrderNeg: 'They are all negative. The one furthest from zero goes first.',
-      hintBetween: 'Look for the number that is bigger than {a} and smaller than {b}.',
-      hintMissing: 'Look at the number on the left and the one on the right of the gap. Which one fits between them?',
+      hintBetween: 'Find a number bigger than {a} and smaller than {b}.',
+      hintMissing: 'Look at the number on the left and the one on the right. Which fits between them?',
       explainSmallest: '{v} is the smallest.',
       explainSmallestNeg: '{v} is the smallest: it is furthest from zero.',
       explainLargest: '{v} is the largest.',
@@ -47,9 +47,9 @@
       explainMissing: 'It goes {v}. The row, from smallest to largest: {list}.',
       /* The Socratic hint of the practice: one per way of telling two numbers apart (number-sort.js, methodOf). Here "far from zero" is the rule. */
       socratic: {
-        digits: 'Look at how many digits each number has. Which one is further from zero? For example, −100 has more digits than −20, and it is further from zero, so it is smaller.',
-        first: 'Both have the same number of digits. Look at the first digit. Which one is further from zero? For example, in −30 and −20, 3 is bigger than 2, so −30 is smaller.',
-        next: 'Both start the same. Look at the next digit, from left to right, where they first differ. Which one is further from zero? For example, in −25 and −21, 5 is bigger than 1, so −25 is smaller.'
+        digits: 'Count the digits in each number. Which is further from zero? For example: −100 is less than −20.',
+        first: 'Both have the same digits. Look at the first digit: which is further from zero? For example: −30 is less than −20.',
+        next: 'Both start the same. Look at the first digit that changes: which is further from zero? For example: −25 is less than −21.'
       }
     },
 
@@ -62,7 +62,7 @@
 
     concept: {
       1: { title: 'Below zero', text: 'Negative numbers are on the left of zero.\nThey are less than zero.' },
-      2: { title: 'Further away, smaller', text: 'Among negatives, the one furthest from zero is the smallest.\n−9 is less than −2.' },
+      2: { title: 'Further away, smaller', text: 'Among negatives, the one further from zero is the smallest. −9 is less than −2.' },
       3: { title: 'More digits, further away', text: 'If a negative has more digits, it is further from zero.\nSo −100 is less than −20.' },
       4: { title: 'The < sign', text: 'The < sign is like a beak.\nThe beak always points to the smaller number.\nIn −30 < −5, the beak points to −30.' },
       5: { title: 'Zero in the middle', text: 'Any negative is less than zero.\nZero is less than any positive number.' },

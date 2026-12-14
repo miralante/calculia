@@ -44,13 +44,13 @@
     expo: {
       comparar: {
         title: 'Greater, smaller or equal',
-        intro: 'To know which number is greater, look at the digits. Start from the left.',
+        intro: 'To tell which is bigger, read the digits from left to right.',
         bullets: [
           'If the first digit is already greater, that number is greater.',
           'If the digits are the same, look at the next one.',
           'If all digits are the same, the two numbers are equal.'
         ],
-        note: 'The sign opens towards the greater number: the open side is greater.'
+        note: 'The sign opens towards the bigger number.'
       },
       unidades: {
         slides: [
@@ -88,7 +88,7 @@
               '1 thousand = 10 hundreds = 1,000.',
               'In the number 4,000 there are 4 thousands.'
             ],
-            note: 'Large numbers are split into groups of three digits with a comma.'
+            note: 'Big numbers have a comma every three digits.'
           },
           {
             title: 'Ten thousands',
@@ -140,9 +140,9 @@
           { icon: '💶', text: '100 cents = 1 €. 10 cents = one tenth of a euro.' },
           { icon: '⏱️', text: '60 minutes = 1 hour. 60 seconds = 1 minute.' },
           { icon: '🏘️', text: 'A village of 4,000 people has 4 thousands.' },
-          { icon: '🚗', text: 'A new car costs €12,000: 1 ten thousand and 2 thousands.' },
+          { icon: '🚗', text: 'A car costs €12,000. The 1 is worth 10,000 and the 2 is worth 2,000.' },
           { icon: '🏟️', text: 'A stadium with 50,000 seats has 5 ten thousands.' },
-          { icon: '🏠', text: 'A house that costs €150,000: 1 hundred thousand and 5 ten thousands.' }
+          { icon: '🏠', text: 'A house costs €150,000. The 1 is worth 100,000 and the 5 is worth 50,000.' }
         ]
       },
     },
@@ -202,7 +202,7 @@
          number in front of you: the single old sentence ("Try again.
          Think calmly.") was the same for all of them. They give the
          strategy, never the answer. */
-      socraticCompare: '🤔 «{elegida}» is not the sign. Compare the biggest places of both numbers first: they decide which way the sign opens.',
+      socraticCompare: '🤔 «{elegida}» is not the sign. First compare the digits with the most value. They show which way the sign opens.',
       socraticBlocks: '🤔 «{elegida}» does not match the blocks. Count the blocks in each group, then put the totals together.',
       /* Interactive "escribir números" — typed-input practice with
          audio. "Generar" plays the number aloud, "Reproducir"
@@ -213,7 +213,7 @@
       escribirInputCheck: '✅ Check',
       escribirInputReveal: '👁 Show result',
       escribirInputIdleHint: 'Press «Generate» to hear the number.',
-      escribirInputNoAudio: 'Audio is not available in this browser — the number will be revealed when you tap «Show result».',
+      escribirInputNoAudio: 'This browser has no audio. The number appears when you tap «See result».',
       /* Interactive "leer números" — typed-input practice. The number
          is generated on demand, shown in words; the user types the
          numeric form. "Comprobar" validates, "Ver resultado" reveals. */
@@ -223,7 +223,7 @@
       lecturaInputReveal: '👁 Show result',
       lecturaInputIdleHint: 'Press «Generate» to start.'
     },
-    transfer: 'This will help you read large numbers or know which digit changes when you add 100.',
+    transfer: 'It helps you read big numbers. It also helps you see which digit changes when you add 100.',
 
     /* Feedback for the interactive "leer números" practice. The
        success / reveal messages live at the root so app.js can

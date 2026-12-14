@@ -51,9 +51,9 @@
     },
     activity: {
       unidades: { name: 'How long it lasts', detail: 'Days, weeks, months and years.', instruction: 'A week is 7 days. A year is 12 months and also 4 seasons. Count them on the strip: there is nothing to learn by heart.' },
-      semana: { name: 'The days of the week', detail: 'Monday to Sunday.', instruction: 'The week has 7 days and they always come in the same order: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday. Saturday and Sunday are the weekend. Look at the strip of days: the answer is there.' },
-      meses: { name: 'The months of the year', detail: 'January to December.', instruction: 'The year has 12 months and they always come in the same order: it starts in January and ends in December. After December, January starts again. Look at the grid of months: the answer is there.' },
-      estaciones: { name: 'The seasons', detail: 'Spring, summer, autumn and winter.', instruction: 'The year has 4 seasons: winter (January, February), spring (April, May), summer (July, August) and autumn (October, November). In winter it is cold and in summer it is hot. In spring the flowers come out and in autumn the leaves fall.' }
+      semana: { name: 'The days of the week', detail: 'Monday to Sunday.', instruction: 'The week has 7 days, in this order: Monday to Sunday. Saturday and Sunday are the weekend. Look at the days strip: the answer is there.' },
+      meses: { name: 'The months of the year', detail: 'January to December.', instruction: 'The year has 12 months, from January to December. After December comes January again. Look at the months chart: the answer is there.' },
+      estaciones: { name: 'The seasons', detail: 'Spring, summer, autumn and winter.', instruction: 'The year has 4 seasons. In winter it is cold and in summer it is hot. In spring flowers come out and in autumn leaves fall.' }
     },
     level: {
     },
@@ -98,15 +98,15 @@
          same for every question, so it said nothing. These never give the
          answer away — they give the strategy, which is what separates a
          Socratic hint from a spoiler. */
-      socraticDaySeq: '🤔 «{elegida}» does not come from counting from the marked day: look at the day on the strip and count from there.',
-      socraticDayGap: '🤔 «{elegida}» is not the missing day: look at the days on the strip and find the gap between them.',
-      socraticMonthSeq: '🤔 «{elegida}» is not the month that comes next: find the marked month on the strip of twelve and count from it.',
-      socraticMonthGap: '🤔 «{elegida}» is not the missing month: look at the months on the strip and find the gap between them.',
-      socraticSeason: '🤔 «{elegida}» is not the season of that card: look at the month on the card and the weather it usually brings.',
-      socraticHowManyIn: '🤔 «{elegida}» is not the count on the strip: count the pictures one by one.',
-      socraticLongerUnit: '🤔 «{elegida}» is not the right measure: look at which of the two measures fits inside the other.',
-      socraticSeasonMonth: '🤔 «{elegida}» does not fall in that season: look at the season in the drawing and which months belong to it.'
+      socraticDaySeq: '🤔 «{elegida}» is not the right day. Count from the day marked.',
+      socraticDayGap: '🤔 «{elegida}» is not the missing day. Find the gap between the days on the strip.',
+      socraticMonthSeq: '🤔 «{elegida}» is not the month that comes next. Count from the month marked on the strip.',
+      socraticMonthGap: '🤔 «{elegida}» is not the missing month. Find the gap between the months on the strip.',
+      socraticSeason: '🤔 «{elegida}» is not the season on that card. Look at the month on the card.',
+      socraticHowManyIn: '🤔 «{elegida}» is not the count on the strip. Count the pictures one by one.',
+      socraticLongerUnit: '🤔 «{elegida}» is not the right measure. See which one fits inside the other.',
+      socraticSeasonMonth: '🤔 «{elegida}» does not fall in that season. Look at which months make up the season in the picture.'
     },
-    transfer: 'This will help you know what day it is, write an appointment in the calendar and count how long is left until something you are waiting for.'
+    transfer: 'It helps you know today\'s date. You can write an appointment in the calendar. You can also count how long until something you wait for.'
   }, 'en');
 })();

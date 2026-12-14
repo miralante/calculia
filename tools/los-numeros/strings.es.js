@@ -20,9 +20,9 @@
     /* Características de cada tipo: se muestran en la card de
        exposición, debajo del dibujo. Cada rasgo va separado por « · ». */
     slideNaturalesTraits: 'Nunca son negativos · No tienen decimales',
-    slideEnterosTraits: 'Pueden ser negativos · El 0 separa los negativos de los positivos · No tienen decimales',
+    slideEnterosTraits: 'Pueden ser negativos. El 0 separa los negativos de los positivos. No tienen decimales.',
     slideFraccionesTraits: 'Las partes que tienes sobre cuántas partes iguales se divide',
-    slideDecimalesTraits: 'Tienen una coma (,) · Lo que va después de la coma vale menos de 1',
+    slideDecimalesTraits: 'Tienen una coma. Lo que va después de la coma vale menos de 1.',
     slideVsEnterosTitle: 'Naturales y Enteros',
     slideVsDecimalesTitle: 'Naturales y Decimales',
     title: 'Tipos de Números',
@@ -49,6 +49,6 @@
     endTitle: '¡Has terminado!',
     endSummary: 'Has repasado los cuatro tipos de números. Ahora tienes {stars} {starsWord}.',
     btnMenu: 'Volver al inicio',
-    transfer: 'Esto te servirá para saber qué tipo de número tienes delante: en una cuenta, en un precio, en una receta o en un termómetro.'
+    transfer: 'Te servirá para saber qué número tienes delante. Sirve en precios, recetas y termómetros.'
   }, 'es');
 })();

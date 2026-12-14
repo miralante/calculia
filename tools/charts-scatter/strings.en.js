@@ -79,14 +79,14 @@
       yellow: 'a yellow ball'
     },
     activity: {
-      dosCosas: { name: 'Two things at once', detail: 'Do they go together.', instruction: 'When two things are measured at the same time you can see whether they go together. Look at the cloud of dots from left to right: if the dots climb, when one goes up so does the other. If they fall, when one goes up the other goes down.' },
-      despues: { name: 'And then', detail: 'What is left in the bag.', instruction: 'If you take a ball out and do not put it back, next time there is one fewer. The bag is drawn before and after: count what is left.' },
-      combinaciones: { name: 'Combinations', detail: 'How many come out.', instruction: 'If you have several tops and several bottoms, you can dress in many different ways. All of them are drawn here: you only have to count them.' },
-      reparto: { name: 'Together or spread out', detail: 'How far apart they are.', instruction: 'Two groups can have the same number of measurements and be very close together or very far apart. Look at how far the marks of each one reach.' },
+      dosCosas: { name: 'Two things at once', detail: 'Do they go together.', instruction: 'If you measure two things at once, they may go together. If the dots go up, both go up. If they go down, when one goes up, the other goes down.' },
+      despues: { name: 'And then', detail: 'What is left in the bag.', instruction: 'If you do not put a ball back, one less is left. The bag is drawn before and after. Count what is left.' },
+      combinaciones: { name: 'Combinations', detail: 'How many come out.', instruction: 'With several shirts and trousers there are many ways to dress. All of them are drawn here. You only need to count them.' },
+      reparto: { name: 'Together or spread out', detail: 'How far apart they are.', instruction: 'Two groups can have the same total but be spread out differently. Look at where the marks start and end.' },
       pictograma: { name: 'Pictograms', detail: 'One picture, one thing.', instruction: 'In a pictogram each picture is one thing. To know how many there are, you count the pictures in that row. The longest row is the one with most.' },
-      barras: { name: 'Bar chart', detail: 'Read the length.', instruction: 'In a bar chart there are no pictures to count: you look at how far the bar reaches and read the number below. The longest bar is the one with most.' },
+      barras: { name: 'Bar chart', detail: 'Read the length.', instruction: 'In a bar chart there are no pictures to count. Look how far each bar goes and read its number. The longest bar has the most.' },
       tabla: { name: 'Tables', detail: 'Numbers only.', instruction: 'A table says the same as the chart, but only with numbers. You find the row and read its number.' },
-      media: { name: 'Share equally', detail: 'Everyone the same.', instruction: 'Sharing equally means putting it all together and giving it out again so everyone has the same. That is what the average is.' },
+      media: { name: 'Share equally', detail: 'Everyone the same.', instruction: 'Sharing equally means giving everyone the same amount. That is called the average.' },
       probabilidad: { name: 'Can it happen?', detail: 'Certain, it might, impossible.', instruction: 'Look at what is in the bag. If everything is that colour, taking one out is certain. If some are, it might happen; if none are, it is impossible.' }
     },
     level: {
@@ -126,8 +126,8 @@
       whichMost: 'Which is there most of?',
       whichLeast: 'Which is there least of?',
       mostRepeated: 'Which one comes up most?',
-      shareEqually: 'If they share it out so everyone has the same, how many does each one get?',
-      shareHint: 'Put it all together and give it out again, one at a time, until everyone has the same.',
+      shareEqually: 'If everyone gets the same, how much does each person get?',
+      shareHint: 'Gather everything and share it out one at a time.',
       chanceOf: 'You take a ball out of the bag without looking. Can you take out {thing}?',
       moreLikely: 'You take a ball out of the bag without looking. Which is more likely to come out?',
       moreLikelyHint: 'Whichever there is more of comes out more often.',
@@ -137,7 +137,7 @@
       pairHint: 'Each row has two bars. Compare the top one with the one below it.',
       pairAria: 'A chart with two series: {a} and {b}.',
       rangePrompt: 'From the lowest mark to the highest one, how many steps are there?',
-      rangeHint: 'Count the steps along the line from the first mark to the last one.',
+      rangeHint: 'Count from the first mark to the last one.',
       rangeAria: 'Marks on a line, from {low} to {high}.',
       chanceNumber: 'You take a ball out without looking. What is the chance it is {thing}?',
       chanceNumberHint: 'Count how many there are of that kind, and how many there are altogether.',
@@ -153,24 +153,24 @@
          same for every question, so it said nothing. These never give the
          answer away — they give the strategy, which is what separates a
          Socratic hint from a spoiler. */
-      socraticScatter: '🤔 «{elegida}» does not describe the cloud well: compare the first dot with the last one.',
-      socraticAfterDraw: '🤔 «{elegida}» does not count what is left: look at the second bag, one piece of that colour is already gone.',
-      socraticOutfits: '🤔 «{elegida}» does not match the grid: count the pairs one row and one column at a time.',
-      socraticSpread: '🤔 «{elegida}» is not the more spread-out line: compare the two lines and see which one has the marks further apart.',
-      socraticTwoDraws: '🤔 «{elegida}» does not count every pair: count each one in the results grid.',
-      socraticReadRow: '🤔 «{elegida}» is not the count of that row: look at the marked row and count its pictures one by one.',
-      socraticExtremeRow: '🤔 «{elegida}» is not the row you need: look at every row and compare the pictures without skipping one.',
-      socraticReadBar: '🤔 «{elegida}» does not match the bar: compare it with the scale of numbers beside it.',
-      socraticExtremeBar: '🤔 «{elegida}» is not the bar you need: look at all the bars and compare them by height.',
-      socraticReadTable: '🤔 «{elegida}» is not the number in that row: find the row you need and read the number beside it.',
-      socraticMode: '🤔 «{elegida}» is not the one that repeats most: look at which row appears most often in the table.',
-      socraticShare: '🤔 «{elegida}» does not share the total properly: gather what is in each row and share the total among them all.',
-      socraticChance: '🤔 «{elegida}» does not describe the bag correctly: look in the bag and check whether that piece is inside or not.',
-      socraticTwoSeries: '🤔 «{elegida}» does not compare the two bars well: compare the two in the same group, one with the other.',
-      socraticRange: '🤔 «{elegida}» is not the difference between marks: find the highest and the lowest, then count the gap.',
-      socraticChanceNumber: '🤔 «{elegida}» is not the number from that bag: count the ones of that colour first, and then the ones in the whole bag.',
-      socraticMoreLikely: '🤔 «{elegida}» is not the group with more: compare the two groups in the bag and see which one has more.'
+      socraticScatter: '🤔 «{elegida}» does not describe the cloud well. Compare the first dot with the last one.',
+      socraticAfterDraw: '🤔 «{elegida}» does not count what is left. Look at the second bag: one piece is already missing.',
+      socraticOutfits: '🤔 «{elegida}» does not match the grid. Count the pairs row by row.',
+      socraticSpread: '🤔 «{elegida}» is not the most spread-out line. See which one has its marks farther apart.',
+      socraticTwoDraws: '🤔 «{elegida}» does not count all the pairs. Count them one by one on the grid.',
+      socraticReadRow: '🤔 «{elegida}» is not the count for that row. Count its pictures one by one.',
+      socraticExtremeRow: '🤔 «{elegida}» is not the row you are looking for. Compare all the rows, without skipping any.',
+      socraticReadBar: '🤔 «{elegida}» does not match the bar. Compare it with the scale beside it.',
+      socraticExtremeBar: '🤔 «{elegida}» is not the bar you are looking for. Compare all the bars by their height.',
+      socraticReadTable: '🤔 «{elegida}» is not the number for that row. Find the row and read the number on its right.',
+      socraticMode: '🤔 «{elegida}» is not the one that repeats most. See which row appears most often.',
+      socraticShare: '🤔 «{elegida}» does not share the total well. Gather what each row has and share it among all.',
+      socraticChance: '🤔 «{elegida}» does not describe the bag well. Check whether that piece is inside.',
+      socraticTwoSeries: '🤔 «{elegida}» does not compare the bars well. Compare the two in the same group.',
+      socraticRange: '🤔 «{elegida}» is not the difference. Find the highest mark and the lowest mark.',
+      socraticChanceNumber: '🤔 «{elegida}» is not the number in the bag. Count first the ones of that colour.',
+      socraticMoreLikely: '🤔 «{elegida}» is not the group with more. Compare the two groups in the bag.'
     },
-    transfer: 'This will help you understand the charts that turn up in the news, on a poster at the health centre or on television.'
+    transfer: 'It will help you understand the charts in the news.'
   }, 'en');
 })();

@@ -50,11 +50,11 @@
       fold: 'doblar la ropa'
     },
     activity: {
-      porcentaje: { name: '¿Qué porcentaje es?', detail: 'De cada cien.', instruction: 'Un porcentaje dice cuántos son de cada cien. La cuadrícula tiene 100 cuadraditos: cuenta los pintados y ya tienes el porcentaje. Si hay 30 pintados, es el 30 por ciento.' },
-      dinero: { name: 'Rebajas', detail: 'Cuánto es y cuánto queda.', instruction: 'Un 50 por ciento es la mitad, y un 25 por ciento, la cuarta parte. Un 10 por ciento es una moneda de cada diez. Con las monedas delante se puede contar.' },
-      proporcion: { name: 'Por cada tanto', detail: 'Recetas que crecen.', instruction: 'En una receta, si pones el doble de una cosa, pon el doble de la otra; si no, ya no sabe igual. Mira las raciones dibujadas. Hay cosas que van al revés: si sois más para el mismo trabajo, se tarda menos.' },
-      limite: { name: 'Lo que me llega', detail: 'Cuántas puedo comprar.', instruction: 'Tienes un dinero y cada cosa tiene su precio. Ve quitando el precio de una cada vez. Cuando lo que queda ya no llega para otra, ese es el número: lo que queda te sobra.' },
-      escala: { name: 'Planos', detail: 'Un cuadrado vale metros.', instruction: 'En un plano todo está más pequeño de verdad. Cada cuadrado del plano vale unos metros de verdad: si cada uno vale 2 metros y hay 3 cuadrados, son 6 metros.' }
+      porcentaje: { name: '¿Qué porcentaje es?', detail: 'De cada cien.', instruction: 'Un porcentaje dice cuántos son de cada cien. La cuadrícula tiene 100 cuadraditos. Si cuentas 30 pintados, es el 30 por ciento.' },
+      dinero: { name: 'Rebajas', detail: 'Cuánto es y cuánto queda.', instruction: 'El 50 por ciento es la mitad. Un 10 por ciento es una moneda de cada diez. Cuenta las monedas delante.' },
+      proporcion: { name: 'Por cada tanto', detail: 'Recetas que crecen.', instruction: 'En una receta, si doblas una cosa, dobla todo. Hay cosas que van al revés. Si sois más para el mismo trabajo, se tarda menos.' },
+      limite: { name: 'Lo que me llega', detail: 'Cuántas puedo comprar.', instruction: 'Tienes un dinero y cada cosa tiene un precio. Quita un precio cada vez. Cuenta cuántas cosas puedes comprar antes de quedarte sin dinero.' },
+      escala: { name: 'Planos', detail: 'Un cuadrado vale metros.', instruction: 'En un plano todo está más pequeño. Cada cuadrado vale unos metros de verdad. Si cada cuadrado vale 2 metros, 3 cuadrados son 6 metros.' }
     },
     level: {
     },
@@ -76,7 +76,7 @@
       inverseHint: 'El trabajo es el mismo: los mismos cuadros, repartidos en {to} filas.',
       workAria: '{people} filas, una por persona, de {hours} horas cada una.',
       howManyFit: 'Tienes {budget} euros. Cada una de esas {thing} cuesta {price} euros. ¿Cuántas puedes comprar?',
-      fitHint: 'Ve quitando el precio de una cada vez, hasta que ya no llegue.',
+      fitHint: 'Quita un precio cada vez, hasta que ya no llegue.',
       whatIsLeft: 'Tienes {budget} euros y cada {thing} cuesta {price} euros. Compras todas las que puedas. ¿Cuánto dinero te sobra?',
       leftHint: 'Lo que sobra nunca llega para otra más.',
       budgetAria: '{budget} monedas de euro, y debajo el precio de una: {price} monedas.',
@@ -90,17 +90,17 @@
          única de antes («Prueba otra vez. Cuenta con calma lo que está
          pintado») era la misma para todas. No dan la respuesta, dan la
          estrategia. */
-      socraticReadPercent: '🤔 «{elegida}» no es el porcentaje de la cuadrícula: cuenta las filas y las columnas pintadas.',
-      socraticPickPercent: '🤔 «{elegida}» no es la cuadrícula que buscas: compara las tres y cuenta los pintados de cada una.',
-      socraticMoneyPart: '🤔 «{elegida}» no es la parte del porcentaje: mira qué monedas están marcadas, solo ésas son la parte.',
-      socraticMoneyLess: '🤔 «{elegida}» no es el precio con descuento: mira las monedas marcadas y quítaselas al precio que ves.',
-      socraticMoneyMore: '🤔 «{elegida}» no es el precio con subida: mira las monedas marcadas y añádelas al precio que ya tienes.',
-      socraticRatio: '🤔 «{elegida}» no cuadra con las raciones: mira las raciones dibujadas y compara la primera con las de al lado.',
-      socraticInverse: '🤔 «{elegida}» no es el tiempo que pide: cuenta cuántas filas de trabajo hay y cuánto dura cada una.',
-      socraticFit: '🤔 «{elegida}» no es cuántas cabe: mira el precio de una bajo el dinero y cuenta cuántas veces cabe.',
-      socraticLeft: '🤔 «{elegida}» no es lo que sobra: mira el precio de una y el dinero que tienes; lo que sobra es el resto.',
-      socraticScale: '🤔 «{elegida}» no es la medida real: mira el plano, cuenta los cuadrados y lee lo que vale cada uno.'
+      socraticReadPercent: '🤔 «{elegida}» no es el porcentaje de la cuadrícula. Cuenta las filas y las columnas pintadas.',
+      socraticPickPercent: '🤔 «{elegida}» no es la cuadrícula que buscas. Compara las tres y cuenta los pintados de cada una.',
+      socraticMoneyPart: '🤔 «{elegida}» no es la parte del porcentaje. Solo las monedas marcadas son la parte.',
+      socraticMoneyLess: '🤔 «{elegida}» no es el precio con descuento. Quita al precio las monedas marcadas.',
+      socraticMoneyMore: '🤔 «{elegida}» no es el precio con subida. Añade al precio las monedas marcadas.',
+      socraticRatio: '🤔 «{elegida}» no cuadra con las raciones. Compara la primera con las de al lado.',
+      socraticInverse: '🤔 «{elegida}» no es el tiempo que pide. Cuenta cuántas filas de trabajo hay y cuánto dura cada una.',
+      socraticFit: '🤔 «{elegida}» no es cuántas caben. Mira el precio de una bajo el dinero y cuenta cuántas veces cabe.',
+      socraticLeft: '🤔 «{elegida}» no es lo que sobra. Compara el precio de una con el dinero que tienes.',
+      socraticScale: '🤔 «{elegida}» no es la medida real. Cuenta los cuadrados y lee lo que vale cada uno.'
     },
-    transfer: 'Esto te servirá para entender las rebajas de una tienda, saber cuánto te descuentan de verdad, leer un plano o un mapa y saber para cuántas cosas te llega el dinero que llevas.'
+    transfer: 'Te servirá para entender las rebajas de una tienda. También para leer un plano y ver si el dinero te llega.'
   }, 'es');
 })();

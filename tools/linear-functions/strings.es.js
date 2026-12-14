@@ -30,7 +30,7 @@
       },
       origen: {
         title: 'Dónde empieza',
-        text: 'Si la recta pasa por el cero, es lineal: y = m · x. Si empieza en otro número, es afín: y = m · x + n. La n es ese número.'
+        text: 'Si la recta pasa por el cero, es lineal. Si empieza en otro número, es afín. La n es ese número de inicio.'
       }
     },
 
@@ -77,7 +77,7 @@
 
     endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
     btnMenu: 'Volver al inicio',
-    transfer: 'Te servirá para saber cuánto pagas en un taxi o cuánto tendrás ahorrado cada semana.',
+    transfer: 'Sirve para saber cuánto pagas en un taxi o cuánto ahorras.',
 
     gen: {
       /* --- las casillas --- */
@@ -85,15 +85,15 @@
       gridAria: 'Una cuadrícula con números en los bordes.',
       coordAria: 'x {x}, y {y}',
       coordHint: 'Primero x, el número de abajo. Después y, el de la izquierda.',
-      socraticCoord: '🤔 «{elegida}» no es la coordenada: baja desde el punto hasta el número de abajo y después sube hasta el de la izquierda.',
+      socraticCoord: '🤔 «{elegida}» no es la coordenada. Baja al número de abajo y luego mira el de la izquierda.',
       findPoint: '¿En qué dibujo está el punto en la casilla {where}?',
-      socraticFindPoint: '🤔 «{elegida}» no es el punto: busca el número de abajo y el de la izquierda, y el punto está donde se cruzan.',
+      socraticFindPoint: '🤔 «{elegida}» no es el punto. Busca el número de abajo y el de la izquierda. El punto está donde se cruzan.',
 
       /* --- la regla y la tabla --- */
       tablePrompt: 'Cuando x vale {x}, ¿cuánto vale y?',
       tableAria: 'Una tabla de x e y. Falta el valor de y cuando x vale {x}.',
       tableHint: 'Mira cuánto sube y de una fila a la siguiente.',
-      socraticTable: '🤔 «{elegida}» no encaja con la tabla: mira cuánto cambia y de una fila a la otra, y en qué número empieza.',
+      socraticTable: '🤔 «{elegida}» no encaja con la tabla. Mira cuánto cambia de una fila a otra.',
       explainLinear: 'Cada vez que x sube 1, y sube {m}. Con x = {x}: {m} · {x} = {y}.',
       explainAffine: 'Empieza en {n}. Cada vez que x sube 1, y sube {m}. Con x = {x}: {m} · {x} + {n} = {y}.',
 
@@ -102,20 +102,20 @@
       pointsAria: '{n} puntos en una cuadrícula.',
       dotLetters: 'ABCD',
       lineUpHint: 'Imagina una regla apoyada en los puntos: uno se queda fuera.',
-      socraticOffLine: '🤔 «{elegida}» no es el punto que se sale: fíjate en cuál no sigue la recta que forman los otros.',
+      socraticOffLine: '🤔 «{elegida}» no es el punto que se sale. Mira cuál no sigue la recta de los otros.',
       explainOffLine: 'Los otros tres sí están en la misma recta.',
       kindPrompt: 'Mira la recta. ¿Es lineal o afín?',
       kindHint: 'Lineal: pasa por el cero. Afín: no pasa por el cero.',
-      socraticKind: '🤔 «{elegida}» no describe la recta: mira la esquina de abajo a la izquierda y ve si la recta pasa por ahí.',
+      socraticKind: '🤔 «{elegida}» no describe la recta. Mira si la recta pasa por el origen.',
 
       /* --- cuánto sube y dónde empieza --- */
-      slopePrompt: 'Cada vez que avanzas una casilla a la derecha, ¿cuánto sube la recta?',
+      slopePrompt: 'Si avanzas una casilla a la derecha, ¿cuánto sube?',
       slopeHint: 'Mira dos puntos seguidos. ¿Cuánto sube de uno al otro?',
-      socraticSlope: '🤔 «{elegida}» no es lo que sube la recta: cuenta cuántas casillas sube cuando avanza una.',
+      socraticSlope: '🤔 «{elegida}» no es lo que sube la recta. Cuenta cuántas casillas sube al avanzar una.',
       explainSlope: 'Entre dos puntos seguidos, la recta sube {m}.',
       startPrompt: '¿En qué número empieza la recta?',
       startHint: 'Mira dónde toca la recta la línea de la izquierda.',
-      socraticStart: '🤔 «{elegida}» no es el punto de salida: busca el punto de la recta que está sobre la línea de la izquierda y lee su número.',
+      socraticStart: '🤔 «{elegida}» no es el punto de salida. Busca dónde corta la recta el eje de la izquierda.',
       explainStart: 'La recta empieza en {n}: ahí toca la línea de la izquierda.',
 
       machineIn: 'entra',

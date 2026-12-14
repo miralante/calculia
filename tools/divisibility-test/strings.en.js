@@ -30,9 +30,9 @@
       calcNoDecimals: 'no decimals: divides exactly',
       calcHasDecimals: 'with decimals: does not divide exactly',
       decimalSep: '.',
-      ruleCard2: 'Rule for 2: if it ends in 0, 2, 4, 6 or 8, it divides exactly by 2.',
-      ruleCard3: 'Rule for 3: if the sum of its digits divides exactly by 3, the number does too.',
-      ruleCard5: 'Rule for 5: if it ends in 0 or 5, it divides exactly by 5.',
+      ruleCard2: 'Rule of 2: an even last digit means it divides by 2.',
+      ruleCard3: 'Rule of 3: add the digits. If the sum is a multiple of 3, so is the number.',
+      ruleCard5: 'Rule of 5: ends in 0 or 5, divides exactly.',
       ruleCard10: 'Rule for 10: if it ends in 0, it divides exactly by 10.'
     },
 
@@ -41,11 +41,11 @@
       1: { title: 'Divisible: it comes out exact', text: '12 ÷ 3 = 4: nothing is left over. So 12 is divisible by 3.' },
       2: { title: 'Not divisible: something is left over', text: '13 ÷ 3 = 4 with 1 left over. That 1 is the remainder. So 13 is not divisible by 3.' },
       3: { title: 'The calculator: check for decimals', text: 'Divide with the calculator. If the screen shows a number with no decimals, it is divisible. If it shows decimals, it is not.' },
-      4: { title: 'Rule for 2: ends in an even digit', text: 'If it ends in 0, 2, 4, 6 or 8, it divides exactly by 2. I choose a number and you choose the divisor: I tell you if it comes out exact.' },
-      5: { title: 'Rule for 3: add the digits', text: 'Add the digits: if the sum divides exactly by 3, the number does too. I choose a number and you choose the divisor.' },
+      4: { title: 'Rule for 2: ends in an even digit', text: 'If it ends in an even digit, it divides exactly by 2. I pick a number. You pick the divisor, and I tell you if it divides exactly.' },
+      5: { title: 'Rule for 3: add the digits', text: 'Add the digits. If the sum divides by 3, so does the number. I pick a number and you pick the divisor.' },
       6: { title: 'Rule for 5: ends in 0 or 5', text: 'If it ends in 0 or 5, it divides exactly by 5. I choose a number and you choose the divisor.' },
       7: { title: 'Rule for 10: ends in 0', text: 'If it ends in 0, it divides exactly by 10. I choose a number and you choose the divisor.' },
-      8: { title: 'If the sum is not divisible by 3, neither is the number', text: 'Add the digits of 14: 1 + 4 = 5. Since 5 is not divisible by 3, 14 is not divisible by 3.' },
+      8: { title: 'If the sum is not divisible by 3, neither is the number', text: 'Add the digits of 14: 1 + 4 = 5. Since 5 is not divisible by 3, neither is 14.' },
       9: { title: 'What is left over is the remainder', text: '13 ÷ 5 = 2 with 3 left over. That 3 is the remainder: it does not fill a group of 5.' }
     },
 

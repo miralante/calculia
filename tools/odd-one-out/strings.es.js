@@ -23,9 +23,9 @@
        todas las preguntas y no decía nada. Esta dice qué hacer con los
        tres dibujos de esta pregunta y nunca dice cuál es el
        intruso. */
-    pistaIntruso: '🤔 «{elegida}» no es el intruso: mira si dos de los tres van juntos y cuál se queda fuera.',
+    pistaIntruso: '🤔 «{elegida}» no es el intruso. Mira cuáles dos van juntos.',
     refuerzoTitulo: 'Refuerzo',
     refuerzoIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
-    transfer: 'Esto te servirá para encontrar parecidos y diferencias en la vida real: en la compra ("¿esto va con esto?"), al recoger la ropa o al ordenar los cubiertos.'
+    transfer: 'Te servirá para ver parecidos y diferencias en la vida real.'
   }, 'es');
 })();

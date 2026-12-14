@@ -25,11 +25,11 @@
       },
       compositeMult: {
         title: 'It can be written as a multiplication',
-        text: '4 = 2 × 2, 6 = 2 × 3, 8 = 2 × 4 and 9 = 3 × 3. They are all composite.'
+        text: '4, 6, 8 and 9 can be multiplied. For example, 6 = 2 × 3. All are composite.'
       },
       compositeOther: {
         title: 'If it works another way, it is composite',
-        text: 'Tap a number of rows. 15 works in 3 rows of 5, and also in 5 rows of 3. That is why it is composite.'
+        text: 'Tap a number of rows. 15 fits in 3 rows of 5. So it is composite.'
       },
       compositeGrid: {
         title: 'Find the composites',
@@ -37,11 +37,11 @@
       },
       prime: {
         title: 'Prime number',
-        text: 'Tap a number of rows. 7 only makes 1 row of 7, or 7 rows of 1. That is why it is prime.'
+        text: 'Tap a number of rows. 7 fits only in 1 row of 7. So it is prime.'
       },
       one: {
         title: '1 is neither prime nor composite',
-        text: '1 is just one dot. It has no two ways to make rows, so it is not prime. It is not composite either.'
+        text: '1 is a single dot. It is neither prime nor composite.'
       },
       primeGrid: {
         title: 'Find the primes',

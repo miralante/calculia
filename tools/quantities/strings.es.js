@@ -45,7 +45,7 @@
     detailPoints: 'Arrastra un punto al hueco donde va. Toca un punto para quitarlo.',
     pointsMissing: 'Todavía quedan puntos por colocar.',
     pointsWrongPlace: 'Posición incorrecta.',
-    pointsWrongHint: 'Tiene que haber un punto después de tres cifras, contando desde la derecha.',
+    pointsWrongHint: 'Pon un punto cada tres cifras, contando desde la derecha.',
     pointsNoneLeft: 'Ya no quedan puntos. Toca uno de los colocados para quitarlo.',
     pointsWrongMarked: 'Revisa los puntos marcados con ✗.',
     gapEmptyAria: 'Hueco vacío: toca para poner un punto.',
@@ -75,8 +75,8 @@
     answerInputAria: 'Escribe el número con letras',
 
     /* Transferencia: para qué sirve esto fuera de la pantalla. */
-    contexto: 'Lees números en la tienda, en el ascensor, en el dinero y en la prensa. Leer y escribir números grandes se usa a cada rato.',
-    explicacion: '✅ Leer y escribir números grandes se coge con práctica: cada cifra va en su sitio y el separador agrupa los millares. Conoces los grupos y ya no necesitas contar de uno en uno.',
+    contexto: 'Lees números en la tienda y en el ascensor. También en la prensa.',
+    explicacion: '✅ Leer y escribir números grandes se aprende con práctica. Cada cifra va en su sitio.',
     transfer: 'Esto te servirá para leer precios, noticias o cualquier número grande del día a día.'
   }, 'es');
 })();

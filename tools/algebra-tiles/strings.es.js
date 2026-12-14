@@ -36,13 +36,13 @@
       rain: 'la lluvia'
     },
     activity: {
-      dosBalanzas: { name: 'Dos balanzas', detail: 'Dos cosas a la vez.', instruction: 'Cuando hay dos cosas que no sabes hacen falta dos balanzas: una sola no basta. Busca la pareja de pesos que hace que las dos queden bien. Y si una balanza está torcida, el lado que baja es el que pesa más.' },
-      cuadrado: { name: 'El cuadrado', detail: 'Si x por x es tanto...', instruction: 'Si multiplicas un número por sí mismo sale un cuadrado de cuadraditos. Te damos los cuadraditos y buscas el lado: eso es deshacer el cuadrado.' },
-      crecer: { name: 'Cómo crece', detail: 'Siempre igual o cada vez más.', instruction: 'Algo puede crecer siempre lo mismo (de 2 en 2, de 5 en 5) o cada vez más deprisa. Encima de las barras está escrito cuánto sube cada vez: si todos los saltos son iguales, crece siempre igual.' },
-      balanza: { name: 'La balanza', detail: '¿Cuánto pesa la bolsa?', instruction: 'Los dos platos de la balanza pesan lo mismo. Cada pesa vale 1 kilo. La bolsa tiene un peso que no sabes: mira qué falta en su lado para que los dos pesen igual.' },
-      letras: { name: 'Las letras', detail: 'Un número que no sabes.', instruction: 'Cuando no sabes un número se le pone una letra, casi siempre la x. Si luego te dicen cuánto vale la x, ya puedes calcular lo demás. Y 3x quiere decir tres veces x.' },
-      piezas: { name: 'Las piezas', detail: 'Escribir y montar.', instruction: 'Hay tres piezas: un cuadrado de lado x, una tira de x por 1 y una pieza pequeña de 1. Con ellas se hacen cuadrados y rectángulos.' },
-      graficas: { name: 'Las gráficas', detail: 'Si sube o si baja.', instruction: 'Una gráfica muestra cómo cambia algo. Si las barras crecen, sube; si bajan, baja; si son iguales, se queda igual.' }
+      dosBalanzas: { name: 'Dos balanzas', detail: 'Dos cosas a la vez.', instruction: 'Con dos cosas que no sabes, hacen falta dos balanzas. Busca la pareja de pesos que sirve en las dos. Si una balanza está torcida, pesa más el lado que baja.' },
+      cuadrado: { name: 'El cuadrado', detail: 'Si x por x es tanto...', instruction: 'Si multiplicas un número por sí mismo, sale un cuadrado. Te damos los cuadraditos. Buscar el lado es deshacer el cuadrado.' },
+      crecer: { name: 'Cómo crece', detail: 'Siempre igual o cada vez más.', instruction: 'Algo puede crecer siempre igual, o cada vez más deprisa. Encima de cada barra está cuánto sube. Si todos los saltos son iguales, crece igual.' },
+      balanza: { name: 'La balanza', detail: '¿Cuánto pesa la bolsa?', instruction: 'Los dos platos pesan lo mismo, y cada pesa vale 1 kilo. La bolsa pesa algo que no sabes. Mira qué le falta a un lado para pesar igual.' },
+      letras: { name: 'Las letras', detail: 'Un número que no sabes.', instruction: 'Si no sabes un número, ponle una letra, casi siempre x. Cuando sepas cuánto vale la x, calcula lo demás. 3x quiere decir tres veces x.' },
+      piezas: { name: 'Las piezas', detail: 'Escribir y montar.', instruction: 'Hay tres piezas: un cuadrado, una tira y un cuadradito. El cuadrado mide x por x, y la tira, x por 1. El cuadradito mide 1 por 1.' },
+      graficas: { name: 'Las gráficas', detail: 'Si sube o si baja.', instruction: 'Una gráfica muestra cómo cambia algo. Si las barras suben, sube; si bajan, baja. Si son iguales, se queda igual.' }
     },
     level: {
     },
@@ -52,8 +52,8 @@
     },
     gen: {
       system: '¿Cuánto pesa cada una?',
-      systemHint: 'La pareja tiene que quedar bien en las dos balanzas, no solo en una.',
-      systemAria: 'Dos balanzas: juntas pesan {total}, y una pesa {diff} más que la otra.',
+      systemHint: 'Tiene que funcionar en las dos balanzas, no solo en una.',
+      systemAria: 'Dos balanzas. Juntas pesan {total}. Una pesa {diff} más.',
       andAlso: 'y además',
       pairLabel: 'la bolsa {bag} y la caja {box}',
       whichHeavier: 'Esta balanza está torcida. ¿Qué lado pesa más?',
@@ -73,14 +73,14 @@
       simpleHint: 'Quita del lado derecho las pesas que ya hay en el izquierdo.',
       manyHint: 'Reparte las pesas entre las {bags} bolsas.',
       bothHint: 'Quita las mismas pesas de los dos lados. La bolsa se queda sola.',
-      balanceAria: 'Una balanza con una bolsa y {left} pesas a un lado, y {right} pesas al otro.',
-      manyAria: 'Una balanza con {bags} bolsas a un lado y {total} pesas al otro.',
+      balanceAria: 'Una balanza. Hay {left} pesas a un lado y {right} al otro.',
+      manyAria: 'Una balanza. A un lado hay {bags} bolsas; al otro, {total} pesas.',
       kilo: ' kg',
       substitute: 'Si la x vale {x}, ¿cuánto es {times}x?',
       substituteHint: '{times}x quiere decir {times} veces la x.',
       substituteAria: 'La expresión {times}x, con la x valiendo {x}.',
       writeIt: '¿Cómo se escribe «{times} veces la x»?',
-      writeItHint: 'El número va delante de la letra, y no se pone signo entre los dos.',
+      writeItHint: 'El número va delante de la letra. No hay signo entre los dos.',
       writeItAria: '{times} bolsas iguales.',
       upOrDown: 'Entre las {a} y las {b}, ¿qué hace {what}?',
       trendHint: 'Compara las dos barras señaladas.',
@@ -88,11 +88,11 @@
       whenHighest: '¿A qué hora es más alta {what}?',
       highestHint: 'Busca la barra más alta y mira su hora.',
       readTiles: '¿Cómo se escribe este montón de piezas?',
-      tilesHint: 'Cuenta cada clase de pieza por separado. La grande es x al cuadrado, la tira es x y la pequeña es 1.',
+      tilesHint: 'Cuenta cada pieza por separado. La grande es x², la tira es x y la pequeña es 1.',
       squareSide: 'Con estas piezas se ha montado un cuadrado. ¿Cuánto mide su lado?',
-      squareSideHint: 'Mira un lado entero: primero la pieza grande, que mide x, y después las pequeñas que siguen.',
+      squareSideHint: 'Mira un lado entero. Empieza por la pieza grande, que mide x. Luego cuenta las pequeñas.',
       otherSide: 'Este rectángulo mide x de alto. ¿Cuánto mide de largo?',
-      otherSideHint: 'Recorre el largo: la pieza grande mide x, y cada tira que sigue añade 1.',
+      otherSideHint: 'Recorre el largo. La pieza grande mide x. Cada tira suma 1.',
       ariaSq: '{n} cuadrados grandes de lado x',
       ariaStr: '{n} tiras de largo x',
       ariaOne: '{n} cuadraditos de 1',
@@ -104,22 +104,22 @@
          («Prueba otra vez. Mira el dibujo con calma») era la misma para
          todas, así que no decía nada. Estas dicen qué mirar en el dibujo
          de esta pregunta y nunca dan la respuesta. */
-      socraticReadTiles: '🤔 «{elegida}» no cuadra con el montón: cuenta por separado las piezas grandes, las tiras y las pequeñas, y junta el total.',
-      socraticSquareSide: '🤔 «{elegida}» no es el lado completo: recorre un lado entero de esquina a esquina y cuenta las piezas que pasas.',
-      socraticOtherSide: '🤔 «{elegida}» no sale de ese borde: mira el lado que no lleva la x y cuenta las piezas de ese borde.',
-      socraticSystem: '🤔 «{elegida}» no cumple las dos balanzas: prueba cada pareja en las dos, tiene que funcionar en ambas.',
-      socraticTilted: '🤔 «{elegida}» no es el lado que pesa más: mira hacia qué lado baja la balanza.',
-      socraticSquareEquation: '🤔 «{elegida}» no es lo que mide la x: cuenta cuántos lados tiene el cuadrado.',
-      socraticHowItGrows: '🤔 «{elegida}» no sigue el patrón de los saltos: mira si los saltos entre las barras son todos iguales.',
-      socraticPickStraight: '🤔 «{elegida}» no es la gráfica que sube siempre igual: compara las tres y busca la de salto constante.',
-      socraticOnePlusWeights: '🤔 «{elegida}» no queda bien: quita de los dos lados las pesas que se vean y mira lo que queda.',
-      socraticManyBags: '🤔 «{elegida}» no reparte bien el peso: cuenta las bolsas del dibujo y reparte el peso entre todas.',
-      socraticBothSides: '🤔 «{elegida}» deja cosas de más: quita el mismo peso de los dos lados y la bolsa queda sola.',
-      socraticSubstitute: '🤔 «{elegida}» no es el resultado: mira el valor de la x y multiplica por las veces que aparece en la expresión.',
-      socraticWriteIt: '🤔 «{elegida}» no es el número que va con la x: cuenta las bolsas del dibujo.',
-      socraticUpOrDown: '🤔 «{elegida}» no compara bien las alturas: mira las dos barras señaladas y decide cuál es más alta.',
-      socraticHighestPoint: '🤔 «{elegida}» no es la hora de la barra más alta: busca la barra más alta de la gráfica y mira a qué hora está.'
+      socraticReadTiles: '🤔 «{elegida}» no cuadra. Cuenta por separado las grandes, las tiras y las pequeñas.',
+      socraticSquareSide: '🤔 «{elegida}» no es el lado completo. Recorre un lado entero y cuenta las piezas.',
+      socraticOtherSide: '🤔 «{elegida}» no sale de ese borde. Mira el lado sin x y cuenta sus piezas.',
+      socraticSystem: '🤔 «{elegida}» no vale para las dos balanzas. Prueba cada pareja en ambas.',
+      socraticTilted: '🤔 «{elegida}» no es el lado que pesa más. Mira hacia dónde baja la balanza.',
+      socraticSquareEquation: '🤔 «{elegida}» no es lo que mide la x. Cuenta los lados del cuadrado.',
+      socraticHowItGrows: '🤔 «{elegida}» no sigue el patrón. Mira si todos los saltos son iguales.',
+      socraticPickStraight: '🤔 «{elegida}» no sube siempre igual. Compara las tres y busca la de salto constante.',
+      socraticOnePlusWeights: '🤔 «{elegida}» no queda bien. Quita las pesas iguales de los dos lados.',
+      socraticManyBags: '🤔 «{elegida}» no reparte bien el peso. Cuenta las bolsas y reparte el peso entre todas.',
+      socraticBothSides: '🤔 «{elegida}» deja cosas de más. Quita el mismo peso de los dos lados.',
+      socraticSubstitute: '🤔 «{elegida}» no es el resultado. Mira el valor de x y multiplícalo por el número.',
+      socraticWriteIt: '🤔 «{elegida}» no es el número de la x. Cuenta las bolsas del dibujo.',
+      socraticUpOrDown: '🤔 «{elegida}» no compara bien las alturas. Mira las dos barras señaladas.',
+      socraticHighestPoint: '🤔 «{elegida}» no es la hora de la barra más alta. Busca esa barra y mira su hora.'
     },
-    transfer: 'Esto te servirá para entender una gráfica del periódico o del móvil, para darte cuenta de que una letra en una cuenta es solo un número que aún no te han dicho, y para ver que esas cuentas con letras son trozos que se pueden montar y separar.'
+    transfer: 'Te servirá para entender las gráficas del periódico o del móvil. Una letra en una cuenta es un número que aún no conoces. Así ves que las cuentas con letras se pueden montar y separar.'
   }, 'es');
 })();

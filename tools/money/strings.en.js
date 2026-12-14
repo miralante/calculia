@@ -57,12 +57,12 @@
          type, and each one says what to look at in the money on screen:
          the single old sentence ("Try again. Think calmly.") was the same
          for all of them. They give the strategy, never the answer. */
-      socraticPrice: '🤔 «{elegida}» is not the written price: look at the written price and read it out in euros and cents.',
-      socraticComparePrices: '🤔 «{elegida}» does not compare the two prices: look at the two prices and compare them, because both are drawn the same.',
-      socraticOneEnough: '🤔 «{elegida}» does not compare the money correctly: look at how much money you have and what it costs, and compare the two numbers.',
-      socraticTwoEnough: '🤔 «{elegida}» does not add the two prices correctly: look at both prices together and compare them with your money.',
-      socraticChange: '🤔 «{elegida}» is not the change: look at which note you hand over and what it costs, and think about the difference.'
+      socraticPrice: '🤔 «{elegida}» is not the price written. Read it in euros and cents.',
+      socraticComparePrices: '🤔 «{elegida}» does not compare the two prices. Look at both prices and compare them.',
+      socraticOneEnough: '🤔 «{elegida}» does not compare the money well. See how much you have and how much it costs.',
+      socraticTwoEnough: '🤔 «{elegida}» does not add the two prices well. Add them and compare them with your money.',
+      socraticChange: '🤔 «{elegida}» is not the change. Look at how much you pay and how much it costs.'
     },
-    transfer: 'This will help you handle money in daily life: knowing if you have enough, counting change or reading a price.'
+    transfer: 'It helps you know whether you have enough money. It also helps you count change.'
   }, 'en');
 })();

@@ -35,13 +35,13 @@
       rain: 'the rain'
     },
     activity: {
-      dosBalanzas: { name: 'Two balances', detail: 'Two things at once.', instruction: 'When there are two things you do not know, you need two balances: one is not enough. Look for the pair of weights that makes both come out right. And if a balance is tilted, the side that goes down is the heavier one.' },
-      cuadrado: { name: 'The square', detail: 'If x times x is this much...', instruction: 'If you multiply a number by itself you get a square of little squares. We give you the little squares and you look for the side: that is undoing the square.' },
-      crecer: { name: 'How it grows', detail: 'The same or more each time.', instruction: 'Something can grow by the same each time (in twos, in fives) or faster and faster. Above the bars is written how much it climbs each time: if all the jumps are the same, it grows by the same each time.' },
-      balanza: { name: 'The balance', detail: 'How much does the bag weigh?', instruction: 'Both pans of the balance weigh the same. Each weight is 1 kilo. The bag weighs something you do not know: look at what is missing on its side so both weigh the same.' },
-      letras: { name: 'Letters', detail: 'A number you do not know.', instruction: 'When you do not know a number, it gets a letter, almost always x. If they later tell you what x is worth, you can work the rest out. And 3x means three times x.' },
-      piezas: { name: 'The pieces', detail: 'Writing and building.', instruction: 'There are three pieces: a square with side x, a strip of x by 1 and a small piece of 1. With them you can make squares and rectangles.' },
-      graficas: { name: 'Graphs', detail: 'Whether it goes up or down.', instruction: 'A graph shows how something changes. If the bars grow, it goes up; if they shrink, it goes down; if they are the same, it stays the same.' }
+      dosBalanzas: { name: 'Two balances', detail: 'Two things at once.', instruction: 'With two things you do not know, you need two balances. Look for the pair of weights that works on both. If a balance tilts, the side that goes down weighs more.' },
+      cuadrado: { name: 'The square', detail: 'If x times x is this much...', instruction: 'If you multiply a number by itself, you get a square. We give you the little squares. Finding the side undoes the square.' },
+      crecer: { name: 'How it grows', detail: 'The same or more each time.', instruction: 'Something can grow the same each time, or faster and faster. The number above each bar shows how much it goes up. If all jumps are equal, it grows the same way.' },
+      balanza: { name: 'The balance', detail: 'How much does the bag weigh?', instruction: 'Both pans weigh the same, and each weight is 1 kilo. The bag weighs something you do not know. Look at what one side needs to match.' },
+      letras: { name: 'Letters', detail: 'A number you do not know.', instruction: 'If you do not know a number, call it x. When you know x, work out the rest. 3x means three times x.' },
+      piezas: { name: 'The pieces', detail: 'Writing and building.', instruction: 'There are three pieces: a square, a strip and a small square. The square is x by x, the strip x by 1. The small square is 1 by 1.' },
+      graficas: { name: 'Graphs', detail: 'Whether it goes up or down.', instruction: 'A graph shows how something changes. Bars up mean it goes up; bars down mean it goes down. Equal bars mean it stays the same.' }
     },
     level: {
     },
@@ -51,8 +51,8 @@
     },
     gen: {
       system: 'How much does each one weigh?',
-      systemHint: 'The pair has to come out right on both balances, not just one.',
-      systemAria: 'Two balances: together they weigh {total}, and one weighs {diff} more than the other.',
+      systemHint: 'It has to work on both balances, not just one.',
+      systemAria: 'Two balances. Together they weigh {total}. One weighs {diff} more.',
       andAlso: 'and also',
       pairLabel: 'the bag {bag} and the box {box}',
       whichHeavier: 'This balance is tilted. Which side is heavier?',
@@ -72,14 +72,14 @@
       simpleHint: 'Take off the right side the weights that are already on the left.',
       manyHint: 'Share the weights between the {bags} bags.',
       bothHint: 'Take the same weights off both sides. The bag is left on its own.',
-      balanceAria: 'A balance with a bag and {left} weights on one side, and {right} weights on the other.',
-      manyAria: 'A balance with {bags} bags on one side and {total} weights on the other.',
+      balanceAria: 'A balance. There are {left} weights on one side and {right} on the other.',
+      manyAria: 'A balance. On one side there are {bags} bags; on the other, {total} weights.',
       kilo: ' kg',
       substitute: 'If x is worth {x}, how much is {times}x?',
       substituteHint: '{times}x means {times} times x.',
       substituteAria: 'The expression {times}x, with x worth {x}.',
       writeIt: 'How do you write "{times} times x"?',
-      writeItHint: 'The number goes in front of the letter, with no sign between them.',
+      writeItHint: 'The number goes before the letter. There is no sign between them.',
       writeItAria: '{times} equal bags.',
       upOrDown: 'Between {a} and {b}, what does {what} do?',
       trendHint: 'Compare the two bars that are marked.',
@@ -87,11 +87,11 @@
       whenHighest: 'At what time is {what} highest?',
       highestHint: 'Find the tallest bar and look at its hour.',
       readTiles: 'How is this pile of pieces written down?',
-      tilesHint: 'Count each kind of piece on its own. The big one is x squared, the strip is x and the little one is 1.',
+      tilesHint: 'Count each kind of piece separately. The big one is x², the strip x, the small one 1.',
       squareSide: 'A square has been built out of these pieces. How long is its side?',
-      squareSideHint: 'Look along one whole side: first the big piece, which is x long, then the little ones after it.',
+      squareSideHint: 'Look at a whole side. Start with the big piece, which is x. Then count the small ones.',
       otherSide: 'This rectangle is x tall. How long is it?',
-      otherSideHint: 'Go along the length: the big piece is x long, and each strip after it adds 1.',
+      otherSideHint: 'Go along the length. The big piece is x. Each strip adds 1.',
       ariaSq: '{n} big squares with side x',
       ariaStr: '{n} strips x long',
       ariaOne: '{n} little squares of 1',
@@ -103,22 +103,22 @@
          ("Try again. Look at the picture calmly") was the same for all of
          them, so it said nothing. These say what to look at in this
          question's picture and never give the answer away. */
-      socraticReadTiles: '🤔 «{elegida}» does not match the pile: count the big pieces, the strips and the little ones separately, then add them up.',
-      socraticSquareSide: '🤔 «{elegida}» is not the whole side: walk one full side from corner to corner and count the pieces you pass.',
-      socraticOtherSide: '🤔 «{elegida}» does not come from that edge: look at the side without the x and count the pieces along that edge.',
-      socraticSystem: '🤔 «{elegida}» does not work on both balances: try each pair on both, it has to work on each one.',
-      socraticTilted: '🤔 «{elegida}» is not the heavier side: look at which way the balance tips down.',
-      socraticSquareEquation: '🤔 «{elegida}» is not how long x is: count how many sides the square has.',
-      socraticHowItGrows: '🤔 «{elegida}» does not follow the pattern of jumps: check whether the jumps between the bars are all the same.',
-      socraticPickStraight: '🤔 «{elegida}» is not the graph that rises by the same jump: compare the three and find the one with a constant jump.',
-      socraticOnePlusWeights: '🤔 «{elegida}» does not fit: take from both sides the weights you can see and look at what is left.',
-      socraticManyBags: '🤔 «{elegida}» does not share the weight properly: count the bags in the picture and share the weight between all of them.',
-      socraticBothSides: '🤔 «{elegida}» leaves extra things: take the same weight off both sides and the bag is left on its own.',
-      socraticSubstitute: '🤔 «{elegida}» is not the result: look at the value of x and multiply it by the number of times it appears in the expression.',
-      socraticWriteIt: '🤔 «{elegida}» is not the number that goes with x: count the bags in the picture.',
-      socraticUpOrDown: '🤔 «{elegida}» does not compare the heights correctly: look at the two marked bars and decide which one is taller.',
-      socraticHighestPoint: '🤔 «{elegida}» is not the time of the tallest bar: find the tallest bar on the graph and see what time it is.'
+      socraticReadTiles: '🤔 «{elegida}» does not add up. Count the big pieces, the strips and the small ones separately.',
+      socraticSquareSide: '🤔 «{elegida}» is not the whole side. Go along one whole side and count the pieces.',
+      socraticOtherSide: '🤔 «{elegida}» does not come from that edge. Look at the side without x and count its pieces.',
+      socraticSystem: '🤔 «{elegida}» does not work on both balances. Try each pair on both.',
+      socraticTilted: '🤔 «{elegida}» is not the heavier side. Look at which way the balance goes down.',
+      socraticSquareEquation: '🤔 «{elegida}» is not what x measures. Count the sides of the square.',
+      socraticHowItGrows: '🤔 «{elegida}» does not follow the pattern. Check whether all the jumps are equal.',
+      socraticPickStraight: '🤔 «{elegida}» does not go up by the same amount. Compare the three and find the constant jump.',
+      socraticOnePlusWeights: '🤔 «{elegida}» does not balance. Take the same weights off both sides.',
+      socraticManyBags: '🤔 «{elegida}» does not share the weight well. Count the bags and share the weight among all of them.',
+      socraticBothSides: '🤔 «{elegida}» leaves extra things. Take the same weight off both sides.',
+      socraticSubstitute: '🤔 «{elegida}» is not the result. Look at the value of x and multiply it by the number.',
+      socraticWriteIt: '🤔 «{elegida}» is not the number for x. Count the bags in the picture.',
+      socraticUpOrDown: '🤔 «{elegida}» does not compare the heights well. Look at the two marked bars.',
+      socraticHighestPoint: '🤔 «{elegida}» is not the time of the tallest bar. Find that bar and look at its time.'
     },
-    transfer: 'This will help you understand a graph in the newspaper or on your phone, and realise that a letter in a sum is just a number nobody has told you yet, and see that those sums with letters are pieces that can be built up and taken apart.'
+    transfer: 'It helps you read graphs in the newspaper or on your phone. A letter in a sum is a number you do not know yet. So you see sums with letters can be split and rebuilt.'
   }, 'en');
 })();

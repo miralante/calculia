@@ -30,7 +30,7 @@
     },
     activity: {
       clasificar: { name: 'Equal sides', detail: 'Count them and name it.', instruction: 'Sides that are equal carry the same mark. Count the matching marks and you will know how many sides are the same length. Then you will name the figure.' },
-      angulos: { name: 'Angles', detail: 'Right, acute or obtuse.', instruction: 'An angle is how open a corner is. A right angle is like the corner of a sheet of paper, marked with a grey line. If the line reaches the grey line, it is right; if it stops before, it is acute; if it goes past, it is obtuse.' },
+      angulos: { name: 'Angles', detail: 'Right, acute or obtuse.', instruction: 'An angle is how open a corner is. A right angle is like the corner of a sheet of paper. If it stops short it is acute; if it goes past, obtuse.' },
     },
     level: {
     },
@@ -48,7 +48,7 @@
       protractorHint: 'Follow the arm out to the edge and read the number. Each little tick is {step} degrees.',
       protractorAria: 'An angle of {n} degrees on a protractor.',
       clockAngle: 'The two hands are on the {a} and on the {b}. What angle do they make?',
-      clockHint: 'A whole turn is {turn} degrees and there are {marks} marks, so from one mark to the next is {each} degrees. Count the marks the short way round.',
+      clockHint: 'A full turn is {turn} degrees. From one mark to the next is {each}. Count the marks along the short side.',
       clockAria: 'A clock with its hands on the {a} and on the {b}.',
       howManyEqual: 'How many sides are the same length?',
       equalHint: 'Sides with the same mark are the same length.',
@@ -62,12 +62,12 @@
          same for every question, so it said nothing. These never give the
          answer away - they give the strategy, which is what separates a
          Socratic hint from a spoiler. */
-      socraticProtractor: '🤔 «{elegida}» is not the measure of the arm: look at which number on the protractor the moving arm reaches.',
-      socraticClock: '🤔 «{elegida}» is not the short way round: count the marks along the short way round the clock, one by one.',
-      socraticAngleKind: '🤔 «{elegida}» is not the kind of angle: compare the angle with the grey line marking the right corner.',
-      socraticEqualSides: '🤔 «{elegida}» does not count the equal sides correctly: look at the matching marks and count the sides that carry them.',
-      socraticFigureName: '🤔 «{elegida}» is not the name of the figure: count the equal sides first, then choose the name.'
+      socraticProtractor: '🤔 «{elegida}» is not the arm\'s measure. See which number the moving arm lands on.',
+      socraticClock: '🤔 «{elegida}» is not the short way. Count the marks one by one.',
+      socraticAngleKind: '🤔 «{elegida}» is not the type of angle. Compare it with the right-angle corner.',
+      socraticEqualSides: '🤔 «{elegida}» does not count the equal sides well. Count the sides with the same mark.',
+      socraticFigureName: '🤔 «{elegida}» is not the name of the shape. First count the equal sides.'
     },
-    transfer: 'This will help you see the corners of a door and find a square on a map.'
+    transfer: 'It helps you understand the corners of a door. It also helps you find your way on a map.'
   }, 'en');
 })();

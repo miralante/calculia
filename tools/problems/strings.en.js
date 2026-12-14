@@ -26,8 +26,8 @@
       sub: 'take away'
     },
     activity: {
-      operacion: { name: 'What needs doing?', detail: 'Add or take away.', instruction: 'Read the problem and decide what needs doing; here you do not have to work anything out. If things come together, you add. If things leave or are taken away, you take away.' },
-      dosPasos: { name: 'Two steps', detail: 'Two things happen in a row.', instruction: 'Here two things happen, one after the other. Do it in parts: first what happens at the start, then the second thing. The easy mistake is forgetting the second step and answering halfway through.' },
+      operacion: { name: 'What needs doing?', detail: 'Add or take away.', instruction: 'Read the problem and decide what to do. If things join, add. If they go or are taken away, subtract.' },
+      dosPasos: { name: 'Two steps', detail: 'Two things happen in a row.', instruction: 'Two things happen here, one after another. Do it in parts: first the start. Do not forget the second step.' },
       resultado: { name: 'How many?', detail: 'Solve the problem.', instruction: 'Read the problem and say how many there are. You have the picture in front of you: you can count. What is crossed out has already gone.' }
     },
     level: {
@@ -43,10 +43,10 @@
          ("Try again…") was the same for all of them, so it said nothing.
          These say what to look at in this question's picture and never
          give the answer away. */
-      socraticChooseOp: '🤔 «{elegida}» is not the operation that fits: look at the picture, do the two groups join up or does a piece go away?',
-      socraticSolveAdd: '🤔 «{elegida}» is not the total: put the two groups of pieces together and count them all, one by one.',
-      socraticSolveSub: '🤔 «{elegida}» counts pieces that are no longer there: count only the ones that are not crossed out, those are the ones left.',
-      socraticTwoStep: '🤔 «{elegida}» is not what is left at the end: count after the two changes in the question.'
+      socraticChooseOp: '🤔 «{elegida}» is not the right operation. Do the groups join, or does some piece leave?',
+      socraticSolveAdd: '🤔 «{elegida}» is not the total. Join the two groups of pieces and count them all.',
+      socraticSolveSub: '🤔 «{elegida}» counts pieces that are gone. Count only the ones that are not crossed out.',
+      socraticTwoStep: '🤔 «{elegida}» is not what is left at the end. Count after both changes in the problem.'
     },
     problem: {
       garden: 'There are {a} flowers in the garden. You plant {b} more flowers. Then you plant {c} more.',
@@ -104,6 +104,6 @@
       howManyMore: 'How many more fish does Ana have than Luis?',
       missing: 'How many pieces do you still have to put in?'
     },
-    transfer: 'This will help you understand what you are told before doing the sum: when shopping, when sharing something out, or when checking how much you have left.'
+    transfer: 'It helps you understand a problem before you do the sum.'
   }, 'en');
 })();

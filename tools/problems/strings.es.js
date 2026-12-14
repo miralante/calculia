@@ -26,8 +26,8 @@
       sub: 'restar'
     },
     activity: {
-      operacion: { name: '¿Qué hay que hacer?', detail: 'Sumar o restar.', instruction: 'Lee el problema y decide qué hay que hacer; aquí no tienes que calcular. Si las cosas se juntan, hay que sumar. Si se van o se quitan, hay que restar.' },
-      dosPasos: { name: 'Dos pasos', detail: 'Pasan dos cosas seguidas.', instruction: 'Aquí pasan dos cosas, una detrás de otra. Hazlo por partes: primero lo que pasa al principio, y después lo segundo. Lo fácil es olvidarse del segundo paso y contestar a mitad de camino.' },
+      operacion: { name: '¿Qué hay que hacer?', detail: 'Sumar o restar.', instruction: 'Lee el problema y decide qué hay que hacer. Si se juntan, suma. Si se van o se quitan, resta.' },
+      dosPasos: { name: 'Dos pasos', detail: 'Pasan dos cosas seguidas.', instruction: 'Aquí pasan dos cosas, una detrás de otra. Hazlo por partes: primero lo del principio. No olvides el segundo paso.' },
       resultado: { name: '¿Cuánto es?', detail: 'Resuelve el problema.', instruction: 'Lee el problema y di cuántos quedan. Tienes el dibujo delante: puedes contar. Lo tachado es lo que ya se ha ido.' }
     },
     level: {
@@ -43,10 +43,10 @@
          («Prueba otra vez…») era la misma para todas, así que no decía
          nada. Estas dicen qué mirar en el dibujo de esta pregunta y
          nunca dan la respuesta. */
-      socraticChooseOp: '🤔 «{elegida}» no es la operación que toca: mira el dibujo, ¿se juntan los dos grupos o se va alguna ficha?',
-      socraticSolveAdd: '🤔 «{elegida}» no es el total: junta los dos grupos de fichas y cuéntalos todos, uno a uno.',
-      socraticSolveSub: '🤔 «{elegida}» cuenta fichas que ya no están: cuenta solo las que no están tachadas, esas son las que quedan.',
-      socraticTwoStep: '🤔 «{elegida}» no es lo que queda al final: cuenta después de los dos cambios del enunciado.'
+      socraticChooseOp: '🤔 «{elegida}» no es la operación que toca. ¿Se juntan los grupos o se va alguna ficha?',
+      socraticSolveAdd: '🤔 «{elegida}» no es el total. Junta los dos grupos de fichas y cuéntalos.',
+      socraticSolveSub: '🤔 «{elegida}» cuenta fichas que ya no están. Cuenta solo las que no están tachadas.',
+      socraticTwoStep: '🤔 «{elegida}» no es lo que queda al final. Cuenta después de los dos cambios del enunciado.'
     },
     problem: {
       garden: 'En el jardín hay {a} flores. Plantas {b} flores más. Luego plantas {c} flores más.',
@@ -104,6 +104,6 @@
       howManyMore: '¿Cuántos peces tiene Ana más que Luis?',
       missing: '¿Cuántas piezas te faltan por poner?'
     },
-    transfer: 'Esto te servirá para entender lo que te cuentan antes de hacer la cuenta: en la compra, al repartir algo o al ver cuánto te queda.'
+    transfer: 'Te servirá para entender un problema antes de hacer la cuenta.'
   }, 'es');
 })();

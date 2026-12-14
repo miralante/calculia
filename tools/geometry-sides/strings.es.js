@@ -30,7 +30,7 @@
     },
     activity: {
       clasificar: { name: 'Lados iguales', detail: 'Contar y dar nombre.', instruction: 'Los lados iguales llevan la misma marca. Cuenta las marcas iguales y sabrás cuántos lados miden lo mismo. Después le pondrás nombre a la figura.' },
-      angulos: { name: 'Los ángulos', detail: 'Recto, agudo u obtuso.', instruction: 'Un ángulo es lo abierta que está una esquina. El ángulo recto es como la esquina de una hoja de papel, marcada con una raya gris. Si la línea llega a la raya gris, es recto; si se queda antes, es agudo; si se pasa, es obtuso.' },
+      angulos: { name: 'Los ángulos', detail: 'Recto, agudo u obtuso.', instruction: 'Un ángulo es lo abierta que está una esquina. El recto es como la esquina de una hoja. Si se queda antes es agudo; si se pasa, obtuso.' },
     },
     level: {
     },
@@ -48,7 +48,7 @@
       protractorHint: 'Sigue el brazo hasta el borde y lee el número. Cada rayita pequeña son {step} grados.',
       protractorAria: 'Un ángulo de {n} grados sobre un transportador.',
       clockAngle: 'Las dos agujas están en el {a} y en el {b}. ¿Qué ángulo hacen?',
-      clockHint: 'La vuelta entera son {turn} grados y hay {marks} marcas, así que de una marca a la siguiente hay {each} grados. Cuenta las marcas por el lado corto.',
+      clockHint: 'La vuelta entera son {turn} grados. De una marca a la siguiente hay {each}. Cuenta las marcas por el lado corto.',
       clockAria: 'Un reloj con las agujas en el {a} y en el {b}.',
       howManyEqual: '¿Cuántos lados miden lo mismo?',
       equalHint: 'Los lados con la misma marca miden lo mismo.',
@@ -62,12 +62,12 @@
          todas las preguntas, así que no decía nada. Estas no dan la
          respuesta —dan la estrategia—, que es lo que distingue una
          pista socrática de un spoiler. */
-      socraticProtractor: '🤔 «{elegida}» no es la medida del brazo: mira en qué número del transportador cae el brazo que se mueve.',
-      socraticClock: '🤔 «{elegida}» no es el camino corto: cuenta las marcas del reloj por el camino corto, de una en una.',
-      socraticAngleKind: '🤔 «{elegida}» no es el tipo de ángulo: compara el ángulo con la raya gris que marca la esquina recta.',
-      socraticEqualSides: '🤔 «{elegida}» no cuenta bien los lados iguales: mira las marcas iguales del dibujo y cuenta los lados que las llevan.',
-      socraticFigureName: '🤔 «{elegida}» no es el nombre de la figura: cuenta primero los lados iguales antes de elegir el nombre.'
+      socraticProtractor: '🤔 «{elegida}» no es la medida del brazo. Mira en qué número cae el brazo.',
+      socraticClock: '🤔 «{elegida}» no es el camino corto. Cuenta las marcas, de una en una.',
+      socraticAngleKind: '🤔 «{elegida}» no es el tipo de ángulo. Compáralo con la esquina recta.',
+      socraticEqualSides: '🤔 «{elegida}» no cuenta bien los lados iguales. Cuenta los lados con la misma marca.',
+      socraticFigureName: '🤔 «{elegida}» no es el nombre de la figura. Cuenta primero los lados iguales.'
     },
-    transfer: 'Esto te servirá para entender las esquinas de una puerta y para encontrar una casilla en un mapa.'
+    transfer: 'Te servirá para entender las esquinas de una puerta. También para ubicarte en un mapa.'
   }, 'es');
 })();

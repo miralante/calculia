@@ -14,10 +14,10 @@
     boardLabel: 'Your board',
     piecesLabel: 'Pieces',
     pieceAria: 'Piece',
-    hint: '«{elegida}» does not fit that gap: compare the picture with the model and notice its position.',
+    hint: '«{elegida}» does not fit that gap. Compare the picture with the model and check its position.',
     endSummary: 'You completed {n} puzzles. You now have {stars} {starsWord}.',
     btnMenu: 'Back to start',
-    contexto: 'When you tidy a room, build a piece of furniture or set the table, you look at the whole picture and decide where each thing goes.',
-    transfer: 'This helps you pay attention to the whole picture when you sort or assemble things.'
+    contexto: 'When you tidy a room or build furniture, you look at the whole picture. That way you decide where each thing goes.',
+    transfer: 'This helps you look at the whole picture when tidying or building.'
   }, 'en');
 })();

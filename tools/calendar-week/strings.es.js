@@ -51,9 +51,9 @@
     },
     activity: {
       unidades: { name: 'Cuánto dura', detail: 'Días, semanas, meses y años.', instruction: 'Una semana son 7 días. Un año son 12 meses y también 4 estaciones. Cuéntalos en la tira: no hay que aprendérselo de memoria.' },
-      semana: { name: 'Los días de la semana', detail: 'De lunes a domingo.', instruction: 'La semana tiene 7 días y siempre van en el mismo orden: lunes, martes, miércoles, jueves, viernes, sábado y domingo. Sábado y domingo son el fin de semana. Mira la tira de días: la respuesta está ahí.' },
-      meses: { name: 'Los meses del año', detail: 'De enero a diciembre.', instruction: 'El año tiene 12 meses y siempre van en el mismo orden: empieza en enero y termina en diciembre. Después de diciembre vuelve a empezar enero. Mira el cuadro de meses: la respuesta está ahí.' },
-      estaciones: { name: 'Las estaciones', detail: 'Primavera, verano, otoño e invierno.', instruction: 'El año tiene 4 estaciones: invierno (enero, febrero), primavera (abril, mayo), verano (julio, agosto) y otoño (octubre, noviembre). En invierno hace frío y en verano hace calor. En primavera salen las flores y en otoño caen las hojas.' }
+      semana: { name: 'Los días de la semana', detail: 'De lunes a domingo.', instruction: 'La semana tiene 7 días, en este orden: de lunes a domingo. Sábado y domingo son el fin de semana. Mira la tira de días: la respuesta está ahí.' },
+      meses: { name: 'Los meses del año', detail: 'De enero a diciembre.', instruction: 'El año tiene 12 meses, de enero a diciembre. Después de diciembre vuelve enero. Mira el cuadro de meses: la respuesta está ahí.' },
+      estaciones: { name: 'Las estaciones', detail: 'Primavera, verano, otoño e invierno.', instruction: 'El año tiene 4 estaciones. En invierno hace frío y en verano, calor. En primavera salen las flores y en otoño caen las hojas.' }
     },
     level: {
     },
@@ -98,15 +98,15 @@
          todas las preguntas, así que no decía nada. Estas no dan la
          respuesta —dan la estrategia—, que es lo que distingue una
          pista socrática de un spoiler. */
-      socraticDaySeq: '🤔 «{elegida}» no sale de contar desde el día señalado: mira el día de la tira y cuenta a partir de ahí.',
-      socraticDayGap: '🤔 «{elegida}» no es el día que falta: mira qué días están en la tira y busca el hueco entre ellos.',
-      socraticMonthSeq: '🤔 «{elegida}» no es el mes que toca: sitúate en el mes señalado en la tira de los doce y cuenta desde él.',
-      socraticMonthGap: '🤔 «{elegida}» no es el mes que falta: mira los meses de la tira y busca el hueco que queda entre ellos.',
-      socraticSeason: '🤔 «{elegida}» no es la estación de esa tarjeta: mira el mes de la tarjeta y el tiempo que suele hacer.',
-      socraticHowManyIn: '🤔 «{elegida}» no es la cuenta de la tira: cuenta los dibujos uno a uno.',
-      socraticLongerUnit: '🤔 «{elegida}» no es la medida correcta: mira cuál de las dos medidas cabe dentro de la otra.',
-      socraticSeasonMonth: '🤔 «{elegida}» no cae en esa estación: mira la estación del dibujo y qué meses caen en ella.'
+      socraticDaySeq: '🤔 «{elegida}» no es el día que toca. Cuenta desde el día señalado.',
+      socraticDayGap: '🤔 «{elegida}» no es el día que falta. Busca el hueco entre los días de la tira.',
+      socraticMonthSeq: '🤔 «{elegida}» no es el mes que toca. Cuenta desde el mes señalado en la tira.',
+      socraticMonthGap: '🤔 «{elegida}» no es el mes que falta. Busca el hueco entre los meses de la tira.',
+      socraticSeason: '🤔 «{elegida}» no es la estación de esa tarjeta. Mira el mes de la tarjeta.',
+      socraticHowManyIn: '🤔 «{elegida}» no es la cuenta de la tira. Cuenta los dibujos uno a uno.',
+      socraticLongerUnit: '🤔 «{elegida}» no es la medida correcta. Mira cuál cabe dentro de la otra.',
+      socraticSeasonMonth: '🤔 «{elegida}» no cae en esa estación. Mira qué meses forman la estación del dibujo.'
     },
-    transfer: 'Esto te servirá para saber qué día es hoy, apuntar una cita en el calendario y contar cuánto falta para algo que esperas.'
+    transfer: 'Te servirá para saber qué día es hoy. Puedes apuntar una cita en el calendario. También contar cuánto falta para algo que esperas.'
   }, 'es');
 })();

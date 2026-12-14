@@ -50,11 +50,11 @@
       fold: 'folding the clothes'
     },
     activity: {
-      porcentaje: { name: 'What percentage is it?', detail: 'Out of a hundred.', instruction: 'A percentage says how many there are out of every hundred. The grid has 100 little squares: count the coloured ones and you have the percentage. If 30 are coloured, it is 30 per cent.' },
-      dinero: { name: 'Sales', detail: 'How much it is and what is left.', instruction: '50 per cent is half, and 25 per cent is a quarter. 10 per cent is one coin out of every ten. With the coins in front of you it can be counted.' },
-      proporcion: { name: 'For every so much', detail: 'Recipes that grow.', instruction: 'In a recipe, if you double one thing, double the other; if not, it does not taste the same. Look at the servings drawn. Some things go the other way: if there are more of you on the same job, it takes less time.' },
-      limite: { name: 'What my money reaches', detail: 'How many I can buy.', instruction: 'You have some money and each thing has its price. Take off the price of one at a time. When what is left no longer reaches for another one, that is the number: what is left is what you have over.' },
-      escala: { name: 'Plans', detail: 'One square is worth metres.', instruction: 'On a plan everything is smaller than it really is. Each square of the plan is worth some real metres: if each one is 2 metres and there are 3 squares, that is 6 metres.' }
+      porcentaje: { name: 'What percentage is it?', detail: 'Out of a hundred.', instruction: 'A percentage says how many out of every hundred. The grid has 100 small squares. If 30 are coloured, that is 30 per cent.' },
+      dinero: { name: 'Sales', detail: 'How much it is and what is left.', instruction: '50 per cent is half. 10 per cent is one coin out of ten. Count the coins in front of you.' },
+      proporcion: { name: 'For every so much', detail: 'Recipes that grow.', instruction: 'In a recipe, if you double one thing, double everything. Some things work the other way round. If more people share the same job, it takes less time.' },
+      limite: { name: 'What my money reaches', detail: 'How many I can buy.', instruction: 'You have some money, and each thing has a price. Take away one price at a time. Count how many things you can buy before you run out of money.' },
+      escala: { name: 'Plans', detail: 'One square is worth metres.', instruction: 'On a map everything is smaller. Each square stands for real metres. If each square is 2 metres, 3 squares make 6 metres.' }
     },
     level: {
     },
@@ -76,7 +76,7 @@
       inverseHint: 'The job is the same: the same blocks, shared into {to} rows.',
       workAria: '{people} rows, one per person, of {hours} hours each.',
       howManyFit: 'You have {budget} euros. Each of those {thing} costs {price} euros. How many can you buy?',
-      fitHint: 'Take the price of one off at a time, until it no longer reaches.',
+      fitHint: 'Take away one price at a time, until you cannot afford another.',
       whatIsLeft: 'You have {budget} euros, and each {thing} costs {price} euros. You buy as many as you can. How much money have you got left?',
       leftHint: 'What is left is never enough for one more.',
       budgetAria: '{budget} euro coins, and below them the price of one: {price} coins.',
@@ -90,17 +90,17 @@
          coins in front of you: the single old sentence ("Try again.
          Count calmly what is coloured in.") was the same for all of them.
          They give the strategy, never the answer. */
-      socraticReadPercent: '🤔 «{elegida}» is not the percentage of the grid: count the rows and columns that are coloured in.',
-      socraticPickPercent: '🤔 «{elegida}» is not the grid you need: compare the three and count the coloured squares in each one.',
-      socraticMoneyPart: '🤔 «{elegida}» is not the part the percentage takes: look at which coins are marked, only those are the part.',
-      socraticMoneyLess: '🤔 «{elegida}» is not the discounted price: look at the marked coins and take them off the price you can see.',
-      socraticMoneyMore: '🤔 «{elegida}» is not the price after the rise: look at the marked coins and add them to the price you already have.',
-      socraticRatio: '🤔 «{elegida}» does not match the servings: look at the servings drawn and compare the first one with the ones beside it.',
-      socraticInverse: '🤔 «{elegida}» is not the time asked for: count how many rows of work there are and how long each one lasts.',
-      socraticFit: '🤔 «{elegida}» is not how many fit: look at the price of one under the money and count how many times it fits.',
-      socraticLeft: '🤔 «{elegida}» is not what is left over: look at the price of one and the money you have; what is left is the rest.',
-      socraticScale: '🤔 «{elegida}» is not the real measure: look at the plan, count the squares and read what each one is worth.'
+      socraticReadPercent: '🤔 «{elegida}» is not the grid\'s percentage. Count the coloured rows and columns.',
+      socraticPickPercent: '🤔 «{elegida}» is not the grid you need. Compare all three and count the coloured squares in each.',
+      socraticMoneyPart: '🤔 «{elegida}» is not the percentage part. Only the marked coins are the part.',
+      socraticMoneyLess: '🤔 «{elegida}» is not the discounted price. Take the marked coins off the price.',
+      socraticMoneyMore: '🤔 «{elegida}» is not the price after the rise. Add the marked coins to the price.',
+      socraticRatio: '🤔 «{elegida}» does not match the portions. Compare the first one with the ones next to it.',
+      socraticInverse: '🤔 «{elegida}» is not the time asked for. Count how many rows of work there are and how long each takes.',
+      socraticFit: '🤔 «{elegida}» is not how many fit. Check how many times one price fits into the money you have.',
+      socraticLeft: '🤔 «{elegida}» is not what is left over. Compare one price with the money you have.',
+      socraticScale: '🤔 «{elegida}» is not the real measure. Count the squares and read what each one is worth.'
     },
-    transfer: 'This will help you understand the sales in a shop, know how much you are really getting off, read a plan or a map, and know how many things the money you are carrying reaches for.'
+    transfer: 'It helps you understand shop discounts. It also helps you read a map and check whether your money is enough.'
   }, 'en');
 })();

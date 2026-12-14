@@ -33,7 +33,7 @@
       calcValue: '{T} ÷ {e} = {v}',
       relationLine: '{g} × {e} = {T}',
       calcWhole: 'Before the decimal point: {q} full packs.',
-      calcDecimal: 'After the decimal point: {dec}, that is {r} of {e} parts of a pack.',
+      calcDecimal: 'After the point: {dec}. That is {r} of {e} parts.',
       decimalSep: '.',
       fillInstructionAdd: 'Add apples until there are {n}.',
       fillInstructionSub: 'Put coins in until there are {n}.',
@@ -93,8 +93,8 @@
         },
         real: {
           1: 'You have 3 biscuits and you buy 2 more: now you have 5.',
-          2: '2 people get on at one stop and 2 at the next: 4 people on the bus.',
-          3: 'You have 2 dollars in one hand and 5 in the other: you have 7 dollars.'
+          2: '2 people get on at one stop and 2 at the next. That is 4.',
+          3: 'You have 2 euros in one hand and 5 in the other. That is 7 euros.'
         }
       },
       sub: {
@@ -113,8 +113,8 @@
         name: 'Multiply', symbolName: 'Multiply', detail: 'Repeat the same group many times.',
         intro: {
           1: { title: 'Multiplying is repeating a group', text: 'This is a group of 4 batteries. Repeat it 3 times.' },
-          2: { title: 'It is adding the same thing many times', text: '3 × 4 is read as «3 times 4»: the 4 repeats 3 times.' },
-          3: { title: 'Changing the order of the groups', text: '4 groups of 3 are also 12: 3 + 3 + 3 + 3 = 12.' },
+          2: { title: 'It is adding the same thing many times', text: '3 × 4 is read «3 times 4». The 4 repeats 3 times.' },
+          3: { title: 'Changing the order of the groups', text: '4 groups of 3 also make 12. That is 3 + 3 + 3 + 3.' },
           4: { title: 'The order does not change the total', text: '3 × 4 = 4 × 3. The total is 12 both ways.' }
         },
         real: {
@@ -130,24 +130,24 @@
           1: { title: 'Each part of a division has a name', text: '7 is the dividend: what is shared. 3 is the divisor, and 2 is the quotient: the result. 1 is the remainder: what is left over.' },
           2: { title: 'Dividing is sharing into equal parts', text: 'Share 6 balls between 2 friends: each friend gets 3.' },
           3: { title: 'Dividing also means grouping and counting how many groups come out', text: '6 balls in packs of 2: 3 packs.' },
-          4: { title: 'Some can be left over', text: '7 balls in packs of 3: 2 full packs and 1 is left over. This is division with a remainder.' },
+          4: { title: 'Some can be left over', text: 'With 7 balls in packs of 3, you get 2 full packs. 1 is left over. It is division with a remainder.' },
           5: { title: 'Dividing is the opposite of multiplying', text: 'Multiply: 4 × 2 = 8. Divide: 8 ÷ 2 = 4. If you know one, you know the other.' },
           6: { title: 'The whole part: the full packs', text: '7 balls in packs of 3: 2 packs are full. Those 2 are the whole part.' },
-          7: { title: 'The calculator: what is before the point', text: 'The calculator shows 2.333… The part before the decimal point is the whole part: 2 full packs.' },
-          8: { title: 'After the point: the decimal part', text: '13 ÷ 5 = 2.6. The 2 are full packs. The 0.6 is what is left over: 3 of 5 parts of a pack.' }
+          7: { title: 'The calculator: what is before the point', text: 'The calculator shows 2.333… The 2 means full packs.' },
+          8: { title: 'After the point: the decimal part', text: '13 ÷ 5 = 2.6. The 2 means full packs. The 0.6 is what is left: 3 of 5 parts.' }
         },
         real: {
-          1: 'You share 8 dollars among 4 friends: each friend gets 2 dollars.',
+          1: 'You share 8 euros between 4 friends. Each gets 2.',
           2: 'You have 6 books and put 2 on each shelf: you need 3 shelves.',
-          3: 'You have 8 biscuits and put them in boxes of 3: 2 boxes are full and 2 are left over.'
+          3: 'You have 8 biscuits to put in boxes of 3. You fill 2 boxes and 2 are left over.'
         }
       },
       fac: {
         name: 'Factorial', detail: 'What the sign "!" means, and how it is worked out.',
         intro: {
           1: { title: 'What is a factorial?', text: '3! is read «3 factorial». You multiply backwards, from the number down to 1.' },
-          2: { title: 'Each step multiplies by one less', text: 'First 4 × 3, then 12 × 2 and after that 24 × 1.' },
-          3: { title: 'Remember it', text: 'Start with the number and go down one at a time to 1. Then multiply all those numbers.' }
+          2: { title: 'Each step multiplies by one less', text: 'First 4 × 3. Then 12 × 2. Then 24 × 1.' },
+          3: { title: 'Remember it', text: 'Start at the number. Count down one at a time to 1. Then multiply all those numbers.' }
         }
       },
       pow: {
@@ -165,7 +165,7 @@
 
     picks: {
       prompt: 'Which operation would you use?',
-      hint: '🤔 Think about what happens: are things put together, taken away, repeated or shared?',
+      hint: '🤔 Do they join, come away, repeat or get shared?',
       add1: 'There are 12 people on the bus and 3 more get on.',
       add2: 'You have 2 dollars and someone gives you 5.',
       add3: 'There are 9 people in the shop and 6 more come in.',
@@ -181,7 +181,7 @@
       mul3: 'There are 3 rows of 5 chairs.',
       mul4: 'Each person has 4 marbles. There are 6 people.',
       mul5: 'One pizza has 8 slices and you buy 2 pizzas.',
-      div1: 'You have 6 pizza slices and share them among 2 friends, all the same.',
+      div1: 'You have 6 slices of pizza. You share them equally between 2 friends.',
       div2: 'You have 8 stickers and put 2 on each sheet.',
       div3: 'You have 12 cookies and share them equally among 4 friends.',
       div4: 'You have 15 sweets and put them into bags of 3, all the same.',
@@ -206,22 +206,22 @@
       },
       more: {
         prompt: 'There are {a} and {b} more are added. How many are there now?',
-        hint: '🤔 Start with what you had, then count what is added.',
+        hint: '🤔 Start with what is already there. Count what is added.',
         explain: 'We add {b} to the {a} you had: {T} in total.'
       },
       swap: {
         prompt: 'Which sum gives the same as {a} + {b}?',
         hint: '🤔 Change the order of the numbers: does the total change?',
-        explain: '{a} + {b} is the same as {b} + {a}: the total is {T}.'
+        explain: '{a} + {b} is the same as {b} + {a}. The total is {T}.'
       },
       swapTimes: {
         prompt: 'Which multiplication gives the same as {g} × {e}?',
         hint: '🤔 Turn the groups around: does the total change?',
-        explain: '{g} × {e} is the same as {e} × {g}: the order does not change the total.'
+        explain: '{g} × {e} is the same as {e} × {g}. The order does not change the total.'
       },
       take: {
         prompt: 'You had {n} and you take away {t}. How many are left?',
-        hint: '🤔 Cross out what goes away and count what is left without a cross.',
+        hint: '🤔 Cross out what goes. Count what is left.',
         explain: 'We take away {t} from {n}: {r} are left.'
       },
       gap: {
@@ -237,7 +237,7 @@
       repeat: {
         prompt: 'Which sum is the same as {g} × {e}?',
         hint: '🤔 Write the group as many times as there are groups, and add it up.',
-        explain: '{g} × {e} is the same as adding {e} each time, {g} times.'
+        explain: '{g} × {e} is adding {e}, {g} times.'
       },
       share: {
         prompt: 'You have {T} and share them among {g} friends, all the same. How many does each friend get?',

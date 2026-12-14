@@ -22,8 +22,8 @@
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     activity: {
-      consigno: { name: 'Con signo', detail: 'Cuando hay negativos.', instruction: 'Cuando hay números negativos no hace falta aprenderse ninguna regla. Busca en la recta dónde empiezas y anda los pasos que te dicen: hacia la derecha si subes y hacia la izquierda si bajas. Donde llegas es la respuesta.' },
-      voltear: { name: 'Dar la vuelta', detail: 'El orden no cambia nada.', instruction: 'En una multiplicación da igual el orden: 3 por 4 y 4 por 3 son la misma cantidad de puntos, puestos de otra manera. Si te sabes una, ya te sabes la otra.' },
+      consigno: { name: 'Con signo', detail: 'Cuando hay negativos.', instruction: 'Con números negativos no hace falta aprender reglas. En la recta, sube a la derecha o baja a la izquierda. Donde llegas está la respuesta.' },
+      voltear: { name: 'Dar la vuelta', detail: 'El orden no cambia nada.', instruction: 'En una multiplicación, el orden no cambia el total. 3 por 4 y 4 por 3 son lo mismo: 12 puntos. Si te sabes una, ya te sabes la otra.' },
       partir: { name: 'Partir la cuenta', detail: 'Dos trozos fáciles.', instruction: 'Una multiplicación difícil se parte en dos fáciles. 6 por 7 son 6 por 5 y 6 por 2. Haces los dos trozos y los juntas.' },
       repartir: { name: 'Repartir', detail: 'Cuánto toca y cuántos grupos.', instruction: 'Dividir se dice de dos maneras. Una: repartir entre varios y ver cuánto le toca a cada uno. Otra: hacer grupos de un tamaño y ver cuántos grupos salen.' },
       orden: { name: 'Qué va primero', detail: 'Multiplicar y los paréntesis.', instruction: 'Cuando hay dos operaciones, la multiplicación se hace antes que la suma. Pero si hay paréntesis, lo de dentro del paréntesis va primero. Los paréntesis mandan.' },
@@ -40,7 +40,7 @@
           '10 × 10 = 1 centena (100)',
           '10 × 100 = 1 millar (1.000)'
         ],
-        note: 'Multiplicar por 10 mueve la cifra un lugar a la izquierda y añade un cero.'
+        note: 'Multiplicar por 10 mueve cada cifra a la izquierda. Añade un cero.'
       }
     },
     real: {
@@ -72,13 +72,13 @@
       walkUp: 'Estás en el {from}. Subes {step}. ¿A dónde llegas?',
       walkDown: 'Estás en el {from}. Bajas {step}. ¿A dónde llegas?',
       walkHint: 'Empieza donde está la chincheta y cuenta los pasos por la recta.',
-      lineAria: 'Una recta de números con el {from} señalado y un salto de {step}.',
+      lineAria: 'Recta de números. Marcado: {from}, salto de {step}.',
       commute: 'Si {first} = {total}, ¿cuánto es {second}?',
       commuteHint: 'Son los mismos puntos, girados.',
-      commuteAria: 'Dos grupos de puntos: uno de {a} filas de {b}, y otro de {b} filas de {a}.',
+      commuteAria: 'Dos grupos de puntos. Uno de {a} filas de {b}; otro, al revés.',
       howMuch: '¿Cuánto es {op}?',
       splitHint: 'Un trozo son {left} y el otro son {right}. Júntalos.',
-      splitAria: 'Una multiplicación de {a} por {b}, partida en {a} por {cut} y {a} por {rest}.',
+      splitAria: 'Partes una multiplicación: {a} por {b} es {a} por {cut} más {a} por {rest}.',
       splitTensAria: 'El número {a} partido en {tens} y {units}.',
       share: 'Repartes {total} entre {groups}. ¿Cuántos le tocan a cada uno?',
       shareHint: 'Cuenta los puntos de un solo montón.',
@@ -93,14 +93,14 @@
          («Prueba otra vez. Mira el dibujo y cuenta con calma») era la
          misma para todas, así que no decía nada. Estas dan la estrategia
          —qué mirar en el dibujo de esta pregunta— y nunca la respuesta. */
-      socraticWalk: '🤔 «{elegida}» no sale de contar bien los pasos: empieza en la chincheta, no en el cero, y cuenta los pasos.',
-      socraticCommute: '🤔 «{elegida}» no es el mismo total: cuenta los puntos del rectángulo que está en blanco, son los mismos.',
-      socraticSplit: '🤔 «{elegida}» no junta bien los dos trozos: ya están calculados, mira sus números y júntalos.',
-      socraticSplitTens: '🤔 «{elegida}» no respeta cómo se ha partido el número: mira las decenas y las unidades en que se ha partido.',
-      socraticShare: '🤔 «{elegida}» no es lo que hay en cada montón: fíjate en un solo montón y cuenta los puntos que tiene.',
-      socraticGroups: '🤔 «{elegida}» cuenta puntos y no montones: lo que se pregunta es cuántos montones hay, cuéntalos a ellos.',
-      socraticWhatFirst: '🤔 «{elegida}» no empieza por donde toca: mira primero si hay paréntesis, y si los hay, mandan ellos.',
-      socraticOrderResult: '🤔 «{elegida}» hace las cuentas en otro orden: haz primero lo de dentro del paréntesis o la multiplicación, y luego suma.',
+      socraticWalk: '🤔 «{elegida}» no sale bien. Empieza en la chincheta, no en el cero, y cuenta los pasos.',
+      socraticCommute: '🤔 «{elegida}» no es el mismo total. Cuenta los puntos del rectángulo en blanco: son los mismos.',
+      socraticSplit: '🤔 «{elegida}» no junta bien los dos trozos. Mira sus números y júntalos.',
+      socraticSplitTens: '🤔 «{elegida}» no respeta cómo se ha partido el número. Mira las decenas y las unidades.',
+      socraticShare: '🤔 «{elegida}» no es lo que hay en cada montón. Cuenta los puntos de un solo montón.',
+      socraticGroups: '🤔 «{elegida}» cuenta puntos y no montones. Cuenta los montones.',
+      socraticWhatFirst: '🤔 «{elegida}» no empieza por donde toca. Mira primero si hay paréntesis: mandan ellos.',
+      socraticOrderResult: '🤔 «{elegida}» hace las cuentas en otro orden. Haz primero lo del paréntesis o la multiplicación.',
       /* «Cuentas rápidas» de los números: textos de canje y de la escalera del ×10. */
       canjeDirecto0: 'Con {n} unidades, ¿cuántas decenas formas?',
       canjeDirecto1: 'Con {n} decenas, ¿cuántas centenas formas?',
@@ -114,11 +114,11 @@
       canjeInverso2: '{k} miles. ¿Cuántas centenas son?',
       canjeAriaInverso: '{k} bloques grandes',
       escaleraEnunciado: '¿Cuánto es 10 × este número?',
-      escaleraPista: 'Por 10: cada cifra se mueve un sitio a la izquierda y se añade un cero.',
+      escaleraPista: 'Por 10: cada cifra se mueve un sitio a la izquierda. Se añade un cero.',
       socraticTradeUp: '🤔 «{elegida}» no es el número de grupos. Mira los bloques y agrúpalos de diez en diez: cuenta los grupos.',
       socraticTradeDown: '🤔 «{elegida}» no es cuántos bloques pequeños entran. Mira cada bloque grande y cuenta cuántos pequeños caben dentro.',
       socraticLadder: '🤔 «{elegida}» no tiene los ceros que toca. Mira el número: es un uno seguido de ceros, cuenta cuántos hay.'
     },
-    transfer: 'Esto te servirá para hacer cuentas grandes de cabeza partiéndolas en trozos, y para repartir cosas entre varias personas sin que sobre ni falte.'
+    transfer: 'Te servirá para hacer cuentas grandes de cabeza. También para repartir cosas entre varias personas.'
   }, 'es');
 })();

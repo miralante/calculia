@@ -11,7 +11,7 @@
     hubTitle: 'Ordenar números',
     title: '🍰 Ordenar fracciones',
     instructionIntro: 'Pon las fracciones de menor a mayor.',
-    transfer: 'Lo usas para saber qué parte de una pizza, una tarta o una hora es más grande.',
+    transfer: 'Sirve para saber qué parte es más grande. Por ejemplo, en una pizza o una tarta.',
 
     ui: {
       realLabel: 'Las fracciones están en la vida real.',
@@ -29,9 +29,9 @@
       hintCompare: '🤔 Mira qué fracción tiene una parte más grande del entero. Con el mismo denominador, gana la que tiene más partes.',
       /* The Socratic hint of the practice: one per way of telling two fractions apart (number-sort.js, methodOf). */
       socratic: {
-        sameDen: 'Las dos tienen el mismo número de abajo, así que sus partes son iguales. ¿Cuál tiene menos partes? Por ejemplo, 1/4 es más pequeño que 3/4, porque tiene menos partes.',
-        sameNum: 'Las dos tienen el mismo número de arriba. ¿Cuál tiene las partes más grandes? Por ejemplo, 2/3 es más grande que 2/5, porque un tercio es más grande que un quinto.',
-        parts: 'Las dos son distintas en todo. Mira la figura de cada una. ¿Cuál ocupa más? Por ejemplo, 3/4 es más grande que 1/2, porque tres cuartos ocupan más que la mitad.'
+        sameDen: 'Las dos tienen el mismo número de abajo. ¿Cuál tiene menos partes? Por ejemplo: 1/4 es más pequeño que 3/4, porque tiene menos partes.',
+        sameNum: 'Las dos tienen el mismo número de arriba. ¿Cuál tiene las partes más grandes? Por ejemplo: 2/3 es mayor que 2/5.',
+        parts: 'Las dos son distintas. Mira qué figura ocupa más. Por ejemplo: 3/4 es mayor que 1/2.'
       },
     },
 
@@ -43,11 +43,11 @@
     },
 
     concept: {
-      5: { title: 'De menor a mayor', text: 'Ordenar es poner primero la fracción más pequeña.\nAl final va la más grande.\nEn la fila, la figura con menos parte pintada es la más pequeña.' },
-      6: { title: 'De mayor a menor', text: 'De mayor a menor es poner primero la fracción más grande.\nAl final va la más pequeña.\nEn la fila, la figura con más parte pintada es la más grande.' },
+      5: { title: 'De menor a mayor', text: 'Ordenar es poner primero la fracción más pequeña. Al final va la más grande. En la fila, la menos pintada va primero.' },
+      6: { title: 'De mayor a menor', text: 'De mayor a menor, pon primero la fracción más grande. Al final va la más pequeña. En la fila, la más pintada va primero.' },
       7: { title: 'El signo <', text: 'El signo < es como un pico.\nEl pico siempre apunta a la fracción más pequeña.\nEn 1/4 < 1/2, el pico apunta al 1/4.' },
-      1: { title: 'El denominador', text: 'En 1/4, el 4 dice en cuántas partes iguales se parte el entero.\nCuantas más partes, más pequeña es cada una.\n1/2 es más grande que 1/4, y 1/4 es más grande que 1/8.' },
-      2: { title: 'Mismo numerador', text: 'Si las dos tienen el mismo numerador, gana la que tiene partes más grandes.\n2/3 es más grande que 2/5, porque un tercio es más grande que un quinto.' },
+      1: { title: 'El denominador', text: 'En 1/4, el 4 dice en cuántas partes se divide el entero. Cuantas más partes hay, más pequeña es cada una. Por ejemplo: 1/2 es mayor que 1/4.' },
+      2: { title: 'Mismo numerador', text: 'Si tienen el mismo numerador, gana la que tiene partes más grandes. Por ejemplo: 2/3 es mayor que 2/5.' },
       3: { title: 'Mismo denominador', text: 'Si las dos tienen el mismo denominador, compara los numeradores.\n1/4 es más pequeño que 3/4, porque tiene menos partes.' },
       4: { title: 'Fracciones iguales', text: '1/2 y 2/4 son la misma cantidad.\nDos cuartos juntos forman una mitad.\nPor eso 1/2 = 2/4.' }
     },

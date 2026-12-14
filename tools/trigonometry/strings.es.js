@@ -39,7 +39,7 @@
     },
     realExampleAria: {
       ladder: 'Escalera con peldaños, apoyada en una pared y sobre el suelo.',
-      roof: 'Casa con puerta y ventana. Una línea discontinua muestra la horizontal y un arco marca el ángulo del tejado.',
+      roof: 'Casa con puerta y ventana. Una línea marca la horizontal. Un arco marca el ángulo del tejado.',
       cars: 'Dos coches apoyados sobre rampas de distinta inclinación. Los arcos marcan los ángulos entre las rampas y el suelo.'
     },
     realExampleLabel: {
@@ -68,7 +68,7 @@
       trigonometria: {
         name: 'Trigonometría',
         instruction: 'La escalera, la pared y el suelo forman un triángulo. La escalera es el lado inclinado: la hipotenusa.',
-        lessonRule: 'La pared muestra cuánto sube la escalera; el suelo, cuánto avanza. La esquina entre pared y suelo forma un ángulo recto. Compara cuánto sube y cuánto avanza para ver la inclinación: con la misma escalera, cuanto más sube, más recta está.',
+        lessonRule: 'La pared muestra cuánto sube la escalera. El suelo muestra cuánto avanza. Compara las dos medidas para ver la inclinación.',
         lessonRampRule: 'Mira cuánto sube cada rampa por cada paso que avanza. La que sube más por cada paso sube más rápido.'
       }
     },
@@ -90,7 +90,7 @@
       cornerC: 'arriba, en la esquina de la pared',
       whichOpposite: 'Mira el ángulo de la esquina {where}. ¿Qué lado está enfrente de ese ángulo?',
       whichAdjacent: 'Mira el ángulo de la esquina {where}. La hipotenusa no cuenta, porque también toca ese ángulo. ¿Cuál de los otros dos lados lo toca?',
-      oppositeHint: 'El lado que está enfrente es el que no toca el ángulo marcado.',
+      oppositeHint: 'El lado de enfrente no toca el ángulo marcado.',
       adjacentHint: 'Los dos lados rectos tocan una esquina cada uno. Mira cuál toca el ángulo marcado. El inclinado se queda fuera.',
       reason: 'Sube {up} y avanza {along}',
       countReason: 'Cuenta cuánto sube y cuánto avanza la rampa.',
@@ -113,29 +113,29 @@
       ladderOptionHint: 'mira la letra que lleva',
       ladderTaller: 'Las tres escaleras miden lo mismo. ¿Cuál llega más alto por la pared?',
       ladderTallerHint: 'Mira hasta dónde llega cada una en la pared.',
-      ladderAllAria: 'Tres escaleras de la misma longitud apoyadas en una pared, cada una más o menos derecha. La de la letra {a} está pegada a la pared, la de la {b} un poco apartada y la de la {c} más lejos todavía.',
+      ladderAllAria: 'Tres escaleras iguales, apoyadas en una pared. La de la letra {a} está pegada a ella. La de la {b} y la de la {c} se alejan más.',
       /* La pista que sale al fallar. Una por tipo de pregunta, y todas
          dicen qué mirar o qué hacer con lo que hay en pantalla: la frase
          única que había antes («Prueba otra vez…») era la misma para
          todas las preguntas, así que no decía nada. Estas no dan la
          respuesta —dan la estrategia—, que es lo que distingue una
          pista socrática de un spoiler. */
-      socraticHypotenuse: '🤔 «{elegida}» no es la hipotenusa: compara los tres lados y busca el más largo.',
-      socraticSideByAngle: '🤔 «{elegida}» no es el lado que buscas: mira si el lado que buscas está enfrente del ángulo o junto a él.',
-      socraticReason: '🤔 «{elegida}» no es la razón entre los lados: cuenta primero los cuadritos de un lado y luego los del otro.',
-      socraticSameReason: '🤔 «{elegida}» no es el triángulo con la misma razón: compara los dos triángulos y mira si los números se repiten igual.',
-      socraticWhichSameReason: '🤔 «{elegida}» no sube y avanza en la misma proporción: busca el triángulo que sube y avanza igual que el primero.',
-      socraticLadderSide: '🤔 «{elegida}» no es el lado inclinado: mira cuál de los tres lados es el único que está inclinado.',
-      socraticLadderCompare: '🤔 «{elegida}» no compara bien las escaleras: compara cuánto sube cada escalera por la pared.',
-      socraticLadderTaller: '🤔 «{elegida}» no es hasta dónde llega la escalera: mira hasta dónde sube cada escalera en la pared.',
+      socraticHypotenuse: '🤔 «{elegida}» no es la hipotenusa. Busca el lado más largo.',
+      socraticSideByAngle: '🤔 «{elegida}» no es el lado que buscas. ¿Está enfrente del ángulo o junto a él?',
+      socraticReason: '🤔 «{elegida}» no es la razón. Cuenta los cuadritos de un lado y luego los del otro.',
+      socraticSameReason: '🤔 «{elegida}» no tiene la misma razón. Compara los números de cada triángulo.',
+      socraticWhichSameReason: '🤔 «{elegida}» no sube y avanza igual. Busca el triángulo con la misma proporción.',
+      socraticLadderSide: '🤔 «{elegida}» no es el lado inclinado. Mira cuál de los tres está inclinado.',
+      socraticLadderCompare: '🤔 «{elegida}» no compara bien. Mira cuánto sube cada escalera por la pared.',
+      socraticLadderTaller: '🤔 «{elegida}» no es hasta dónde llega. Mira la altura de cada escalera en la pared.',
       steeperRamp: '¿Cuál de las dos rampas sube más rápido?',
       steeperRampHint: 'Mira cuánto sube cada una por cada paso que avanza.',
       steeperRampAria: 'Dos rampas. La {x} sube {a} y avanza {b}. La {y} sube {c} y avanza {d}.',
       steeperRampKey: 'sube {up}, avanza {along}',
       steeperRampOption: 'La rampa {x}',
       steeperRampExplanation: 'Por cada paso que avanza, sube más.',
-      socraticSteeperRamp: '🤔 «{elegida}» no es la rampa más empinada: compara cuánto sube cada rampa por cada paso que avanza.'
+      socraticSteeperRamp: '🤔 «{elegida}» no es la rampa más empinada. Compara cuánto sube cada una por cada paso.'
     },
-    transfer: 'Esto te sirve para saber hasta dónde llega una escalera, si una rampa es muy empinada y si un tejado necesita puntales.'
+    transfer: 'Te sirve para saber hasta dónde llega una escalera. También si una rampa es muy empinada.'
   }, 'es');
 })();

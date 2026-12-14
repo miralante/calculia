@@ -24,7 +24,7 @@
     concept: {
       line: {
         title: 'Recta',
-        text: 'Es una línea que no se dobla y no tiene fin: sigue en las dos direcciones.'
+        text: 'Es una línea recta. No tiene fin: sigue en las dos direcciones.'
       },
       parallel: {
         title: 'Paralelas',
@@ -32,7 +32,7 @@
       },
       crossing: {
         title: 'Secantes',
-        text: 'Dos rectas que se cruzan en un punto, pero no hacen esquina de cuadrado.'
+        text: 'Dos rectas se cruzan en un punto. No hacen esquina de cuadrado.'
       },
       perpendicular: {
         title: 'Perpendiculares',
@@ -41,7 +41,7 @@
     },
     real: {
       rails: 'Las vías del tren son paralelas: nunca se tocan.',
-      scissors: 'Las tijeras se cruzan en un punto, pero no hacen esquina de cuadrado: son secantes.',
+      scissors: 'Las tijeras se cruzan en un punto. Son rectas secantes.',
       square: 'La escuadra tiene una esquina recta: sus lados son perpendiculares.',
       streets: 'Las calles de una cuadrícula se cruzan haciendo esquina: son perpendiculares.'
     },
@@ -57,7 +57,7 @@
       /* La explicación de cada tipo: qué hace que esa pareja sea de ese tipo.
          Es el mismo texto que su diapositiva de concepto. */
       explainParallel: 'Las dos rectas van en la misma dirección: nunca se tocan.',
-      explainCrossing: 'Las dos rectas se cortan en un punto, pero sin hacer esquina de cuadrado.',
+      explainCrossing: 'Las dos rectas se cortan en un punto. No hacen esquina de cuadrado.',
       explainPerpendicular: 'Las dos rectas se cortan haciendo esquina de cuadrado.'
     }
   }, 'es');

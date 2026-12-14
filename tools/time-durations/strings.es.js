@@ -52,7 +52,7 @@
       movie: 'Una película dura unas horas: {answer}.',
       sleep: 'En una noche se duermen unas horas: {answer}.',
       orbit: 'La Tierra tarda un año en dar una vuelta al Sol: {answer}.',
-      olympics: 'Entre unos Juegos Olímpicos de verano y los siguientes pasan cuatro años: {answer}.',
+      olympics: 'Entre dos Juegos Olímpicos de verano pasan cuatro años: {answer}.',
       weekend: 'Un fin de semana dura dos días: {answer}.',
       shower: 'Una ducha normal dura unos minutos: {answer}.',
       walk: 'Un paseo corto dura unos minutos: {answer}.',
@@ -69,7 +69,7 @@
     },
 
     gen: {
-      hint: '🤔 Piensa si dura unos segundos, unos minutos, unas horas o unos días. ¿Qué tiene sentido en la vida real?'
+      hint: '🤔 ¿Dura segundos, minutos, horas o días? Piensa en la vida real.'
     }
   }, 'es');
 })();

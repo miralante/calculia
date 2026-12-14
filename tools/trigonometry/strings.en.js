@@ -39,7 +39,7 @@
     },
     realExampleAria: {
       ladder: 'A ladder with rungs leaning against a wall and resting on the floor.',
-      roof: 'A house with a door and window. A dashed line shows the horizontal and an arc marks the roof angle.',
+      roof: 'House with a door and a window. A line marks the horizontal. An arc marks the roof angle.',
       cars: 'Two cars resting on ramps with different slopes. Arcs mark the angles between the ramps and the floor.'
     },
     realExampleLabel: {
@@ -66,7 +66,7 @@
       trigonometria: {
         name: 'Trigonometry',
         instruction: 'The ladder, wall and floor form a triangle. The ladder is the sloping side: the hypotenuse.',
-        lessonRule: 'The wall shows how high the ladder reaches; the floor shows how far it goes. The corner between the wall and floor is a right angle. Compare how high it reaches with how far it goes to see the steepness: with the same ladder, the higher it reaches, the steeper it is.',
+        lessonRule: 'The wall shows how high the ladder goes. The floor shows how far it reaches. Compare the two measures to see the slope.',
         lessonRampRule: 'Look at how much each ramp climbs for every step it goes along. The one that climbs more for each step climbs faster.'
       }
     },
@@ -86,7 +86,7 @@
       cornerC: 'at the top, in the wall corner',
       whichOpposite: 'Look at the angle in the corner {where}. Which side is across from that angle?',
       whichAdjacent: 'Look at the angle in the corner {where}. The hypotenuse does not count, because it touches that angle too. Which of the other two sides touches it?',
-      oppositeHint: 'The side across is the one that does not touch the marked angle.',
+      oppositeHint: 'The opposite side does not touch the marked angle.',
       adjacentHint: 'Each straight side touches one corner. Look at which one touches the marked angle. The slanted one stays out of it.',
       reason: 'Rises {up} and goes {along}',
       countReason: 'Count how far the ramp rises and how far it goes.',
@@ -109,29 +109,29 @@
       ladderOptionHint: 'look at the letter it carries',
       ladderTaller: 'The three ladders are the same length. Which one reaches highest up the wall?',
       ladderTallerHint: 'Look how high each one reaches on the wall.',
-      ladderAllAria: 'Three ladders of the same length leaning on one wall, each one more or less upright. The one with the letter {a} is flat against the wall, the one with {b} is a little away from it, and the one with {c} is further out still.',
+      ladderAllAria: 'Three equal ladders leaning on a wall. The one labelled {a} is against it. The {b} and {c} ones lean out more.',
       /* The hint that comes out when an answer is wrong. One per kind of
          question, and each one says what to look at or do with what is on
          screen: the single sentence it replaced ("Try again…") was the
          same for every question, so it said nothing. These never give the
          answer away — they give the strategy, which is what separates a
          Socratic hint from a spoiler. */
-      socraticHypotenuse: '🤔 «{elegida}» is not the hypotenuse: compare the three sides and look for the longest one.',
-      socraticSideByAngle: '🤔 «{elegida}» is not the side you want: check whether the side you want sits across from the angle or next to it.',
-      socraticReason: '🤔 «{elegida}» is not the ratio between the sides: count the squares on one side first, then the squares on the other.',
-      socraticSameReason: '🤔 «{elegida}» is not the triangle with the same ratio: compare the two triangles and see whether the numbers repeat the same way.',
-      socraticWhichSameReason: '🤔 «{elegida}» does not rise and move in the same proportion: look for the triangle that rises and goes in the same proportion as the first.',
-      socraticLadderSide: '🤔 «{elegida}» is not the sloping side: look at which of the three sides is the only one that leans.',
-      socraticLadderCompare: '🤔 «{elegida}» does not compare the ladders correctly: compare how high each ladder reaches up the wall.',
-      socraticLadderTaller: '🤔 «{elegida}» is not how far the ladder reaches: look how far each ladder climbs up the wall.',
+      socraticHypotenuse: '🤔 «{elegida}» is not the hypotenuse. Find the longest side.',
+      socraticSideByAngle: '🤔 «{elegida}» is not the side you need. Is it opposite the angle, or next to it?',
+      socraticReason: '🤔 «{elegida}» is not the ratio. Count the squares on one side, then on the other.',
+      socraticSameReason: '🤔 «{elegida}» does not have the same ratio. Compare the numbers in each triangle.',
+      socraticWhichSameReason: '🤔 «{elegida}» does not rise and run in the same proportion. Find the triangle with the same proportion.',
+      socraticLadderSide: '🤔 «{elegida}» is not the sloping side. See which of the three is sloping.',
+      socraticLadderCompare: '🤔 «{elegida}» does not compare well. See how high each ladder reaches up the wall.',
+      socraticLadderTaller: '🤔 «{elegida}» is not how far it reaches. Look at the height of each ladder on the wall.',
       steeperRamp: 'Which of the two ramps climbs faster?',
       steeperRampHint: 'Look at how much each one climbs for every step it goes along.',
       steeperRampAria: 'Two ramps. {x} climbs {a} and goes {b}. {y} climbs {c} and goes {d}.',
       steeperRampKey: 'climbs {up}, goes {along}',
       steeperRampOption: 'Ramp {x}',
       steeperRampExplanation: 'For every step it goes along, it climbs more.',
-      socraticSteeperRamp: '🤔 «{elegida}» is not the steeper ramp: compare how much each ramp climbs for every step it goes along.'
+      socraticSteeperRamp: '🤔 «{elegida}» is not the steepest ramp. Compare how much each one rises per step.'
     },
-    transfer: 'This helps you know how far a ladder reaches, whether a ramp is too steep, and whether a roof needs supports.'
+    transfer: 'It helps you know how far a ladder reaches. It also tells you if a ramp is very steep.'
   }, 'en');
 })();

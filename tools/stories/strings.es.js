@@ -23,9 +23,9 @@
        `pista` se queda como respaldo de showHint(): era la misma para
        todas las historias. Esta dice qué hacer con las viñetas de esta
        historia y nunca dice cuál va la primera. */
-    pistaOrden: '🤔 «{elegida}» no puede ser el principio: piensa qué viñeta puede ser la primera y qué pasa después.',
+    pistaOrden: '🤔 «{elegida}» no puede ser el principio. Piensa qué viñeta va primero.',
     explanation: '❌ Ese no es el orden. Vuelve a mirar las viñetas.',
-    transfer: 'Esto te servirá para contar lo que has hecho en el día en orden, o para seguir el argumento de un cuento o una película.',
+    transfer: 'Te servirá para contar tu día en orden. También para seguir un cuento o una película.',
     historia: {
       'lavarse-manos': 'Lavarse las manos',
       'tostar-pan': 'Tostar el pan',

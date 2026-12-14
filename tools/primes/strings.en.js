@@ -33,7 +33,7 @@
       },
       compositeMult: {
         title: 'It can be written as a multiplication',
-        text: '4 = 2 × 2, 6 = 2 × 3, 8 = 2 × 4 and 9 = 3 × 3. They are all composite.'
+        text: '4, 6, 8 and 9 can be multiplied. For example, 6 = 2 × 3. All are composite.'
       },
       factorTree: {
         title: 'It breaks into primes',
@@ -45,11 +45,11 @@
       },
       prime: {
         title: 'Prime number',
-        text: 'Tap a number of rows. 7 only makes 1 row of 7, or 7 rows of 1. That is why it is prime.'
+        text: 'Tap a number of rows. 7 fits only in 1 row of 7. So it is prime.'
       },
       one: {
         title: '1 is neither prime nor composite',
-        text: '1 is just one dot. It has no two ways to make rows, so it is not prime. It is not composite either.'
+        text: '1 is a single dot. It is neither prime nor composite.'
       },
       primeGrid: {
         title: 'Find the primes',
@@ -60,8 +60,8 @@
     /* The everyday examples. */
     real: {
       candies: 'You have 7 sweets. You can only share them equally between 1 person or 7 people. 7 is prime.',
-      tiles: 'You have 12 tiles. You can put them in rows of 2, 3, 4 or 6. 12 is composite.',
-      clock: 'A clock has 60 minutes. It can be split into 2 halves, 3 thirds, 4 quarters or 5 fifths, with nothing left over.'
+      tiles: 'You have 12 tiles. You can put them in rows of 2, 3, 4 or 6. So 12 is composite.',
+      clock: 'A clock has 60 minutes. It splits into halves, thirds, quarters or fifths. None is left over.'
     },
 
     /* The rows the learner picks on the slide. */
@@ -98,7 +98,7 @@
         prompt: 'Is {n} prime, composite or neither?',
         hint: 'Try to make equal rows with them. Can they make rows in more than one way?',
         visualAria: '{n} dots.',
-        prime: '{n} only makes 1 row of {n}, or {n} rows of 1. It is prime.',
+        prime: '{n} fits only in 1 row of {n}, or in {n} rows of 1. It is prime.',
         composite: '{n} = {a} × {b}: it makes equal rows. It is composite.',
         neither: '1 is just one dot. It is neither prime nor composite.'
       },

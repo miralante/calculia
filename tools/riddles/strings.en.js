@@ -18,6 +18,6 @@
     pista: '🤔 «{elegida}» does not fit the riddle. Read the clue again: ',
     refuerzoTitulo: 'Reinforcement',
     refuerzoIntro: "Let's repeat the {n} questions you missed until you get them all right.",
-    transfer: 'This will help you think cleverly in everyday life: when a problem has a simple solution you did not expect.'
+    transfer: 'It helps you think creatively in daily life. Sometimes the solution is simpler than it looks.'
   }, 'en');
 })();

@@ -71,7 +71,7 @@
     },
     activity: {
       medidas: { name: 'Measures', detail: 'Metres, kilos and litres.', instruction: 'Think how long, how heavy or how much it holds. Tap the answer.' },
-      escalera: { name: 'The ladder', detail: 'Each step, times 10.', instruction: 'The units sit on a ladder, and the top rung is the biggest. Every time you go down a rung, it is multiplied by 10. That 10 is written between one rung and the next.' }
+      escalera: { name: 'The ladder', detail: 'Each step, times 10.', instruction: 'Units are on a staircase. The top step is the biggest. Each step is worth ten times the one below.' }
     },
     level: {
       es3: 'Change the unit',
@@ -95,11 +95,11 @@
          picture in front of you: the single old sentence ("Try again.
          Think calmly.") was the same for all of them. They give the
          strategy, never the answer. */
-      socraticSteps: '🤔 «{elegida}» is not the number of gaps: count the gaps between the two marked rungs.',
-      socraticFactor: '🤔 «{elegida}» is not how many times you go down: look at the two marked rungs and count how many times you go down.',
-      socraticConvert: '🤔 «{elegida}» does not respect the size of the rungs: each one is worth ten times the next.',
-      socraticMeasures: '🤔 «{elegida}» is not the unit they ask for: look at the picture and the question, and check which unit they want.'
+      socraticSteps: '🤔 «{elegida}» is not the number of gaps. Count the ones between the two steps marked.',
+      socraticFactor: '🤔 «{elegida}» is not how many times you go down. Look at the two steps marked.',
+      socraticConvert: '🤔 «{elegida}» does not respect the size of the steps. Each one is worth ten times the one below.',
+      socraticMeasures: '🤔 «{elegida}» is not the unit they ask for. Read the question again.'
     },
-    transfer: 'This will help you buy things by weight, follow a recipe, work out whether something fits where you want it, and change from one unit to another without getting lost.'
+    transfer: 'It helps you shop by weight and understand recipes. It also helps you change from one unit to another.'
   }, 'en');
 })();

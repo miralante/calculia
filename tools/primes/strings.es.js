@@ -33,7 +33,7 @@
       },
       compositeMult: {
         title: 'Se puede escribir como multiplicación',
-        text: '4 = 2 × 2, 6 = 2 × 3, 8 = 2 × 4 y 9 = 3 × 3. Todos son compuestos.'
+        text: '4, 6, 8 y 9 se pueden multiplicar. Por ejemplo, 6 = 2 × 3. Todos son compuestos.'
       },
       factorTree: {
         title: 'Se descompone en primos',
@@ -45,11 +45,11 @@
       },
       prime: {
         title: 'Número primo',
-        text: 'Toca un número de filas. El 7 solo sale en 1 fila de 7, o en 7 filas de 1. Por eso es primo.'
+        text: 'Toca un número de filas. El 7 solo cabe en 1 fila de 7. Por eso es primo.'
       },
       one: {
         title: 'El 1 no es primo ni compuesto',
-        text: 'El 1 es un solo punto. No tiene dos formas de ponerse en filas, así que no es primo. Tampoco es compuesto.'
+        text: 'El 1 es un solo punto. No es primo ni compuesto.'
       },
       primeGrid: {
         title: 'Encuentra los primos',
@@ -60,8 +60,8 @@
     /* Los ejemplos de la vida real. */
     real: {
       candies: 'Tienes 7 caramelos. Solo los puedes repartir iguales entre 1 persona o entre 7. El 7 es primo.',
-      tiles: 'Tienes 12 baldosas. Las puedes poner en filas de 2, de 3, de 4 o de 6. El 12 es compuesto.',
-      clock: 'Un reloj tiene 60 minutos. Se puede partir en 2 mitades, 3 tercios, 4 cuartos o 5 quintos, sin que sobre nada.'
+      tiles: 'Tienes 12 baldosas. Las puedes poner en filas de 2, 3, 4 o 6. Por eso el 12 es compuesto.',
+      clock: 'Un reloj tiene 60 minutos. Se parte en mitades, tercios, cuartos o quintos. Ninguno sobra.'
     },
 
     /* Las filas que el alumno elige en la diapositiva. */

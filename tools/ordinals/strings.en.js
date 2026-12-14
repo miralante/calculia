@@ -65,14 +65,14 @@
     /* ---------- Real-life examples: the label of each one ---------- */
     podiumLabel: 'The podium',
     /* The podium by its medal (gold, silver, bronze) and its order. */
-    podiumAria: 'Olympic podium. First place in the centre, with the gold medal; second to the left, with silver; third to the right, with bronze.',
+    podiumAria: 'Olympic podium. First, in the centre, with gold. Second, on the left, with silver; third, on the right, with bronze.',
     classificationLabel: 'The ranking',
     classificationAria: 'Ranking of {n} participants, from first to last.',
     queueLabel: 'The queue',
     queueAriaLabel: 'Queue of {n} people. The first one is at the front; the last one, at the back.',
     queueCounter: 'Counter',
     buildingLabel: 'The building',
-    buildingAria: 'Building with {n} floors. You are on floor {current}; the ground floor is floor 1 and you climb up to floor {top}.',
+    buildingAria: 'Building with {n} floors. You are on floor {current}. The ground floor is floor 1, and the top is floor {top}.',
     buildingFloor: 'floor {n}',
     /* Text tag on the current floor, so the highlight is not colour alone. */
     buildingHere: 'You are here',
@@ -97,7 +97,7 @@
     /* Socratic hints: they say where to look, never what the answer was. */
     hintPosition: '«{elegida}» is not the place: count from the goal. The first one is right next to it.',
     hintMember: '«{elegida}» is not that place: count from the goal up to that place.',
-    hintOrdinalToDigit: '«{elegida}» is not the number: look at the number written next to the word.',
-    hintDigitToOrdinal: '«{elegida}» is not the word for that place: think which place that number takes in the queue.'
+    hintOrdinalToDigit: '«{elegida}» is not the number. Look at which number is written next to the word.',
+    hintDigitToOrdinal: '«{elegida}» is not the word for that place. Think which place that number holds in the row.'
   }, 'en');
 })();

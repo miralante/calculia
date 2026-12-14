@@ -214,7 +214,7 @@
       "15": "En el siglo XV, Cristóbal Colón llegó a América.",
       "18": "En el siglo XVIII reinó el Rey Carlos III.",
       "19": "En el siglo XIX reinaron Fernando VII e Isabel II.",
-      "20": "En el siglo XX el ser humano pisó la Luna por primera vez.",
+      "20": "En el siglo XX, las personas pisaron la Luna por primera vez.",
       "21": "El siglo XXI es el siglo en que vivimos. Empezó en el año 2001."
     },
     "monarchContext": {

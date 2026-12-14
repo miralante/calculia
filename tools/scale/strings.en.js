@@ -111,13 +111,13 @@
          five questions. These say what to look at in THIS instrument or
          plan, and never give the measure: they give the way of getting
          to it. */
-      socraticRead: '🤔 «{elegida}» is not the reading: look at the highest mark the pencil or the level points to and count the ticks.',
-      socraticStep: '🤔 «{elegida}» does not share the space properly: share the space between the two numbers among all the ticks.',
-      socraticSteps: '🤔 «{elegida}» is not the number of steps: count the ticks the pencil passes, one by one, from where it starts.',
-      socraticPlanToReal: '🤔 «{elegida}» is not the real distance: look at the scale above and count the centimetres of the road.',
-      socraticRealToPlan: '🤔 «{elegida}» is not what it measures on the plan: think how many one-centimetre pieces fit in that distance.'
+      socraticRead: '🤔 «{elegida}» is not the reading. Count the little marks up to the one it points to.',
+      socraticStep: '🤔 «{elegida}» does not share the space well. Divide the space between all the little marks.',
+      socraticSteps: '🤔 «{elegida}» is not the number of steps. Count the marks the pencil passes, one by one.',
+      socraticPlanToReal: '🤔 «{elegida}» is not the real distance. Look at the scale above and count the centimetres.',
+      socraticRealToPlan: '🤔 «{elegida}» is not what it measures on the map. Think how many centimetres fit in that distance.'
     },
 
-    transfer: 'It will help you read a recipe, a metro plan or the water meter without fear.'
+    transfer: 'It helps you read a recipe, a map or the water meter.'
   }, 'en');
 })();

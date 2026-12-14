@@ -19,7 +19,7 @@
     learnIntro: 'The clock has two hands. Each hand tells you one thing.',
     learnHourHand: 'The short hand shows the hour.',
     learnMinuteHand: 'The long hand shows the minutes.',
-    learnRuleOClock: "If the long hand is on the 12, the time is o'clock.",
+    learnRuleOClock: "If the long hand points to 12, it is on the hour.",
     learnRuleHalf: 'If the long hand is on the 6, it is half past.',
     learnExample: 'This clock shows {t}.',
     learnStart: 'Start practising →',
@@ -29,8 +29,8 @@
     quarterTo: 'quarter to {h}',
     correctExplanation: "✅ Correct! It's ",
     incorrectExplanationA: "❌ That is not the time. It's ",
-    setHint: '🤔 «{elegida}» is not the time asked for: adjust the time with the buttons.',
-    convertHint: '🤔 «{elegida}» does not match the clock face: compare the clock face with the numbers.',
+    setHint: '🤔 «{elegida}» is not the time asked for. Set the time with the buttons.',
+    convertHint: '🤔 «{elegida}» does not match the clock. Compare the face with the numbers.',
     convertAnalogToDigital: 'What time does this clock show?',
     convertDigitalToAnalog: 'Tap the clock that matches this time.',
     setLabel: 'Set the clock to:',
@@ -47,7 +47,7 @@
     elapsedSteps: 'Steps of time',
     elapsedPassed: 'Time passed so far: {t}',
     elapsedArrived: 'We have arrived. How much time has passed?',
-    elapsedHint: "🤔 «{elegida}» is not the time that has passed: count how many half hours you let pass.",
+    elapsedHint: "🤔 «{elegida}» is not the time that has passed. Count how many half hours have gone by.",
     explainElapsed: 'Time passed: {gap}.',
     correctLead: "✅ Correct! ",
     incorrectLead: "❌ That is not the answer. ",
@@ -62,7 +62,7 @@
     mode: {
       elapsed: {
         name: 'How long in between',
-        description: 'Look at the two clocks and say how much time there is between them.',
+        description: 'Look at the two clocks. Say how much time there is between them.',
         question: 'How much time passes between the two clocks?'
       },
       set: {
@@ -79,6 +79,6 @@
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     levelDescription: { 1: "O'clock", 2: 'Half past', 3: 'Quarter past, quarter to' },
-    transfer: 'This will help you read the time on the kitchen clock, at school or on your own watch, without having to keep asking.',
+    transfer: 'It will help you read the time without asking.',
   }, 'en');
 })();

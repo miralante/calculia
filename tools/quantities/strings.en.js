@@ -42,7 +42,7 @@
     detailPoints: 'Drag a comma to its gap. Tap a placed comma to remove it.',
     pointsMissing: 'Some commas are still to be placed.',
     pointsWrongPlace: 'Wrong place.',
-    pointsWrongHint: 'There must be a comma after three digits, counting from the right.',
+    pointsWrongHint: 'Put a separator every three digits, counting from the right.',
     pointsNoneLeft: 'There are no commas left. Tap a placed comma to remove it.',
     pointsWrongMarked: 'Check the commas marked with ✗.',
     gapEmptyAria: 'Empty gap: tap to put a comma.',
@@ -72,8 +72,8 @@
     answerInputAria: 'Write the number in words',
 
     /* Transfer: what this is for outside the screen. */
-    contexto: 'You read numbers in the shop, in the lift, on money and in the news. Reading and writing big numbers is something you use every day.',
-    explicacion: '✅ Reading and writing big numbers comes with practice: each digit sits in its place and the separator groups the thousands. You know the groups and you no longer have to count one by one.',
+    contexto: 'You read numbers in shops and in lifts. You also see them in the newspaper.',
+    explicacion: '✅ Reading and writing big numbers takes practice. Each digit has its place.',
     transfer: 'This will help you read prices, news or any big number in daily life.'
   }, 'en');
 })();

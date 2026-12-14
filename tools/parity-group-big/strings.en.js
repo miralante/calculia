@@ -102,7 +102,7 @@
        or a number with two digits or more (its last digit). A one-digit
        number is its own last digit, so it is never talked about as
        "the last digit". */
-    explainDotsEven: '{a} is {p}: its dots go in {kp} {kw} and none is left over.',
+    explainDotsEven: '{a} is {p}. Its dots go into {kp} {kw}, with none left over.',
     explainDotsOdd: '{a} is {p}: its dots go in {kp} {kw} and {k} is left over.',
     explainSingleEven: '{a} is {p}: when you pair them up, none is left over.',
     explainSingleOdd: '{a} is {p}: when you pair them up, {k} is left over.',
@@ -110,7 +110,7 @@
 
     /* ---------- Closing ---------- */
     parityFinalSummary: 'You finished {count} questions. You have {stars} {starsWord} now.',
-    parityTransfer: 'Knowing if a number is even or odd helps split into teams or take turns.',
+    parityTransfer: 'Knowing if a number is even or odd helps you share things out. It also helps you take turns.',
 
     /* Even and odd menu: its two activities. */
     /* The line under the header of the menu. */
@@ -131,7 +131,7 @@
       universe: 'Numbers',
       evenName: 'Even',
       oddName: 'Odd',
-      prompt: 'Drag each number into its set, or tap a number and then a set.',
+      prompt: 'Drag each number to its set. Or tap a number, then a set.',
       selected: 'Number {a} picked: tap Even or Odd.',
       wrong: '{a} does not go in {g}. Look at its last digit.',
       wrongSingle: '{a} does not go in {g}. Make pairs with its dots and see if one is left over.',

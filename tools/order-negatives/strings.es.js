@@ -28,7 +28,7 @@
       relEqual: 'igual a',
       compareAria: 'Dos números: {a} y {b}. ¿Qué signo va entre ellos?',
       explainCompare: '{a} es {rel} {b}.',
-      hintCompare: '🤔 Mira cuál de los dos está más a la derecha en la recta de números. Con negativos, el que está más cerca del cero es el mayor.',
+      hintCompare: '🤔 Mira cuál está más a la derecha en la recta. Con negativos, el más cerca del cero es el mayor.',
       rowAria: 'Fila de números: {row}. Falta el número del hueco.',
       hintSmallest: 'Mira cuántas cifras tiene cada número. El que tiene menos cifras suele ser el más pequeño.',
       hintSmallestNeg: 'Todos son negativos. El que está más lejos del cero es el más pequeño.',
@@ -36,8 +36,8 @@
       hintLargestNeg: 'Todos son negativos. El que está más cerca del cero es el más grande.',
       hintOrder: 'Busca primero el número más pequeño de la lista. ¿Qué fila lo pone al principio?',
       hintOrderNeg: 'Todos son negativos. El que está más lejos del cero va primero.',
-      hintBetween: 'Busca el número que es más grande que {a} y más pequeño que {b}.',
-      hintMissing: 'Mira el número de la izquierda y el de la derecha del hueco. ¿Cuál cabe entre los dos?',
+      hintBetween: 'Busca un número más grande que {a} y más pequeño que {b}.',
+      hintMissing: 'Mira el número de la izquierda y el de la derecha. ¿Cuál cabe entre los dos?',
       explainSmallest: '{v} es el más pequeño.',
       explainSmallestNeg: '{v} es el más pequeño: está más lejos del cero.',
       explainLargest: '{v} es el más grande.',
@@ -47,9 +47,9 @@
       explainMissing: 'Va {v}. La fila, de menor a mayor: {list}.',
       /* The Socratic hint of the practice: one per way of telling two numbers apart (number-sort.js, methodOf). Here "far from zero" is the rule. */
       socratic: {
-        digits: 'Mira cuántas cifras tiene cada número. ¿Cuál está más lejos del cero? Por ejemplo, −100 tiene más cifras que −20, y está más lejos del cero, así que es más pequeño.',
-        first: 'Los dos tienen las mismas cifras. Mira la primera. ¿Cuál está más lejos del cero? Por ejemplo, en −30 y −20, el 3 es más grande que el 2, así que −30 es más pequeño.',
-        next: 'Los dos empiezan igual. Mira la siguiente cifra, de izquierda a derecha, la primera en la que cambian. ¿Cuál está más lejos del cero? Por ejemplo, en −25 y −21, el 5 es más grande que el 1, así que −25 es más pequeño.'
+        digits: 'Mira cuántas cifras tiene cada número. ¿Cuál está más lejos del cero? Por ejemplo: −100 es más pequeño que −20.',
+        first: 'Los dos tienen las mismas cifras. Mira la primera cifra: ¿cuál está más lejos del cero? Por ejemplo: −30 es más pequeño que −20.',
+        next: 'Los dos empiezan igual. Mira la primera cifra que cambia: ¿cuál está más lejos del cero? Por ejemplo: −25 es más pequeño que −21.'
       }
     },
 
@@ -62,7 +62,7 @@
 
     concept: {
       1: { title: 'Bajo cero', text: 'Los números negativos están a la izquierda del cero.\nSon más pequeños que cero.' },
-      2: { title: 'Más lejos, más pequeño', text: 'Entre negativos, el que está más lejos del cero es el más pequeño.\n−9 es más pequeño que −2.' },
+      2: { title: 'Más lejos, más pequeño', text: 'Entre negativos, el que está más lejos del cero es el menor. −9 es más pequeño que −2.' },
       3: { title: 'Más cifras, más lejos', text: 'Si un negativo tiene más cifras, está más lejos del cero.\nPor eso −100 es más pequeño que −20.' },
       4: { title: 'El signo <', text: 'El signo < es como un pico.\nEl pico siempre apunta al número más pequeño.\nEn −30 < −5, el pico apunta al −30.' },
       5: { title: 'El cero separa', text: 'Cualquier negativo es más pequeño que cero.\nCero es más pequeño que cualquier número positivo.' },

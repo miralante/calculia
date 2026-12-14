@@ -22,8 +22,8 @@
     leyendaPartesTotalTxt: 'partes en total',
     activity: {
       fracciones: { name: 'Fracciones', detail: 'Las partes de algo.', instruction: 'Una fracción es una parte de algo. Mira las partes pintadas de la figura.' },
-      decimales: { name: 'Decimales', detail: 'Los números con coma.', instruction: 'Un número decimal lleva una coma: antes van las unidades enteras y después, las partes. Si la tarta tiene 10 partes, cada parte es 0,1 y media tarta es 0,5. Lo ves en los precios (1,50 €).' },
-      coma: { name: 'Poner la coma decimal', detail: 'Coloca la coma entre la parte entera y los decimales.', instruction: 'Toca un hueco para poner la coma. Cuenta las cifras desde la derecha: la coma va dejando tantas cifras decimales como diga el número.' }
+      decimales: { name: 'Decimales', detail: 'Los números con coma.', instruction: 'Un decimal lleva una coma. Antes van las unidades enteras y después, las partes. Si la tarta tiene 10 partes, cada una vale 0,1.' },
+      coma: { name: 'Poner la coma decimal', detail: 'Coloca la coma entre la parte entera y los decimales.', instruction: 'Toca un hueco para poner la coma. Deja tantas cifras decimales como diga el número.' }
     },
     level: {                
       f1: 'Mitades y cuartos', f2: 'Tercios y sextos', f3: '¿Cuál es más grande?', f4: 'Valen lo mismo', f5: 'Sumar fracciones', f6: 'Restar fracciones', d1: 'De la tarta al número', d2: 'Del número a la tarta', d3: 'La mitad y los cuartos' ,       f7: 'Sumar trozos distintos',
@@ -64,7 +64,7 @@
       decimalOpAria: '{a} y {b} dibujados en tartas de diez trozos.',
       mixedAdd: '¿Cuánto es {a} más {b}?',
       mixedSub: '¿Cuánto es {a} menos {b}?',
-      mixedOpHint: 'Una está escrita como fracción y la otra como decimal, pero las dos son trozos de tarta. Cuenta los trozos.',
+      mixedOpHint: 'Una está escrita como fracción y otra como decimal. Las dos son trozos de tarta. Cuenta los trozos.',
       mixedOpAria: 'Una tarta con {a} y otra con {b}.',
       whichIsMore: '¿Qué es más?',
       mixedCompareHint: 'Una está escrita como fracción y la otra como decimal. Mira cuánta tarta hay pintada en cada una.',
@@ -89,17 +89,17 @@
          todas las preguntas, así que no decía nada. Estas no dan la
          respuesta —dan la estrategia—, que es lo que distingue una
          pista socrática de un spoiler. */
-      socraticMixFrac: '🤔 «{elegida}» no suma trozos del mismo tamaño: mira los dos círculos y quédate solo con los trozos iguales.',
-      socraticFracOf: '🤔 «{elegida}» no cuenta el grupo marcado: mira el grupo y cuenta solo los dibujos que tiene dentro.',
-      socraticMixedOp: '🤔 «{elegida}» no hace bien la cuenta: los dos números están en décimas, mira las tartas.',
-      socraticFracVsDecimal: '🤔 «{elegida}» no es lo que pinta la tarta: cuenta los trozos pintados de cada tarta, no los números.',
-      socraticDecimalOp: '🤔 «{elegida}» no suma bien las partes: cuenta las partes de cada tarta y mira cuánto suman.',
-      socraticFracciones: '🤔 «{elegida}» no es la fracción de la tarta: cuenta lo pintado y el total de partes. Arriba va lo pintado; abajo, el total.',
-      socraticComparaFrac: '🤔 «{elegida}» no es la tarta con más pintado: compara las dos tartas y fíjate en cuál tiene más pintada.',
-      socraticEquivalentes: '🤔 «{elegida}» no es equivalente: compara cuánto se pinta en las dos figuras, parte por parte.',
-      socraticSumaFrac: '🤔 «{elegida}» no suma bien los trozos: las dos tartas están cortadas en el mismo número de trozos.',
-      socraticDecimalToPicture: '🤔 «{elegida}» no tiene esa cantidad pintada: busca la tarta que tenga pintada esa misma cantidad.',
-      socraticDecimalToNumber: '🤔 «{elegida}» no es la parte pintada: mira cuánta parte de la tarta está pintada y ponle su número.'
+      socraticMixFrac: '🤔 «{elegida}» no suma trozos del mismo tamaño. Quédate solo con los trozos iguales.',
+      socraticFracOf: '🤔 «{elegida}» no cuenta el grupo marcado. Cuenta solo los dibujos de dentro.',
+      socraticMixedOp: '🤔 «{elegida}» no hace bien la cuenta. Los dos números son décimas: mira las tartas.',
+      socraticFracVsDecimal: '🤔 «{elegida}» no es lo que pinta la tarta. Cuenta los trozos pintados, no los números.',
+      socraticDecimalOp: '🤔 «{elegida}» no suma bien las partes. Cuenta las de cada tarta y suma.',
+      socraticFracciones: '🤔 «{elegida}» no es la fracción de la tarta. Arriba va lo pintado; abajo, el total.',
+      socraticComparaFrac: '🤔 «{elegida}» no es la tarta con más pintado. Compara las dos tartas.',
+      socraticEquivalentes: '🤔 «{elegida}» no es equivalente. Compara cuánto se pinta en cada figura.',
+      socraticSumaFrac: '🤔 «{elegida}» no suma bien los trozos. Las dos tartas tienen el mismo número de trozos.',
+      socraticDecimalToPicture: '🤔 «{elegida}» no tiene esa cantidad pintada. Busca la tarta con esa misma cantidad.',
+      socraticDecimalToNumber: '🤔 «{elegida}» no es la parte pintada. Mira cuánta tarta está pintada y ponle su número.'
     },
     intro: {
       fracciones: {
@@ -116,9 +116,9 @@
       decimales: {
         instruction: 'Antes de jugar, mira cómo se escribe un decimal.',
         title: 'Qué es un número decimal',
-        text: 'Un decimal es otra forma de escribir una parte. Lleva una coma: lo que va antes son unidades enteras y lo que va después son partes.',
-        whole: 'La parte entera es lo que va antes de la coma: son unidades enteras. En 3,47 es el 3.',
-        decimal: 'La parte decimal es lo que va después de la coma: son partes de una unidad. En 3,47 son 4 décimas y 7 centésimas.',
+        text: 'Un decimal es otra forma de escribir una parte. Lleva una coma. Antes van las unidades enteras y después, las partes.',
+        whole: 'La parte entera va antes de la coma. En 3,47 es el 3.',
+        decimal: 'La parte decimal va después de la coma. En 3,47 son 4 décimas y 7 centésimas.',
         tenths: 'Una tarta tiene 10 partes iguales. Cada parte es 0,1. Tres partes son 0,3.',
         point: 'La coma separa las unidades de las partes. El 0 son las unidades y el 3 son décimas.',
         half: '0,5 es la mitad de la tarta. 0,25 es un cuarto.',
@@ -133,15 +133,15 @@
         pizza: 'Una pizza tiene 4 trozos. Si te comes 1, te comes un cuarto: 1/4.',
         clock: 'Un cuarto de hora son 15 minutos. Media hora son 30 minutos.',
         money: 'La mitad de 10 € son 5 €.',
-        bottle: 'Una botella de un litro llena hasta la mitad tiene medio litro: 1/2.',
+        bottle: 'Una botella de un litro llena a la mitad tiene medio litro. Es 1/2.',
         continue: 'Empezar a practicar →',
         prev: 'Anterior',
         next: 'Siguiente'
       },
       decimales: {
         title: 'Los decimales están en la vida real.',
-        height: 'Una persona mide 1,75 m: 1 metro entero y 0,75 m de la parte decimal.',
-        coins: 'Un bote tiene 3,47 €: 3 euros enteros y 47 céntimos, que son 0,47 €.',
+        height: 'Una persona mide 1,75 m. Son 1 metro entero y 0,75 m de decimales.',
+        coins: 'Un bote cuesta 3,47 €. Son 3 euros y 47 céntimos: 0,47 € son decimales.',
         price: 'Un pan cuesta 1,50 €. Es un euro y cincuenta céntimos.',
         milk: 'Medio litro de leche son 0,5 litros.',
         ribbon: 'Una cinta de 2,5 metros mide dos metros y medio.',
@@ -172,6 +172,6 @@
       reinforceTitle: 'Refuerzo',
       reinforceIntro: 'Vamos a repetir los {n} ejercicios que has fallado hasta acertarlos todos.'
     },
-    transfer: 'Esto te servirá para repartir algo en partes iguales, entender media hora o leer un precio con coma.'
+    transfer: 'Te servirá para repartir en partes iguales y leer precios con coma.'
   }, 'es');
 })();

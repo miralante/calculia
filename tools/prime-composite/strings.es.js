@@ -25,11 +25,11 @@
       },
       compositeMult: {
         title: 'Se puede escribir como multiplicación',
-        text: '4 = 2 × 2, 6 = 2 × 3, 8 = 2 × 4 y 9 = 3 × 3. Todos son compuestos.'
+        text: '4, 6, 8 y 9 se pueden multiplicar. Por ejemplo, 6 = 2 × 3. Todos son compuestos.'
       },
       compositeOther: {
         title: 'Si sale de otra forma, es compuesto',
-        text: 'Toca un número de filas. El 15 sale en 3 filas de 5, y también en 5 filas de 3. Por eso es compuesto.'
+        text: 'Toca un número de filas. El 15 cabe en 3 filas de 5. Por eso es compuesto.'
       },
       compositeGrid: {
         title: 'Encuentra los compuestos',
@@ -37,11 +37,11 @@
       },
       prime: {
         title: 'Número primo',
-        text: 'Toca un número de filas. El 7 solo sale en 1 fila de 7, o en 7 filas de 1. Por eso es primo.'
+        text: 'Toca un número de filas. El 7 solo cabe en 1 fila de 7. Por eso es primo.'
       },
       one: {
         title: 'El 1 no es primo ni compuesto',
-        text: 'El 1 es un solo punto. No tiene dos formas de ponerse en filas, así que no es primo. Tampoco es compuesto.'
+        text: 'El 1 es un solo punto. No es primo ni compuesto.'
       },
       primeGrid: {
         title: 'Encuentra los primos',

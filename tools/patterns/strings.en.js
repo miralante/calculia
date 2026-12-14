@@ -25,12 +25,12 @@
        that row of pictures: the two that take turns, the group that
        repeats, the numbers counting up, the letter that goes with
        each symbol. None of them says what comes next. */
-    pistaParejas: '🤔 «{elegida}» does not follow the turns: look at which two pictures keep taking turns.',
-    pistaGrupos: '🤔 «{elegida}» does not follow what repeats: look at what repeats, the group of pictures or the size of the circle.',
-    pistaNumeros: '🤔 «{elegida}» does not follow the count: look at how much the number goes up or down each time.',
-    pistaCodigo: '🤔 «{elegida}» is not the letter that goes with the symbol: look at which letter always goes with each symbol.',
+    pistaParejas: '🤔 «{elegida}» does not follow the turns. See which two pictures take turns, one after the other.',
+    pistaGrupos: '🤔 «{elegida}» does not follow what repeats. See what repeats: the picture or the size of the circle.',
+    pistaNumeros: '🤔 «{elegida}» does not follow the count. See how much the number goes up or down each time.',
+    pistaCodigo: '🤔 «{elegida}» is not the letter that goes with the symbol. See which letter always goes with each symbol.',
     refuerzoTitulo: 'Reinforcement',
     refuerzoIntro: "Let's repeat the {n} questions you missed until you get them all right.",
-    transfer: 'This will help you notice patterns in everyday life: the days of the week, the order of your routine, the stripes on your pyjamas or the tiles in the bathroom.'
+    transfer: 'It helps you spot patterns in daily life. For example, in the days of the week or the tiles in the bathroom.'
   }, 'en');
 })();

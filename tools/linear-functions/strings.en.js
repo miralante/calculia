@@ -29,7 +29,7 @@
       },
       origen: {
         title: 'Where it starts',
-        text: 'If the line goes through zero, it is linear: y = m · x. If it starts at another number, it is affine: y = m · x + n. The n is that number.'
+        text: 'If the line goes through zero, it is linear. If it starts at another number, it is affine. The n is that starting number.'
       }
     },
 
@@ -76,7 +76,7 @@
 
     endSummary: 'You have answered {n} questions of {activity}. Now you have {stars} {starsWord}.',
     btnMenu: 'Back to the start',
-    transfer: 'It will help you work out how much a taxi costs or how much you will have saved each week.',
+    transfer: 'It helps you know the cost of a taxi or your savings.',
 
     gen: {
       /* --- the squares --- */
@@ -84,15 +84,15 @@
       gridAria: 'A grid with numbers along its edges.',
       coordAria: 'x {x}, y {y}',
       coordHint: 'First x, the number at the bottom. Then y, the number on the left.',
-      socraticCoord: '🤔 «{elegida}» is not the coordinate: go down from the point to the number at the bottom, then go up to the one on the left.',
+      socraticCoord: '🤔 «{elegida}» is not the coordinate. Go down to the bottom number, then check the left one.',
       findPoint: 'Which drawing has the point in the square {where}?',
-      socraticFindPoint: '🤔 «{elegida}» is not the point: find the number at the bottom and the one on the left, and the point is where they cross.',
+      socraticFindPoint: '🤔 «{elegida}» is not the point. Find the bottom number and the left one. The point is where they cross.',
 
       /* --- the rule and the table --- */
       tablePrompt: 'When x is {x}, how much is y?',
       tableAria: 'A table of x and y. The value of y is missing when x is {x}.',
       tableHint: 'Look at how much y goes up from one row to the next.',
-      socraticTable: '🤔 «{elegida}» does not fit the table: look at how much y changes from one row to the next, and what number it starts at.',
+      socraticTable: '🤔 «{elegida}» does not fit the table. Look at how much it changes from one row to the next.',
       explainLinear: 'Each time x goes up 1, y goes up {m}. With x = {x}: {m} · {x} = {y}.',
       explainAffine: 'It starts at {n}. Each time x goes up 1, y goes up {m}. With x = {x}: {m} · {x} + {n} = {y}.',
 
@@ -101,20 +101,20 @@
       pointsAria: '{n} points on a grid.',
       dotLetters: 'ABCD',
       lineUpHint: 'Imagine a ruler resting on the points: one stays outside.',
-      socraticOffLine: '🤔 «{elegida}» is not the point that is off the line: look at which one does not follow the line the other points make.',
+      socraticOffLine: '🤔 «{elegida}» is not the point that is off the line. See which one does not follow the line of the others.',
       explainOffLine: 'The other three are in the same straight line.',
       kindPrompt: 'Look at the line. Is it linear or affine?',
       kindHint: 'Linear: it goes through zero. Affine: it does not go through zero.',
-      socraticKind: '🤔 «{elegida}» does not describe the line: look at the bottom left corner and see whether the line goes through there.',
+      socraticKind: '🤔 «{elegida}» does not describe the line. Check whether the line goes through the origin.',
 
       /* --- how much it goes up and where it starts --- */
-      slopePrompt: 'Each time you move one square to the right, how much does the line go up?',
+      slopePrompt: 'If you move one square right, how much does it go up?',
       slopeHint: 'Look at two points next to each other. How much does it go up from one to the other?',
-      socraticSlope: '🤔 «{elegida}» is not how far the line rises: count how many squares it goes up when it moves one to the right.',
+      socraticSlope: '🤔 «{elegida}» is not how much the line goes up. Count how many squares it goes up when it moves one.',
       explainSlope: 'Between two points next to each other, the line goes up {m}.',
       startPrompt: 'What number does the line start at?',
       startHint: 'Look where the line touches the line on the left.',
-      socraticStart: '🤔 «{elegida}» is not the starting point: find the point of the line that sits on the line on the left and read its number.',
+      socraticStart: '🤔 «{elegida}» is not the starting point. Find where the line crosses the left axis.',
       explainStart: 'The line starts at {n}: that is where it touches the line on the left.',
 
       machineIn: 'in',

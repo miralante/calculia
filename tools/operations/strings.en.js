@@ -22,8 +22,8 @@
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     activity: {
-      consigno: { name: 'With a sign', detail: 'When negatives turn up.', instruction: 'When there are negative numbers there is no rule to learn. Find on the line where you start and walk the steps you are told: to the right if you go up and to the left if you go down. Where you land is the answer.' },
-      voltear: { name: 'Turn it round', detail: 'The order changes nothing.', instruction: 'In a multiplication the order does not matter: 3 times 4 and 4 times 3 are the same number of dots, arranged another way. If you know one, you already know the other.' },
+      consigno: { name: 'With a sign', detail: 'When negatives turn up.', instruction: 'With negative numbers you do not need to learn any rules. On the line, move right to add and left to take away. Where you land is the answer.' },
+      voltear: { name: 'Turn it round', detail: 'The order changes nothing.', instruction: 'In a multiplication the order does not change the total. 3 × 4 and 4 × 3 both make 12. If you know one, you know the other.' },
       partir: { name: 'Cut the sum', detail: 'Two easy parts.', instruction: 'A hard multiplication is cut into two easy ones. 6 times 7 is 6 times 5 and 6 times 2. You do the two parts and put them together.' },
       repartir: { name: 'Share out', detail: 'How many each, how many groups.', instruction: 'Dividing is said in two ways. One: share between several and see how many each one gets. The other: make groups of a size and see how many groups come out.' },
       orden: { name: 'What comes first', detail: 'Times and brackets.', instruction: 'When there are two operations, the multiplication is done before the addition. But if there are brackets, what is inside the brackets goes first. Brackets are in charge.' },
@@ -39,7 +39,7 @@
           '10 × 10 = 1 hundred (100)',
           '10 × 100 = 1 thousand (1,000)'
         ],
-        note: 'Multiplying by 10 moves the digit one place to the left and adds a zero.'
+        note: 'Multiplying by 10 moves each digit one place left. Add a zero.'
       }
     },
     real: {
@@ -71,13 +71,13 @@
       walkUp: 'You are at {from}. You go up {step}. Where do you land?',
       walkDown: 'You are at {from}. You go down {step}. Where do you land?',
       walkHint: 'Start where the pin is and count the steps along the line.',
-      lineAria: 'A number line with {from} marked and a jump of {step}.',
+      lineAria: 'Number line. Marked: {from}, step of {step}.',
       commute: 'If {first} = {total}, how much is {second}?',
       commuteHint: 'They are the same dots, turned round.',
-      commuteAria: 'Two groups of dots: one of {a} rows of {b}, and one of {b} rows of {a}.',
+      commuteAria: 'Two groups of dots. One has {a} rows of {b}; the other is turned round.',
       howMuch: 'How much is {op}?',
       splitHint: 'One part is {left} and the other is {right}. Put them together.',
-      splitAria: 'A multiplication of {a} by {b}, cut into {a} by {cut} and {a} by {rest}.',
+      splitAria: 'Split a multiplication: {a} times {b} is {a} times {cut} plus {a} times {rest}.',
       splitTensAria: 'The number {a} cut into {tens} and {units}.',
       share: 'You share {total} between {groups}. How many does each one get?',
       shareHint: 'Count the dots in just one pile.',
@@ -92,14 +92,14 @@
          ("Try again. Look at the picture and count calmly") was the same
          for all of them, so it said nothing. These give the strategy
          —what to look at in this question's picture— and never the answer. */
-      socraticWalk: '🤔 «{elegida}» does not come from counting the steps correctly: start at the pin, not at zero, and count the steps.',
-      socraticCommute: '🤔 «{elegida}» is not the same total: count the dots in the blank rectangle, they are the same ones.',
-      socraticSplit: '🤔 «{elegida}» does not join the two parts correctly: they are already worked out, look at their numbers and add them.',
-      socraticSplitTens: '🤔 «{elegida}» does not respect how the number was cut up: look at the tens and the units it was split into.',
-      socraticShare: '🤔 «{elegida}» is not what each pile has: look at just one pile and count the dots it has.',
-      socraticGroups: '🤔 «{elegida}» counts dots instead of piles: the question asks how many piles there are, count those.',
-      socraticWhatFirst: '🤔 «{elegida}» does not start in the right place: look first for brackets, and if there are any, they come first.',
-      socraticOrderResult: '🤔 «{elegida}» works the steps in another order: do what is inside the brackets, or the multiplication, first; then add.',
+      socraticWalk: '🤔 «{elegida}» is not right. Start at the pin, not at zero, and count the steps.',
+      socraticCommute: '🤔 «{elegida}» is not the same total. Count the dots in the blank rectangle: they are the same.',
+      socraticSplit: '🤔 «{elegida}» does not join the two parts well. Look at their numbers and join them.',
+      socraticSplitTens: '🤔 «{elegida}» does not respect how the number was split. Look at the tens and the units.',
+      socraticShare: '🤔 «{elegida}» is not what each pile holds. Count the dots in one pile.',
+      socraticGroups: '🤔 «{elegida}» counts dots, not piles. Count the piles.',
+      socraticWhatFirst: '🤔 «{elegida}» does not start in the right place. First check for brackets: they come first.',
+      socraticOrderResult: '🤔 «{elegida}» works out in another order. Do the bracket or the multiplication first.',
       /* «Quick sums» of the numbers: trading and the ×10 ladder texts. */
       canjeDirecto0: 'With {n} ones, how many tens do you make?',
       canjeDirecto1: 'With {n} tens, how many hundreds do you make?',
@@ -113,11 +113,11 @@
       canjeInverso2: '{k} thousands. How many hundreds is that?',
       canjeAriaInverso: '{k} big blocks',
       escaleraEnunciado: 'How much is 10 × this number?',
-      escaleraPista: 'Times 10: each digit moves one place to the left and a zero is added.',
+      escaleraPista: 'Times 10: each digit moves one place left. Add a zero.',
       socraticTradeUp: '🤔 «{elegida}» is not the number of groups. Look at the blocks and group them in tens: count the groups.',
       socraticTradeDown: '🤔 «{elegida}» is not how many small blocks fit. Look at each big block and count how many small ones fit inside.',
       socraticLadder: '🤔 «{elegida}» does not have the right number of zeros. Look at the number: it is a one followed by zeros, count how many.'
     },
-    transfer: 'This will help you do big sums in your head by cutting them into parts, and share things out between several people with none left over and none missing.'
+    transfer: 'It helps you do big sums in your head. It also helps you share things among several people.'
   }, 'en');
 })();

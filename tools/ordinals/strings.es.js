@@ -72,14 +72,14 @@
     /* ---------- Ejemplos de la vida real: la etiqueta de cada uno ---------- */
     podiumLabel: 'El podio',
     /* Descripción del podio por su medalla (oro, plata, bronce) y su orden. */
-    podiumAria: 'Podio olímpico. El primero en el centro, con la medalla de oro; el segundo a la izquierda, con la de plata; el tercero a la derecha, con la de bronce.',
+    podiumAria: 'Podio olímpico. El primero, en el centro, con oro. El segundo, a la izquierda, con plata; el tercero, a la derecha, con bronce.',
     classificationLabel: 'La clasificación',
     classificationAria: 'Clasificación de {n} participantes, del primero al último.',
     queueLabel: 'La cola',
     queueAriaLabel: 'Cola de {n} personas. La primera está delante; la última, detrás.',
     queueCounter: 'Ventanilla',
     buildingLabel: 'El edificio',
-    buildingAria: 'Edificio de {n} pisos. Estás en el piso {current}; la planta baja es el piso 1 y se sube hasta el {top}.',
+    buildingAria: 'Edificio de {n} pisos. Estás en el piso {current}. La planta baja es el piso 1, y arriba, el {top}.',
     buildingFloor: 'piso {n}',
     /* Etiqueta del piso señalado: el realce no es solo de color. */
     buildingHere: 'Estás aquí',
@@ -104,7 +104,7 @@
     /* Pistas socráticas: dicen dónde mirar, nunca cuál era la respuesta. */
     hintPosition: '«{elegida}» no es el puesto: cuenta desde la meta. El primero va justo al lado de ella.',
     hintMember: '«{elegida}» no es ese puesto: cuenta desde la meta hasta ese puesto.',
-    hintOrdinalToDigit: '«{elegida}» no es el número: mira qué número va escrito junto a la palabra.',
-    hintDigitToOrdinal: '«{elegida}» no es la palabra de ese puesto: piensa qué puesto ocupa ese número en la fila.'
+    hintOrdinalToDigit: '«{elegida}» no es el número. Mira qué número va escrito junto a la palabra.',
+    hintDigitToOrdinal: '«{elegida}» no es la palabra de ese puesto. Piensa qué puesto ocupa ese número en la fila.'
   }, 'es');
 })();

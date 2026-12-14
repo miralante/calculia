@@ -207,7 +207,7 @@
       "15": "In the 15th century, Christopher Columbus reached America.",
       "18": "In the 18th century, the Industrial Revolution began.",
       "19": "In the 19th century, Queen Victoria ruled the United Kingdom.",
-      "20": "In the 20th century, humans first set foot on the Moon.",
+      "20": "In the 20th century, people first walked on the Moon.",
       "21": "The 21st century is the century we live in now. It began in the year 2001."
     },
     "monarchContext": {

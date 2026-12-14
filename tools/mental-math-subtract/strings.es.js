@@ -153,12 +153,12 @@
     groupsHintPrefix: '💡 ',
     groupsWrongPrefix: 'La respuesta es: ',
 
-    hintDigitValue: '«{elegida}» no es el valor de esa cifra: mira el color de la cifra. Cada color es un grupo.',
-    hintWhichGroup: '«{elegida}» no es el grupo que buscas: piensa en cuántos grupos caben en ese número y mira los colores.',
+    hintDigitValue: '«{elegida}» no es el valor de esa cifra. Mira su color: cada color es un grupo.',
+    hintWhichGroup: '«{elegida}» no es el grupo que buscas. Piensa cuántos grupos caben en el número.',
     hintDozen: '«{elegida}» no es una docena: recuerda, una docena son doce.',
-    hintHowMany: '«{elegida}» no es el total: cuenta los grupos y luego multiplica por lo que vale cada grupo.',
+    hintHowMany: '«{elegida}» no es el total. Cuenta los grupos y multiplica por lo que vale cada uno.',
 
-    groupsTransfer: 'Contar en grupos te sirve para los huevos, las cajas, el dinero y los números grandes.',
+    groupsTransfer: 'Contar en grupos te sirve con huevos, cajas y dinero.',
     level: { a1: 'Sumar 1', a2: 'Restar 1', a3: 'Sumar 10', a4: 'Restar 10', a5: 'Sumar 5', a6: 'Restar 5', a7: 'Juntar decenas y unidades', a8: 'Quitar las unidades', a9: 'Sumar formando una decena nueva', a10: 'Restar rompiendo una decena', r10: 'Restas hasta 10', r20: 'Restas hasta 20', k1: 'Dobles', k2: 'Sumar 10', k3: 'Sumar 100', k4: 'Sumar 1.000', k5: 'Restar 10', k6: 'Restar 100', k7: 'Restar 1.000', k8: 'Multiplicar x10', k9: 'Multiplicar x100' },
     gen: {
       anchorAddPrompt: '¿Cuánto es {a} + {step}?',
@@ -184,13 +184,13 @@
       doublesHint: 'Los dos números son iguales. Es un doble.',
       pistaDecenas: 'Solo cambia la cifra verde: las decenas.',
       tensHint: 'Solo cambia la cifra verde: las decenas.',
-      hintDecenas: '«{elegida}» no cambia solo la decena: solo cambia la cifra verde, las decenas.',
+      hintDecenas: '«{elegida}» cambia más de lo que toca. Solo cambia la cifra verde, las decenas.',
       pistaCentenas: 'Solo cambia la cifra morada: las centenas.',
       hundredsHint: 'Solo cambia la cifra morada: las centenas.',
-      hintCentenas: '«{elegida}» cambia más de lo que toca: solo cambia la cifra morada, las centenas.',
+      hintCentenas: '«{elegida}» cambia más de lo que toca. Solo cambia la cifra morada, las centenas.',
       pistaMiles: 'Solo cambia la cifra de los miles.',
       thousandsHint: 'Solo cambia la cifra de los miles.',
-      hintMiles: '«{elegida}» cambia más de lo que toca: solo cambia la cifra de los miles.',
+      hintMiles: '«{elegida}» cambia más de lo que toca. Solo cambia la cifra de los miles.',
       sumaGrandeEnunciado: '¿Cuánto es {n} + {suma}?',
       bigAddPrompt: '¿Cuánto es {n} + {suma}?',
       restaGrandeEnunciado: '¿Cuánto es {n} − {resta}?',
@@ -205,17 +205,17 @@
          («Prueba otra vez…») era la misma para todas, así que no decía
          nada. Estas dicen qué mirar en el dibujo o en la cuenta de esta
          pregunta y nunca dan la respuesta. */
-      socraticAnchor: '🤔 «{elegida}» no cuenta bien lo que se mueve: mira la barra de diez cosas y cuenta cuántas se mueven.',
-      socraticPlaceAdd: '🤔 «{elegida}» no pone bien las decenas: mira la barra de decenas; los sueltos se pegan al final.',
-      socraticPlaceSub: '🤔 «{elegida}» no es lo que queda de la decena: mira las unidades sueltas que se van; los puntos que quedan son la decena.',
-      socraticCarry: '🤔 «{elegida}» no cuenta los sueltos bien: cuando los puntos sueltos forman diez, se convierten en una barra nueva.',
-      socraticBorrow: '🤔 «{elegida}» no sale de la barra rota: mira la barra rota en diez sueltos, de ahí se quita lo que falta.',
-      socraticRestar: '🤔 «{elegida}» no es lo que queda: mira el grupo tachado, y lo que queda sin tachar es la respuesta.',
-      socraticDoubles: '🤔 «{elegida}» no suma los dos grupos: son iguales, júntalos y cuenta los dos.',
-      socraticSumLarge: '🤔 «{elegida}» cambia más cifras de las que toca: mira la cifra morada, es la única que cambia al sumar.',
-      socraticSubtractLarge: '🤔 «{elegida}» baja más cifras de las que toca: mira la cifra morada, es la única que baja al restar.',
-      socraticMultiplyLarge: '🤔 «{elegida}» cambia cifras de más al multiplicar: mira la cifra morada, al multiplicar solo cambia ella y los ceros.'
+      socraticAnchor: '🤔 «{elegida}» no cuenta bien lo que se mueve. Mira la barra de diez y cuenta.',
+      socraticPlaceAdd: '🤔 «{elegida}» no pone bien las decenas. Los sueltos van al final de la barra.',
+      socraticPlaceSub: '🤔 «{elegida}» no es lo que queda de la decena. Quita las unidades que se van. Lo que queda es la decena.',
+      socraticCarry: '🤔 «{elegida}» no cuenta bien los sueltos. Diez sueltos forman una barra nueva.',
+      socraticBorrow: '🤔 «{elegida}» no sale de la barra rota. Rompe la barra en diez sueltos y quita de ahí.',
+      socraticRestar: '🤔 «{elegida}» no es lo que queda. Lo que no está tachado es la respuesta.',
+      socraticDoubles: '🤔 «{elegida}» no suma los dos grupos. Son iguales: júntalos y cuenta.',
+      socraticSumLarge: '🤔 «{elegida}» cambia más cifras de las que toca. Solo cambia la cifra morada.',
+      socraticSubtractLarge: '🤔 «{elegida}» baja más cifras de las que toca. Solo baja la cifra morada.',
+      socraticMultiplyLarge: '🤔 «{elegida}» cambia cifras de más. Al multiplicar solo cambia la morada y los ceros.'
     },
-    transfer: 'Esto te servirá para saber cuánto te queda, cuánto falta o calcular una cantidad grande sin usar la calculadora.'
+    transfer: 'Te servirá para saber cuánto te queda o cuánto falta. También para calcular sin calculadora.'
   }, 'es');
 })();

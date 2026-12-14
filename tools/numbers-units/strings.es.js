@@ -43,13 +43,13 @@
     expo: {
       comparar: {
         title: 'Mayor, menor o igual',
-        intro: 'Para saber qué número es mayor, miramos las cifras de izquierda a derecha.',
+        intro: 'Para saber cuál es mayor, mira las cifras de izquierda a derecha.',
         bullets: [
           'Si la primera cifra ya es mayor, ese número es mayor.',
           'Si son iguales en esa cifra, miramos la siguiente.',
           'Si todas las cifras son iguales, los dos números son iguales.'
         ],
-        note: 'El signo se abre hacia el número más grande: el lado abierto es el mayor.'
+        note: 'El signo se abre hacia el número más grande.'
       },
       unidades: {
         slides: [
@@ -59,7 +59,7 @@
                colocar las etiquetas. */
             kind: 'placesLesson',
             title: 'Un número y sus posiciones',
-            intro: 'Mira el 345: cada cifra ocupa un lugar, y cada lugar tiene su nombre.',
+            intro: 'Mira el 345. Cada cifra ocupa un lugar, y cada lugar tiene su nombre.',
             bullets: [
               'El 3 está en las centenas.',
               'El 4 está en las decenas.',
@@ -107,7 +107,7 @@
               '1 unidad de millar = 10 centenas = 1.000.',
               'En el número 4.000 hay 4 unidades de millar.'
             ],
-            note: 'Los números grandes se separan en grupos de tres cifras con un punto.'
+            note: 'Los números grandes llevan un punto cada tres cifras.'
           },
           {
             title: 'Las decenas de millar',
@@ -159,9 +159,9 @@
           { icon: '💶', text: '100 céntimos = 1 €. 10 céntimos = 1 décima de euro.' },
           { icon: '⏱️', text: '60 minutos = 1 hora. 60 segundos = 1 minuto.' },
           { icon: '🏘️', text: 'Un pueblo de 4.000 habitantes tiene 4 unidades de millar.' },
-          { icon: '🚗', text: 'Un coche nuevo cuesta 12.000 €: 1 decena de millar y 2 unidades de millar.' },
+          { icon: '🚗', text: 'Un coche cuesta 12.000 €. El 1 vale 10.000 y el 2, 2.000.' },
           { icon: '🏟️', text: 'Un estadio con 50.000 asientos tiene 5 decenas de millar.' },
-          { icon: '🏠', text: 'Una casa que cuesta 150.000 €: 1 centena de millar y 5 decenas de millar.' }
+          { icon: '🏠', text: 'Una casa cuesta 150.000 €. El 1 vale 100.000 y el 5, 50.000.' }
         ]
       },
     },
@@ -230,7 +230,7 @@
          dice qué mirar en el dibujo o en el número de delante: la frase
          única de antes («Prueba otra vez. Piensa con calma») era la misma
          para todas. No dan la respuesta, dan la estrategia. */
-      socraticCompare: '🤔 «{elegida}» no es el signo. Compara primero las cifras de más valor de los dos números: ellas dicen hacia dónde abre el signo.',
+      socraticCompare: '🤔 «{elegida}» no es el signo. Compara primero las cifras de más valor. Ellas dicen hacia dónde abre el signo.',
       socraticBlocks: '🤔 «{elegida}» no cuadra con los bloques. Cuenta los bloques de cada grupo y después junta los resultados.',
       /* Práctica interactiva de "escribir números" — el número se
          genera y se reproduce en audio. "Generar" lo dice en voz
@@ -242,7 +242,7 @@
       escribirInputCheck: '✅ Comprobar',
       escribirInputReveal: '👁 Ver resultado',
       escribirInputIdleHint: 'Pulsa «Generar» para escuchar el número.',
-      escribirInputNoAudio: 'El audio no está disponible en este navegador — el número se mostrará al pulsar «Ver resultado».',
+      escribirInputNoAudio: 'Este navegador no tiene audio. El número aparece al pulsar «Ver resultado».',
       /* Práctica interactiva de "leer números" — el número se genera
          al pulsar un botón, se muestra en palabras; el usuario escribe
          la forma numérica. "Comprobar" valida, "Ver resultado" revela. */
@@ -252,7 +252,7 @@
       lecturaInputReveal: '👁 Ver resultado',
       lecturaInputIdleHint: 'Pulsa «Generar» para empezar.'
     },
-    transfer: 'Esto te servirá para leer números grandes o saber qué cifra cambia al sumar 100.',
+    transfer: 'Te servirá para leer números grandes. Y para ver qué cifra cambia al sumar 100.',
 
     /* Mensajes para la práctica interactiva de "leer números". Los
        textos de acierto / revelación viven en la raíz para que app.js

@@ -71,7 +71,7 @@
     },
     activity: {
       medidas: { name: 'Medidas', detail: 'Metros, kilos y litros.', instruction: 'Piensa cuánto mide, cuánto pesa o cuánto cabe. Toca la respuesta.' },
-      escalera: { name: 'La escalera', detail: 'Cada escalón, por 10.', instruction: 'Las unidades están en una escalera, y el escalón de arriba es el más grande. Cada vez que bajas un escalón, se multiplica por 10. Ese 10 está escrito entre un escalón y el siguiente.' }
+      escalera: { name: 'La escalera', detail: 'Cada escalón, por 10.', instruction: 'Las unidades forman una escalera. El escalón de arriba es el más grande. Cada escalón vale diez veces el de abajo.' }
     },
     level: {
       es3: 'Cambiar de unidad',
@@ -94,11 +94,11 @@
          dice qué mirar en la escalera o en el dibujo de delante: la frase
          única de antes («Prueba otra vez. Piensa con calma») era igual para
          todas. No dan la respuesta, dan la estrategia. */
-      socraticSteps: '🤔 «{elegida}» no es el número de huecos: cuenta los huecos que quedan entre los dos escalones señalados.',
-      socraticFactor: '🤔 «{elegida}» no es cuántas veces bajas: mira los dos escalones señalados y cuenta cuántas veces bajas.',
-      socraticConvert: '🤔 «{elegida}» no respeta el tamaño de los escalones: cada uno vale diez veces el siguiente.',
-      socraticMeasures: '🤔 «{elegida}» no es la unidad que piden: mira el dibujo y la pregunta, y fíjate en la unidad que te piden.'
+      socraticSteps: '🤔 «{elegida}» no es el número de huecos. Cuenta los que hay entre los dos escalones.',
+      socraticFactor: '🤔 «{elegida}» no es cuántas veces bajas. Mira los dos escalones señalados.',
+      socraticConvert: '🤔 «{elegida}» no respeta el tamaño de los escalones. Cada uno vale diez veces el de abajo.',
+      socraticMeasures: '🤔 «{elegida}» no es la unidad que piden. Lee la pregunta otra vez.'
     },
-    transfer: 'Esto te servirá para comprar por peso, entender una receta, saber si algo cabe donde quieres ponerlo y pasar de una unidad a otra sin perderte.'
+    transfer: 'Te servirá para comprar por peso y entender recetas. También para pasar de una unidad a otra.'
   }, 'es');
 })();

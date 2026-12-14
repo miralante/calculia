@@ -17,7 +17,7 @@
       visualAria: 'Dibujo con objetos que muestra el reparto.',
       realLabel: 'Ejemplos de la vida real',
       share: 'Caben {g} grupos iguales. En cada grupo hay {x} y {y}.',
-      tiles: 'Suelo de {a} × {b} cm, cubierto con baldosas de {g} × {g} cm.',
+      tiles: 'Suelo de {a} × {b} cm. Baldosas de {g} × {g} cm.',
       divisorsOf: 'Números que caben exacto en {n}:',
       hintPrefix: '',
       wrongPrefix: '❌ Mira: ',
@@ -28,14 +28,14 @@
     intro: {
       1: { title: 'El máximo común divisor (MCD)', text: 'Tienes 12 manzanas y 18 naranjas. Puedes hacer 6 cestas iguales, sin que sobre nada. El MCD de 12 y 18 es 6.' },
       2: { title: 'Números que caben exacto', text: 'El 12 cabe exacto en 1, 2, 3, 4, 6 y 12. El 18 cabe exacto en 1, 2, 3, 6, 9 y 18. Los que caben en los dos están marcados.' },
-      3: { title: 'Elige el mayor de los marcados', text: 'El 8 y el 20 tienen en común el 1, el 2 y el 4. El mayor es el 4. Por eso el MCD de 8 y 20 es 4.' },
+      3: { title: 'Elige el mayor de los marcados', text: 'Los divisores comunes de 8 y 20 son 1, 2 y 4. El mayor es el 4. Por eso el MCD de 8 y 20 es 4.' },
       4: { title: 'Si uno cabe exacto en el otro, el MCD es el menor', text: 'El 4 cabe exacto en el 12. Por eso el MCD de 4 y 12 es 4.' }
     },
 
     /* Ejemplos de la vida real: una situación por pantalla. */
     real: {
-      1: 'Tienes 8 caramelos de fresa y 20 de limón. Haces bolsas iguales, sin que sobre ninguno. Salen 4 bolsas: en cada una hay 2 de fresa y 5 de limón.',
-      2: 'Quieres cubrir un suelo de 12 × 18 cm con baldosas cuadradas iguales, lo más grandes posible. Cada baldosa mide 6 × 6 cm y no sobra ningún trozo.',
+      1: 'Tienes 8 caramelos de fresa y 20 de limón. Haces 4 bolsas iguales, sin que sobre ninguno. Cada una tiene 2 de fresa y 5 de limón.',
+      2: 'Quieres cubrir un suelo de 12 × 18 cm con baldosas iguales. Cada baldosa mide 6 × 6 cm y no sobra ningún trozo.',
       3: 'Tienes 12 libros y 18 cuadernos. Haces lotes iguales, sin que sobre nada. Salen 6 lotes: en cada uno hay 2 libros y 3 cuadernos.'
     },
 
@@ -44,14 +44,14 @@
       gcd: {
         prompt: '¿Cuál es el MCD de {a} y {b}?',
         hint: '🤔 Busca el mayor número que cabe exacto en los dos.',
-        explain: 'El mayor número que cabe exacto en {a} y en {b} es {g}.'
+        explain: '{g} es el mayor número que cabe exacto en {a} y {b}.'
       },
       story: {
         prompt: 'Tienes {a} manzanas y {b} naranjas. ¿Cuál es el mayor número de cestas iguales, sin que sobre nada?',
         hint: '🤔 Prueba cuántas cestas salen con las dos cantidades a la vez.'
       },
       common: {
-        prompt: '¿Cuál es el mayor número que cabe exacto en {a} y en {b}?',
+        prompt: '¿Cuál es el mayor número que cabe exacto en {a} y {b}?',
         hint: '🤔 Busca el número más grande que cabe exacto en los dos.',
         explain: '{g} cabe exacto en {a} y en {b}. Es el mayor que lo consigue.'
       }

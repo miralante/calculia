@@ -42,12 +42,12 @@
   /* ---- Texts (both locales; the activities keep their own rule hints) ---- */
   App.i18n.register({
     order: {
-      prompt: 'Pon los números de menor a mayor. Arrástralos a su hueco.',
+      prompt: 'Pon los números de menor a mayor.',
       least: '← El menor',
       most: 'El mayor →',
       check: 'Comprobar',
       next: 'Otra ronda con otros números →',
-      help: 'Arrastra un número a un hueco. También puedes tocar un número y luego el hueco.',
+      help: 'Arrastra un número a su hueco. O tócalo y luego toca el hueco.',
       picked: 'Ahora toca el hueco donde va.',
       pickedSlot: 'Toca otro hueco para cambiarlo de sitio, o tócalo otra vez para sacarlo.',
       emptySlot: 'Primero toca un número de la bandeja.',
@@ -63,12 +63,12 @@
 
   App.i18n.register({
     order: {
-      prompt: 'Put the numbers from smallest to largest. Drag each one to its slot.',
+      prompt: 'Put the numbers from smallest to largest.',
       least: '← The smallest',
       most: 'The largest →',
       check: 'Check',
       next: 'Another round with other numbers →',
-      help: 'Drag a number to a slot. You can also tap a number, then the slot.',
+      help: 'Drag a number to its slot. Or tap it, then tap the slot.',
       picked: 'Now tap the slot where it goes.',
       pickedSlot: 'Tap another slot to move it, or tap it again to take it out.',
       emptySlot: 'First tap a number in the tray.',

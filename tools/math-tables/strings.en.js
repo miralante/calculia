@@ -37,8 +37,8 @@
     hintMultiply: '🤔 Think: are there equal groups that repeat? Then multiply.',
     hintSubtract: '🤔 Think: are dots taken away, or are we asked how many are left? Then subtract.',
     hintDivide: '🤔 Think: are things shared into equal parts, or are groups counted? Then divide.',
-    explainAdd: '{a} + {b} = {result}: the two groups are put together and make {result} dots in total.',
-    explainMultiply: '{a} × {b} = {result}: there are {b} groups of {a} dots, which makes {result} in total.',
+    explainAdd: 'The two groups join: {a} + {b} = {result} dots.',
+    explainMultiply: 'There are {b} groups of {a} dots: {a} × {b} = {result}.',
     explainSubtract: '{a} − {b} = {result}: {b} dots are taken away and {result} are left.',
     explainDivide: '{a} ÷ {b} = {result}: each group gets {result} dots.',
     backToTables: '← Choose another table',
@@ -58,6 +58,6 @@
     inputLabel: 'Type the answer',
     restLine: 'left over',
     roundSummary: 'You solved {count} operations. Now you have {stars} {starsWord}.',
-    "transfer": "This will help you with everyday sums: at the shop, sharing things out, counting change or at school."
+    "transfer": "It will help you when shopping, sharing things or counting change."
   }, 'en');
 })();

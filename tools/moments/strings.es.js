@@ -57,7 +57,7 @@
     },
 
     gen: {
-      hint: '🤔 Piensa si pasa antes de la comida, después de la comida o cuando ya es de noche.'
+      hint: '🤔 Piensa si pasa antes de comer, después o de noche.'
     }
   }, 'es');
 })();

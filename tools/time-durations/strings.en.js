@@ -52,7 +52,7 @@
       movie: 'A film lasts a few hours: {answer}.',
       sleep: 'In one night you sleep a few hours: {answer}.',
       orbit: 'The Earth takes a year to go round the Sun: {answer}.',
-      olympics: 'Four years pass between one Summer Olympics and the next: {answer}.',
+      olympics: 'Between two Summer Olympics, four years pass: {answer}.',
       weekend: 'A weekend lasts two days: {answer}.',
       shower: 'A normal shower takes a few minutes: {answer}.',
       walk: 'A short walk takes a few minutes: {answer}.',
@@ -69,7 +69,7 @@
     },
 
     gen: {
-      hint: '🤔 Think: does it last seconds, minutes, hours or days? What makes sense in real life?'
+      hint: '🤔 Does it last seconds, minutes, hours or days? Think of real life.'
     }
   }, 'en');
 })();

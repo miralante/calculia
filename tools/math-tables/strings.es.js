@@ -42,8 +42,8 @@
     hintMultiply: '🤔 Piensa: ¿hay grupos iguales que se repiten? Entonces se multiplica.',
     hintSubtract: '🤔 Piensa: ¿se quitan puntos o se pregunta cuántos quedan? Entonces se resta.',
     hintDivide: '🤔 Piensa: ¿se reparte en partes iguales o se cuentan grupos? Entonces se divide.',
-    explainAdd: '{a} + {b} = {result}: se juntan los dos grupos y son {result} puntos en total.',
-    explainMultiply: '{a} × {b} = {result}: hay {b} grupos de {a} puntos, y son {result} en total.',
+    explainAdd: 'Se juntan los dos grupos: {a} + {b} = {result} puntos.',
+    explainMultiply: 'Hay {b} grupos de {a} puntos: {a} × {b} = {result}.',
     explainSubtract: '{a} − {b} = {result}: se quitan {b} puntos y quedan {result}.',
     explainDivide: '{a} ÷ {b} = {result}: a cada grupo le tocan {result} puntos.',
     backToTables: '← Elegir otra tabla',
@@ -58,6 +58,6 @@
     inputLabel: 'Escribe el resultado',
     restLine: 'sobran',
     roundSummary: 'Has resuelto {count} operaciones. Ahora tienes {stars} {starsWord}.',
-    "transfer": "Esto te servirá para las cuentas del día a día: en la compra, al repartir, al contar el cambio o en el cole."
+    "transfer": "Te servirá en la compra, al repartir o al contar el cambio."
   }, 'es');
 })();

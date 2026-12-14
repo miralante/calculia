@@ -18,6 +18,6 @@
     pista: '🤔 «{elegida}» no encaja con la adivinanza. Vuelve a leer la pista: ',
     refuerzoTitulo: 'Refuerzo',
     refuerzoIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
-    transfer: 'Esto te servirá para pensar con ingenio en la vida de cada día: cuando un problema tenga una solución sencilla que no esperabas.'
+    transfer: 'Te servirá para pensar con ingenio en el día a día. A veces la solución es más sencilla de lo que parece.'
   }, 'es');
 })();

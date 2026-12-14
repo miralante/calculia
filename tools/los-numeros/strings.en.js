@@ -20,9 +20,9 @@
     /* Characteristics of each type: shown on the exposition card,
        under the drawing. Each trait is separated by « · ». */
     slideNaturalesTraits: 'Never negative · No decimals',
-    slideEnterosTraits: 'They can be negative · Zero separates negative from positive numbers · No decimals',
+    slideEnterosTraits: 'They can be negative. Zero separates negatives from positives. They have no decimals.',
     slideFraccionesTraits: 'The parts you have over how many equal parts it is divided into',
-    slideDecimalesTraits: 'They have a decimal point (.) · What comes after the point is less than 1',
+    slideDecimalesTraits: 'They have a point. What comes after the point is less than 1.',
     slideVsEnterosTitle: 'Natural and Integers',
     slideVsDecimalesTitle: 'Natural and Decimals',
     title: 'Number Types',
@@ -49,6 +49,6 @@
     endTitle: 'You are done!',
     endSummary: 'You have looked at the four kinds of numbers. You now have {stars} {starsWord}.',
     btnMenu: 'Back to start',
-    transfer: 'This will help you know what kind of number you have in front of you: in a bill, in a price, in a recipe or in a thermometer.'
+    transfer: 'It helps you know which number you are looking at. It is used in prices, recipes and thermometers.'
   }, 'en');
 })();

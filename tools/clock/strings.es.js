@@ -19,7 +19,7 @@
     learnIntro: 'El reloj tiene dos agujas. Cada aguja dice una cosa.',
     learnHourHand: 'La aguja corta marca la hora.',
     learnMinuteHand: 'La aguja larga marca los minutos.',
-    learnRuleOClock: 'Si la aguja larga está en el 12, la hora es en punto.',
+    learnRuleOClock: 'Si la aguja larga marca el 12, es en punto.',
     learnRuleHalf: 'Si la aguja larga está en el 6, es y media.',
     learnExample: 'En este reloj son las {t}.',
     learnStart: 'Empezar a practicar →',
@@ -29,8 +29,8 @@
     quarterTo: '{h} menos cuarto',
     correctExplanation: '✅ ¡Correcto! Son las ',
     incorrectExplanationA: '❌ No es esa hora. Son las ',
-    setHint: '🤔 «{elegida}» no es la hora que pide: ajusta la hora con los botones.',
-    convertHint: '🤔 «{elegida}» no coincide con el reloj: compara la esfera con los números.',
+    setHint: '🤔 «{elegida}» no es la hora que pide. Ajusta la hora con los botones.',
+    convertHint: '🤔 «{elegida}» no coincide con el reloj. Compara la esfera con los números.',
     convertAnalogToDigital: '¿Qué hora marca este reloj?',
     convertDigitalToAnalog: 'Toca el reloj que marca esta hora.',
     setLabel: 'Pon el reloj en esta hora:',
@@ -47,7 +47,7 @@
     elapsedSteps: 'Pasos del tiempo',
     elapsedPassed: 'Ya han pasado: {t}',
     elapsedArrived: 'Ya hemos llegado. ¿Cuánto tiempo ha pasado?',
-    elapsedHint: '🤔 «{elegida}» no es el tiempo que ha pasado: cuenta cuántas medias horas has dejado pasar.',
+    elapsedHint: '🤔 «{elegida}» no es el tiempo que ha pasado. Cuenta cuántas medias horas han pasado.',
     explainElapsed: 'Han pasado {gap}.',
     correctLead: '✅ ¡Correcto! ',
     incorrectLead: '❌ Esa no es la respuesta. ',
@@ -62,7 +62,7 @@
     mode: {
       elapsed: {
         name: 'Cuánto tiempo pasa',
-        description: 'Mira los dos relojes y di cuánto tiempo hay entre uno y otro.',
+        description: 'Mira los dos relojes. Di cuánto tiempo hay entre ellos.',
         question: '¿Cuánto tiempo pasa entre los dos relojes?'
       },
       set: {
@@ -79,6 +79,6 @@
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     levelDescription: { 1: 'Horas en punto', 2: 'Y media', 3: 'Y cuarto, menos cuarto' },
-    transfer: 'Esto te servirá para leer la hora en el reloj de la cocina, en el del cole o en tu propia muñeca, sin tener que preguntar a cada momento.',
+    transfer: 'Te servirá para leer la hora sin preguntar.',
   }, 'es');
 })();

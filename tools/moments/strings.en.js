@@ -57,7 +57,7 @@
     },
 
     gen: {
-      hint: '🤔 Think: does it happen before lunch, after lunch, or when it is already dark?'
+      hint: '🤔 Think whether it happens before a meal, after it, or at night.'
     }
   }, 'en');
 })();

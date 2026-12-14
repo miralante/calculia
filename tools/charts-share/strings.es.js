@@ -79,14 +79,14 @@
       yellow: 'una bola amarilla'
     },
     activity: {
-      dosCosas: { name: 'Dos cosas a la vez', detail: 'Suben juntas o no.', instruction: 'Cuando se miden dos cosas al mismo tiempo se puede ver si van juntas. Mira la nube de puntos de izquierda a derecha: si los puntos van subiendo, cuando una sube la otra también. Si van bajando, cuando una sube la otra baja.' },
-      despues: { name: 'Y después', detail: 'Lo que queda en la bolsa.', instruction: 'Si sacas una bola y no la devuelves, la siguiente vez hay una menos. Está dibujada la bolsa antes y después: cuenta lo que queda.' },
-      combinaciones: { name: 'Combinaciones', detail: 'Cuántas salen.', instruction: 'Si tienes varias camisetas y varios pantalones, puedes vestirte de muchas maneras distintas. Aquí están dibujadas todas: solo hay que contarlas.' },
-      reparto: { name: 'Juntos o repartidos', detail: 'Cómo están de separados.', instruction: 'Dos grupos pueden tener la misma cantidad de medidas y estar muy juntas o muy separadas. Mira de dónde a dónde llegan las marcas de cada uno.' },
+      dosCosas: { name: 'Dos cosas a la vez', detail: 'Suben juntas o no.', instruction: 'Si se miden dos cosas a la vez, puede que vayan juntas. Si los puntos suben, las dos suben. Si bajan, cuando una sube, la otra baja.' },
+      despues: { name: 'Y después', detail: 'Lo que queda en la bolsa.', instruction: 'Si no devuelves una bola, queda una menos. Están dibujadas la bolsa antes y después. Cuenta lo que queda.' },
+      combinaciones: { name: 'Combinaciones', detail: 'Cuántas salen.', instruction: 'Con varias camisetas y pantalones hay muchos modos de vestirse. Aquí están todas dibujadas. Solo hay que contarlas.' },
+      reparto: { name: 'Juntos o repartidos', detail: 'Cómo están de separados.', instruction: 'Dos grupos pueden tener lo mismo y estar muy separados. Mira dónde empiezan y dónde acaban las marcas.' },
       pictograma: { name: 'Pictogramas', detail: 'Un dibujo, una cosa.', instruction: 'En un pictograma cada dibujo es una cosa. Para saber cuántos hay, se cuentan los dibujos de esa fila. La fila más larga es la que más tiene.' },
-      barras: { name: 'Gráfico de barras', detail: 'Leer la altura.', instruction: 'En un gráfico de barras ya no hay dibujos que contar: hay que mirar hasta dónde llega la barra y leer el número de abajo. La barra más larga es la que más tiene.' },
+      barras: { name: 'Gráfico de barras', detail: 'Leer la altura.', instruction: 'En un gráfico de barras no hay dibujos que contar. Mira hasta dónde llega cada barra y lee su número. La barra más larga es la que más tiene.' },
       tabla: { name: 'Tablas', detail: 'Solo números.', instruction: 'Una tabla dice lo mismo que el gráfico, pero solo con números. Se busca la fila y se lee su número.' },
-      media: { name: 'Repartir igual', detail: 'Que todos tengan lo mismo.', instruction: 'Repartir a partes iguales es juntarlo todo y volver a darlo para que cada uno tenga lo mismo. A eso se le llama la media.' },
+      media: { name: 'Repartir igual', detail: 'Que todos tengan lo mismo.', instruction: 'Repartir a partes iguales es dar lo mismo a cada uno. A eso se le llama la media.' },
       probabilidad: { name: '¿Puede pasar?', detail: 'Seguro, puede ser o imposible.', instruction: 'Mira lo que hay en la bolsa. Si todo es de ese color, sacarlo es seguro. Si hay algunos, puede ser; si no hay ninguno, es imposible.' }
     },
     level: {
@@ -126,8 +126,8 @@
       whichMost: '¿De cuál hay más?',
       whichLeast: '¿De cuál hay menos?',
       mostRepeated: '¿Cuál es el que más se repite?',
-      shareEqually: 'Si lo reparten para que todos tengan lo mismo, ¿cuántos le tocan a cada uno?',
-      shareHint: 'Junta todo y dalo otra vez, de uno en uno, hasta que todos tengan igual.',
+      shareEqually: 'Si todos tienen lo mismo, ¿cuánto le toca a cada uno?',
+      shareHint: 'Junta todo y reparte de uno en uno.',
       chanceOf: 'Sacas una bola de la bolsa sin mirar. ¿Puedes sacar {thing}?',
       moreLikely: 'Sacas una bola de la bolsa sin mirar. ¿Qué es más probable que salga?',
       moreLikelyHint: 'De lo que hay más, sale más veces.',
@@ -137,7 +137,7 @@
       pairHint: 'En cada fila hay dos barras. Compara la de arriba con la de abajo.',
       pairAria: 'Un gráfico con dos series: {a} y {b}.',
       rangePrompt: 'Desde la marca más baja hasta la más alta, ¿cuántos pasos hay?',
-      rangeHint: 'Cuenta los pasos de la línea desde la primera marca hasta la última.',
+      rangeHint: 'Cuenta desde la primera marca hasta la última.',
       rangeAria: 'Marcas en una línea, desde el {low} hasta el {high}.',
       chanceNumber: 'Sacas una bola sin mirar. ¿Qué probabilidad hay de que sea {thing}?',
       chanceNumberHint: 'Cuenta cuántas hay de esa clase, y cuántas hay en total.',
@@ -153,24 +153,24 @@
          todas las preguntas, así que no decía nada. Estas no dan la
          respuesta —dan la estrategia—, que es lo que distingue una
          pista socrática de un spoiler. */
-      socraticScatter: '🤔 «{elegida}» no describe bien la nube: compara el primer punto con el último.',
-      socraticAfterDraw: '🤔 «{elegida}» no cuenta lo que queda: mira la segunda bolsa, ya falta una pieza de ese color.',
-      socraticOutfits: '🤔 «{elegida}» no cuadra con la rejilla: cuenta las parejas una fila y una columna cada vez.',
-      socraticSpread: '🤔 «{elegida}» no es la línea más dispersa: compara las dos líneas y mira cuál tiene las marcas más separadas.',
-      socraticTwoDraws: '🤔 «{elegida}» no cuenta todas las parejas: cuenta una a una las de la rejilla de resultados.',
-      socraticReadRow: '🤔 «{elegida}» no es la cuenta de esa fila: mira la fila señalada y cuenta sus dibujos de uno en uno.',
-      socraticExtremeRow: '🤔 «{elegida}» no es la fila que buscas: mira todas las filas y compara sus dibujos sin saltarte ninguna.',
-      socraticReadBar: '🤔 «{elegida}» no coincide con la barra: compárala con la escala de números que tiene al lado.',
-      socraticExtremeBar: '🤔 «{elegida}» no es la barra que buscas: mira todas las barras y compáralas por su altura.',
-      socraticReadTable: '🤔 «{elegida}» no es el número de esa fila: busca la fila que toca y lee el número de su derecha.',
-      socraticMode: '🤔 «{elegida}» no es la que más se repite: mira qué fila aparece más veces en la tabla.',
-      socraticShare: '🤔 «{elegida}» no reparte bien el total: junta lo que hay en cada fila y reparte el total entre todas.',
-      socraticChance: '🤔 «{elegida}» no describe la bolsa bien: mira la bolsa y comprueba si esa pieza está dentro o no.',
-      socraticTwoSeries: '🤔 «{elegida}» no compara bien las dos barras: compara las dos del mismo grupo, una con la otra.',
-      socraticRange: '🤔 «{elegida}» no es la diferencia entre marcas: busca la más alta y la más baja, y cuenta el hueco.',
-      socraticChanceNumber: '🤔 «{elegida}» no es el número de esa bolsa: cuenta primero las de ese color y luego las de la bolsa entera.',
-      socraticMoreLikely: '🤔 «{elegida}» no es el grupo con más: compara los dos grupos de la bolsa y mira cuál tiene más.'
+      socraticScatter: '🤔 «{elegida}» no describe bien la nube. Compara el primer punto con el último.',
+      socraticAfterDraw: '🤔 «{elegida}» no cuenta lo que queda. Mira la segunda bolsa: ya falta una pieza.',
+      socraticOutfits: '🤔 «{elegida}» no cuadra con la rejilla. Cuenta las parejas fila a fila.',
+      socraticSpread: '🤔 «{elegida}» no es la línea más dispersa. Mira cuál tiene las marcas más separadas.',
+      socraticTwoDraws: '🤔 «{elegida}» no cuenta todas las parejas. Cuéntalas una a una en la rejilla.',
+      socraticReadRow: '🤔 «{elegida}» no es la cuenta de esa fila. Cuenta sus dibujos de uno en uno.',
+      socraticExtremeRow: '🤔 «{elegida}» no es la fila que buscas. Compara todas las filas, sin saltarte ninguna.',
+      socraticReadBar: '🤔 «{elegida}» no coincide con la barra. Compárala con la escala de al lado.',
+      socraticExtremeBar: '🤔 «{elegida}» no es la barra que buscas. Compara todas las barras por su altura.',
+      socraticReadTable: '🤔 «{elegida}» no es el número de esa fila. Busca la fila y lee el número de su derecha.',
+      socraticMode: '🤔 «{elegida}» no es la que más se repite. Mira qué fila aparece más veces.',
+      socraticShare: '🤔 «{elegida}» no reparte bien el total. Junta lo de cada fila y reparte entre todas.',
+      socraticChance: '🤔 «{elegida}» no describe bien la bolsa. Mira si esa pieza está dentro.',
+      socraticTwoSeries: '🤔 «{elegida}» no compara bien las barras. Compara las dos del mismo grupo.',
+      socraticRange: '🤔 «{elegida}» no es la diferencia. Busca la marca más alta y la más baja.',
+      socraticChanceNumber: '🤔 «{elegida}» no es el número de la bolsa. Cuenta primero las de ese color.',
+      socraticMoreLikely: '🤔 «{elegida}» no es el grupo con más. Compara los dos grupos de la bolsa.'
     },
-    transfer: 'Esto te servirá para entender los gráficos que salen en las noticias, en un cartel del centro de salud o en la tele.'
+    transfer: 'Te servirá para entender los gráficos de las noticias.'
   }, 'es');
 })();

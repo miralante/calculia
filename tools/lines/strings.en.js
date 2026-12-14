@@ -24,7 +24,7 @@
     concept: {
       line: {
         title: 'Line',
-        text: 'It is a straight line that does not bend and has no end: it goes on in both directions.'
+        text: 'It is a straight line. It has no end: it goes on in both directions.'
       },
       parallel: {
         title: 'Parallel',
@@ -32,7 +32,7 @@
       },
       crossing: {
         title: 'Intersecting',
-        text: 'Two lines that cross at one point, but do not make a square corner.'
+        text: 'Two lines cross at one point. They do not make a square corner.'
       },
       perpendicular: {
         title: 'Perpendicular',
@@ -41,7 +41,7 @@
     },
     real: {
       rails: 'The railway tracks are parallel: they never touch.',
-      scissors: 'The scissors cross at one point, but they do not make a square corner: they are intersecting.',
+      scissors: 'Scissors cross at one point. They are secant lines.',
       square: 'The set square has a right-angle corner: its sides are perpendicular.',
       streets: 'Streets on a grid cross and make a corner: they are perpendicular.'
     },
@@ -57,7 +57,7 @@
       /* The explanation of each kind: what makes that pair that kind. It is
          the same wording as the concept slide it comes from. */
       explainParallel: 'The two lines go in the same direction: they never touch.',
-      explainCrossing: 'The two lines cross at one point, but they do not make a square corner.',
+      explainCrossing: 'The two lines cross at one point. They do not make a square corner.',
       explainPerpendicular: 'The two lines cross making a square corner.'
     }
   }, 'en');

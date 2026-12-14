@@ -58,12 +58,12 @@
          dice qué mirar en el dinero que hay en pantalla: la frase única de
          antes («Prueba otra vez. Piensa con calma») era la misma para
          todas. No dan la respuesta, dan la estrategia. */
-      socraticPrice: '🤔 «{elegida}» no es el precio escrito: mira el precio escrito y léelo con euros y céntimos.',
-      socraticComparePrices: '🤔 «{elegida}» no compara los dos precios: mira los dos precios y compáralos, porque el dibujo es igual para los dos.',
-      socraticOneEnough: '🤔 «{elegida}» no compara bien el dinero: mira cuánto dinero tienes y cuánto cuesta, y compara los dos números.',
-      socraticTwoEnough: '🤔 «{elegida}» no suma bien los dos precios: mira los dos precios juntos y compáralos con el dinero que tienes.',
-      socraticChange: '🤔 «{elegida}» no es el cambio: mira qué billete pagas y cuánto cuesta, y piensa en la diferencia.'
+      socraticPrice: '🤔 «{elegida}» no es el precio escrito. Léelo con euros y céntimos.',
+      socraticComparePrices: '🤔 «{elegida}» no compara los dos precios. Mira los dos precios y compáralos.',
+      socraticOneEnough: '🤔 «{elegida}» no compara bien el dinero. Mira cuánto tienes y cuánto cuesta.',
+      socraticTwoEnough: '🤔 «{elegida}» no suma bien los dos precios. Súmalos y compáralos con tu dinero.',
+      socraticChange: '🤔 «{elegida}» no es el cambio. Mira cuánto pagas y cuánto cuesta.'
     },
-    transfer: 'Esto te servirá para manejarte con el dinero del día a día: saber si te llega, contar el cambio o leer un precio.'
+    transfer: 'Te servirá para saber si te llega el dinero. También para contar el cambio.'
   }, 'es');
 })();

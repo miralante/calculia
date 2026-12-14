@@ -22,8 +22,8 @@
     leyendaPartesTotalTxt: 'parts in total',
     activity: {
       fracciones: { name: 'Fractions', detail: 'Parts of something.', instruction: 'A fraction is a part of something. Look at the painted parts of the figure.' },
-      decimales: { name: 'Decimals', detail: 'Numbers with a point.', instruction: 'A decimal number has a point: before it are the whole units, after it are the parts. If the pie has 10 parts, each part is 0.1 and half a pie is 0.5. You see this on prices (1.50 €).' },
-      coma: { name: 'Put the decimal point', detail: 'Place the decimal point between the whole part and the decimals.', instruction: 'Tap a gap to put the point. Count the digits from the right: the point goes after the whole part.' }
+      decimales: { name: 'Decimals', detail: 'Numbers with a point.', instruction: 'A decimal has a comma. The whole units come first, then the parts. If a cake has 10 parts, each part is 0.1.' },
+      coma: { name: 'Put the decimal point', detail: 'Place the decimal point between the whole part and the decimals.', instruction: 'Tap a gap to place the comma. Leave as many decimal digits as the number says.' }
     },
     level: {                
       f1: 'Halves and quarters', f2: 'Thirds and sixths', f3: 'Which is bigger?', f4: 'Worth the same', f5: 'Add fractions', f6: 'Subtract fractions', d1: 'From pie to number', d2: 'From number to pie', d3: 'Halves and quarters' ,       f7: 'Adding different slices',
@@ -64,7 +64,7 @@
       decimalOpAria: '{a} and {b} drawn on pies of ten slices.',
       mixedAdd: 'How much is {a} plus {b}?',
       mixedSub: 'How much is {a} minus {b}?',
-      mixedOpHint: 'One is written as a fraction and the other as a decimal, but both are slices of pie. Count the slices.',
+      mixedOpHint: 'One is written as a fraction and the other as a decimal. Both are pieces of cake. Count the pieces.',
       mixedOpAria: 'One pie with {a} and another with {b}.',
       whichIsMore: 'Which is more?',
       mixedCompareHint: 'One is written as a fraction and the other as a decimal. Look at how much pie is coloured in each one.',
@@ -89,17 +89,17 @@
          same for every question, so it said nothing. These never give the
          answer away — they give the strategy, which is what separates a
          Socratic hint from a spoiler. */
-      socraticMixFrac: '🤔 «{elegida}» does not add up pieces of the same size: look at the two circles and keep only the slices that are the same size.',
-      socraticFracOf: '🤔 «{elegida}» does not count the marked group: look at the group and count only the pictures inside it.',
-      socraticMixedOp: '🤔 «{elegida}» does not do the sum correctly: both numbers are in tenths, look at the pies.',
-      socraticFracVsDecimal: '🤔 «{elegida}» is not what the pie shows: count the painted slices in each pie, not the numbers.',
-      socraticDecimalOp: '🤔 «{elegida}» does not add the parts correctly: count the slices in each pie and see how much they make.',
-      socraticFracciones: '🤔 «{elegida}» is not the fraction of the pie: count the painted parts and the total parts. The top number is the painted part; the bottom one is the total.',
-      socraticComparaFrac: '🤔 «{elegida}» is not the pie with more painted: compare the two pies and see which one has more painted.',
-      socraticEquivalentes: '🤔 «{elegida}» is not equivalent: compare how much is painted in the two figures, part by part.',
-      socraticSumaFrac: '🤔 «{elegida}» does not add the slices correctly: both pies are cut into the same number of slices.',
-      socraticDecimalToPicture: '🤔 «{elegida}» does not have that amount painted: look for the pie with exactly that amount painted.',
-      socraticDecimalToNumber: '🤔 «{elegida}» is not the painted part: look at how much of the pie is painted and give it its number.'
+      socraticMixFrac: '🤔 «{elegida}» does not add pieces of the same size. Keep only the pieces that are equal.',
+      socraticFracOf: '🤔 «{elegida}» does not count the marked group. Count only the pictures inside it.',
+      socraticMixedOp: '🤔 «{elegida}» does not work the sum out right. Both numbers are tenths: look at the cakes.',
+      socraticFracVsDecimal: '🤔 «{elegida}» is not what the cake shows. Count the coloured pieces, not the numbers.',
+      socraticDecimalOp: '🤔 «{elegida}» does not add the parts well. Count the parts of each cake and add them.',
+      socraticFracciones: '🤔 «{elegida}» is not the fraction of the cake. The top is the coloured part; the bottom is the total.',
+      socraticComparaFrac: '🤔 «{elegida}» is not the cake with more coloured. Compare the two cakes.',
+      socraticEquivalentes: '🤔 «{elegida}» is not equivalent. Compare how much is coloured in each shape.',
+      socraticSumaFrac: '🤔 «{elegida}» does not add the pieces well. Both cakes have the same number of pieces.',
+      socraticDecimalToPicture: '🤔 «{elegida}» does not have that amount coloured. Find the cake with that same amount.',
+      socraticDecimalToNumber: '🤔 «{elegida}» is not the coloured part. See how much cake is coloured and give it a number.'
     },
     intro: {
       fracciones: {
@@ -116,9 +116,9 @@
       decimales: {
         instruction: 'Before you play, look at how a decimal is written.',
         title: 'What a decimal number is',
-        text: 'A decimal is another way of writing a part. It has a point: what comes before it are whole units, and what comes after are parts.',
-        whole: 'The whole part is what comes before the point: whole units. In 3.47 it is the 3.',
-        decimal: 'The decimal part is what comes after the point: parts of one unit. In 3.47 it is 4 tenths and 7 hundredths.',
+        text: 'A decimal is another way to write a part. It has a point. Whole units come first, then the parts.',
+        whole: 'The whole part comes before the point. In 3.47 it is 3.',
+        decimal: 'The decimal part comes after the point. In 3.47 it is 4 tenths and 7 hundredths.',
         tenths: 'A pie has 10 equal parts. Each part is 0.1. Three parts are 0.3.',
         point: 'The point separates the whole units from the parts. The 0 is the whole units and the 3 is tenths.',
         half: '0.5 is half of the pie. 0.25 is a quarter.',
@@ -133,15 +133,15 @@
         pizza: 'A pizza has 4 slices. If you eat 1, you eat a quarter: 1/4.',
         clock: 'A quarter of an hour is 15 minutes. Half an hour is 30 minutes.',
         money: 'Half of 10 € is 5 €.',
-        bottle: 'A one-litre bottle filled to half has half a litre: 1/2.',
+        bottle: 'A one-litre bottle filled to half has half a litre. That is 1/2.',
         continue: 'Start practising →',
         prev: 'Previous',
         next: 'Next'
       },
       decimales: {
         title: 'Decimals are all around us.',
-        height: 'A person is 1.75 m tall: 1 whole metre and 0.75 m of the decimal part.',
-        coins: 'A jar holds 3.47 €: 3 whole euros and 47 cents, which is 0.47 €.',
+        height: 'A person is 1.75 m tall. That is 1 whole metre and 0.75 m in decimals.',
+        coins: 'A tin costs €3.47. That is 3 euros and 47 cents: €0.47 are decimals.',
         price: 'A loaf of bread costs 1.50 €. That is one euro and fifty cents.',
         milk: 'Half a litre of milk is 0.5 litres.',
         ribbon: 'A ribbon of 2.5 metres is two and a half metres.',
@@ -172,6 +172,6 @@
       reinforceTitle: 'Extra practice',
       reinforceIntro: 'Let us repeat the {n} exercises you got wrong until you get them all right.'
     },
-    transfer: 'This will help you share something in equal parts, understand half an hour or read a price with a point.'
+    transfer: 'It helps you share equally and read prices with a point.'
   }, 'en');
 })();
