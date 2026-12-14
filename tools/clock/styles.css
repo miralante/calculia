@@ -55,7 +55,10 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
-  min-width: 300px;
+  /* 300px at most, and never wider than the body (a 320px phone has less than 300px inside). */
+  min-width: min(300px, 100%);
+  max-width: 100%;
+  box-sizing: border-box;
   align-self: center;
   text-align: left;
   padding: 16px 20px;

@@ -319,6 +319,8 @@ Reglas:
    siguiente (§4, pauta 3).
 4. **`body` no es una tarjeta.** Agrupa las tarjetas de la pantalla; cada
    tarjeta sigue siendo la suya (`card ref-card`, `card act-card--task`, `card act-card--order`).
+5. **El body contiene todo el contenido de la pantalla.** Nada de lo visible
+   sale de él ni se corta (§4, pauta 15).
 
 **Tipos de sección de una página de actividad.** Cada sección de una página de
 actividad es una de tres: `screenGame` (la práctica propia de la actividad),
@@ -388,6 +390,15 @@ Estas son las que se comprueban. La fuente normativa es
     Solo se deja el orden cuando el contenido lo exige, y se declara con
     `keepOrder`. Una respuesta escrita no tiene opciones que barajar. Las
     prácticas y los juegos no son tests y mantienen su propio tamaño.
+15. **El body contiene todo el contenido de la pantalla.** Todo lo visible de
+    la pantalla (la tarjeta, la recta o el dibujo, las cifras, los ejemplos y los
+    botones) está dentro de su `.screen-body`: nada queda fuera de su caja, nada
+    se corta en sus bordes y la página no tiene desplazamiento lateral. Lo que es
+    más ancho que la pantalla se reduce o se muestra en una ventana que cabe en el
+    body; nunca se deja salir. La referencia es la diapositiva *Naturales* de
+    `tools/los-numeros`, que se ve entera. Se comprueba con `npm run test:body`
+    (`scripts/browser/body-contains-check.js`): recorre los botones de cada
+    pantalla y mide cada estado a 320, 375, 768 y 1280 px.
 
 ---
 

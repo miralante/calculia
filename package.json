@@ -19,6 +19,7 @@
     "test:quantities-words": "node scripts/browser/quantities-words-test.js",
     "test:parity-ui": "node scripts/browser/parity-ui-test.js",
     "test:action-row": "node scripts/browser/action-row-smoke.js",
+    "test:body": "node scripts/browser/body-contains-check.js",
     "test:parity-split": "node scripts/browser/parity-split-test.js",
     "test:header": "node scripts/browser/header-test.js",
     "test:hub-header": "node scripts/browser/hub-header-test.js",

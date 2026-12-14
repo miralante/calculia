@@ -20,7 +20,7 @@
   var numberToWords = App.numbersModel.numberToWords;
 
   var screenMenu = $('#screenMenu');
-  var screenCounter = $('#screenCounter');
+  var screenGame = $('#screenGame');
   var screenTest = $('#screenTest');
   var counterInstruction = $('#counterInstruction');
   var counterBefore = $('#counterBefore');
@@ -39,7 +39,9 @@
     return (d > 0 ? '+' : '−') + formatInt(Math.abs(d));
   }
   /* How many numbers the number line shows at once, and where its window starts. */
-  var LINE_VISIBLE = 7;
+  /* Numbers of the window of the number line. Nine leave room for a jump of five
+     between two numbers inside the frame, with a number on each side of it. */
+  var LINE_VISIBLE = 9;
   var lineWin = 0;
   var promptEl = $('#prompt');
   var visualEl = $('#visual');
@@ -228,14 +230,15 @@
     counter.start = drawStart(level);
     counter.value = counter.start;
     counter.before = null;
-    show(screenCounter);
+    show(screenGame);
     paintCounter();
   }
 
-  /* The number line of «De dos en dos» (activity.line): every whole number
-     of the counter in a row, a highlighted arc for the last jump that passes
-     over the number in between, and the row slides when the jump comes near
-     one of its ends. */
+  /* The number line of the counting (activity.line): a window of LINE_VISIBLE
+     numbers of the counter, a highlighted arc for the last jump that passes
+     over the number in between, and the window moves when the jump comes near
+     one of its edges. Only the numbers of the window are drawn, at its width,
+     so the line stays whole inside the body (doc/es/diseno.md §3.6). */
   function paintLine() {
     countLine.classList.toggle('hidden', !activity.line);
     if (!activity.line) return;
@@ -249,16 +252,23 @@
       if (i > lineWin + LINE_VISIBLE - 2) lineWin = i - (LINE_VISIBLE - 2);
       if (i < lineWin + 1) lineWin = i - 1;
     }
+    /* The two ends of the last jump stay in the window too, so its arc is never cut. */
+    if (counter.before !== null) {
+      var fromI = Math.min(counter.before, counter.value) - lo;
+      var toI = Math.max(counter.before, counter.value) - lo;
+      if (fromI < lineWin + 1) lineWin = fromI - 1;
+      if (toI > lineWin + LINE_VISIBLE - 2) lineWin = toI - (LINE_VISIBLE - 2);
+    }
     lineWin = Math.max(0, Math.min(n - LINE_VISIBLE, lineWin));
-    countTrack.style.width = (n * 100 / LINE_VISIBLE) + '%';
-    countTrack.style.transform = 'translateX(' + (-lineWin * 100 / n) + '%)';
+    countTrack.style.width = '100%';
+    countTrack.style.transform = '';
 
     countTrack.innerHTML = '';
-    for (var k = 0; k < n; k++) {
+    for (var k = lineWin; k < lineWin + LINE_VISIBLE && k < n; k++) {
       var cell = document.createElement('div');
       cell.className = 'count-line-cell';
-      cell.style.left = (k * 100 / n) + '%';
-      cell.style.width = (100 / n) + '%';
+      cell.style.left = ((k - lineWin) * 100 / LINE_VISIBLE) + '%';
+      cell.style.width = (100 / LINE_VISIBLE) + '%';
       if (k === i) cell.classList.add('is-here');
       /* The ends of the last jump: where it starts and where it lands. */
       if (counter.before !== null && (lo + k === counter.before || lo + k === counter.value)) {
@@ -276,13 +286,13 @@
       var to = Math.max(counter.before, counter.value) - lo;
       var arc = document.createElement('div');
       arc.className = 'count-line-arc';
-      arc.style.left = ((from + 0.5) * 100 / n) + '%';
-      arc.style.width = ((to - from) * 100 / n) + '%';
+      arc.style.left = (((from - lineWin) + 0.5) * 100 / LINE_VISIBLE) + '%';
+      arc.style.width = ((to - from) * 100 / LINE_VISIBLE) + '%';
       countTrack.appendChild(arc);
       /* The jump of the arc, written above it. */
       var jump = document.createElement('span');
       jump.className = 'count-line-jump';
-      jump.style.left = (((from + to) / 2 + 0.5) * 100 / n) + '%';
+      jump.style.left = ((((from + to) / 2 - lineWin) + 0.5) * 100 / LINE_VISIBLE) + '%';
       jump.textContent = signed(counter.value - counter.before);
       countTrack.appendChild(jump);
     }
@@ -629,7 +639,7 @@
      ============================================================ */
 
   function show(screen) {
-    [screenMenu, screenCounter, screenTest].forEach(function (p) {
+    [screenMenu, screenGame, screenTest].forEach(function (p) {
       p.classList.toggle('hidden', p !== screen);
     });
   }

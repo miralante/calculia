@@ -309,6 +309,10 @@
   text-align: center;
 }
 
+/* En un móvil de 320 px el mensaje y «Entendido» no caben en una sola fila: la
+   zona de respuesta se parte en líneas y el botón baja debajo del mensaje. */
+#feedback { flex-wrap: wrap; }
+
 /* Solo las palabras que hay que escribir van resaltadas, en el color de la
    caja de respuesta: se copian de un vistazo. */
 .solution-words {

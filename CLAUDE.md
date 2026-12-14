@@ -193,8 +193,10 @@ not a copy in this file. Keep changes minimal and on-target.
 
 Before finishing:
 1. Run `node scripts/checks/check.js`.
-2. Before pushing, run `npm run test:ui`, `node scripts/checks/smoke-sw.js`,
-   and `node scripts/checks/check-version-bump.js`; do not push if any fails.
+2. Before pushing, run `npm run test:ui`, `npm run test:body`,
+   `node scripts/checks/smoke-sw.js`, and `node scripts/checks/check-version-bump.js`;
+   do not push if any fails. `test:body` is the body rule (`doc/es/diseno.md` §4,
+   pauta 15): all content of every screen stays inside its `.screen-body`.
 3. If you add or rename an activity: create `tools/<slug>/` with the 6
    canonical files, add its card to `index.html` (+ `strings.*.js`),
    its progress row to `settings/index.html` (+ `settings/strings.*.js`),

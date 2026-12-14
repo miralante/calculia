@@ -27,9 +27,9 @@
 /* El botón del salto: el número del salto, bien grande. */
 .count-jump { min-width: 140px; font-size: var(--text-large); }
 
-/* La recta numerada (De dos en dos): la línea con los números, y un arco
-   por cada salto que pasa por encima del número intermedio. La recta se
-   desplaza con transform al acercarse el salto a un extremo. */
+/* La recta numerada: la línea con los números de su ventana, y un arco
+   por cada salto que pasa por encima del número intermedio. La ventana
+   cabe entera en el body: no hay números recortados en los bordes. */
 .count-line { width: 100%; margin: 0 0 8px; }
 .count-line-viewport {
   position: relative;
@@ -42,7 +42,6 @@
   top: 0;
   bottom: 0;
   left: 0;
-  transition: transform 0.35s ease;
 }
 .count-line-track::before {
   content: '';
@@ -208,9 +207,6 @@
   border: 3px solid var(--mod-memoria);
   border-bottom: none;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .count-line-track { transition: none; }
 }
 
 /* La serie: cuatro números y el hueco del que falta. */

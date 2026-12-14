@@ -316,6 +316,8 @@ Rules:
    (§4, guideline 3).
 4. **The body is not a card.** It groups the cards of the screen; each card
    stays its own (`card ref-card`, `card act-card--task`, `card act-card--order`).
+5. **The body holds all of the screen's content.** Nothing visible sits
+   outside it or is cut (§4, guideline 15).
 
 **Section types of an activity page.** Every section of an activity page is one
 of three: `screenGame` (the activity's own practice), `screenTest` (the round of
@@ -384,6 +386,15 @@ These are the ones that get verified. The normative source is
     (`technical.md` §2.2.1). The order is kept only when the content requires
     it, and that is declared with `keepOrder`. A typed answer has no options to
     shuffle. Practice rounds and games are not tests and keep their own size.
+15. **The body holds all of the screen's content.** Everything visible on the
+    screen (the card, the number line or drawing, the figures, the examples and
+    the buttons) is inside its `.screen-body`: nothing sits outside its box,
+    nothing is cut at its edges, and the page has no sideways scroll. What is
+    wider than the screen is reduced or shown in a window that fits the body; it
+    is never left to run out. The reference is the *Natural* slide of
+    `tools/los-numeros`, which is whole. It is checked with `npm run test:body`
+    (`scripts/browser/body-contains-check.js`): it walks the buttons of each
+    screen and measures each state at 320, 375, 768 and 1280 px.
 
 ---
 
