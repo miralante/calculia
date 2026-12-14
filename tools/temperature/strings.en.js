@@ -39,7 +39,7 @@
     /* Game 1: the elevator. */
     elev: {
       name:    'Elevator',
-      detail:  'Floors below ground and above ground.',
+      detail:  'Go up and down between the basement and the floors.',
       unitOne: 'floor',
       unitMany: 'floors',
 
@@ -59,7 +59,7 @@
     /* Game 2: the water thermometer. */
     water: {
       name:    'Water thermometer',
-      detail:  'Degrees below zero, ice, water and steam.',
+      detail:  'Raise and lower the temperature of the water: ice, water or steam.',
       unitOne: 'degree',
       unitMany: 'degrees',
 

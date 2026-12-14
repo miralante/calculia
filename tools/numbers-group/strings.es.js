@@ -13,7 +13,7 @@
     group: {
       types: { name: 'Tipos de números', detail: '¿Natural, entero, decimal o fracción?' },
       contar: { name: 'Contar números', detail: 'De uno en uno, de dos en dos, de 5 en 5…' },
-      temperature: { name: 'Sube y baja', detail: 'Números bajo cero: sube y baja con el termómetro.' },
+      temperature: { name: 'Sube y baja', detail: 'Practica los números enteros: el ascensor y el termómetro del agua.' },
       unidades: { name: 'Unidades, decenas, centenas', detail: '¿Cuántas decenas y unidades tiene?' },
       ordinals: { name: 'Números ordinales', detail: 'Primero, segundo, tercero…' }
     }
