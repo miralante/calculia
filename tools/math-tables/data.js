@@ -32,6 +32,12 @@ var DATA = {
     { id: 'divide', icon: '➗' }
   ],
   tables: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  /* The table of zero. Addition, multiplication and subtraction have one:
+     0 + n = n (adding zero changes nothing), 0 × n = 0 (multiplying by
+     zero gives zero) and n − 0 = n (taking zero away changes nothing).
+     Division has none: dividing by zero does not exist, so that operation
+     keeps its ten tables. */
+  zeroTableModes: ['add', 'multiply', 'subtract'],
   factsPerTable: 10,
   dotColors: [
     '#1565C0', '#E65100', '#00695C', '#6A1B9A', '#AD1457',

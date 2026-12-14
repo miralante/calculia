@@ -11,7 +11,9 @@
 .operation-icon { font-size: 36px; line-height: 1; }
 
 /* Tabla grid: 10 tablas (1-10) en autofit. minmax(140px,1fr) força 2 cols
-   a partir de ~300px; en móvil muy estrecho (< 320px) se reduce a 120px. */
+   a partir de ~300px; en móvil muy estrecho (< 320px) se reduce a 120px.
+   En sumar, multiplicar y restar hay una más, la del cero (0-10): once
+   tarjetas. */
 .table-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--espacio); }
 /* Table cards: the shared activity card (.btn-activity) with a round badge
    holding the number, as the topic cards of Memofun. */
@@ -119,6 +121,16 @@
    colour, so it stays visible on any of the dot colours. */
 .dot-cross { position: absolute; top: 0; left: 0; width: var(--d); height: var(--d); display: flex; align-items: center; justify-content: center; font-size: calc(var(--d) * 0.85); font-weight: 900; line-height: 1; color: var(--color-text); text-shadow: 0 0 3px var(--color-surface), 0 0 3px var(--color-surface), 0 0 2px var(--color-surface); pointer-events: none; }
 .dot-cell-below .dot-cross { height: var(--d); }
+/* The empty group of the table of zero: a dashed circle with a 0 in it.
+   The group is drawn, so the picture of the table of zero shows a group
+   of zero points instead of leaving an empty row. */
+.dot-cell-zero { align-items: center; justify-content: center; }
+.dot-zero {
+  display: flex; align-items: center; justify-content: center;
+  width: var(--d); height: var(--d); border-radius: 50%;
+  border: 2px dashed currentColor; color: var(--color-text);
+  font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
 .demo-equation { margin: 0; color: var(--mod-razonamiento); font-size: var(--text-large); font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
 .learn-demo { align-items: stretch; }
 .learn-demo .visual-card { align-items: center; }

@@ -72,6 +72,13 @@
     return '';
   }
 
+  /* The key of the explanation of a try. The table of zero has its own:
+     its rule is about the group with no points, not about counting them. */
+  function explainKey(item) {
+    if (item.a === 0 || item.b === 0) return 'explain' + keySuffix() + 'Zero';
+    return 'explain' + keySuffix();
+  }
+
   function itemValues(item) {
     return {
       a: item.a,
@@ -103,12 +110,20 @@
 
   /* ---- Dots visuals ---- */
 
+  /* The key of the aria-label of a picture. The table of zero has its own
+     label: its picture is about a group with no points, and the usual
+     ones do not describe it. */
+  function visualKey(item) {
+    if (item.a === 0 || item.b === 0) return 'visual' + keySuffix() + 'Zero';
+    return 'visual' + keySuffix();
+  }
+
   /* One dot. `removed` crosses it out (it is not counted any more). When
      `label` is given the dot carries that number: inside the dot, or under
      it when `below` is set (subtraction). The quiz never passes a label. */
   function renderVisual(container, item, showTotal, numbered) {
     container.innerHTML = '';
-    container.setAttribute('aria-label', fillKey('visual' + keySuffix(), itemValues(item)));
+    container.setAttribute('aria-label', fillKey(visualKey(item), itemValues(item)));
     if (mode === 'multiply') renderMultiplyVisual(container, item, numbered);
     else if (mode === 'subtract') renderSubtractVisual(container, item, numbered);
     else if (mode === 'divide') renderDivideVisual(container, item, numbered);
@@ -141,7 +156,9 @@
        add        : table + 1, table + 2, …, table + factsPerTable
        multiply   : table × 1, table × 2, …, table × factsPerTable
        subtract   : (table+1) − table, (table+2) − table, …, (table+factsPerTable) − table
-                    → results 1..factsPerTable, no negatives.
+                    → results 1..factsPerTable, no negatives. With the table
+                    of zero this is the row 1 − 0, 2 − 0, … 10 − 0: taking
+                    zero away leaves the number as it was.
        divide     : table × 1 ÷ table, table × 2 ÷ table, …, table × factsPerTable ÷ table
                     → exact divisions only, with results 1..factsPerTable and no
                       remainder, like subtraction (no negatives, no leftovers). */
@@ -311,7 +328,7 @@
     var explanation = isAudio()
       ? fillKey(itemRemainder(item) > 0 ? 'explainSpokenRest' : 'explainSpoken',
           Object.assign({ op: spokenOperation() }, itemValues(item)))
-      : fillKey('explain' + keySuffix(), itemValues(item));
+      : fillKey(explainKey(item), itemValues(item));
     showHelp(explanation, item);
     $('#divideInput').disabled = true;
     $('#checkDivide').disabled = true;
@@ -420,6 +437,14 @@
     showOnly('#testEntry');
   }
 
+  /* The tables an operation can be practised with: the ten usual ones, plus
+     the table of zero where it makes sense (addition, multiplication and
+     subtraction). */
+  function tablesFor(operation) {
+    if (DATA.zeroTableModes.indexOf(operation) === -1) return DATA.tables;
+    return [0].concat(DATA.tables);
+  }
+
   /* The picker screen holds the table buttons for the chosen mode.
      All four modes share the same shape: pick a table number, then
      see it in the learn screen before the quiz. */
@@ -427,7 +452,7 @@
     var grid = $('#tableGrid');
     grid.innerHTML = '';
     $('#tablesTitle').textContent = '';
-    DATA.tables.forEach(function (value) {
+    tablesFor(mode).forEach(function (value) {
       var button = document.createElement('button');
       button.type = 'button';
       button.className = 'btn-activity table-card';

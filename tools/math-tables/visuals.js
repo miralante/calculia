@@ -28,12 +28,31 @@
     return cell;
   }
 
+  /* The empty group: a dashed circle with a 0 in it. It says "there is a
+     group here and it holds no points", so the group of zero points of
+     the table of zero is visible instead of being an empty row. */
+  function zeroCell(color, numbered) {
+    var cell = document.createElement('span');
+    cell.className = 'dot-cell dot-cell-zero' + (numbered ? ' dot-cell-num' : '');
+    var chip = document.createElement('span');
+    chip.className = 'dot-zero';
+    chip.style.borderColor = color;
+    chip.textContent = '0';
+    cell.appendChild(chip);
+    return cell;
+  }
+
   /* A row of `count` dots. opts.from is the number the first dot carries
-     (the rest count on from it); leave it out and the dots carry no number. */
+     (the rest count on from it); leave it out and the dots carry no number.
+     A row of no dots is the empty group of the table of zero. */
   function dotRow(count, color, opts) {
     var o = opts || {};
     var row = document.createElement('div');
     row.className = 'dot-row';
+    if (count === 0) {
+      row.appendChild(zeroCell(color, o.from !== undefined));
+      return row;
+    }
     for (var i = 0; i < count; i += 1) {
       row.appendChild(dotCell(color, {
         removed: o.removed,

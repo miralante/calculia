@@ -152,3 +152,136 @@ test.describe('math tables: addition, subtraction and multiplication', () => {
     });
   }
 });
+
+/* The table of zero: 0 + n = n, 0 × n = 0 and n − 0 = n. Addition,
+   multiplication and subtraction have one — dividing by zero does not
+   exist, so division keeps its ten tables. */
+test.describe('math tables: the table of zero', () => {
+  test.beforeEach(async ({ context }) => {
+    await context.addInitScript(() => {
+      try { localStorage.setItem('calculia:locale', 'es'); } catch (e) { /* private window */ }
+    });
+  });
+
+  for (const op of ['add', 'multiply', 'subtract']) {
+    test(`${op}: the picker offers the table of zero`, async ({ page }) => {
+      const errors = watchErrors(page);
+      await page.goto(`tools/math-tables/?op=${op}`);
+      await expect(page.getByRole('button', { name: 'Tabla del 0', exact: true })).toBeVisible();
+      /* The ten usual tables are still there. */
+      await expect(page.getByRole('button', { name: 'Tabla del 10', exact: true })).toBeVisible();
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('divide: the picker does not offer the table of zero', async ({ page }) => {
+    await page.goto('tools/math-tables/?op=divide');
+    await expect(page.getByRole('button', { name: 'Tabla del 0', exact: true })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Tabla del 1', exact: true })).toBeVisible();
+  });
+
+  test('add: the table of zero lists its ten operations and draws the empty group', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('tools/math-tables/?op=add');
+    await page.getByRole('button', { name: 'Tabla del 0', exact: true }).click();
+    await page.locator('#entryView').click();
+    await expect(page.locator('#factList .fact-row')).toHaveCount(FACTS);
+    await expect(page.locator('#factList .fact-text').first()).toHaveText('0 + 1 =');
+
+    /* The demonstration draws the group of zero points: an empty circle
+       with a 0 in it, and the label says what the picture holds. The demo
+       of a sum shows the two addends and the total, so the empty group
+       is drawn twice: once in the sum and once in the total. */
+    await page.locator('#factList .fact-ask').first().click();
+    await expect(page.locator('#learnDemo')).toBeVisible();
+    await expect(page.locator('#learnVisual .dot-zero')).toHaveCount(2);
+    await expect(page.locator('#learnVisual')).toHaveAttribute('aria-label', 'Un grupo de cero puntos. Puntos del otro grupo: 1.');
+    expect(errors).toEqual([]);
+  });
+
+  test('multiply: the table of zero draws a group of zero points per group', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('tools/math-tables/?op=multiply');
+    await page.getByRole('button', { name: 'Tabla del 0', exact: true }).click();
+    await page.locator('#entryView').click();
+    await page.locator('#factList .fact-ask').nth(2).click();  /* 0 × 3 */
+    await expect(page.locator('#learnDemo')).toBeVisible();
+    await expect(page.locator('#learnVisual .dot-zero')).toHaveCount(3);
+    await expect(page.locator('#learnVisual')).toHaveAttribute('aria-label', 'Grupos de cero puntos: 3.');
+    expect(errors).toEqual([]);
+  });
+
+  test('multiply: every operation of the table of zero answers zero', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('tools/math-tables/?op=multiply');
+    await page.getByRole('button', { name: 'Tabla del 0', exact: true }).click();
+    await page.locator('#entryPractice').click();
+    await page.locator('[data-channel="written"][data-order="sequential"]').click();
+
+    const input = page.locator('#divideInput');
+    for (let i = 0; i < FACTS; i += 1) {
+      await expect(page.locator('#quizPrompt')).toHaveText(`0 × ${i + 1} = ?`);
+      await input.fill('0');
+      await page.locator('#checkDivide').click();
+      await expect(page.locator('#nextFact')).toBeVisible();
+      await page.locator('#nextFact').click();
+    }
+    await expect(page.locator('#testQuiz')).toBeHidden();
+    expect(errors).toEqual([]);
+  });
+
+  test('add: the table of zero answers the number it adds', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('tools/math-tables/?op=add');
+    await page.getByRole('button', { name: 'Tabla del 0', exact: true }).click();
+    await page.locator('#entryPractice').click();
+    await page.locator('[data-channel="written"][data-order="sequential"]').click();
+
+    const input = page.locator('#divideInput');
+    for (let i = 0; i < FACTS; i += 1) {
+      await expect(page.locator('#quizPrompt')).toHaveText(`0 + ${i + 1} = ?`);
+      await input.fill(String(i + 1));
+      await page.locator('#checkDivide').click();
+      await expect(page.locator('#nextFact')).toBeVisible();
+      await page.locator('#nextFact').click();
+    }
+    await expect(page.locator('#testQuiz')).toBeHidden();
+    expect(errors).toEqual([]);
+  });
+
+  test('subtract: the table of zero lists its ten operations and draws the empty group', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('tools/math-tables/?op=subtract');
+    await page.getByRole('button', { name: 'Tabla del 0', exact: true }).click();
+    await page.locator('#entryView').click();
+    await expect(page.locator('#factList .fact-row')).toHaveCount(FACTS);
+    await expect(page.locator('#factList .fact-text').first()).toHaveText('1 − 0 =');
+
+    /* The group that is taken away holds no points: an empty circle with
+       a 0 in it, next to the dots that stay. */
+    await page.locator('#factList .fact-ask').first().click();
+    await expect(page.locator('#learnDemo')).toBeVisible();
+    await expect(page.locator('#learnVisual .dot-zero')).toHaveCount(1);
+    await expect(page.locator('#learnVisual')).toHaveAttribute('aria-label', 'Puntos que quedan: 1. Puntos que se quitan: cero.');
+    expect(errors).toEqual([]);
+  });
+
+  test('subtract: every operation of the table of zero answers the number it had', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('tools/math-tables/?op=subtract');
+    await page.getByRole('button', { name: 'Tabla del 0', exact: true }).click();
+    await page.locator('#entryPractice').click();
+    await page.locator('[data-channel="written"][data-order="sequential"]').click();
+
+    const input = page.locator('#divideInput');
+    for (let i = 0; i < FACTS; i += 1) {
+      await expect(page.locator('#quizPrompt')).toHaveText(`${i + 1} − 0 = ?`);
+      await input.fill(String(i + 1));
+      await page.locator('#checkDivide').click();
+      await expect(page.locator('#nextFact')).toBeVisible();
+      await page.locator('#nextFact').click();
+    }
+    await expect(page.locator('#testQuiz')).toBeHidden();
+    expect(errors).toEqual([]);
+  });
+});
