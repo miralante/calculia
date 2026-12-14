@@ -168,7 +168,9 @@
   box-sizing: border-box;
   border: 2px solid var(--mod-razonamiento);
   border-radius: 16px;
-  padding: 1.5rem 1rem 1rem;
+  /* The top padding leaves a strip for the label («Números», absolute at the top-left):
+     the circles start below its line, also on a phone where they are narrow. */
+  padding: 3.25rem 1rem 1rem;
   background: var(--color-surface);
 }
 .parity-universe-label {

@@ -150,9 +150,12 @@
   border: 1px solid var(--color-text);
   background: var(--mod-secuencia, var(--color-text));
 }
+/* The jump of each bar is written in the room above the chart, not on the top edge of the
+   tallest bar: the chart keeps that room as its top margin. */
+.growth { margin-top: 1.4rem; }
 .growth-jump {
   position: absolute;
-  top: -0.1rem;
+  top: -1.3rem;
   font-size: 0.72rem;
   font-weight: 700;
 }
