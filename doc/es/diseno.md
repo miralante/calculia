@@ -325,7 +325,7 @@ Reglas:
 **Tipos de sección de una página de actividad.** Cada sección de una página de
 actividad es una de tres: `screenGame` (la práctica propia de la actividad),
 `screenTest` (la ronda de preguntas, con sus comprobaciones) y `screenLearn` (la
-explicación). La explicación tiene tres etapas dentro de su sección, cada una en
+explicación). El tipo de cada sección es el de su body: `data-body="screenGame"` (la práctica o el juego), `data-body="screenTest"` (la ronda de preguntas) o `data-body="screenLearn"` (la explicación). El id de la sección es libre; una actividad con varias prácticas tiene varias secciones `screenGame`, cada una con su id. `scripts/checks/body-type.js` lo comprueba. La explicación tiene tres etapas dentro de su sección, cada una en
 su bloque: `learnExplain`, los ejemplos de la vida real en `learnReal` y el
 recordatorio en `learnReminder`. Solo se ve una etapa cada vez.
 

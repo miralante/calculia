@@ -321,7 +321,7 @@ Rules:
 
 **Section types of an activity page.** Every section of an activity page is one
 of three: `screenGame` (the activity's own practice), `screenTest` (the round of
-questions, with its checks) and `screenLearn` (the explanation). The explanation
+questions, with its checks) and `screenLearn` (the explanation). The type of each section is the type of its body: `data-body="screenGame"` (the practice or game), `data-body="screenTest"` (the round of questions) or `data-body="screenLearn"` (the explanation). The section id is free; an activity with several practices has several `screenGame` sections, each with its own id. `scripts/checks/body-type.js` checks it. The explanation
 has three stages inside its section, each in its own block: `learnExplain`, the
 real-life examples in `learnReal` and the reminder in `learnReminder`. Only one
 stage shows at a time.

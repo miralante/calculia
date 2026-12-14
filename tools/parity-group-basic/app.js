@@ -25,7 +25,7 @@
       }
     ],
     extraMarkup: App.parityGroup.MARKUP,
-    extraScreens: ['#screenAgrupa'],
+    extraScreens: ['#screenGame'],
     test: 'options',
     practiceFromStart: true,
     ownTest: function (ctx) { App.parityGroup.start(ctx, DATA.range); },

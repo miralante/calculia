@@ -210,7 +210,7 @@
      neither (the names come from regionName). A wrong region is explained and the object stays; a right one places
      it and shows the next. The round is a star when every object is placed. */
   var PRACTICE_HTML = [
-    '<section id="screenGame" class="hidden stack">',
+    '<section id="screenGame" data-body="screenGame" class="hidden stack">',
     '  <p class="instruction" data-i18n="game.instruction">Toca el sitio de cada cosa.</p>',
     '  <div class="card centered stack vn-game">',
     '    <p class="vn-legend" id="vnLegend"></p>',

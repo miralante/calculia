@@ -29,7 +29,7 @@
   var DRAG_PX = 6;
 
   var MARKUP = [
-    '<section id="screenAgrupa" class="hidden stack">',
+    '<section id="screenGame" data-body="screenGame" class="hidden stack">',
     '  <div class="row center-row"><p data-suite-instruction class="instruction" id="agrupaPrompt"></p></div>',
       '  <article class="card centered stack act-card--order">',
     '    <div class="parity-universe">',
@@ -305,7 +305,7 @@
     });
 
     /* A set (a button) takes the selected tile. */
-    document.querySelectorAll('#screenAgrupa .parity-venn').forEach(function (venn) {
+    document.querySelectorAll('#screenGame .parity-venn').forEach(function (venn) {
       var group = venn.getAttribute('data-group');
       venn.addEventListener('click', function () {
         if (st.sel !== null) place(st.sel, group);
@@ -330,7 +330,7 @@
        title and its logo are the hub's card (written into the page by scripts/build/header-icons.js). */
     if (App.suiteChrome) App.suiteChrome.setSubtitle(ctx.current.name(), ctx.current.picto);
     newRound();
-    ctx.show('#screenAgrupa');
+    ctx.show('#screenGame');
   }
 
   window.App.parityGroup = {

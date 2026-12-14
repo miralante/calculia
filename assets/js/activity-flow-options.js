@@ -34,7 +34,8 @@
      ownTest         function(ctx): the activity's own practice, shown in place of
                      the rounds of questions (buildRound and makeQuestion are not
                      used). It gets the context: ctx.show, ctx.paintIntro, ctx.progress
-                     (optional)
+                     (optional). A page with its own practice has no test screen:
+                     screenTest is not built, since no question is ever shown.
    A question is { prompt, hint, options, explanation } and may carry visual
    (the HTML of a picture, shown when socratic or testVisuals; no picture hides
    its box), visualAria, legend (a line under the picture). options is
@@ -61,6 +62,8 @@
 
   var $ = App.utils.$;
   var fill = App.utils.fill;
+  /* The questions of one test: the standard of the suite (diseno.md §14). */
+  var ROUND_SIZE = 10;
 
   function t(key) { return App.i18n.t(key); }
 
@@ -75,7 +78,7 @@
     var rule = isRule(config);
     var visual = config.socratic || config.testVisuals;
     var html = [
-      '<section id="screenTest" data-suite-bar class="hidden stack">'
+      '<section id="screenTest" data-body="screenTest" data-suite-bar class="hidden stack">'
     ];
     html.push(
       '  <p class="round-header hidden" id="chainBanner" aria-live="polite"></p>',
@@ -209,7 +212,14 @@
     App.utils.drawRoundReset();
     /* The round is shuffled by the one shuffle engine (assets/js/shuffle-engine.js, tecnico.md §2.2.1),
        unless the activity keeps its order. */
-    var questions = config.buildRound(def, level).map(function (type, i) { return config.makeQuestion(type, i, def); });
+    var types = config.buildRound(def, level);
+    /* Every test has ten questions (diseno.md §14). The engine checks it here, so an activity
+       cannot ship a round of another size: the browser check and the player both see it. */
+    if (types.length !== ROUND_SIZE) {
+      throw new Error('calculia: el test de «' + (config.toolId || '?') + '» tiene ' + types.length +
+        ' preguntas; debe tener ' + ROUND_SIZE + ' (diseno.md §14)');
+    }
+    var questions = types.map(function (type, i) { return config.makeQuestion(type, i, def); });
     s.round = App.shuffle.round(questions, config.keepOrder);
     s.qIndex = 0;
     s.roundRight = 0;
@@ -301,6 +311,11 @@
     if (text && App.tts) App.tts.speak(text);
   }
 
+  /* True only in the browser test's own context (localStorage calculia:test-driver = 1). */
+  function isTestDriver() {
+    try { return window.localStorage.getItem('calculia:test-driver') === '1'; } catch (e) { return false; }
+  }
+
   /* The typed answer box: shown for a question that asks for a number, cleared for the next one. */
   function paintTyped(on) {
     var input = $('#testInput');
@@ -338,6 +353,9 @@
     box.innerHTML = '';
     box.classList.toggle('hidden', typed);
     if (ctx.config.typedAnswers) paintTyped(typed);
+    /* The browser test (scripts/browser/test-standard-test.js) sets calculia:test-driver to read the
+       answer of a typed question. Nothing changes for the person: the attribute is not shown. */
+    if (typed && isTestDriver()) $('#testInput').setAttribute('data-answer', String(view.input.answer));
     /* The options are shuffled at each paint by the shuffle engine (tecnico.md §2.2.1), unless the
        activity or the question keeps their order. A typed answer has no options. */
     var options = typed ? [] : App.shuffle.options(view.options, ctx.config.keepOrder || view.keepOrder);
@@ -539,12 +557,14 @@
   App.activityFlow.modes.options = {
     screens: function (config) {
       var menu = hasMenu(config);
-      return ['#screenLearn', '#screenTest'].concat(menu ? ['#screenMenu'] : []);
+      var test = config.ownTest ? [] : ['#screenTest'];
+      return ['#screenLearn'].concat(test, menu ? ['#screenMenu'] : []);
     },
 
     markup: function (ctx) {
       var menu = hasMenu(ctx.config);
-      return (menu ? App.activityFlow.menuHtml + '\n' : '') + testOptionsHtml(ctx.config);
+      var test = ctx.config.ownTest ? '' : testOptionsHtml(ctx.config);
+      return (menu ? App.activityFlow.menuHtml + '\n' : '') + test;
     },
 
     /* Wires the test stage. The stages before it are wired by the core. */
@@ -555,6 +575,8 @@
 
     bind: function (ctx) {
       var config = ctx.config;
+      /* A page with its own practice (ownTest) has no test screen: its buttons do not exist. */
+      if (config.ownTest) return;
       if (menuFirst(config)) {
         $('#testBack').addEventListener('click', function () { ctx.openMenu(); });
         $('#newRound').addEventListener('click', function () { startRound(ctx); });
@@ -581,7 +603,7 @@
     },
 
     init: function (ctx) {
-      paintIntroContinue(ctx);
+      if (ctx.explains) paintIntroContinue(ctx);
     },
 
     /* With the menu first the activity starts there; otherwise at its slides. */
@@ -589,8 +611,10 @@
       if (menuFirst(ctx.config)) {
         ctx.openMenu();
       } else {
-        ctx.paintIntro();
-        ctx.showStage('explain');
+        if (ctx.explains) {
+          ctx.paintIntro();
+          ctx.showStage('explain');
+        }
         /* practiceFromStart: the activity's own game is already beside the explanation, not after the button. */
         if (ctx.config.practiceFromStart && ctx.config.ownTest) ctx.config.ownTest(ctx);
       }

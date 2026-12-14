@@ -197,7 +197,10 @@ var DATA = {
             { id: 'pick-1', tipo: 'foldPick' },
             { id: 'pick-2', tipo: 'foldPick' },
             { id: 'moved-1', tipo: 'movedOrTurned' },
-            { id: 'moved-2', tipo: 'movedOrTurned' }
+            { id: 'moved-2', tipo: 'movedOrTurned' },
+            { id: 'fold-4', tipo: 'foldYesNo' },
+            { id: 'pick-3', tipo: 'foldPick' },
+            { id: 'moved-3', tipo: 'movedOrTurned' }
           ]
         }
       ]

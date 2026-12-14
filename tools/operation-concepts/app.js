@@ -694,7 +694,7 @@
      3. you type both the base and the exponent, and the multiplications and the value appear.
      Numbers from 2 to 5. Little text: the pictures carry it. There is no test and no stars here. ---- */
   var POWER_HTML = [
-    '<section id="screenPower" data-suite-bar class="hidden stack">',
+    '<section id="screenPower" data-suite-bar class="hidden stack" data-body="screenGame">',
     '  <div class="row center-row">',
     '    <p class="instruction" id="powPracticeTitle"></p>',
     '  </div>',
@@ -755,7 +755,7 @@
     '<!-- La pantalla del final de la ronda: las tres potencias ya resueltas. La pantalla de',
     '     logros toma <main> mientras está, así que esta queda tapada; sale cuando el cierre',
     '     de la celebración («A por más») la destapa. -->',
-    '<section id="screenPowerEnd" class="hidden stack">',
+    '<section id="screenPowerEnd" class="hidden stack" data-body="screenGame">',
     '  <div class="row center-row">',
     '    <p class="instruction" id="powEndTitle"></p>',
     '  </div>',
@@ -991,7 +991,7 @@
      built in front of the learner: the factors and the signs appear one at a time, each on a short timer, and the
      result comes last. Numbers from 2 to 5. Three plays make a round, and the round gives one star. ---- */
   var FAC_HTML = [
-    '<section id="screenFactorial" class="hidden stack">',
+    '<section id="screenFactorial" class="hidden stack" data-body="screenGame">',
     '  <article class="card centered stack fac-card">',
     '    <h3 class="fac-prompt" id="facNTitle"></h3>',
     '    <div class="fac-entry">',

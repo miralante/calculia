@@ -25,8 +25,10 @@ const ACTION_IDS = ['newRound', 'testBack', 'reviewRule', 'orderNext', 'orderRev
 /* The screens that hold a test: the options test (screenTest) and the activity's own game (screenGame). */
 const TEST_SCREENS = ['#screenTest', '#screenGame'];
 /* The suite has at least this many activities with an action row; a smaller count means the
-   scan missed pages, not that the suite lost them. */
-const MIN_PAGES_WITH_ACTIONS = 20;
+   scan missed pages, not that the suite lost them. It was 20 until six practice-only pages
+   (divisibility-test, divisors, multiples, prime-composite, probability, venn) dropped their
+   test screen (an activity with its own practice, ownTest, builds no test screen). */
+const MIN_PAGES_WITH_ACTIONS = 16;
 const WIDTHS = [320, 375, 768, 1280];
 
 function startServer() {
