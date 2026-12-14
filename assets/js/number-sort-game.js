@@ -365,13 +365,14 @@
     progress.roundsByActivity[ctx.current.id] = (progress.roundsByActivity[ctx.current.id] || 0) + 1;
     ctx.save();
     ctx.paintStars();
-    var text = fill(t('order.done'), { total: st.count }) + ' ' + fill(t('q.explainOrder'), { list: list });
-    say(text);
+    /* The page shows the congratulation and the explanation with the list. */
+    say(fill(t('order.done'), { total: st.count }) + ' ' + fill(t('q.explainOrder'), { list: list }));
     if (App.feedback && App.feedback.celebrate) {
-      /* The achievement screen carries the progress line too ("Ya tienes X
-         estrellas · A por las Y estrellas"), as in every other activity. */
+      /* The achievement screen carries only the short congratulation ("¡Has ganado una
+         estrella! ¡Muy bien!") and the progress line ("Ya tienes X estrellas · A por las Y
+         estrellas"), as in every other activity: no explanation there. */
       var goal = (App.feedback.starsGoal) ? App.feedback.starsGoal(progress.stars) : '';
-      App.feedback.celebrate(text, null, goal);
+      App.feedback.celebrate(t('feedback.success'), null, goal);
     }
   }
 

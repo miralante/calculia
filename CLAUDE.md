@@ -366,6 +366,12 @@ The flows give this screen for free: `activity-flow-options.js` and
 call `glue.endRound()` from `App.activityGlue`, and pass `again` in the host object
 (the round to start on "A por más").
 
+The achievement carries only the short congratulation (the star, and at most
+`feedback.success` "¡Muy bien!") plus the progress line. The explanation and its list
+stay on the page, never in the achievement message: `scripts/checks/check-achievement.js`
+(a copy of the suite's `apptonomia/scripts/suite/check-achievement.js`) fails when a
+`celebrate(...)` call carries the explanation.
+
 ## Public-facing wording: "usuario/a tipo" euphemism
 
 This directive applies across the entire Miralante suite (Apptonomia,
