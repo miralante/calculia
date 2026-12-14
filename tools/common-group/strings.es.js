@@ -11,7 +11,7 @@
 
     demo: { badge: 'Demo' },
     group: {
-      factor: { name: 'Factorización', detail: 'Parte un número en sus factores primos.' },
+      factor: { name: 'Factorización', detail: 'Descompón un número en sus factores primos.' },
       multiples: { name: 'Múltiplos', detail: '¿Qué números salen al multiplicar?' },
       divisors: { name: 'Divisores', detail: '¿Qué números caben en otro sin resto?' },
       primes: { name: 'Primo o compuesto', detail: 'Descubre si un número es primo o compuesto.' },

@@ -39,7 +39,7 @@
     /* Game 1: the elevator. */
     elev: {
       name:    'Ascensor',
-      detail:  'Plantas bajo el suelo y sobre el suelo.',
+      detail:  'Sube y baja entre el sótano y las plantas.',
       unitOne: 'planta',
       unitMany: 'plantas',
 
@@ -59,7 +59,7 @@
     /* Game 2: the water thermometer. */
     water: {
       name:    'Termómetro del agua',
-      detail:  'Grados bajo cero, hielo, agua y vapor.',
+      detail:  'Sube y baja la temperatura del agua: hielo, agua o vapor.',
       unitOne: 'grado',
       unitMany: 'grados',
 
