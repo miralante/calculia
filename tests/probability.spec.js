@@ -16,6 +16,11 @@ const { test, expect } = require('./playwright.js');
    La probabilidad es 4/9.» (the praise and the explanation are two spans, so the text
    runs together). Groups: the count, the total, the numerator and the denominator. */
 const RIGHT = /^¡Muy bien! 👍Hay (\d+) bolas? \S+ de (\d+)\. La probabilidad es (\d+)\/(\d+)\.$/;
+/* The two extreme bags have their own sentences (strings.es.js: rightNone, rightAll): no ball of
+   the colour, so 0/total «es imposible»; every ball of it, so total/total «es seguro». The
+   fraction is still written unsimplified, as in the other sentence. */
+const RIGHT_NONE = /^¡Muy bien! 👍No hay ninguna bola \S+\. La probabilidad es 0\/(\d+): es imposible\.$/;
+const RIGHT_ALL = /^¡Muy bien! 👍Todas las bolas son \S+\. La probabilidad es (\d+)\/(\d+): es seguro\.$/;
 
 /* Fails the test on any console error or uncaught exception of the page. */
 function watchErrors(page) {
@@ -136,11 +141,19 @@ test.describe('probability: the explanation, the real-life examples and the game
     await openPractice(page);
     for (let bag = 0; bag < 3; bag++) {
       const { right } = await solveBag(page);
-      const match = right.match(RIGHT);
-      expect(match, `a right answer in the expected form: ${right}`).not.toBeNull();
-      const [, count, total, numerator, denominator] = match;
-      expect(numerator).toBe(count);
-      expect(denominator).toBe(total);
+      const none = right.match(RIGHT_NONE);
+      const all = right.match(RIGHT_ALL);
+      if (none) {
+        expect(none[1], `the bag without balls is 0 out of its total: ${right}`).toMatch(/^\d+$/);
+      } else if (all) {
+        expect(all[1], `the bag of only that colour is its total out of itself: ${right}`).toBe(all[2]);
+      } else {
+        const match = right.match(RIGHT);
+        expect(match, `a right answer in the expected form: ${right}`).not.toBeNull();
+        const [, count, total, numerator, denominator] = match;
+        expect(numerator).toBe(count);
+        expect(denominator).toBe(total);
+      }
       expect(right).not.toMatch(/\bSí\b|lo mismo/);
       await expect(page.locator('#prPicker .pr-pick:visible')).toHaveCount(1);
       await page.getByRole('button', { name: 'Otra bolsa' }).click();
