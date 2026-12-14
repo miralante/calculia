@@ -33,8 +33,8 @@ var DATA = {
     { id: 'Fracciones',   kind: 'real',    pics: ['pizza', 'clock'] },
     { id: 'Decimales',    kind: 'expo',    visual: 'typeDecimal' },
     { id: 'Decimales',    kind: 'real',    pics: ['coin', 'ruler', 'kilo'] },
-    { id: 'VsEnteros',    kind: 'compare', visual: 'compNE' },
-    { id: 'VsDecimales',  kind: 'compare', visual: 'compND' }
+    { id: 'VsEnteros',    kind: 'compare', visual: 'compNE', types: ['Naturales', 'Enteros'] },
+    { id: 'VsDecimales',  kind: 'compare', visual: 'compND', types: ['Naturales', 'Decimales'] }
   ],
 
   /* Dibujos de los ejemplos de vida real. Cada clave va en el campo

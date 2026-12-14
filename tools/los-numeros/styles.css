@@ -1,15 +1,24 @@
 /* Los Números — tool-specific styles. Shared styles live in assets/css/. */
 
-/* Color de los números negativos en la recta. Rojo oscuro sobre
-   fondo claro, rojo claro sobre fondo oscuro; ambos con contraste
-   alto. Las reglas siguen el mismo orden que tokens.css (claro,
-   sistema oscuro, data-theme dark y contrast). */
-:root { --numero-negativo: #A61B12; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --numero-negativo: #FF8A80; }
-}
-:root[data-theme="dark"] { --numero-negativo: #FF8A80; }
-:root[data-theme="contrast"] { --numero-negativo: #FF6B6B; }
+/* Un color por tipo de número. Cada tipo usa su color de módulo de
+   tokens.css, así que cambia solo con el tema (claro, oscuro,
+   contraste). Naturales = verde, Enteros = azul, Fracciones =
+   naranja, Decimales = morado. Los números de la recta, el título,
+   las características y los ejemplos de vida real llevan ese color. */
+[data-tipo="Naturales"]  { --tipo: var(--mod-secuencia); }
+[data-tipo="Enteros"]    { --tipo: var(--mod-coordinacion); }
+[data-tipo="Fracciones"] { --tipo: var(--mod-memoria); }
+[data-tipo="Decimales"]  { --tipo: var(--mod-emocional); }
+
+/* Texto de un nombre de tipo (título de comparación, leyenda, etiqueta). */
+.tipo-txt { color: var(--tipo, var(--color-text)); }
+
+/* En una card de tipo, la card, el título, las características y los
+   ejemplos toman el color del tipo. */
+.slide-card[data-tipo] { border-color: var(--tipo); }
+.slide-card[data-tipo] .slide-title,
+.slide-card[data-tipo] .slide-real { color: var(--tipo); }
+.slide-card[data-tipo] .slide-examples li { border-color: var(--tipo); }
 
 .suite-chrome-activity h1 { color: var(--mod-razonamiento); }
 
@@ -60,6 +69,19 @@
   display: block;
   width: 100%;
   height: auto;
+}
+.slide-visual .comp-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.slide-visual .comp-label,
+.slide-visual .comp-legend {
+  margin: 0;
+  font-size: var(--text-large);
+  font-weight: 800;
+  text-align: center;
 }
 
 /* Eyebrow de la card de «vida real» (aparece solo en kind: 'real').
