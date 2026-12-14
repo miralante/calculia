@@ -156,6 +156,7 @@
   gap: 4px 16px;
 }
 .act-board.is-horizontal .live { width: 100%; min-height: 1.5em; }
+.act-board.is-horizontal .readout-remain { width: 100%; }
 
 .scale.is-horizontal {
   display: flex;
@@ -210,6 +211,13 @@
   font-size: var(--text-large);
   font-weight: 700;
   color: var(--color-text-soft);
+}
+/* The distance line: how far the marker went and how far is left (water game). */
+.readout-remain {
+  margin: 0;
+  font-size: var(--texto-base);
+  font-weight: 800;
+  color: var(--color-text);
 }
 .live {
   margin: 0;
@@ -267,6 +275,14 @@
   gap: 12px;
 }
 .step-row { gap: 8px; }
+
+/* «Empezar otra vez», under the step buttons: it is always there while the game is open, so a
+   player who gets lost can start the round again. It keeps the size of the suite's buttons. */
+.restart-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
 .step-btn {
   min-width: 60px;
   min-height: 52px;
@@ -290,31 +306,32 @@
 /* Wide screens: the order, the step buttons and the result on the left,
    the building on the right, so the whole game fits without scrolling. */
 @media (min-width: 760px) {
-  #screenPlay:not(.hidden) {
+  #screenGame:not(.hidden) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     align-items: start;
     gap: 12px 24px;
   }
-  #screenPlay:not(.hidden) > .play-stage,
-  #screenPlay:not(.hidden) > .act-card--order,
-  #screenPlay:not(.hidden) > .play-result,
-  #screenPlay:not(.hidden) > .play-controls { grid-column: 1; }
-  #screenPlay:not(.hidden) > .act-board {
+  #screenGame:not(.hidden) > .play-stage,
+  #screenGame:not(.hidden) > .act-card--order,
+  #screenGame:not(.hidden) > .play-result,
+  #screenGame:not(.hidden) > .play-controls { grid-column: 1; }
+  #screenGame:not(.hidden) > .act-board {
     grid-column: 2;
     grid-row: 1 / span 4;
     max-width: none;
     margin: 0;
   }
   /* The achievement screen takes the place of the play screen: suite-base.css hides the screens
-     of <main> with `main.is-celebrating > :not(.celebration)`, which the #screenPlay rule above
+     of <main> with `main.is-celebrating > :not(.celebration)`, which the #screenGame rule above
      (an id selector, more specific) would undo on wide screens. This one is more specific still. */
-  main.is-celebrating > #screenPlay { display: none; }
+  main.is-celebrating > #screenGame { display: none; }
   .act-card--order,
   .play-result { max-width: none; margin: 0; }
   .play-stage { text-align: left; }
   .play-controls { align-items: flex-start; }
   .step-row { justify-content: flex-start; }
+  .restart-row { justify-content: flex-start; }
   .scale { height: clamp(240px, calc(100vh - 300px), 440px); }
 }
 

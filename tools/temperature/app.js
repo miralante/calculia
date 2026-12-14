@@ -24,12 +24,12 @@
   var randInt = App.utils.rint;
 
   var screenMenu = $('#screenMenu');
-  var screenPlay = $('#screenPlay');
+  var screenGame = $('#screenGame');
   var starsEl = $('#stars');
 
   var progress = App.storage.progressWith(TOOL_ID, { stars: 0 });
 
-  var showScreen = App.screenSwitch([screenMenu, screenPlay]);
+  var showScreen = App.screenSwitch([screenMenu, screenGame]);
 
   /* ============================================================
      Helpers
@@ -183,7 +183,9 @@
       /* The elevator's orders are random: up or down, as the shaft allows. */
       plan: null,
       /* The result shows only "conseguido" and the next button. */
-      explain: false
+      explain: false,
+      /* No "how far is left" line: the elevator shows the order and the arrow only. */
+      remaining: false
     },
     water: {
       data: DATA.water,
@@ -198,7 +200,10 @@
       /* The water's round is planned in advance: the journey through the
          three states. */
       plan: waterPlan,
-      explain: true
+      explain: true,
+      /* The line «Has subido 4 grados. Te faltan 6.» under the readout: the player does not have
+         to count the presses to know how far the target is. */
+      remaining: true
     }
   };
 
@@ -217,7 +222,7 @@
   var stateChange = null; /* { from, to }: the water changed of state */
 
   function q(role) {
-    return screenPlay.querySelector('[data-role="' + role + '"]');
+    return screenGame.querySelector('[data-role="' + role + '"]');
   }
 
   /* The shared progress bar is not inside the game screen (suite-chrome.js
@@ -233,13 +238,15 @@
     value: q('value'),
     valueLabel: q('value-label'),
     live: q('live'),
+    remain: q('remain'),
     result: q('result'),
     resultTitle: q('result-title'),
     resultValue: q('result-value'),
     resultNote: q('result-note'),
     next: q('next'),
     controls: q('controls'),
-    steps: q('steps')
+    steps: q('steps'),
+    restart: q('restart')
   };
 
   function unit(prefix, n) {
@@ -436,7 +443,33 @@
     paintProgress();
     paintPosition();
     paintLive();
+    paintRemain();
     paintButtons();
+  }
+
+  /* How far the marker has moved in this order, and how far is left to the target. The player
+     presses several buttons and needs both numbers: «Has subido 4 grados. Te faltan 6.». Past the
+     target it says how far it went past. Only the water game shows it (stage.remaining). */
+  function paintRemain() {
+    var on = stage.remaining && !resultShown;
+    els.remain.classList.toggle('hidden', !on);
+    if (!on) return;
+    var need = order.target - now;          /* >0: still to go up, <0: still down */
+    var left = Math.abs(need);
+    var over = (order.dir === 'up') !== (need > 0);
+    var moved = Math.abs(now - order.from);
+    var text;
+    if (over) {
+      text = fill(t('water.remainOver'), { n: left, unit: unit(stage.prefix, left) });
+    } else if (moved === 0) {
+      text = fill(t('water.remainStart'), { n: left, unit: unit(stage.prefix, left) });
+    } else {
+      text = fill(t(order.dir === 'up' ? 'water.remainUp' : 'water.remainDown'), {
+        n: moved, unit: unit(stage.prefix, moved),
+        left: left, leftUnit: unit(stage.prefix, left)
+      });
+    }
+    els.remain.textContent = text;
   }
 
   /* The shared progress bar: the order on screen out of the orders of the
@@ -515,6 +548,7 @@
     }
     paintPosition();
     paintLive();
+    paintRemain();
     paintButtons();
   }
 
@@ -543,6 +577,7 @@
     /* If the water changed of state in this last step, the live line says
        it: the note of the result says it too. */
     els.live.textContent = stateChange ? stateChangeText(stateChange.from, stateChange.to) : '';
+    paintRemain();
     els.next.focus();
   }
 
@@ -572,27 +607,33 @@
     showScreen(screenMenu);
   }
 
-  function openStage(key) {
-    stageKey = key;
-    stage = STAGES[key];
+  /* Starts the round from its first order. The stars already earned stay: only
+     the round goes back to the beginning. Used when a game opens and by the
+     «Empezar otra vez» button, so a lost player can start again at any time. */
+  function startRound() {
     orderIndex = 0;
-
-    horizontal = !!stage.data.horizontal;
-    range = { min: stage.data.min, max: stage.data.max };
-
     /* The round of the water thermometer is planned in advance: the journey
        through the three states. The marker starts where the journey starts,
        at one of the two ends of the thermometer. */
     plan = stage.plan ? stage.plan() : [];
     now = plan.length ? plan[0].from : stage.data.start;
+    nextOrder();
+  }
+
+  function openStage(key) {
+    stageKey = key;
+    stage = STAGES[key];
+
+    horizontal = !!stage.data.horizontal;
+    range = { min: stage.data.min, max: stage.data.max };
 
     els.board.classList.toggle('is-horizontal', horizontal);
     buildScale();
     buildSteps(stage.data, stage.prefix);
     els.stage.textContent = t(stage.prefix + '.name');
 
-    showScreen(screenPlay);
-    nextOrder();
+    showScreen(screenGame);
+    startRound();
   }
 
   /* ============================================================
@@ -604,9 +645,21 @@
   });
   els.next.addEventListener('click', advance);
 
+  /* «Empezar otra vez»: built from the one shared definition (assets/js/restart-button.js). That
+     definition is a flow button (it would move to the row under the board), so the attribute is
+     taken off here: this button stays beside the step buttons, in the game. */
+  var restartTmp = document.createElement('div');
+  restartTmp.innerHTML = App.restartButton.html('playRestart');
+  var restartBtn = restartTmp.firstChild;
+  restartBtn.removeAttribute('data-suite-flow-button');
+  restartBtn.classList.remove('hidden');
+  restartBtn.addEventListener('click', function () { if (stage) startRound(); });
+  els.restart.appendChild(restartBtn);
+  App.i18n.apply(els.restart);
+
   /* Keyboard: arrows or + / − move the marker one step. */
   document.addEventListener('keydown', function (ev) {
-    if (screenPlay.classList.contains('hidden') || resultShown) return;
+    if (screenGame.classList.contains('hidden') || resultShown) return;
     if (ev.target && /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) return;
     if (ev.key === 'ArrowUp' || ev.key === '+') step(1);
     else if (ev.key === 'ArrowDown' || ev.key === '-' || ev.key === '−') step(-1);

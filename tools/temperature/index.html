@@ -46,7 +46,7 @@
     </section>
 
     <!-- Play: one board for both games. app.js sets the scale, the steps and the texts. -->
-    <section id="screenPlay" class="hidden stack screen-body">
+    <section id="screenGame" data-body="screenGame" class="hidden stack screen-body">
       <!-- The shared progress bar: suite-chrome.js moves it under the header. -->
       <div id="progressBar" class="progress-bar" data-suite-progress>
         <div class="progress-fill" data-role="progress-fill"></div>
@@ -77,12 +77,15 @@
         <div class="readout">
           <p class="readout-value" data-role="value" aria-live="polite"></p>
           <p class="readout-label" data-role="value-label"></p>
+          <p class="readout-remain hidden" data-role="remain" aria-live="polite"></p>
           <p class="live" data-role="live" aria-live="polite"></p>
         </div>
       </div>
 
       <div class="play-controls" data-role="controls">
         <div class="step-row" data-role="steps"></div>
+        <!-- «Empezar otra vez»: starts the round again from its first order (app.js builds it). -->
+        <div class="restart-row" data-role="restart"></div>
       </div>
     </section>
 
@@ -104,6 +107,7 @@
   <script src="../../assets/js/hub-subtitle.js"></script>
   <script src="data.js"></script>
   <script src="../../assets/js/activity-glue.js"></script>
+  <script src="../../assets/js/restart-button.js"></script>
   <script src="app.js"></script>
   <script src="../../assets/js/sw-register.js"></script>
   <script src="../../assets/js/locale-picker-config.js"></script>

@@ -79,6 +79,12 @@
       resultStateLiquid: 'The water is liquid.',
       resultStateSteam:  'The water is steam.',
 
+      /* The distance to the target, while the marker moves: how far it went and how far is left. */
+      remainStart: 'You have {n} {unit} to go.',
+      remainUp:    'You went up {n} {unit}. {left} {leftUnit} to go.',
+      remainDown:  'You went down {n} {unit}. {left} {leftUnit} to go.',
+      remainOver:  'You went past it by {n} {unit}.',
+
       /* The live line, while the marker moves: the water changes of state. */
       liveMelt:     'The ice melts: the water is liquid now.',
       liveBoil:     'The water boils: it is steam now.',

@@ -79,6 +79,12 @@
       resultStateLiquid: 'El agua está líquida.',
       resultStateSteam:  'El agua está en forma de vapor.',
 
+      /* The distance to the target, while the marker moves: how far it went and how far is left. */
+      remainStart: 'Te faltan {n} {unit}.',
+      remainUp:    'Has subido {n} {unit}. Te faltan {left} {leftUnit}.',
+      remainDown:  'Has bajado {n} {unit}. Te faltan {left} {leftUnit}.',
+      remainOver:  'Te has pasado {n} {unit}.',
+
       /* The live line, while the marker moves: the water changes of state. */
       liveMelt:     'El hielo se derrite: el agua ya es líquida.',
       liveBoil:     'El agua hierve: ya sale vapor.',
