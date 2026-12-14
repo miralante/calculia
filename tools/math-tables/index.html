@@ -25,7 +25,7 @@
 
     <main id="content" class="suite-main">
       <!-- Learn the table: the list of operations and their dots -->
-      <section id="screenLearn" class="stack hidden screen-body" aria-labelledby="learnTitle">
+      <section id="screenLearn" data-body="screenLearn" class="stack hidden screen-body" aria-labelledby="learnTitle">
         <h2 id="learnTitle"></h2>
         <p id="learnInstruction" data-i18n="learnInstruction">Toca el signo ? de una operación para ver cómo se cuenta con puntos.</p>
         <p id="demoInstruction" class="hidden" data-i18n="demoInstruction">Mira cómo se cuenta la operación con los puntos de colores.</p>
@@ -43,7 +43,7 @@
 
       <!-- The test (screenTest): the table picker, the entry, the practice
            modes and the quiz, one stage at a time (see app.js showOnly). -->
-      <section id="screenTest" class="stack hidden screen-body">
+      <section id="screenTest" data-body="screenTest" class="stack hidden screen-body">
       <!-- Choose table. The operation comes from the landing card (?op=add,
            multiply, subtract or divide), so there is no operation menu here. -->
       <div id="testTables" class="stack hidden" aria-labelledby="tablesTitle">

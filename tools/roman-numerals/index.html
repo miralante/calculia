@@ -27,7 +27,7 @@
     <!-- Explanation (screenLearn), in three stages: the symbols carousel
          (learnExplain), the famous numerals (learnReal) and the reminder
          (learnReminder). Only one stage shows at a time (App.learnStages). -->
-    <section id="screenLearn" class="hidden stack screen-body">
+    <section id="screenLearn" data-body="screenLearn" class="hidden stack screen-body">
     <div id="learnExplain" class="stack">
       <div class="row center-row">
         <p data-suite-instruction class="instruction" data-i18n="instruction">Aprende los números romanos y úsalos para reconocer los siglos.</p>
@@ -119,7 +119,7 @@
     </section>
 
     <!-- Test (screenTest): the rounds. -->
-    <section id="screenTest" class="hidden stack screen-body">
+    <section id="screenTest" data-body="screenTest" class="hidden stack screen-body">
       <div class="row">
         <button type="button" class="btn btn-secondary" id="backLevelsBtn" data-i18n="backToLevels">← Volver a niveles</button>
       </div>
