@@ -145,19 +145,17 @@
     }
 
     /* ---- Exposition + real-life buttons (hasExpoReal activities) ---- */
-    $('#expoNext').addEventListener('click', function () {
+    /* The explanation carousel: ← and → move through the slides of the current activity. */
+    App.utils.bindCarousel({ prev: $('#expoBack'), next: $('#expoNext'), card: document.querySelector('.expo-lesson') }, function (delta) {
       if (!host.current()) return;
       var id = host.current().id;
       var slides = expoSlidesOf(id) || [];
-      if (expoIndex < slides.length - 1) paintExpo(id, expoIndex + 1);
+      var target = expoIndex + delta;
+      if (target >= 0 && target <= slides.length - 1) paintExpo(id, target);
     });
     $('#expoReal').addEventListener('click', function () {
       if (!host.current()) return;
       startRealScreen(host.current().id);
-    });
-    $('#expoBack').addEventListener('click', function () {
-      if (!host.current() || expoIndex === 0) return;
-      paintExpo(host.current().id, expoIndex - 1);
     });
     $('#realBack').addEventListener('click', function () {
       if (!host.current()) return;

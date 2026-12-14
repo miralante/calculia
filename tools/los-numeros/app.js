@@ -345,8 +345,7 @@
   }
 
   /* ---- Eventos ---- */
-  slidePrev.addEventListener('click', function () { goSlide(-1); });
-  slideNext.addEventListener('click', function () { goSlide(1); });
+  App.utils.bindCarousel({ prev: slidePrev, next: slideNext, card: document.querySelector('.slide-card') }, goSlide);
   slideFinish.addEventListener('click', finishActivity);
   slideRestart.addEventListener('click', function () { slideIndex = 0; renderSlide(); });
   /* btnRepeat was removed during the 25-activity end-stage cleanup

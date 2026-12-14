@@ -317,12 +317,8 @@
   $('#btnStartLesson').addEventListener('click', function () { startRound(levelFromProgress()); });
   $('#btnRealExamples').addEventListener('click', showRealExamples);
   /* No loop: ← stops at the first example and → at the last one. */
-  $('#realPrev').addEventListener('click', function () {
-    realIndex = Math.max(0, realIndex - 1);
-    paintRealExample();
-  });
-  $('#realNext').addEventListener('click', function () {
-    realIndex = Math.min(2, realIndex + 1);
+  App.utils.bindCarousel({ prev: $('#realPrev'), next: $('#realNext'), card: $('#realCaption') }, function (delta) {
+    realIndex = Math.max(0, Math.min(2, realIndex + delta));
     paintRealExample();
   });
   $('#realContinue').addEventListener('click', function () {

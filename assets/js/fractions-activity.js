@@ -369,11 +369,9 @@
 
   $('#btnNext').addEventListener('click', next);
 
-  $('#introPrev').addEventListener('click', function () { introStep(-1); });
-  $('#introNext').addEventListener('click', function () { introStep(1); });
+  App.utils.bindCarousel({ prev: $('#introPrev'), next: $('#introNext'), card: $('#introCaption') }, introStep);
   $('#introReal').addEventListener('click', openReal);
-  $('#realPrev').addEventListener('click', function () { realStep(-1); });
-  $('#realNext').addEventListener('click', function () { realStep(1); });
+  App.utils.bindCarousel({ prev: $('#realPrev'), next: $('#realNext'), card: $('#realCaption') }, realStep);
   $('#realContinue').addEventListener('click', function () { startRound(levelFromProgress()); });
 
 
