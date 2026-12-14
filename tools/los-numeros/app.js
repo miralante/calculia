@@ -25,6 +25,7 @@
   var screenLearn = $('#screenLearn');
 
   /* ---- Elementos de la galería ---- */
+  var slideCard = document.querySelector('.slide-card');
   var slideTitle = $('#slideTitle');
   var slideVisual = $('#slideVisual');
   var slideReal = $('#slideReal');
@@ -69,10 +70,12 @@
   function lineTicks(min, max, labels, color) {
     /* Dibuja el eje horizontal con punta de flecha en los dos
        extremos y, para cada label, un punto + número en su posición. labels es un array de { n, isMain, color, label }
-       donde isMain agranda el tick. Los negativos van en rojo y
-       llevan el signo «−» escrito, para que el dato no dependa solo
-       del color (WCAG 1.4.1). El viewBox escala el dibujo con el
-       ancho de la card, así que sigue siendo responsive. */
+       donde isMain agranda el tick. Cada número lleva el color de
+       su tipo (e.color), igual que su punto; los negativos son
+       enteros y van en el color de los enteros, con el signo «−»
+       escrito, para que el dato no dependa solo del color (WCAG
+       1.4.1). El viewBox escala el dibujo con el ancho de la card,
+       así que sigue siendo responsive. */
     var x0 = 50, x1 = 510;
     var W = 560, H = 160, midY = 72;
     var step = (x1 - x0) / (max - min);
@@ -82,8 +85,7 @@
     var sep = App.i18n.locale() === 'en' ? '.' : ',';
     labels.forEach(function (e) {
       var x = pos(e.n);
-      var neg = e.n < 0;
-      var c = neg ? 'var(--numero-negativo)' : (e.color || color);
+      var c = e.color || color;
       var label = String(e.n);
       if (e.label !== undefined) {
         label = e.label;
@@ -91,8 +93,6 @@
         if (e.n !== Math.floor(e.n)) label = label.replace('.', sep);
         label = label.replace('-', '−');
       }
-      /* El número lleva el mismo color que su punto. Los negativos
-         ya usan el rojo de «menos», y llevan el signo «−» escrito. */
       var textFill = c;
       ticks += '<text x="' + x + '" y="' + (midY + 52) + '" text-anchor="middle" font-size="30" font-weight="700" fill="' + textFill + '">' + label + '</text>';
       ticks += '<circle cx="' + x + '" cy="' + midY + '" r="9" fill="' + c + '" stroke="var(--color-bg)" stroke-width="3"/>';
@@ -171,9 +171,17 @@
       '</svg>';
   }
 
+  /* Nombre de un tipo, con su color (data-tipo). El color sale de
+     la misma variable --tipo que usan las cards de tipo. */
+  function typeName(typeId) {
+    return '<span class="tipo-txt" data-tipo="' + typeId + '">' +
+      App.i18n.t('slide' + typeId + 'Title') + '</span>';
+  }
+
   /* Comparación 1: Naturales y Enteros. Dos rectas paralelas:
-     arriba los naturales (0..5), abajo los enteros (-3..3).
-     El ojo ve que la de los enteros es "más grande". */
+     arriba los naturales (0..5), abajo los enteros (-3..3), cada
+     una con su nombre en su color encima. El ojo ve que la de los
+     enteros es "más grande". */
   function visualCompNE() {
     var natLabels = [0, 1, 2, 3, 4, 5].map(function (n) {
       return { n: n, isMain: true, color: 'var(--mod-secuencia)' };
@@ -184,14 +192,17 @@
     }
     return '' +
       '<div class="comp-stack">' +
-        lineTicks(0, 5, natLabels, 'var(--mod-secuencia)') +
-        lineTicks(-3, 3, entLabels, 'var(--mod-coordinacion)') +
+        '<div class="comp-row"><p class="comp-label">' + typeName('Naturales') + '</p>' +
+          lineTicks(0, 5, natLabels, 'var(--mod-secuencia)') + '</div>' +
+        '<div class="comp-row"><p class="comp-label">' + typeName('Enteros') + '</p>' +
+          lineTicks(-3, 3, entLabels, 'var(--mod-coordinacion)') + '</div>' +
       '</div>';
   }
 
   /* Comparación 2: Naturales y Decimales. Una sola recta 0..2
      con naturales en verde y decimales en morado. Los decimales
-     "rellenan" los huecos entre naturales. */
+     "rellenan" los huecos entre naturales. La leyenda debajo dice
+     qué color es cada tipo. */
   function visualCompND() {
     var labels = [
       { n: 0,   isMain: true,  color: 'var(--mod-secuencia)' },
@@ -200,7 +211,9 @@
       { n: 1.5, isMain: false, color: 'var(--mod-emocional)' },
       { n: 2,   isMain: true,  color: 'var(--mod-secuencia)' }
     ];
-    return lineTicks(0, 2, labels, 'var(--mod-emocional)');
+    return '' +
+      lineTicks(0, 2, labels, 'var(--mod-emocional)') +
+      '<p class="comp-legend">' + typeName('Naturales') + ' · ' + typeName('Decimales') + '</p>';
   }
 
 
@@ -253,6 +266,42 @@
     });
   }
 
+  /* Título del slide. En los de tipo es el nombre del tipo (la card
+     lo colorea entera). En las comparaciones se parte el texto y cada
+     nombre de tipo («Naturales», «Enteros», «Decimales») va en su
+     color, así el título dice qué color es cada cosa. */
+  function paintTitle(s) {
+    var text = App.i18n.t('slide' + s.id + 'Title') || '';
+    slideTitle.textContent = '';
+    if (s.kind !== 'compare') {
+      slideTitle.textContent = text;
+      return;
+    }
+    var names = s.types.map(function (id) {
+      return { id: id, text: App.i18n.t('slide' + id + 'Title') || '' };
+    });
+    var rest = text;
+    while (rest.length > 0) {
+      var hit = null, at = -1;
+      names.forEach(function (n) {
+        if (!n.text) return;
+        var i = rest.indexOf(n.text);
+        if (i !== -1 && (at === -1 || i < at)) { hit = n; at = i; }
+      });
+      if (!hit) {
+        slideTitle.appendChild(document.createTextNode(rest));
+        break;
+      }
+      if (at > 0) slideTitle.appendChild(document.createTextNode(rest.slice(0, at)));
+      var span = document.createElement('span');
+      span.className = 'tipo-txt';
+      span.setAttribute('data-tipo', hit.id);
+      span.textContent = hit.text;
+      slideTitle.appendChild(span);
+      rest = rest.slice(at + hit.text.length);
+    }
+  }
+
   /* ---- Pintado del slide actual ---- */
   /* La misma card (slideTitle, slideEyebrow, slideVisual, slideReal)
      se rellena según el kind del slide:
@@ -268,7 +317,16 @@
      sabe que los dos pertenecen a la misma lección. */
   function renderSlide() {
     var s = DATA.slides[slideIndex];
-    slideTitle.textContent = App.i18n.t('slide' + s.id + 'Title') || '';
+    paintTitle(s);
+
+    /* El color de la card es el del tipo (data-tipo). Las
+       comparaciones no tienen tipo propio: su card queda neutra y
+       cada nombre se colorea dentro del título y de la leyenda. */
+    if (s.kind === 'compare') {
+      slideCard.removeAttribute('data-tipo');
+    } else {
+      slideCard.setAttribute('data-tipo', s.id);
+    }
 
     /* Eyebrow «En la vida real:» solo en kind: 'real'. */
     if (s.kind === 'real') {
