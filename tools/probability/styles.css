@@ -222,16 +222,5 @@
 .pr-compare-side { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .pr-compare-side .pr-bag { width: 200px; min-height: 0; }
 
-/* ---- The practice ---- */
-.pr-game { align-items: center; }
-.pr-ask { margin: 0; font-weight: 800; font-size: var(--text-large); text-align: center; }
-.pr-picker {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(96px, 1fr));
-  gap: 10px;
-  width: 100%;
-  max-width: 320px;
-}
-.pr-pick { min-height: 64px; }
-.pr-pick .pr-frac { font-size: 1.3rem; }
-.pr-pick.is-no { border-style: dashed; }
+/* ---- The test: the fractions of the four answers ---- */
+.option-btn .pr-frac { font-size: 1.3rem; }

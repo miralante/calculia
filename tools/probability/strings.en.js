@@ -108,17 +108,15 @@
       many: { red: 'red', blue: 'blue', green: 'green' }
     },
 
-    /* The game «Take a ball». */
+    /* The test «Take a ball»: ten bags, one question each. */
     practice: {
-      pick: 'Look at the bag. Pick the probability.',
       ask: 'What is the probability of taking a {color} ball?',
       optionAria: 'Probability {n} out of {d}',
       hint: 'Count again. First the balls of the colour asked, then all the balls.',
       rightOne: 'There is 1 {color} ball out of {total}. The probability is 1/{total}.',
       rightMany: 'There are {n} {color} balls out of {total}. The probability is {n}/{total}.',
       rightNone: 'There are no {color} balls. The probability is 0/{total}: it is impossible.',
-      rightAll: 'All the balls are {color}. The probability is {total}/{total}: it is certain.',
-      other: 'Another bag'
+      rightAll: 'All the balls are {color}. The probability is {total}/{total}: it is certain.'
     }
   }, 'en');
 })();

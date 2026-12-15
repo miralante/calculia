@@ -1,12 +1,13 @@
 /* ============================================================
    Calculia — Probabilidad
-   Two stages: the explanation, then the game (config.pairedPractice), one
-   after the other, never side by side. The explanation slides draw bags of
-   balls, fractions, a die and a scale from 0 to 1 (data.js). The game draws a
-   bag and asks for the probability of one colour: the user picks the fraction
-   from four. A wrong pick shows a hint and stays off, nothing is punished; the
-   bag solved gives one star. Between the two come the real-life examples (a
-   die, a coin, a wheel). The texts are in strings.<locale>.js.
+   Two stages, one after the other, never side by side: the explanation, then
+   the test (the options test of the shared flow, activity-flow-options.js). The
+   explanation slides draw bags of balls, fractions, a die, a coin, a wheel and a
+   scale from 0 to 1 (data.js). The test has ten questions, one bag each: the
+   user picks from four fractions the probability of the colour asked. A wrong
+   pick shows a hint and stays off, nothing is punished; a right one is a star.
+   Between the two come the real-life examples (a die, a coin, a wheel). The
+   texts are in strings.<locale>.js.
    ============================================================ */
 (function () {
   'use strict';
@@ -14,7 +15,6 @@
   var t = App.i18n.t;
   var fill = App.utils.fill;
   var shuffled = App.utils.shuffle;
-  var $ = App.utils.$;
 
   /* ---- Numbers ----
      Fractions are compared by cross-multiplying, so 2/4 and 1/2 count as the
@@ -281,46 +281,14 @@
     return '';
   }
 
-  /* ---- Practice: "Saca una bola" ----
-     The bag is on the screen, with its colours named under it but not counted.
-     The user counts and picks the fraction of the colour asked. */
-  var PRACTICE_HTML = [
-    '<section id="screenGame" data-body="screenGame" class="hidden stack">',
-    '  <p class="instruction" data-i18n="practice.pick">Mira la bolsa. Elige la probabilidad.</p>',
-    '  <div class="card centered stack pr-game">',
-    '    <p class="pr-ask" id="prAsk" aria-live="polite"></p>',
-    '    <div class="pr-bag" id="prBag" role="img" data-i18n-aria="bag.aria" aria-label="Bolsa con bolas de colores"></div>',
-    '    <div class="pr-picker" id="prPicker"></div>',
-    '    <p class="feedback" id="prFeedback" aria-live="polite"></p>',
-    '  </div>',
-    '  <button type="button" class="btn btn-secondary" id="practiceOther" data-i18n="practice.other">Otra bolsa</button>',
-    '</section>'
-  ].join('\n');
+  /* ---- The test: "Saca una bola" ----
+     The test is the options test of the shared flow (activity-flow-options.js): ten
+     questions, one bag each. The bag is drawn with its balls and the question asks for
+     the probability of the colour asked; the four answers are fractions. The progress
+     bar of the page counts the questions. */
+  var ROUND = 10;
 
-  /* The context of the activity and the bag on the screen. Set on the first start. */
-  var game = null;
-
-  function paintBag() {
-    var bag = game.bag;
-    $('#prAsk').textContent = fill(t('practice.ask'), { color: t('bag.one.' + bag.color) });
-    $('#prBag').innerHTML = ballsHtml(bag.counts, null);
-    var picker = $('#prPicker');
-    picker.innerHTML = '';
-    bag.options.forEach(function (option, i) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn btn-secondary pr-pick';
-      btn.setAttribute('data-i', String(i));
-      btn.setAttribute('aria-label', fill(t('practice.optionAria'), { n: option.num, d: option.den }));
-      btn.innerHTML = fractionHtml(option.num, option.den);
-      picker.appendChild(btn);
-    });
-    var feedback = $('#prFeedback');
-    feedback.textContent = '';
-    feedback.className = 'feedback';
-  }
-
-  /* The explanation of the right answer, one sentence for the count and the fraction. */
+  /* The explanation of the right answer: one sentence for the count and the fraction. */
   function rightText(bag) {
     var f = bag.wanted;
     var n = bag.total;
@@ -330,49 +298,41 @@
     return fill(t('practice.rightMany'), { n: f, color: t('bag.many.' + bag.color), total: n });
   }
 
-  /* A pick: the right fraction wins the star (once per bag) and locks the bag; a wrong one shows a hint and stays off.
-     The words and the icon come from App.feedback, the same as in the tests: the praise with 👍, the encouragement with 👀. */
-  function pickOption(button) {
-    if (!game || game.solved || button.disabled) return;
-    var option = game.bag.options[parseInt(button.getAttribute('data-i'), 10)];
-    var feedback = $('#prFeedback');
-    if (option.correct) {
-      game.solved = true;
-      App.feedback.success(feedback, rightText(game.bag));
-      App.feedback.markCorrect(button, document.querySelectorAll('#prPicker .pr-pick'));
-      game.ctx.progress.stars += 1;
-      game.ctx.save();
-      game.ctx.paintStars();
-    } else {
-      button.classList.add('is-no');
-      button.disabled = true;
-      App.feedback.encourage(feedback, t('practice.hint'));
-    }
+  /* One question: a new bag, with its picture, the colour asked and its four fractions. */
+  function bagQuestion() {
+    var bag = makeBag();
+    return {
+      prompt: fill(t('practice.ask'), { color: t('bag.one.' + bag.color) }),
+      visual: bagHtml(bag.counts, null),
+      hint: t('practice.hint'),
+      explanation: rightText(bag),
+      options: bag.options.map(function (option) {
+        return {
+          html: fractionHtml(option.num, option.den),
+          aria: fill(t('practice.optionAria'), { n: option.num, d: option.den }),
+          correct: option.correct
+        };
+      })
+    };
   }
 
-  function newBag() {
-    game.bag = makeBag();
-    game.solved = false;
-    paintBag();
-  }
-
-  /* The practice starts with a new bag. The fixed controls are wired once, the first time. */
-  function startPractice(ctx) {
-    if (!game) {
-      game = { ctx: ctx, bag: null, solved: false };
-      $('#practiceOther').addEventListener('click', newBag);
-      $('#prPicker').addEventListener('click', function (event) {
-        var button = event.target && event.target.closest ? event.target.closest('.pr-pick') : null;
-        if (button) pickOption(button);
-      });
-    }
-    newBag();
-    ctx.show('#screenGame');
+  /* The round: ten questions, each one a bag of its own (the engine checks the count). */
+  function buildRound() {
+    var types = [];
+    for (var i = 0; i < ROUND; i += 1) types.push('bag');
+    return types;
   }
 
   App.activityFlow.setup({
     toolId: 'probability',
-    pairedPractice: true,
+    /* The test: the options mode, one question at a time, with the page's progress bar. The
+       picture of each question is the bag, so testVisuals shows it. */
+    test: 'options',
+    pairedTest: true,
+    testVisuals: true,
+    testVisualClass: 'pr-figure',
+    buildRound: buildRound,
+    makeQuestion: function () { return bagQuestion(); },
     intro: DATA.concepts.map(function (concept) { return { visual: concept }; }),
     introCopy: function (i) {
       var id = DATA.concepts[i].id;
@@ -385,9 +345,6 @@
       var example = DATA.real[i];
       return fill(t('real.' + example.id + '.text'), example.prizes ? { total: example.prizes.length } : {});
     },
-    visualHtml: visualHtml,
-    extraMarkup: PRACTICE_HTML,
-    extraScreens: ['#screenGame'],
-    ownTest: startPractice
+    visualHtml: visualHtml
   });
 })();

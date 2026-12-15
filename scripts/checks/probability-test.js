@@ -41,6 +41,8 @@ const { es, en } = loadStrings();
 const app = read(path.join(TOOL, 'app.js'));
 const data = read(path.join(TOOL, 'data.js'));
 const css = read(path.join(TOOL, 'styles.css'));
+/* The test (its markCorrect, its feedback) is the shared options mode: the activity only passes its questions. */
+const sharedTest = read(path.join(ROOT, 'assets', 'js', 'activity-flow-options.js'));
 const landing = read(path.join(ROOT, 'index.html'));
 const sw = read(path.join(ROOT, 'sw.js'));
 
@@ -79,12 +81,18 @@ check('the game draws balls only: no colour legend and no legend class', () => {
 check('a right pick gives no colour change: the others hide through markCorrect only', () => {
   assert.doesNotMatch(app, /is-ok/);
   assert.doesNotMatch(css, /\.pr-pick\.is-ok/);
-  assert.match(app, /App\.feedback\.markCorrect\(/);
+  assert.match(sharedTest, /App\.feedback\.markCorrect\(/);
 });
 
 check('the feedback uses the suite helpers', () => {
-  assert.match(app, /App\.feedback\.success\(/);
-  assert.match(app, /App\.feedback\.encourage\(/);
+  assert.match(sharedTest, /App\.feedback\.success\(/);
+  assert.match(sharedTest, /App\.feedback\.encourage\(/);
+});
+
+check('the activity is the shared options test with ten questions, not a practice of its own', () => {
+  assert.match(app, /test: 'options'/);
+  assert.match(app, /ROUND = 10/);
+  assert.doesNotMatch(app, /ownTest|pairedPractice|prPicker|Otra bolsa/);
 });
 
 check('the explanation of the right answer is one sentence with no simplification', () => {
