@@ -9,7 +9,8 @@
    A socratic question without an explanation of its own repeats the hint on
    the second try, and the help block stays empty on a right answer: a block
    with nothing in it reads as a mistake.
-   The round ends with a closing screen and one button.
+   The round ends on the achievement screen (App.feedback.celebrate), whose one
+   button is «A por más»; there is no closing screen (CLAUDE.md, achievement screen).
 
    Options of the activity, besides the core ones (see activity-flow.js):
      keepOrder       true keeps the order of the round and of the options. By default the

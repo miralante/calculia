@@ -163,9 +163,7 @@ Who uses it:
 Order: «Otra ronda» first (the next step), «← Volver al menú» second, and the
 review last (the secondary way out to the explanation).
 
-Not on the row, on purpose: the sheet mode (`activity-flow-sheet.js`) keeps its
-horizontal row («Comprobar» and «Otra ronda»), since no activity uses it; the
-sets game of Pares e impares (`tools/parity-group-basic` and `tools/parity-group-big`,
+Not on the row, on purpose: the sets game of Pares e impares (`tools/parity-group-basic` and `tools/parity-group-big`,
 shared code in `assets/js/parity-group.js`) has one primary button, already below
 its response; and the buttons of the explanation slides (`introBack`) belong to the
 explanation, not to a test.
@@ -327,9 +325,7 @@ achievement screen. The generic styles are in `assets/css/activity-flow.css`,
 and the drawings shared by a family in their own file (for example
 `assets/css/common-factors.css`). A design change to the flow is then
 made in one place. Every test uses `test: 'options'`: one question at a
-time, with the achievement screen. The `test: 'sheet'` mode (the whole round on
-one sheet, with «Check» and «Another round», no closing screen) stays in
-the engine in case a future activity needs it; no activity uses it now.
+time, with the achievement screen. The `test: 'sheet'` mode was removed: no activity used it.
 
 In the `options` mode, `socratic: true` gives the socratic feedback of
 `scale` (first miss, a hint; second miss, the explanation; the other
@@ -414,10 +410,8 @@ The engine has three stages, each optional in the ways listed:
    with `realVisualHtml` or `visualHtml` and the text from `realText` or
    `real.<n>`. Skipped with `skipReal: true`.
 3. **Test**: one question at a time (`options`, the default and the only mode
-   the activities use), a star for each right answer, and a closing screen.
-   The `sheet` mode (`test: 'sheet'`: the whole round on one sheet, with
-   «Check» and «Another round» and no closing screen) stays in the engine,
-   unused.
+   the activities use), a star for each right answer, and the achievement screen.
+   The `sheet` mode (the whole round on one sheet) was removed: no activity used it.
 
 The configuration keys the engine reads:
 
@@ -429,7 +423,7 @@ The configuration keys the engine reads:
 | `introCopy`, `introVisualAria`, `realText` | Texts and labels that depend on the slide |
 | `introHeading`, `introCard` | Line above the slides, and a card above them |
 | `buildRound(def, level)`, `makeQuestion(type, index, def)` | The round and its questions |
-| `test` | `'options'` (default, one question at a time); `'sheet'` for the sheet mode, unused now |
+| `test` | `'options'` (default, one question at a time), or `'gallery'` (slides only) |
 | `levelName` | Level label in the test (the order activities) |
 | `socratic` | First miss: hint. Second miss: explanation. Other options lock until «Understood» |
 | `keepOrder` | `true`: neither the round nor the options are shuffled (§2.2.1). Only for the declared exceptions; a question can carry it for its options |
@@ -892,10 +886,8 @@ in §2.1 above are the canonical rationale).
 | `activity-flow-gallery.js` | `App.activityFlow.modes.gallery` | the `test: 'gallery'` mode of the three-stage flow: slides only, the achievement screen, one star per page |
 | `activity-glue.js` | `App.activityGlue(host)` → `{save, paintStars, levelFromProgress, endRound}` | activities that keep their own round loop (not `App.activityFlow`) |
 | `activity-flow-gallery.js` | `App.activityFlow.modes.gallery` | the `test: 'gallery'` mode of the three-stage flow: slides only, the achievement screen, one star per page |
-| `answer-options.js` | `App.answerOptions.{dotRow, yesNo}` | the activities that show a row of dots or a shuffled Yes / No (multiples, prime-composite) |
 | `place-value.js` | `App.placeValue`: `digits`, `paintNumber`, `paintSign`, `legendHtml`, `legendText`, `repeat` | the colour of digits by place (units blue, tens green, hundreds purple) for numbers and operations; styles in `assets/css/place-value.css` |
 | `expo-screens.js` | `App.expoScreens(host)` → `{startExpoScreen, startRealScreen}` | the exposition and real-life screens before the test, for the activities that set `hasExpoReal` in their `data.js` (numbers, operations). Their blocks (`expo.<id>`, `real.<id>`) are text **trees**, not strings: they are read with `App.i18n.data()`, never with `App.i18n.t()`, which flattens a tree to `"[object Object]"` and leaves the screen blank. The host may pass an optional `slideExtra(id, block)`: it returns `{visual, game}` with the html of the drawing (inside the card) and of the game (below the card) of that slide; the `kind` of the slide says which one it wants |
-| `sheet-test.js` | `App.sheetTest.create({...})` → `{set, render, check}` | the sheet mode of the activity flow (`activity-flow-sheet.js`), which no activity uses now |
 | `classic-quiz.js` | `App.classicRound()`, `App.classicQuiz(host)` → `{answer, showHint, next}`, `App.activityMenu(host)` → `{paint}`, `App.classicPainter(host)` → `{startRound, paintQuestion, render}` | the classic one-question activities (algebra, calendar, charts, count-numbers, divisibility, fractions-measures, geometry, measures, operations, percent, problems): the round state object and the shared answer, hint, next step, menu, and the start and painting of a question (count-numbers, geometry, operations and percent so far) |
 | `tools/numbers-units/places.js` | `App.numbersPlaces`: `slideExtra`, `lessonHtml`, `gameHtml` | the drawing of the places of a number (345 with the name of every place under its digit) and the game of putting the labels in their place: the first two slides of the units activity, the same pattern as the powers activity (a slide that explains it and the next one that is played). Its styles are in `tools/numbers-units/styles.css` |
 

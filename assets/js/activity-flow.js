@@ -8,10 +8,8 @@
      2. real life: one everyday example at a time, with ← →;
      3. test, in one of two modes, each in its own file:
         • 'options' (assets/js/activity-flow-options.js): one question at a
-          time, with a closing screen.
-        • 'sheet' (assets/js/activity-flow-sheet.js): the whole round on one
-          sheet, checked at once, with «Otra ronda», and optionally a menu
-          of sheets with levels.
+          time, with the achievement screen.
+        • 'gallery' (assets/js/activity-flow-gallery.js): slides only, no test.
 
    This file has what both modes share: the stages, the slides, the saved
    progress and the screens. It builds one context object (ctx) with that
@@ -20,7 +18,7 @@
 
    The activity passes its configuration to setup(config):
      toolId          storage key and tool id
-     test            'options' (default), 'sheet', or 'gallery' (slides only, no test)
+     test            'options' (default) or 'gallery' (slides only, no test)
      intro           explanation slides, each { visual: spec }
      real            real-life examples, each { visual: spec }
      visualHtml      function(spec) -> HTML of one explanation drawing
@@ -55,8 +53,7 @@
                      (optional; default true). The slides and the examples share
                      it: the chrome shows one bar per screen, never two.
      buildRound      function() -> the question types of one round, shuffled
-                     (the activity calls App.utils.shuffle here). In 'sheet'
-                     it is used when there is one sheet and no config.activities.
+                     (the activity calls App.utils.shuffle here).
      makeQuestion    function(type, index) -> question (see the modes)
      backHref        where «Volver al inicio» goes (optional)
      activities      list of activities that share one test, each
@@ -100,7 +97,7 @@
     return html;
   }
 
-  /* The modes register here: activity-flow-options.js and activity-flow-sheet.js. */
+  /* The modes register here: activity-flow-options.js and activity-flow-gallery.js. */
   var modes = {};
 
   /* The menu of activities, shown only when there is more than one. Both modes use it. */
@@ -408,7 +405,7 @@
     paintActivityTitle: paintActivityTitle,
 
     setup: function (config) {
-      var mode = modes[config.test === 'sheet' || config.test === 'gallery' ? config.test : 'options'];
+      var mode = modes[config.test === 'gallery' ? 'gallery' : 'options'];
       var TOOL_ID = config.toolId;
 
       var progress = App.storage.get(TOOL_ID);
@@ -585,14 +582,20 @@
     }
 
     /* The header's «← Volver» goes to the activity's menu from any screen inside it (the
-       sub-activity is picked there). An activity with no menu, or the menu itself, returns
-       false and the link goes to the hub (suite-chrome.js). */
+       sub-activity is picked there). When this flow does not take the step (no menu, or
+       the menu itself is showing), it falls back to the step that was there before (the
+       default of activity-glue.js, which is the one a page without this flow gets); if
+       that one takes no step either, the link goes to the hub (suite-chrome.js). */
+    var defaultBackStep = App.backStep;
     App.backStep = function () {
-      if (!App.activityFlow.hasMenu(ctx.config)) return false;
-      var open = ctx.screens.filter(function (id) { return !$(id).classList.contains('hidden'); })[0];
-      if (!open || open === '#screenMenu') return false;
-      ctx.openMenu();
-      return true;
+      if (App.activityFlow.hasMenu(ctx.config)) {
+        var open = ctx.screens.filter(function (id) { return !$(id).classList.contains('hidden'); })[0];
+        if (open && open !== '#screenMenu') {
+          ctx.openMenu();
+          return true;
+        }
+      }
+      return defaultBackStep ? defaultBackStep() : false;
     };
   }
 })();

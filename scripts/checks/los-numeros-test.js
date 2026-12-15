@@ -71,11 +71,16 @@ const TESTS = [
     });
   }],
 
-  ['the lesson names four types, as the end message does', () => {
+  ['the lesson names four types', () => {
     const types = [...new Set(DATA.slides.map(s => s.id))].filter(id => TYPE_IDS.includes(id));
     assert.equal(types.length, 4, 'distinct types');
-    assert.match(es.endSummary, /cuatro tipos/, 'Spanish end message says four types');
-    assert.match(en.endSummary, /four kinds/, 'English end message says four kinds');
+  }],
+
+  ['the activity is the flow in gallery mode, with no closing texts of its own', () => {
+    const page = read(path.join(TOOL, 'index.html'));
+    assert.ok(page.includes('activity-flow-gallery.js'), 'index.html does not load the gallery mode');
+    assert.ok(appSource.includes("test: 'gallery'"), 'app.js does not set test: gallery');
+    assert.ok(!('endSummary' in es) && !('endSummary' in en), 'the closing texts are the achievement screen\'s');
   }],
 
   ['every slide has its title in both languages', () => {

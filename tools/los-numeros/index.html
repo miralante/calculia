@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/locale-picker.css">
+  <link rel="stylesheet" href="../../assets/css/activity-flow.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-suite-kind="activity">
@@ -23,54 +24,16 @@
       <span class="stars" data-suite-stars id="stars">0 ⭐</span>
     </header>
     <main id="content" class="suite-main">
-
-    <!-- Explanation (screenLearn): the gallery of 7 slides, one section, no test.
-         Mismo flujo que Formas: una sola card visible, ← / → para
-         cambiar. En el último slide las flechas desaparecen y aparece
-         "Empezar otra vez", que es un botón de flujo (va al bloque de
-         flujo, junto a "Salir"). -->
-    <section id="screenLearn" data-body="screenLearn" class="stack screen-body">
-      <div class="row center-row">
-        <p data-suite-instruction class="instruction" data-i18n="galleryIntro">Mira y pasa las tarjetas.</p>
-      </div>
-      <!-- The gallery's progress is the activity's bar: data-suite-progress tells the
-           shared chrome to place it in its own row, right under the header, and to
-           make it follow this screen. -->
-      <div class="progress-bar" id="progressBar" data-suite-progress role="progressbar" aria-valuemin="0"><div class="progress-fill" id="progressFill"></div></div>
-      <div class="card slide-card">
-        <h2 class="slide-title" id="slideTitle"></h2>
-        <!-- Eyebrow above the list of real-life examples. Visible
-             only on the "real" cards (kind: 'real'); hidden on
-             exposition and comparison cards. -->
-        <p class="slide-eyebrow hidden" id="slideEyebrow" data-i18n="realEyebrow"></p>
-        <div class="slide-visual" id="slideVisual" role="img" aria-hidden="true"></div>
-        <!-- Characteristics of the type, under the drawing. Visible
-             only on the "expo" cards of the five types; hidden on
-             real-life and comparison cards. Items come from
-             strings.<id>Traits, split on ' · '. -->
-        <ul class="slide-real hidden" id="slideTraits"></ul>
-        <!-- Real-life examples rendered as a list on "real" cards;
-             hidden on exposition and comparison cards. Items come
-             from strings.<id>Real, split on ' · '. -->
-        <ul class="slide-real slide-examples hidden" id="slideReal"></ul>
-      </div>
-      <div class="carousel-controls" id="slideControls">
-        <button type="button" class="btn btn-secondary" id="slidePrev" aria-label="Anterior">←</button>
-        <button type="button" class="btn btn-secondary" id="slideNext" aria-label="Siguiente">→</button>
-      </div>
-      <div id="slideRestartSlot"></div>
-    </section>
-
-    <!-- Cierre: sin test. +1 estrella por completar la actividad
-         una vez en la sesión; los siguientes "Ver otra vez" ya
-         no suman. -->
+    <!-- The three-stage flow (assets/js/activity-flow.js, test 'gallery') builds its
+         screens here: the gallery of ten cards, with ← and →, and the button that
+         ends it on the last card. There is no test. -->
+    <div id="activity"></div>
     </main>
     <div data-suite-flow-block data-suite-up="../numbers-group/"></div>
     <footer data-suite-footer data-suite-base="../../" data-suite-contact="hello@apptonomia.uk"></footer>
   </div>
 
   <script src="../../assets/js/utils.js"></script>
-  <script src="../../assets/js/carousel.js"></script>
   <script src="../../assets/js/i18n.js"></script>
   <script src="../../assets/js/storage.js"></script>
   <script src="../../assets/js/achievements-engine.js"></script>
@@ -81,8 +44,9 @@
   <script src="strings.es.js"></script>
   <script src="strings.en.js"></script>
   <script src="data.js"></script>
-  <script src="../../assets/js/activity-glue.js"></script>
   <script src="../../assets/js/restart-button.js"></script>
+  <script src="../../assets/js/activity-flow.js"></script>
+  <script src="../../assets/js/activity-flow-gallery.js"></script>
   <script src="app.js"></script>
   <script src="../../assets/js/sw-register.js"></script>
   <script src="../../assets/js/locale-picker-config.js"></script>

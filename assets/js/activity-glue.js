@@ -57,8 +57,9 @@
     if (!(App.hubSubtitle && App.hubSubtitle.apply())) App.suiteChrome.setSubtitle('');
   };
 
-  /* The default step of every activity with a menu screen (#screenMenu). An activity that
-     defines its own App.backStep (activity-flow.js, operations) replaces it. */
+  /* The default step of every activity with a menu screen (#screenMenu). activity-flow.js
+     takes the step itself when its activity has a menu, and otherwise falls back to this one
+     (it saves it as defaultBackStep), so both pages that load the two files keep this default. */
   App.backStep = function () { return App.menuBack('#screenMenu'); };
 
   App.activityGlue = function (host) {

@@ -30,7 +30,6 @@
     counterBoth: 'Sube o baja {step} cada vez.',
     lineTotal: 'En total: {total}',
     counterBefore: 'Antes:',
-    counterReset: 'Empezar de nuevo',
     counterPlay: 'A jugar →',
 
     /* Preguntas de la serie. */

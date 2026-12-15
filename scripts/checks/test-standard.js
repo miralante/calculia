@@ -9,7 +9,7 @@
      - a page with its own test is missing from PENDING (a new page must use the standard), and
      - a page in PENDING is already on the standard or has no test (remove it from the list).
    Migrating a page means moving it to the engine and deleting its line here; the list only shrinks.
-   Pages that load activity-flow-sheet.js or sheet-test.js without using them are not counted. */
+   */
 
 var PENDING = [
   'algebra-balance', 'algebra-graphs', 'algebra-growth', 'algebra-letters', 'algebra-square',

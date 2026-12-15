@@ -29,7 +29,6 @@
     hubTitle: '🔢 The numbers',
 
     galleryIntro: 'Look and flip the cards.',
-    slideCount: '{i} of {n}',
 
     /* ---- Type slides: title + real life ----
        Each number type is taught in two consecutive cards:
@@ -44,10 +43,6 @@
 
     /* ---- Comparison slides: title only ---- */
 
-    /* ---- End ---- */
-    endTitle: 'You are done!',
-    endSummary: 'You have looked at the four kinds of numbers. You now have {stars} {starsWord}.',
-    btnMenu: 'Back to start',
-    transfer: 'It helps you know which number you are looking at. It is used in prices, recipes and thermometers.'
+    /* The end is the achievement screen (App.feedback.celebrate): no end texts here. */
   }, 'en');
 })();

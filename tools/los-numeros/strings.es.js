@@ -29,7 +29,6 @@
     hubTitle: '🔢 Los números',
 
     galleryIntro: 'Mira y pasa las tarjetas.',
-    slideCount: '{i} de {n}',
 
     /* ---- Slides de tipo: título + vida real ----
        Cada tipo de número se enseña en dos cards consecutivas:
@@ -44,10 +43,6 @@
 
     /* ---- Slides de comparación: solo título ---- */
 
-    /* ---- Cierre ---- */
-    endTitle: '¡Has terminado!',
-    endSummary: 'Has repasado los cuatro tipos de números. Ahora tienes {stars} {starsWord}.',
-    btnMenu: 'Volver al inicio',
-    transfer: 'Te servirá para saber qué número tienes delante. Sirve en precios, recetas y termómetros.'
+    /* El cierre lo da la pantalla de logro (App.feedback.celebrate): no hay textos de cierre aquí. */
   }, 'es');
 })();

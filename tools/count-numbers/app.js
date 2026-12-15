@@ -704,6 +704,11 @@
   btnNext.addEventListener('click', next);
   counterJump.addEventListener('click', function () { jump(1); });
   counterJumpDown.addEventListener('click', function () { jump(-1); });
+  /* The restart button: built from the one shared definition (assets/js/restart-button.js). */
+  var resetSlot = $('#counterResetSlot');
+  resetSlot.innerHTML = App.restartButton.html('counterReset');
+  App.i18n.apply(resetSlot);
+  $('#counterReset').classList.remove('hidden');
   $('#counterReset').addEventListener('click', resetCounter);
   $('#counterPlay').addEventListener('click', beginRound);
 

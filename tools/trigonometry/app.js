@@ -1,86 +1,48 @@
 /* ============================================================
    Calculia — Trigonometría
-   Data and levels in data.js. Shared modules in assets/js/.
-   Every question is generated on the fly from the level type.
+   Three-stage activity flow (assets/js/activity-flow.js), test 'options':
+   1. the explanation: the ladders and the ramps, one idea per slide;
+   2. real life: a ladder, a roof and two ramps, one at a time;
+   3. the test: one question per slide, with a hint and then the explanation.
+   Data and levels in data.js; the drawings are in figures.js and the
+   questions in questions.js; the texts in strings.<locale>.js.
    ============================================================ */
 (function () {
   'use strict';
 
   var TOOL_ID = 'trigonometry';
-  var $ = App.utils.$;
-
-  var screenLearn = $('#screenLearn');
-  var screenTest = $('#screenTest');
-  var promptEl = $('#prompt');
-  var visualEl = $('#visual');
-  var legendEl = $('#legend');
-  var optionsEl = $('#options');
-  var feedbackEl = $('#feedback');
-  var explanationWrap = $('#explanationWrap');
-  var explanationEl = $('#explanation');
-  var btnNext = $('#btnNext');
-  var progressFill = $('#progressFill');
-  var progressText = $('#progressText');
-  var starsEl = $('#stars');
-  var learnTitleEl = $('#learnTitle');
-  var learnContextEl = $('#learnContext');
-  var learnVisualEl = $('#learnVisual');
-  var learnRuleEl = $('#learnRule');
-  var learnRampVisualEl = $('#learnRampVisual');
-  var learnRampRuleEl = $('#learnRampRule');
-  var realVisualEl = $('#realVisual');
-  var realCaptionEl = $('#realCaption');
-
-  /* Persistent progress */
-  var progress = App.storage.progressWith(TOOL_ID, { stars: 0, completedRounds: 0 });
-  if (!progress.levelByActivity || typeof progress.levelByActivity !== 'object') progress.levelByActivity = {};
-
-  /* Round state */
-  var activity = null;
-  var roundQuestions = [];
-  var realIndex = 0;
-  var lessonReturnTo = 'menu';
-  /* Reinforcement: see core in assets/js/feedback.js (App.reinforce). */
-  var reinforcement = App.reinforce.session({ titleKey: 'reinforceTitle', introKey: 'reinforceIntro', show: paintQuestion });
-
-  var glue = App.activityGlue({
-    toolId: TOOL_ID,
-    progress: function () { return progress; },
-    starsEl: function () { return starsEl; },
-    activity: function () { return activity; },
-    roundCorrect: function () { return round.roundCorrect; },
-    show: function (el) { show(el); }
-  });
-  var save = glue.save, paintStars = glue.paintStars, endRound = glue.endRound;
-
-  /* The round state and the shared answer, hint and next step (assets/js/classic-quiz.js). */
-  var round = { level: null, index: 0, roundCorrect: 0, answered: false, attempts: 0, question: null };
-  var quiz = App.classicQuiz({
-    round: round, progress: progress, reinforcement: reinforcement,
-    save: function () { save(); }, paintStars: function () { paintStars(); },
-    feedback: feedbackEl, explanation: explanationEl, explanationWrap: explanationWrap, btnNext: btnNext,
-    perRound: DATA.perRound,
-    showExplanation: function (isCorrect) { showExplanation(isCorrect); },
-    render: function () { render(); },
-    endRound: function () { endRound(); }
-  });
-  var answer = quiz.answer, showHint = quiz.showHint, next = quiz.next;
-
   var F = App.trigonometryFigures;
   var Q = App.trigonometryQuestions;
   var laddersSvg = F.laddersSvg;
   var rampPairHtml = Q.rampPairHtml, rampPairAria = Q.rampPairAria, GENERATOR_FOR = Q.GENERATOR_FOR;
 
-  /* ============================================================
-     Screens and flow
-     ============================================================ */
+  function t(key) { return App.i18n.t(key); }
 
-  var show = App.screenSwitch([screenLearn, screenTest]);
+  /* ---- Explanation drawings ---- */
 
-  /* The learning section, at one of its stages: the explanation, or the real-life examples. */
-  function showStage(stage) {
-    show(screenLearn);
-    App.learnStages.pick(stage);
+  /* Two ladders of the same length, the less steep first. */
+  function lessonPicture() {
+    var letters = t('gen.ladderLetters').split('');
+    var pair = [DATA.ladders[0], DATA.ladders[1]].map(function (ladder, i) {
+      return { ladder: ladder, letter: letters[i] };
+    }).sort(function (a, b) { return a.ladder.run - b.ladder.run; });
+    return {
+      html: '<div class="tri-stage">' + laddersSvg(pair.map(function (item) { return item.ladder; }), {
+        labels: pair.map(function (item) { return item.letter; })
+      }) + '</div>',
+      aria: t('gen.twoLaddersAria')
+        .replace(/\{a\}/g, pair[0].letter).replace(/\{b\}/g, pair[0].ladder.rise)
+        .replace(/\{c\}/g, pair[0].ladder.run).replace(/\{d\}/g, pair[1].letter)
+        .replace(/\{e\}/g, pair[1].ladder.rise).replace(/\{f\}/g, pair[1].ladder.run)
+    };
+  }
+
+  /* The two ramps of the steeper example, with their letters. */
+  function rampsPicture() {
+    var ramps = DATA.steeperExample.map(function (tri, i) {
+      return { triangle: tri, letter: i === 0 ? 'A' : 'B' };
+    });
+    return { html: rampPairHtml(ramps), aria: rampPairAria(ramps) };
   }
 
   /* Small pictures of everyday places where the rise and run matter. The
@@ -96,7 +58,7 @@
           '<line x1="48" y1="24" x2="131" y2="151" class="real-ladder-rail"/>' +
           '<path d="M48 42h12 M58 58h12 M68 74h12 M78 90h12 M88 106h12 M98 122h12 M108 138h12" class="real-ladder-rung"/>' +
           '</svg>',
-        aria: App.i18n.t('realExampleAria.ladder')
+        aria: t('realExampleAria.ladder')
       };
     }
     if (id === 'roof') {
@@ -111,11 +73,11 @@
           '<line x1="56" y1="107" x2="82" y2="107" class="real-detail"/>' +
           '<path d="M118 155v-43a14 14 0 0 1 28 0v43Z" class="real-door"/>' +
           '<circle cx="139" cy="135" r="2" class="real-knob"/></svg>',
-        aria: App.i18n.t('realExampleAria.roof')
+        aria: t('realExampleAria.roof')
       };
     }
-    var gentle = App.i18n.t('realExampleLabel.gentle');
-    var steep = App.i18n.t('realExampleLabel.steep');
+    var gentle = t('realExampleLabel.gentle');
+    var steep = t('realExampleLabel.steep');
     var car = '<path d="M4 23v-6l5-2 6-9h18l9 9 7 2 3 6v4H4Z" class="real-car-body"/>' +
       '<path d="m18 8-5 7h11V8Zm9 0v7h11l-6-7Z" class="real-car-window"/>' +
       '<circle cx="14" cy="27" r="5" class="real-car-wheel"/>' +
@@ -133,209 +95,63 @@
           '<path d="M35 137 A19 19 0 0 0 34.65 133.5 M216 137 A19 19 0 0 0 213.75 128" class="real-angle-mark"/>' +
           '<text x="91" y="164" class="real-label">' + gentle + '</text>' +
           '<text x="267" y="164" class="real-label">' + steep + '</text></svg>',
-      aria: App.i18n.t('realExampleAria.cars')
+      aria: t('realExampleAria.cars')
     };
   }
 
-  function paintRealExample() {
-    var examples = ['ladder', 'roof', 'cars'];
-    var id = examples[realIndex];
-    var picture = realExamplePicture(id);
-    realVisualEl.innerHTML = picture.html;
-    realVisualEl.setAttribute('role', 'img');
-    realVisualEl.setAttribute('aria-label', picture.aria);
-    realCaptionEl.textContent = '';
-    ['first', 'second', 'third'].forEach(function (part, i) {
-      var step = document.createElement('li');
-      step.textContent = App.i18n.t('realExampleSteps.' + id + '.' + part);
-      realCaptionEl.appendChild(step);
-    });
-    $('#realPrev').setAttribute('aria-label', App.i18n.t('galleryPrevious'));
-    $('#realNext').setAttribute('aria-label', App.i18n.t('galleryNext'));
-    $('#realContinue').textContent = App.i18n.t('realContinue');
+  /* ---- The test: ten questions a round, drawn from the mixed level ---- */
+
+  /* The level is 'mixed': it has seven question types. A round takes ten of them, each type at
+     least once (the first seven in order, the rest repeated), and the flow shuffles them. */
+  function buildRound(def, level) {
+    var types = level.questions;
+    var round = [];
+    for (var i = 0; i < DATA.perRound; i++) round.push(types[i % types.length]);
+    return round;
   }
 
-  /* A short visual reference comes before practice and stays one tap away
-     during the round. It explains what the drawing means before asking a
-     question about it. */
-  function lessonPicture() {
-    var letters = App.i18n.t('gen.ladderLetters').split('');
-    var pair = [DATA.ladders[0], DATA.ladders[1]].map(function (ladder, i) {
-      return { ladder: ladder, letter: letters[i] };
-    }).sort(function (a, b) { return a.ladder.run - b.ladder.run; });
-    return {
-      html: '<div class="tri-stage">' + laddersSvg(pair.map(function (item) { return item.ladder; }), {
-        labels: pair.map(function (item) { return item.letter; })
-      }) + '</div>',
-      aria: App.i18n.t('gen.twoLaddersAria')
-        .replace(/\{a\}/g, pair[0].letter).replace(/\{b\}/g, pair[0].ladder.rise)
-        .replace(/\{c\}/g, pair[0].ladder.run).replace(/\{d\}/g, pair[1].letter)
-        .replace(/\{e\}/g, pair[1].ladder.rise).replace(/\{f\}/g, pair[1].ladder.run)
-    };
+  function makeQuestion(type, index) {
+    return GENERATOR_FOR[type.tipo](type, index);
   }
 
-  function showLesson(returnTo) {
-    lessonReturnTo = returnTo;
-    var picture = lessonPicture();
-    learnTitleEl.textContent = App.i18n.t('activity.' + activity.id + '.name');
-    learnContextEl.textContent = App.i18n.t('activity.' + activity.id + '.instruction');
-    learnVisualEl.innerHTML = picture.html;
-    learnVisualEl.setAttribute('role', 'img');
-    learnVisualEl.setAttribute('aria-label', picture.aria);
-    learnRuleEl.textContent = App.i18n.t('activity.' + activity.id + '.lessonRule');
-    var ramps = DATA.steeperExample.map(function (t, i) {
-      return { triangle: t, letter: i === 0 ? 'A' : 'B' };
-    });
-    learnRampVisualEl.innerHTML = rampPairHtml(ramps);
-    learnRampVisualEl.setAttribute('role', 'img');
-    learnRampVisualEl.setAttribute('aria-label', rampPairAria(ramps));
-    learnRampRuleEl.textContent = App.i18n.t('activity.' + activity.id + '.lessonRampRule');
-    $('#btnStartLesson').textContent = App.i18n.t('btnStartLesson');
-    $('#btnRealExamples').textContent = App.i18n.t('btnRealExamples');
-    $('#btnStartLesson').classList.toggle('hidden', returnTo !== 'menu');
-    showStage('explain');
-  }
+  /* ---- The page ---- */
 
-  function showRealExamples() {
-    paintRealExample();
-    showStage('real');
-  }
+  var activityDef = {
+    id: 'trigonometria',
+    picto: '',
+    name: function () { return t('activity.trigonometria.name'); },
+    detail: function () { return ''; },
+    levels: DATA.activities.trigonometria.levels
+  };
 
-  /* One test contains all the activity's question types. */
-  function levelFromProgress() {
-    var levels = activity.levels;
-    var savedIndex = Number(progress.levelByActivity[activity.id]) || 0;
-    return levels[Math.min(savedIndex, levels.length - 1)];
-  }
-
-  /* ---- Game ---- */
-
-  function startRound(nv) {
-    round.level = nv;
-    roundQuestions = round.level.tipo === 'mixed'
-      ? App.utils.shuffle(round.level.questions.slice())
-      : [];
-    round.index = 0;
-    round.roundCorrect = 0;
-    App.utils.drawRoundReset();
-    reinforcement.begin();
-    show(screenTest);
-    render();
-  }
-
-  /* Paints one question. `fixed` replays a question from the reinforce
-     queue; without it a new one is generated for the current level. */
-  function paintQuestion(fixed) {
-    var questionLevel = round.level;
-    if (!fixed && round.level.tipo === 'mixed') questionLevel = roundQuestions[round.index];
-    round.question = fixed || GENERATOR_FOR[questionLevel.tipo](questionLevel, round.index);
-    /* Every question must have exactly ONE right answer, and the answer
-       list must be something the screen can hold. This is the guard that
-       catches a generator quietly dropping its own correct option: the
-       page would otherwise accept nothing at all, and the explanation
-       code below would throw on `undefined` while trying to explain a
-       question that has no answer. */
-    var right = round.question.options.filter(function (o) { return o.correct; });
-    if (right.length !== 1 || round.question.options.length < 2) {
-      throw new Error('trigonometry: level "' + round.level.id + '" built a question with ' +
-        right.length + ' correct answer(s) out of ' + round.question.options.length);
-    }
-    round.answered = false;
-    round.attempts = 0;
-
-    promptEl.textContent = round.question.prompt;
-    visualEl.innerHTML = round.question.visual || '';
-    visualEl.classList.toggle('hidden', !round.question.visual);
-    if (round.question.visualAria) {
-      visualEl.setAttribute('role', 'img');
-      visualEl.setAttribute('aria-label', round.question.visualAria);
-    } else {
-      visualEl.removeAttribute('role');
-      visualEl.removeAttribute('aria-label');
-    }
-    legendEl.textContent = round.question.legend || '';
-    legendEl.classList.toggle('hidden', !round.question.legend);
-
-    feedbackEl.textContent = '';
-    feedbackEl.className = 'feedback';
-    explanationWrap.classList.add('hidden');
-    explanationEl.textContent = '';
-    btnNext.classList.add('hidden');
-
-    optionsEl.innerHTML = '';
-    optionsEl.classList.toggle('options-row', !!round.question.inline);
-    round.question.options.forEach(function (op) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'option-btn';
-      btn.innerHTML = op.html;
-      if (op.aria) btn.setAttribute('aria-label', op.aria);
-      btn.addEventListener('click', function () { answer(op, btn); });
-      optionsEl.appendChild(btn);
-    });
-
-    progressFill.style.width = (reinforcement.active()
-      ? ((reinforcement.position() + 1) / reinforcement.total())
-      : (round.index / DATA.perRound)) * 100 + '%';
-    progressText.textContent = '';
-    paintStars();
-  }
-
-  function render() { paintQuestion(null); }
-
-  /* Visible text of an option (its html may wrap spans, or be a drawing
-     with no words at all). */
-  var plainText = App.utils.plainText;
-
-
-  function showExplanation(isCorrect) {
-    if (isCorrect && reinforcement.active()) {
-      explanationEl.textContent = '';
-      explanationWrap.classList.add('hidden');
-      return;
-    }
-    var correct = round.question.options.filter(function (o) { return o.correct; })[0];
-    /* A picture option has no words of its own, so the explanation falls
-       back to its aria text rather than saying nothing. */
-    var said = plainText(correct.html).replace(/\s+/g, ' ').trim();
-    explanationEl.textContent =
-      (isCorrect ? App.i18n.t('correctExplanation') : App.i18n.t('incorrectExplanationA')) +
-      (said || correct.aria || '') + '.' +
-      (round.question.explanation ? ' ' + round.question.explanation : '');
-    explanationWrap.classList.remove('hidden');
-  }
-
-  /* Socratic method: the first mistake does not give the answer away,
-     it invites another look. Only the second one explains it.
-     The invitation is the one written for THIS question —which is what
-     to do with the figure in front of you— and not the same sentence for
-     every question. The generic line is only the fallback, for a question
-     that forgot to bring its own. */
-
-  /* ---- Events ---- */
-
-  $('#btnStartLesson').addEventListener('click', function () { startRound(levelFromProgress()); });
-  $('#btnRealExamples').addEventListener('click', showRealExamples);
-  /* No loop: ← stops at the first example and → at the last one. */
-  App.utils.bindCarousel({ prev: $('#realPrev'), next: $('#realNext'), card: $('#realCaption') }, function (delta) {
-    realIndex = Math.max(0, Math.min(2, realIndex + delta));
-    paintRealExample();
+  App.activityFlow.setup({
+    toolId: TOOL_ID,
+    test: 'options',
+    socratic: true,
+    introHeading: function () { return t('activity.trigonometria.instruction'); },
+    intro: [{ visual: 'lesson' }, { visual: 'ramps' }],
+    introCopy: function (i) {
+      return i === 0
+        ? { title: t('activity.trigonometria.name'), text: t('activity.trigonometria.lessonRule') }
+        : { title: t('lessonRampTitle'), text: t('activity.trigonometria.lessonRampRule') };
+    },
+    visualHtml: function (spec) {
+      return spec === 'lesson' ? lessonPicture().html : rampsPicture().html;
+    },
+    introVisualAria: function (i) {
+      return i === 0 ? lessonPicture().aria : rampsPicture().aria;
+    },
+    real: [{ visual: 'ladder' }, { visual: 'roof' }, { visual: 'cars' }],
+    realVisualHtml: function (id) { return realExamplePicture(id).html; },
+    realTitle: function (i) { return t('realExampleTitle.' + ['ladder', 'roof', 'cars'][i]); },
+    realText: function (i) {
+      var id = ['ladder', 'roof', 'cars'][i];
+      return ['first', 'second', 'third'].map(function (part) {
+        return t('realExampleSteps.' + id + '.' + part);
+      }).join(' ');
+    },
+    activities: [activityDef],
+    buildRound: buildRound,
+    makeQuestion: makeQuestion
   });
-  $('#realContinue').addEventListener('click', function () {
-    if (lessonReturnTo === 'menu') startRound(levelFromProgress());
-    else show(screenTest);
-  });
-  $('#btnReference').addEventListener('click', function () { showLesson('game'); });
-  $('#btnNext').addEventListener('click', next);
-
-
-  activity = DATA.activities.trigonometria;
-  activity.id = 'trigonometria';
-  showLesson('menu');
-  paintStars();
-  /* End screen: the only button is "Volver al inicio", which goes back
-     to the Calculia landing. The end screen is a closing card, not a
-     second menu: picking another activity is a tap away on the home
-     page, so it does not need its own button here. */
-
 })();

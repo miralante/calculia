@@ -307,10 +307,9 @@ This replaces the whole-round test sheet that `tools/shapes/` used from
 `tools/time-compare` and `tools/time-durations` have moved to
 `'options'` as well. No activity uses `test: 'sheet'` now.
 
-The sheet mode is still in the code (`assets/js/activity-flow-sheet.js`,
-and `assets/js/sheet-test.js` for the custom sheets) in case a future
-activity needs a whole-round sheet. The notes below describe how that
-mode works; they do not describe any activity that ships today.
+The sheet mode (`'sheet'`, with `assets/js/activity-flow-sheet.js` and
+`assets/js/sheet-test.js`) was removed: no activity used it. The notes below
+describe how that mode worked; they describe no activity that ships today.
 
 The Formas round changed when its sheet was dropped: `fromNet` ("Si
 doblas este dibujo, ¿qué cuerpo sale?") and `solidParts` with
@@ -321,7 +320,7 @@ net in their head. The `fromNet` generator and its strings
 See the comment block at `tools/shapes/data.js:111` for the rationale
 on each dropped question.
 
-Notes on the sheet mode (for a future activity that uses it):
+Notes on the sheet mode (removed; kept as a reference for a future whole-round test):
 
 - `checkAnswers` refuses to verify when at least one question is
   unanswered. The sheet scrolls to the first unanswered card, shakes it

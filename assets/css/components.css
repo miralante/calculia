@@ -211,8 +211,7 @@ button.locked {
 }
 
 /* ---- Test sheet ----
-   The sheet of the flow and of the sheet activities (assets/js/sheet-test.js and
-   activity-flow-sheet.js): one card per question, all visible at once. The question
+   The cards of the test sheet: one card per question, all visible at once. The question
    options can sit in a row (inline). */
 /* A question whose options sit in one row (inline: true). Without this
    rule the class is inert and the answers stack in a column. */

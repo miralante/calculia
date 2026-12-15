@@ -173,9 +173,7 @@ Quién la usa:
 Orden: «Otra ronda» primero (el paso siguiente), «← Volver al menú» segundo, y el
 de repasar el último (la salida secundaria hacia la explicación).
 
-Fuera de la fila, a propósito: el modo hoja (`activity-flow-sheet.js`) conserva
-su fila horizontal («Comprobar» y «Otra ronda»), porque ninguna actividad lo
-usa; el juego de agrupar de Pares e impares (`tools/parity-group-basic` y
+Fuera de la fila, a propósito: el juego de agrupar de Pares e impares (`tools/parity-group-basic` y
 `tools/parity-group-big`, código compartido en `assets/js/parity-group.js`) tiene
 un único botón principal, ya debajo de su respuesta; y los botones de las
 diapositivas de explicación (`introBack`) pertenecen a la explicación, no a un test.
@@ -342,9 +340,7 @@ genéricos están en `assets/css/activity-flow.css` y los dibujos
 compartidos de una familia en su propio fichero (p. ej.
 `assets/css/common-factors.css`). Así un cambio de diseño del flujo se
 hace en un único sitio. Todas las pruebas usan `test: 'options'`: una
-pregunta cada vez, y la pantalla de logros cierra la ronda. El modo `test: 'sheet'` (toda la
-ronda en una hoja, con «Comprobar» y «Otra ronda», sin pantalla final)
-sigue en el motor por si una actividad futura lo necesita; hoy ninguna lo
+pregunta cada vez, y la pantalla de logros cierra la ronda. El modo `test: 'sheet'` se eliminó: ninguna actividad lo
 usa.
 
 En el modo `options`, `socratic: true` da la retroalimentación socrática
@@ -437,8 +433,7 @@ El motor tiene tres etapas, cada una opcional en las formas que se indican:
    Se omite con `skipReal: true`.
 3. **Test**: una pregunta cada vez (`options`, el modo por defecto y el único
    que usan las actividades), una estrella por cada acierto, y una pantalla
-   final. El modo `sheet` (`test: 'sheet'`: la ronda entera en una hoja, con
-   «Comprobar» y «Otra ronda», sin pantalla final) sigue en el motor sin uso.
+   final. El modo `sheet` (la ronda entera en una hoja) se eliminó: ninguna actividad lo usaba.
 
 Las tres etapas comparten **una sola barra de progreso** (la de la pantalla
 `#screenLearn`). El cromo compartido (`suite-chrome.js`) mueve cada
@@ -460,7 +455,7 @@ Las claves de configuración que lee el motor:
 | `introCopy`, `introVisualAria`, `realText` | Textos y etiquetas que dependen de la diapositiva |
 | `introHeading`, `introCard` | Línea sobre las diapositivas, y una tarjeta encima de ellas |
 | `buildRound(def, level)`, `makeQuestion(tipo, índice, def)` | La ronda y sus preguntas |
-| `test` | `'options'` (por defecto, una pregunta cada vez); `'sheet'` para el modo hoja, sin uso hoy |
+| `test` | `'options'` (por defecto, una pregunta cada vez), o `'gallery'` (solo diapositivas) |
 | `levelName` | Etiqueta del nivel en el test (las actividades de orden) |
 | `socratic` | Primer fallo: pista. Segundo fallo: explicación. Las demás opciones se bloquean hasta «Entendido» |
 | `keepOrder` | `true`: no se baraja ni la ronda ni las opciones (§2.2.1). Solo para las excepciones declaradas; una pregunta puede llevarla para sus opciones |
@@ -938,10 +933,8 @@ justificación canónica).
 | `activity-flow-gallery.js` | `App.activityFlow.modes.gallery` | el modo `test: 'gallery'` del flujo de tres etapas: solo diapositivas, la pantalla de logros y una estrella por página |
 | `activity-glue.js` | `App.activityGlue(host)` → `{save, paintStars, levelFromProgress, endRound}` | actividades que llevan su propio bucle de ronda (no `App.activityFlow`) |
 | `activity-flow-gallery.js` | `App.activityFlow.modes.gallery` | el modo `test: 'gallery'` del flujo de tres etapas: solo diapositivas, la pantalla de logros y una estrella por página |
-| `answer-options.js` | `App.answerOptions.{dotRow, yesNo}` | las actividades que muestran una fila de puntos o un Sí / No barajado (multiples, prime-composite) |
 | `place-value.js` | `App.placeValue`: `digits`, `paintNumber`, `paintSign`, `legendHtml`, `legendText`, `repeat` | el color de las cifras por posición (unidades azul, decenas verde, centenas morado) para numbers y operations; estilos en `assets/css/place-value.css` |
 | `expo-screens.js` | `App.expoScreens(host)` → `{startExpoScreen, startRealScreen}` | las pantallas de explicación y de vida real antes de la prueba, para las actividades que activan `hasExpoReal` en su `data.js` (numbers, operations). Sus bloques (`expo.<id>`, `real.<id>`) son **árboles** de texto, no cadenas: se leen con `App.i18n.data()`, nunca con `App.i18n.t()`, que aplana un árbol a `"[object Object]"` y deja la pantalla en blanco. El host puede pasar un `slideExtra(id, block)` opcional: devuelve `{visual, game}` con el html del dibujo (dentro de la tarjeta) y del juego (debajo de la tarjeta) de esa diapositiva; el `kind` de la diapositiva dice cuál quiere |
-| `sheet-test.js` | `App.sheetTest.create({...})` → `{set, render, check}` | el modo hoja del flujo de actividad (`activity-flow-sheet.js`), que hoy no usa ninguna actividad |
 | `classic-quiz.js` | `App.classicRound()`, `App.classicQuiz(host)` → `{answer, showHint, next}`, `App.activityMenu(host)` → `{paint}`, `App.classicPainter(host)` → `{startRound, paintQuestion, render}` | las actividades clásicas de una pregunta (algebra, calendar, charts, count-numbers, divisibility, fractions-measures, geometry, measures, operations, percent, problems): el objeto de estado de la ronda, la respuesta, la pista, el siguiente paso, el menú y el inicio y pintado de una pregunta compartidos (de momento count-numbers, geometry, operations y percent) |
 | `tools/numbers-units/places.js` | `App.numbersPlaces`: `slideExtra`, `lessonHtml`, `gameHtml` | el dibujo de las posiciones de un número (el 345 con el nombre de cada posición debajo de su cifra) y el juego de colocar las etiquetas en su sitio: las dos primeras diapositivas de la actividad de unidades, el mismo patrón que la actividad de potencias (una diapositiva que lo explica y la siguiente que se juega). Sus estilos, en `tools/numbers-units/styles.css` |
 

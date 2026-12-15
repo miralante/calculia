@@ -4,37 +4,33 @@
    tokens.css, así que cambia solo con el tema (claro, oscuro,
    contraste). Naturales = verde, Enteros = azul, Fracciones =
    naranja, Decimales = morado. Los números de la recta, el título,
-   las características y los ejemplos de vida real llevan ese color. */
+   los rasgos y los ejemplos de vida real llevan ese color. */
 [data-tipo="Naturales"]  { --tipo: var(--mod-secuencia); }
 [data-tipo="Enteros"]    { --tipo: var(--mod-coordinacion); }
 [data-tipo="Fracciones"] { --tipo: var(--mod-memoria); }
 [data-tipo="Decimales"]  { --tipo: var(--mod-emocional); }
 
-/* Texto de un nombre de tipo (título de comparación, leyenda, etiqueta). */
+/* Texto de un nombre de tipo (título de comparación). */
 .tipo-txt { color: var(--tipo, var(--color-text)); }
-
-/* En una card de tipo, la card, el título, las características y los
-   ejemplos toman el color del tipo. */
-.slide-card[data-tipo] { border-color: var(--tipo); }
-.slide-card[data-tipo] .slide-title,
-.slide-card[data-tipo] .slide-real { color: var(--tipo); }
-.slide-card[data-tipo] .slide-examples li { border-color: var(--tipo); }
 
 .suite-chrome-activity h1 { color: var(--mod-razonamiento); }
 
+/* ---- Galería de 10 slides (activity-flow.js, test 'gallery') ----
+   Una card visible a la vez. El contenido de cada slide (título, visual,
+   rasgos o ejemplos) va dentro de .slide-body, que el flujo pinta en su
+   bloque de visual. */
 
-/* ---- Galería única de 7 slides (mismo flujo que Formas) ----
-   Una sola card visible a la vez. El visual ocupa la mayor
-   parte de la altura: el texto se reduce a un título y, en
-   los slides de tipo, a una sola línea de vida real. */
-
-.slide-card {
+#learnExplain .gallery-card {
   border-color: var(--mod-razonamiento-suave);
+  min-height: 280px;
+}
+
+.slide-body {
   display: flex;
   flex-direction: column;
-  gap: var(--espacio);
   align-items: center;
-  min-height: 280px;
+  gap: var(--espacio);
+  width: 100%;
 }
 
 .slide-title {
@@ -43,6 +39,9 @@
   color: var(--color-text);
   text-align: center;
 }
+.slide-body[data-tipo] .slide-title,
+.slide-body[data-tipo] .slide-traits { color: var(--tipo); }
+.slide-body[data-tipo] .slide-examples li { border-color: var(--tipo); }
 
 .slide-visual {
   display: flex;
@@ -65,19 +64,15 @@
   width: 100%;
   max-width: 600px;
 }
-.slide-visual .comp-line svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 .slide-visual .comp-row {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
 }
-/* Eyebrow de la card de «vida real» (aparece solo en kind: 'real').
-   Se diferencia del título y del visual en peso y color. */
+
+/* Eyebrow de la card de «vida real». Se diferencia del título y del
+   visual en peso y color. */
 .slide-eyebrow {
   margin: 0;
   font-size: var(--text-small);
@@ -88,37 +83,32 @@
   text-align: center;
 }
 
-/* Lista de ejemplos de la vida real. Solo visible en kind: 'real'.
-   Cada chunk separado por « · » en strings.js se rompe en su
-   propio <li>. Centrada y con espacio para leerse sin prisa. */
-.slide-real {
+/* Rasgos del tipo (card de exposición), debajo del dibujo. */
+.slide-traits {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: var(--texto-base);
+  font-size: var(--text-large);
   color: var(--color-text);
   text-align: center;
   font-weight: 700;
   max-width: 28em;
 }
-.slide-real li {
-  margin: 0.5em 0;
-}
-.slide-real li:first-child { margin-top: 0; }
-.slide-real li:last-child { margin-bottom: 0; }
+.slide-traits li { margin: 0.5em 0; }
+.slide-traits li:first-child { margin-top: 0; }
+.slide-traits li:last-child { margin-bottom: 0; }
 
-/* Características del tipo (card de exposición): mismo estilo que la
-   lista de vida real, pero con letra un poco más grande. */
-#slideTraits { font-size: var(--text-large); }
-
-/* Ejemplos de vida real: tarjetas con dibujo arriba y texto debajo,
-   en letra Nunito (redondeada y más amable) y un poco más grande. */
+/* Ejemplos de vida real: tarjetas con dibujo arriba y texto debajo, en
+   letra Nunito (redondeada y más amable) y un poco más grande. */
 .slide-examples {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
   gap: var(--espacio);
   width: 100%;
   max-width: 36em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   font-family: 'Nunito', var(--font-text);
   font-size: var(--text-large);
   font-weight: 800;
@@ -140,15 +130,3 @@
   height: 5.5rem;
 }
 .slide-examples .ex-text { text-align: center; }
-
-/* ---- Controles del carrusel (← / → / contador) ---- */
-
-
-
-/* ---- Cierre ---- */
-#screenEnd .act-transfer {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft);
-  max-width: 480px;
-}

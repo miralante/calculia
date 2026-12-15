@@ -4,7 +4,7 @@
    The order-* activities (positives, negatives, decimals, fractions) share
    their questions and drawings here: the question kinds (KINDS), how a
    question is made (makeQuestion, makeRound) and how a number is drawn
-   (visualHtml, columnHtml). The three stages and the test sheet are the
+   (visualHtml, columnHtml). The three stages and the test are the
    shared engine's (assets/js/activity-flow.js), set up by setup(config).
 
    Each activity brings its data (levels, slides, examples) in data.js

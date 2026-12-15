@@ -13,13 +13,12 @@
 
   App.i18n.register({
     title: '⛰️ Trigonometría',
-    btnReference: 'Ver el ejemplo',
-    btnStartLesson: 'Empezar a practicar →',
-    btnRealExamples: 'Ver en la vida real →',
-    realTitle: 'La trigonometría en la vida real',
-    realContinue: 'Empezar a practicar →',
-    galleryPrevious: 'Anterior',
-    galleryNext: 'Siguiente',
+    lessonRampTitle: 'Subir y avanzar',
+    realExampleTitle: {
+      ladder: 'La escalera',
+      roof: 'El tejado',
+      cars: 'Las rampas'
+    },
     realExampleSteps: {
       ladder: {
         first: 'La pared indica cuánto sube la escalera.',
@@ -46,8 +45,6 @@
       gentle: 'Suave',
       steep: 'Empinada'
     },
-    btnMenu: 'Ver el ejemplo',
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
     correctExplanation: '✅ ¡Correcto! La respuesta es: ',
     incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
     hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',

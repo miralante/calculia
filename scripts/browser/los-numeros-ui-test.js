@@ -31,8 +31,8 @@ const LESSON = [
   { kind: 'real', title: ['Naturales', 'Natural'],
     examples: [['3 manzanas', '5 dedos', '10 años'], ['3 apples', '5 fingers', '10 years']] },
   { kind: 'expo', title: ['Enteros', 'Integers'],
-    traits: [['Pueden ser negativos', 'El 0 separa los negativos de los positivos', 'No tienen decimales'],
-      ['They can be negative', 'Zero separates negative from positive numbers', 'No decimals']] },
+    traits: [['Pueden ser negativos. El 0 separa los negativos de los positivos. No tienen decimales.'],
+      ['They can be negative. Zero separates negatives from positives. They have no decimals.']] },
   { kind: 'real', title: ['Enteros', 'Integers'],
     examples: [['−5 °C', 'sótano −1', '3 plantas'], ['−5 °C', 'basement −1', '3 floors']] },
   { kind: 'expo', title: ['Fracciones', 'Fractions'],
@@ -41,8 +41,8 @@ const LESSON = [
   { kind: 'real', title: ['Fracciones', 'Fractions'],
     examples: [['1/4 pizza', '1/2 de hora'], ['1/4 pizza', '1/2 hour']] },
   { kind: 'expo', title: ['Decimales', 'Decimals'],
-    traits: [['Tienen una coma (,)', 'Lo que va después de la coma vale menos de 1'],
-      ['They have a decimal point (.)', 'What comes after the point is less than 1']] },
+    traits: [['Tienen una coma. Lo que va después de la coma vale menos de 1.'],
+      ['They have a point. What comes after the point is less than 1.']] },
   { kind: 'real', title: ['Decimales', 'Decimals'],
     examples: [['1,99 €', '1,5 m', '0,5 kg'], ['$1.99', '1.5 m', '0.5 kg']] },
   { kind: 'compare', title: ['Naturales y Enteros', 'Natural and Integers'] },
@@ -88,25 +88,25 @@ async function openGallery(browser, base, locale) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base + PAGE);
-  await page.waitForSelector('#slideTitle:not(:empty)');
+  await page.waitForSelector('#introVisual .slide-title');
   return { context, page, errors };
 }
 
 /* What the card shows right now: texts, pictures and which parts are visible. */
 async function readCard(page) {
-  const visible = id => page.locator(id).isVisible();
+  /* The card is painted by the flow (activity-flow.js, the gallery) into #introVisual. */
+  const card = '#introVisual';
   return {
-    title: await page.textContent('#slideTitle'),
+    title: await page.textContent(`${card} .slide-title`),
     progress: await page.getAttribute('#progressBar', 'aria-label'),
-    eyebrow: await visible('#slideEyebrow'),
-    visual: await visible('#slideVisual'),
-    visualText: await page.textContent('#slideVisual'),
-    visualHasDrawing: await page.locator('#slideVisual svg').count() > 0,
-    traits: await visible('#slideTraits') ? await page.$$eval('#slideTraits li', els => els.map(e => e.textContent)) : [],
-    examples: await visible('#slideReal') ? await page.$$eval('#slideReal li .ex-text', els => els.map(e => e.textContent)) : [],
-    examplePictures: await page.$$eval('#slideReal li .ex-pic svg', els => els.length),
-    arrows: await visible('#slideControls'),
-    restart: await visible('#slideRestart'),
+    eyebrow: await page.locator(`${card} .slide-eyebrow`).count() > 0,
+    visual: await page.locator(`${card} .slide-visual`).count() > 0,
+    visualHasDrawing: await page.locator(`${card} .slide-visual svg`).count() > 0,
+    traits: await page.$$eval(`${card} .slide-traits li`, els => els.map(e => e.textContent)),
+    examples: await page.$$eval(`${card} .slide-examples .ex-text`, els => els.map(e => e.textContent)),
+    examplePictures: await page.$$eval(`${card} .slide-examples .ex-pic svg`, els => els.length),
+    arrows: await page.locator('#introNext').isVisible(),
+    restart: await page.locator('#introRestart').isVisible(),
   };
 }
 
@@ -146,7 +146,7 @@ async function walk(page, locale, onSlide) {
   for (let i = 0; i < TOTAL; i++) {
     if (onSlide) await onSlide(i);
     await checkCard(page, i, locale);
-    if (i < TOTAL - 1) await page.locator('#slideNext').click();
+    if (i < TOTAL - 1) await page.locator('#introNext').click();
   }
 }
 
@@ -167,12 +167,12 @@ async function testDrawingsFollowTheLanguage(browser, base) {
   for (const locale of ['es', 'en']) {
     const { context, page } = await openGallery(browser, base, locale);
     try {
-      for (let i = 0; i < DECIMALS_DRAWING; i++) await page.locator('#slideNext').click();
-      const decimals = await page.textContent('#slideVisual');
+      for (let i = 0; i < DECIMALS_DRAWING; i++) await page.locator('#introNext').click();
+      const decimals = await page.textContent('#introVisual');
       assert.ok(decimals.includes(DRAWN_NUMBERS[locale].decimals),
         `${locale}: decimals drawing should read ${DRAWN_NUMBERS[locale].decimals}, got "${decimals}"`);
-      for (let i = DECIMALS_DRAWING; i > INTEGERS_DRAWING; i--) await page.locator('#slidePrev').click();
-      const integers = await page.textContent('#slideVisual');
+      for (let i = DECIMALS_DRAWING; i > INTEGERS_DRAWING; i--) await page.locator('#introPrev').click();
+      const integers = await page.textContent('#introVisual');
       assert.ok(integers.includes(DRAWN_NUMBERS[locale].integers),
         `${locale}: integers drawing should read ${DRAWN_NUMBERS[locale].integers}, got "${integers}"`);
     } finally {
@@ -194,12 +194,14 @@ async function testEnglishCards(browser, base) {
 async function testFinishGivesOneStarAndKeepsIt(browser, base) {
   const { context, page, errors } = await openGallery(browser, base, 'es');
   try {
-    for (let i = 0; i < TOTAL - 1; i++) await page.locator('#slideNext').click();
-    /* No «Terminar» button: reaching the last slide is the end, and it gives the star. */
-    assert.equal(await page.textContent('#stars'), '1 ⭐', 'reaching the last slide gives one star');
+    for (let i = 0; i < TOTAL - 1; i++) await page.locator('#introNext').click();
+    /* Reaching the last card gives no star: the button that ends the gallery does. */
+    assert.equal(await page.textContent('#stars'), '0 ⭐', 'reaching the last card gives no star yet');
+    await page.locator('#introContinue').click();
+    assert.equal(await page.textContent('#stars'), '1 ⭐', 'finishing gives one star');
     /* The star is kept after a reload. */
     await page.reload();
-    await page.waitForSelector('#slideTitle:not(:empty)');
+    await page.waitForSelector('#introVisual .slide-title');
     assert.equal(await page.textContent('#stars'), '1 ⭐', 'the star is still there after a reload');
     assert.deepEqual(errors, [], 'no page errors on the last slide');
   } finally {
@@ -210,8 +212,8 @@ async function testFinishGivesOneStarAndKeepsIt(browser, base) {
 async function testStartOverFromTheLastSlide(browser, base) {
   const { context, page } = await openGallery(browser, base, 'es');
   try {
-    for (let i = 0; i < TOTAL - 1; i++) await page.locator('#slideNext').click();
-    await page.locator('#slideRestart').click();
+    for (let i = 0; i < TOTAL - 1; i++) await page.locator('#introNext').click();
+    await page.locator('#introRestart').click();
     await checkCard(page, 0, 'es');
   } finally {
     await context.close();
@@ -223,7 +225,7 @@ async function testBackFromTheFirstSlideStays(browser, base) {
      The way round is «→», and on the last slide the way forward is «Empezar otra vez» (in the flow block). */
   const { context, page } = await openGallery(browser, base, 'es');
   try {
-    await page.locator('#slidePrev').click();
+    await page.locator('#introPrev').click();
     await checkCard(page, 0, 'es');
   } finally {
     await context.close();
@@ -241,10 +243,10 @@ async function testNoHorizontalScrollOnAnyWidth(browser, base) {
           return doc.scrollWidth - doc.clientWidth;
         });
         assert.ok(overflow <= 0, `${width}px, slide ${i + 1}: the page scrolls sideways by ${overflow}px`);
-        if (i < TOTAL - 1) await page.locator('#slideNext').click();
+        if (i < TOTAL - 1) await page.locator('#introNext').click();
       }
       /* Back to the first slide for the next width. */
-      await page.locator('#slideRestart').click();
+      await page.locator('#introRestart').click();
     }
     assert.deepEqual(errors, [], 'no page errors while resizing');
   } finally {

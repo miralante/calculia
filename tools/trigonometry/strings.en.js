@@ -13,13 +13,12 @@
 
   App.i18n.register({
     title: '⛰️ Trigonometry',
-    btnReference: 'See the example',
-    btnStartLesson: 'Start practising →',
-    btnRealExamples: 'See it in real life →',
-    realTitle: 'Trigonometry in real life',
-    realContinue: 'Start practising →',
-    galleryPrevious: 'Previous',
-    galleryNext: 'Next',
+    lessonRampTitle: 'Rise and run',
+    realExampleTitle: {
+      ladder: 'The ladder',
+      roof: 'The roof',
+      cars: 'The ramps'
+    },
     realExampleSteps: {
       ladder: {
         first: 'The wall shows how high the ladder goes.',
@@ -46,8 +45,6 @@
       gentle: 'Gentle',
       steep: 'Steep'
     },
-    btnMenu: 'See the example',
-    endSummary: 'You answered {n} questions of {activity}. Now you have {stars} {starsWord}.',
     correctExplanation: '✅ Correct! The answer is: ',
     incorrectExplanationA: '❌ Look: the correct answer is ',
     hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
