@@ -2,7 +2,7 @@
    Calculia — Prime or composite: texts (EN)
    Language file, loaded from index.html. Same keys as strings.es.js.
    Composites first, then primes. Short sentences, one idea per
-   sentence. The numbers that change in the game are in braces:
+   sentence. The numbers that change in the questions are in braces:
    {a}, {b}, {m}, {n}…
    ============================================================ */
 (function () {
@@ -71,14 +71,15 @@
       done: 'Well done! You found them all.'
     },
 
-    /* The practice: a game on the left of the explanation. */
-    practice: {
-      start: 'Starting number',
-      pick: 'Choose another number from 2 to 9.',
-      pickAria: 'Multiply {a} by {b}',
-      result: '{a} × {b} = {m}',
-      why: '{m} is composite: it comes from multiplying {a} by {b}. It has more than two divisors, so it is not prime.',
-      other: 'Another starting number'
+    /* The test: ten questions, one per screen. Each question gives four numbers to choose from. */
+    quiz: {
+      askPrime: 'Which of these numbers is prime?',
+      askComposite: 'Which of these numbers is composite?',
+      hintPrime: 'A prime number is only divided by 1 and by itself.',
+      hintComposite: 'A composite number is also divided by another number, besides 1 and itself.',
+      primeRight: '{n} is only divided by 1 and by {n}. So it is prime.',
+      compositeRight: '{n} = {a} × {b}. It is also divided by {a}. So it is composite.',
+      optionAria: 'Choose {n}'
     }
   }, 'en');
 })();

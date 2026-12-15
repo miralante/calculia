@@ -3,24 +3,30 @@
    Two stages, one after the other, never side by side: 1. the explanation
    (slides: the text on the left, and on the right a frame the child looks at:
    balls put in groups, a calculator's result with or without decimals, the
-   digits added), 2. the practice (the games of the rules: the teacher's number
-   and the child's divisor). There is no test and no real-life stage.
+   digits added), 2. the test (mode 'options', one question per screen, ten in
+   all). Each question asks which of four two-digit numbers divides exactly by
+   the divisor d of the question (2, 3, 5 or 10). The hint is the rule of d;
+   the explanation shows the rule and the division of the right number.
    The stages and the screens are built by assets/js/activity-flow.js (mode
-   'options', skipReal, pairedPractice); this file has the drawings and the
-   games. Texts are in strings.<locale>.js, the slides and the games in data.js.
+   'options', skipReal, pairedTest); this file has the drawings and the
+   questions. Texts are in strings.<locale>.js, the slides and the divisors in
+   data.js.
    ============================================================ */
 (function () {
   'use strict';
 
-  var $ = App.utils.$;
   var fill = App.utils.fill;
+  var shuffled = App.utils.shuffle;
   function t(key) { return App.i18n.t(key); }
+
+  /* Every test has ten questions (diseno.md §14). */
+  var ROUND = 10;
 
   function digitSum(n) {
     return String(n).split('').reduce(function (sum, digit) { return sum + Number(digit); }, 0);
   }
 
-  /* ---- Frames: the practice beside each explanation. Text and dots only, no pictures. ---- */
+  /* ---- Frames: the drawing beside each explanation slide. Text and dots only, no pictures. ---- */
 
   /* One division n ÷ d as a line: the expression, and a tag that says whether it comes out exact. */
   function divisionLineHtml(n, d) {
@@ -97,28 +103,33 @@
       f.pairs.map(function (p) { return calcLineHtml(p[0], p[1]); }).join('') + '</div>';
   }
 
-  /* ---- Games: the teacher and the child, one game for each rule ---------- */
+  /* ---- The test: ten questions, the rule of each divisor in turn ---------
+     The divisors of DATA.divisors take turns, so each rule comes up in the round. The
+     right answer is a two-digit multiple of d; the three wrong ones are two-digit numbers
+     that d does not divide. The numbers have two digits so the rule for 3 can add them. */
+  var round = null;
 
-  /* The teacher game of one rule (the game `f`: its divisor `d` and its `numbers`). The teacher (the app)
-     has chosen a number, and shows it; the child chooses a divisor (2, 3, 5 or 10). Then the teacher
-     checks the rule for that divisor on the number (the last digit, or the sum of the digits for 3) and
-     gives the division. «Yo elijo otro número» lets the teacher choose another number from the list. The
-     game is redrawn from its own data attributes. */
-  function teacherBody(numbers, idx, rule, pick) {
-    var n = numbers[idx];
-    var html = '<p class="div-rule-card">' + t('ui.ruleCard' + rule) + '</p>';
-    html += '<p class="ops-story">' + fill(t('ui.teacherStart'), { n: n }) + '</p>';
-    html += '<div class="ops-div-choices">' + DATA.divisors.map(function (v) {
-      return '<button type="button" class="btn btn-secondary ops-div-choice" data-teacher-d="' + v + '" aria-pressed="' +
-        (v === pick) + '">' + fill(t('ui.divChoice'), { d: v }) + '</button>';
-    }).join('') + '</div>';
-    if (pick) html += teacherResult(n, pick);
-    html += '<div class="ops-div-actions"><button type="button" class="btn btn-secondary" data-teacher-next>' +
-      t('ui.teacherNext') + '</button></div>';
-    return html;
+  /* The two-digit numbers that d divides (right) and the ones it does not (wrong). */
+  function drawQuestion(d) {
+    var divisible = [];
+    var others = [];
+    for (var n = 10; n <= 99; n += 1) {
+      if (n % d === 0) divisible.push(n);
+      else others.push(n);
+    }
+    return { d: d, right: shuffled(divisible)[0], wrong: shuffled(others).slice(0, 3) };
   }
-  /* The teacher's answer for the number n and the divisor d: the rule, then the division. */
-  function teacherResult(n, d) {
+
+  /* The round: ten questions, drawn when the test starts. */
+  function buildRound() {
+    round = [];
+    for (var i = 0; i < ROUND; i += 1) round.push(drawQuestion(DATA.divisors[i % DATA.divisors.length]));
+    return round.map(function () { return 'divisible'; });
+  }
+
+  /* The rule of d for the number n, and the division that shows it: the explanation of a question.
+     The rule is the one of the hint; the division says whether nothing is left over. */
+  function ruleHtml(n, d) {
     var q = Math.floor(n / d);
     var r = n % d;
     var rule;
@@ -134,48 +145,23 @@
     return '<p class="ops-story">' + rule + '</p>' +
       '<p class="ops-expr ops-div-result">' + fill(t(r ? 'q.yesno.no' : 'q.yesno.yes'), { n: n, d: d, q: q, r: r }) + '</p>';
   }
-  function teacherFrameHtml(f) {
-    return '<div class="ops-div div-teacher" data-numbers="' + f.numbers.join(',') + '" data-idx="0" data-rule="' + f.d + '">' +
-      teacherBody(f.numbers, 0, f.d, 0) + '</div>';
-  }
-  function teacherPick(button) {
-    var w = button.closest('.div-teacher');
-    var numbers = w.getAttribute('data-numbers').split(',').map(Number);
-    w.innerHTML = teacherBody(numbers, Number(w.getAttribute('data-idx')), Number(w.getAttribute('data-rule')),
-      Number(button.getAttribute('data-teacher-d')));
-  }
-  function teacherNext(button) {
-    var w = button.closest('.div-teacher');
-    var numbers = w.getAttribute('data-numbers').split(',').map(Number);
-    var idx = (Number(w.getAttribute('data-idx')) + 1) % numbers.length;
-    w.setAttribute('data-idx', String(idx));
-    w.innerHTML = teacherBody(numbers, idx, Number(w.getAttribute('data-rule')), 0);
-  }
 
-  document.addEventListener('click', function (e) {
-    var target = e.target.closest ? e.target : null;
-    if (!target) return;
-    var teacherChoice = target.closest('[data-teacher-d]');
-    if (teacherChoice) { teacherPick(teacherChoice); return; }
-    var teacherNextBtn = target.closest('[data-teacher-next]');
-    if (teacherNextBtn) { teacherNext(teacherNextBtn); return; }
-  });
-
-  /* ---- Practice: the four games, one under the other, one for each rule ---- */
-  var PRACTICE_HTML = [
-    '<section id="screenGame" data-body="screenGame" class="hidden stack">',
-    '  <div class="stack" id="practiceGames"></div>',
-    '</section>'
-  ].join('\n');
-
-  /* The practice starts with the games of the four rules. Each game's numbers come in a new random
-     order, so the teacher's first number, and the next ones, change every time. */
-  function startPractice(ctx) {
-    $('#practiceGames').innerHTML = DATA.games.map(function (g) {
-      var shuffled = App.utils.shuffle(g.numbers.slice());
-      return '<article class="card stack">' + teacherFrameHtml({ d: g.d, numbers: shuffled }) + '</article>';
-    }).join('');
-    ctx.show('#screenGame');
+  /* One question: the divisor in the prompt, the four numbers as answers. The hint is the rule
+     of d; the explanation is the rule applied to the right number. */
+  function makeQuestion(type, index) {
+    var q = round[index];
+    return {
+      prompt: fill(t('quiz.ask'), { d: q.d }),
+      hint: t('ui.ruleCard' + q.d),
+      explanationHtml: ruleHtml(q.right, q.d),
+      options: [q.right].concat(q.wrong).map(function (n) {
+        return {
+          html: String(n),
+          aria: fill(t('quiz.optionAria'), { n: n }),
+          correct: n === q.right
+        };
+      })
+    };
   }
 
   /* The frame beside an explanation slide (activity-flow puts it under the explanation, full width). */
@@ -190,13 +176,14 @@
 
   App.activityFlow.setup({
     toolId: 'divisibility-test',
-    pairedPractice: true,
+    test: 'options',
+    socratic: true,
+    pairedTest: true,
     intro: DATA.intro,
     real: [],
     skipReal: true,
     gameHtml: gameHtml,
-    extraMarkup: PRACTICE_HTML,
-    extraScreens: ['#screenGame'],
-    ownTest: startPractice
+    buildRound: buildRound,
+    makeQuestion: makeQuestion
   });
 })();

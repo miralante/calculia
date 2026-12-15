@@ -2,7 +2,7 @@
    Calculia — Divisores: textos (ES)
    Archivo específico del idioma. Se carga desde index.html.
    Frases cortas, una idea por frase (UNE 153101). Los números que
-   cambian en el juego van entre llaves: {a}, {b}, {m}, {k}, {q}, {r}…
+   cambian en las preguntas van entre llaves: {a}, {b}, {m}, {k}, {q}, {r}…
    ============================================================ */
 (function () {
   'use strict';
@@ -28,16 +28,12 @@
       4: { title: 'Ejemplo: divide el 8 entre 1, 2, 3…', text: 'Si la división sale exacta, es divisor. Si sobra, no lo es.' }
     },
 
-    /* La práctica: un juego a la derecha de la explicación. */
-    practice: {
-      start: 'Yo elijo este número',
-      pick: 'Ahora elige tú un número del 1 al 9. Es el divisor.',
-      pickAria: 'Dividir {a} entre {b}',
-      partner: 'Yo elijo {a} y tú eliges {b}. Dividimos {a} entre {b}:',
-      listTitle: 'Las divisiones de {a}:',
-      why: '{a} ÷ {b} es una división entera: no sobra nada. Por eso {b} es divisor de {a}.',
-      whyNo: '{a} ÷ {b} no es entera: sobra {r}. Por eso {b} no es divisor de {a}.',
-      other: 'Otro número de partida'
+    /* El test: diez preguntas, una por pantalla. Cada pregunta da un número y cuatro opciones. */
+    quiz: {
+      ask: 'Elige el número que divide exacto a {a}.',
+      hint: 'Divide {a} entre cada número. El que sale exacto es divisor.',
+      right: '{a} ÷ {b} = {q}. No sobra nada: {b} es divisor de {a}.',
+      optionAria: 'Dividir {a} entre {b}'
     }
   }, 'es');
 })();

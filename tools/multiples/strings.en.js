@@ -2,7 +2,7 @@
    Calculia — Multiples: texts (EN)
    Language file, loaded from index.html.
    Short sentences, one idea per sentence. The numbers that change in
-   the game are in braces: {a}, {b}, {m}…
+   the questions are in braces: {a}, {b}, {m}…
    ============================================================ */
 (function () {
   'use strict';
@@ -30,14 +30,12 @@
       5: { title: 'Example: multiply 3 by 1, 2, 3…', text: 'Each line is a multiplication. The marked result is a multiple of 3.' }
     },
 
-    /* The practice: a game on the right of the explanation. */
-    practice: {
-      concept: 'A multiple of {a} comes from multiplying {a} by another number.',
-      ask: 'Tap a number. We multiply it by {a}.',
-      pickAria: 'Multiply {a} by {b}',
-      why: 'So {m} is a multiple of {a}.',
-      trail: 'The multiples of {a} you have so far:',
-      other: 'Another starting number'
+    /* The test: ten questions, one per screen. Each question gives four numbers to choose from. */
+    quiz: {
+      ask: 'Which of these numbers is a multiple of {d}?',
+      hint: 'Multiply {d} by 1, 2, 3… and see which one comes up.',
+      right: '{m} = {d} × {k}. So {m} is a multiple of {d}.',
+      optionAria: 'Choose {b}'
     }
   }, 'en');
 })();

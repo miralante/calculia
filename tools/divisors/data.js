@@ -4,13 +4,13 @@
    divisions of `each` by 1 to `count`, one per line, as text; each line says
    whether the division is whole, or what is left over). No pictures. The texts
    are in strings.<locale>.js (intro.<n>.title and intro.<n>.text).
-   Practice: the game draws its starting number from `numbers` (1 to 9) and
-   the user picks the other one from the same list (see app.js).
+   Test: each question gives a starting number from `starts`, and four numbers
+   from `numbers` (see app.js).
    ============================================================ */
 var DATA = {
   numbers: [1, 2, 3, 4, 5, 6, 7, 8, 9],
 
-  /* The partner's own numbers: the app chooses one of these, the user chooses a divisor from `numbers`. */
+  /* The starting numbers of the test questions: each question asks for a divisor of one of them. */
   starts: [6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 24],
 
   intro: [

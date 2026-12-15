@@ -1,12 +1,11 @@
 /* ============================================================
    Calculia — Primo o compuesto
-   Two stages: the explanation, then the game (config.pairedPractice), one
-   after the other, never side by side. The explanation slides are
-   interactive: the user arranges dots in rows, and taps the composite (or
-   prime) numbers on a grid of 1 to 20. The game draws a starting number
-   from 2 to 9; the user picks another from the same list; the product is
-   shown, and why it is composite. The data is in data.js and the texts in
-   strings.<locale>.js.
+   Two stages: the explanation, then the test (mode 'options', one question
+   per screen, ten in all). The explanation slides are interactive: the user
+   arranges dots in rows, and taps the composite (or prime) numbers on a grid of
+   1 to 20. Each test question asks for the prime, or for the composite, among
+   four numbers. The first right answer is a star. The data is in data.js and
+   the texts in strings.<locale>.js.
    ============================================================ */
 (function () {
   'use strict';
@@ -14,7 +13,6 @@
   var t = App.i18n.t;
   var fill = App.utils.fill;
   var shuffled = App.utils.shuffle;
-  var $ = App.utils.$;
 
   /* ---- Numbers ----
      Nothing that can be worked out is stored: whether a number is prime
@@ -181,88 +179,53 @@
     if (cell) tapCell(cell);
   });
 
-  /* ---- Practice: a game, on the left of the explanation -------------------
-     A starting number is drawn at random from DATA.numbers (2 to 9). The user
-     picks another number from the same list; the product is shown, and why it
-     is composite. The first answer for each starting number gives one star.
-     «Otro número de partida» draws a new starting number. */
-  var PRACTICE_HTML = [
-    '<section id="screenGame" data-body="screenGame" class="hidden stack">',
-    '  <p class="instruction" data-i18n="practice.pick">Elige otro número del 2 al 9.</p>',
-    '  <div class="card centered stack pc-game">',
-    '    <p data-i18n="practice.start">Número de partida</p>',
-    '    <p class="pc-start" id="pcStart" aria-live="polite"></p>',
-    '    <div class="pc-picker" id="pcPicker"></div>',
-    '    <p class="pc-result" id="pcResult" aria-live="polite"></p>',
-    '    <p class="pc-why" id="pcWhy" aria-live="polite"></p>',
-    '  </div>',
-    '  <button type="button" class="btn btn-secondary" id="practiceOther" data-i18n="practice.other">Otro número de partida</button>',
-    '</section>'
-  ].join('\n');
+  /* ---- The test: ten questions, prime or composite in turn ----------------
+     Odd questions ask for the prime among four numbers, even ones for the composite.
+     The right answer is taken from DATA.primes or DATA.composites; the three wrong
+     answers from the other list. */
+  var ROUND = 10;
+  var round = null;
 
-  /* The context of the activity and the starting number of the round. Set on the first start. */
-  var game = null;
-
-  /* A starting number from DATA.numbers, different from the last one. */
-  function drawStart(last) {
-    var list = DATA.numbers;
-    var a;
-    do { a = list[Math.floor(Math.random() * list.length)]; } while (list.length > 1 && a === last);
-    return a;
+  function drawQuestion(index) {
+    var prime = index % 2 === 0;
+    var right = shuffled((prime ? DATA.primes : DATA.composites).slice())[0];
+    var wrong = shuffled((prime ? DATA.composites : DATA.primes).slice()).slice(0, 3);
+    return { prime: prime, n: right, wrong: wrong };
   }
 
-  /* The number picker: the numbers from 2 to 9, as buttons, in a new random order each time it is shown. */
-  function paintPicker() {
-    var picker = $('#pcPicker');
-    picker.innerHTML = '';
-    shuffled(DATA.numbers.slice()).forEach(function (b) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn btn-secondary pc-pick';
-      btn.textContent = String(b);
-      btn.setAttribute('aria-label', fill(t('practice.pickAria'), { a: game.a, b: b }));
-      btn.addEventListener('click', function () { answer(b); });
-      picker.appendChild(btn);
-    });
+  /* The round: ten questions, drawn when the test starts. */
+  function buildRound() {
+    round = [];
+    for (var i = 0; i < ROUND; i += 1) round.push(drawQuestion(i));
+    return round.map(function (q) { return q.prime ? 'prime' : 'composite'; });
   }
 
-  /* A new starting number: the result is cleared and the picker is shown again. */
-  function newRound() {
-    game.a = drawStart(game.a);
-    game.answered = false;
-    $('#pcStart').textContent = String(game.a);
-    $('#pcResult').textContent = '';
-    $('#pcWhy').textContent = '';
-    paintPicker();
-  }
-
-  /* The user picked b: the product, and why it is composite. */
-  function answer(b) {
-    var a = game.a;
-    var m = a * b;
-    $('#pcResult').textContent = fill(t('practice.result'), { a: a, b: b, m: m });
-    $('#pcWhy').textContent = fill(t('practice.why'), { a: a, b: b, m: m });
-    if (!game.answered) {
-      game.answered = true;
-      game.ctx.progress.stars += 1;
-      game.ctx.save();
-      game.ctx.paintStars();
-    }
-  }
-
-  /* The practice starts with a new starting number. The fixed button is wired once, the first time. */
-  function startPractice(ctx) {
-    if (!game) {
-      game = { ctx: ctx, a: null, answered: false };
-      $('#practiceOther').addEventListener('click', newRound);
-    }
-    newRound();
-    ctx.show('#screenGame');
+  /* One question: the four numbers as answers. The hint says what the kind means; the explanation
+     shows why the right number is prime (only 1 and itself) or composite (a product). */
+  function makeQuestion(type, index) {
+    var q = round[index];
+    var n = q.n;
+    var a = q.prime ? 0 : smallestFactor(n);
+    var b = q.prime ? 0 : n / a;
+    return {
+      prompt: t(q.prime ? 'quiz.askPrime' : 'quiz.askComposite'),
+      hint: t(q.prime ? 'quiz.hintPrime' : 'quiz.hintComposite'),
+      explanation: q.prime ? fill(t('quiz.primeRight'), { n: n }) : fill(t('quiz.compositeRight'), { n: n, a: a, b: b }),
+      options: [n].concat(q.wrong).map(function (x) {
+        return {
+          html: String(x),
+          aria: fill(t('quiz.optionAria'), { n: x }),
+          correct: x === n
+        };
+      })
+    };
   }
 
   App.activityFlow.setup({
     toolId: 'prime-composite',
-    pairedPractice: true,
+    test: 'options',
+    socratic: true,
+    pairedTest: true,
     real: [],
     skipReal: true,
     intro: DATA.concepts.map(function (concept) { return { visual: concept }; }),
@@ -271,8 +234,7 @@
       return { title: t('concept.' + id + '.title'), text: t('concept.' + id + '.text') };
     },
     visualHtml: visualHtml,
-    extraMarkup: PRACTICE_HTML,
-    extraScreens: ['#screenGame'],
-    ownTest: startPractice
+    buildRound: buildRound,
+    makeQuestion: makeQuestion
   });
 })();

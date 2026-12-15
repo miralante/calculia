@@ -2,7 +2,7 @@
    Calculia — Divisibility: texts (EN)
    Locale-specific file. Loaded from index.html.
    Short sentences, one idea per sentence (UNE 153101). The numbers that
-   change in the games go between braces: {n}, {d}, {q}…
+   change in the questions go between braces: {n}, {d}, {q}…
    ============================================================ */
 (function () {
   'use strict';
@@ -14,13 +14,10 @@
 
     ui: {
       visualAria: 'Divisions that show whether they come out exact.',
-      divChoice: '÷ {d}',
       lineExact: '{n} ÷ {d} = {q}',
       lineRest: '{n} ÷ {d} = {q}, {r} left over',
       exactTag: 'comes out exact',
       restTag: '{r} left over',
-      teacherStart: 'I choose {n}. You choose a divisor: 2, 3, 5 or 10.',
-      teacherNext: 'I choose another number',
       digitsInstruction: 'Add the digits of {n}.',
       digitsResult: '{parts} = {s}',
       ballsInstruction: '{n} balls in groups of {d}.',
@@ -36,7 +33,13 @@
       ruleCard10: 'Rule for 10: if it ends in 0, it divides exactly by 10.'
     },
 
-    /* The explanation: one idea per slide. The games of each rule are in the practice (data.js and app.js). */
+    /* The test: ten questions, one per screen. */
+    quiz: {
+      ask: 'Which of these numbers is divisible by {d}?',
+      optionAria: 'Choose {n}'
+    },
+
+    /* The explanation: one idea per slide. */
     intro: {
       1: { title: 'Divisible: it comes out exact', text: '12 ÷ 3 = 4: nothing is left over. So 12 is divisible by 3.' },
       2: { title: 'Not divisible: something is left over', text: '13 ÷ 3 = 4 with 1 left over. That 1 is the remainder. So 13 is not divisible by 3.' },
@@ -49,7 +52,7 @@
       9: { title: 'What is left over is the remainder', text: '13 ÷ 5 = 2 with 3 left over. That 3 is the remainder: it does not fill a group of 5.' }
     },
 
-    /* The games: the answers of the rule each one puts in place. */
+    /* The answers of each rule, given in the explanation of a question. */
     q: {
       rule: {
         sumExplain: 'The digits of {n} are {a} and {b}: {a} + {b} = {s}.',

@@ -2,7 +2,7 @@
    Calculia — Divisors: texts (EN)
    Language file, loaded from index.html.
    Short sentences, one idea per sentence. The numbers that change in
-   the game are in braces: {a}, {b}, {m}, {k}, {q}, {r}…
+   the questions are in braces: {a}, {b}, {m}, {k}, {q}, {r}…
    ============================================================ */
 (function () {
   'use strict';
@@ -28,16 +28,12 @@
       4: { title: 'Example: divide 8 by 1, 2, 3…', text: 'If the division comes out exact, it is a divisor. If something is left over, it is not.' }
     },
 
-    /* The practice: a game on the right of the explanation. */
-    practice: {
-      start: 'I choose this number',
-      pick: 'Now you choose a number from 1 to 9. It is the divisor.',
-      pickAria: 'Divide {a} by {b}',
-      partner: 'I chose {a} and you chose {b}. Let us divide {a} by {b}:',
-      listTitle: 'The divisions of {a}:',
-      why: '{a} ÷ {b} is a whole division: nothing is left over. So {b} is a divisor of {a}.',
-      whyNo: '{a} ÷ {b} is not whole: {r} is left over. So {b} is not a divisor of {a}.',
-      other: 'Another starting number'
+    /* The test: ten questions, one per screen. Each question gives a number and four answers. */
+    quiz: {
+      ask: 'Pick the number that divides {a} exactly.',
+      hint: 'Divide {a} by each number. The one that comes out exact is a divisor.',
+      right: '{a} ÷ {b} = {q}. Nothing is left over: {b} is a divisor of {a}.',
+      optionAria: 'Divide {a} by {b}'
     }
   }, 'en');
 })();

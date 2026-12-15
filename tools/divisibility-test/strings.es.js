@@ -2,7 +2,7 @@
    Calculia — Divisibilidad: textos (ES)
    Archivo específico del idioma. Se carga desde index.html.
    Frases cortas, una idea por frase (UNE 153101). Los números que
-   cambian en los juegos van entre llaves: {n}, {d}, {q}…
+   cambian en las preguntas van entre llaves: {n}, {d}, {q}…
    ============================================================ */
 (function () {
   'use strict';
@@ -14,13 +14,10 @@
 
     ui: {
       visualAria: 'Divisiones que muestran si salen exactas.',
-      divChoice: '÷ {d}',
       lineExact: '{n} ÷ {d} = {q}',
       lineRest: '{n} ÷ {d} = {q}, sobra {r}',
       exactTag: 'sale exacto',
       restTag: 'sobra {r}',
-      teacherStart: 'Yo elijo el {n}. Elige tú un divisor: 2, 3, 5 o 10.',
-      teacherNext: 'Yo elijo otro número',
       ruleCard2: 'Regla del 2: si acaba en par, se divide entre 2.',
       ruleCard3: 'Regla del 3: suma las cifras. Si da múltiplo de 3, el número también.',
       ruleCard5: 'Regla del 5: si acaba en 0 o 5, sale exacto.',
@@ -36,7 +33,13 @@
       decimalSep: ','
     },
 
-    /* La explicación: una idea por diapositiva. Los juegos de cada regla están en la práctica (data.js y app.js). */
+    /* El test: diez preguntas, una por pantalla. */
+    quiz: {
+      ask: '¿Cuál de estos números es divisible entre {d}?',
+      optionAria: 'Elegir {n}'
+    },
+
+    /* La explicación: una idea por diapositiva. */
     intro: {
       1: { title: 'Divisible: sale exacto', text: '12 ÷ 3 = 4: no sobra nada. Por eso 12 es divisible entre 3.' },
       2: { title: 'No divisible: sobra algo', text: '13 ÷ 3 = 4 y sobra 1. Ese 1 es el resto. Por eso 13 no es divisible entre 3.' },
@@ -49,7 +52,7 @@
       9: { title: 'Lo que sobra es el resto', text: '13 ÷ 5 = 2 y sobra 3. Ese 3 es el resto: no llena un grupo de 5.' }
     },
 
-    /* Los juegos: las respuestas de la regla que se pone en cada uno. */
+    /* Las respuestas de cada regla, en la explicación de una pregunta. */
     q: {
       rule: {
         sumExplain: 'Las cifras de {n} son {a} y {b}: {a} + {b} = {s}.',

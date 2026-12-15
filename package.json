@@ -13,6 +13,7 @@
     "test:quantities": "node scripts/browser/quantities-points-test.js",
     "test:probability": "node scripts/checks/probability-test.js && playwright test tests/probability.spec.js",
     "test:venn": "node scripts/checks/venn-test.js && playwright test tests/venn.spec.js",
+    "test:divisors-family": "node scripts/checks/divisors-family-test.js && playwright test tests/divisors-family.spec.js",
     "test:temperature": "node scripts/checks/temperature-test.js && playwright test tests/temperature.spec.js",
     "test:los-numeros": "node scripts/checks/los-numeros-test.js && node scripts/browser/los-numeros-ui-test.js",
     "test:ordinals-ui": "node scripts/browser/ordinals-ui-test.js",

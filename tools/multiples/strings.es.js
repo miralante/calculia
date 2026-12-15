@@ -2,7 +2,7 @@
    Calculia — Múltiplos: textos (ES)
    Archivo específico del idioma. Se carga desde index.html.
    Frases cortas, una idea por frase (UNE 153101). Los números que
-   cambian en el juego van entre llaves: {a}, {b}, {m}…
+   cambian en las preguntas van entre llaves: {a}, {b}, {m}…
    ============================================================ */
 (function () {
   'use strict';
@@ -30,14 +30,12 @@
       5: { title: 'Ejemplo: multiplica el 3 por 1, 2, 3…', text: 'Cada línea es una multiplicación. El resultado marcado es un múltiplo de 3.' }
     },
 
-    /* La práctica: un juego a la derecha de la explicación. */
-    practice: {
-      concept: 'Un múltiplo de {a} sale al multiplicar {a} por otro número.',
-      ask: 'Toca un número. Lo multiplicamos por {a}.',
-      pickAria: 'Multiplicar {a} por {b}',
-      why: 'Por eso {m} es múltiplo de {a}.',
-      trail: 'Los múltiplos de {a} que ya tienes:',
-      other: 'Otro número de partida'
+    /* El test: diez preguntas, una por pantalla. Cada pregunta da cuatro números para elegir. */
+    quiz: {
+      ask: '¿Cuál de estos números es múltiplo de {d}?',
+      hint: 'Multiplica {d} por 1, 2, 3… y mira cuál sale.',
+      right: '{m} = {d} × {k}. Por eso {m} es múltiplo de {d}.',
+      optionAria: 'Elegir {b}'
     }
   }, 'es');
 })();

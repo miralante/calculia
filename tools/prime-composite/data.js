@@ -10,13 +10,11 @@
    The texts are in strings.<locale>.js (concept.<id>.title and .text).
    The taps are handled in app.js.
 
-   Practice: the game draws its starting number from `numbers` (2 to 9) and
-   the user picks the other one from the same list (see app.js).
-   `primes` and `composites` are checked at start-up (app.js).
+   Test: each question asks for a prime or a composite among four numbers. The
+   right answer comes from `primes` or `composites` (see app.js). Both lists are
+   checked at start-up (app.js).
    ============================================================ */
 var DATA = {
-  numbers: [2, 3, 4, 5, 6, 7, 8, 9],
-
   concepts: [
     { id: 'composite', kind: 'rows', n: 6 },
     { id: 'compositeMult', kind: 'arrays', list: [[2, 2], [2, 3], [2, 4], [3, 3]] },

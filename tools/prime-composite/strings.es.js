@@ -3,7 +3,7 @@
    Archivo específico del idioma. Mismas claves que strings.en.js.
    Se carga desde index.html. Primero los compuestos, luego los primos.
    Frases cortas, una idea por frase (UNE 153101). Los números que
-   cambian en el juego van entre llaves: {a}, {b}, {m}, {n}…
+   cambian en las preguntas van entre llaves: {a}, {b}, {m}, {n}…
    ============================================================ */
 (function () {
   'use strict';
@@ -71,14 +71,15 @@
       done: '¡Muy bien! Los has encontrado todos.'
     },
 
-    /* La práctica: un juego a la izquierda de la explicación. */
-    practice: {
-      start: 'Número de partida',
-      pick: 'Elige otro número del 2 al 9.',
-      pickAria: 'Multiplicar {a} por {b}',
-      result: '{a} × {b} = {m}',
-      why: '{m} es compuesto: sale al multiplicar {a} por {b}. Tiene más de dos divisores, así que no es primo.',
-      other: 'Otro número de partida'
+    /* El test: diez preguntas, una por pantalla. Cada pregunta da cuatro números para elegir. */
+    quiz: {
+      askPrime: '¿Cuál de estos números es primo?',
+      askComposite: '¿Cuál de estos números es compuesto?',
+      hintPrime: 'Un primo solo se divide entre 1 y él mismo.',
+      hintComposite: 'Un compuesto se divide también entre otro número, además de 1 y él mismo.',
+      primeRight: '{n} solo se divide entre 1 y {n}. Por eso es primo.',
+      compositeRight: '{n} = {a} × {b}. Se divide también entre {a}. Por eso es compuesto.',
+      optionAria: 'Elegir {n}'
     }
   }, 'es');
 })();
