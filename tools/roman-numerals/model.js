@@ -130,16 +130,11 @@
     return DATA.numbers.filter(function (x) { return x.n >= level.min && x.n <= level.max; });
   }
 
+  /* The practice levels: every level of the activity except the mixed test. */
   function baseLevels() {
-    var out = [];
-    DATA.levels.forEach(function (n) {
-      if (n.pool === 'group') {
-        if (n.sublevels) out = out.concat(n.sublevels);
-      } else if (n.pool !== 'random' && n.mode !== 'random') {
-        out.push(n);
-      }
+    return DATA.levels.filter(function (n) {
+      return n.pool !== 'random' && n.mode !== 'random';
     });
-    return out;
   }
 
   function entryKey(entry) {
@@ -168,7 +163,9 @@
     }
     var pool = sourcePool(level);
     var reps = DATA.repetitions || 1;
-    var picked = App.utils.shuffle(pool).slice(0, DATA.perRound).map(function (item) {
+    /* A round has DATA.perRound questions (ten, the suite's standard): the practice
+       takes perRound / repetitions different items and each one comes `repetitions` times. */
+    var picked = App.utils.shuffle(pool).slice(0, DATA.perRound / reps).map(function (item) {
       return { item: item, mode: level.mode };
     });
     var repeated = [];

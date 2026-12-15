@@ -41,13 +41,8 @@
      toca a esta pregunta. */
   var currentHint = null;
 
-  var glue = App.activityGlue({
-    toolId: TOOL_ID,
-    progress: function () { return progress; },
-    starsEl: function () { return starsEl; },
-    show: function (el) { show(el); }
-  });
-  var save = glue.save, paintStars = glue.paintStars;
+  function save() { App.activityCore.save(TOOL_ID, progress); }
+  function paintStars() { App.activityCore.paintStars(progress, starsEl); }
 
 
   /* Determina el nivel según el progress: cada ronda completada, sube un nivel. */
@@ -186,7 +181,8 @@
 
   function endRound() {
     screenTest.classList.add('hidden');
-    glue.endRound();
+    progress.completedRounds = (progress.completedRounds || 0) + 1;
+    App.activityCore.celebrate(progress, TOOL_ID, null, null);
   }
 
   /* Events */

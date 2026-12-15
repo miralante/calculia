@@ -22,13 +22,12 @@
      "Siglo XX — el que vivió la llegada a la Luna" vive en
      strings.<locale>.js bajo famous.<factKey>.
    DATA.perRound = tamaño de cada ronda de test.
-   DATA.levels = [{ id, pool, min, max, mode, stars, sublevels? }]
+   DATA.levels = [{ id, pool, min, max, mode, stars }]: los niveles de la
+     actividad, en orden (ver el bloque de levels más abajo).
      - pool 'numbers' (por defecto): la ronda sale de DATA.numbers
        filtrado por min/max. pool 'monarchs': la ronda sale de
        DATA.monarchs[locale actual]. pool 'random': cada item se
-       elige al azar de cualquiera de las otras pools. pool 'group':
-       el botón representa un grupo de sub-levels encadenados
-       (sublevels: [...]).
+       elige al azar de cualquiera de los niveles de práctica.
      - mode 'romanToNumber': se ve el número romano, se elige el
        número normal (1-10 en nivel 1, 11-21 en nivel 2).
      - mode 'centuryToNumber': se ve "Siglo {roman}", se elige a
@@ -42,24 +41,16 @@
      - mode 'monarchToNumber': se ve el name real de un rey o
        reina (p. ej. "Felipe VI"), se elige el número que representa
        su numeral romano.
-     - sublevels (opcional): si está presente, el botón del menú
-       representa un GRUPO de levels encadenados. Al terminar cada
-       sub-nivel la actividad pasa automáticamente al next
-       dentro del mismo grupo, sin volver al menú — reduce la
-       "fatiga de elección" mostrando solo 3 opciones en el menú en
-       lugar de 6, mientras se conserva la progresión gradual (regla
-       13) dentro del grupo: cada sub-nivel sigue cambiando solo una
-       variable cada vez.
-     Progresión gradual (regla 13): dentro de cada grupo, cada
-     sub-nivel cambia una sola variable — first el rango (nivel
-     1→2: 1-10 a 11-21), luego el contexto de "siglo" (nivel 3),
-     luego la dirección de la question (nivel 4), luego la fuente
-     pasa de siglos a reyes/reinas reales (nivel 5). pool 'random'
-     mezcla los 5 modos base para que el usuario no memorice el
-     orden.
+
+     Progresión gradual (regla 13): cada nivel cambia una sola variable
+     respecto al anterior: primero el rango (nivel 1→2: 1-10 a 11-21),
+     luego el contexto de "siglo" (nivel 3), luego la dirección de la
+     pregunta (nivel 4), luego la fuente pasa de siglos a reyes y reinas
+     (nivel 5). El test (pool 'random') mezcla los cinco modos base para
+     que el usuario no memorice el orden.
    app.js filtra DATA.numbers por nivel.min/max (o usa
    DATA.monarchs para pool 'monarchs') para generar cada ronda; las
-   opciones incorrect salen de otros elementos del mismo grupo,
+   opciones incorrectas salen de los valores de sus propias piezas,
    nunca inventadas. Cada ronda se reordena al iniciar y, en modo
    'random', los items también se mezclan entre levels.
    Algunos siglos notables (5, 15, 18, 19, 20, 21 — mismas claves en
@@ -248,36 +239,29 @@ var DATA = {
   /* Cada item de práctica se repite exactamente N veces durante la
      ronda de práctica antes del test. Mantenerlo en 2 es la
      calibración actual: suficiente para asentar la mecánica sin
-     aburrir. El test (nivel 'random') no aplica esta repetición:
-     cada item aparece una sola vez para evaluar lo aprendido. */
+     aburrir. La ronda tiene perRound preguntas (diez, el estándar de
+     la suite): la práctica toma perRound / repetitions items distintos
+     (cinco, cada uno dos veces). El test (nivel 'random') no aplica esta
+     repetición: cada item aparece una sola vez para evaluar lo aprendido. */
   repetitions: 2,
-  /* Grupos visibles en el menú. Cada grupo se presenta como un único
-     botón para reducir la fatiga de elección (el menú mostraba antes
-     6 opciones; ahora muestra 3). Cuando el grupo tiene
-     'sublevels', la actividad los encadena automáticamente sin
-     volver al menú entre ellos, conservando la progresión gradual
-     (regla 13): cada sub-nivel cambia solo una variable.
+  /* Los niveles de la actividad, en orden. Cada ronda terminada sube un
+     nivel (roundsByActivity, ver app.js): primero se aprende a leer,
+     después a aplicar y el último nivel es el test, que mezcla los cinco
+     modos base. Antes había tres grupos con sub-niveles encadenados;
+     ahora cada sub-nivel es un nivel del flujo.
 
-     - read   = aprender a leer números romanos (1-10 → 11-21)
-     - apply  = aplicar el número romano en contexto real (siglo →
-                escribir romano → reyes/reinas)
-     - random = mezcla los 5 modos base en orden aleatorio */
+     - level1  símbolos I, V, X (1-10)
+     - level2  números del 11 al 21
+     - level3  ¿en qué siglo estamos? (siglo → número)
+     - level4  escribir el número en romano
+     - level5  reyes y reinas (nombre → número)
+     - test    mezcla los 5 modos base en orden aleatorio */
   levels: [
-    {
-      id: 'read', pool: 'group', stars: 1,
-      sublevels: [
-        { id: 'level1', pool: 'numbers', min: 1, max: 10, mode: 'romanToNumber', stars: 1 },
-        { id: 'level2', pool: 'numbers', min: 11, max: 21, mode: 'romanToNumber', stars: 2 }
-      ]
-    },
-    {
-      id: 'apply', pool: 'group', stars: 3,
-      sublevels: [
-        { id: 'level3', pool: 'numbers', min: 1, max: 21, mode: 'centuryToNumber', stars: 2 },
-        { id: 'level4', pool: 'numbers', min: 1, max: 21, mode: 'numberToRoman', stars: 3 },
-        { id: 'level5', pool: 'monarchs', mode: 'monarchToNumber', stars: 3 }
-      ]
-    },
+    { id: 'level1', pool: 'numbers', min: 1, max: 10, mode: 'romanToNumber', stars: 1 },
+    { id: 'level2', pool: 'numbers', min: 11, max: 21, mode: 'romanToNumber', stars: 2 },
+    { id: 'level3', pool: 'numbers', min: 1, max: 21, mode: 'centuryToNumber', stars: 2 },
+    { id: 'level4', pool: 'numbers', min: 1, max: 21, mode: 'numberToRoman', stars: 3 },
+    { id: 'level5', pool: 'monarchs', mode: 'monarchToNumber', stars: 3 },
     { id: 'test', pool: 'random', mode: 'random', stars: 2 }
   ],
   decompose: decompose

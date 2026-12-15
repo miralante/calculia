@@ -10,14 +10,8 @@
     title: '🧩 Adivinanzas',
     instruction: 'Lee la adivinanza. Después elige la respuesta.',
     question: '¿Qué es?',
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has ganado {n} {nWord}. Ahora tienes {stars} {starsWord}.',
-    explicacionCorrecta: '✅ ¡Correcto! La respuesta es: ',
-    explicacionIncorrectaA: '❌ ',
-    explicacionIncorrectaB: ' no es correcto. La respuesta correcta es: ',
-    pista: '🤔 «{elegida}» no encaja con la adivinanza. Vuelve a leer la pista: ',
-    refuerzoTitulo: 'Refuerzo',
-    refuerzoIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
+    pistaAdivinanza: '🤔 Esa respuesta no encaja con la adivinanza. Vuelve a leer la pista con calma.',
+    explicacionSolucion: '💡 La respuesta es: {r}.',
     transfer: 'Te servirá para pensar con ingenio en el día a día. A veces la solución es más sencilla de lo que parece.'
   }, 'es');
 })();

@@ -14,7 +14,7 @@
    the load with net::ERR_FAILED ("No se puede acceder a este sitio")
    on every activity link. Reproduced against production with a one-off probe (removed; see git history).
    ============================================================ */
-var VERSION = 'calculia-v1031';
+var VERSION = 'calculia-v1032';
 
 var FILES = [
   './',
@@ -57,7 +57,6 @@ var FILES = [
   './assets/js/storage.js',
   './assets/js/feedback.js',
   './assets/js/activity-core.js',
-  './assets/js/activity-glue.js',
   './assets/js/number-sort.js',
   './assets/js/number-sort-game.js',
   './assets/js/word-problems.js',
@@ -525,14 +524,11 @@ var FILES = [
   './tools/roman-numerals/app.js',
   './tools/roman-numerals/decomposition.js',
   './tools/roman-numerals/model.js',
-  './tools/roman-numerals/screens.js',
   './tools/roman-numerals/data.js',
   './tools/roman-numerals/strings.es.js',
   './tools/roman-numerals/strings.en.js',
+  './tools/roman-numerals/stages.js',
   './tools/roman-numerals/styles.css',
-  './tools/roman-numerals/screens-carousel.js',
-  './tools/roman-numerals/screens-famous.js',
-  './tools/roman-numerals/screens-reminder.js',
   './tools/stories/',
   './tools/stories/app.js',
   './tools/stories/data.js',
@@ -1050,7 +1046,6 @@ var FILES = [
   './assets/js/numbers-counter.js',
   './assets/css/numbers.css',
   // shared shell files added by scripts/dev/sync-sw-files.js
-  './assets/js/learn-stages.js',
 ];
 
 /* Cloudflare answers EVERY "/x.html" URL with a 307 to its extensionless form

@@ -60,7 +60,7 @@ module.exports = function (ctx) {
      read what an activity does read them all, because a split moves the code, not the behaviour.
      places.js: the drawing of the places of a number and the game of putting the labels in their
      place (tools/numbers-units). */
-  var EXTRA_MODULES = ['model.js', 'comma.js', 'screens.js', 'counter.js', 'art.js', 'figures.js', 'questions.js', 'groups.js', 'typing.js', 'drawing.js', 'faces.js', 'activities.js', 'decomposition.js', 'words.js', 'helpers.js', 'generators.js', 'intro.js', 'visuals.js', 'places.js', 'screens-carousel.js', 'screens-famous.js', 'screens-reminder.js'];
+  var EXTRA_MODULES = ['model.js', 'comma.js', 'screens.js', 'counter.js', 'art.js', 'figures.js', 'questions.js', 'groups.js', 'typing.js', 'drawing.js', 'faces.js', 'activities.js', 'decomposition.js', 'words.js', 'helpers.js', 'generators.js', 'intro.js', 'visuals.js', 'places.js', 'stages.js'];
 
   function slugCode(dir) {
     var text = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');

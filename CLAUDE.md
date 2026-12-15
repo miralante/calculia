@@ -362,8 +362,9 @@ The header «← Volver» stays as the only exit.
 
 The flows give this screen for free: `activity-flow-options.js` and
 `activity-flow-gallery.js` call it, and `word-problems.js` too. Hand-rolled activities
-call `glue.endRound()` from `App.activityGlue`, and pass `again` in the host object
-(the round to start on "A por más").
+count the round (`progress.completedRounds += 1`) and call
+`App.activityCore.celebrate(progress, TOOL_ID, null, onAgain)`, where `onAgain` is the round
+to start on "A por más" (or null).
 
 The achievement carries only the short congratulation (the star, and at most
 `feedback.success` "¡Muy bien!") plus the progress line. The explanation and its list

@@ -38,6 +38,7 @@
      levels change. */
   var ROMAN_TOOL = 'roman-numerals';
   var ROMAN_LEVELS = ['level1', 'level2', 'level3', 'level4', 'level5', 'test'];
+  var ROMAN_ACTIVITY = 'numerals';
 
   App.i18n.register({
     achievementNew: 'Nuevo logro: {name}',
@@ -67,18 +68,22 @@
     achievementPerfectRoundDesc: 'Finish a round without a single mistake.'
   }, 'en');
 
-  /* Rounds finished in one activity's saved progress. Most activities
-     count them in completedRounds; Roman Numerals counts them per level
-     in completed { levelId: n }. */
+  /* Rounds finished in one activity's saved progress: every activity
+     counts them in completedRounds (the flow and the glue both add to it). */
   function roundsOf(data) {
-    var total = (data && typeof data.completedRounds === 'number') ? data.completedRounds : 0;
-    var done = data && data.completed;
-    if (done && typeof done === 'object') {
-      Object.keys(done).forEach(function (k) {
-        if (typeof done[k] === 'number') total += done[k];
-      });
-    }
-    return total;
+    return (data && typeof data.completedRounds === 'number') ? data.completedRounds : 0;
+  }
+
+  /* Roman Numerals is done level by level: a level counts once the
+     activity has got past it, that is, once its rounds reach its position
+     in the list (roundsByActivity, see tools/roman-numerals/app.js). */
+  function romanLevelsOf(data) {
+    var done = data && data.roundsByActivity ? data.roundsByActivity[ROMAN_ACTIVITY] : 0;
+    var out = {};
+    ROMAN_LEVELS.forEach(function (id, i) {
+      out[id] = typeof done === 'number' && done >= i + 1;
+    });
+    return out;
   }
 
   function starsOf(data) {
@@ -114,7 +119,7 @@
     return {
       stars: App.storage.totalStars(),
       rounds: rounds,
-      roman: App.storage.get(ROMAN_TOOL).completed || {},
+      roman: romanLevelsOf(App.storage.get(ROMAN_TOOL)),
       perfect: !!(extra && extra.perfect)
     };
   }

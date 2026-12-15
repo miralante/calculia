@@ -153,8 +153,9 @@ be reopened during the round, and coming back from it does not restart
 the round. Keeping the rule in view is not cheating — memorising it is
 not the goal, using it is.
 
-References in the code: Roman Numerals (`introScreen` → `famousScreen` →
-`reminderScreen` → quiz, with the I/V/X table as a permanent hint), The
+References in the code: Roman Numerals (the flow's stages: the symbol slides, the
+famous numerals, the reminder with the I/V/X table, then the quiz; the slides are in
+`stages.js`), The
 Clock (`screenLearn`, each hand in its own colour with a label) and Math
 Tables (`screenLearn`, the table with dots before practising it).
 

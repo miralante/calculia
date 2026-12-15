@@ -160,16 +160,8 @@
   }
 
   /* The comma module is given the flow's progress and screens. A round of the exercise is
-     celebrated by the activity-glue helper, which the flow does not export. */
+     celebrated by the shared core (activity-core.js). */
   function startComma(ctx, activity) {
-    var glue = App.activityGlue({
-      toolId: TOOL_ID,
-      progress: function () { return ctx.progress; },
-      starsEl: function () { return $('#stars'); },
-      activity: function () { return activity; },
-      roundCorrect: function () { return comma.roundCorrect; },
-      show: function (el) { ctx.show(el); }
-    });
     var comma = App.fractionsMeasuresComma({
       progress: ctx.progress,
       save: function () { ctx.save(); },
@@ -180,7 +172,8 @@
       endRound: function () {
         ctx.progress.rounds = ctx.progress.rounds || {};
         ctx.progress.rounds[activity.id] = (ctx.progress.rounds[activity.id] || 0) + 1;
-        glue.endRound();
+        ctx.progress.completedRounds = (ctx.progress.completedRounds || 0) + 1;
+        App.activityCore.celebrate(ctx.progress, TOOL_ID, null, null);
       },
       showComma: function () { ctx.show('#screenGame'); },
       showMenu: function () { window.location.href = '../fractions-measures/'; }

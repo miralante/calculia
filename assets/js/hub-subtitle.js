@@ -8,7 +8,7 @@
    script: the flow reads the same attribute.
 
    App.hubSubtitle.apply() sets the subtitle again from the same attribute. It returns false when
-   the page has no such h1. A page whose menu comes back (App.menuSubtitle, activity-glue.js) calls
+   the page has no such h1. A page whose menu comes back (App.menuSubtitle, activity-core.js) calls
    it, so the name of the last sub-activity played does not stay in the header.
    ============================================================ */
 (function () {

@@ -1,51 +1,14 @@
 /* ============================================================
-   Calculia — Roman Numerals strings (EN)
-   Single-language file. Same keys as strings.es.js.
-   Loaded conditionally from index.html based on App.i18n.locale().
+   Calculia — Roman Numerals texts (EN)
+   Locale-specific file. Same keys as strings.es.js.
+   Loaded from index.html according to App.i18n.locale().
    ============================================================
-   Flow (see doc/en/spec.md §3.6, rule 13): the explanation is screenLearn
-   with three stages (learnExplain, learnReal, learnReminder); the round is screenTest.
-     1. learnExplain — what Roman numerals are and why they are
-        still used. A click-to-advance carousel of the 5 core
-        symbols/combinations (I, V, X, IV, VI).
-     2. learnReal — real, meaningful examples (a century, a
-        real monarch, a clock face) the person can cycle through
-        with Previous/Next, all still built only from I/V/X so
-        nothing here is out of scope yet.
-     3. learnReminder — the I/V/X table with the step-by-step
-        mechanics and the subtract rule (IV, IX…). NO audio: the
-        hint is the table itself, with colors linking each
-        letter to its decimal value.
-     4. levelsScreen — 3 activity groups: "Learn" (chains level
-        1 → 2), "Apply" (chains level 3 → 4 → 5) and "Test" (mixes
-        the 5 base modes). The first two group sub-levels to reduce
-        choice fatigue; after each sub-level the activity advances
-        to the next one within the same group without going back
-        to the menu, preserving the gradual progression (rule 13).
-
-   In the test (and in every mode), the 3 options are always:
-   the correct answer and the two components that build the
-   Roman numeral (its decimal values for number-answer modes, or
-   its individual letters for the numberToRoman mode). For VI
-   the distractors are 5 and 1 (the values of V and I); for XI
-   they are 10 and 1. If the numeral has only one unique letter
-   (I, V, X, XX…), the second slot is filled with another value
-   from the {1, 5, 10} set the activity teaches. So instead of
-   a fixed "0/∞" decoy, the distractors are the actual pieces
-   the answer is built from.
-
-   Each round shows the mechanics step-by-step (decomposition)
-   with one color per letter (I→blue, V→green, X→orange).
-   Socratic hints guide letter-by-letter ("How many I's do you
-   see?", "Is there a V behind?") instead of repeating the
-   number.
-
-   Practice with repetition: every item in a practice level is
-   shown exactly 2 times per round (in shuffled order) so the
-   mechanics settle in, and a failed answer immediately reveals
-   the colored decomposition with the total as on-the-spot help.
-   The "Test" level mixes the 4 base modes without repeating
-   items, evaluating what was practised.
+   Flow (assets/js/activity-flow.js, 'options' mode): the explanation
+   (introCard and the symbols), the real-life examples (the famous
+   Roman numerals), the reminder (the I/V/X table and the rules) and the
+   test (one question per slide). The keys ui.hintPrefix, ui.wrongPrefix
+   and ui.rightPrefix replace the engine's default texts for hints and
+   explanations.
    ============================================================ */
 (function () {
   'use strict';
@@ -53,19 +16,16 @@
   App.i18n.register({
     "title": "🏛️ Roman Numerals",
     "instruction": "Learn Roman numerals and use them to recognize centuries.",
-    "backToLevels": "← Back to levels",
 
-    /* ---------- Screen 1: introduction (symbol carousel) ---------- */
+    /* ---------- Explanation ---------- */
     "introTitle": "What Roman numerals are",
     "introText": "An ancient system that is still used on clocks and monuments.",
-    "introNext": "In real life →",
 
-    /* ---------- Screen 2: famous Roman numerals ---------- */
+    /* ---------- Real life: famous Roman numerals ---------- */
     "introFamousTitle": "A famous Roman numeral",
-    "introFamousSubtitle": "Look at this example:",
     "famousNext": "Learn the rule →",
 
-    /* ---------- Screen 3: reminder (the mechanics) ---------- */
+    /* ---------- Reminder (the value of each letter) ---------- */
     "referenceTitle": "Remember the value of each letter",
     "referenceText": "Before a bigger one, subtract. After, add.",
     "referenceNext": "Start practising →",
@@ -75,49 +35,34 @@
     "ruleSubtract": "If a smaller letter comes BEFORE a larger one, it subtracts:",
     "ruleAdd": "If it comes AFTER, it adds:",
 
-    /* ---------- Screen 4: levels ---------- */
-    /* Levels are grouped into 3 buttons (down from the previous 6)
-       to reduce choice fatigue. The first two options group
-       sub-levels that chain automatically, preserving the gradual
-       progression (rule 13): each sub-level still changes only one
-       variable at a time. */
-  btnMenu: "Back to start",
-    "test": "Test",
-    "level1": "Symbols I, V, X",
-    "level2": "Numbers 11 to 21",
-    "level3": "Which century is it?",
-    "level4": "Write the number in Roman",
-    "level5": "Kings and queens",
-    "read": "Learn the Roman numerals",
-    "apply": "Apply them in real life",
-
-    /* ---------- Quiz ---------- */
+    /* ---------- Questions ---------- */
     "whichNumber": "What number is this?",
     "whichCenturyNumber": "Which century is this?",
     "whichRoman": "What is the Roman numeral for this?",
     "whichMonarchNumber": "What number is in their name?",
     "centuryRomanLabel": "Century {roman}",
-    "correctExplanation": "✅ Correct!",
-    "wrongExplanationPrefix": "❌ That's not it. Look at the colors: ",
-    "hintHint": "🤔 Hint: ",
-    "finalSummary": "You earned {n} {nWord}. Now you have {stars} {starsWord}.",
-    /* Header and ending of the failed-question reinforcement: after
-       the normal round ends, the items the user got wrong are
-       replayed in a mini-round until every one is answered right.
-       Stars already earned are kept. */
-    "transfer": "This helps you read real Roman numerals: on plaques, books or centuries.",
 
-    /* Template for the final equals sign of a single-chunk example
-       (see formatEquals in app.js): {stars} = result. */
+    /* The flow's texts for each answer: the hint after the first miss,
+       the explanation after the second, and the confirmation of a right one. */
+    "ui": {
+      "hintPrefix": "🤔 Hint: ",
+      "wrongPrefix": "❌ That's not it. Look at the colors: ",
+      "rightPrefix": "✅ Correct! "
+    },
 
-    /* Carousel: each letter with its role and a usage example.
-       Letter mentions inside the caption use the {I}, {V} and
-       {X} placeholders; app.js substitutes them with colored
-       spans (blue/green/orange) so each part of the explanation
-       ("{V} is worth 5", "{I} is worth 1") reads with the
-       same color as the letter it refers to, matching the
-       big symbol above and the reminder's formula. In IV,
-       the {I} that subtracts is also colored red. */
+    /* Socratic hints by letter: they guide the mechanics instead of repeating the number. */
+    "pistaI":  "«{elegida}» is not the amount: how many I letters do you see? How much is each I worth?",
+    "pistaV":  "«{elegida}» does not match: is there a V? How much is it worth?",
+    "pistaX":  "«{elegida}» does not match: is there an X? How much is it worth?",
+    "pistaIV": "«{elegida}» is not the reading: an I sits BEFORE a V. Does it add or subtract?",
+    "pistaIX": "«{elegida}» is not the reading: an I sits BEFORE an X. Does it add or subtract?",
+    "pistaXI": "«{elegida}» does not add up: an X with an I after it. How much is 10 + 1?",
+    "pistaGeneral": "«{elegida}» is not the reading: count letter by letter. Which add and which subtract?",
+
+    /* Symbols of the explanation: each letter with its role and an example.
+       Letter mentions use the {I}, {V}, {X} markers; app.js replaces them with
+       coloured spans (blue, green, orange), and the I that subtracts in IV and
+       IX is red. */
     "carousel": {
       "i": { "label": "I", "caption": "{I} is worth {i}." },
       "v": { "label": "V", "caption": "{V} is worth {v}." },
@@ -128,11 +73,8 @@
       "xi": { "label": "XI", "caption": "If {I} comes after, it adds: {x} + {i} = {i11}." }
     },
 
-    /* Famous Roman numerals for meaningful learning. Each phrase
-       ends in ":" — the colored arithmetic formula ("10 plus 10,
-       which makes 20") is generated from the Roman numeral in
-       app.js (formulaColoreada), with each number in the color of
-       the letter that contributes it. */
+    /* Famous Roman numerals. Each phrase ends in ":"; the coloured formula
+       ("10+10=20, 20+1=21") is generated in stages.js from the Roman numeral. */
     "famous": {
       "century19": "In the 19th century the telephone was invented:",
       "century20": "The 20th century, when people landed on the Moon:",
@@ -144,43 +86,9 @@
       "felipe6": "King of Spain since 2014. The {I} adds:",
       "henry8": "King of England. The {I}'s add up:"
     },
-    /* Spoken phrase (TTS) per famous example. What the audio button
-       actually says. Lives here because the spoken phrasing differs
-       by language even when the visible label doesn't translate:
-       "Las XII" reads as "Las doce" in Spanish but in English the
-       natural clock phrase is "Twelve o'clock", which already
-       carries the number and isn't built by prefix+cardinal. Items
-       that don't appear here fall back to the generic
-       label-prefix + ordinal/cardinal recipe in app.js (which is
-       fine for monarchs — "Carlos III" / "Henry VIII" already
-       sound right with the ordinal appended). */
-    "famousSpeak": {
-      "century19": "Nineteenth century",
-      "century20": "Twentieth century",
-      "century21": "Twenty-first century",
-      "clock11": "Eleven o'clock",
-      "clock12": "Twelve o'clock"
-    },
-    /* Connector that separates the addends of the colored formula,
-       in math notation: "10+10+1=21". The numbers are generated
-       with their color from app.js; only the inter-addend
-       connector lives here. The formula ends with "=N", not
-       ", which makes N", also built by app.js. */
 
-    /* Socratic hints by letter, so the hint guides the mechanics
-       instead of just repeating the number. */
-    "pistaI":  "«{elegida}» is not the amount: how many I letters do you see? How much is each I worth?",
-    "pistaV":  "«{elegida}» does not match: is there a V? How much is it worth?",
-    "pistaX":  "«{elegida}» does not match: is there an X? How much is it worth?",
-    "pistaIV": "«{elegida}» is not the reading: an I sits BEFORE a V. Does it add or subtract?",
-    "pistaIX": "«{elegida}» is not the reading: an I sits BEFORE an X. Does it add or subtract?",
-    "pistaXI": "«{elegida}» does not add up: an X with an I after it. How much is 10 + 1?",
-    "pistaGeneral": "«{elegida}» is not the reading: count letter by letter. Which add and which subtract?",
-
-    /* Ordinals for centuries and monarchs (audio). The TTS of the
-       question uses these words instead of reading the letters
-       (which would say "vee-eye"). 1 = first, 4 = fourth, 8 = eighth,
-       etc. */
+    /* Ordinals for centuries and monarchs (the question's audio uses these
+       instead of reading the letters, which would say "vee-eye"). */
     "ordinales": {
       "1": "first",    "2": "second",   "3": "third",    "4": "fourth",
       "5": "fifth",    "6": "sixth",    "7": "seventh",  "8": "eighth",
@@ -189,9 +97,8 @@
       "16": "sixteenth",   "17": "seventeenth","18": "eighteenth",
       "19": "nineteenth",  "20": "twentieth",  "21": "twenty-first"
     },
-    /* Cardinals 1-21 for the numberToRoman mode: the question shows
-       a decimal number (e.g. "19") and the audio says "nineteen",
-       not the ordinal. */
+    /* Cardinals 1-21 for the numberToRoman mode: the question shows a decimal
+       number and the audio says it as a cardinal ("nineteen"). */
     "cardinales": {
       "1": "one",     "2": "two",      "3": "three",    "4": "four",
       "5": "five",    "6": "six",      "7": "seven",    "8": "eight",
@@ -201,7 +108,7 @@
       "20": "twenty",   "21": "twenty-one"
     },
 
-    /* Per-century and per-monarch context (no audio, shown) */
+    /* Context by century and by monarch (text shown with the question). */
     "centuryContext": {
       "5":  "In the 5th century, the Western Roman Empire fell.",
       "15": "In the 15th century, Christopher Columbus reached America.",

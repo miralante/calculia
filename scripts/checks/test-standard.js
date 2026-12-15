@@ -13,9 +13,8 @@
 
 var PENDING = [
   'clock', 'factorization', 'head-math-decompose', 'head-math-divide', 'head-math-steps',
-  'math-tables', 'mental-math-groups', 'odd-one-out', 'patterns', 'puzzle',
-  'quantities', 'roman-numerals', 'stories', 'word-add', 'word-divide',
-  'word-multiply', 'word-subtract'
+  'math-tables', 'mental-math-groups', 'puzzle', 'quantities', 'stories', 'word-add',
+  'word-divide', 'word-multiply', 'word-subtract'
 ];
 
 var ENGINE = /activity-flow-options\.js/;

@@ -398,7 +398,7 @@ elige antes que nada:
   vida real y un test. Lo construye el motor compartido (`App.activityFlow`).
 - **B. Juego**: rondas de elementos con retroalimentación inmediata y sin
   etapa de explicación (puzzles, selectores, secuencias, adivinanzas).
-  Se comparte mediante `App.reinforce` y `App.activityGlue`; el bucle común es
+  Se comparte mediante `App.reinforce` y `App.activityCore`; el bucle común es
   el objetivo que se describe más abajo.
   Un test escrito a mano (la práctica de escritura y lectura de `numbers-units`)
   hace su mini-ronda con `App.reinforce.session`: `miss(clave, dato)` anota un
@@ -417,7 +417,7 @@ todavía no tiene motor compartido, la sección lo dice.
 | Datos | `data.js`: números, disposiciones, especificaciones de diapositivas, `perRound`, tipos de pregunta; independiente del idioma | Actividad |
 | Textos | `strings.es.js` y `strings.en.js` (`App.i18n.register`). Ningún texto en `app.js`. | Actividad; las claves deben coincidir en ambos idiomas |
 | Lógica | `app.js`: generación de la ronda, creadores de preguntas, dibujos. Los ficheros grandes se parten en `model.js` (y módulos extra), ver 2.2.2.1 | Actividad |
-| Progreso | `App.storage` bajo la clave de la actividad: `stars`, `completedRounds` y `roundsByActivity` para los menús | Esqueleto (ayudas en `App.activityGlue`) |
+| Progreso | `App.storage` bajo la clave de la actividad: `stars`, `completedRounds` y `roundsByActivity` para los menús | Esqueleto (ayudas en `App.activityCore`) |
 | Ronda | `buildRound` devuelve los tipos de pregunta de la ronda, barajados. `makeQuestion(tipo)` devuelve `{ prompt, hint, options, explanation }`, con opciones `[{ html, aria, correct }]` (contrato en 2.2.1) | Actividad |
 | Retroalimentación | Acierto: una estrella y la explicación. Fallo: la pista, y la opción se apaga. Nunca se castiga. `App.feedback` para el tono y los bloqueos | Esqueleto |
 | Pantalla de logros | Sin pantalla final: la pantalla de logros (`celebrate`, en `feedback.js`) cierra la ronda con la felicitación, «Ya tienes X · A por las Y» y el botón «A por más», que empieza otra ronda. El «← Volver» de la cabecera sale de la actividad. | Esqueleto (regla de la pantalla de logros en `CLAUDE.md`) |
@@ -486,7 +486,7 @@ Qué variante de la familia A encaja con cada actividad:
 - **Menú de actividades**: las cuatro `order-*` (mediante `App.numberSort`, que
   delega en el motor) y `operation-concepts`.
 - **Opciones, con recordatorio**: `parity` (diapositivas de los números, vida real, la regla otra vez, luego una pregunta cada vez).
-- **Opciones, con menú de pasos encadenados**: `ordinals` (tres grupos de pasos, con el recordatorio y las escenas de la vida real; las flechas del edificio son un listener delegado en la página) y `roman-numerals` (la misma forma, socrática, con la descomposición como explicación).
+- **Opciones, con menú de pasos encadenados**: `ordinals` (tres grupos de pasos, con el recordatorio y las escenas de la vida real; las flechas del edificio son un listener delegado en la página) y `roman-numerals` (una actividad con seis niveles y sin menú: los niveles se suceden, uno por ronda; socrática, con la descomposición del número en cada pregunta y su total en la explicación; sus etapas están en `stages.js`).
 - **Opciones, con menú de niveles y pasos encadenados** (menú primero): `mental-math`. Tres entradas planas (anchors, restar, cabeza) cuyos niveles suben con las rondas y que no tienen diapositivas propias, así que empiezan al momento; y «Contar en grupos» en tres entradas (aprender y usar, cadenas de pasos; todos, una ronda), cada una con sus diapositivas. Una entrada del menú sin `intro` empieza su ronda al momento.
 - **Opciones, con menú de tablas y pantalla de práctica**: `math-tables` (las tablas de una operación son las entradas del menú: diez, del 1 al 10, y once en sumar, multiplicar y restar, que tienen además la del cero (0 + n = n, 0 × n = 0, n − 0 = n) — dividir por cero no existe, así que dividir sigue con diez; cada una abre su propia pantalla de práctica con `open(ctx)`, donde la persona elige el canal, escrita o con audio, y el orden, en orden o al azar; antes del test se ven las diez operaciones una a una, contadas con puntos). La división pide un número escrito (`typedAnswers`); el canal con audio lee la operación (`audio`).
 - **Galería** (`test: 'gallery'`): `los-numeros`, diez diapositivas y sin test: los tipos de número, cada uno con su dibujo y sus ejemplos de la vida real, y la última diapositiva termina la actividad.
@@ -509,8 +509,8 @@ Tres páginas conservan un motor propio, con sus módulos y sus textos:
 | Actividad | Motor | Módulos propios de la página |
 |---|---|---|
 | Tablas (`math-tables`) | Bucle propio de la página, con los dibujos en `App.MathTablesVisuals` | `visuals.js` |
-| Cálculo mental, grupos (`mental-math-groups`) | `App.mentalMathGroups` y `App.activityGlue` | `mental-math-groups.js`, `mental-math-model.js` |
-| Ejercicio de la coma (`fractions-decimal-point`) | El flujo solo para el inicio (`ownTest`); el ejercicio es `App.fractionsMeasuresComma`, y cada ronda se cierra con `App.activityGlue` | `fractions-comma.js`, `fractions-intro.js` |
+| Cálculo mental, grupos (`mental-math-groups`) | `App.mentalMathGroups` y `App.activityCore` | `mental-math-groups.js`, `mental-math-model.js` |
+| Ejercicio de la coma (`fractions-decimal-point`) | El flujo solo para el inicio (`ownTest`); el ejercicio es `App.fractionsMeasuresComma`, y cada ronda se cierra con `App.activityCore` | `fractions-comma.js`, `fractions-intro.js` |
 
 En el flujo están: `trigonometry`; `los-numeros` (modo galería: solo
 diapositivas); las páginas de cálculo mental `mental-math-anchors`,
@@ -523,15 +523,17 @@ Estos cambios están en el árbol de trabajo y todavía no tienen commit.
 ##### 2.2.4.3 Familia B: juego
 
 Las actividades de esta familia dan una mecánica y una ronda, no primero una
-explicación: `puzzle` (tocar una pieza y su sitio), `odd-one-out` (tocar el
-intruso), `stories` (tocar los textos en orden de tiempo), `patterns` (completar
-una serie), `riddles` (elegir la respuesta). El aprendizaje viene de la
+explicación: `puzzle` (tocar una pieza y su sitio), `stories` (tocar los textos
+en orden de tiempo), `odd-one-out` (tocar el intruso), `patterns` (completar una
+serie), `riddles` (elegir la respuesta). El aprendizaje viene de la
 retroalimentación tras cada intento, y un elemento fallado se repite en una
 mini-ronda (`App.reinforce`).
 
-Estado actual: cada una está escrita a mano en su propio `app.js`, con
-`App.reinforce` y las ayudas de `App.activityGlue`. Todavía no hay un bucle
-compartido, así que cada juego repite la ronda, la selección y el cierre.
+Estado actual: `odd-one-out`, `patterns` y `riddles` son preguntas de opción:
+corren en `App.activityFlow` (test `options`, socrático), sin diapositivas, y el
+refuerzo es el del flujo. `puzzle` y `stories` siguen escritas a mano en su propio
+`app.js`, con `App.reinforce` y las ayudas de `App.activityCore`; no tienen
+bucle compartido, así que cada una repite la ronda, la selección y el cierre.
 
 Contrato objetivo (que se construirá como el modo «solo prueba» del motor:
 menú → ronda, sin diapositivas):
@@ -940,7 +942,6 @@ justificación canónica).
 | adaptadores de familia: `money-activity.js`, `geometry-activity.js`, `algebra-activity.js` (con `algebra-questions.js`), `calendar-activity.js`, `charts-activity.js`, `measures-activity.js`, `mental-math-activity.js`, `fractions-activity.js` (con `fractions-generators.js`) | `App.<familia>Activity.start(id, levelIndex?)`: construye la configuración del flujo de una familia desde sus datos | las páginas de nivel de cada familia y su hub | un nivel por página; sin `levelIndex` se juegan todos los niveles de la actividad |
 | `numbers-model.js` | `App.numbersModel.GENERATORS` | `numbers-units`, `numbers-compare` | generadores de preguntas para `makeQuestion` del flujo |
 | `number-sort.js` (con `number-sort-game.js`) | `App.numberSort.setup({...})`: las actividades de ordenar, delegadas en `App.activityFlow` | las familias de ordenar (`order-*`) | el juego todavía no tiene refuerzo |
-| `activity-glue.js` | `App.activityGlue(host)` → `{save, paintStars, levelFromProgress, endRound}` | las actividades escritas a mano (`clock`, `wallet`, `patterns`, `puzzle`, `quantities`, `riddles`, `roman-numerals`, `stories`, `temperature`, `odd-one-out`) | las páginas del flujo no lo cargan; `endRound` cierra la ronda con la pantalla de logros |
 | `place-value.js` | `App.placeValue`: `digits, paintNumber, paintSign, legendHtml, legendText, repeat` | las páginas de contar, fracciones, medidas y números | solo color y estilos (`assets/css/place-value.css`); independiente del flujo |
 
 Los módulos que sirven a una sola actividad (`numbers-typing.js`, `numbers-counter.js`, `tools/numbers-units/places.js`) no tienen fila: se describen en la sección de su actividad, y el motor al que sirven es el de la lista de arriba.

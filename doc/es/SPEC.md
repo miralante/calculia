@@ -155,9 +155,9 @@ a abrir durante la ronda, y volver de ella no reinicia la partida.
 Sostener la regla a la vista no es hacer trampa — memorizarla no es el
 objetivo, usarla sí.
 
-Referencias en el código: Números Romanos (`introScreen` →
-`famousScreen` → `reminderScreen` → quiz, con la tabla I/V/X como pista
-permanente), El Reloj (`screenLearn`, con cada aguja de un color y su
+Referencias en el código: Números Romanos (las etapas del flujo: las
+diapositivas de símbolos, los números famosos, el recordatorio con la tabla
+I/V/X y luego el test; las diapositivas están en `stages.js`), El Reloj (`screenLearn`, con cada aguja de un color y su
 etiqueta) y Las Tablas (`screenLearn`, la tabla con puntos antes de
 practicarla).
 

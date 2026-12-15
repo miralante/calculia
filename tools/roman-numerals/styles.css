@@ -330,6 +330,10 @@
   vertical-align: middle;
 }
 
+.rule-title-add::before {
+  border-color: var(--roman-v);
+}
+
 .rule-title-subtract::before {
   content: "−";
   border-color: var(--roman-resta);

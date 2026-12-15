@@ -1,54 +1,14 @@
 /* ============================================================
    Calculia — Textos de Números Romanos (ES)
    Archivo específico del idioma. Mismas claves que strings.en.js.
-   Se carga condicionalmente desde index.html según App.i18n.locale().
+   Se carga desde index.html según App.i18n.locale().
    ============================================================
-   Flujo (ver doc/es/spec.md §3.6, regla 13): la explicación es screenLearn
-   con tres etapas (learnExplain, learnReal, learnReminder), y la ronda es screenTest.
-     1. learnExplain — qué son los números romanos y para qué se
-        siguen usando. Carrusel de los 5 símbolos/combinaciones
-        básicos (I, V, X, IV, VI) que el usuario va tocando para
-        pasar al siguiente.
-     2. learnReal — ejemplos reales con significado (un siglo,
-        un rey o reina real, un reloj) que se recorren con
-        Anterior/Siguiente, siempre construidos solo con I/V/X
-        para no salirse todavía de lo que la actividad ha
-        enseñado.
-     3. learnReminder — la tabla I/V/X con el valor de cada
-        letra paso a paso y la regla de resta (IV, IX...). NO hay
-        audio: la pista es la propia tabla con colores asociando
-        cada letra a su valor decimal.
-     4. levelsScreen — 3 grupos de actividad: "Aprender"
-        (encadena nivel 1 → 2), "Aplicar" (encadena nivel 3 → 4 →
-        5) y "Test" (mezcla los 5 modos base). Los dos primeros
-        agrupan sub-niveles para reducir la fatiga de elección; al
-        terminar cada sub-nivel la actividad pasa al siguiente
-        dentro del mismo grupo sin volver al menú, conservando la
-        progresión gradual (regla 13).
-
-   En el test (y en todos los modos), las opciones son siempre
-   tres: la respuesta correcta y los dos componentes del número
-   romano (sus valores decimales en los modos de respuesta
-   numérica, o sus letras en el modo numberToRoman). Para VI
-   las alternativas son 5 y 1 (los valores de la V y la I); para
-   XI son 10 y 1. Si el número solo tiene una letra distinta
-   (I, V, X, XX…), la segunda alternativa se completa con otro
-   valor de los que enseña la actividad (1, 5, 10). Así, en vez
-   de un "0/∞" fijo, las alternativas son las piezas reales de
-   las que se compone la respuesta.
-
-   Cada ronda muestra la mecánica del número paso a paso
-   (descomposición) con un color por letra (I→azul, V→verde,
-   X→naranja). Las pistas Socráticas guían letra a letra
-   ("¿Cuántas I ves?", "¿Hay una V detrás?") en vez de repetir
-   el número.
-
-   Práctica con repetición: cada item de los niveles de práctica
-   se presenta exactamente 2 veces en la ronda (en orden
-   mezclado) para asentar la mecánica, y al fallar se muestra
-   inmediatamente la ayuda con la descomposición en colores y el
-   total. El test (nivel "Test") mezcla los 4 modos base sin
-   repetir items, evaluando lo aprendido tras la práctica.
+   Flujo (assets/js/activity-flow.js, modo 'options'): explicación
+   (introCard y los símbolos), ejemplos de la vida real (los
+   números romanos famosos), recordatorio (la tabla I/V/X y las
+   reglas) y test (una pregunta por pantalla). Las claves de
+   ui.hintPrefix, ui.wrongPrefix y ui.rightPrefix sobrescriben los
+   textos por defecto del motor para las pistas y la explicación.
    ============================================================ */
 (function () {
   'use strict';
@@ -56,19 +16,16 @@
   App.i18n.register({
     "title": "🏛️ Números Romanos",
     "instruction": "Aprende los números romanos y úsalos para reconocer los siglos.",
-    "backToLevels": "← Volver a niveles",
 
-    /* ---------- Pantalla 1: introducción (carrusel de símbolos) ---------- */
+    /* ---------- Explicación ---------- */
     "introTitle": "Qué son los números romanos",
     "introText": "Un sistema antiguo que aún se usa en relojes y monumentos.",
-    "introNext": "En la vida real →",
 
-    /* ---------- Pantalla 2: números romanos famosos ---------- */
+    /* ---------- Vida real: números romanos famosos ---------- */
     "introFamousTitle": "Un número romano famoso",
-    "introFamousSubtitle": "Fíjate en este ejemplo:",
     "famousNext": "Aprender la regla →",
 
-    /* ---------- Pantalla 3: recordatorio (el valor de cada letra) ---------- */
+    /* ---------- Recordatorio (el valor de cada letra) ---------- */
     "referenceTitle": "Recuerda el valor de cada letra",
     "referenceText": "Delante de una mayor, resta. Detrás, suma.",
     "referenceNext": "Empezar a practicar →",
@@ -78,50 +35,35 @@
     "ruleSubtract": "Si una letra menor va DELANTE de una mayor, resta:",
     "ruleAdd": "Si va DETRÁS, suma:",
 
-    /* ---------- Pantalla 4: niveles ---------- */
-    /* Los niveles se agrupan en 3 botones (en vez de los 6
-       anteriores) para reducir la fatiga de elección. Las dos
-       primeras opciones agrupan sub-niveles que se encadenan
-       automáticamente, conservando la progresión gradual (regla
-       13): cada sub-nivel cambia solo una variable. */
-  btnMenu: "Volver al inicio",
-    "test": "Test",
-    "level1": "Símbolos I, V, X",
-    "level2": "Números del 11 al 21",
-    "level3": "¿Qué siglo es?",
-    "level4": "Escribe el número en romano",
-    "level5": "Reyes y reinas",
-    "read": "Aprende los números romanos",
-    "apply": "Aplícalos en la vida real",
-
-    /* ---------- Quiz ---------- */
+    /* ---------- Preguntas ---------- */
     "whichNumber": "¿Qué número es?",
     "whichCenturyNumber": "¿En qué siglo estamos?",
     "whichRoman": "¿Qué número romano es este?",
     "whichMonarchNumber": "¿Qué número tiene su nombre?",
     "centuryRomanLabel": "Siglo {roman}",
-    "correctExplanation": "✅ ¡Correcto!",
-    "wrongExplanationPrefix": "❌ No es ese. Fíjate en los colores: ",
-    "hintHint": "🤔 Pista: ",
-    "finalSummary": "Has ganado {n} {nWord}. Ahora tienes {stars} {starsWord}.",
-    /* Cabecera y fin del refuerzo de fallos: al terminar la ronda
-       normal, los items fallados se vuelven a presentar en una
-       mini-ronda hasta acertarlos todos. Las estrellas ya sumadas
-       no se pierden. */
-    "transfer": "Así leerás números romanos de verdad: en placas, libros o siglos.",
 
-    /* Plantilla para la igualdad final de un ejemplo de solo un
-       chunk (ver formatEquals en app.js): {stars} = resultado. */
+    /* Textos del flujo para cada respuesta: la pista de la primera
+       equivocación, la explicación de la segunda y la confirmación
+       de la correcta. */
+    "ui": {
+      "hintPrefix": "🤔 Pista: ",
+      "wrongPrefix": "❌ No es ese. Fíjate en los colores: ",
+      "rightPrefix": "✅ ¡Correcto! "
+    },
 
-    /* Carrusel: cada letra con su rol y un ejemplo de uso.
-       Las menciones de letras dentro del caption usan los
-       placeholders {I}, {V} y {X}; app.js los sustituye por
-       spans coloreados (azul/verde/naranja) para que cada
-       parte de la explicación ("la {V} vale 5", "la {I}
-       vale 1") se lea con el color asociado a esa letra, igual
-       que el símbolo grande de arriba y la fórmula del
-       recordatorio. En IV, la {I} que resta se pinta además en
-       rojo. */
+    /* Pistas Socráticas por letra: guían la mecánica en vez de repetir el número. */
+    "pistaI":  "«{elegida}» no es la cantidad: ¿cuántas I ves? ¿Cuánto vale cada I?",
+    "pistaV":  "«{elegida}» no cuadra: ¿hay una V? ¿Cuánto vale?",
+    "pistaX":  "«{elegida}» no cuadra: ¿hay una X? ¿Cuánto vale?",
+    "pistaIV": "«{elegida}» no es la lectura: una I va DELANTE de una V. ¿Suma o resta?",
+    "pistaIX": "«{elegida}» no es la lectura: una I va DELANTE de una X. ¿Suma o resta?",
+    "pistaXI": "«{elegida}» no suma bien: hay una X y una I detrás. ¿Cuánto suman 10 + 1?",
+    "pistaGeneral": "«{elegida}» no es la lectura: cuenta letra a letra. ¿Cuáles suman y cuáles restan?",
+
+    /* Símbolos de la explicación: cada letra con su rol y un ejemplo de uso.
+       Las menciones de letras usan los marcadores {I}, {V}, {X}; app.js los
+       sustituye por spans coloreados (azul, verde, naranja), y la I que resta
+       en IV e IX va en rojo. */
     "carousel": {
       "i": { "label": "I", "caption": "La {I} vale {i}." },
       "v": { "label": "V", "caption": "La {V} vale {v}." },
@@ -132,11 +74,9 @@
       "xi": { "label": "XI", "caption": "Si la {I} va detrás, suma: {x} + {i} = {i11}." }
     },
 
-    /* Números romanos famosos para aprendizaje significativo.
-       Cada frase termina en ":" — la fórmula aritmética coloreada
-       ("10 más 10, es decir 20") se genera desde el número romano
-       en app.js (formulaColoreada), con cada cifra del color de la
-       letra que la aporta. */
+    /* Números romanos famosos. Cada frase termina en ":"; la fórmula
+       coloreada ("10+10=20, 20+1=21") se genera en stages.js a partir del
+       número romano. */
     "famous": {
       "century19": "En el siglo XIX se inventó el teléfono:",
       "century20": "El siglo XX, el de la llegada a la Luna:",
@@ -148,46 +88,9 @@
       "felipe6": "Rey de España desde 2014. La {I} suma:",
       "henry8": "Rey de Inglaterra. Las {I} suman:"
     },
-    /* Frase hablada (TTS) por cada ejemplo de la pantalla de
-       famosos. Es lo que dice el botón de audio: lo que se oye debe
-       ser una frase natural en el idioma activo, no una traducción
-       literal del visible. Aquí se decide por idioma porque el
-       visible (item.label en data.js) es la forma corta que se
-       muestra en pantalla, no siempre la que suena natural en cada
-       idioma. Por ejemplo, el visible "Las XII" funciona en español
-       ("Las doce") pero no en inglés: ahí la frase hablada es
-       "Twelve o'clock", que ya incluye el número y no necesita
-       concatenarse con cardinalFor(12). Si una entrada falta, app.js
-       cae al comportamiento genérico (prefijo del label + número
-       cardinal/ordinal) — por eso los monarcas no aparecen aquí: su
-       visible ("Carlos III", "Henry VIII") ya es la frase hablada
-       correcta en su idioma, con el ordinal concatenado. */
-    "famousSpeak": {
-      "century19": "Siglo diecinueve",
-      "century20": "Siglo veinte",
-      "century21": "Siglo veintiuno",
-      "clock11": "Las once",
-      "clock12": "Las doce"
-    },
-    /* Conector que separa los sumandos de la fórmula coloreada,
-       en notación matemática: "10+10+1=21". Los números se generan
-       con su color desde app.js; aquí solo va el conector entre
-       sumandos. La fórmula termina con "=N", no con ", es decir N",
-       también construido por app.js. */
 
-    /* Pistas Socráticas por letra, para que la pista guíe
-       la mecánica y no se limite a repetir el número. */
-    "pistaI":  "«{elegida}» no es la cantidad: ¿cuántas I ves? ¿Cuánto vale cada I?",
-    "pistaV":  "«{elegida}» no cuadra: ¿hay una V? ¿Cuánto vale?",
-    "pistaX":  "«{elegida}» no cuadra: ¿hay una X? ¿Cuánto vale?",
-    "pistaIV": "«{elegida}» no es la lectura: una I va DELANTE de una V. ¿Suma o resta?",
-    "pistaIX": "«{elegida}» no es la lectura: una I va DELANTE de una X. ¿Suma o resta?",
-    "pistaXI": "«{elegida}» no suma bien: hay una X y una I detrás. ¿Cuánto suman 10 + 1?",
-    "pistaGeneral": "«{elegida}» no es la lectura: cuenta letra a letra. ¿Cuáles suman y cuáles restan?",
-
-    /* Ordinales para siglos y monarcas (audio). El audio del enunciado
-       usa estas palabras en lugar de leer las letras (que sonaría
-       como 'uve-ié'). 1 = primero, 4 = cuarto, 8 = octavo, etc. */
+    /* Ordinales para siglos y monarcas (el audio de la pregunta los usa en
+       lugar de leer las letras, que sonaría como 'uve-ié'). */
     "ordinales": {
       "1": "primero",  "2": "segundo",   "3": "tercero",   "4": "cuarto",
       "5": "quinto",   "6": "sexto",     "7": "séptimo",   "8": "octavo",
@@ -196,9 +99,8 @@
       "16": "decimosexto",   "17": "decimoséptimo","18": "decimoctavo",
       "19": "decimonoveno",  "20": "vigésimo",    "21": "vigésimo primero"
     },
-    /* Cardinales 1-21 para el modo numberToRoman: ahí el enunciado
-       es un número decimal (p. ej. "19") y se pronuncia como
-       "diecinueve", no como ordinal. */
+    /* Cardinales 1-21 para el modo numberToRoman: el enunciado es un número
+       decimal y se pronuncia como cardinal ("diecinueve"). */
     "cardinales": {
       "1": "uno",     "2": "dos",      "3": "tres",     "4": "cuatro",
       "5": "cinco",   "6": "seis",     "7": "siete",    "8": "ocho",
@@ -208,7 +110,7 @@
       "20": "veinte", "21": "veintiuno"
     },
 
-    /* Contexto por siglo y por monarca (sin audio, se muestra) */
+    /* Contexto por siglo y por monarca (texto que acompaña a la pregunta). */
     "centuryContext": {
       "5":  "En el siglo V cayó el Imperio Romano de Occidente.",
       "15": "En el siglo XV, Cristóbal Colón llegó a América.",

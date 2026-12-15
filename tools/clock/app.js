@@ -70,13 +70,8 @@
   /* true when the reference screen was opened from inside a round. */
   var learnFromGame = false;
 
-  var glue = App.activityGlue({
-    toolId: TOOL_ID,
-    progress: function () { return progress; },
-    starsEl: function () { return starsEl; },
-    show: function (el) { show(el); }
-  });
-  var save = glue.save, paintStars = glue.paintStars;
+  function save() { App.activityCore.save(TOOL_ID, progress); }
+  function paintStars() { App.activityCore.paintStars(progress, starsEl); }
 
   function randomHour() { return 1 + Math.floor(Math.random() * 12); }
 
@@ -557,7 +552,8 @@
 
   function endRound() {
     screenTest.classList.add('hidden');
-    glue.endRound();
+    progress.completedRounds = (progress.completedRounds || 0) + 1;
+    App.activityCore.celebrate(progress, TOOL_ID, null, null);
   }
 
   /* ---- Events ---- */

@@ -377,7 +377,7 @@ before anything else:
   a test. Built by the shared engine (`App.activityFlow`).
 - **B. Play**: rounds of items with immediate feedback and no explanation stage
   (puzzles, pickers, sequences, riddles). Shared through `App.reinforce` and
-  `App.activityGlue`; the common loop is the target described below.
+  `App.activityCore`; the common loop is the target described below.
   A hand-written test (the typed practice of `numbers-units`) runs its mini-round
   with `App.reinforce.session`: `miss(key, payload)` records a missed item, and
   `finish(done)` starts the mini-round when the round is over (or calls `done` at once).
@@ -394,7 +394,7 @@ not yet shared by an engine, the section says so.
 | Data | `data.js`: locale-neutral numbers, layouts, slide specs, `perRound`, the question types | Activity |
 | Texts | `strings.es.js` and `strings.en.js` (`App.i18n.register`). No text in `app.js`. | Activity; keys must match in both locales |
 | Logic | `app.js`: round generation, question makers, drawings. Large files split into `model.js` (and extra modules), see 2.2.2.1 | Activity |
-| Progress | `App.storage` under the activity's key: `stars`, `completedRounds`, and `roundsByActivity` for menus | Skeleton (helpers in `App.activityGlue`) |
+| Progress | `App.storage` under the activity's key: `stars`, `completedRounds`, and `roundsByActivity` for menus | Skeleton (helpers in `App.activityCore`) |
 | Round | `buildRound` returns the question types of a round, shuffled. `makeQuestion(type)` returns `{ prompt, hint, options, explanation }`, with options `[{ html, aria, correct }]` (contract in 2.2.1) | Activity |
 | Feedback | Right answer: a star and the explanation. Wrong answer: the hint, and the option stays off. Nothing is punished. `App.feedback` for the tone and the locks | Skeleton |
 | Achievement screen | No end screen: the achievement screen closes the round, with «A por más» (another round). The header «← Back» leaves the activity. | Skeleton (see the achievement-screen rule in `CLAUDE.md`) |
@@ -453,7 +453,7 @@ Which family-A variant fits which activity:
 - **Menu of activities**: the four `order-*` (through `App.numberSort`, which
   delegates to the engine) and `operation-concepts`.
 - **Options, with a reminder**: `parity` (slides of the numbers, real life, the rule again, then one question at a time).
-- **Options, with a menu of chained steps**: `ordinals` (three groups of steps, with the reminder and the real-life scenes; the building's arrows are a delegated listener in the page) and `roman-numerals` (the same shape, socratic, with the decomposition as the explanation).
+- **Options, with a menu of chained steps**: `ordinals` (three groups of steps, with the reminder and the real-life scenes; the building's arrows are a delegated listener in the page) and `roman-numerals` (one activity with six levels and no menu: the levels follow each other, one per round; socratic, with the breakdown of the numeral in each question and its total in the explanation; its stages are in `stages.js`).
 - **Options, with a menu of tables and a practice screen**: `math-tables` (the tables of one operation are the menu entries: ten, from 1 to 10, and eleven in addition, multiplication and subtraction, which also have the table of zero (0 + n = n, 0 × n = 0, n − 0 = n) — there is no table of zero to divide, so divide keeps its ten; each opens its own practice screen through `open(ctx)`, where the person picks the channel, written or with audio, and the order, in order or at random; before the test the ten operations are shown one by one, counted with dots). Divide asks for a typed number (`typedAnswers`); the audio channel reads the operation (`audio`).
 - **Gallery** (`test: 'gallery'`): `los-numeros`, ten slides and no test: the types of number, each with its picture and its real-life examples, and the last slide ends the activity.
 - **Options, one mixed round after the slides**: `trigonometry` (two slides, one with the ladders and one with the ramps; three real-life examples; seven question types in one round, shuffled).
@@ -474,8 +474,8 @@ an engine of their own, with their own modules and texts:
 | Activity | Engine | Page modules |
 |---|---|---|
 | Tables (`math-tables`) | Its own page loop, with the pictures in `App.MathTablesVisuals` | `visuals.js` |
-| Mental maths, groups (`mental-math-groups`) | `App.mentalMathGroups` and `App.activityGlue` | `mental-math-groups.js`, `mental-math-model.js` |
-| Comma exercise (`fractions-decimal-point`) | The flow only for the start (`ownTest`); the exercise is `App.fractionsMeasuresComma`, and each round closes with `App.activityGlue` | `fractions-comma.js`, `fractions-intro.js` |
+| Mental maths, groups (`mental-math-groups`) | `App.mentalMathGroups` and `App.activityCore` | `mental-math-groups.js`, `mental-math-model.js` |
+| Comma exercise (`fractions-decimal-point`) | The flow only for the start (`ownTest`); the exercise is `App.fractionsMeasuresComma`, and each round closes with `App.activityCore` | `fractions-comma.js`, `fractions-intro.js` |
 
 On the flow: `trigonometry`; `los-numeros` (gallery mode: slides only); the
 mental-maths pages `mental-math-anchors`, `mental-math-head` and
@@ -488,15 +488,17 @@ These changes are in the working tree and are not committed yet.
 ##### 2.2.4.3 Family B: play (games)
 
 Activities of this family give the person a mechanic and a round, not an
-explanation first: `puzzle` (tap a piece and its place), `odd-one-out`
-(tap the intruder), `stories` (tap the captions in time order), `patterns`
-(complete a series), `riddles` (choose the answer). The learning comes from
-the feedback after each try, and a missed item is replayed in a mini-round
-(`App.reinforce`).
+explanation first: `puzzle` (tap a piece and its place), `stories` (tap the
+captions in time order), `odd-one-out` (tap the intruder), `patterns` (complete a
+series), `riddles` (choose the answer). The learning comes from the feedback
+after each try, and a missed item is replayed in a mini-round (`App.reinforce`).
 
-Current state: each of these is written by hand in its own `app.js`, with
-`App.reinforce` and the helpers of `App.activityGlue`. There is no shared
-loop yet, so each game repeats the round, the selection and the closing.
+Current state: `odd-one-out`, `patterns` and `riddles` are multiple-choice
+questions: they run on `App.activityFlow` (test `options`, socratic), without
+slides, and their reinforcement is the flow's. `puzzle` and `stories` are still
+written by hand in their own `app.js`, with `App.reinforce` and the helpers of
+`App.activityCore`; there is no shared loop, so each one repeats the round, the
+selection and the closing.
 
 Target contract (to be built as the engine's «solo prueba» mode, menu → round,
 without slides):
@@ -892,7 +894,6 @@ in §2.1 above are the canonical rationale).
 | family adapters: `money-activity.js`, `geometry-activity.js`, `algebra-activity.js` (with `algebra-questions.js`), `calendar-activity.js`, `charts-activity.js`, `measures-activity.js`, `mental-math-activity.js`, `fractions-activity.js` (with `fractions-generators.js`) | `App.<family>Activity.start(id, levelIndex?)`: builds the flow config of a family from its data | the level pages of each family and its hub | one level per page; without `levelIndex` every level of the activity plays |
 | `numbers-model.js` | `App.numbersModel.GENERATORS` | `numbers-units`, `numbers-compare` | question generators for the flow's `makeQuestion` |
 | `number-sort.js` (with `number-sort-game.js`) | `App.numberSort.setup({...})`: the ordering activities, delegated to `App.activityFlow` | the ordering families (`order-*`) | the game has no reinforcement yet |
-| `activity-glue.js` | `App.activityGlue(host)` → `{save, paintStars, levelFromProgress, endRound}` | the hand-written activities (`clock`, `wallet`, `patterns`, `puzzle`, `quantities`, `riddles`, `roman-numerals`, `stories`, `temperature`, `odd-one-out`) | the flow pages do not load it; `endRound` closes the round with the achievement screen |
 | `place-value.js` | `App.placeValue`: `digits, paintNumber, paintSign, legendHtml, legendText, repeat` | the counting, fractions, measures and numbers pages | colour and styles only (`assets/css/place-value.css`); independent of the flow |
 
 Modules that serve one activity alone (`numbers-typing.js`, `numbers-counter.js`, `tools/numbers-units/places.js`) have no row: they are described in the section of their activity, and the engine they serve is the one listed above.

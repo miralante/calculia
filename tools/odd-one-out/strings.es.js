@@ -9,23 +9,15 @@
   App.i18n.register({
     title: '🔎 ¿Qué no encaja?',
     instruction: 'Mira los tres dibujos. Toca el que no va con los demás.',
-    startButton: 'Empezar a practicar →',
     question: '¿Cuál no encaja?',
     dibujoAria: 'Dibujo',
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has ganado {n} {nWord}. Ahora tienes {stars} {starsWord}.',
-    rondaCompletadaTitulo: '¡Ronda completada!',
-    explicacionCorrecta: '✅ ¡Correcto! Ese es el que no encaja con los demás.',
     explicacionIncorrectaA: '❌ Ese sí encaja con los demás. El que no encaja es: ',
-    pista: '🤔 «{elegida}» no es la respuesta. Mira los tres dibujos con calma.',
     /* ---- Pista socrática ----
        `pista` se queda como respaldo de showHint(): era la misma para
        todas las preguntas y no decía nada. Esta dice qué hacer con los
        tres dibujos de esta pregunta y nunca dice cuál es el
        intruso. */
-    pistaIntruso: '🤔 «{elegida}» no es el intruso. Mira cuáles dos van juntos.',
-    refuerzoTitulo: 'Refuerzo',
-    refuerzoIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
+    pistaIntruso: '🤔 Ese dibujo no es el intruso. Mira cuáles dos van juntos.',
     transfer: 'Te servirá para ver parecidos y diferencias en la vida real.'
   }, 'es');
 })();

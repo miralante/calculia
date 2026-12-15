@@ -615,7 +615,7 @@
     /* The header's «← Volver» goes to the activity's menu from any screen inside it (the
        sub-activity is picked there). When this flow does not take the step (no menu, or
        the menu itself is showing), it falls back to the step that was there before (the
-       default of activity-glue.js, which is the one a page without this flow gets); if
+       default in activity-core.js, which is the one a page without this flow gets); if
        that one takes no step either, the link goes to the hub (suite-chrome.js). */
     var defaultBackStep = App.backStep;
     App.backStep = function () {

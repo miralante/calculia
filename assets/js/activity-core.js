@@ -1,7 +1,7 @@
 /* ============================================================
    Calculia — Activity core: the helpers that the three-stage flow (activity-flow.js) and the
-   hand-rolled activities (activity-glue.js) both need. There is ONE definition of each here:
-   the flow and the glue call these, they do not repeat them.
+   hand-rolled activities both need. There is ONE definition of each here:
+   the flow and the hand-rolled activities call these, they do not repeat them.
 
    - showOnly(screens, screen): shows one screen of the list and hides the others. It is the
      screen switch of every activity (the flow's screens and the hand-rolled screens alike).
@@ -12,7 +12,7 @@
      counted: saves it and shows the achievement screen (feedback.js). onAgain is «A por más»
      when it goes to the next step of a chain; without it, the button returns to the entry point.
 
-   Loaded before activity-flow.js and activity-glue.js (the pages that use either one load it first).
+   Loaded before activity-flow.js and the hand-rolled activities (their pages load it first).
    Exposes window.App.activityCore, and App.screenSwitch, App.menuBack, App.menuSubtitle, App.backStep.
    ============================================================ */
 (function () {

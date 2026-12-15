@@ -23,28 +23,9 @@
       <span class="stars" data-suite-stars id="stars">0 ⭐</span>
     </header>
 
-      <div class="suite-chrome-instruction" data-suite-instruction-block>
-        <p class="instruction" id="instruction" data-i18n="instruction">Lee la adivinanza. Después elige la answer.</p>
-      </div>
-    <main id="content" class="suite-main stack">
-      <div id="progressBar" class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressFill"></div>
-        <span class="progress-text" id="progressText">0 / 10</span>
-      </div>
-      <section class="stack screen-body">
-        <div class="situation-block">
-          <div class="card centered stack">
-            <p class="body-text" id="textQuestion" data-i18n="core.loading">Cargando…</p>
-          </div>
-          <h2 class="act-question centered" data-i18n="question">¿Qué es?</h2>
-          <div class="stack" id="options"></div>
-          <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
-          <div class="row explanation hidden help-block" id="explanationWrap">
-            <p id="explanation" aria-live="polite"></p>
-          </div>
-        </div>
-        <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next" data-suite-flow-button>Siguiente →</button>
-      </section>
+    <main id="content" class="suite-main">
+      <!-- The explanation and the test are built by assets/js/activity-flow.js into this element. -->
+      <div id="activity"></div>
     </main>
 
     <div data-suite-flow-block data-suite-up="../../"></div>
@@ -63,7 +44,10 @@
   <script src="strings.en.js"></script>
   <script src="data.js"></script>
   <script src="../../assets/js/activity-core.js"></script>
-  <script src="../../assets/js/activity-glue.js"></script>
+  <script src="../../assets/js/actions.js"></script>
+  <script src="../../assets/js/activity-flow.js"></script>
+  <script src="../../assets/js/shuffle-engine.js"></script>
+  <script src="../../assets/js/activity-flow-options.js"></script>
   <script src="app.js"></script>
   <script src="../../assets/js/sw-register.js"></script>
   <script src="../../assets/js/locale-picker-config.js"></script>

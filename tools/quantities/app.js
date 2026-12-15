@@ -48,13 +48,8 @@
   /* Persistent state */
   var progress = App.storage.progressWith(TOOL_ID, { stars: 0 });
 
-  var glue = App.activityGlue({
-    toolId: TOOL_ID,
-    progress: function () { return progress; },
-    starsEl: function () { return starsEl; },
-    show: function (el) { show(el); }
-  });
-  var save = glue.save, paintStars = glue.paintStars;
+  function save() { App.activityCore.save(TOOL_ID, progress); }
+  function paintStars() { App.activityCore.paintStars(progress, starsEl); }
   function show(el) { if (el) el.classList.remove('hidden'); }
   function hide(el) { if (el) el.classList.add('hidden'); }
 

@@ -1,15 +1,14 @@
 /* ============================================================
-   Calculia — Patterns (reasoning)
-   Data in data.js (DATA.levels). Shared modules in assets/js/.
-   Mechanic: a series is shown with a blank and 3 options.
-   Round of 8 series per level. Errors are never punished.
+   Calculia — Patterns (reasoning).
+   The series are in data.js (DATA[locale].levels). The three-stage flow builds the test,
+   in the options mode: a series with a blank and three answers. The level rises with the
+   rounds done (roundsByActivity, as in the flow). Errors are never punished.
    ============================================================ */
 (function () {
   'use strict';
 
   var TOOL_ID = 'patterns';
-  var PER_ROUND = 8;
-  var $ = App.utils.$;
+  var PER_ROUND = 10;
 
   /* Spoken names of the symbols, for the audio button (per language) */
   var NAMES = {
@@ -39,52 +38,8 @@
     }
   };
 
-  var screenStart = $('#screenStart');
-  var screenTest = $('#screenTest');
-
-  var seriesEl = $('#series');
-  var optionsEl = $('#options');
-  var feedbackEl = $('#feedback');
-  var explanationWrap = $('#explanationWrap');
-  var explanationEl = $('#explanation');
-  var btnNext = $('#btnNext');
-  var progressFill = $('#progressFill');
-  var progressText = $('#progressText');
-  var starsEl = $('#stars');
-  /* Persistent progress */
-  var progress = App.storage.progressWith(TOOL_ID, { stars: 0, completedRounds: 0 });
-
-  /* Round state */
-  var level = null;
-  var items = [];
-  var index = 0;
-  var roundCorrect = 0;
-  var answered = false;
-  var attempts = 0;
-  var resolved = false;
-  /* Refuerzo: ver core en assets/js/feedback.js (App.reinforce).
-     currentItem permite reutilizar render() con un item externo
-     (el del refuerzo); si es null, render() toma items[idx]. */
-  var currentItem = null;
-  /* La pista de la pregunta que está en pantalla. Las series no se
-     construyen aquí (vienen de data.js), así que no hay un objeto
-     pregunta al que añadirle un campo: se guarda solo la pista que
-     le toca a la serie de este nivel. */
-  var currentHint = null;
-  var reinforcement = App.reinforce.session({
-    titleKey: 'refuerzoTitulo',
-    introKey: 'refuerzoIntro',
-    show: function (item) { currentItem = item; paintReinforceProgress(); render(); }
-  });
-
-  var glue = App.activityGlue({
-    toolId: TOOL_ID,
-    progress: function () { return progress; },
-    starsEl: function () { return starsEl; },
-    show: function (el) { show(el); }
-  });
-  var save = glue.save, paintStars = glue.paintStars;
-
+  function t(key) { return App.i18n.t(key); }
+  function bank() { return DATA[App.i18n.locale()] || DATA.es; }
 
   function readableText(symbol) {
     var loc = App.i18n.locale();
@@ -92,186 +47,50 @@
     return names[symbol] || symbol;
   }
 
-  function seriesText(pattern) {
+  /* Each level builds its series another way, so each has its hint: the one that says what
+     to look at in THAT row. It never says what comes next. */
+  function hintFor(level) {
+    if (level.id === 2) return t('pistaGrupos');
+    if (level.id === 3) return t('pistaNumeros');
+    if (level.id === 4) return t('pistaCodigo');
+    return t('pistaParejas');
+  }
+
+  function seriesHtml(pattern) {
     return pattern.map(function (s) {
-      return s === '❓' ? App.i18n.t('queSigueAudio') : readableText(s);
-    }).join(', ');
+      return '<span class="act-symbol' + (s === '❓' ? ' empty' : '') + '">' + s + '</span>';
+    }).join('');
   }
 
-  /* ---- Initial screen ---- */
-  /* Determina el nivel según el progress: cada ronda completada, sube un nivel. */
-  function levelFromProgress() {
-    var data = DATA[App.i18n.locale()] || DATA.es;
-    var idxN = Math.min(progress.completedRounds || 0, data.levels.length - 1);
-    return data.levels[idxN];
-  }
-
-  function startRound(n) {
-    level = n;
-    items = App.utils.shuffle(level.series).slice(0, PER_ROUND);
-    index = 0;
-    roundCorrect = 0;
-    currentItem = null;
-    reinforcement.begin();
-    screenStart.classList.add('hidden');
-    screenTest.classList.remove('hidden');
-    render();
-  }
-
-  function paintReinforceProgress() {
-    App.reinforce.paintBar(progressFill, reinforcement);
-    progressText.textContent = '';
-  }
-
-  function paintProgress() {
-    progressFill.style.width = ((index / PER_ROUND) * 100) + '%';
-    progressText.textContent = '';
-  }
-
-  /* Cada nivel series de una manera distinta (parejas que se turnan,
-     grupos de tres, números que cuentan, códigos símbolo-letra), así
-     que cada uno tiene su pista: la que dice qué mirar en ESA serie.
-     No dice qué símbolo va después. */
-  function hintFor(nv) {
-    if (nv.id === 2) return App.i18n.t('pistaGrupos');
-    if (nv.id === 3) return App.i18n.t('pistaNumeros');
-    if (nv.id === 4) return App.i18n.t('pistaCodigo');
-    return App.i18n.t('pistaParejas');
-  }
-
-  function render() {
-    var item = currentItem || items[index];
-    currentItem = null;
-    currentHint = hintFor(level);
-    resolved = false;
-    attempts = 0;
-    feedbackEl.textContent = '';
-    feedbackEl.className = 'feedback';
-    explanationWrap.classList.add('hidden');
-    explanationEl.textContent = '';
-    btnNext.classList.add('hidden');
-    optionsEl.innerHTML = '';
-
-    seriesEl.innerHTML = '';
-    item.pattern.forEach(function (symbol) {
-      var span = document.createElement('span');
-      span.className = 'act-symbol' + (symbol === '❓' ? ' empty' : '');
-      span.textContent = symbol;
-      seriesEl.appendChild(span);
-    });
-
-    var options = App.utils.shuffle(item.options.map(function (opt, i) {
-      return { text: opt, isCorrect: i === item.correct };
-    }));
-
-    options.forEach(function (op) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'option-btn option-symbol';
-      btn.textContent = op.text;
-      btn.addEventListener('click', function () {
-        answer(btn, op.isCorrect, item);
-      });
-      optionsEl.appendChild(btn);
-    });
-
-    paintProgress();
-    paintStars();
-  }
-
-  function showExplanation(isCorrect, item) {
-    if (isCorrect && reinforcement.active()) {
-      explanationEl.textContent = '';
-      explanationWrap.classList.add('hidden');
-      return;
-    }
-    var answer = readableText(item.options[item.correct]);
-    var text = isCorrect
-      ? App.i18n.t('explicacionCorrecta') + answer + '.'
-      : App.i18n.t('explicacionIncorrectaA') + answer + '.';
-    explanationEl.textContent = text;
-    explanationWrap.classList.remove('hidden');
-  }
-
-  /* Socratic method: on the first mistake the answer isn't given,
-     the person is encouraged to look at the sequence again. Only on
-     the second mistake is the correct answer explained
-     (showExplanation).
-     The invitation is the one written for THIS series —what to look
-     at in the row of symbols in front of you— and not the same
-     sentence for every level. The generic line is only the fallback,
-     for a question that forgot to bring its own. */
-  function showHint(btn) {
-    explanationEl.textContent = App.feedback.hintText(
-      currentHint || App.i18n.t('pista'),
-      btn ? (btn.getAttribute('aria-label') || btn.textContent) : '');
-    explanationWrap.classList.remove('hidden');
-  }
-
-  function answer(btn, isCorrect, item) {
-    if (resolved) return;
-    if (isCorrect) {
-      showExplanation(isCorrect, item);
-      resolved = true;
-      btn.classList.add('correct');
-      App.feedback.markCorrect(btn, App.utils.$$('#options .option-btn'));
-      App.feedback.success(feedbackEl);
-      progress.stars += 1;
-      roundCorrect += 1;
-      save();
-      paintStars();
-      btnNext.classList.remove('hidden');
-      btnNext.focus();
-    } else {
-      attempts += 1;
-      if (attempts === 1) App.reinforce.add(level.id + ':' + index, item);
-      var responseAfterHint = attempts > 1;
-      showHint(btn);
-      /* Reveal the explanation only after the hint is acknowledged. */
-      btn.classList.add('encourage');
-      btn.disabled = true;
-      App.feedback.encourage(feedbackEl);
-      App.feedback.lockUntilAck(App.utils.$$('#options .option-btn'), explanationWrap, function () { if (responseAfterHint) showExplanation(isCorrect, item); }, feedbackEl);
-    }
-  }
-
-  function goNext() {
-    if (reinforcement.active()) {
-      if (!reinforcement.nextItem()) {
-        endRound();
+  App.activityFlow.setup({
+    toolId: TOOL_ID,
+    test: 'options',
+    socratic: true,
+    testVisualClass: 'serie',
+    activities: [{ id: TOOL_ID, picto: '🔵', name: t('title'), detail: t('instruction'), levels: bank().levels }],
+    /* The old progress counted the rounds in completedRounds only: those rounds are this
+       activity's, so the level it had reached carries over. */
+    prepareProgress: function (progress) {
+      if (typeof progress.roundsByActivity[TOOL_ID] !== 'number') {
+        progress.roundsByActivity[TOOL_ID] = progress.completedRounds || 0;
       }
-      return;
+    },
+    buildRound: function (def, level) {
+      return App.utils.shuffle(level.series).slice(0, PER_ROUND).map(function (item) {
+        return { item: item, level: level };
+      });
+    },
+    makeQuestion: function (entry) {
+      var item = entry.item;
+      return {
+        prompt: t('whatNext'),
+        hint: hintFor(entry.level),
+        visual: seriesHtml(item.pattern),
+        options: item.options.map(function (symbol, i) {
+          return { html: symbol, aria: readableText(symbol), correct: i === item.correct };
+        }),
+        explanation: t('explicacionIncorrectaA') + readableText(item.options[item.correct]) + '.'
+      };
     }
-    index += 1;
-    if (index >= PER_ROUND) {
-      var consume = App.reinforce.consume();
-      if (consume.length === 0) endRound();
-      return;
-    }
-    render();
-  }
-
-  function endRound() {
-    screenTest.classList.add('hidden');
-    glue.endRound();
-  }
-
-  /* Events */
-  /* La pantalla de inicio llegó a producción con una lista de niveles
-     vacía: el <div id="levels"> nunca se llenó, así que se veía "Elige
-     una actividad" sin nada debajo y no había forma de empezar. Ahora es
-     un botón que arranca en el nivel que toque por el progreso, como en
-     el Reloj. */
-  $('#btnStart').addEventListener('click', function () { startRound(levelFromProgress()); });
-  btnNext.addEventListener('click', goNext);
-  
-
-
-  paintStars();
-  /* End screen: the only button is "Volver al inicio", which goes back
-     to the Calculia landing. The end screen is a closing card, not a
-     second menu: picking another activity is a tap away on the home
-     page, so it does not need its own button here. */
-
+  });
 })();
-

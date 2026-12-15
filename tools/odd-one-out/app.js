@@ -1,223 +1,41 @@
 /* ============================================================
-   Calculia — What doesn't fit? (reasoning: thematic coherence)
-   Data in data.js (DATA.levels). Shared modules in assets/js/.
-   Mechanic: 3 pictos, 2 from the same group and 1 intruder. Tap the
-   intruder. Round of 8 groups.
+   Calculia — What doesn't fit? (reasoning: thematic coherence).
+   The groups are in data.js (DATA[locale].levels). The three-stage flow builds the test,
+   in the options mode: three pictures, and the odd one out is the right answer. The level
+   rises with the rounds done (roundsByActivity, as in the flow).
    ============================================================ */
 (function () {
   'use strict';
 
   var TOOL_ID = 'odd-one-out';
-  var $ = App.utils.$;
 
-  var screenStart = $('#screenStart');
-  var screenTest = $('#screenTest');
-
-  var groupEl = $('#group');
-  var feedbackEl = $('#feedback');
-  var explanationWrap = $('#explanationWrap');
-  var explanationEl = $('#explanation');
-  var btnNext = $('#btnNext');
-  var progressFill = $('#progressFill');
-  var progressText = $('#progressText');
-  var starsEl = $('#stars');
-  /* Persistent progress */
-  var progress = App.storage.progressWith(TOOL_ID, { stars: 0, completedRounds: 0 });
-
-  /* Round state */
-  var level = null;
-  var groups = [];
-  var index = 0;
-  var roundCorrect = 0;
-  var answered = false;
-  var attempts = 0;
-  var resolved = false;
-  /* Reinforce: see core in assets/js/feedback.js (App.reinforce).
-     currentGroup allows reusing render() with an external group
-     (the reinforcement one); if null, render() takes groups[idx]. */
-  var currentGroup = null;
-  /* La pista de la pregunta que está en pantalla. Los grupos vienen de
-     data.js y no se construyen aquí, así que no hay un objeto pregunta
-     al que añadirle un campo: se guarda solo la pista que le toca. */
-  var currentHint = null;
-  var reinforcement = App.reinforce.session({
-    titleKey: 'refuerzoTitulo',
-    introKey: 'refuerzoIntro',
-    show: function (group) { currentGroup = group; paintReinforceProgress(); render(); }
-  });
-
-  var glue = App.activityGlue({
-    toolId: TOOL_ID,
-    progress: function () { return progress; },
-    starsEl: function () { return starsEl; },
-    show: function (el) { show(el); }
-  });
-  var save = glue.save, paintStars = glue.paintStars;
-
-
+  function t(key) { return App.i18n.t(key); }
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
 
-  /* Determina el nivel según el progress: cada ronda completada, sube un nivel. */
-  function levelFromProgress() {
-    var idxN = Math.min(progress.completedRounds || 0, bank().levels.length - 1);
-    return bank().levels[idxN];
-  }
-
-  function startRound(n) {
-    level = n;
-    groups = App.utils.shuffle(level.groups).slice(0, bank().perRound);
-    index = 0;
-    roundCorrect = 0;
-    currentGroup = null;
-    reinforcement.begin();
-    screenStart.classList.add('hidden');
-    screenTest.classList.remove('hidden');
-    render();
-  }
-
-  function paintReinforceProgress() {
-    App.reinforce.paintBar(progressFill, reinforcement);
-    progressText.textContent = '';
-  }
-
-  function paintProgress() {
-    var perRound = bank().perRound;
-    progressFill.style.width = ((index / perRound) * 100) + '%';
-    progressText.textContent = '';
-  }
-
-  /* One question shape in this activity: three drawings, two of them
-     belong together and one does not. The levels only make the pair
-     harder to tell apart, so one good hint covers all of them and it
-     says what to do —compare the three and find the pair— without
-     naming the intruder. */
-  function hintFor() {
-    return App.i18n.t('pistaIntruso');
-  }
-
-  function render() {
-    var group = currentGroup || groups[index];
-    currentGroup = null;
-    currentHint = hintFor();
-    resolved = false;
-    attempts = 0;
-    feedbackEl.textContent = '';
-    feedbackEl.className = 'feedback';
-    explanationWrap.classList.add('hidden');
-    explanationEl.textContent = '';
-    btnNext.classList.add('hidden');
-    groupEl.innerHTML = '';
-
-    var pictos = App.utils.shuffle(
-      group.common.map(function (p) { return { picto: p, isIntruder: false }; })
-        .concat([{ picto: group.oddOne, isIntruder: true }])
-    );
-
-    pictos.forEach(function (p) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'option-btn';
-      btn.textContent = p.picto;
-      btn.setAttribute('aria-label', App.i18n.t('dibujoAria'));
-      btn.addEventListener('click', function () { answer(btn, p.isIntruder, group); });
-      groupEl.appendChild(btn);
-    });
-
-    paintProgress();
-    paintStars();
-  }
-
-  function showExplanation(isCorrect, group) {
-    if (isCorrect && reinforcement.active()) {
-      explanationEl.textContent = '';
-      explanationWrap.classList.add('hidden');
-      return;
-    }
-    var text = isCorrect
-      ? App.i18n.t('explicacionCorrecta')
-      : App.i18n.t('explicacionIncorrectaA') + group.oddOne;
-    explanationEl.textContent = text;
-    explanationWrap.classList.remove('hidden');
-  }
-
-  /* Socratic method: on the first mistake the answer isn't given,
-     the person is encouraged to look again. Only on the second
-     mistake is the odd one out explained (showExplanation).
-     The invitation is the one written for THIS question —what to do
-     with the three drawings in front of you— and not the same
-     sentence for every question. The generic line is only the
-     fallback, for a question that forgot to bring its own. */
-  function showHint(btn) {
-    explanationEl.textContent = App.feedback.hintText(
-      currentHint || App.i18n.t('pista'),
-      btn ? (btn.getAttribute('aria-label') || btn.textContent) : '');
-    explanationWrap.classList.remove('hidden');
-  }
-
-  function answer(btn, isCorrect, group) {
-    if (resolved) return;
-    if (isCorrect) {
-      showExplanation(isCorrect, group);
-      resolved = true;
-      btn.classList.add('correct');
-      App.feedback.markCorrect(btn, App.utils.$$('#group .option-btn'));
-      App.feedback.success(feedbackEl);
-      progress.stars += 1;
-      roundCorrect += 1;
-      save();
-      paintStars();
-      btnNext.classList.remove('hidden');
-      btnNext.focus();
-    } else {
-      attempts += 1;
-      if (attempts === 1) App.reinforce.add(level.id + ':' + index, group);
-      var responseAfterHint = attempts > 1;
-      showHint(btn);
-      /* Reveal the explanation only after the hint is acknowledged. */
-      btn.classList.add('encourage');
-      btn.disabled = true;
-      App.feedback.encourage(feedbackEl);
-      App.feedback.lockUntilAck(App.utils.$$('#group .option-btn'), explanationWrap, function () { if (responseAfterHint) showExplanation(isCorrect, group); }, feedbackEl);
-    }
-  }
-
-  function next() {
-    if (reinforcement.active()) {
-      if (!reinforcement.nextItem()) {
-        endRound();
+  App.activityFlow.setup({
+    toolId: TOOL_ID,
+    test: 'options',
+    socratic: true,
+    activities: [{ id: TOOL_ID, picto: '🔎', name: t('title'), detail: t('instruction'), levels: bank().levels }],
+    /* The old progress counted the rounds in completedRounds only: those rounds are this
+       activity's, so the level it had reached carries over. */
+    prepareProgress: function (progress) {
+      if (typeof progress.roundsByActivity[TOOL_ID] !== 'number') {
+        progress.roundsByActivity[TOOL_ID] = progress.completedRounds || 0;
       }
-      return;
+    },
+    buildRound: function (def, level) {
+      return App.utils.shuffle(level.groups).slice(0, bank().perRound);
+    },
+    makeQuestion: function (group) {
+      return {
+        prompt: t('question'),
+        hint: t('pistaIntruso'),
+        options: group.common.concat([group.oddOne]).map(function (picto) {
+          return { html: picto, aria: t('dibujoAria'), correct: picto === group.oddOne };
+        }),
+        explanation: t('explicacionIncorrectaA') + group.oddOne
+      };
     }
-    index += 1;
-    if (index >= bank().perRound) {
-      var consume = App.reinforce.consume();
-      if (consume.length === 0) endRound();
-      return;
-    }
-    render();
-  }
-
-  function endRound() {
-    screenTest.classList.add('hidden');
-    glue.endRound();
-  }
-
-  /* Events */
-  btnNext.addEventListener('click', next);
-  /* La pantalla de inicio llegó a producción con una lista de niveles
-     vacía: el <div id="levels"> nunca se llenó, así que se veía "Elige
-     una actividad" sin nada debajo y no había forma de empezar. Ahora es
-     un botón que arranca en el nivel que toque por el progreso, como en
-     el Reloj. */
-  $('#btnStart').addEventListener('click', function () { startRound(levelFromProgress()); });
-  
-
-
-  paintStars();
-  /* End screen: the only button is "Volver al inicio", which goes back
-     to the Calculia landing. The end screen is a closing card, not a
-     second menu: picking another activity is a tap away on the home
-     page, so it does not need its own button here. */
-
+  });
 })();
-

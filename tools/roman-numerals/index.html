@@ -20,144 +20,20 @@
       <div class="suite-chrome-activity" data-suite-activity data-suite-icon="🏛️">
         <h1 data-i18n="title">🏛️ Números Romanos</h1>
       </div>
-      <span class="stars" data-suite-stars id="stars">0 ⭐</span>
+      <p class="stars" data-suite-stars id="stars">0 ⭐</p>
     </header>
+
     <main id="content" class="suite-main">
-
-    <!-- Explanation (screenLearn), in three stages: the symbols carousel
-         (learnExplain), the famous numerals (learnReal) and the reminder
-         (learnReminder). Only one stage shows at a time (App.learnStages). -->
-    <section id="screenLearn" data-body="screenLearn" class="hidden stack screen-body">
-    <div id="learnExplain" class="stack">
-      <div class="row center-row">
-        <p data-suite-instruction class="instruction" data-i18n="instruction">Aprende los números romanos y úsalos para reconocer los siglos.</p>
-      </div>
-      <div class="card ref-card stack act-intro-card">
-        <h2 class="ref-title" data-i18n="introTitle">Qué son los números romanos</h2>
-        <p class="ref-text" data-i18n="introText">Los números romanos son un sistema antiguo que aún se usa hoy. Los verás en relojes, monumentos y libros.</p>
-      </div>
-
-      <div class="card stack carousel-card">
-        <div class="carousel-display" id="carouselDisplay" role="button" tabindex="0"></div>
-        <p class="carousel-caption" id="carouselCaption"></p>
-        <div class="carousel-controls">
-          <button type="button" class="btn btn-secondary" id="carouselPrev">←</button>
-          <button type="button" class="btn btn-secondary" id="carouselNext">→</button>
-        </div>
-      </div>
-
-      <div class="row intro-buttons">
-        <button type="button" class="btn btn-secondary" id="introNext" data-i18n="introNext">Siguiente →</button>
-      </div>
-    </div>
-
-    <!-- Real-life stage: the famous Roman numerals. -->
-    <div id="learnReal" class="hidden stack">
-      <div class="card famosos-card stack" aria-labelledby="famousTitle">
-        <h2 class="ref-title" id="famousTitle" data-i18n="introFamousTitle">Un número romano famoso</h2>
-        <p class="ref-text" data-i18n="introFamousSubtitle">Fíjate en este ejemplo:</p>
-        <div class="famoso-ejemplo-row">
-          <div class="famoso-ejemplo" id="famousExample"></div>        </div>
-        <p class="famous-text" id="famousText"></p>
-        <div class="carousel-controls">
-          <button type="button" class="btn btn-secondary" id="famousPrev2">←</button>
-          <button type="button" class="btn btn-secondary" id="famousNext2">→</button>
-        </div>
-      </div>
-
-      <div class="row intro-buttons">
-        <button type="button" class="btn btn-secondary" id="famousNextBtn" data-i18n="famousNext">Siguiente →</button>
-      </div>
-    </div>
-
-    <!-- Reminder stage: the value of each letter, with colours. -->
-    <div id="learnReminder" class="hidden stack">
-      <div class="card ref-card stack">
-        <h2 class="ref-title" data-i18n="referenceTitle">Recuerda el valor de cada letra</h2>
-        <p class="ref-text" data-i18n="referenceText">Cada letra vale siempre lo mismo.</p>
-      </div>
-
-      <!-- Tabla de referencia con colores por letra -->
-      <div class="card stack act-symbols-card">
-        <div class="symbols-row" id="symbolsRow"></div>
-      </div>
-
-      <!-- Regla + ejemplos: suma y resta.
-           Dos grupos de pares que se comparan en fila: VI con IV
-           (la V con la I) y XI con IX (la X con la I). La suma
-           va siempre primero, a la izquierda. En móvil la rejilla
-           pasa a una columna (ver styles.css, .rule-grid). Los
-           ejemplos viven aquí, no en el carrusel, para que la regla
-           y los números que la cumplen se lean juntos. -->
-      <div class="card stack rule-card">
-        <div class="rule-grid">
-          <p class="rule-title rule-title-add" data-i18n="ruleAdd">Si va DETRÁS, suma:</p>
-          <p class="rule-title rule-title-subtract" data-i18n="ruleSubtract">Si una letra menor va DELANTE de una mayor, resta:</p>
-          <div class="rule-example">
-            <span class="roman-join" id="exampleAddRoman"></span>
-            <span class="rule-equals" id="exampleAddEquals"> = {total}</span>
-          </div>
-          <div class="rule-example">
-            <span class="roman-join" id="exampleSubtractRoman"></span>
-            <span class="rule-equals" id="exampleSubtractEquals"> = {total}</span>
-          </div>
-          <div class="rule-example">
-            <span class="roman-join" id="exampleAddRoman2"></span>
-            <span class="rule-equals" id="exampleAddEquals2"> = {total}</span>
-          </div>
-          <div class="rule-example">
-            <span class="roman-join" id="exampleSubtractRoman2"></span>
-            <span class="rule-equals" id="exampleSubtractEquals2"> = {total}</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="row reminder-buttons">
-        <button type="button" class="btn" data-suite-flow-button id="referenceNext" data-i18n="referenceNext">Empezar a practicar →</button>
-      </div>
-    </div>
-    </section>
-
-    <!-- Test (screenTest): the rounds. -->
-    <section id="screenTest" data-body="screenTest" class="hidden stack screen-body">
-      <div class="row">
-        <button type="button" class="btn btn-secondary" id="backLevelsBtn" data-i18n="backToLevels">← Volver a niveles</button>
-      </div>
-      <div id="progressBar" class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressFill"></div>
-        <span class="progress-text" id="progressText">0 / 8</span>
-        <span class="act-difficulty" id="difficulty"></span>
-      </div>
-      <!-- Cabecera opcional para la mini-ronda de refuerzo de fallos.
-           Se muestra solo cuando se entra en ella, para que la persona
-           sepa que está repasando lo que falló antes, no una ronda nueva. -->
-      <div class="situation-block">
-        <div class="round-header hidden" id="roundHeader" aria-live="polite"></div>
-        <div class="card centered stack quiz-card">
-          <div class="quiz-shown-row">
-            <div class="quiz-shown" id="quizShown"></div>        </div>
-          <p class="context-text hidden" id="contextText"></p>
-          <!-- Descomposición paso a paso con colores -->
-          <div class="decomposition hidden" id="decomposition" aria-live="polite"></div>
-        </div>
-        <h2 class="act-question centered" id="questionText"></h2>
-        <div class="stack" id="options"></div>
-        <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
-        <div class="explanation hidden help-block" id="explanationWrap">
-          <p id="explanation" aria-live="polite"></p>
-        </div>
-      </div>
-      <button type="button" class="btn hidden" id="nextBtn" data-i18n="core.next">Siguiente →</button>
-    </section>
-
-    <!-- Pantalla final -->
+      <!-- The three stages (explanation, real life, reminder) and the test are
+           built by assets/js/activity-flow.js into this element. -->
+      <div id="activity"></div>
     </main>
+
     <div data-suite-flow-block data-suite-up="../../"></div>
     <footer data-suite-footer data-suite-base="../../" data-suite-contact="hello@apptonomia.uk"></footer>
   </div>
 
   <script src="../../assets/js/utils.js"></script>
-  <script src="../../assets/js/carousel.js"></script>
   <script src="../../assets/js/i18n.js"></script>
   <script src="../../assets/js/storage.js"></script>
   <script src="../../assets/js/achievements-engine.js"></script>
@@ -169,14 +45,13 @@
   <script src="strings.en.js"></script>
   <script src="data.js"></script>
   <script src="model.js"></script>
-  <script src="screens-carousel.js"></script>
-  <script src="screens-famous.js"></script>
-  <script src="screens-reminder.js"></script>
-  <script src="screens.js"></script>
-  <script src="../../assets/js/activity-core.js"></script>
-  <script src="../../assets/js/activity-glue.js"></script>
-  <script src="../../assets/js/learn-stages.js"></script>
   <script src="decomposition.js"></script>
+  <script src="stages.js"></script>
+  <script src="../../assets/js/activity-core.js"></script>
+  <script src="../../assets/js/actions.js"></script>
+  <script src="../../assets/js/activity-flow.js"></script>
+  <script src="../../assets/js/shuffle-engine.js"></script>
+  <script src="../../assets/js/activity-flow-options.js"></script>
   <script src="app.js"></script>
   <script src="../../assets/js/sw-register.js"></script>
   <script src="../../assets/js/locale-picker-config.js"></script>
