@@ -28,8 +28,7 @@
 
 /* ---- The diagram: two circles in a box, the numbers placed on it ---- */
 .vn-pick,
-.vn-sketch,
-.vn-game {
+.vn-sketch {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -37,13 +36,11 @@
   width: 100%;
 }
 .vn-legend,
-.vn-ask,
 .vn-msg,
 .vn-count { margin: 0; text-align: center; }
 .vn-legend { font-weight: 700; color: var(--color-text-soft); }
 .vn-count { font-weight: 700; }
 .vn-msg { min-height: 2.6em; font-size: 1.1rem; font-weight: 700; }
-.vn-ask { font-weight: 700; }
 
 .vn-diagram {
   position: relative;
@@ -52,7 +49,6 @@
   aspect-ratio: 400 / 280;
   margin: 0 auto;
 }
-.vn-diagram--game { max-width: 300px; }
 .vn-circles {
   position: absolute;
   inset: 0;
@@ -170,15 +166,12 @@
 .vn-cell.is-ok::after { content: '✓'; }
 .vn-cell.is-no::after { content: '✕'; }
 
-/* ---- The game: the number in hand and the four regions ---- */
-.vn-game { max-width: 560px; margin: 0 auto; }
-/* The object in hand: its picture, then its name. */
-.vn-number {
+/* ---- The test: the object in hand, its picture and its name, above the four answers ---- */
+.vn-question {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  min-height: 130px;
 }
 .vn-emoji {
   width: 9rem;
@@ -188,27 +181,4 @@
   font-size: 1.3rem;
   font-weight: 800;
   color: var(--mod-razonamiento);
-}
-.vn-regions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
-  width: 100%;
-}
-.vn-region {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-height: 72px;
-}
-.vn-region-name { font-weight: 800; }
-.vn-region-nums {
-  min-height: 1.2em;
-  font-size: 0.95rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: inherit;
-  overflow-wrap: anywhere;
 }

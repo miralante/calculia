@@ -147,12 +147,8 @@
       out: 'Fuera de los dos'
     },
     game: {
-      instruction: 'Toca el sitio de cada cosa.',
       ask: '¿Dónde va esta cosa?',
-      right: 'Va en «{where}». {s}',
-      wrong: 'No va en «{where}». {s}',
-      done: 'Las {total} cosas están en su sitio.',
-      next: 'Otra ronda →'
+      right: 'Va en «{where}». {s}'
     }
   }, 'es');
 })();

@@ -2,9 +2,10 @@
 //
 // It checks what a reader does: the landing card has no «Demo» badge; the
 // explanation draws the two circles with eight objects; the tap slides take the
-// right objects and explain each tap; the game draws a round of eight objects, a
-// wrong region is explained and the object stays, and a round with every object
-// placed gives a star and the next round.
+// right objects and explain each tap; the test has ten questions, one object
+// each, and the progress bar counts them; each question shows its object and the
+// four regions as answers; a wrong region gives the reason (not the answer) and the
+// object stays in the question; a round of ten ends on the achievement screen.
 //
 // Run with: npx playwright test tests/venn.spec.js
 'use strict';
@@ -34,33 +35,44 @@ async function openMode(page, mode) {
   return slide;
 }
 
-/* Opens the game: the explanation's start button, after its last slide. */
-async function openPractice(page) {
+/* Opens the test: the explanation's start button, after its last slide. */
+async function openTest(page) {
   await page.goto('tools/venn/');
   for (let i = 0; i < 10; i++) {
-    if (await page.locator('#screenGame').isVisible()) return;
+    if (await page.locator('#testOptions .option-btn').first().isVisible()) return;
     const start = page.locator('button:visible').filter({ hasText: /practicar|Empezar|Jugar/ });
     if (await start.count()) await start.first().click();
     else await page.locator('#introNext').click();
   }
-  await expect(page.locator('#screenGame')).toBeVisible();
+  await expect(page.locator('#testOptions .option-btn').first()).toBeVisible();
 }
 
-/* Places the object in hand: tries the regions in turn until the right one.
-   Returns the text of each wrong try. */
-async function placeCurrent(page) {
-  const msg = page.locator('#vnMsg');
+/* Answers the question on screen: tries the regions in turn until the right one. A wrong try is
+   acknowledged («Entendido») before the next try, as the socratic test asks. Returns the text of
+   each wrong try (its hint, or its explanation on the second try) and the explanation of the right
+   answer. */
+async function answerQuestion(page) {
+  const feedback = page.locator('#feedback');
+  const explanation = page.locator('#explanation');
   const wrong = [];
-  for (const region of REGIONS) {
-    await page.locator(`#vnRegions [data-region="${region}"]`).click();
-    const cls = (await msg.getAttribute('class')) || '';
-    if (cls.includes('success')) return wrong;
-    wrong.push((await msg.textContent()) || '');
+  for (let i = 0; i < 4; i++) {
+    await page.locator('#testOptions .option-btn:not([disabled])').first().click();
+    await expect(feedback).toHaveClass(/encourage|success/);
+    if ((await feedback.getAttribute('class')).includes('success')) {
+      return { wrong, right: (await explanation.textContent()) || '' };
+    }
+    wrong.push((await explanation.textContent()) || '');
+    await page.getByRole('button', { name: 'Entendido' }).click();
   }
   throw new Error('no region was right for the object in hand');
 }
 
-test.describe('venn: the explanation, the taps and the game', () => {
+/* Goes on to the next question, once the right one is answered. */
+async function nextQuestion(page) {
+  await page.locator('#btnNext').click();
+}
+
+test.describe('venn: the explanation, the taps and the test', () => {
   /* The checks read the Spanish copy, the source language: the locale is set as the
      suite stores it, so the browser's own language does not decide it. */
   test.beforeEach(async ({ context }) => {
@@ -113,50 +125,50 @@ test.describe('venn: the explanation, the taps and the game', () => {
     expect(errors).toEqual([]);
   });
 
-  test('a round of the game places eight objects, then gives the next round', async ({ page }) => {
+  test('the test has ten questions, and the progress bar counts them', async ({ page }) => {
     const errors = watchErrors(page);
-    await openPractice(page);
-
-    await expect(page.locator('#vnDiagram .vn-num')).toHaveCount(0);
-    for (let placed = 0; placed < 8; placed++) {
-      await expect(page.locator('#vnNumber .vn-name')).toHaveText(/^(La|El) /);
-      await expect(page.locator('#vnNumber .vn-emoji svg')).toHaveCount(1);
-      await placeCurrent(page);
-      /* A right answer draws the picture in the diagram, in its spot. */
-      await expect(page.locator('#vnDiagram .vn-num')).toHaveCount(placed + 1);
-    }
-
-    await expect(page.locator('#vnMsg')).toContainText('Las 8 cosas están en su sitio.');
-    await expect(page.locator('#vnNext')).toBeVisible();
-    await expect(page.locator('#vnRegions [data-region]').first()).toBeDisabled();
-    await page.locator('#vnNext').click();
-    await expect(page.locator('#vnNext')).toBeHidden();
-    await expect(page.locator('#vnRegions [data-region]').first()).toBeEnabled();
+    await openTest(page);
+    await expect(page.locator('#progressText')).toHaveText('1 / 10');
+    await answerQuestion(page);
+    await nextQuestion(page);
+    await expect(page.locator('#progressText')).toHaveText('2 / 10');
     expect(errors).toEqual([]);
   });
 
-  test('a wrong region is explained, and the object stays in hand', async ({ page }) => {
-    const errors = watchErrors(page);
-    await openPractice(page);
-    const msg = page.locator('#vnMsg');
-    let explained = 0;
+  test('each question shows its object, the rules and the four regions as answers', async ({ page }) => {
+    await openTest(page);
+    await expect(page.locator('#testPrompt')).toHaveText('¿Dónde va esta cosa?');
+    await expect(page.locator('#testVisual .vn-name')).toHaveText(/^(La|El) /);
+    await expect(page.locator('#testVisual .vn-emoji svg')).toHaveCount(1);
+    await expect(page.locator('#testLegend')).toHaveText(/Los círculos son/);
+    await expect(page.locator('#testOptions .option-btn')).toHaveCount(4);
+  });
 
-    for (let object = 0; object < 8 && explained === 0; object++) {
-      const name = await page.locator('#vnNumber .vn-name').textContent();
-      for (const region of REGIONS) {
-        await page.locator(`#vnRegions [data-region="${region}"]`).click();
-        const cls = (await msg.getAttribute('class')) || '';
-        if (cls.includes('encourage')) {
-          await expect(msg).toContainText('No va en «');
-          await expect(msg).toContainText(name);
-          await expect(page.locator('#vnNumber .vn-name')).toHaveText(name);
-          explained += 1;
-          break;
-        }
-        if (cls.includes('success')) break;
-      }
+  test('a wrong region gives the reason and not the answer, and the object stays in the question', async ({ page }) => {
+    const errors = watchErrors(page);
+    await openTest(page);
+    let wrong = [];
+    let name = '';
+    for (let q = 0; q < 10 && wrong.length === 0; q++) {
+      name = (await page.locator('#testVisual .vn-name').textContent()) || '';
+      ({ wrong } = await answerQuestion(page));
+      if (wrong.length === 0) await nextQuestion(page);
     }
-    expect(explained, 'a wrong try was explained in the round').toBe(1);
+    expect(wrong.length, 'a wrong try in the first questions').toBeGreaterThan(0);
+    expect(wrong[0]).not.toMatch(/Va en|No va en/);
+    await expect(page.locator('#testVisual .vn-name')).toHaveText(name);
+    expect(errors).toEqual([]);
+  });
+
+  test('a round of ten objects ends on the achievement screen', async ({ page }) => {
+    const errors = watchErrors(page);
+    await openTest(page);
+    for (let q = 0; q < 10; q++) {
+      await expect(page.locator('#progressText')).toHaveText(`${q + 1} / 10`);
+      await answerQuestion(page);
+      await nextQuestion(page);
+    }
+    await expect(page.getByRole('button', { name: 'A por más' })).toBeVisible();
     expect(errors).toEqual([]);
   });
 });

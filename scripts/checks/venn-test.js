@@ -117,7 +117,7 @@ check('every pair draws from known rules and has enough objects in each region',
     assert.notEqual(pair.a, pair.b, 'a pair has two different rules');
     for (const region of REGIONS) {
       const count = DATA.objects.filter(o => regionOf(pair, o) === region).length;
-      assert.ok(count >= DATA.perRegion, `${pair.a}/${pair.b} region ${region} has ${count} objects`);
+      assert.ok(count >= DATA.quota[region], `${pair.a}/${pair.b} region ${region} has ${count} objects`);
     }
   }
 });
@@ -190,6 +190,12 @@ check('the explanation texts are at most three sentences each (SPEC §3.3)', () 
       assert.ok(sentences <= 3, `${locale} concept.${id} has ${sentences} sentences`);
     }
   }
+});
+
+check('the test has ten objects: the quota of the four regions adds up to ten', () => {
+  const total = REGIONS.reduce((sum, region) => sum + DATA.quota[region], 0);
+  assert.equal(total, 10, `the quota adds up to ${total}`);
+  assert.match(app, /var ROUND = 10;/);
 });
 
 let failed = 0;

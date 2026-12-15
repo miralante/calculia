@@ -14,11 +14,10 @@
               'union' (in either circle), 'inter' (in both) or
               'outside' (in neither).
 
-   Practice: the game draws one pair of rules from `pairs` and `perRegion`
-   objects from each of its four regions (eight in all). The objects change
-   from round to round, and app.js prefers a different theme for each object
-   of a round, so the game does not repeat itself. The user says where each
-   object goes (see app.js).
+   Test: the test draws one pair of rules from `pairs` and `quota` objects from
+   each of its four regions (ten in all). The objects change from round to round,
+   and app.js prefers a different theme for each object of a round, so the test
+   does not repeat itself. The user says where each object goes (see app.js).
 
    The pictures are drawn here, as SVG, in one style: a 100 × 100 box, a dark
    outline of 3 units and flat colours. They are not emoji, so they look the
@@ -59,8 +58,9 @@ var DATA = {
     { a: 'animal', b: 'yellow' }
   ],
 
-  /* Objects per region in each round of the game. */
-  perRegion: 2,
+  /* Objects per region in each round of the test: ten in all. The smallest region of the
+     pairs (both rules, 'ab') has two objects, so it gets two. */
+  quota: { a: 3, ab: 2, b: 3, out: 2},
 
   /* The objects. A flag is true when the object follows that rule.
      `theme` is the kind of thing it is: a round prefers one object of each theme. */

@@ -1,13 +1,13 @@
 /* ============================================================
    Calculia — Diagramas de Ben
-   Two stages: the explanation, then the game (config.pairedPractice),
-   one after the other, never side by side.
+   Two stages: the explanation, then the test (the options test of the shared
+   flow, activity-flow-options.js), one after the other, never side by side.
    The explanation draws two circles, fruits and red things (DATA.sets), with
    eight everyday objects in fixed spots. The slides ask the user to tap the
    objects of the union, of the intersection and of the outside of both circles.
    Each circle is labelled with its rule, never with a letter.
-   The game draws a pair of rules at random (data.js) and objects of each of
-   its four regions; for each object the user taps the region it goes in.
+   The test draws a pair of rules at random (data.js) and ten objects of its
+   four regions; for each object the user picks the region it goes in.
    The data is in data.js and the texts in strings.<locale>.js.
    ============================================================ */
 (function () {
@@ -16,7 +16,6 @@
   var t = App.i18n.t;
   var fill = App.utils.fill;
   var shuffled = App.utils.shuffle;
-  var $ = App.utils.$;
 
   var REGIONS = ['a', 'ab', 'b', 'out'];
 
@@ -62,7 +61,7 @@
   DATA.pairs.forEach(function (pair) {
     if (RULES.indexOf(pair.a) < 0 || RULES.indexOf(pair.b) < 0) throw new Error('venn: unknown rule in a pair');
     REGIONS.forEach(function (region) {
-      if (objectsIn(pair, region).length < DATA.perRegion) throw new Error('venn: a region of a pair has too few objects');
+      if (objectsIn(pair, region).length < DATA.quota[region]) throw new Error('venn: a region of a pair has too few objects');
     });
   });
   REGIONS.forEach(function (region) {
@@ -203,35 +202,18 @@
     if (cell) tapCell(cell);
   });
 
-  /* ---- Practice: the game ----
-     A pair of rules is drawn from DATA.pairs, and perRegion objects from each
-     of its four regions, in a random order. For each object the user taps the
-     region it goes in: the first rule only, both, the second rule only, or
-     neither (the names come from regionName). A wrong region is explained and the object stays; a right one places
-     it and shows the next. The round is a star when every object is placed. */
-  var PRACTICE_HTML = [
-    '<section id="screenGame" data-body="screenGame" class="hidden stack">',
-    '  <p class="instruction" data-i18n="game.instruction">Toca el sitio de cada cosa.</p>',
-    '  <div class="card centered stack vn-game">',
-    '    <p class="vn-legend" id="vnLegend"></p>',
-    '    <div class="vn-tags"><span class="vn-tag vn-tag-a" id="vnTagA"></span><span class="vn-tag vn-tag-b" id="vnTagB"></span></div>',
-    '    <div class="vn-diagram vn-diagram--game" id="vnDiagram" aria-hidden="true">' + circlesSvg() + '</div>',
-    '    <p class="vn-ask" data-i18n="game.ask">¿Dónde va esta cosa?</p>',
-    '    <div class="vn-number" id="vnNumber" aria-live="polite"></div>',
-    '    <div class="vn-regions" id="vnRegions"></div>',
-    '    <p class="vn-msg feedback" id="vnMsg" aria-live="polite"></p>',
-    '  </div>',
-    '  <div class="response-block"></div>',
-    '  <button type="button" class="btn hidden" id="vnNext" data-i18n="game.next">Otra ronda →</button>',
-    '</section>'
-  ].join('\n');
+  /* ---- The test: "¿Dónde va esta cosa?" ----
+     The test is the options test of the shared flow (activity-flow-options.js): ten objects, one
+     question each. A pair of rules is drawn for the round. The question shows the object, and the
+     four regions of the diagram are the answers. A wrong region gives the reason, and the object
+     stays; the right one is praised with its reason. The progress bar of the page counts the
+     questions. The test is socratic, as the game was: the first try gives the reason, the second
+     one the explanation. */
+  var ROUND = 10;
+  var round = null;
 
-  /* The game's state. Set on the first start. */
-  var game = null;
-
-  /* perRegion objects from each region of the pair, in a random order. Each object
-     of a round comes from a theme the round has not used yet, when the region has one,
-     so a round mixes fruit, animals, vehicles and so on. */
+  /* The objects of the round: the quota of each region (data.js). Each object prefers a theme the
+     round has not used yet, so a round mixes fruit, animals and so on. */
   function pickRound(pair) {
     var chosen = [];
     var used = {};
@@ -239,7 +221,7 @@
       var list = shuffled(objectsIn(pair, region));
       var fresh = list.filter(function (obj) { return !used[obj.theme]; });
       var repeated = list.filter(function (obj) { return used[obj.theme]; });
-      fresh.concat(repeated).slice(0, DATA.perRegion).forEach(function (obj) {
+      fresh.concat(repeated).slice(0, DATA.quota[region]).forEach(function (obj) {
         used[obj.theme] = true;
         chosen.push(obj);
       });
@@ -247,140 +229,53 @@
     return shuffled(chosen);
   }
 
-  function newRound() {
+  /* The round: a pair of rules and its objects. One question per object. */
+  function buildRound() {
     var pair = App.utils.drawRound('venn-game-pairs', DATA.pairs);
-    game.pair = pair;
-    game.queue = pickRound(pair);
-    game.index = 0;
-    game.placed = { a: [], ab: [], b: [], out: [] };
-    game.done = false;
-    $('#vnMsg').className = 'vn-msg feedback';
-    $('#vnMsg').textContent = '';
-    $('#vnNext').classList.add('hidden');
-    paint();
+    round = { pair: pair, objects: pickRound(pair) };
+    var types = [];
+    for (var i = 0; i < ROUND; i += 1) types.push('object');
+    return types;
   }
 
-  /* The region buttons: the name of each region. */
-  function paintRegions() {
-    var box = $('#vnRegions');
-    box.innerHTML = '';
-    REGIONS.forEach(function (region) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn btn-secondary vn-region';
-      btn.setAttribute('data-region', region);
-      btn.disabled = game.done;
-      var name = document.createElement('span');
-      name.className = 'vn-region-name';
-      name.textContent = regionName(game.pair, region);
-      btn.appendChild(name);
-      box.appendChild(btn);
-    });
-  }
-
-  /* The pictures already placed, drawn in their spots of the game's diagram.
-     A picture appears only after its right answer. */
-  function paintPlaced() {
-    var box = $('#vnDiagram');
-    box.innerHTML = circlesSvg();
-    REGIONS.forEach(function (region) {
-      game.placed[region].forEach(function (obj, i) {
-        var pic = document.createElement('span');
-        pic.className = 'vn-num';
-        pic.setAttribute('style', spotStyle(SLOTS[region][i]));
-        pic.innerHTML = obj.pic;
-        box.appendChild(pic);
-      });
-    });
-  }
-
-  /* The object in hand: its picture and its name. */
-  function paintObject() {
-    var box = $('#vnNumber');
-    box.textContent = '';
-    if (game.done) return;
-    var obj = game.queue[game.index];
-    var pic = document.createElement('span');
-    pic.className = 'vn-emoji';
-    pic.setAttribute('aria-hidden', 'true');
-    pic.innerHTML = obj.pic;
-    var name = document.createElement('span');
-    name.className = 'vn-name';
-    name.textContent = t('obj.' + obj.id);
-    box.appendChild(pic);
-    box.appendChild(name);
-  }
-
-  function paint() {
-    $('#vnLegend').textContent = legendText(game.pair);
-    $('#vnTagA').textContent = t('tag.' + game.pair.a);
-    $('#vnTagB').textContent = t('tag.' + game.pair.b);
-    paintObject();
-    paintRegions();
-    paintPlaced();
-  }
-
-  /* The object in hand goes to a region. A right one places it; a wrong one is explained. */
-  function answer(region) {
-    if (game.done) return;
-    var obj = game.queue[game.index];
-    var right = regionOf(game.pair, obj);
-    var sentence = sentenceOf(game.pair, obj);
-    if (region === right) {
-      game.placed[region].push(obj);
-      game.index += 1;
-      var said = fill(t('game.right'), { s: sentence, where: regionName(game.pair, right) });
-      if (game.index === game.queue.length) finish(said);
-      else {
-        App.feedback.success($('#vnMsg'), said);
-        paint();
-      }
-    } else {
-      App.feedback.encourage($('#vnMsg'), fill(t('game.wrong'), { s: sentence, where: regionName(game.pair, right) }));
-    }
-  }
-
-  /* A round with every object placed: a star, and the next round. */
-  function finish(said) {
-    var progress = game.ctx.progress;
-    game.done = true;
-    progress.stars += 1;
-    progress.completedRounds = (progress.completedRounds || 0) + 1;
-    game.ctx.save();
-    game.ctx.paintStars();
-    App.feedback.success($('#vnMsg'), said + ' ' + fill(t('game.done'), { total: game.queue.length }));
-    $('#vnNext').classList.remove('hidden');
-    paint();
-  }
-
-  /* The practice starts with a new round. The events are wired once, the first time. */
-  function startPractice(ctx) {
-    if (!game) {
-      game = { ctx: ctx };
-      $('#vnRegions').addEventListener('click', function (event) {
-        var btn = event.target.closest ? event.target.closest('[data-region]') : null;
-        if (btn) answer(btn.getAttribute('data-region'));
-      });
-      $('#vnNext').addEventListener('click', newRound);
-    }
-    game.ctx = ctx;
-    newRound();
-    ctx.show('#screenGame');
+  /* One question: the object in hand (its picture and its name), the rules of the round as the
+     legend, and the four regions as the answers. The hint is the reason the object goes where it
+     goes; the explanation gives the region. */
+  function makeQuestion(type, index) {
+    var obj = round.objects[index];
+    var right = regionOf(round.pair, obj);
+    var sentence = sentenceOf(round.pair, obj);
+    return {
+      prompt: t('game.ask'),
+      visual: '<span class="vn-emoji" aria-hidden="true">' + obj.pic + '</span>' +
+        '<span class="vn-name">' + t('obj.' + obj.id) + '</span>',
+      legend: legendText(round.pair),
+      hint: sentence,
+      explanation: fill(t('game.right'), { s: sentence, where: regionName(round.pair, right) }),
+      options: REGIONS.map(function (region) {
+        var name = regionName(round.pair, region);
+        return { html: name, aria: name, correct: region === right };
+      })
+    };
   }
 
   App.activityFlow.setup({
     toolId: 'venn',
-    pairedPractice: true,
-    real: [],
+    /* The test: the options mode, socratic, one object at a time, with the page's progress bar. */
+    test: 'options',
+    socratic: true,
+    pairedTest: true,
+    testVisualClass: 'vn-question',
+    /* The explanation leads straight to the test: the real-life stage is skipped. */
     skipReal: true,
+    real: [],
+    buildRound: buildRound,
+    makeQuestion: makeQuestion,
     intro: DATA.concepts.map(function (concept) { return { visual: concept }; }),
     introCopy: function (i) {
       var id = DATA.concepts[i].id;
       return { title: t('concept.' + id + '.title'), text: t('concept.' + id + '.text') };
     },
-    visualHtml: visualHtml,
-    extraMarkup: PRACTICE_HTML,
-    extraScreens: ['#screenGame'],
-    ownTest: startPractice
+    visualHtml: visualHtml
   });
 })();

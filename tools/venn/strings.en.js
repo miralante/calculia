@@ -147,12 +147,8 @@
       out: 'Outside both'
     },
     game: {
-      instruction: 'Tap the place of each thing.',
       ask: 'Where does this thing go?',
-      right: 'It goes in “{where}”. {s}',
-      wrong: 'It does not go in “{where}”. {s}',
-      done: 'All {total} things are in their place.',
-      next: 'Another round →'
+      right: 'It goes in “{where}”. {s}'
     }
   }, 'en');
 })();
