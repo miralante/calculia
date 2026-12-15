@@ -343,11 +343,11 @@ paso. Son de este tipo:
 El cuerpo es el mismo en las tres: solo cambia el contenido de cada diapositiva.
 Usa la definición de §3.3 y no tiene una propia.
 
-### 3.7 Botones y acciones: propuesta de gestión (no implementada)
+### 3.7 Botones y acciones: propuesta de gestión (en curso)
 
-> **Estado: propuesta.** Describe cómo deberían gestionarse los botones de acción y de flujo. El código de hoy todavía no funciona así; su situación actual está al final de esta sección.
+> **Estado: en curso.** El primer paso está hecho: el registro (`App.actions`) y «Empezar otra vez» viven en `assets/js/actions.js`. El resto de la propuesta, la barra de flujo y el punto único de clic, todavía no existe; su situación actual está al final de esta sección.
 
-Hoy cada botón de flujo se define en un sitio, se muestra en otro y se conecta en un tercero. `assets/js/restart-button.js` y `assets/js/activity-flow.js` construyen el marcado como cadenas de texto; cada página conecta el clic por id; y `assets/js/suite-chrome.js` mueve los botones marcados con `data-suite-flow-button` a la barra de flujo, llevando la cuenta de su origen (`_suiteOrigin`) con un observador. El icono de la flecha está repetido en varios sitios, y algunas páginas cargan `restart-button.js` sin usarlo.
+Hoy cada botón de flujo se define en un sitio, se muestra en otro y se conecta en un tercero. `assets/js/actions.js` y `assets/js/activity-flow.js` construyen el marcado como cadenas de texto; cada página conecta el clic por id; y `assets/js/suite-chrome.js` mueve los botones marcados con `data-suite-flow-button` a la barra de flujo, llevando la cuenta de su origen (`_suiteOrigin`) con un observador. El icono de la flecha está repetido en varios sitios, y casi todas las páginas cargan `actions.js` aunque solo algunas construyan un botón.
 
 La propuesta:
 
@@ -363,9 +363,9 @@ La propuesta:
 - Se empieza por «Empezar otra vez» y «Salir», que son los casos más claros, y después se pasa página a página.
 - Un check en `scripts/checks/` comprueba que cada `data-action` usado existe en el registro y que cada acción definida se usa al menos una vez.
 - Los ids siguen siendo el contrato de los tests, así que no cambian.
-- Cualquier cambio en `restart-button.js` o `suite-chrome.js` exige subir `VERSION` en `sw.js`.
+- Cualquier cambio en `actions.js` o `suite-chrome.js` exige subir `VERSION` en `sw.js`.
 
-**Situación actual.** «Empezar otra vez» lo construye `restart-button.js` (`html(id)`) y lo usan `activity-flow.js`, `count-numbers` y `temperature`. «Salir» lo crea `suite-chrome.js` (`menuButton`) y lo añade al final de `[data-suite-flow-block]`, sobre el pie. No hay registro de acciones ni `data-action`.
+**Situación actual.** «Empezar otra vez» está registrado en `assets/js/actions.js` y se pide con `App.actions.html('restart', id)`; lo usan `activity-flow.js` y `temperature`. «Salir» lo crea `suite-chrome.js` (`menuButton`) y lo añade al final de `[data-suite-flow-block]`, sobre el pie. No hay registro de acciones ni `data-action`.
 
 Esta propuesta no cambia el aspecto de los botones, que sigue en §3.1 y §3.2, ni el tamaño táctil de §4, pauta 4.
 
@@ -574,8 +574,8 @@ tokens el resultado sale limpio sin tocar nada.
   señal de que el componente va a `components.css`.
 - Si una regla depende de un token, que el token exista: una búsqueda de
   `--mod-` en `assets/css/tokens.css` lo confirma en un segundo.
-- Un botón nuevo de flujo se define en el registro de acciones cuando exista
-  (§3.7). Hasta entonces, sigue la forma actual de `restart-button.js`.
+- Un botón nuevo de flujo se define con `App.actions.define` en `assets/js/actions.js`
+  (§3.7); su marcado no se escribe a mano.
 - Cuando toques algo de la interfaz, la comprobación es
   `check.js` **más** una mirada a la pantalla. Las dos.
 

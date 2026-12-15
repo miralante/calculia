@@ -645,11 +645,11 @@
   });
   els.next.addEventListener('click', advance);
 
-  /* «Empezar otra vez»: built from the one shared definition (assets/js/restart-button.js). That
+  /* «Empezar otra vez»: built from the one shared definition (assets/js/actions.js). That
      definition is a flow button (it would move to the row under the board), so the attribute is
      taken off here: this button stays beside the step buttons, in the game. */
   var restartTmp = document.createElement('div');
-  restartTmp.innerHTML = App.restartButton.html('playRestart');
+  restartTmp.innerHTML = App.actions.html('restart', 'playRestart');
   var restartBtn = restartTmp.firstChild;
   restartBtn.removeAttribute('data-suite-flow-button');
   restartBtn.classList.remove('hidden');

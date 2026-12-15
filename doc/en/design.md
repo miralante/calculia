@@ -340,11 +340,11 @@ button. These are of this type:
 The body is the same in the three: only the content of each slide changes. It
 uses the definition of §3.3 and has no definition of its own.
 
-### 3.7 Buttons and actions: a proposed way to manage them (not implemented)
+### 3.7 Buttons and actions: a proposed way to manage them (in progress)
 
-> **Status: proposal.** This describes how action and flow buttons should be managed. The current code does not work this way yet; its present situation is at the end of this section.
+> **Status: in progress.** The first step is done: the registry (`App.actions`) and "Start over" live in `assets/js/actions.js`. The rest of the proposal, the flow bar and the single click point, does not exist yet; its present situation is at the end of this section.
 
-Today each flow button is defined in one place, shown in another and wired in a third. `assets/js/restart-button.js` and `assets/js/activity-flow.js` build the markup as text strings; each page wires the click by id; and `assets/js/suite-chrome.js` moves the buttons marked `data-suite-flow-button` into the flow bar, keeping track of their origin (`_suiteOrigin`) with an observer. The arrow icon is repeated in several places, and some pages load `restart-button.js` without using it.
+Today each flow button is defined in one place, shown in another and wired in a third. `assets/js/actions.js` and `assets/js/activity-flow.js` build the markup as text strings; each page wires the click by id; and `assets/js/suite-chrome.js` moves the buttons marked `data-suite-flow-button` into the flow bar, keeping track of their origin (`_suiteOrigin`) with an observer. The arrow icon is repeated in several places, and nearly every page loads `actions.js` even when it builds no button.
 
 The proposal:
 
@@ -360,9 +360,9 @@ The proposal:
 - Start with "Start over" and "Exit", the clearest cases, then move page by page.
 - A check in `scripts/checks/` confirms that every `data-action` used exists in the registry and that every defined action is used at least once.
 - The ids remain the contract for the tests, so they do not change.
-- Any change to `restart-button.js` or `suite-chrome.js` requires bumping `VERSION` in `sw.js`.
+- Any change to `actions.js` or `suite-chrome.js` requires bumping `VERSION` in `sw.js`.
 
-**Current situation.** "Start over" is built by `restart-button.js` (`html(id)`) and used by `activity-flow.js`, `count-numbers` and `temperature`. "Exit" is created by `suite-chrome.js` (`menuButton`) and appended to the end of `[data-suite-flow-block]`, above the footer. There is no action registry and no `data-action`.
+**Current situation.** "Start over" is registered in `assets/js/actions.js` and requested with `App.actions.html('restart', id)`; it is used by `activity-flow.js` and `temperature`. "Exit" is created by `suite-chrome.js` (`menuButton`) and appended to the end of `[data-suite-flow-block]`, above the footer. There is no action registry and no `data-action`.
 
 This proposal does not change the look of the buttons, which stays in §3.1 and §3.2, nor the touch size in §4, guideline 4.
 
@@ -569,8 +569,8 @@ clean without touching anything.
   component belongs in `components.css`.
 - If a rule depends on a token, make sure the token exists: searching
   `--mod-` in `assets/css/tokens.css` confirms it in a second.
-- A new flow button is defined in the action registry once it exists
-  (§3.7). Until then, follow the current shape of `restart-button.js`.
+- A new flow button is defined with `App.actions.define` in `assets/js/actions.js`
+  (§3.7); its markup is not written by hand.
 - When you touch the interface, the verification is `check.js` **plus**
   looking at the screen. Both.
 

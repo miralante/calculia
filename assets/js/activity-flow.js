@@ -248,7 +248,7 @@
     '      <button type="button" class="btn btn-secondary" id="introNext" data-i18n-aria="ui.next" aria-label="Siguiente">→</button>',
     '    </div>',
     '  </article>',
-    '  ' + App.restartButton.html('introRestart'),
+    '  ' + App.actions.html('restart', 'introRestart'),
     '  <button type="button" class="btn btn-secondary" data-suite-flow-button id="introContinue"><span data-i18n="ui.seeReal">Ver ejemplos reales</span>' + ARROW_ICON + '</button>',
     '  <button type="button" class="btn btn-secondary hidden" id="introBack" data-i18n="ui.menuBack">← Volver al menú</button>',
     '</div>',
@@ -266,7 +266,7 @@
     '      <button type="button" class="btn btn-secondary" id="realNext" data-i18n-aria="ui.next" aria-label="Siguiente">→</button>',
     '    </div>',
     '  </article>',
-    '  ' + App.restartButton.html('realRestart'),
+    '  ' + App.actions.html('restart', 'realRestart'),
     '  <button type="button" class="btn" data-suite-flow-button id="realContinue" data-i18n="ui.startTest">Empezar a practicar →</button>',
     '</div>'
   ].join('\n');
