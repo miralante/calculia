@@ -141,11 +141,3 @@
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
-
-/* ---- The practice game (on the left, beside the explanation): a starting number, the numbers to pick, the result ---- */
-.pc-game { width: 100%; }
-.pc-start { margin: 0; font-size: 56px; font-weight: 900; line-height: 1; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; }
-.pc-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); gap: 10px; width: 100%; }
-.pc-pick { min-height: 56px; font-size: var(--text-large); font-weight: 800; }
-.pc-result { margin: 0; font-size: var(--text-large); font-weight: 800; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; }
-.pc-why { margin: 0; line-height: 1.4; }

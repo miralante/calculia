@@ -1,8 +1,7 @@
 /* ==========================================================================
    Calculia — Divisores: styles
    The drawing is a row of small dots in groups (the same styles as the
-   multiples slides). The divisions are text rows, and the practice is a game
-   of cards, one per division, shown after a tap.
+   multiples slides). The divisions are text rows, one per line.
    ========================================================================== */
 
 .suite-chrome-activity h1 { color: var(--mod-razonamiento); }
@@ -13,19 +12,6 @@
 .div-ladder { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .div-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
 .div-label { font-size: var(--text-large); font-weight: 700; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; text-align: center; }
-
-/* The practice game (on the left, beside the explanation): a starting number, the numbers to pick, the result. */
-.div-game { width: 100%; }
-.div-start { margin: 0; font-size: 56px; font-weight: 900; line-height: 1; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; }
-.div-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); gap: 10px; width: 100%; }
-.div-pick { min-height: 56px; font-size: var(--text-large); font-weight: 800; }
-.div-result { margin: 0; font-size: var(--text-large); font-weight: 800; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; }
-.div-why { margin: 0; line-height: 1.4; }
-
-/* The partner's drawing: the groups of the divisor, and the part left over in a dashed box. */
-.div-draw { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
-.div-partner { margin: 0; text-align: center; line-height: 1.4; }
-.div-list-title { margin: 0; font-size: var(--text-large); font-weight: 700; text-align: center; }
 
 /* Whether a division is whole: a filled tag for «división entera», an outlined one for a remainder. */
 .div-row { flex-wrap: nowrap; }
@@ -38,5 +24,3 @@
 }
 .div-exact-tag { background: var(--mod-razonamiento); color: var(--color-surface); }
 .div-rest-tag { border: 2px solid var(--mod-razonamiento); color: var(--color-text); }
-/* The division the user chose: its line is framed. */
-.div-chosen { outline: 3px solid var(--color-text); outline-offset: 3px; border-radius: var(--radius); }

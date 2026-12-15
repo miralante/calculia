@@ -44,24 +44,7 @@
 
 /* The operations icon (assets/img/operaciones.svg) beside the title in the header. */
 
-/* The practice game (on the right, beside the explanation): the number, the idea in one sentence,
-   the buttons 1 to 9 in order, the product, and the list of the multiples found so far. */
-.mul-game { width: 100%; }
-.mul-start { margin: 0; font-size: 64px; font-weight: 900; line-height: 1; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; text-align: center; }
-.mul-concept { margin: 0; font-size: var(--text-large); font-weight: 700; line-height: 1.4; text-align: center; }
-.mul-ask { margin: 0; text-align: center; line-height: 1.4; }
-
-/* The buttons 1 to 9 in order: three rows of three on a phone, one row of nine when there is room. */
-.mul-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
-@media (min-width: 560px) {
-  .mul-picker { grid-template-columns: repeat(9, minmax(0, 1fr)); }
-}
-.mul-pick { min-height: 56px; font-size: var(--text-large); font-weight: 800; font-variant-numeric: tabular-nums; }
-.mul-pick[aria-pressed="true"] { background: var(--mod-razonamiento); color: var(--color-surface); }
-
-/* The product of the tapped number: the multiplication, then the multiple in a filled box. */
-.mul-eq { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; min-height: 56px; font-size: var(--text-large); font-weight: 700; color: var(--mod-razonamiento); font-variant-numeric: tabular-nums; }
-.mul-expr { color: var(--color-text); }
+/* The product of a line of the explanation, in a filled box. */
 .mul-hit {
   display: inline-block;
   min-width: 56px;
@@ -70,24 +53,6 @@
   background: var(--mod-razonamiento);
   color: var(--color-surface);
   font-weight: 800;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-.mul-why { margin: 0; line-height: 1.4; text-align: center; min-height: 1.4em; }
-
-/* The list of the multiples found, in order from the smallest. */
-.mul-trail-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
-.mul-trail-title { margin: 0; font-size: var(--text-small); font-weight: 700; text-align: center; }
-.mul-trail-title:empty { display: none; }
-.mul-trail { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; min-height: 0; }
-.mul-trail:empty { display: none; }
-.mul-chip {
-  min-width: 52px;
-  padding: 6px 10px;
-  border: 2px solid var(--mod-razonamiento);
-  border-radius: var(--radius);
-  font-size: var(--text-large);
-  font-weight: 700;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
