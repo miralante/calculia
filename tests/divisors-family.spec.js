@@ -67,6 +67,13 @@ test.describe('divisors family: the number activities are the options test', () 
         await answerQuestion(page);
         await page.locator('#btnNext').click();
       }
+      /* A missed question is replayed in a mini-round (the reinforcement of every options test): the
+         round ends on the achievement after it, so the replayed questions are answered until that shows. */
+      for (let r = 0; r < 20; r++) {
+        if (await page.getByRole('button', { name: 'A por más' }).isVisible()) break;
+        await answerQuestion(page);
+        await page.locator('#btnNext').click();
+      }
       await expect(page.getByRole('button', { name: 'A por más' })).toBeVisible();
       expect(errors).toEqual([]);
     });
