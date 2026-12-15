@@ -365,7 +365,7 @@ La propuesta:
 - Los ids siguen siendo el contrato de los tests, así que no cambian.
 - Cualquier cambio en `actions.js` o `suite-chrome.js` exige subir `VERSION` en `sw.js`.
 
-**Situación actual.** «Empezar otra vez» está registrado en `assets/js/actions.js` y se pide con `App.actions.html('restart', id)`; lo usan `activity-flow.js` y `temperature`. «Salir» lo crea `suite-chrome.js` (`menuButton`) y lo añade al final de `[data-suite-flow-block]`, sobre el pie. No hay registro de acciones ni `data-action`.
+**Situación actual.** «Empezar otra vez» está registrado en `assets/js/actions.js` y se pide con `App.actions.html('restart', id)`; lo usan `activity-flow.js`, `temperature` y `los-numeros`. «Salir» lo crea `suite-chrome.js` (`menuButton`) y lo añade al final de `[data-suite-flow-block]`, sobre el pie. El registro solo tiene esa acción: la barra de flujo gestionada por el chrome y `data-action` todavía no existen.
 
 Esta propuesta no cambia el aspecto de los botones, que sigue en §3.1 y §3.2, ni el tamaño táctil de §4, pauta 4.
 

@@ -78,6 +78,7 @@ calculia/
 │   ├── js/storage.js      #   window.App.storage
 │   ├── js/feedback.js     #   window.App.feedback
 │   ├── js/dinero.js       #   window.App.dinero (usado por El Monedero)
+│   ├── js/actions.js      #   window.App.actions (registro de los botones de acción: «Empezar otra vez»)
 │   ├── js/number-sort.js  #   window.App.numberSort (las actividades de ordenar)
 │   ├── fonts/              #   woff2 autoalojadas (Atkinson Hyperlegible, Nunito)
 │   └── img/icono.svg       #   icono de la app (también icono PWA)

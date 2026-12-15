@@ -362,7 +362,7 @@ The proposal:
 - The ids remain the contract for the tests, so they do not change.
 - Any change to `actions.js` or `suite-chrome.js` requires bumping `VERSION` in `sw.js`.
 
-**Current situation.** "Start over" is registered in `assets/js/actions.js` and requested with `App.actions.html('restart', id)`; it is used by `activity-flow.js` and `temperature`. "Exit" is created by `suite-chrome.js` (`menuButton`) and appended to the end of `[data-suite-flow-block]`, above the footer. There is no action registry and no `data-action`.
+**Current situation.** "Start over" is registered in `assets/js/actions.js` and requested with `App.actions.html('restart', id)`; it is used by `activity-flow.js`, `temperature` and `los-numeros`. "Exit" is created by `suite-chrome.js` (`menuButton`) and appended to the end of `[data-suite-flow-block]`, above the footer. The registry holds only that action: the flow bar managed by the chrome and `data-action` do not exist yet.
 
 This proposal does not change the look of the buttons, which stays in §3.1 and §3.2, nor the touch size in §4, guideline 4.
 
