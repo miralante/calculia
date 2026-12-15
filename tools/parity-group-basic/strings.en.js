@@ -136,8 +136,7 @@
       wrong: '{a} does not go in {g}. Look at its last digit.',
       wrongSingle: '{a} does not go in {g}. Make pairs with its dots and see if one is left over.',
       done: 'All in their set. Well done!',
-      doneTitle: 'Every number is in its set.',
-      next: 'Another round →'
+      doneTitle: 'Every number is in its set.'
     }
   }, 'en');
 })();

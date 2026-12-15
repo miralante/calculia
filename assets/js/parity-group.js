@@ -2,14 +2,15 @@
    Calculia — Pares e impares: Agrupa los pares e impares (the sets game).
 
    A practice of its own, built like the ordering game (number-sort-game.js): a
-   card with the playing area, the tiles of a tray (buttons of .order-tile), «Otra
-   ronda» and the way back. The numbers of the round (from st.min to st.max) go into
+   card with the playing area and the tiles of a tray (buttons of .order-tile). The numbers of the round (from st.min to st.max) go into
    a Venn-like diagram: a rectangle with two circles that do not overlap, «Pares»
    and «Impares». A tile is dragged into its circle, or tapped and then the circle.
    A wrong answer is the shared pause (App.feedback.lockUntilAck): the try message,
    the hint balls and «Entendido». A second wrong answer on the same number publishes
    its explanation, and the number goes to its set after «Entendido». A right answer
    is App.feedback.success with the rule. A round with every number in its set is a star.
+   A session is ten rounds (ROUNDS), counted by the progress bar of the page. When a
+   round is done the next one starts by itself; after the tenth, the achievement screen.
 
    It is used by tools/parity-group-basic and tools/parity-group-big, which start it
    with App.parityGroup.start(ctx, range). The balls and the explanations come from
@@ -25,11 +26,16 @@
 
   /* How many numbers a round puts in their sets (the range comes from the entry picked). */
   var COUNT = 8;
+  /* The rounds of one session: the progress bar counts them, and the last one ends the session. */
+  var ROUNDS = 10;
+  /* The pause after a round before the next one starts (its words stay on screen). */
+  var NEXT_ROUND_MS = 1600;
   /* Pixels a pointer must move before a press counts as a drag, not a tap. */
   var DRAG_PX = 6;
 
   var MARKUP = [
-    '<section id="screenGame" data-body="screenGame" class="hidden stack screen-body">',
+    '<section id="screenGame" data-body="screenGame" data-suite-bar class="hidden stack screen-body">',
+    '  <div class="progress-bar" id="progressBar" data-suite-progress role="progressbar" aria-valuemin="0"><div class="progress-fill" id="progressFill"></div><span class="progress-text" id="progressText"></span></div>',
     '  <div class="row center-row"><p data-suite-instruction class="instruction" id="agrupaPrompt"></p></div>',
       '  <article class="card centered stack act-card--order">',
     '    <div class="parity-universe">',
@@ -49,7 +55,6 @@
     '    <div class="order-tray" id="agrupaTray"></div>',
     '  </article>',
     '  <div class="response-block"><p class="feedback" id="agrupaFeedback" aria-live="polite"></p></div>',
-    '  <button type="button" class="btn hidden" id="agrupaNext"></button>',
     '</section>'
   ].join('\n');
 
@@ -120,7 +125,6 @@
     st.sel = null;
     st.done = false;
     st.drag = null;
-    $('#agrupaNext').classList.add('hidden');
     say('');
     resetHelp();
     paint();
@@ -192,11 +196,16 @@
     ctx.paintStars();
     var text = t('agrupa.done');
     say(text);
-    $('#agrupaNext').classList.remove('hidden');
     paint();
+    if (st.round < ROUNDS) {
+      /* The next round starts by itself: the words of this one stay a moment on screen. */
+      st.timer = setTimeout(function () { st.round += 1; newRound(); }, NEXT_ROUND_MS);
+      return;
+    }
+    /* The tenth round ends the session: the achievement screen, and «A por más» starts a new one. */
     if (App.feedback && App.feedback.celebrate) {
       var goal = App.feedback.starsGoal ? App.feedback.starsGoal(progress.stars) : '';
-      App.feedback.celebrate(text, null, goal);
+      App.feedback.celebrate(text, function () { st.round = 1; newRound(); }, goal);
     }
   }
 
@@ -230,13 +239,23 @@
     });
     $('#agrupaPrompt').textContent = st.done ? t('agrupa.doneTitle') : t('agrupa.prompt');
     tray.classList.toggle('hidden', st.done);
+    paintBar();
+  }
+
+  /* The progress bar counts the rounds of the session: the round on screen out of ROUNDS. */
+  function paintBar() {
+    var bar = $('#progressBar');
+    bar.setAttribute('aria-label', fill(t('ui.count'), { i: st.round, n: ROUNDS }));
+    bar.setAttribute('aria-valuemax', String(ROUNDS));
+    bar.setAttribute('aria-valuenow', String(st.round));
+    $('#progressFill').style.width = (st.round / ROUNDS * 100) + '%';
+    $('#progressText').textContent = st.round + ' / ' + ROUNDS;
   }
 
   function paintTexts() {
     $('#agrupaUniverseLabel').textContent = t('agrupa.universe');
     $('#agrupaEvenLabel').textContent = groupName('even');
     $('#agrupaOddLabel').textContent = groupName('odd');
-    $('#agrupaNext').textContent = t('agrupa.next');
   }
 
   /* ---- Input: drag or tap ---------------------------------------------- */
@@ -312,7 +331,6 @@
       });
     });
 
-    $('#agrupaNext').addEventListener('click', newRound);
   }
 
   /* The engine calls this as the practice of the page (ownTest). range = { min, max }: the numbers
@@ -329,6 +347,9 @@
     /* The subtitle is this activity's card: its name and its picto, as the hub shows them. The
        title and its logo are the hub's card (written into the page by scripts/build/header-icons.js). */
     if (App.suiteChrome) App.suiteChrome.setSubtitle(ctx.current.name(), ctx.current.picto);
+    /* A new session: round 1 of ROUNDS, and no timer of the last round left. */
+    if (st.timer) clearTimeout(st.timer);
+    st.round = 1;
     newRound();
     ctx.show('#screenGame');
   }
