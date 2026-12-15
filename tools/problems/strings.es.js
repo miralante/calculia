@@ -12,6 +12,99 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of each activity of the three-stage flow (explain.<activity>). */
+    explain: {
+      "operacion": {
+        "heading": "Antes de jugar, mira si hay que sumar o restar.",
+        "slides": [
+          {
+            "title": "Juntar suma",
+            "text": "Si las cosas se juntan o llegan, suma."
+          },
+          {
+            "title": "Quitar resta",
+            "text": "Si las cosas se van, se quitan o se gastan, resta."
+          }
+        ],
+        "real": {
+          "title": "Sumar o restar en tu vida",
+          "items": [
+            {
+              "icon": "🍎",
+              "text": "Tienes 3 manzanas y compras 2 más: 3 más 2 son 5."
+            },
+            {
+              "icon": "🎈",
+              "text": "Hay 8 globos y se explotan 3: 8 menos 3 quedan 5."
+            },
+            {
+              "icon": "🚌",
+              "text": "En el autobús hay 12 personas y se bajan 4: 12 menos 4 quedan 8."
+            }
+          ]
+        }
+      },
+      "dosPasos": {
+        "heading": "Antes de jugar, mira dos cosas que pasan una detrás de otra.",
+        "slides": [
+          {
+            "title": "Primero una, después otra",
+            "text": "Haz la primera cuenta. Usa su resultado para la segunda."
+          },
+          {
+            "title": "No mires solo el final",
+            "text": "Si saltas el primer paso, el resultado sale mal."
+          }
+        ],
+        "real": {
+          "title": "Dos pasos en tu vida",
+          "items": [
+            {
+              "icon": "💶",
+              "text": "Tienes 10 euros, gastas 3 y luego ganas 5: 10 menos 3 son 7, y más 5 son 12."
+            },
+            {
+              "icon": "🍪",
+              "text": "Tienes 6 galletas, te comes 2 y luego compras 5: quedan 9."
+            },
+            {
+              "icon": "🚌",
+              "text": "Suben 7 personas, bajan 3 y suben 2: al final hay 6."
+            }
+          ]
+        }
+      },
+      "resultado": {
+        "heading": "Antes de jugar, mira cuántos quedan al final.",
+        "slides": [
+          {
+            "title": "Lo tachado ya se ha ido",
+            "text": "Lo que está tachado ya no cuenta. Cuenta lo que queda."
+          },
+          {
+            "title": "Resuelve la cuenta",
+            "text": "Haz la suma o la resta del problema. Su resultado es la respuesta."
+          }
+        ],
+        "real": {
+          "title": "Cuánto queda en tu vida",
+          "items": [
+            {
+              "icon": "🍬",
+              "text": "Tienes 9 caramelos y te comes 4: quedan 5."
+            },
+            {
+              "icon": "📚",
+              "text": "Hay 14 libros en la estantería y prestas 6: quedan 8."
+            },
+            {
+              "icon": "⚽",
+              "text": "Tienes 3 pelotas y compras 4: ahora tienes 7."
+            }
+          ]
+        }
+      }
+    },
     title: '🤔 Problemas',
     instructionMenu: 'Elige qué quieres practicar',
     btnMenu: 'Volver al inicio',

@@ -1,8 +1,11 @@
 /* ============================================================
-   Calculia — Restar y Cálculo Mental: the shared activity engine for the three flat activities
-   (anchors, restar and cabeza). Each page (tools/mental-math-anchors/, tools/mental-math-subtract/,
-   tools/mental-math-head/) names its activity and calls App.mentalMathActivity.start(id). The data
-   is in assets/js/mental-math-data.js and the question generators in assets/js/mental-math-model.js.
+   Calculia — the shared activity engine of this family.
+   Used by the pages of the family. Each page names its activity and calls
+   App.mentalMathActivity.start(id). The data is in mental_math-data.js.
+
+   The three-stage flow (assets/js/activity-flow.js) builds the explanation, the real-life
+   examples and the test ('options': one question per slide, with the achievement screen).
+   The explanation texts are in each page's strings (explain.<id>).
    ============================================================ */
 (function () {
   'use strict';
@@ -11,64 +14,15 @@
   var POS_CLASS = M.POS_CLASS, thousandsSeparator = M.thousandsSeparator, legendPos = M.legendPos, digits = M.digits;
   var paintNumber = M.paintNumber, paintSign = M.paintSign, buildOptions = M.buildOptions, repeat = M.repeat, dotsGroup = M.dotsGroup, dotsGroupSubtract = M.dotsGroupSubtract;
   var unitDots = M.unitDots, baseTen = M.baseTen, addedPieces = M.addedPieces, anchorStart = M.anchorStart, baseTenBorrow = M.baseTenBorrow, carryStart = M.carryStart;
-  var borrowStart = M.borrowStart, GENERATORS = M.GENERATORS, groupsT = M.groupsT, groupsFormat = M.groupsFormat, RULE_EXAMPLES = M.RULE_EXAMPLES;
-  var DOZEN_EXAMPLES = M.DOZEN_EXAMPLES, groupsLevelStars = M.groupsLevelStars, groupsLevelIcon = M.groupsLevelIcon, groupsEntryKey = M.groupsEntryKey, groupsTakeTwo = M.groupsTakeTwo, GROUPS_DIGIT_CLASSES = M.GROUPS_DIGIT_CLASSES;
+  var borrowStart = M.borrowStart, GENERATORS = M.GENERATORS, groupsT = M.groupsT, groupsFormat = M.groupsFormat;
+  var groupsLevelStars = M.groupsLevelStars, groupsLevelIcon = M.groupsLevelIcon, groupsEntryKey = M.groupsEntryKey, groupsTakeTwo = M.groupsTakeTwo, GROUPS_DIGIT_CLASSES = M.GROUPS_DIGIT_CLASSES;
   var groupsColoredDigits = M.groupsColoredDigits, groupsPlainShown = M.groupsPlainShown, groupsPickHint = M.groupsPickHint;
 
   var TOOL_ID = 'mental-math';
   var $ = App.utils.$;
+  var TOOL_ID = "mental-math";
+  var plainText = App.utils.plainText;
 
-  var screenLevels = $('#screenLevels');
-  var screenTest = $('#screenTest');
-  var promptEl = $('#prompt');
-  var visualEl = $('#visual');
-  var legendEl = $('#legend');
-  var optionsEl = $('#options');
-  var feedbackEl = $('#feedback');
-  var explanationWrap = $('#explanationWrap');
-  var explanationEl = $('#explanation');
-  var btnNext = $('#btnNext');
-  var progressFill = $('#progressFill');
-  var progressText = $('#progressText');
-  var starsEl = $('#stars');
-
-  /* Persistent progress */
-  var progress = App.storage.progressWith(TOOL_ID, { stars: 0, completedRounds: 0 });
-
-  /* Round state */
-  var activity = null;
-  /* Reinforce: when the normal round ends and some items were
-     failed, a mini-round is mounted using only those. The session in
-     App.reinforce keeps the items and the position, and stops a
-     mini-round from chaining with another one. The reinforce banner
-     is created dynamically so the shared HTML is not touched. */
-  var reinforcement = App.reinforce.session({
-    titleKey: 'refuerzoTitulo',
-    introKey: 'refuerzoIntro',
-    show: showReinforceQuestion
-  });
-  var glue = App.activityGlue({
-    toolId: TOOL_ID,
-    progress: function () { return progress; },
-    starsEl: function () { return starsEl; },
-    activity: function () { return activity; },
-    roundCorrect: function () { return round.roundCorrect; },
-    show: function (el) { show(el); }
-  });
-  var save = glue.save, paintStars = glue.paintStars, levelFromProgress = glue.levelFromProgress, endRound = glue.endRound;
-
-  /* The round state and the shared answer, hint and next step (assets/js/classic-quiz.js). */
-  var round = { level: null, index: 0, roundCorrect: 0, answered: false, attempts: 0, question: null };
-  var quiz = App.classicQuiz({
-    round: round, progress: progress, reinforcement: reinforcement,
-    save: function () { save(); }, paintStars: function () { paintStars(); },
-    feedback: feedbackEl, explanation: explanationEl, explanationWrap: explanationWrap, btnNext: btnNext,
-    perRound: MENTAL_MATH_DATA.perRound,
-    showExplanation: function (isCorrect) { showExplanation(isCorrect); },
-    render: function () { render(); },
-    endRound: function () { endRound(); }
-  });
-  var answer = quiz.answer, showHint = quiz.showHint, next = quiz.next;
 
   /* ---- Utilities ---- */
 
@@ -110,147 +64,50 @@
      Screens and flow
      ============================================================ */
 
-  var show = App.screenSwitch([screenTest]);
 
-  /* ---- Start ----
-     The page names its activity. The level rises one step per completed round, capped at
-     the last one, so a person who comes back continues where they were. */
+  function flowConfig(id, activity) {
+    var copy = App.i18n.data('explain.' + id);
+    return {
+      toolId: TOOL_ID,
+      test: 'options',
+      socratic: true,
+      reinforce: true,
+      introHeading: function () { return copy.heading; },
+      intro: copy.slides.map(function () { return {}; }),
+      introCopy: function (i) { return { title: copy.slides[i].title, text: copy.slides[i].text }; },
+      real: copy.real.items.map(function (item, i) { return { visual: i }; }),
+      realTitle: function () { return copy.real.title; },
+      realVisualHtml: function (i) {
+        return '<span class="real-object" aria-hidden="true">' + copy.real.items[i].icon + '</span>';
+      },
+      realText: function (i) { return copy.real.items[i].text; },
+      activities: [{
+        id: id,
+        picto: activity.picto,
+        name: function () { return App.i18n.t('activity.' + id + '.name'); },
+        detail: function () { return App.i18n.t('activity.' + id + '.detail'); },
+        levels: activity.levels
+      }],
+      buildRound: function (def, level) {
+        var round = [];
+        for (var i = 0; i < MENTAL_MATH_DATA.perRound; i += 1) round.push(level);
+        return round;
+      },
+      makeQuestion: function (level, index) {
+        var question = GENERATORS[level.tipo](level, index);
+        var correct = question.options.filter(function (o) { return o.correct; })[0];
+        question.explanation = (correct.aria || plainText(correct.html)) + '.';
+        return question;
+      }
+    };
+  }
+
+  /* The page names its activity. */
   function start(id) {
-    activity = MENTAL_MATH_DATA.activities[id];
+    var activity = MENTAL_MATH_DATA.activities[id];
     activity.id = id;
-    startRound(levelFromProgress());
+    App.activityFlow.setup(flowConfig(id, activity));
   }
-
-  function startRound(nv) {
-    round.level = nv;
-    round.index = 0;
-    round.roundCorrect = 0;
-    /* Reinforce: registers the callback that runs when the
-       normal round ends with pending failures. The callback
-       launches the mini-round with the failed questions. */
-    reinforcement.begin();
-    show(screenTest);
-    render();
-  }
-
-  /* Launches the reinforce mini-round with the failed questions.
-     Each activity decides how to render the mini-round: here
-     we reuse render with the fixed question (instead of
-     regenerating it randomly). Stars already earned are not
-     taken away; the normal round progress is recorded and
-     only reset when the mini-round ends. */
-  /* Helper: renders a fixed question (from the reinforce queue)
-     using the same visual flow as render() but without
-     regenerating it with Math.random. The progress bar uses
-     position()+1 / total() to show how much is left. */
-  function showReinforceQuestion(p) {
-    round.question = p;
-    round.answered = false;
-    round.attempts = 0;
-    promptEl.textContent = round.question.prompt;
-    visualEl.innerHTML = round.question.visual || '';
-    if (round.question.visualAria) {
-      visualEl.setAttribute('role', 'img');
-      visualEl.setAttribute('aria-label', round.question.visualAria);
-    } else {
-      visualEl.removeAttribute('role');
-      visualEl.removeAttribute('aria-label');
-    }
-    legendEl.innerHTML = round.question.legend || '';
-    legendEl.classList.toggle('hidden', !round.question.legend);
-    feedbackEl.textContent = '';
-    feedbackEl.className = 'feedback';
-    explanationWrap.classList.add('hidden');
-    explanationEl.textContent = '';
-    btnNext.classList.add('hidden');
-    optionsEl.innerHTML = '';
-    optionsEl.classList.toggle('options-row', !!round.question.inline);
-    round.question.options.forEach(function (op) {
-      var btn = App.buttons.create('option-btn');
-      btn.innerHTML = op.html;
-      if (op.aria) btn.setAttribute('aria-label', op.aria);
-      btn.addEventListener('click', function () { answer(op, btn); });
-      optionsEl.appendChild(btn);
-    });
-    App.reinforce.paintBar(progressFill, reinforcement);
-    progressText.textContent = '';
-    paintStars();
-  }
-
-  function render() {
-    round.answered = false;
-    round.attempts = 0;
-    round.question = GENERATORS[round.level.tipo](round.level, round.index);
-
-    promptEl.textContent = round.question.prompt;
-    visualEl.innerHTML = round.question.visual || '';
-    if (round.question.visualAria) {
-      visualEl.setAttribute('role', 'img');
-      visualEl.setAttribute('aria-label', round.question.visualAria);
-    } else {
-      visualEl.removeAttribute('role');
-      visualEl.removeAttribute('aria-label');
-    }
-    legendEl.innerHTML = round.question.legend || '';
-    legendEl.classList.toggle('hidden', !round.question.legend);
-
-    feedbackEl.textContent = '';
-    feedbackEl.className = 'feedback';
-    explanationWrap.classList.add('hidden');
-    explanationEl.textContent = '';
-    btnNext.classList.add('hidden');
-
-    optionsEl.innerHTML = '';
-    optionsEl.classList.toggle('options-row', !!round.question.inline);
-    round.question.options.forEach(function (op) {
-      var btn = App.buttons.create('option-btn');
-      btn.innerHTML = op.html;
-      if (op.aria) btn.setAttribute('aria-label', op.aria);
-      btn.addEventListener('click', function () { answer(op, btn); });
-      optionsEl.appendChild(btn);
-    });
-
-    progressFill.style.width = ((round.index / MENTAL_MATH_DATA.perRound) * 100) + '%';
-    progressText.textContent = '';
-    paintStars();
-  }
-
-  /* Extracts the visible text from an option.html (may contain inner <span> elements) */
-  var plainText = App.utils.plainText;
-
-
-  function showExplanation(isCorrect) {
-    if (isCorrect && reinforcement.active()) {
-      explanationEl.textContent = '';
-      explanationWrap.classList.add('hidden');
-      return;
-    }
-    var correct = round.question.options.filter(function (o) { return o.correct; })[0];
-    var text = (isCorrect ? App.i18n.t('explicacionCorrecta') : App.i18n.t('explicacionIncorrectaA')) +
-      plainText(correct.html) + '.';
-    explanationEl.textContent = text;
-    explanationWrap.classList.remove('hidden');
-  }
-
-  /* Socratic method: on the first mistake the answer isn't given,
-     the person is encouraged to look at the question/visual again.
-     Only on the second mistake is the correct answer explained
-     (showExplanation). The invitation is the one written for THIS
-     question —what to do with what is on screen— and not the same
-     sentence for every question. The generic line is only the
-     fallback, for a question that forgot to bring its own. */
-
-  /* ---- Events ---- */
-
-  $('#btnNext').addEventListener('click', next);
-
-
-  paintStars();
-  /* End screen: the only button is "Volver al inicio", which goes back
-     to the Calculia landing. The end screen is a closing card, not a
-     second menu: picking another activity is a tap away on the home
-     page, so it does not need its own button here. */
 
   App.mentalMathActivity = { start: start };
-
 })();

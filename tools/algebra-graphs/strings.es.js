@@ -12,6 +12,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      graficas: {
+        "heading": "Antes de jugar, mira cómo cambia algo en una gráfica.",
+        "slides": [
+          {
+            "title": "Sube, baja o se queda",
+            "text": "Si la línea sube, algo aumenta. Si baja, disminuye. Si es plana, se queda igual."
+          },
+          {
+            "title": "El punto más alto",
+            "text": "El punto más alto de la línea es donde algo llega a su máximo."
+          }
+        ],
+        "real": {
+          "title": "Gráficas en tu vida",
+          "items": [
+            {
+              "icon": "🌡️",
+              "text": "La temperatura de cada hora se dibuja con una línea."
+            },
+            {
+              "icon": "📈",
+              "text": "El precio de un producto puede subir o bajar."
+            },
+            {
+              "icon": "🚆",
+              "text": "El retraso de un tren se ve en una gráfica."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Álgebra',
     title: '⚖️ La balanza',
     instructionMenu: 'Elige qué quieres practicar',
@@ -45,6 +78,8 @@
       graficas: { name: 'Las gráficas', detail: 'Si sube o si baja.', instruction: 'Una gráfica muestra cómo cambia algo. Si sube, aumenta; si baja, disminuye.' }
     },
     level: {
+      g1: 'Subir o bajar',
+      g2: 'El punto más alto'
     },
     grow: {
       same: 'Siempre lo mismo',

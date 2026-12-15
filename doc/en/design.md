@@ -340,6 +340,32 @@ button. These are of this type:
 The body is the same in the three: only the content of each slide changes. It
 uses the definition of §3.3 and has no definition of its own.
 
+### 3.7 Buttons and actions: a proposed way to manage them (not implemented)
+
+> **Status: proposal.** This describes how action and flow buttons should be managed. The current code does not work this way yet; its present situation is at the end of this section.
+
+Today each flow button is defined in one place, shown in another and wired in a third. `assets/js/restart-button.js` and `assets/js/activity-flow.js` build the markup as text strings; each page wires the click by id; and `assets/js/suite-chrome.js` moves the buttons marked `data-suite-flow-button` into the flow bar, keeping track of their origin (`_suiteOrigin`) with an observer. The arrow icon is repeated in several places, and some pages load `restart-button.js` without using it.
+
+The proposal:
+
+1. **Each action is defined once.** An `App.actions` registry keeps, per id, the text key of its label, its icon, its variant (`primary` or `secondary`), whether it is a flow button or sits inside the body (`role: 'flow' | 'inline'`), whether it leads to a sub-stage (`kind: 'substage'`) and its handler.
+2. **A page declares which actions a screen has, without drawing or moving them.** `App.flow.set(['restart'])` asks `suite-chrome.js` to draw the bar. "Exit" always comes last; the chrome puts it there.
+3. **One click point.** A listener on the document reads `data-action` and calls the action's handler. Pages do not wire each id by hand.
+4. **Visibility is decided by state.** `App.actions.show(id)` and `App.actions.hide(id)` replace adding and removing the `hidden` class on each page.
+5. **The rules live in the registry.** The carousel rule in `CLAUDE.md` (if the screen has `.carousel-controls` and the action leads to a sub-stage, it is drawn as `secondary`) is applied in one place, instead of depending on each page remembering it.
+
+**Migrating without breaking anything:**
+
+- While the migration runs, `data-suite-flow-button` and the ids are kept; the registry accepts them as they are.
+- Start with "Start over" and "Exit", the clearest cases, then move page by page.
+- A check in `scripts/checks/` confirms that every `data-action` used exists in the registry and that every defined action is used at least once.
+- The ids remain the contract for the tests, so they do not change.
+- Any change to `restart-button.js` or `suite-chrome.js` requires bumping `VERSION` in `sw.js`.
+
+**Current situation.** "Start over" is built by `restart-button.js` (`html(id)`) and used by `activity-flow.js`, `count-numbers` and `temperature`. "Exit" is created by `suite-chrome.js` (`menuButton`) and appended to the end of `[data-suite-flow-block]`, above the footer. There is no action registry and no `data-action`.
+
+This proposal does not change the look of the buttons, which stays in §3.1 and §3.2, nor the touch size in §4, guideline 4.
+
 ## 4. The design guidelines, as a list
 
 These are the ones that get verified. The normative source is
@@ -543,6 +569,8 @@ clean without touching anything.
   component belongs in `components.css`.
 - If a rule depends on a token, make sure the token exists: searching
   `--mod-` in `assets/css/tokens.css` confirms it in a second.
+- A new flow button is defined in the action registry once it exists
+  (§3.7). Until then, follow the current shape of `restart-button.js`.
 - When you touch the interface, the verification is `check.js` **plus**
   looking at the screen. Both.
 

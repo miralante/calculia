@@ -6,6 +6,7 @@
   <title>Medidas | Calculia</title>
   <meta name="theme-color" content="#FAF7F2">
     <link rel="stylesheet" href="../../assets/css/suite-base.css">
+    <link rel="stylesheet" href="../../assets/css/activity-flow.css">
     <link rel="stylesheet" href="../../assets/css/brand.css">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
@@ -29,29 +30,7 @@
 
     
 
-    <section id="screenTest" data-body="screenTest" class="hidden stack screen-body">
-      <div id="progressBar" class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressFill"></div>
-        <span class="progress-text" id="progressText">0 / 6</span>
-        <span class="act-difficulty" id="difficulty"></span>
-      </div>
-
-      <div class="situation-block">
-        <div class="card centered stack">
-          <p class="act-prompt" id="prompt"></p>
-          <div class="visual" id="visual"></div>
-          <p class="act-legend hidden" id="legend"></p>
-        </div>
-  
-        <div class="stack options" id="options"></div>
-  
-        <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
-        <div class="row explanation hidden help-block" id="explanationWrap">
-          <p id="explanation" aria-live="polite"></p>
-        </div>
-      </div>
-      <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next" data-suite-flow-button>Siguiente →</button>
-    </section>
+    <div id="activity"></div>
 
     </main>
     <div data-suite-flow-block data-suite-up="../measures/"></div>
@@ -70,8 +49,11 @@
   <script src="strings.en.js"></script>
   <script src="../../assets/js/measures-data.js"></script>
   <script src="data.js"></script>
-  <script src="../../assets/js/activity-glue.js"></script>
-  <script src="../../assets/js/classic-quiz.js"></script>
+  <script src="../../assets/js/activity-core.js"></script>
+  <script src="../../assets/js/restart-button.js"></script>
+  <script src="../../assets/js/activity-flow.js"></script>
+  <script src="../../assets/js/shuffle-engine.js"></script>
+  <script src="../../assets/js/activity-flow-options.js"></script>
   <script src="../../assets/js/measures-activity.js"></script>
   <script src="../../assets/js/hub-subtitle.js"></script>
   <script src="app.js"></script>

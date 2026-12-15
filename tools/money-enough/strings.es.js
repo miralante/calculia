@@ -7,6 +7,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      llega: {
+        "heading": "Antes de jugar, mira si el dinero llega.",
+        "slides": [
+          {
+            "title": "Suma lo que quieres comprar",
+            "text": "Suma los precios de todo lo que quieres comprar."
+          },
+          {
+            "title": "Compara con lo que tienes",
+            "text": "Si la suma es menor o igual a tu dinero, sí llega."
+          }
+        ],
+        "real": {
+          "title": "Que el dinero llegue",
+          "items": [
+            {
+              "icon": "🛒",
+              "text": "Con 20 euros puedes comprar algo de 12 euros y te sobran 8."
+            },
+            {
+              "icon": "🚌",
+              "text": "Un bono de 15 euros llega para cinco viajes de 3 euros."
+            },
+            {
+              "icon": "🍦",
+              "text": "Con 5 euros no llega para dos helados de 3 euros."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Dinero',
     title: '💰 Dinero',
     instructionMenu: 'Elige qué quieres practicar',

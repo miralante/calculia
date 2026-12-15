@@ -1,0 +1,62 @@
+/* ============================================================
+   Calculia — Ordering fractions: texts (EN).
+   Language file, loaded from index.html. Same keys as strings.es.js.
+   Fractions are written as 1/2, 3/4… The engine compares their value,
+   never how they are written.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  App.i18n.register({
+    hubTitle: 'Order numbers',
+    title: '🍰 Order fractions',
+    instructionIntro: 'Put the fractions from smallest to largest.',
+    transfer: 'It helps you know which part is bigger. For example, in a pizza or a cake.',
+
+    ui: {
+      realLabel: 'Fractions are in real life.',
+    },
+
+    /* Questions. {a}, {b}, {rel} are filled in by the engine. The
+       comparison is the only question type of this activity. */
+    q: {
+      promptCompare: 'Which sign goes between the two fractions?',
+      relLess: 'less than',
+      relGreater: 'greater than',
+      relEqual: 'equal to',
+      compareAria: 'Two fractions: {a} and {b}. Which sign goes between them?',
+      explainCompare: '{a} is {rel} {b}.',
+      hintCompare: '🤔 Which fraction has a bigger part of the whole? With the same denominator, more parts wins.',
+      /* The Socratic hint of the practice: one per way of telling two fractions apart (number-sort.js, methodOf). */
+      socratic: {
+        sameDen: 'Both have the same bottom number. Which has fewer parts? For example: 1/4 is less than 3/4.',
+        sameNum: 'Both have the same top number. Which has bigger parts? For example: 2/3 is bigger than 2/5.',
+        parts: 'Both are different. Look at which figure takes up more. For example: 3/4 is bigger than 1/2.'
+      },
+    },
+
+    level: {
+      halves: { name: 'Halves and quarters', detail: '1/2 · 1/4 · 3/4…' },
+      thirds: { name: 'Thirds and sixths', detail: '1/3 · 2/6 · 5/6…' },
+      eighths: { name: 'Eighths and fifths', detail: '1/8 · 2/5 · 7/10…' },
+      all: { name: 'All fractions', detail: 'Any fraction smaller than one whole.' }
+    },
+
+    concept: {
+      5: { title: 'From smallest to largest', text: 'The smallest fraction goes first. The biggest goes last.' },
+      6: { title: 'From largest to smallest', text: 'The biggest fraction goes first. The smallest goes last.' },
+      7: { title: 'The < sign', text: 'The beak of < always points to the smaller fraction.' },
+      1: { title: 'The denominator', text: 'The more parts, the smaller each one.\n1/2 is bigger than 1/4.' },
+      2: { title: 'Same numerator', text: 'Same top number: the bigger parts win.\n2/3 is bigger than 2/5.' },
+      3: { title: 'Same denominator', text: 'Same bottom number: compare the top numbers.\n1/4 is smaller than 3/4.' },
+      4: { title: 'Equal fractions', text: '1/2 and 2/4 are the same amount.\nSo 1/2 = 2/4.' }
+    },
+
+    real: {
+      pizza: 'Pizza: 1/3 of a pizza is less than 1/2 of a pizza.',
+      cake: 'Cake: 3/4 of a cake is more than 1/2 of a cake.',
+      hour: 'Time: 1/4 of an hour is 15 minutes; 1/2 an hour is 30 minutes.',
+      chocolate: 'Chocolate: 1/4 of a bar is less than 1/2 of a bar.'
+    }
+  }, 'en');
+})();

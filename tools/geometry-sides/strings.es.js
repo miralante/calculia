@@ -11,6 +11,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      clasificar: {
+        "heading": "Antes de jugar, mira cómo se cuentan los lados.",
+        "slides": [
+          {
+            "title": "Los lados son las líneas",
+            "text": "Un lado es una línea que une dos puntos de la figura."
+          },
+          {
+            "title": "Lados iguales",
+            "text": "Las marcas iguales dicen qué lados miden lo mismo."
+          }
+        ],
+        "real": {
+          "title": "Figuras en tu vida",
+          "items": [
+            {
+              "icon": "🪟",
+              "text": "Una ventana cuadrada tiene cuatro lados iguales."
+            },
+            {
+              "icon": "🛑",
+              "text": "Una señal de stop tiene ocho lados."
+            },
+            {
+              "icon": "🍕",
+              "text": "Una porción de pizza es un triángulo."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Geometría',
     title: '📐 Geometría',
     instructionMenu: 'Elige qué quieres practicar',
@@ -33,6 +66,9 @@
       angulos: { name: 'Los ángulos', detail: 'Recto, agudo u obtuso.', instruction: 'Un ángulo mide lo abierta que está una esquina. El recto es como la esquina de una hoja. Menos es agudo; más, obtuso.' },
     },
     level: {
+      q1: 'Lados iguales',
+      q2: 'Nombre de triángulos',
+      q3: 'Nombre de cuadriláteros'
     },
     figure: {
       equilateral: { name: 'equilátero', gloss: 'los tres lados iguales' },

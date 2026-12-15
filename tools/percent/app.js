@@ -1,72 +1,15 @@
 /* ============================================================
    Calculia — Porcentajes y proporción
    Data and levels in data.js. Shared modules in assets/js/.
-   Questions are generated on the fly based on the level type.
+   Questions are generated on the fly based on the level type. The three-stage flow
+   (assets/js/activity-flow.js) builds the explanation, the real-life examples, the menu and
+   the test; the explanation texts are in each activity's strings (explain.<id>).
    ============================================================ */
 (function () {
   'use strict';
 
   var TOOL_ID = 'percent';
   var $ = App.utils.$;
-
-  var screenMenu = $('#screenMenu');
-  var screenTest = $('#screenTest');
-  var promptEl = $('#prompt');
-  var visualEl = $('#visual');
-  var legendEl = $('#legend');
-  var optionsEl = $('#options');
-  var feedbackEl = $('#feedback');
-  var explanationWrap = $('#explanationWrap');
-  var explanationEl = $('#explanation');
-  var btnNext = $('#btnNext');
-  var progressFill = $('#progressFill');
-  var progressText = $('#progressText');
-  var starsEl = $('#stars');
-
-  /* Persistent progress */
-  var progress = App.storage.progressWith(TOOL_ID, { stars: 0, completedRounds: 0 });
-
-  /* Round state */
-  var activity = null;
-  /* Reinforcement: see core in assets/js/feedback.js (App.reinforce). */
-  var reinforcement = App.reinforce.session({ titleKey: 'reinforceTitle', introKey: 'reinforceIntro', show: function (q) { paintQuestion(q); } });
-
-  var glue = App.activityGlue({
-    toolId: TOOL_ID,
-    progress: function () { return progress; },
-    starsEl: function () { return starsEl; },
-    activity: function () { return activity; },
-    roundCorrect: function () { return round.roundCorrect; },
-    show: function (el) { show(el); }
-  });
-  var save = glue.save, paintStars = glue.paintStars, levelFromProgress = glue.levelFromProgress, endRound = glue.endRound;
-
-  /* The round state and the shared answer, hint and next step (assets/js/classic-quiz.js). */
-  var round = { level: null, index: 0, roundCorrect: 0, answered: false, attempts: 0, question: null };
-  var quiz = App.classicQuiz({
-    round: round, progress: progress, reinforcement: reinforcement,
-    save: function () { save(); }, paintStars: function () { paintStars(); },
-    feedback: feedbackEl, explanation: explanationEl, explanationWrap: explanationWrap, btnNext: btnNext,
-    perRound: DATA.perRound,
-    showExplanation: function (isCorrect) { showExplanation(isCorrect); },
-    render: function () { render(); },
-    endRound: function () { endRound(); }
-  });
-  var answer = quiz.answer, showHint = quiz.showHint, next = quiz.next;
-
-  /* Painting and starting a round, shared with the other classic activities (assets/js/classic-quiz.js). */
-  var painter = App.classicPainter({
-    round: round, reinforcement: reinforcement,
-    els: { prompt: promptEl, visual: visualEl, legend: legendEl, options: optionsEl, feedback: feedbackEl,
-      explanationWrap: explanationWrap, explanation: explanationEl, btnNext: btnNext,
-      progressFill: progressFill, progressText: progressText },
-    perRound: DATA.perRound,
-    generate: function (level, index) { return GENERATORS[level.tipo](level, index); },
-    answer: answer,
-    paintStars: function () { paintStars(); },
-    showGame: function () { show(screenTest); }
-  });
-  var startRound = painter.startRound, paintQuestion = painter.paintQuestion, render = painter.render;
 
   /* ---- Nothing that can be worked out is stored ----
      The percentage, the discount, the doubled recipe and the real-world
@@ -380,66 +323,54 @@
     }
   };
 
-  /* ============================================================
-     Screens and flow
-     ============================================================ */
 
-  function show(screen) {
-    [screenMenu, screenTest].forEach(function (p) {
-      p.classList.toggle('hidden', p !== screen);
-    });
+  /* ---- The three-stage flow, with the menu of the activities ----
+     Each activity carries its own explanation and real-life examples (explain.<id>). */
+  function copyOf(id) { return App.i18n.data('explain.' + id); }
+
+  function activityDef(id) {
+    var copy = copyOf(id);
+    var act = DATA.activities[id];
+    return {
+      id: id,
+      picto: act.picto,
+      levels: act.levels,
+      name: function () { return App.i18n.t('activity.' + id + '.name'); },
+      detail: function () { return App.i18n.t('activity.' + id + '.detail'); },
+      introHeading: function () { return copy.heading; },
+      intro: copy.slides.map(function () { return {}; }),
+      real: copy.real.items.map(function (item) { return { visual: { icon: item.icon } }; })
+    };
   }
 
-  /* ---- Activity menu (flat grid, one button per DATA.activities entry) ---- */
-  /* The level rises one step per completed round, capped at the last
-     one, so a person who comes back continues where they were. */
-
-  function openActivity(id) {
-    activity = DATA.activities[id];
-    activity.id = id;
-    startRound(levelFromProgress());
-  }
-
-  var activityMenu = App.activityMenu({ container: $('#activitiesMenu'), activities: DATA.activities, open: openActivity });
-
-  /* ---- Game ---- */
-
-  /* Visible text of an option (its html may wrap spans). */
-  var plainText = App.utils.plainText;
-
-
-  function showExplanation(isCorrect) {
-    if (isCorrect && reinforcement.active()) {
-      explanationEl.textContent = '';
-      explanationWrap.classList.add('hidden');
-      return;
+  App.activityFlow.setup({
+    toolId: TOOL_ID,
+    test: 'options',
+    socratic: true,
+    reinforce: true,
+    introHeading: function () { return ''; },
+    intro: [],
+    introCopy: function (i, src) {
+      var c = copyOf(src.id).slides[i];
+      return { title: c.title, text: c.text };
+    },
+    real: [],
+    realTitle: function (i, src) { return copyOf(src.id).real.title; },
+    realText: function (i, src) { return copyOf(src.id).real.items[i].text; },
+    realVisualHtml: function (spec) {
+      return '<span class="real-object" aria-hidden="true">' + spec.icon + '</span>';
+    },
+    activities: Object.keys(DATA.activities).map(activityDef),
+    buildRound: function (def, level) {
+      var round = [];
+      for (var i = 0; i < DATA.perRound; i += 1) round.push(level);
+      return round;
+    },
+    makeQuestion: function (level, index) {
+      var question = GENERATORS[level.tipo](level, index);
+      var correct = question.options.filter(function (o) { return o.correct; })[0];
+      question.explanation = (correct.aria || App.utils.plainText(correct.html)) + '.';
+      return question;
     }
-    var correct = round.question.options.filter(function (o) { return o.correct; })[0];
-    var said = plainText(correct.html).replace(/\s+/g, ' ').trim();
-    explanationEl.textContent =
-      (isCorrect ? App.i18n.t('correctExplanation') : App.i18n.t('incorrectExplanationA')) +
-      (said || correct.aria || '') + '.';
-    explanationWrap.classList.remove('hidden');
-  }
-
-  /* Socratic method: the first mistake does not give the answer away,
-     it invites another look. Only the second one explains it.
-     The invitation is the one written for THIS question —which is what
-     to do with the figure in front of you— and not the same sentence for
-     every question. The generic line is only the fallback, for a question
-     that forgot to bring its own. */
-
-  /* ---- Events ---- */
-
-  $('#btnNext').addEventListener('click', next);
-
-
-
-  activityMenu.paint();
-  paintStars();
-  /* End screen: the only button is "Volver al inicio", which goes back
-     to the Calculia landing. The end screen is a closing card, not a
-     second menu: picking another activity is a tap away on the home
-     page, so it does not need its own button here. */
-
+  });
 })();

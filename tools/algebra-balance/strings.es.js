@@ -12,6 +12,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      balanza: {
+        "heading": "Antes de jugar, mira cómo se pesa una bolsa.",
+        "slides": [
+          {
+            "title": "Los dos platos pesan igual",
+            "text": "Si la balanza está quieta, los dos lados pesan lo mismo."
+          },
+          {
+            "title": "Quita lo mismo a los dos lados",
+            "text": "Si quitas el mismo peso a los dos lados, la balanza sigue igual. Así averiguas cuánto pesa la bolsa."
+          }
+        ],
+        "real": {
+          "title": "Balanzas en tu vida",
+          "items": [
+            {
+              "icon": "🛒",
+              "text": "En la tienda, la báscula compara el peso de la fruta."
+            },
+            {
+              "icon": "🧳",
+              "text": "Pesar la maleta en el aeropuerto es usar una balanza."
+            },
+            {
+              "icon": "🍪",
+              "text": "Una balanza de cocina iguala dos cantidades."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Álgebra',
     title: '⚖️ La balanza',
     instructionMenu: 'Elige qué quieres practicar',
@@ -45,6 +78,9 @@
       graficas: { name: 'Las gráficas', detail: 'Si sube o si baja.', instruction: 'Una gráfica muestra cómo cambia algo. Si sube, aumenta; si baja, disminuye.' }
     },
     level: {
+      b1: 'Una bolsa y pesos',
+      b2: 'Varias bolsas',
+      b3: 'Pesos a los dos lados'
     },
     grow: {
       same: 'Siempre lo mismo',

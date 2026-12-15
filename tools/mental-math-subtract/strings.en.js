@@ -7,6 +7,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      restar: {
+        "heading": "Before we play, look at how to subtract in your head.",
+        "slides": [
+          {
+            "title": "Take away in parts",
+            "text": "First take away the tens. Then take away the units."
+          },
+          {
+            "title": "If it does not fit, borrow",
+            "text": "If the units do not fit, take one ten and use it as ten units."
+          }
+        ],
+        "real": {
+          "title": "Subtracting in your life",
+          "items": [
+            {
+              "icon": "🛒",
+              "text": "You have 50 euros and spend 12: 50 minus 10 is 40, minus 2 is 38."
+            },
+            {
+              "icon": "🚌",
+              "text": "There are 30 minutes left and 7 pass: 30 minus 7 is 23."
+            },
+            {
+              "icon": "📚",
+              "text": "You have 42 sheets and give 15: 42 minus 10 is 32, minus 5 is 27."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Subtraction and Mental Math',
     answerIs: 'The answer is {answer}.',
     title: '🧠 Subtraction and Mental Math',

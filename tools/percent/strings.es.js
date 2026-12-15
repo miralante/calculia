@@ -11,6 +11,159 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of each activity of the three-stage flow (explain.<activity>). */
+    explain: {
+      "porcentaje": {
+        "heading": "Antes de jugar, mira qué es un porcentaje.",
+        "slides": [
+          {
+            "title": "Por cada cien",
+            "text": "Por ciento quiere decir de cada cien. El cien es el todo."
+          },
+          {
+            "title": "Cuenta las casillas",
+            "text": "Cuenta las casillas pintadas de las cien. Esa cuenta es el porcentaje."
+          }
+        ],
+        "real": {
+          "title": "Porcentajes en tu vida",
+          "items": [
+            {
+              "icon": "🏷️",
+              "text": "Un 20 % de descuento: de cada cien euros, se rebajan veinte."
+            },
+            {
+              "icon": "🔋",
+              "text": "La batería marca un 50 %: la mitad está cargada."
+            },
+            {
+              "icon": "🗳️",
+              "text": "Un 30 % de votos: de cada cien votos, treinta son para uno."
+            }
+          ]
+        }
+      },
+      "dinero": {
+        "heading": "Antes de jugar, mira cuánto es un tanto por ciento del precio.",
+        "slides": [
+          {
+            "title": "Una parte del precio",
+            "text": "Para hallar el 10 %, divide el precio entre diez. Así sale la parte."
+          },
+          {
+            "title": "Rebaja o sube",
+            "text": "Si hay rebaja, resta la parte. Si sube, súmala."
+          }
+        ],
+        "real": {
+          "title": "Descuentos y subidas en tu vida",
+          "items": [
+            {
+              "icon": "🛍️",
+              "text": "En una rebaja del 20 %, una camiseta de 50 euros cuesta 40."
+            },
+            {
+              "icon": "🚆",
+              "text": "Si un billete de 20 euros sube un 10 %, cuesta 22."
+            },
+            {
+              "icon": "🍕",
+              "text": "Un 50 % de descuento en una pizza de 12 euros la deja en 6."
+            }
+          ]
+        }
+      },
+      "proporcion": {
+        "heading": "Antes de jugar, mira cómo crecen juntas dos cantidades.",
+        "slides": [
+          {
+            "title": "Doble receta, doble todo",
+            "text": "Si la receta se hace dos veces, todos los ingredientes se duplican."
+          },
+          {
+            "title": "Más personas, menos horas",
+            "text": "Si el trabajo se reparte entre más personas, cada una trabaja menos horas."
+          }
+        ],
+        "real": {
+          "title": "Proporciones en tu vida",
+          "items": [
+            {
+              "icon": "🍪",
+              "text": "Una receta con 2 huevos para 4 galletas necesita 4 huevos para 8."
+            },
+            {
+              "icon": "🧱",
+              "text": "Tres obreros tardan 6 horas. Seis obreros tardan 3."
+            },
+            {
+              "icon": "🍝",
+              "text": "Doble de pasta, doble de salsa."
+            }
+          ]
+        }
+      },
+      "limite": {
+        "heading": "Antes de jugar, mira cuántas cosas caben con tu dinero.",
+        "slides": [
+          {
+            "title": "Cuántas caben",
+            "text": "Divide el dinero entre el precio. Sale cuántas puedes comprar."
+          },
+          {
+            "title": "Lo que sobra",
+            "text": "Resta lo que puedes comprar al dinero. Lo que queda es lo que sobra."
+          }
+        ],
+        "real": {
+          "title": "Límites en tu vida",
+          "items": [
+            {
+              "icon": "🎬",
+              "text": "Con 30 euros y entradas de 6 euros, caben cinco."
+            },
+            {
+              "icon": "🎮",
+              "text": "Con 40 euros y juegos de 15 euros, compras dos y te sobran 10."
+            },
+            {
+              "icon": "🧃",
+              "text": "Con 10 euros y zumos de 3, caben tres y sobra 1."
+            }
+          ]
+        }
+      },
+      "escala": {
+        "heading": "Antes de jugar, mira qué vale cada cuadradito de un plano.",
+        "slides": [
+          {
+            "title": "Cada cuadrado vale algo",
+            "text": "En un plano, cada cuadrado representa una medida real, por ejemplo un metro."
+          },
+          {
+            "title": "Multiplica",
+            "text": "Cuenta los cuadrados y multiplica por lo que vale cada uno."
+          }
+        ],
+        "real": {
+          "title": "Planos en tu vida",
+          "items": [
+            {
+              "icon": "🏠",
+              "text": "En el plano de una casa, cada cuadrado es un metro."
+            },
+            {
+              "icon": "🗺️",
+              "text": "Un mapa usa escalas para mostrar distancias reales."
+            },
+            {
+              "icon": "🛏️",
+              "text": "Para saber cuánto mide la habitación, cuenta los cuadrados."
+            }
+          ]
+        }
+      }
+    },
     title: '💯 Porcentajes',
     instructionMenu: 'Elige qué quieres practicar',
     btnMenu: 'Volver al inicio',

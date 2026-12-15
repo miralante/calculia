@@ -12,6 +12,279 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      "dosCosas": {
+        "heading": "Before we play, look at what happens with two things at once.",
+        "slides": [
+          {
+            "title": "They go up together",
+            "text": "If the points go up to the right, both things grow together."
+          },
+          {
+            "title": "They go opposite ways",
+            "text": "If one goes up and the other goes down, they move in opposite ways."
+          }
+        ],
+        "real": {
+          "title": "Two things in your life",
+          "items": [
+            {
+              "icon": "🌡️",
+              "text": "When it is hotter, more ice cream is sold."
+            },
+            {
+              "icon": "📚",
+              "text": "More hours of study often give better marks."
+            },
+            {
+              "icon": "🚗",
+              "text": "The faster you drive, the less time the trip takes."
+            }
+          ]
+        }
+      },
+      "despues": {
+        "heading": "Before we play, look at what is left in the bag.",
+        "slides": [
+          {
+            "title": "What is left",
+            "text": "If you take a ball out and do not put it back, there is one less."
+          },
+          {
+            "title": "Count what is left",
+            "text": "Look at the bag before and after. Count the balls that are left."
+          }
+        ],
+        "real": {
+          "title": "Taking away in your life",
+          "items": [
+            {
+              "icon": "🍪",
+              "text": "You eat a biscuit from the box: there are fewer."
+            },
+            {
+              "icon": "💶",
+              "text": "You spend one euro: you have one euro less."
+            },
+            {
+              "icon": "🎈",
+              "text": "A balloon bursts: there are fewer balloons."
+            }
+          ]
+        }
+      },
+      "combinaciones": {
+        "heading": "Before we play, look at how many ways there are to get dressed.",
+        "slides": [
+          {
+            "title": "Many ways",
+            "text": "A shirt and trousers can go together in several ways."
+          },
+          {
+            "title": "Count them all",
+            "text": "Count the combinations one by one, without repeating any."
+          }
+        ],
+        "real": {
+          "title": "Combining in your life",
+          "items": [
+            {
+              "icon": "🍦",
+              "text": "An ice cream with two flavours has several mixes."
+            },
+            {
+              "icon": "🍕",
+              "text": "A pizza with two toppings has several combinations."
+            },
+            {
+              "icon": "🧦",
+              "text": "With several socks you can make many pairs."
+            }
+          ]
+        }
+      },
+      "reparto": {
+        "heading": "Before we play, look at how spread out the data is.",
+        "slides": [
+          {
+            "title": "Same total, different spread",
+            "text": "Two groups can have the same total and be very spread out."
+          },
+          {
+            "title": "Look at the ends",
+            "text": "Look where the marks start and where they end. That shows how spread out they are."
+          }
+        ],
+        "real": {
+          "title": "Sharing in your life",
+          "items": [
+            {
+              "icon": "🍰",
+              "text": "When you share a cake, each slice should be alike."
+            },
+            {
+              "icon": "🏀",
+              "text": "A team’s points can come from a few people or from many."
+            },
+            {
+              "icon": "🏠",
+              "text": "Two houses with the same light bill can spend very different amounts."
+            }
+          ]
+        }
+      },
+      "pictograma": {
+        "heading": "Before we play, look at how a pictogram is read.",
+        "slides": [
+          {
+            "title": "One picture, one thing",
+            "text": "Each picture is one thing. Count the pictures in each row."
+          },
+          {
+            "title": "The longest row",
+            "text": "The row with more pictures has more things."
+          }
+        ],
+        "real": {
+          "title": "Pictograms in your life",
+          "items": [
+            {
+              "icon": "🚉",
+              "text": "Station signs count the trains with pictures."
+            },
+            {
+              "icon": "🌤️",
+              "text": "The weather shows the sun or the rain for each day."
+            },
+            {
+              "icon": "🍎",
+              "text": "One apple picture can stand for one fruit."
+            }
+          ]
+        }
+      },
+      "barras": {
+        "heading": "Before we play, look at how a bar chart is read.",
+        "slides": [
+          {
+            "title": "The height gives the value",
+            "text": "Look at how high each bar goes."
+          },
+          {
+            "title": "Read the scale",
+            "text": "The scale says what each line is worth. Read the value where the bar ends."
+          }
+        ],
+        "real": {
+          "title": "Bars in your life",
+          "items": [
+            {
+              "icon": "🗳️",
+              "text": "Class votes are drawn with bars."
+            },
+            {
+              "icon": "🌧️",
+              "text": "Rain charts by month use bars."
+            },
+            {
+              "icon": "🛒",
+              "text": "The prices of several shops are compared with bars."
+            }
+          ]
+        }
+      },
+      "tabla": {
+        "heading": "Before we play, look at how a table is read.",
+        "slides": [
+          {
+            "title": "Rows and columns",
+            "text": "Find the row and the column. The number is where they meet."
+          },
+          {
+            "title": "Only numbers",
+            "text": "A table says the same as the chart, but only with numbers."
+          }
+        ],
+        "real": {
+          "title": "Tables in your life",
+          "items": [
+            {
+              "icon": "🧾",
+              "text": "The supermarket receipt is a table."
+            },
+            {
+              "icon": "🚌",
+              "text": "The bus timetable is a table of times."
+            },
+            {
+              "icon": "🏆",
+              "text": "The league table gives the points of each team."
+            }
+          ]
+        }
+      },
+      "media": {
+        "heading": "Before we play, look at what sharing equally means.",
+        "slides": [
+          {
+            "title": "The same for everyone",
+            "text": "Sharing equally means giving everyone the same amount."
+          },
+          {
+            "title": "This is called the mean",
+            "text": "If you put everything together and share it among everyone, each one gets the mean."
+          }
+        ],
+        "real": {
+          "title": "Sharing in your life",
+          "items": [
+            {
+              "icon": "🍬",
+              "text": "If you have 12 sweets and there are 4 of you, each gets 3."
+            },
+            {
+              "icon": "💶",
+              "text": "Paying for a gift together: each one pays the same."
+            },
+            {
+              "icon": "🍕",
+              "text": "Sharing a whole pizza equally."
+            }
+          ]
+        }
+      },
+      "probabilidad": {
+        "heading": "Before we play, look at what can happen.",
+        "slides": [
+          {
+            "title": "Certain",
+            "text": "If everything in the bag is that colour, taking one out is certain."
+          },
+          {
+            "title": "Impossible",
+            "text": "If there is no object of that colour, taking one out is impossible."
+          }
+        ],
+        "real": {
+          "title": "Chance in your life",
+          "items": [
+            {
+              "icon": "🌧️",
+              "text": "Tomorrow it may rain or it may not."
+            },
+            {
+              "icon": "🎲",
+              "text": "When you roll a die, a 6 can come up."
+            },
+            {
+              "icon": "🕐",
+              "text": "It is certain that a day has 24 hours."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Data and charts',
     title: '📊 Data and charts',
     instructionMenu: 'Choose what you want to practise',

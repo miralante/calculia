@@ -991,6 +991,19 @@ button.money:disabled { cursor: default; }
   color: var(--mod-razonamiento);
 }
 .act-text, .real-text { font-size: var(--text-large); line-height: 1.45; }
+/* The bullets of an explanation slide (copy.bullets): one short line each, left-aligned. */
+.act-bullets { font-size: var(--text-large); line-height: 1.45; text-align: left; margin: 0; padding-left: 1.2em; }
+.act-bullets li + li { margin-top: 0.35em; }
+
+/* Note under a list in an explanation (the explanation styles, shared by the flow). */
+.expo-note {
+  margin-top: 12px;
+  font-size: var(--texto-base);
+  font-style: italic;
+  color: var(--color-text-soft);
+  text-align: left;
+  max-width: 620px;
+}
 .concept-count { color: var(--color-text-soft); }
 .real-text { font-size: var(--text-large); }
 .step-label { margin: 0; text-align: center; font-weight: 700; color: var(--color-text-soft); }

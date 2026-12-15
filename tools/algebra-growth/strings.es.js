@@ -12,6 +12,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      crecer: {
+        "heading": "Antes de jugar, mira cómo crecen las cosas.",
+        "slides": [
+          {
+            "title": "Saltos iguales",
+            "text": "Si cada paso suma lo mismo, la línea es recta y crece igual."
+          },
+          {
+            "title": "Saltos que crecen",
+            "text": "Si cada paso suma más que el anterior, crece cada vez más deprisa."
+          }
+        ],
+        "real": {
+          "title": "Crecer en tu vida",
+          "items": [
+            {
+              "icon": "🌱",
+              "text": "Una planta crece cada semana un poco más que la anterior."
+            },
+            {
+              "icon": "💰",
+              "text": "Un ahorro con intereses crece cada mes más deprisa."
+            },
+            {
+              "icon": "🚶",
+              "text": "Caminar la misma distancia cada día mantiene el ritmo."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Álgebra',
     title: '⚖️ La balanza',
     instructionMenu: 'Elige qué quieres practicar',
@@ -45,6 +78,8 @@
       graficas: { name: 'Las gráficas', detail: 'Si sube o si baja.', instruction: 'Una gráfica muestra cómo cambia algo. Si sube, aumenta; si baja, disminuye.' }
     },
     level: {
+      c1: 'Cómo crece',
+      c2: 'Elegir la recta'
     },
     grow: {
       same: 'Siempre lo mismo',

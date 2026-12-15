@@ -10,6 +10,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      escalera: {
+        "heading": "Before we play, look at how to move from one unit to another.",
+        "slides": [
+          {
+            "title": "Each step is 10",
+            "text": "One metre is 10 decimetres. One decimetre is 10 centimetres."
+          },
+          {
+            "title": "Go up or down the ladder",
+            "text": "If you go down one step, multiply by 10. If you go up, divide by 10."
+          }
+        ],
+        "real": {
+          "title": "Steps in your life",
+          "items": [
+            {
+              "icon": "📏",
+              "text": "A metre of cloth can be cut into ten pieces of 10 centimetres."
+            },
+            {
+              "icon": "🧃",
+              "text": "One litre is ten decilitres."
+            },
+            {
+              "icon": "🏃",
+              "text": "A one-kilometre run is a thousand metres."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Measures and scales',
     title: '📏 Measures',
     instructionMenu: 'Choose what you want to practise',

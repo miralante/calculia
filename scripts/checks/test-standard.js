@@ -1,7 +1,7 @@
 'use strict';
 /* Checks: the test of every activity page is built on the standard test (CLAUDE.md, "One
    question per slide"): the engine's options mode, assets/js/activity-flow-options.js. A page
-   has a test when it loads that engine, a test of its own (classic-quiz.js, a family module
+   has a test when it loads that engine, a test of its own (a family module
    such as algebra-activity.js or word-problems.js), or writes a #screenTest section by hand.
    A page is on the standard when it loads the engine and nothing of its own.
 
@@ -12,21 +12,14 @@
    */
 
 var PENDING = [
-  'algebra-balance', 'algebra-graphs', 'algebra-growth', 'algebra-letters', 'algebra-square',
-  'algebra-tiles', 'algebra-two-scales', 'calendar-months', 'calendar-seasons', 'calendar-units',
-  'calendar-week', 'charts-after-draw', 'charts-bars', 'charts-chance', 'charts-outfits',
-  'charts-pictogram', 'charts-scatter', 'charts-share', 'charts-spread', 'charts-tables', 'clock',
-  'count-numbers', 'factorization', 'fractions-decimal-point', 'fractions-decimals', 'fractions-parts',
-  'geometry-angles', 'geometry-sides', 'head-math-decompose', 'head-math-divide', 'head-math-steps',
-  'math-tables', 'measures-basics', 'measures-ladder', 'mental-math-anchors', 'mental-math-groups',
-  'mental-math-head', 'mental-math-subtract', 'money-change', 'money-enough', 'money-prices',
-  'numbers-compare', 'numbers-units', 'odd-one-out', 'operations', 'patterns', 'percent', 'problems',
-  'puzzle', 'quantities', 'roman-numerals', 'stories', 'trigonometry', 'word-add', 'word-divide',
+  'clock', 'factorization', 'head-math-decompose', 'head-math-divide', 'head-math-steps',
+  'math-tables', 'mental-math-groups', 'odd-one-out', 'patterns', 'puzzle',
+  'quantities', 'roman-numerals', 'stories', 'word-add', 'word-divide',
   'word-multiply', 'word-subtract'
 ];
 
 var ENGINE = /activity-flow-options\.js/;
-var OWN_TEST = /classic-quiz\.js|algebra-activity\.js|calendar-activity\.js|charts-activity\.js|fractions-activity\.js|geometry-activity\.js|head-math-activity\.js|measures-activity\.js|mental-math-activity\.js|money-activity\.js|numbers-activity\.js|word-problems\.js/;
+var OWN_TEST = /head-math-activity\.js|word-problems\.js/;
 
 module.exports = function (ctx) {
   var fs = ctx.fs, path = ctx.path, ROOT = ctx.ROOT;

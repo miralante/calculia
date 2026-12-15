@@ -37,9 +37,10 @@
         bullets: [
           '10 × 1 = 1 ten (10)',
           '10 × 10 = 1 hundred (100)',
-          '10 × 100 = 1 thousand (1,000)'
-        ],
-        note: 'Multiplying by 10 moves each digit one place left. Add a zero.'
+          '10 × 100 = 1 thousand (1,000)',
+          'Multiplying by 10 moves each digit one place left.',
+          'Add a zero.'
+        ]
       }
     },
     real: {

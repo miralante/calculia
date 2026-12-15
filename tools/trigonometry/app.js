@@ -118,7 +118,7 @@
 
   var activityDef = {
     id: 'trigonometria',
-    picto: '',
+    picto: '⛰️',
     name: function () { return t('activity.trigonometria.name'); },
     detail: function () { return ''; },
     levels: DATA.activities.trigonometria.levels

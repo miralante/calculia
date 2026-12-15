@@ -1,0 +1,81 @@
+/* ============================================================
+   Calculia — Order decimals: texts (EN)
+   Language-specific file. Loaded from index.html.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  App.i18n.register({
+    hubTitle: 'Order numbers',
+    title: '🔹 Order decimals',
+    instructionIntro: 'Put the decimals from smallest to largest.',
+    transfer: 'You use this to compare times, prices and weights with cents and tenths.',
+
+    ui: {
+      realLabel: 'Decimals are in real life.',
+    },
+
+    /* Questions. {a}, {b}, {v}, {list}, {row} are filled in by the engine. */
+    q: {
+      promptSmallest: 'Which is the smallest number?',
+      promptLargest: 'Which is the largest number?',
+      promptOrder: 'Which row goes from smallest to largest?',
+      promptBetween: 'Which of these numbers is between {a} and {b}?',
+      promptMissing: 'Which number is missing from the row?',
+      promptCompare: 'Which sign goes between the two numbers?',
+      relLess: 'less than',
+      relGreater: 'greater than',
+      relEqual: 'equal to',
+      compareAria: 'Two numbers: {a} and {b}. Which sign goes between them?',
+      explainCompare: '{a} is {rel} {b}.',
+      hintCompare: '🤔 Look at which one is furthest right on the line. With negatives, the one closest to zero is the biggest.',
+      rowAria: 'Row of numbers: {row}. The gap needs a number.',
+      hintSmallest: 'Look first at what is before the decimal point. If it is equal, compare the tenths.',
+      hintSmallestNeg: 'They are all negative. The one furthest from zero is the smallest.',
+      hintLargest: 'Look first at what is before the decimal point. The one with more whole units is the largest.',
+      hintLargestNeg: 'They are all negative. The one closest to zero is the largest.',
+      hintOrder: 'Find the number with the smallest whole part first. If they tie, look at the tenths.',
+      hintOrderNeg: 'They are all negative. The one furthest from zero goes first.',
+      hintBetween: 'Find a number bigger than {a} and smaller than {b}.',
+      hintMissing: 'Look at the number on the left and the one on the right. Which fits between them?',
+      explainSmallest: '{v} is the smallest.',
+      explainSmallestNeg: '{v} is the smallest: it is furthest from zero.',
+      explainLargest: '{v} is the largest.',
+      explainLargestNeg: '{v} is the largest: it is closest to zero.',
+      explainOrder: 'From smallest to largest: {list}.',
+      explainBetween: '{v} is between {a} and {b}.',
+      explainMissing: 'It goes {v}. The row, from smallest to largest: {list}.',
+      /* The Socratic hint of the practice: one per way of telling two decimals apart (number-sort.js, methodOf). */
+      socratic: {
+        whole: 'First look at the part before the comma. Which has the smaller whole part? For example: 2.9 is less than 3.1.',
+        tenths: 'Both have the same whole part. Look at the tenths: which has fewer? For example: 3.4 is less than 3.7.',
+        hundredths: 'Both have the same tenths. Look at the hundredths: which is smaller? For example: 2.46 is less than 2.49.'
+      }
+    },
+
+    level: {
+      halves: { name: 'Round decimals', detail: '1.0 · 1.5 · 2.0 · 2.5…' },
+      tenths: { name: 'Tenths', detail: '1.3 · 0.7 · 2.6…' },
+      roundHundredths: { name: 'Round hundredths', detail: '1.25 · 0.75 · 2.05…' },
+      all: { name: 'All decimals', detail: 'Any decimal with two digits.' }
+    },
+
+    concept: {
+      6: { title: 'From smallest to largest', text: 'The smallest goes first. The largest goes last.' },
+      7: { title: 'From largest to smallest', text: 'The largest goes first. The smallest goes last.' },
+      8: { title: 'The < sign', text: 'The beak of < always points to the smaller number.' },
+      1: { title: 'The whole part and the decimal part', text: 'In 3.47, the whole part is 3. The decimals, 47, are 4 tenths and 7 hundredths.' },
+      2: { title: 'The point separates', text: 'The point separates the whole part from the decimals.\n2.5 is between 2 and 3.' },
+      3: { title: 'Whole part first', text: 'Look first at what is before the point.\n3.9 is less than 4.1, even though it has more tenths.' },
+      4: { title: 'If they tie, tenths', text: 'If the whole part is the same, look at the tenths.\n3.4 is less than 3.7.' },
+      5: { title: 'If they tie, hundredths', text: 'If the tenths tie too, look at the hundredths.\n2.46 is less than 2.49.' }
+    },
+
+    real: {
+      race: 'Race: 9.85 seconds takes less time than 9.92 seconds.',
+      price: 'Prices: £1.25 is less than £1.5.',
+      weight: 'Weights: 2.75 kg weighs less than 2.8 kg.',
+      milk: 'Liquids: 0.5 litres is less than 0.75 litres.'
+    }
+  }, 'en');
+})();

@@ -10,6 +10,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      medidas: {
+        "heading": "Before we play, look at the measures we use.",
+        "slides": [
+          {
+            "title": "Each measure has its unit",
+            "text": "Metres measure length. Litres measure liquids. Kilos measure weight."
+          },
+          {
+            "title": "Pick the right unit",
+            "text": "Use the unit that makes sense for what you measure."
+          }
+        ],
+        "real": {
+          "title": "Measures in your life",
+          "items": [
+            {
+              "icon": "🚰",
+              "text": "A water bottle usually holds one litre."
+            },
+            {
+              "icon": "🛣️",
+              "text": "The distance between two cities is measured in kilometres."
+            },
+            {
+              "icon": "🍎",
+              "text": "An apple weighs about one hundred grams."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Measures and scales',
     title: '📏 Measures',
     instructionMenu: 'Choose what you want to practise',

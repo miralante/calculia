@@ -11,25 +11,30 @@
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/locale-picker.css">
-  <link rel="stylesheet" href="../../assets/css/activity-flow.css">
-  <link rel="stylesheet" href="../../assets/css/number-sort.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-suite-kind="activity">
+<body data-suite-kind="hub" data-suite-blocks>
   <div class="container">
     <header>
       <div data-suite-header data-suite-logo="../../assets/img/icono.svg" data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
       <div class="suite-chrome-activity" data-suite-activity data-suite-icon="📶">
-        <h1 data-i18n="hubTitle" data-hub-subtitle="title" data-hub-subtitle-icon="➕">Ordenar números</h1>
+        <h1 data-i18n="title">➕ Ordenar positivos</h1>
       </div>
       <span class="stars" data-suite-stars id="stars">0 ⭐</span>
     </header>
+      <div class="suite-chrome-instruction" data-suite-instruction-block>
+        <p class="instruction" data-i18n="instructionIntro">Pon los números de menor a mayor.</p>
+      </div>
     <main id="content" class="suite-main">
+      <div data-suite-block="catalogue">
 
-    <!-- The three stages (explanation, real life, test sheet) are built by
-         assets/js/activity-flow.js into this element. -->
-    <div id="activity"></div>
-
+      <!-- Group page: the three ways of ordering numbers. Each one is its own
+           activity with its own explanation, real-life examples and test. -->
+      <section id="screenMenu" class="stack screen-body">
+        <div class="row center-row">
+        </div>
+      </section>
+      </div>
     </main>
     <div data-suite-flow-block data-suite-up="../order-numbers/"></div>
     <footer data-suite-footer data-suite-base="../../" data-suite-contact="hello@apptonomia.uk"></footer>
@@ -37,22 +42,10 @@
 
   <script src="../../assets/js/utils.js"></script>
   <script src="../../assets/js/i18n.js"></script>
-  <script src="../../assets/js/storage.js"></script>
-  <script src="../../assets/js/achievements-engine.js"></script>
-  <script src="../../assets/js/achievements.js"></script>
-  <script src="../../assets/js/stars-engine.js"></script>
-  <script src="../../assets/js/feedback.js"></script>
   <script src="../../assets/js/suite-chrome.js"></script>
   <script src="strings.es.js"></script>
   <script src="strings.en.js"></script>
   <script src="data.js"></script>
-  <script src="../../assets/js/restart-button.js"></script>
-  <script src="../../assets/js/activity-flow.js"></script>
-  <script src="../../assets/js/number-sort.js"></script>
-  <script src="../../assets/js/number-sort-game.js"></script>
-  <script src="../../assets/js/shuffle-engine.js"></script>
-  <script src="../../assets/js/activity-flow-options.js"></script>
-  <script src="../../assets/js/hub-subtitle.js"></script>
   <script src="app.js"></script>
   <script src="../../assets/js/sw-register.js"></script>
   <script src="../../assets/js/locale-picker-config.js"></script>

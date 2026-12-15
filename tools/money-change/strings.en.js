@@ -7,6 +7,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      cambio: {
+        "heading": "Before we play, look at how change is given.",
+        "slides": [
+          {
+            "title": "You pay more, you get change",
+            "text": "If you pay with more money than the price, you get the difference back."
+          },
+          {
+            "title": "Count up from the price",
+            "text": "Start at the price and count up to what you paid."
+          }
+        ],
+        "real": {
+          "title": "Change in your life",
+          "items": [
+            {
+              "icon": "🥖",
+              "text": "A 2-euro loaf paid with a 5-euro coin: you get 3 back."
+            },
+            {
+              "icon": "🎟️",
+              "text": "A 10-euro ticket paid with a 20-euro note: you get 10 back."
+            },
+            {
+              "icon": "🥤",
+              "text": "A 60-cent drink paid with 1 euro: you get 40 cents back."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Money',
     title: '💰 Money',
     instructionMenu: 'Choose what you want to practise',

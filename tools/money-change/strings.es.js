@@ -7,6 +7,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      cambio: {
+        "heading": "Antes de jugar, mira cómo se da el cambio.",
+        "slides": [
+          {
+            "title": "Pagas de más, te devuelven",
+            "text": "Si pagas con más dinero del precio, te devuelven la diferencia."
+          },
+          {
+            "title": "Cuenta desde el precio",
+            "text": "Empieza en el precio y cuenta hasta lo que pagas."
+          }
+        ],
+        "real": {
+          "title": "El cambio en tu vida",
+          "items": [
+            {
+              "icon": "🥖",
+              "text": "Pagas un pan de 2 euros con una moneda de 5 euros: te devuelven 3."
+            },
+            {
+              "icon": "🎟️",
+              "text": "Pagas una entrada de 10 euros con un billete de 20: te dan 10."
+            },
+            {
+              "icon": "🥤",
+              "text": "Pagas un refresco de 60 céntimos con 1 euro: te dan 40 céntimos."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Dinero',
     title: '💰 Dinero',
     instructionMenu: 'Elige qué quieres practicar',

@@ -219,6 +219,7 @@
     var items = [];
     var index = 0;
     var running = false;
+    var roundDone = null;   /* what finish() runs when the mini-round ends */
 
     function startMini(misses) {
       items = misses.map(function (f) { return f.payload; });
@@ -235,6 +236,7 @@
       items = [];
       index = 0;
       running = false;
+      roundDone = null;
       App.reinforce.banner.hide();
       App.reinforce.start(startMini);
     }
@@ -248,6 +250,25 @@
       running = false;
       App.reinforce.clear();
       App.reinforce.banner.hide();
+      var done = roundDone;
+      roundDone = null;
+      if (done) done();
+      return false;
+    }
+
+    /* A missed item of the normal round (not of the mini-round, which replays the same items). */
+    function miss(key, payload) {
+      if (!running) App.reinforce.add(key, payload);
+    }
+
+    /* Called when the normal round is over: starts the mini-round with the misses and returns true,
+       or runs done() at once when nothing was missed and returns false. done() runs again when the
+       mini-round ends (nextItem). */
+    function finish(done) {
+      roundDone = done || null;
+      if (App.reinforce.consume().length > 0) return true;
+      roundDone = null;
+      if (done) done();
       return false;
     }
 
@@ -256,7 +277,9 @@
       active: function () { return running; },
       position: function () { return index; },
       total: function () { return items.length; },
-      nextItem: nextItem
+      nextItem: nextItem,
+      miss: miss,
+      finish: finish
     };
   }
 

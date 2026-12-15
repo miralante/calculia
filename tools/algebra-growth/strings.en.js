@@ -11,6 +11,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      crecer: {
+        "heading": "Before we play, look at how things grow.",
+        "slides": [
+          {
+            "title": "Equal steps",
+            "text": "If each step adds the same amount, the line is straight and grows at the same pace."
+          },
+          {
+            "title": "Steps that grow",
+            "text": "If each step adds more than the last, it grows faster and faster."
+          }
+        ],
+        "real": {
+          "title": "Growing in your life",
+          "items": [
+            {
+              "icon": "🌱",
+              "text": "A plant grows a little more each week than the week before."
+            },
+            {
+              "icon": "💰",
+              "text": "Savings with interest grow faster each month."
+            },
+            {
+              "icon": "🚶",
+              "text": "Walking the same distance each day keeps the same pace."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Algebra',
     title: '⚖️ The balance',
     instructionMenu: 'Choose what you want to practise',
@@ -44,6 +77,8 @@
       graficas: { name: 'Graphs', detail: 'Whether it goes up or down.', instruction: 'A graph shows how something changes. Up means it goes up; down means it goes down.' }
     },
     level: {
+      c1: 'How it grows',
+      c2: 'Pick the straight line'
     },
     grow: {
       same: 'The same each time',

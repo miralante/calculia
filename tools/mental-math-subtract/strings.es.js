@@ -7,6 +7,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      restar: {
+        "heading": "Antes de jugar, mira cómo se resta de cabeza.",
+        "slides": [
+          {
+            "title": "Quita por partes",
+            "text": "Quita primero las decenas. Después quita las unidades."
+          },
+          {
+            "title": "Si no alcanza, pide prestado",
+            "text": "Si las unidades no alcanzan, quita una decena y úsala como diez unidades."
+          }
+        ],
+        "real": {
+          "title": "Restar en tu vida",
+          "items": [
+            {
+              "icon": "🛒",
+              "text": "Tienes 50 euros y gastas 12: 50 menos 10 es 40, y menos 2 es 38."
+            },
+            {
+              "icon": "🚌",
+              "text": "Quedan 30 minutos y pasan 7: 30 menos 7 es 23."
+            },
+            {
+              "icon": "📚",
+              "text": "Tienes 42 hojas y das 15: 42 menos 10 es 32, y menos 5 es 27."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Restar y Cálculo Mental',
     answerIs: 'La respuesta es {answer}.',
     title: '🧠 Restar y Cálculo Mental',

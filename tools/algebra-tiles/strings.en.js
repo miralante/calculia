@@ -11,6 +11,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      piezas: {
+        "heading": "Before we play, look at the pieces of the game.",
+        "slides": [
+          {
+            "title": "Three pieces",
+            "text": "The square is x by x. The strip is x by 1. The small square is 1 by 1."
+          },
+          {
+            "title": "Build the side",
+            "text": "Put the pieces together in a square. Count how many strips and small squares there are."
+          }
+        ],
+        "real": {
+          "title": "Pieces in your life",
+          "items": [
+            {
+              "icon": "🧱",
+              "text": "A square tile fits with others to cover the floor."
+            },
+            {
+              "icon": "📐",
+              "text": "A ruler has strips of the same length."
+            },
+            {
+              "icon": "🧩",
+              "text": "A jigsaw is built piece by piece."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Algebra',
     title: '⚖️ The balance',
     instructionMenu: 'Choose what you want to practise',
@@ -44,6 +77,9 @@
       graficas: { name: 'Graphs', detail: 'Whether it goes up or down.', instruction: 'A graph shows how something changes. Up means it goes up; down means it goes down.' }
     },
     level: {
+      t1: 'Read the tiles',
+      t2: 'The square side',
+      t3: 'The other side'
     },
     grow: {
       same: 'The same each time',

@@ -14,7 +14,7 @@ module.exports = function (ctx) {
      está prohibido. Ya no hay partición pública/oculta, y dev/ no debe
      existir.
   */
-  var GROUP_HUBS = ['numbers-group', 'common-group', 'time-group', 'order-numbers', 'parity', 'algebra', 'calendar', 'charts', 'fractions-measures', 'geometry', 'head-math', 'measures', 'mental-math', 'money'];
+  var GROUP_HUBS = ['numbers-group', 'common-group', 'time-group', 'money-enough', 'money-change', 'money-prices', 'algebra-balance', 'algebra-letters', 'algebra-graphs', 'algebra-two-scales', 'algebra-tiles', 'algebra-growth', 'geometry-angles', 'geometry-sides', 'order-numbers', 'order-decimals', 'order-fractions', 'order-negatives', 'order-positives', 'parity', 'algebra', 'calendar', 'charts', 'fractions-measures', 'geometry', 'head-math', 'measures', 'mental-math', 'money'];
   var groupChildren = new Set();
   GROUP_HUBS.forEach(function (hub) {
     var dataJs = fs.readFileSync(path.join(toolsDir, hub, 'data.js'), 'utf8');
@@ -97,7 +97,7 @@ module.exports = function (ctx) {
      going around the contract. */
   /* timer: it has no questions or options; the person picks a duration and
      the count goes up from zero, so there is nothing to shuffle. */
-  var NO_SHUFFLE = ['temperature', 'los-numeros', 'quantities', 'order-numbers', 'numbers-group', 'common-group', 'time-group', 'timer', 'parity', 'algebra', 'calendar', 'charts', 'fractions-measures', 'fractions-decimal-point', 'geometry', 'head-math', 'measures', 'mental-math', 'money'];
+  var NO_SHUFFLE = ['temperature', 'los-numeros', 'quantities', 'algebra-balance', 'algebra-letters', 'algebra-graphs', 'algebra-two-scales', 'algebra-tiles', 'algebra-growth', 'geometry-angles', 'geometry-sides', 'money-enough', 'money-change', 'money-prices', 'order-numbers', 'order-decimals', 'order-fractions', 'order-negatives', 'order-positives', 'numbers-group', 'common-group', 'time-group', 'timer', 'parity', 'algebra', 'calendar', 'charts', 'fractions-measures', 'fractions-decimal-point', 'geometry', 'head-math', 'measures', 'mental-math', 'money'];
   /* The sets game (parity-group-*) has no questions: its numbers are drawn and shuffled in the shared
      game module assets/js/parity-group.js, so that file is read as the activity's own code. */
   var SHARED_CODE = { 'parity-group-basic': 'assets/js/parity-group.js', 'parity-group-big': 'assets/js/parity-group.js',
@@ -126,6 +126,34 @@ module.exports = function (ctx) {
     'money-enough': 'assets/js/money-activity.js',
     'money-change': 'assets/js/money-activity.js',
     'money-prices': 'assets/js/money-activity.js',
+    'money-enough-1': 'assets/js/money-activity.js',
+    'money-enough-2': 'assets/js/money-activity.js',
+    'money-change-1': 'assets/js/money-activity.js',
+    'money-change-2': 'assets/js/money-activity.js',
+    'money-prices-1': 'assets/js/money-activity.js',
+    'money-prices-2': 'assets/js/money-activity.js',
+    'algebra-balance-1': 'assets/js/algebra-activity.js',
+    'algebra-balance-2': 'assets/js/algebra-activity.js',
+    'algebra-balance-3': 'assets/js/algebra-activity.js',
+    'algebra-letters-1': 'assets/js/algebra-activity.js',
+    'algebra-letters-2': 'assets/js/algebra-activity.js',
+    'algebra-graphs-1': 'assets/js/algebra-activity.js',
+    'algebra-graphs-2': 'assets/js/algebra-activity.js',
+    'algebra-two-scales-1': 'assets/js/algebra-activity.js',
+    'algebra-two-scales-2': 'assets/js/algebra-activity.js',
+    'algebra-tiles-1': 'assets/js/algebra-activity.js',
+    'algebra-tiles-2': 'assets/js/algebra-activity.js',
+    'algebra-tiles-3': 'assets/js/algebra-activity.js',
+    'algebra-growth-1': 'assets/js/algebra-activity.js',
+    'algebra-growth-2': 'assets/js/algebra-activity.js',
+    'geometry-angles-1': 'assets/js/geometry-activity.js',
+    'geometry-angles-2': 'assets/js/geometry-activity.js',
+    'geometry-angles-3': 'assets/js/geometry-activity.js',
+    'geometry-angles-4': 'assets/js/geometry-activity.js',
+    'geometry-angles-5': 'assets/js/geometry-activity.js',
+    'geometry-sides-1': 'assets/js/geometry-activity.js',
+    'geometry-sides-2': 'assets/js/geometry-activity.js',
+    'geometry-sides-3': 'assets/js/geometry-activity.js',
     'numbers-units': 'assets/js/numbers-model.js',
     'numbers-compare': 'assets/js/numbers-model.js' };
   slugs.forEach(function (slug) {

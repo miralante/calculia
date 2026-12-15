@@ -7,6 +7,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      llega: {
+        "heading": "Before we play, look at whether the money is enough.",
+        "slides": [
+          {
+            "title": "Add up what you want to buy",
+            "text": "Add the prices of everything you want to buy."
+          },
+          {
+            "title": "Compare with what you have",
+            "text": "If the sum is less than or equal to your money, it is enough."
+          }
+        ],
+        "real": {
+          "title": "Making money last",
+          "items": [
+            {
+              "icon": "🛒",
+              "text": "With 20 euros you can buy something for 12 and have 8 left."
+            },
+            {
+              "icon": "🚌",
+              "text": "A 15-euro card is enough for five 3-euro trips."
+            },
+            {
+              "icon": "🍦",
+              "text": "With 5 euros you cannot buy two 3-euro ice creams."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Money',
     title: '💰 Money',
     instructionMenu: 'Choose what you want to practise',

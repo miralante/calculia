@@ -1,72 +1,20 @@
 /* ============================================================
-   Calculia — Geometría: the shared activity engine.
-   Used by the two activity pages (the folders geometry-angles and geometry-sides). Each page
-   names its activity and calls App.geometryActivity.start(id). The data is in
-   assets/js/geometry-data.js.
+   Calculia — the shared activity engine of this family.
+   Used by the pages of the family. Each page names its activity and calls
+   App.geometryActivity.start(id). The data is in geometry-data.js.
+
+   The three-stage flow (assets/js/activity-flow.js) builds the explanation, the real-life
+   examples and the test ('options': one question per slide, with the achievement screen).
+   The explanation texts are in each page's strings (explain.<id>).
    ============================================================ */
 (function () {
   'use strict';
 
-  var TOOL_ID = 'geometry';
   var $ = App.utils.$;
+  var $ = App.utils.$;
+  var TOOL_ID = "geometry";
+  var plainText = App.utils.plainText;
 
-  var screenTest = $('#screenTest');
-  var promptEl = $('#prompt');
-  var visualEl = $('#visual');
-  var legendEl = $('#legend');
-  var optionsEl = $('#options');
-  var feedbackEl = $('#feedback');
-  var explanationWrap = $('#explanationWrap');
-  var explanationEl = $('#explanation');
-  var btnNext = $('#btnNext');
-  var progressFill = $('#progressFill');
-  var progressText = $('#progressText');
-  var starsEl = $('#stars');
-
-  /* Persistent progress */
-  var progress = App.storage.progressWith(TOOL_ID, { stars: 0, completedRounds: 0 });
-
-  /* Round state */
-  var activity = null;
-  /* Reinforcement: see core in assets/js/feedback.js (App.reinforce). */
-  var reinforcement = App.reinforce.session({ titleKey: 'reinforceTitle', introKey: 'reinforceIntro', show: function (q) { paintQuestion(q); } });
-
-  var glue = App.activityGlue({
-    toolId: TOOL_ID,
-    progress: function () { return progress; },
-    starsEl: function () { return starsEl; },
-    activity: function () { return activity; },
-    roundCorrect: function () { return round.roundCorrect; },
-    show: function (el) { show(el); }
-  });
-  var save = glue.save, paintStars = glue.paintStars, levelFromProgress = glue.levelFromProgress, endRound = glue.endRound;
-
-  /* The round state and the shared answer, hint and next step (assets/js/classic-quiz.js). */
-  var round = { level: null, index: 0, roundCorrect: 0, answered: false, attempts: 0, question: null };
-  var quiz = App.classicQuiz({
-    round: round, progress: progress, reinforcement: reinforcement,
-    save: function () { save(); }, paintStars: function () { paintStars(); },
-    feedback: feedbackEl, explanation: explanationEl, explanationWrap: explanationWrap, btnNext: btnNext,
-    perRound: GEOMETRY_DATA.perRound,
-    showExplanation: function (isCorrect) { showExplanation(isCorrect); },
-    render: function () { render(); },
-    endRound: function () { endRound(); }
-  });
-  var answer = quiz.answer, showHint = quiz.showHint, next = quiz.next;
-
-  /* Painting and starting a round, shared with the other classic activities (assets/js/classic-quiz.js). */
-  var painter = App.classicPainter({
-    round: round, reinforcement: reinforcement,
-    els: { prompt: promptEl, visual: visualEl, legend: legendEl, options: optionsEl, feedback: feedbackEl,
-      explanationWrap: explanationWrap, explanation: explanationEl, btnNext: btnNext,
-      progressFill: progressFill, progressText: progressText },
-    perRound: GEOMETRY_DATA.perRound,
-    generate: function (level, index) { return GENERATORS[level.tipo](level, index); },
-    answer: answer,
-    paintStars: function () { paintStars(); },
-    showGame: function () { show(screenTest); }
-  });
-  var startRound = painter.startRound, paintQuestion = painter.paintQuestion, render = painter.render;
 
   /* ---- Nothing that can be worked out is stored ----
      The kind of an angle comes from its degrees, and whether a figure is
@@ -428,60 +376,52 @@
      Screens and flow
      ============================================================ */
 
-  function show(screen) {
-    if (screen) screen.classList.remove('hidden');
+
+  function flowConfig(id, activity) {
+    var copy = App.i18n.data('explain.' + id);
+    return {
+      toolId: TOOL_ID,
+      test: 'options',
+      socratic: true,
+      reinforce: true,
+      introHeading: function () { return copy.heading; },
+      intro: copy.slides.map(function () { return {}; }),
+      introCopy: function (i) { return { title: copy.slides[i].title, text: copy.slides[i].text }; },
+      real: copy.real.items.map(function (item, i) { return { visual: i }; }),
+      realTitle: function () { return copy.real.title; },
+      realVisualHtml: function (i) {
+        return '<span class="real-object" aria-hidden="true">' + copy.real.items[i].icon + '</span>';
+      },
+      realText: function (i) { return copy.real.items[i].text; },
+      activities: [{
+        id: id,
+        picto: activity.picto,
+        name: function () { return App.i18n.t('activity.' + id + '.name'); },
+        detail: function () { return App.i18n.t('activity.' + id + '.detail'); },
+        levels: activity.levels
+      }],
+      buildRound: function (def, level) {
+        var round = [];
+        for (var i = 0; i < GEOMETRY_DATA.perRound; i += 1) round.push(level);
+        return round;
+      },
+      makeQuestion: function (level, index) {
+        var question = GENERATORS[level.tipo](level, index);
+        var correct = question.options.filter(function (o) { return o.correct; })[0];
+        question.explanation = (correct.aria || plainText(correct.html)) + '.';
+        return question;
+      }
+    };
   }
 
-  /* ---- Start ----
-     The page names its activity. The level rises one step per completed round, capped at
-     the last one, so a person who comes back continues where they were. */
-  function start(id) {
-    activity = GEOMETRY_DATA.activities[id];
+  /* The page names its activity, and the level it practises (its index in the activity's levels).
+     Without a level every level of the activity is played. */
+  function start(id, levelIndex) {
+    var activity = GEOMETRY_DATA.activities[id];
     activity.id = id;
-    startRound(levelFromProgress());
+    var levels = levelIndex === undefined ? activity.levels : [activity.levels[levelIndex]];
+    App.activityFlow.setup(flowConfig(id, Object.assign({}, activity, { levels: levels })));
   }
-
-  /* ---- Game ---- */
-
-  /* Visible text of an option (its html may wrap spans). */
-  var plainText = App.utils.plainText;
-
-
-  function showExplanation(isCorrect) {
-    if (isCorrect && reinforcement.active()) {
-      explanationEl.textContent = '';
-      explanationWrap.classList.add('hidden');
-      return;
-    }
-    var correct = round.question.options.filter(function (o) { return o.correct; })[0];
-    /* A picture option has no words of its own, so the explanation falls
-       back to its aria text rather than saying nothing. */
-    var said = plainText(correct.html).replace(/\s+/g, ' ').trim();
-    explanationEl.textContent =
-      (isCorrect ? App.i18n.t('correctExplanation') : App.i18n.t('incorrectExplanationA')) +
-      (said || correct.aria || '') + '.';
-    explanationWrap.classList.remove('hidden');
-  }
-
-  /* Socratic method: the first mistake does not give the answer away,
-     it invites another look. Only the second one explains it.
-     The invitation is the one written for THIS question —which is what
-     to do with the figure in front of you— and not the same sentence for
-     every question. The generic line is only the fallback, for a question
-     that forgot to bring its own. */
-
-  /* ---- Events ---- */
-
-  $('#btnNext').addEventListener('click', next);
-
-
-
-  paintStars();
-  /* End screen: the only button is "Volver al inicio", which goes back
-     to the Calculia landing. The end screen is a closing card, not a
-     second menu: picking another activity is a tap away on the home
-     page, so it does not need its own button here. */
 
   App.geometryActivity = { start: start };
-
 })();

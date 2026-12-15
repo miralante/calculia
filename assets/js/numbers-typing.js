@@ -10,7 +10,9 @@
 
   var $ = App.utils.$;
 
-  /* host: { current(), roundCorrect(), wrong(), next(), save(), paintStars(), progress }
+  /* host: { current(), roundCorrect(), wrong(), miss(key, question), next(), save(), paintStars(), progress, el: { prompt, options,
+     feedback, explanationWrap, explanation, btnNext, progressFill, progressText, progressBar, quizCard } }.
+     The quiz elements come from host.el, so the page can keep them apart from the flow's own (same ids clash).
      current() returns { level, index, question }; wrong() returns the attempts so far.
      Returns { renderLecturaInput(q), renderEscribirInput(q) }. */
   App.numbersTyping = function (host) {
@@ -19,16 +21,16 @@
     var save = host.save;
     var paintStars = host.paintStars;
     var next = host.next;
-    var promptEl = $('#prompt');
-    var optionsEl = $('#options');
-    var feedbackEl = $('#feedback');
-    var explanationWrap = $('#explanationWrap');
-    var explanationEl = $('#explanation');
-    var btnNext = $('#btnNext');
-    var progressFill = $('#progressFill');
-    var progressText = $('#progressText');
-    var progressBar = $('#progressBar');
-    var quizCard = $('#quizCard');
+    var promptEl = host.el.prompt;
+    var optionsEl = host.el.options;
+    var feedbackEl = host.el.feedback;
+    var explanationWrap = host.el.explanationWrap;
+    var explanationEl = host.el.explanation;
+    var btnNext = host.el.btnNext;
+    var progressFill = host.el.progressFill;
+    var progressText = host.el.progressText;
+    var progressBar = host.el.progressBar;
+    var quizCard = host.el.quizCard;
     var counterUI = $('#counterUI');
     var lecturaUI = $('#lecturaUI');
     var lecturaWords = $('#lecturaWords');
@@ -234,9 +236,7 @@
         lecturaNext.focus();
       } else {
         var attemptNo = host.wrong();
-        if (attemptNo === 1) {
-          App.reinforce.add(current().level.id + ":" + current().index, current().question);
-        }
+        if (attemptNo === 1) host.miss(current().level.id + ":" + current().index, current().question);
         App.feedback.encourage(feedbackEl);
         /* No hint here: the solution is shown and the user writes the
            number again after pressing "Entendido". */
@@ -427,9 +427,7 @@
         writeNext.focus();
       } else {
         var attemptNo = host.wrong();
-        if (attemptNo === 1) {
-          App.reinforce.add(current().level.id + ":" + current().index, current().question);
-        }
+        if (attemptNo === 1) host.miss(current().level.id + ":" + current().index, current().question);
         App.feedback.encourage(feedbackEl);
         /* No hint here: the solution is shown and the user writes the
            number again after pressing "Entendido". */

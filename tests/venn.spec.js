@@ -168,6 +168,13 @@ test.describe('venn: the explanation, the taps and the test', () => {
       await answerQuestion(page);
       await nextQuestion(page);
     }
+    /* A missed question is replayed in a mini-round (the reinforcement of the test): the round ends on
+       the achievement after it, so the missed ones are answered until that screen shows. */
+    for (let r = 0; r < 20; r++) {
+      if (await page.getByRole('button', { name: 'A por más' }).isVisible()) break;
+      await answerQuestion(page);
+      await nextQuestion(page);
+    }
     await expect(page.getByRole('button', { name: 'A por más' })).toBeVisible();
     expect(errors).toEqual([]);
   });

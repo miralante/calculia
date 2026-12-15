@@ -47,9 +47,9 @@
         bullets: [
           'Si una cifra es mayor, ese número gana.',
           'Si empatan, mira la siguiente.',
-          'Si todas son iguales, los números son iguales.'
-        ],
-        note: 'El signo se abre hacia el número más grande.'
+          'Si todas son iguales, los números son iguales.',
+          'El signo se abre hacia el número más grande.'
+        ]
       },
       unidades: {
         slides: [
@@ -58,36 +58,36 @@
             intro: 'Las unidades son la cifra de más a la derecha.',
             bullets: [
               'Unidades: 1, 2, 3… hasta 9.',
-              'En el 7 hay 7 unidades.'
-            ],
-            note: 'Azul: unidades.'
+              'En el 7 hay 7 unidades.',
+              'Azul: unidades.'
+            ]
           },
           {
             title: 'Las decenas',
             intro: 'Una decena son 10 unidades juntas.',
             bullets: [
               '1 decena = 10 unidades.',
-              'En el 40 hay 4 decenas y 0 unidades.'
-            ],
-            note: 'Verde: decenas.'
+              'En el 40 hay 4 decenas y 0 unidades.',
+              'Verde: decenas.'
+            ]
           },
           {
             title: 'Las centenas',
             intro: 'Una centena son 10 decenas juntas: 100.',
             bullets: [
               '1 centena = 10 decenas = 100.',
-              'En el 300 hay 3 centenas.'
-            ],
-            note: 'Morado: centenas.'
+              'En el 300 hay 3 centenas.',
+              'Morado: centenas.'
+            ]
           },
           {
             title: 'Las unidades de millar',
             intro: 'Una unidad de millar son 10 centenas: 1.000.',
             bullets: [
               '1 unidad de millar = 10 centenas = 1.000.',
-              'En el 4.000 hay 4 unidades de millar.'
-            ],
-            note: 'Los números grandes llevan un punto cada tres cifras.'
+              'En el 4.000 hay 4 unidades de millar.',
+              'Los números grandes llevan un punto cada tres cifras.'
+            ]
           },
           {
             title: 'Las decenas de millar',
@@ -114,9 +114,9 @@
               '5 unidades de millar = 5.000',
               '6 centenas = 600',
               '7 decenas = 70',
-              '8 unidades = 8'
-            ],
-            note: 'Cada lugar vale 10 veces menos que el de su izquierda.'
+              '8 unidades = 8',
+              'Cada lugar vale 10 veces menos que el de su izquierda.'
+            ]
           }
         ]
       },

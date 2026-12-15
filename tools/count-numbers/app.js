@@ -1,15 +1,11 @@
 /* ============================================================
    Calculia — Contar números
    Nueve formas de contar, cada una con dos niveles: hacia delante y
-   hacia atrás. Cada nivel empieza en un contador (se ve el salto) y
-   sigue con una serie de cuatro números a la que le falta el último.
-   Los datos y los niveles están en data.js; el motor de la ronda
-   (respuesta, pista, siguiente y refuerzo) es el compartido de
-   assets/js/classic-quiz.js.
-   Contar decimales y centésimas (tipo 'decimal'): el contador empieza en
-   un entero aleatorio (x,0 o x,00) y sube o baja de una unidad mínima en
-   una unidad mínima. En cada ronda hay siempre una pregunta que cruza de
-   ,9 a la unidad y otra que cruza de la unidad a ,1.
+   hacia atrás. Cada nivel es una serie de cuatro números a la que le
+   falta el último.
+   Los datos y los niveles están en data.js. The three-stage flow
+   (assets/js/activity-flow.js) builds the explanation, the real-life examples, the menu
+   and the test. The explanation texts are in each activity's strings (explain.<id>).
    ============================================================ */
 (function () {
   'use strict';
@@ -17,95 +13,20 @@
   var TOOL_ID = 'count-numbers';
   var $ = App.utils.$, shuffle = App.utils.shuffle, drawRound = App.utils.drawRound;
   var POS_CLASS = App.placeValue.PLACE_CLASS;
-  var numberToWords = App.numbersModel.numberToWords;
 
-  var screenMenu = $('#screenMenu');
-  var screenGame = $('#screenGame');
-  var screenTest = $('#screenTest');
-  var counterInstruction = $('#counterInstruction');
-  var counterBefore = $('#counterBefore');
-  var counterNumber = $('#counterNumber');
-  var counterWords = $('#counterWords');
-  var counterJump = $('#counterJump');
-  var counterJumpDown = $('#counterJumpDown');
-  var countLine = $('#countLine');
-  var countTrack = $('#countLineTrack');
-  var countTotal = $('#countLineTotal');
-  var countFrames = $('#countFrames');
-  var countUnits = $('#countUnits');
 
   /* A jump as it is written on the line: +2, −3 (the sign is a true minus). */
   function signed(d) {
     return (d > 0 ? '+' : '−') + formatInt(Math.abs(d));
   }
-  /* How many numbers the number line shows at once, and where its window starts. */
-  /* Numbers of the window of the number line. Nine leave room for a jump of five
-     between two numbers inside the frame, with a number on each side of it. */
-  var LINE_VISIBLE = 9;
-  var lineWin = 0;
-  var promptEl = $('#prompt');
-  var visualEl = $('#visual');
-  var legendEl = $('#legend');
-  var optionsEl = $('#options');
-  var feedbackEl = $('#feedback');
-  var explanationWrap = $('#explanationWrap');
-  var explanationEl = $('#explanation');
-  var btnNext = $('#btnNext');
-  var progressFill = $('#progressFill');
-  var progressText = $('#progressText');
-  var starsEl = $('#stars');
-
-  /* Persistent progress. roundsByActivity counts the rounds of each game,
-     which is what picks the level: each game starts at its own first level. */
-  var progress = App.storage.progressWith(TOOL_ID, { stars: 0, completedRounds: 0, roundsByActivity: {} });
 
   var activity = null;
-  var round = { level: null, index: 0, roundCorrect: 0, answered: false, attempts: 0, question: null };
   /* The positions of the two boundary questions in the round being played
      (see planRound). Null in the games that are not decimal. */
   var roundPlan = null;
   /* The decade each direction is at in the round being played (the salto del 9
      al 0): up it moves on one decade at a time, down it moves back. */
   var nineDecade = null;
-  var reinforcement = App.reinforce.session({
-    titleKey: 'refuerzoTitulo',
-    introKey: 'refuerzoIntro',
-    show: function (q) { paintQuestion(q); }
-  });
-
-  var glue = App.activityGlue({
-    toolId: TOOL_ID,
-    progress: function () { return progress; },
-    starsEl: function () { return starsEl; },
-    activity: function () { return activity; }
-  });
-  var save = glue.save, paintStars = glue.paintStars;
-
-  /* The round state and the shared answer, hint and next step (assets/js/classic-quiz.js). */
-  var quiz = App.classicQuiz({
-    round: round, progress: progress, reinforcement: reinforcement,
-    save: function () { save(); }, paintStars: function () { paintStars(); },
-    feedback: feedbackEl, explanation: explanationEl, explanationWrap: explanationWrap, btnNext: btnNext,
-    perRound: DATA.perRound,
-    showExplanation: function (isCorrect) { showExplanation(isCorrect); },
-    render: function () { render(); },
-    endRound: function () { endRound(); }
-  });
-  var answer = quiz.answer, next = quiz.next;
-
-  /* Painting and starting a round, shared with the other classic activities (assets/js/classic-quiz.js). */
-  var painter = App.classicPainter({
-    round: round, reinforcement: reinforcement,
-    els: { prompt: promptEl, visual: visualEl, legend: legendEl, options: optionsEl, feedback: feedbackEl,
-      explanationWrap: explanationWrap, explanation: explanationEl, btnNext: btnNext,
-      progressFill: progressFill, progressText: progressText },
-    perRound: DATA.perRound,
-    generate: function (level, index) { return generate(level, index); },
-    answer: answer,
-    paintStars: function () { paintStars(); },
-    showGame: function () { show(screenTest); }
-  });
-  var startRound = painter.startRound, paintQuestion = painter.paintQuestion, render = painter.render;
 
   /* ============================================================
      Los números como se pintan y como se escriben
@@ -186,24 +107,7 @@
     return isDecimal() ? padTo(s, places() + 1) : s;
   }
 
-  /* Which digit positions change between two values (0 = the rightmost). */
-  function changedPositions(before, value) {
-    if (before === null || before === undefined) return [];
-    var a = digitsOf(before), b = digitsOf(value), out = [];
-    for (var i = 0; i < Math.max(a.length, b.length); i++) {
-      var pa = a.length - 1 - i, pb = b.length - 1 - i;
-      var da = pa >= 0 ? a.charAt(pa) : '';
-      var db = pb >= 0 ? b.charAt(pb) : '';
-      if (da !== db) out.push(i);
-    }
-    return out;
-  }
 
-  /* One whole unit of the game: 1 for «uno», 2 for «dos», 1000 for «mil»;
-     10 or 100 in the decimal games (1,0 or 1,00). */
-  function wholeUnit() {
-    return isDecimal() ? Math.pow(10, places()) : activity.step;
-  }
 
   /* The whole numbers from `from` to `to` units (x,0 or x,00 in the smallest
      unit). */
@@ -211,122 +115,6 @@
     var list = [];
     for (var d = from; d <= to; d++) list.push(d * unit);
     return list;
-  }
-
-  /* ============================================================
-     Contador: ver el salto antes de jugar
-     ============================================================ */
-
-  var counter = { start: 0, value: 0, before: null, min: 0, max: 0 };
-
-  function startCounter(level) {
-    var step = activity.step;
-    counter.min = 0;
-    /* The counter goes on for 50 whole units (10 in the decimal games, which
-       stay within a single whole unit range). */
-    counter.max = activity.tipo === 'salto9' ? activity.max + 4 * step
-      : activity.frame ? 10 * activity.frame
-      : (isDecimal() ? 10 : 50) * wholeUnit();
-    counter.start = drawStart(level);
-    counter.value = counter.start;
-    counter.before = null;
-    show(screenGame);
-    paintCounter();
-  }
-
-  /* The number line of the counting (activity.line): a window of LINE_VISIBLE
-     numbers of the counter, a highlighted arc for the last jump that passes
-     over the number in between, and the window moves when the jump comes near
-     one of its edges. Only the numbers of the window are drawn, at its width,
-     so the line stays whole inside the body (doc/es/diseno.md §3.6). */
-  function paintLine() {
-    countLine.classList.toggle('hidden', !activity.line);
-    if (!activity.line) return;
-    var lo = counter.min, n = counter.max - counter.min + 1;
-    var i = counter.value - lo;
-    if (counter.before === null) {
-      /* Start or reset: the counter starts in the middle of the window. */
-      lineWin = i - Math.floor(LINE_VISIBLE / 2);
-    } else {
-      /* Keep the value inside the window, one number from each edge. */
-      if (i > lineWin + LINE_VISIBLE - 2) lineWin = i - (LINE_VISIBLE - 2);
-      if (i < lineWin + 1) lineWin = i - 1;
-    }
-    /* The two ends of the last jump stay in the window too, so its arc is never cut. */
-    if (counter.before !== null) {
-      var fromI = Math.min(counter.before, counter.value) - lo;
-      var toI = Math.max(counter.before, counter.value) - lo;
-      if (fromI < lineWin + 1) lineWin = fromI - 1;
-      if (toI > lineWin + LINE_VISIBLE - 2) lineWin = toI - (LINE_VISIBLE - 2);
-    }
-    lineWin = Math.max(0, Math.min(n - LINE_VISIBLE, lineWin));
-    countTrack.style.width = '100%';
-    countTrack.style.transform = '';
-
-    countTrack.innerHTML = '';
-    for (var k = lineWin; k < lineWin + LINE_VISIBLE && k < n; k++) {
-      var cell = document.createElement('div');
-      cell.className = 'count-line-cell';
-      cell.style.left = ((k - lineWin) * 100 / LINE_VISIBLE) + '%';
-      cell.style.width = (100 / LINE_VISIBLE) + '%';
-      if (k === i) cell.classList.add('is-here');
-      /* The ends of the last jump: where it starts and where it lands. */
-      if (counter.before !== null && (lo + k === counter.before || lo + k === counter.value)) {
-        cell.classList.add('is-jump');
-      }
-      var label = document.createElement('span');
-      label.textContent = formatInt(lo + k);
-      cell.appendChild(label);
-      countTrack.appendChild(cell);
-    }
-    countTotal.textContent = counter.before === null ? '' :
-      App.i18n.t('lineTotal', { total: signed(counter.value - counter.start) });
-    if (counter.before !== null) {
-      var from = Math.min(counter.before, counter.value) - lo;
-      var to = Math.max(counter.before, counter.value) - lo;
-      var arc = document.createElement('div');
-      arc.className = 'count-line-arc';
-      arc.style.left = (((from - lineWin) + 0.5) * 100 / LINE_VISIBLE) + '%';
-      arc.style.width = ((to - from) * 100 / LINE_VISIBLE) + '%';
-      countTrack.appendChild(arc);
-      /* The jump of the arc, written above it. */
-      var jump = document.createElement('span');
-      jump.className = 'count-line-jump';
-      jump.style.left = ((((from + to) / 2 - lineWin) + 0.5) * 100 / LINE_VISIBLE) + '%';
-      jump.textContent = signed(counter.value - counter.before);
-      countTrack.appendChild(jump);
-    }
-  }
-
-  /* Two jump buttons, − and +, both visible: the child goes up and down
-     in the same game. */
-  function paintCounter() {
-    var decimal = isDecimal();
-    counterInstruction.textContent = App.i18n.t('counterBoth', { step: stepText() });
-    counterNumber.innerHTML = paintValue(counter.value, changedPositions(counter.before, counter.value));
-    var words = decimal ? '' : numberToWords(counter.value);
-    counterWords.textContent = words;
-    counterWords.classList.toggle('hidden', !words);
-    counterBefore.innerHTML = counter.before === null ? '' :
-      '<span class="count-before-label">' + App.i18n.t('counterBefore') + '</span>' +
-      paintValue(counter.before, null);
-    counterBefore.classList.toggle('hidden', counter.before === null);
-    counterJump.textContent = '+' + stepText();
-    counterJump.disabled = blocked(1);
-    counterJumpDown.textContent = '−' + stepText();
-    counterJumpDown.disabled = blocked(-1);
-    paintLine();
-    paintFrames();
-    paintUnits();
-  }
-
-  /* The unit of a decimal counter (décimas and centésimas): the parts that
-     are reached are filled, so the child sees the unit being completed. */
-  function paintUnits() {
-    countUnits.classList.toggle('hidden', !isDecimal());
-    countUnits.classList.toggle('units--tenths', places() === 1);
-    countUnits.classList.toggle('units--hundredths', places() === 2);
-    countUnits.innerHTML = isDecimal() ? unitsHtml(counter.value) : '';
   }
 
   /* The number as a picture, read like the number: the whole part (one solid
@@ -354,13 +142,6 @@
     return '<div class="units ' + cls + '">' + unitsHtml(value) + '</div>';
   }
 
-  /* The frames of the counter (activity.frame): one frame of five dots for
-     each jump of five. The newest frame is the one with the outline. */
-  function paintFrames() {
-    countFrames.classList.toggle('hidden', !activity.frame);
-    countFrames.innerHTML = activity.frame ? framesHtml(counter.value) : '';
-  }
-
   /* One frame of five dots: the picture of one jump of five. The dashed one
      is the jump that is asked in a test. */
   function frameHtml(last, ask) {
@@ -369,54 +150,12 @@
     return '<span class="frame5' + (last ? ' is-last' : '') + (ask ? ' frame5--ask' : '') + '">' + dots + '</span>';
   }
 
-  /* The frames of a number: value / frame of them, the last one marked. */
-  function framesHtml(value) {
-    var count = Math.max(0, Math.floor(value / activity.frame)), html = '';
-    for (var k = 0; k < count; k++) html += frameHtml(k === count - 1, false);
-    return html;
-  }
-
   /* The frames of a test: one for each jump shown, and a dashed one for the
      jump asked. */
   function testFramesHtml(jumpsShown) {
     var html = '';
     for (var k = 0; k < jumpsShown; k++) html += frameHtml(false, false);
     return html + frameHtml(false, true);
-  }
-
-  /* True when a jump of `sign` (+1 or −1 steps) would leave the counter. */
-  function blocked(sign) {
-    var after = counter.value + sign * activity.step;
-    return after < counter.min || after > counter.max;
-  }
-
-  function jump(sign) {
-    if (blocked(sign)) return;
-    counter.before = counter.value;
-    counter.value += sign * activity.step;
-    paintCounter();
-  }
-
-  /* A random start for the counter, drawn again each time («Empezar de
-     nuevo» gives another one). In the decimal games it is always a whole
-     number (x,0 or x,00). */
-  function drawStart(level) {
-    var key = 'contador:' + activity.id + ':' + level.id;
-    if (activity.tipo === 'salto9') {
-      /* Empieza justo antes de la cifra que llega a 9: el primer toque de +
-         es el salto que se quiere ver, y el de − lo deshace. */
-      return drawRound(key, activity.limites) - 1;
-    }
-    /* Entre 2 y 8 unidades enteras: se puede subir y bajar varias veces
-       sin salirse del contador. */
-    return drawRound(key, wholeStarts(wholeUnit(), 2, 8));
-  }
-
-  function resetCounter() {
-    counter.start = drawStart(round.level);
-    counter.value = counter.start;
-    counter.before = null;
-    paintCounter();
   }
 
   /* ============================================================
@@ -634,88 +373,68 @@
     });
   }
 
-  /* ============================================================
-     Pantallas y flujo
-     ============================================================ */
 
-  function show(screen) {
-    [screenMenu, screenGame, screenTest].forEach(function (p) {
-      p.classList.toggle('hidden', p !== screen);
-    });
+  function copyOf(id) { return App.i18n.data('explain.' + id); }
+
+  function activityDef(id) {
+    var copy = copyOf(id);
+    var act = DATA.activities[id];
+    return {
+      id: id,
+      picto: act.picto,
+      levels: act.levels,
+      name: function () { return App.i18n.t('activity.' + id + '.name'); },
+      detail: function () { return App.i18n.t('activity.' + id + '.detail'); },
+      introHeading: function () { return copy.heading; },
+      intro: copy.slides.map(function () { return {}; }),
+      real: copy.real.items.map(function (item) { return { visual: { icon: item.icon } }; })
+    };
   }
 
-  /* Los dos niveles se turnan: hacia delante, hacia atrás y otra vez hacia
-     delante, para que las dos direcciones se practiquen siempre. */
-  function levelFromProgress() {
-    var levels = activity.levels;
-    return levels[(progress.roundsByActivity[activity.id] || 0) % levels.length];
-  }
-
-  function startLevel(level) {
-    round.level = level;
-    startCounter(level);
-  }
-
-  /* «Empezar a jugar»: prepara las posiciones de la ronda y la empieza. */
-  function beginRound() {
-    planRound();
-    startRound(round.level);
-  }
-
-  function openActivity(id) {
-    activity = DATA.activities[id];
-    if (!activity) return;
-    activity.id = id;
-    /* El título de la cabecera es el del grupo; el juego en el que estamos
-       va en el subtítulo, con su pictograma. */
-    if (App.suiteChrome) App.suiteChrome.setSubtitle(App.i18n.t('activity.' + id + '.name'), activity.picto);
-    startLevel(levelFromProgress());
-  }
-
-  function showExplanation(isCorrect) {
-    if (isCorrect && reinforcement.active()) {
-      explanationEl.textContent = '';
-      explanationWrap.classList.add('hidden');
-      return;
+  App.activityFlow.setup({
+    toolId: TOOL_ID,
+    test: 'options',
+    socratic: true,
+    reinforce: true,
+    introHeading: function () { return ''; },
+    intro: [],
+    introCopy: function (i, src) {
+      var c = copyOf(src.id).slides[i];
+      return { title: c.title, text: c.text };
+    },
+    real: [],
+    realTitle: function (i, src) { return copyOf(src.id).real.title; },
+    realText: function (i, src) { return copyOf(src.id).real.items[i].text; },
+    realVisualHtml: function (spec) {
+      return '<span class="real-object" aria-hidden="true">' + spec.icon + '</span>';
+    },
+    activities: Object.keys(DATA.activities).map(activityDef),
+    buildRound: function (def, level) {
+      activity = DATA.activities[def.id];
+      activity.id = def.id;
+      planRound();
+      var round = [];
+      for (var i = 0; i < DATA.perRound; i += 1) round.push(level);
+      return round;
+    },
+    makeQuestion: function (level, index) {
+      var question = generate(level, index);
+      var correct = question.options.filter(function (o) { return o.correct; })[0];
+      question.explanation = (correct.aria || App.utils.plainText(correct.html)) + '.';
+      return question;
     }
-    explanationEl.textContent =
-      (isCorrect ? App.i18n.t('correctExplanation') : App.i18n.t('incorrectExplanationA')) +
-      round.question.answerText + '.';
-    explanationWrap.classList.remove('hidden');
-  }
+  });
 
-  /* Cierra la ronda: la cuenta, la guarda y muestra la pantalla de logros.
-     «A por más» vuelve al contador del nivel que toca. */
-  function endRound() {
-    progress.roundsByActivity[activity.id] = (progress.roundsByActivity[activity.id] || 0) + 1;
-    progress.completedRounds = (progress.completedRounds || 0) + 1;
-    save();
-    App.feedback.celebrate(
-      App.i18n.t('core.roundComplete'),
-      function () { startLevel(levelFromProgress()); },
-      App.feedback.starsGoal(progress.stars)
-    );
-  }
-
-  /* ---- Menú: una tarjeta por cada forma de contar ---- */
-  var activityMenu = App.activityMenu({ container: $('#menuList'), activities: DATA.activities, open: openActivity });
-
-  /* ---- Eventos ---- */
-  btnNext.addEventListener('click', next);
-  counterJump.addEventListener('click', function () { jump(1); });
-  counterJumpDown.addEventListener('click', function () { jump(-1); });
-  /* The restart button: built from the one shared definition (assets/js/restart-button.js). */
-  var resetSlot = $('#counterResetSlot');
-  resetSlot.innerHTML = App.restartButton.html('counterReset');
-  App.i18n.apply(resetSlot);
-  $('#counterReset').classList.remove('hidden');
-  $('#counterReset').addEventListener('click', resetCounter);
-  $('#counterPlay').addEventListener('click', beginRound);
-
-  activityMenu.paint();
-  paintStars();
-
-  /* Abierto desde el grupo con ?sub=<id>: va directo a ese juego. */
+  /* Opened from the group with ?sub=<id>: goes straight to that game (its menu entry). */
   var initialSub = new URLSearchParams(window.location.search).get('sub');
-  if (initialSub && DATA.activities[initialSub]) openActivity(initialSub);
+  if (initialSub && DATA.activities[initialSub]) {
+    var index = Object.keys(DATA.activities).indexOf(initialSub);
+    /* The flow paints its menu when the page starts: the entry is picked as soon as it exists. */
+    var tries = 0;
+    (function pick() {
+      var entries = document.querySelectorAll('#activitiesMenu .btn-activity');
+      if (entries[index]) entries[index].click();
+      else if (tries++ < 100) setTimeout(pick, 20);
+    })();
+  }
 })();

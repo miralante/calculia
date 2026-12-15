@@ -3,7 +3,7 @@
    y el juego de colocar las etiquetas.
 
    The page's own styles. The shared sheets (assets/css/place-value.css and
-   assets/css/expo-screens.css) paint the rest of the exposition.
+   assets/css/components.css) paint the rest of the explanation.
    ============================================================ */
 
 /* ---- El dibujo: el número con el nombre de cada posición debajo ---- */

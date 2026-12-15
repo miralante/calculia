@@ -20,8 +20,9 @@
      review          'back' (default) puts «← Repasar la explicación» in the
                      test; 'rule' puts «Repasar la regla» under the question and
                      reopens the slides from it; 'none' puts no review button
-     reinforce       true: the questions missed in the round are replayed, in a
-                     mini-round, until they are all right (needs feedback.js)
+     reinforce       true (the default of an options test; false opts out): the questions
+                     missed in the round are replayed, in a mini-round, until they are all
+                     right (needs feedback.js)
      menuPlacement   'afterReal': the menu of activities comes after the
                      examples, and the slides are shared by all of them. Without
                      it (default) the menu comes first and each activity has its
@@ -70,6 +71,10 @@
 
   function hasMenu(config) { return App.activityFlow.hasMenu(config); }
   /* The menu comes first (each activity has its own slides), or after the examples. */
+  /* The test of the rounds is built unless the activity is all its own practice (ownTest); an activity
+     whose ownTest declines some levels (ownTestMayDecline) keeps its rounds too. */
+  function testMarkup(config) { return !config.ownTest || !!config.ownTestMayDecline; }
+
   function menuFirst(config) { return hasMenu(config) && config.menuPlacement !== 'afterReal'; }
   function isRule(config) { return config.review === 'rule'; }
 
@@ -140,7 +145,11 @@
 
   /* No real-life stage: the activity's config says so (skipReal), or the menu entry picked
      says so (its own skipReal). Then the slides lead straight to the test. */
-  function skipsReal(ctx) { return !!(ctx.config.skipReal || (ctx.current && ctx.current.skipReal)); }
+  function skipsReal(ctx) {
+    if (ctx.config.skipReal || (ctx.current && ctx.current.skipReal)) return true;
+    /* An activity with no real-life examples has no such stage: the slides lead to the test. */
+    return !ctx.hasReal();
+  }
 
   /* The line above the slides that names the activity you are in is painted
      by the shared flow (activity-flow.js): it knows the activity, and it
@@ -196,7 +205,12 @@
     /* An activity with its own practice shows that instead of the rounds: the menu entry picked
        (its ownTest), or else the activity's (config.ownTest). */
     var own = (ctx.current && ctx.current.ownTest) || ctx.config.ownTest;
-    if (own) { own(ctx); return; }
+    /* An ownTest can decline a level (returns false): that level plays its rounds. */
+    if (own && own(ctx) !== false) return;
+    playRound(ctx);
+  }
+
+  function playRound(ctx) {
     var s = ctx.mode_state;
     var config = ctx.config;
     var def = ctx.current || config;
@@ -543,28 +557,24 @@
     if (ctx.current) {
       progress.roundsByActivity[ctx.current.id] = (progress.roundsByActivity[ctx.current.id] || 0) + 1;
     }
-    ctx.save();
     /* No end screen: the achievement screen (celebrate.js) closes the round. "A por más"
        goes to the next step of the chain when there is one, else back to the entry point
-       of the activity (its first explanation slide). */
+       of the activity (its first explanation slide). The save and the screen are the core's. */
     var more = hasNextStep(ctx);
-    App.feedback.celebrate(
-      t(ctx.config.celebrateKey || 'core.roundComplete'),
-      more ? function () { nextStep(ctx); } : null,
-      App.feedback.starsGoal(progress.stars)
-    );
+    App.activityCore.celebrate(progress, ctx.config.toolId, ctx.config.celebrateKey,
+      more ? function () { nextStep(ctx); } : null);
   }
 
   App.activityFlow.modes.options = {
     screens: function (config) {
       var menu = hasMenu(config);
-      var test = config.ownTest ? [] : ['#screenTest'];
+      var test = testMarkup(config) ? ['#screenTest'] : [];
       return ['#screenLearn'].concat(test, menu ? ['#screenMenu'] : []);
     },
 
     markup: function (ctx) {
       var menu = hasMenu(ctx.config);
-      var test = ctx.config.ownTest ? '' : testOptionsHtml(ctx.config);
+      var test = testMarkup(ctx.config) ? testOptionsHtml(ctx.config) : '';
       return (menu ? App.activityFlow.menuHtml + '\n' : '') + test;
     },
 
@@ -577,7 +587,7 @@
     bind: function (ctx) {
       var config = ctx.config;
       /* A page with its own practice (ownTest) has no test screen: its buttons do not exist. */
-      if (config.ownTest) return;
+      if (!testMarkup(config)) return;
       if (menuFirst(config)) {
         $('#testBack').addEventListener('click', function () { ctx.openMenu(); });
         $('#newRound').addEventListener('click', function () { startRound(ctx); });
@@ -611,13 +621,18 @@
     start: function (ctx) {
       if (menuFirst(ctx.config)) {
         ctx.openMenu();
-      } else {
-        if (ctx.explains) {
-          ctx.paintIntro();
-          ctx.showStage('explain');
-        }
+      } else if (ctx.explains && (ctx.hasSlides() || ctx.config.introCard)) {
+        ctx.paintIntro();
+        ctx.showStage('explain');
         /* practiceFromStart: the activity's own game is already beside the explanation, not after the button. */
         if (ctx.config.practiceFromStart && ctx.config.ownTest) ctx.config.ownTest(ctx);
+      } else if (ctx.explains && ctx.hasReal()) {
+        /* No slides: the examples are the explanation. */
+        ctx.goReal();
+      } else {
+        /* No explanation at all (a game): its test is the activity. */
+        if (ctx.config.practiceFromStart && ctx.config.ownTest) ctx.config.ownTest(ctx);
+        else startRound(ctx);
       }
     },
 

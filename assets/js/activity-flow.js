@@ -110,15 +110,29 @@
 
   function hasMenu(config) { return !!config.activities && config.activities.length > 1; }
 
-  /* A page whose only practice is its own (ownTest) and that has no explanation (no slide with
-     content, no real-life example, no reminder) has no learning screen: its practice is the page's
-     only body, screenGame. Every other page keeps its explanation. */
+  /* Every stage is optional. The learning screen (explanation, real-life examples, reminder) exists
+     only when some stage of it has content: the config's own, or a menu entry's. An activity with
+     no slides and no examples (a game) has no learning screen, and its test is its only body. */
+  /* A slide has content when it draws something, or when its text (introCopy) is written. An
+     empty placeholder ({} with no text) is not a slide. */
+  function slidesOf(config, src) {
+    if (!src || !src.intro) return false;
+    return src.intro.some(function (slide, i) {
+      if (slide && Object.keys(slide).length > 0) return true;
+      if (!config.introCopy) return false;
+      try {
+        var copy = config.introCopy(i, src);
+        return !!copy && !!(copy.title || copy.text || (copy.bullets && copy.bullets.length));
+      } catch (e) { return false; }
+    });
+  }
+
+  function realOf(src) { return !!src && !!src.real && src.real.length > 0; }
+
   function hasExplanation(config) {
-    if (!config.ownTest) return true;
-    var slides = config.intro || [];
-    var empty = slides.every(function (slide) { return !slide || Object.keys(slide).length === 0; });
-    var noReal = !config.real || config.real.length === 0;
-    return !(empty && noReal && !config.reminder);
+    var stages = function (src) { return slidesOf(config, src) || realOf(src) || !!src.introCard; };
+    if (config.reminder || stages(config)) return true;
+    return !!config.activities && config.activities.some(stages);
   }
 
   /* One button per activity; a pick calls onPick with its entry. */
@@ -228,6 +242,7 @@
     '    <div class="ops-visual" id="introVisual"></div>',
     '    <h2 class="act-title" id="introTitle"></h2>',
     '    <p class="act-text" id="introText"></p>',
+    '    <ul class="act-bullets hidden" id="introBullets"></ul>',
     '    <div class="carousel-controls">',
     '      <button type="button" class="btn btn-secondary" id="introPrev" data-i18n-aria="ui.prev" aria-label="Anterior">←</button>',
     '      <button type="button" class="btn btn-secondary" id="introNext" data-i18n-aria="ui.next" aria-label="Siguiente">→</button>',
@@ -316,6 +331,16 @@
     var copy = introCopy(ctx, i);
     paintText('#introTitle', copy ? copy.title : null);
     paintText('#introText', copy ? copy.text : null);
+    /* The bullets of a slide (copy.bullets, optional): one line each, under the text. */
+    var list = $('#introBullets');
+    var bullets = (copy && copy.bullets) || [];
+    list.innerHTML = '';
+    bullets.forEach(function (line) {
+      var li = document.createElement('li');
+      li.textContent = line;
+      list.appendChild(li);
+    });
+    list.classList.toggle('hidden', bullets.length === 0);
     /* The subtitle of the header names the activity you are in. */
     paintActivityTitle(ctx);
     /* The line above the slides: the activity's own, when it has one (a
@@ -406,6 +431,8 @@
 
     setup: function (config) {
       var mode = modes[config.test === 'gallery' ? 'gallery' : 'options'];
+      /* Every test of the options kind replays its missed questions unless the activity says reinforce: false. */
+      if (config.test !== 'gallery' && config.reinforce === undefined) config.reinforce = true;
       var TOOL_ID = config.toolId;
 
       var progress = App.storage.get(TOOL_ID);
@@ -432,11 +459,11 @@
         screens: mode.screens(config).concat(config.extraScreens || []).filter(function (id) {
           return hasExplanation(config) || id !== '#screenLearn';
         }),
-        save: function () { App.storage.set(TOOL_ID, progress); },
-        paintStars: function () { App.chrome.paintStars(progress.stars, $('#stars')); },
+        save: function () { App.activityCore.save(TOOL_ID, progress); },
+        paintStars: function () { App.activityCore.paintStars(progress, $('#stars')); },
         show: function (screen) {
           /* One screen at a time: a game (the practice, the test) shows alone, and the explanation leaves. */
-          ctx.screens.forEach(function (id) { $(id).classList.toggle('hidden', id !== screen); });
+          App.activityCore.showOnly(ctx.screens.map(function (id) { return $(id); }), $(screen));
           /* The intro frame belongs to the explanation: it leaves with it (paintIntro shows it again). */
           var introGameEl = $('#introGame');
           if (introGameEl && screen !== '#screenLearn') introGameEl.classList.add('hidden');
@@ -455,6 +482,10 @@
         },
         paintIntro: function () { paintIntro(ctx); },
         paintReal: function () { paintReal(ctx); },
+        /* The activity the stages come from: the menu entry picked, or the config. */
+        source: function () { return source(ctx); },
+        hasSlides: function () { return slidesOf(config, source(ctx)); },
+        hasReal: function () { return realOf(source(ctx)); },
         openMenu: function () { openMenu(ctx); },
         /* Opens the first real-life example, from the start. */
         goReal: function () {

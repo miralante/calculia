@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../../assets/css/place-value.css">
   <link rel="stylesheet" href="../../assets/css/locale-picker.css">
   <link rel="stylesheet" href="../../assets/css/fractions.css">
+  <link rel="stylesheet" href="../../assets/css/activity-flow.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-suite-kind="activity">
@@ -29,72 +30,7 @@
 
     
 
-    <!-- Explanation before the first round: what a fraction is, in three slides. -->
-    <section id="screenLearn" data-body="screenLearn" class="hidden stack screen-body">
-    <div id="learnExplain" class="stack">
-      <div class="row center-row">
-        <p data-suite-instruction class="instruction" id="introInstruction">Antes de jugar, mira cómo se lee una fracción.</p>
-      </div>
-      <div class="card ref-card stack">
-        <h2 class="ref-title" id="introTitle">Qué es una fracción</h2>
-        <p class="ref-text" id="introText">Una fracción dice qué parte de algo tomas. Se escribe con dos números, uno encima del otro.</p>
-      </div>
-      <div class="card stack carousel-card">
-        <div class="intro-visual" id="introVisual"></div>
-        <p class="carousel-caption" id="introCaption"></p>
-        <div class="carousel-controls">
-          <button type="button" class="btn btn-secondary" id="introPrev">←</button>
-          <button type="button" class="btn btn-secondary" id="introNext">→</button>
-        </div>
-      </div>
-      <div class="row intro-buttons">
-        <button type="button" class="btn btn-secondary" data-suite-flow-button id="introReal">Verlo en la vida real →</button>
-      </div>
-    </div>
-
-    <!-- Real-life examples, shown before the first round. -->
-    <div id="learnReal" class="hidden stack">
-      <div class="row center-row">
-        <p data-suite-instruction class="instruction" id="realTitle">Las fracciones están en la vida real.</p>
-      </div>
-      <div class="card centered stack act-card--real">
-        <div class="real-object" id="realObject" aria-hidden="true"></div>
-        <p class="carousel-caption" id="realCaption"></p>
-        <div class="carousel-controls">
-          <button type="button" class="btn btn-secondary" id="realPrev">←</button>
-          <button type="button" class="btn btn-secondary" id="realNext">→</button>
-        </div>
-      </div>
-      <div class="row intro-buttons">
-        <button type="button" class="btn" data-suite-flow-button id="realContinue">Empezar a practicar →</button>
-      </div>
-    </div>
-    </section>
-
-    <section id="screenTest" data-body="screenTest" class="hidden stack screen-body">
-      <div id="progressBar" class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressFill"></div>
-        <span class="progress-text" id="progressText">0 / 6</span>
-        <span class="act-difficulty" id="difficulty"></span>
-      </div>
-
-      <div class="situation-block">
-        <div class="card centered stack">
-          <p class="act-prompt" id="prompt"></p>
-          <div class="visual" id="visual"></div>
-          <p class="act-legend hidden" id="legend"></p>
-        </div>
-  
-        <div class="stack options" id="options"></div>
-  
-        <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
-        <div class="row explanation hidden help-block" id="explanationWrap">
-          <p id="explanation" aria-live="polite"></p>
-        </div>
-      </div>
-      <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next" data-suite-flow-button>Siguiente →</button>
-    </section>
-
+    <div id="activity"></div>
     <!-- Poner la coma decimal (actividad 'coma'): el número sin separadores,
          con un hueco entre cada cifra. #commaBoard son las cifras y los huecos
          (botones); #commaTray es la coma que todavía no tiene sitio. -->
@@ -145,9 +81,12 @@
   <script src="../../assets/js/fractions-intro.js"></script>
   <script src="../../assets/js/fractions-model.js"></script>
   <script src="../../assets/js/fractions-comma.js"></script>
+  <script src="../../assets/js/activity-core.js"></script>
   <script src="../../assets/js/activity-glue.js"></script>
-  <script src="../../assets/js/learn-stages.js"></script>
-  <script src="../../assets/js/classic-quiz.js"></script>
+  <script src="../../assets/js/restart-button.js"></script>
+  <script src="../../assets/js/activity-flow.js"></script>
+  <script src="../../assets/js/shuffle-engine.js"></script>
+  <script src="../../assets/js/activity-flow-options.js"></script>
   <script src="../../assets/js/fractions-activity.js"></script>
   <script src="../../assets/js/hub-subtitle.js"></script>
   <script src="app.js"></script>

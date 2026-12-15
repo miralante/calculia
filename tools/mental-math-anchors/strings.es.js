@@ -7,6 +7,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      anchors: {
+        "heading": "Antes de jugar, mira los números redondos.",
+        "slides": [
+          {
+            "title": "Un número redondo es fácil",
+            "text": "Cerca de 10, 100 o 1.000 es más fácil de sumar."
+          },
+          {
+            "title": "Ajusta el otro número",
+            "text": "Redondea uno de los dos y corrige la diferencia al final."
+          }
+        ],
+        "real": {
+          "title": "Cálculo mental en tu vida",
+          "items": [
+            {
+              "icon": "🛍️",
+              "text": "19 euros más 5 euros: piensa en 20 más 5, es 25."
+            },
+            {
+              "icon": "🚗",
+              "text": "Un trayecto de 48 kilómetros más 2 es unos 50."
+            },
+            {
+              "icon": "🍪",
+              "text": "Ocho más nueve: piensa en diez más siete, es 17."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Restar y Cálculo Mental',
     answerIs: 'La respuesta es {answer}.',
     title: '🧠 Restar y Cálculo Mental',

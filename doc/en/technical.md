@@ -199,7 +199,7 @@ explanation text) and `assets/css/parity.css`. Checked by
 `npm run test:parity-split` (`scripts/browser/parity-split-test.js`) and
 `npm run test:parity-ui`.
 
-Álgebra follows the same scheme with seven activities. The hub is tools/algebra/ and each activity has its own page (tools/algebra-balance/ and the other six). The shared engine, data and drawings are in assets/js/algebra-*.js and assets/css/algebra.css; the progress key stays algebra. El Calendario follows the same scheme with four activities: the hub is tools/calendar/ and the pages are tools/calendar-*/, sharing assets/js/calendar-*.js and assets/css/calendar.css. Datos y gráficos follows the same scheme with nine activities: the hub is tools/charts/ and the pages are tools/charts-*/, sharing assets/js/charts-*.js and assets/css/charts.css. Fracciones follows the same scheme with three activities: the hub is tools/fractions-measures/ and the pages are tools/fractions-parts/, fractions-decimals/ and fractions-decimal-point/, sharing assets/js/fractions-*.js and assets/css/fractions.css. Geometry follows the same scheme with two activities: the hub is tools/geometry/ and the pages are tools/geometry-angles/ and tools/geometry-sides/, sharing assets/js/geometry-activity.js and assets/js/geometry-data.js. Cálculo de cabeza follows the same scheme with three modes: the hub is tools/head-math/ and the pages are tools/head-math-steps/, head-math-decompose/ and head-math-divide/, sharing assets/js/head-math-activity.js and assets/js/head-math-data.js. Medidas follows the same scheme with two activities: the hub is tools/measures/ and the pages are tools/measures-basics/ and tools/measures-ladder/, sharing assets/js/measures-activity.js and assets/js/measures-data.js. Mental math (mental-math) follows the same scheme with four activities: the hub is tools/mental-math/ and the pages are tools/mental-math-anchors/, tools/mental-math-subtract/, tools/mental-math-head/ and tools/mental-math-groups/. The three flat pages share assets/js/mental-math-activity.js and assets/js/mental-math-model.js, the walkthrough shares assets/js/mental-math-groups.js, and all four share assets/js/mental-math-data.js and assets/css/mental-math.css. Money (money) follows the same scheme with three activities: the hub is tools/money/ and the pages are tools/money-enough/, tools/money-change/ and tools/money-prices/. They share assets/js/money-activity.js, assets/js/money-data.js and assets/css/money.css. Numbers (numbers) has two activities and no hub: its pages are tools/numbers-units/ and tools/numbers-compare/, listed directly by the group hubs tools/numbers-group/ and tools/order-numbers/. They share assets/js/numbers-activity.js, assets/js/numbers-model.js, assets/js/numbers-typing.js, assets/js/numbers-counter.js, assets/js/numbers-data.js and assets/css/numbers.css.
+Álgebra follows the same scheme with seven activities. The hub is tools/algebra/ and each activity has its own page (tools/algebra-balance/ and the other six). The shared engine, data and drawings are in assets/js/algebra-*.js and assets/css/algebra.css; the progress key stays algebra. El Calendario follows the same scheme with four activities: the hub is tools/calendar/ and the pages are tools/calendar-*/, sharing assets/js/calendar-*.js and assets/css/calendar.css. Datos y gráficos follows the same scheme with nine activities: the hub is tools/charts/ and the pages are tools/charts-*/, sharing assets/js/charts-*.js and assets/css/charts.css. Fracciones follows the same scheme with three activities: the hub is tools/fractions-measures/ and the pages are tools/fractions-parts/, fractions-decimals/ and fractions-decimal-point/, sharing assets/js/fractions-*.js and assets/css/fractions.css. Geometry follows the same scheme with two activities: the hub is tools/geometry/ and the pages are tools/geometry-angles/ and tools/geometry-sides/, sharing assets/js/geometry-activity.js and assets/js/geometry-data.js. Cálculo de cabeza follows the same scheme with three modes: the hub is tools/head-math/ and the pages are tools/head-math-steps/, head-math-decompose/ and head-math-divide/, sharing assets/js/head-math-activity.js and assets/js/head-math-data.js. Medidas follows the same scheme with two activities: the hub is tools/measures/ and the pages are tools/measures-basics/ and tools/measures-ladder/, sharing assets/js/measures-activity.js and assets/js/measures-data.js. Mental math (mental-math) follows the same scheme with four activities: the hub is tools/mental-math/ and the pages are tools/mental-math-anchors/, tools/mental-math-subtract/, tools/mental-math-head/ and tools/mental-math-groups/. The three flat pages share assets/js/mental-math-activity.js and assets/js/mental-math-model.js, the walkthrough shares assets/js/mental-math-groups.js, and all four share assets/js/mental-math-data.js and assets/css/mental-math.css. Money (money) follows the same scheme with three activities: the hub is tools/money/ and the pages are tools/money-enough/, tools/money-change/ and tools/money-prices/. They share assets/js/money-activity.js, assets/js/money-data.js and assets/css/money.css. Numbers (numbers) has two activities and no hub: its pages are tools/numbers-units/ and tools/numbers-compare/, listed directly by the group hubs tools/numbers-group/ and tools/order-numbers/. They share assets/js/numbers-model.js, assets/js/numbers-typing.js, assets/js/numbers-counter.js, assets/js/numbers-data.js and assets/css/numbers.css.
 
 ### 2.2 Level 2 — Activities (`tools/<slug>/`)
 
@@ -377,6 +377,9 @@ before anything else:
 - **B. Play**: rounds of items with immediate feedback and no explanation stage
   (puzzles, pickers, sequences, riddles). Shared through `App.reinforce` and
   `App.activityGlue`; the common loop is the target described below.
+  A hand-written test (the typed practice of `numbers-units`) runs its mini-round
+  with `App.reinforce.session`: `miss(key, payload)` records a missed item, and
+  `finish(done)` starts the mini-round when the round is over (or calls `done` at once).
 
 Adding an activity means choosing its family and filling in its data and its
 mechanic. The rules below are what the code already does; where a family is
@@ -428,7 +431,7 @@ The configuration keys the engine reads:
 | `socratic` | First miss: hint. Second miss: explanation. Other options lock until «Understood» |
 | `keepOrder` | `true`: neither the round nor the options are shuffled (§2.2.1). Only for the declared exceptions; a question can carry it for its options |
 | `review` | `'back'` (default), `'rule'` (review the rule under the question) or `'none'` |
-| `reinforce` | Missed questions are replayed in a mini-round until all are right (`App.reinforce`) |
+| `reinforce` | Missed questions are replayed in a mini-round until all are right (`App.reinforce`). On by default in every options test; `reinforce: false` opts out |
 | `activities`, `menuPlacement` | A menu of activities, first (default) or after the examples; each activity can have its own slides and examples |
 | `skipReal` | The slides lead straight to the test (button «Start practising») |
 | `reminder` | `{ title(), html(), next() }`: a card with the rule, read once more between the real-life examples and the test. The button under it starts the test (the mode's `startTest`) |
@@ -462,24 +465,24 @@ Rules of thumb: leave out real life when no real example adds a new case; use
 `steps` when a question is a chain of checks, each one needed for the next;
 use the sheet only if a future activity must have the person compare or order everything at once; every current activity uses one question per slide.
 
-##### 2.2.4.2b Five activities with their own engine
+##### 2.2.4.2b Activities outside the flow
 
-Fractions and measures, Tables, Trigonometry, Mental maths and The numbers
-**do not use `App.activityFlow`**: each keeps the engine it was built with in
-`origin/main`, with its own set of modules. Its `index.html` loads exactly those
-scripts, and its texts and styles are the ones of that engine.
+Most of the activities of Family A run on `App.activityFlow`. Three pages keep
+an engine of their own, with their own modules and texts:
 
 | Activity | Engine | Page modules |
 |---|---|---|
-| Fractions and measures (`fractions-measures`) | `App.classicQuiz` and `App.activityGlue` | `model.js`, `generators.js`, `helpers.js`, `intro.js`, `comma.js` |
 | Tables (`math-tables`) | Its own page loop, with the pictures in `App.MathTablesVisuals` | `visuals.js` |
-| Trigonometry (`trigonometry`) | `App.classicQuiz` and `App.activityGlue` | `questions.js`, `figures.js` |
-| Mental maths (`mental-math`) | `App.classicQuiz` and `App.activityGlue` | `model.js`, `groups.js` |
-| The numbers (`los-numeros`) | `App.activityGlue` | — |
+| Mental maths, groups (`mental-math-groups`) | `App.mentalMathGroups` and `App.activityGlue` | `mental-math-groups.js`, `mental-math-model.js` |
+| Comma exercise (`fractions-decimal-point`) | The flow only for the start (`ownTest`); the exercise is `App.fractionsMeasuresComma`, and each round closes with `App.activityGlue` | `fractions-comma.js`, `fractions-intro.js` |
 
-Moving these five to the three-stage flow (`activity-flow`) has been dropped:
-it is not part of `main`. If one of them is migrated later, it must be done in
-a separate change, with its texts, styles and this table.
+On the flow: `trigonometry`; `los-numeros` (gallery mode: slides only); the
+mental-maths pages `mental-math-anchors`, `mental-math-head` and
+`mental-math-subtract`; and the fraction pages `fractions-parts` and
+`fractions-decimals`. The hubs `fractions-measures` and `mental-math` have no
+engine of their own: they only list their activities.
+
+These changes are in the working tree and are not committed yet.
 
 ##### 2.2.4.3 Family B: play (games)
 
@@ -876,20 +879,22 @@ shape. Trimming is allowed; **adding** functionality back is
 forbidden unless it serves a concrete need (the trimming notes
 in §2.1 above are the canonical rationale).
 
-| Module | Surface | Required by |
-|---|---|---|
-| `utils.js` | `App.utils.shuffle / $ / $$ / reducedMotion / wakeLock` | every page |
-| `i18n.js` | `App.i18n.{locale, setLocale, lang, register, t, pick, apply, SUPPORTED, DEFAULT_LOCALE, LABEL, FLAG}` | every page |
-| `tts.js` | `App.tts.speak` | only pages that read aloud (most do) |
-| `storage.js` | `App.storage.{get, set, remove, progressWith}` | pages that read or write `localStorage`, including the header settings drawer |
-| `feedback.js` | `App.feedback.{success, encourage, celebrate}` | only the activity's `app.js` |
-| `activity-flow-gallery.js` | `App.activityFlow.modes.gallery` | the `test: 'gallery'` mode of the three-stage flow: slides only, the achievement screen, one star per page |
-| `activity-glue.js` | `App.activityGlue(host)` → `{save, paintStars, levelFromProgress, endRound}` | activities that keep their own round loop (not `App.activityFlow`) |
-| `activity-flow-gallery.js` | `App.activityFlow.modes.gallery` | the `test: 'gallery'` mode of the three-stage flow: slides only, the achievement screen, one star per page |
-| `place-value.js` | `App.placeValue`: `digits`, `paintNumber`, `paintSign`, `legendHtml`, `legendText`, `repeat` | the colour of digits by place (units blue, tens green, hundreds purple) for numbers and operations; styles in `assets/css/place-value.css` |
-| `expo-screens.js` | `App.expoScreens(host)` → `{startExpoScreen, startRealScreen}` | the exposition and real-life screens before the test, for the activities that set `hasExpoReal` in their `data.js` (numbers, operations). Their blocks (`expo.<id>`, `real.<id>`) are text **trees**, not strings: they are read with `App.i18n.data()`, never with `App.i18n.t()`, which flattens a tree to `"[object Object]"` and leaves the screen blank. The host may pass an optional `slideExtra(id, block)`: it returns `{visual, game}` with the html of the drawing (inside the card) and of the game (below the card) of that slide; the `kind` of the slide says which one it wants |
-| `classic-quiz.js` | `App.classicRound()`, `App.classicQuiz(host)` → `{answer, showHint, next}`, `App.activityMenu(host)` → `{paint}`, `App.classicPainter(host)` → `{startRound, paintQuestion, render}` | the classic one-question activities (algebra, calendar, charts, count-numbers, divisibility, fractions-measures, geometry, measures, operations, percent, problems): the round state object and the shared answer, hint, next step, menu, and the start and painting of a question (count-numbers, geometry, operations and percent so far) |
-| `tools/numbers-units/places.js` | `App.numbersPlaces`: `slideExtra`, `lessonHtml`, `gameHtml` | the drawing of the places of a number (345 with the name of every place under its digit) and the game of putting the labels in their place: the first two slides of the units activity, the same pattern as the powers activity (a slide that explains it and the next one that is played). Its styles are in `tools/numbers-units/styles.css` |
+| Module | Surface | Used by | Compatibility |
+|---|---|---|---|
+| `utils.js` | `App.utils.shuffle / $ / $$ / reducedMotion / wakeLock` | every page | — |
+| `i18n.js` | `App.i18n.{locale, setLocale, lang, register, t, pick, apply, SUPPORTED, DEFAULT_LOCALE, LABEL, FLAG}` | every page | — |
+| `tts.js` | `App.tts.speak` | pages that read aloud (most) | — |
+| `storage.js` | `App.storage.{get, set, remove, progressWith}` | pages that read or write `localStorage`, including the header drawer | — |
+| `feedback.js` (feedback) | `App.feedback.{success, encourage, celebrate}` | the round of every activity | `celebrate` is the only closing screen |
+| `feedback.js` (reinforcement) | `App.reinforce`: `start, add, consume, clear, banner`; `App.reinforce.session`: `begin, active, position, total, nextItem, miss, finish` | the options test (on by default), the hand-written rounds (`clock`, `quantities`, `riddles`, `patterns`, `odd-one-out`) and the typed practice of `numbers-units` | the mini-round replays the misses; one session per round |
+| `activity-flow.js`, `activity-flow-options.js`, `activity-flow-gallery.js` (three-stage flow) | `App.activityFlow.setup(config)`; modes `options` (test question by question) and `gallery` (slides only) | the activities of the flow and the family adapters below | `options`: reinforcement, socratic feedback, review. `gallery`: no test, no reinforcement. Every stage is optional |
+| family adapters: `money-activity.js`, `geometry-activity.js`, `algebra-activity.js` (with `algebra-questions.js`), `calendar-activity.js`, `charts-activity.js`, `measures-activity.js`, `mental-math-activity.js`, `fractions-activity.js` (with `fractions-generators.js`) | `App.<family>Activity.start(id, levelIndex?)`: builds the flow config of a family from its data | the level pages of each family and its hub | one level per page; without `levelIndex` every level of the activity plays |
+| `numbers-model.js` | `App.numbersModel.GENERATORS` | `numbers-units`, `numbers-compare` | question generators for the flow's `makeQuestion` |
+| `number-sort.js` (with `number-sort-game.js`) | `App.numberSort.setup({...})`: the ordering activities, delegated to `App.activityFlow` | the ordering families (`order-*`) | the game has no reinforcement yet |
+| `activity-glue.js` | `App.activityGlue(host)` → `{save, paintStars, levelFromProgress, endRound}` | the hand-written activities (`clock`, `wallet`, `patterns`, `puzzle`, `quantities`, `riddles`, `roman-numerals`, `stories`, `temperature`, `odd-one-out`) | the flow pages do not load it; `endRound` closes the round with the achievement screen |
+| `place-value.js` | `App.placeValue`: `digits, paintNumber, paintSign, legendHtml, legendText, repeat` | the counting, fractions, measures and numbers pages | colour and styles only (`assets/css/place-value.css`); independent of the flow |
+
+Modules that serve one activity alone (`numbers-typing.js`, `numbers-counter.js`, `tools/numbers-units/places.js`) have no row: they are described in the section of their activity, and the engine they serve is the one listed above.
 
 The load order is `utils.js → i18n.js → tts.js → storage.js →
 feedback.js → strings.<locale>.js → data.js → app.js`. `i18n.js`

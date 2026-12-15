@@ -7,6 +7,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      cabeza: {
+        "heading": "Antes de jugar, mira cómo se suma de cabeza.",
+        "slides": [
+          {
+            "title": "Parte los números",
+            "text": "Suma primero las decenas. Después suma las unidades."
+          },
+          {
+            "title": "Junta las partes",
+            "text": "Pon juntas las partes del resultado para tener la suma."
+          }
+        ],
+        "real": {
+          "title": "Sumar de cabeza",
+          "items": [
+            {
+              "icon": "🛒",
+              "text": "23 más 15: 20 más 10 es 30, y 3 más 5 es 8. Total: 38."
+            },
+            {
+              "icon": "🎟️",
+              "text": "34 más 21: 30 más 20 es 50, y 4 más 1 es 5. Total: 55."
+            },
+            {
+              "icon": "🍪",
+              "text": "46 más 12: 40 más 10 es 50, y 6 más 2 es 8. Total: 58."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Restar y Cálculo Mental',
     answerIs: 'La respuesta es {answer}.',
     title: '🧠 Restar y Cálculo Mental',

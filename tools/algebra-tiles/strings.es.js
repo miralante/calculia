@@ -12,6 +12,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      piezas: {
+        "heading": "Antes de jugar, mira las piezas del juego.",
+        "slides": [
+          {
+            "title": "Tres piezas",
+            "text": "El cuadrado es x por x. La tira es x por 1. El cuadradito es 1 por 1."
+          },
+          {
+            "title": "Montar el lado",
+            "text": "Junta las piezas en un cuadrado. Cuenta cuántas tiras y cuadraditos hay."
+          }
+        ],
+        "real": {
+          "title": "Piezas en tu vida",
+          "items": [
+            {
+              "icon": "🧱",
+              "text": "Una baldosa cuadrada se junta con otras para cubrir el suelo."
+            },
+            {
+              "icon": "📐",
+              "text": "Una regla tiene tiras que miden lo mismo."
+            },
+            {
+              "icon": "🧩",
+              "text": "Un puzle se monta pieza a pieza."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Álgebra',
     title: '⚖️ La balanza',
     instructionMenu: 'Elige qué quieres practicar',
@@ -45,6 +78,9 @@
       graficas: { name: 'Las gráficas', detail: 'Si sube o si baja.', instruction: 'Una gráfica muestra cómo cambia algo. Si sube, aumenta; si baja, disminuye.' }
     },
     level: {
+      t1: 'Leer las piezas',
+      t2: 'El lado del cuadrado',
+      t3: 'El otro lado'
     },
     grow: {
       same: 'Siempre lo mismo',

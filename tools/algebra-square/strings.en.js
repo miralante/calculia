@@ -11,6 +11,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      cuadrado: {
+        "heading": "Before we play, look at what a square number is.",
+        "slides": [
+          {
+            "title": "A number times itself",
+            "text": "x times x is also written x². It is the number multiplied by itself."
+          },
+          {
+            "title": "Finding the side undoes it",
+            "text": "If you know the area of the square, find the number that multiplies by itself."
+          }
+        ],
+        "real": {
+          "title": "Squares in your life",
+          "items": [
+            {
+              "icon": "🧱",
+              "text": "A square floor with 4 tiles per side has 16 tiles."
+            },
+            {
+              "icon": "🖼️",
+              "text": "A square picture is as tall as it is wide."
+            },
+            {
+              "icon": "♟️",
+              "text": "A chessboard has 8 rows and 8 columns."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Algebra',
     title: '⚖️ The balance',
     instructionMenu: 'Choose what you want to practise',

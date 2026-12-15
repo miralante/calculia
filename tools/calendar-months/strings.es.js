@@ -10,6 +10,149 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      "semana": {
+        "heading": "Antes de jugar, mira los días de la semana.",
+        "slides": [
+          {
+            "title": "La semana tiene 7 días",
+            "text": "Va de lunes a domingo. Después del domingo vuelve el lunes."
+          },
+          {
+            "title": "Antes y después",
+            "text": "El día de después es el siguiente. El día de antes es el anterior."
+          },
+          {
+            "title": "El fin de semana",
+            "text": "Sábado y domingo son el fin de semana. Los demás días son de colegio o de trabajo."
+          }
+        ],
+        "real": {
+          "title": "Los días en tu vida",
+          "items": [
+            {
+              "icon": "🏫",
+              "text": "Vas al colegio o al trabajo de lunes a viernes."
+            },
+            {
+              "icon": "🛒",
+              "text": "Muchas tiendas cierran el domingo."
+            },
+            {
+              "icon": "📅",
+              "text": "Si hoy es martes, mañana es miércoles."
+            }
+          ]
+        }
+      },
+      "meses": {
+        "heading": "Antes de jugar, mira los meses del año.",
+        "slides": [
+          {
+            "title": "El año tiene 12 meses",
+            "text": "Empieza en enero y acaba en diciembre. Después de diciembre vuelve enero."
+          },
+          {
+            "title": "Antes y después",
+            "text": "El mes de después es el siguiente. El mes de antes es el anterior."
+          },
+          {
+            "title": "Meses y estaciones",
+            "text": "Cada estación tiene unos tres meses. Los ves en la tira del año."
+          }
+        ],
+        "real": {
+          "title": "Los meses en tu vida",
+          "items": [
+            {
+              "icon": "🎂",
+              "text": "Tu cumpleaños cae en uno de los 12 meses."
+            },
+            {
+              "icon": "🏖️",
+              "text": "Las vacaciones de verano son en julio y agosto."
+            },
+            {
+              "icon": "🎄",
+              "text": "La Navidad es en diciembre."
+            }
+          ]
+        }
+      },
+      "estaciones": {
+        "heading": "Antes de jugar, mira las estaciones del año.",
+        "slides": [
+          {
+            "title": "El año tiene 4 estaciones",
+            "text": "Son invierno, primavera, verano y otoño. Cada una dura unos tres meses."
+          },
+          {
+            "title": "Meses completos",
+            "text": "Abril y mayo son primavera. Julio y agosto son verano."
+          },
+          {
+            "title": "Más meses completos",
+            "text": "Octubre y noviembre son otoño. Enero y febrero son invierno. Marzo, junio, septiembre y diciembre cambian de estación a mitad de mes."
+          }
+        ],
+        "real": {
+          "title": "Las estaciones en tu vida",
+          "items": [
+            {
+              "icon": "🧥",
+              "text": "En invierno llevamos abrigo."
+            },
+            {
+              "icon": "🌷",
+              "text": "En primavera salen las flores."
+            },
+            {
+              "icon": "🏖️",
+              "text": "En verano hace más calor."
+            },
+            {
+              "icon": "🍂",
+              "text": "En otoño caen las hojas de los árboles."
+            }
+          ]
+        }
+      },
+      "unidades": {
+        "heading": "Antes de jugar, mira cuánto dura cada cosa.",
+        "slides": [
+          {
+            "title": "Una semana son 7 días",
+            "text": "Cuenta los días de la tira de la semana. Son siete cuadros."
+          },
+          {
+            "title": "Un año son 12 meses",
+            "text": "Cuenta los meses de la tira del año. Son doce cuadros."
+          },
+          {
+            "title": "Lo corto cabe en lo largo",
+            "text": "Un día cabe en una semana. Un mes cabe en un año. Cuenta los cuadros para verlo."
+          }
+        ],
+        "real": {
+          "title": "Cuánto dura en tu vida",
+          "items": [
+            {
+              "icon": "🏫",
+              "text": "Las vacaciones de verano duran varias semanas."
+            },
+            {
+              "icon": "🎂",
+              "text": "Un año de edad tiene 12 meses."
+            },
+            {
+              "icon": "📅",
+              "text": "Una semana tiene 7 días, de lunes a domingo."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'El Calendario',
     title: '📅 El Calendario',
     instructionMenu: 'Elige qué quieres practicar',

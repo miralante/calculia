@@ -11,6 +11,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      balanza: {
+        "heading": "Before we play, look at how a bag is weighed.",
+        "slides": [
+          {
+            "title": "Both pans weigh the same",
+            "text": "If the scale is still, both sides weigh the same."
+          },
+          {
+            "title": "Take the same from both sides",
+            "text": "If you take the same weight from both sides, the scale stays the same. That tells you how much the bag weighs."
+          }
+        ],
+        "real": {
+          "title": "Scales in your life",
+          "items": [
+            {
+              "icon": "🛒",
+              "text": "At the shop, the scale weighs the fruit."
+            },
+            {
+              "icon": "🧳",
+              "text": "Weighing a suitcase at the airport uses a scale."
+            },
+            {
+              "icon": "🍪",
+              "text": "A kitchen scale makes two amounts equal."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Algebra',
     title: '⚖️ The balance',
     instructionMenu: 'Choose what you want to practise',
@@ -44,6 +77,9 @@
       graficas: { name: 'Graphs', detail: 'Whether it goes up or down.', instruction: 'A graph shows how something changes. Up means it goes up; down means it goes down.' }
     },
     level: {
+      b1: 'One bag and weights',
+      b2: 'Several bags',
+      b3: 'Weights on both sides'
     },
     grow: {
       same: 'The same each time',

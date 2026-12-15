@@ -11,6 +11,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      dosBalanzas: {
+        "heading": "Before we play, look at two scales at once.",
+        "slides": [
+          {
+            "title": "Two scales, two clues",
+            "text": "Each scale gives a clue. Use both together."
+          },
+          {
+            "title": "Find what works on both",
+            "text": "If a weight is on both, you know how much it weighs."
+          }
+        ],
+        "real": {
+          "title": "Two clues in your life",
+          "items": [
+            {
+              "icon": "🧃",
+              "text": "Two offers at the shop: compare both."
+            },
+            {
+              "icon": "🕐",
+              "text": "Two clocks show the same time: look at both."
+            },
+            {
+              "icon": "🌦️",
+              "text": "Two weather maps give a better idea."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Algebra',
     title: '⚖️ The balance',
     instructionMenu: 'Choose what you want to practise',
@@ -44,6 +77,8 @@
       graficas: { name: 'Graphs', detail: 'Whether it goes up or down.', instruction: 'A graph shows how something changes. Up means it goes up; down means it goes down.' }
     },
     level: {
+      s1: 'Both scales',
+      s2: 'Tilted scales'
     },
     grow: {
       same: 'The same each time',

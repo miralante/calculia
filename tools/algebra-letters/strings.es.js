@@ -12,6 +12,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      letras: {
+        "heading": "Antes de jugar, mira qué significa una letra.",
+        "slides": [
+          {
+            "title": "Una letra es un número",
+            "text": "La x es un número que todavía no sabes."
+          },
+          {
+            "title": "3x quiere decir tres veces x",
+            "text": "Si x vale 4, 3x vale 12. Pon el número en el lugar de la letra."
+          }
+        ],
+        "real": {
+          "title": "Letras en tu vida",
+          "items": [
+            {
+              "icon": "🎟️",
+              "text": "Si cada entrada cuesta p euros, cuatro entradas cuestan 4p."
+            },
+            {
+              "icon": "🚗",
+              "text": "La velocidad se puede llamar v, aunque cambie cada día."
+            },
+            {
+              "icon": "🍬",
+              "text": "Si tienes n caramelos y das 2, te quedan n − 2."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Álgebra',
     title: '⚖️ La balanza',
     instructionMenu: 'Elige qué quieres practicar',
@@ -45,6 +78,8 @@
       graficas: { name: 'Las gráficas', detail: 'Si sube o si baja.', instruction: 'Una gráfica muestra cómo cambia algo. Si sube, aumenta; si baja, disminuye.' }
     },
     level: {
+      l1: 'Sustituir la letra',
+      l2: 'Escribir la letra'
     },
     grow: {
       same: 'Siempre lo mismo',

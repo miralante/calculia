@@ -7,6 +7,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      cabeza: {
+        "heading": "Before we play, look at how to add in your head.",
+        "slides": [
+          {
+            "title": "Split the numbers",
+            "text": "First add the tens. Then add the units."
+          },
+          {
+            "title": "Put the parts together",
+            "text": "Put the parts of the result together to get the sum."
+          }
+        ],
+        "real": {
+          "title": "Adding in your head",
+          "items": [
+            {
+              "icon": "🛒",
+              "text": "23 plus 15: 20 plus 10 is 30, and 3 plus 5 is 8. Total: 38."
+            },
+            {
+              "icon": "🎟️",
+              "text": "34 plus 21: 30 plus 20 is 50, and 4 plus 1 is 5. Total: 55."
+            },
+            {
+              "icon": "🍪",
+              "text": "46 plus 12: 40 plus 10 is 50, and 6 plus 2 is 8. Total: 58."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Subtraction and Mental Math',
     answerIs: 'The answer is {answer}.',
     title: '🧠 Subtraction and Mental Math',

@@ -11,6 +11,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      angulos: {
+        "heading": "Before we play, look at what opens an angle.",
+        "slides": [
+          {
+            "title": "An angle is an opening",
+            "text": "Two rays leave the same point. The opening between them is the angle."
+          },
+          {
+            "title": "Measure the opening, not the length",
+            "text": "The length of the rays does not change the angle. Only how wide they open matters."
+          }
+        ],
+        "real": {
+          "title": "Angles in your life",
+          "items": [
+            {
+              "icon": "🚪",
+              "text": "A door opened halfway makes an angle."
+            },
+            {
+              "icon": "🕐",
+              "text": "The clock hands make an angle every hour."
+            },
+            {
+              "icon": "📐",
+              "text": "The corner of a table makes a right angle."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Geometry',
     title: '📐 Geometry',
     instructionMenu: 'Choose what you want to practise',
@@ -33,6 +66,11 @@
       angulos: { name: 'Angles', detail: 'Right, acute or obtuse.', instruction: 'An angle is how open a corner is. A right angle is like the corner of a sheet of paper. Less is acute; more is obtuse.' },
     },
     level: {
+      n1: 'Acute angles',
+      n2: 'Obtuse angles',
+      n3: 'All angles',
+      n4: 'Measure an angle',
+      n5: 'Clock angles'
     },
     figure: {
       equilateral: { name: 'equilateral', gloss: 'all three sides equal' },

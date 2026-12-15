@@ -12,6 +12,279 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      "dosCosas": {
+        "heading": "Antes de jugar, mira qué pasa con dos cosas a la vez.",
+        "slides": [
+          {
+            "title": "Suben juntas",
+            "text": "Si los puntos suben a la derecha, las dos cosas crecen juntas."
+          },
+          {
+            "title": "Van al revés",
+            "text": "Si una sube y la otra baja, van al revés."
+          }
+        ],
+        "real": {
+          "title": "Dos cosas en tu vida",
+          "items": [
+            {
+              "icon": "🌡️",
+              "text": "Cuando hace más calor, se venden más helados."
+            },
+            {
+              "icon": "📚",
+              "text": "Más horas de estudio suele dar mejores notas."
+            },
+            {
+              "icon": "🚗",
+              "text": "Cuanta más velocidad, menos tiempo tardas en llegar."
+            }
+          ]
+        }
+      },
+      "despues": {
+        "heading": "Antes de jugar, mira qué queda en la bolsa.",
+        "slides": [
+          {
+            "title": "Qué queda",
+            "text": "Si sacas una bola y no la devuelves, queda una menos."
+          },
+          {
+            "title": "Cuenta lo que queda",
+            "text": "Mira la bolsa antes y después. Cuenta las bolas que quedan."
+          }
+        ],
+        "real": {
+          "title": "Quitar en tu vida",
+          "items": [
+            {
+              "icon": "🍪",
+              "text": "Te comes una galleta de la caja: quedan menos."
+            },
+            {
+              "icon": "💶",
+              "text": "Gastas un euro: te queda un euro menos."
+            },
+            {
+              "icon": "🎈",
+              "text": "Se explota un globo: quedan menos globos."
+            }
+          ]
+        }
+      },
+      "combinaciones": {
+        "heading": "Antes de jugar, mira cuántas formas hay de vestirse.",
+        "slides": [
+          {
+            "title": "Muchas formas",
+            "text": "Una camiseta y un pantalón pueden ir juntos de varias maneras."
+          },
+          {
+            "title": "Cuenta todos",
+            "text": "Cuenta las combinaciones una a una, sin repetir ninguna."
+          }
+        ],
+        "real": {
+          "title": "Combinar en tu vida",
+          "items": [
+            {
+              "icon": "🍦",
+              "text": "Un helado de dos sabores tiene varias mezclas posibles."
+            },
+            {
+              "icon": "🍕",
+              "text": "Una pizza con dos ingredientes tiene varias combinaciones."
+            },
+            {
+              "icon": "🧦",
+              "text": "Con varios calcetines puedes formar muchos pares."
+            }
+          ]
+        }
+      },
+      "reparto": {
+        "heading": "Antes de jugar, mira cómo están de separados los datos.",
+        "slides": [
+          {
+            "title": "Mismo total, distinto reparto",
+            "text": "Dos grupos pueden tener el mismo total y estar muy separados."
+          },
+          {
+            "title": "Mira los extremos",
+            "text": "Mira dónde empiezan y dónde acaban las marcas. Así ves qué tan separados están."
+          }
+        ],
+        "real": {
+          "title": "Repartos en tu vida",
+          "items": [
+            {
+              "icon": "🍰",
+              "text": "Cuando repartes una tarta, cada trozo debe ser parecido."
+            },
+            {
+              "icon": "🏀",
+              "text": "Los puntos de un equipo pueden caer en pocas o en muchas personas."
+            },
+            {
+              "icon": "🏠",
+              "text": "Dos casas con la misma luz pueden gastar muy distinto."
+            }
+          ]
+        }
+      },
+      "pictograma": {
+        "heading": "Antes de jugar, mira cómo se lee un pictograma.",
+        "slides": [
+          {
+            "title": "Un dibujo, una cosa",
+            "text": "Cada dibujo vale una cosa. Cuenta los dibujos de cada fila."
+          },
+          {
+            "title": "La fila más larga",
+            "text": "La fila con más dibujos tiene más cosas."
+          }
+        ],
+        "real": {
+          "title": "Pictogramas en tu vida",
+          "items": [
+            {
+              "icon": "🚉",
+              "text": "Las señales de la estación cuentan los trenes con dibujos."
+            },
+            {
+              "icon": "🌤️",
+              "text": "El tiempo muestra el sol o la lluvia de cada día."
+            },
+            {
+              "icon": "🍎",
+              "text": "Un dibujo de manzana puede valer una fruta."
+            }
+          ]
+        }
+      },
+      "barras": {
+        "heading": "Antes de jugar, mira cómo se lee un gráfico de barras.",
+        "slides": [
+          {
+            "title": "La altura dice el valor",
+            "text": "Mira hasta dónde llega cada barra."
+          },
+          {
+            "title": "Lee la escala",
+            "text": "La escala dice cuánto vale cada raya. Lee el valor donde acaba la barra."
+          }
+        ],
+        "real": {
+          "title": "Barras en tu vida",
+          "items": [
+            {
+              "icon": "🗳️",
+              "text": "Las votaciones de clase se dibujan con barras."
+            },
+            {
+              "icon": "🌧️",
+              "text": "Los gráficos de lluvia por mes usan barras."
+            },
+            {
+              "icon": "🛒",
+              "text": "Los precios de varias tiendas se comparan con barras."
+            }
+          ]
+        }
+      },
+      "tabla": {
+        "heading": "Antes de jugar, mira cómo se lee una tabla.",
+        "slides": [
+          {
+            "title": "Filas y columnas",
+            "text": "Busca la fila y la columna. Donde se cruzan está el número."
+          },
+          {
+            "title": "Solo números",
+            "text": "Una tabla dice lo mismo que el gráfico, pero solo con números."
+          }
+        ],
+        "real": {
+          "title": "Tablas en tu vida",
+          "items": [
+            {
+              "icon": "🧾",
+              "text": "El recibo del supermercado es una tabla."
+            },
+            {
+              "icon": "🚌",
+              "text": "El horario del autobús es una tabla de horas."
+            },
+            {
+              "icon": "🏆",
+              "text": "La tabla de la liga dice los puntos de cada equipo."
+            }
+          ]
+        }
+      },
+      "media": {
+        "heading": "Antes de jugar, mira qué es repartir a partes iguales.",
+        "slides": [
+          {
+            "title": "Lo mismo para todos",
+            "text": "Repartir a partes iguales es dar lo mismo a cada uno."
+          },
+          {
+            "title": "Así se llama la media",
+            "text": "Si juntas todo y lo repartes entre todos, cada uno recibe la media."
+          }
+        ],
+        "real": {
+          "title": "Repartir en tu vida",
+          "items": [
+            {
+              "icon": "🍬",
+              "text": "Si tienes 12 caramelos y sois 4, cada uno recibe 3."
+            },
+            {
+              "icon": "💶",
+              "text": "Pagar un regalo entre varios: cada uno pone lo mismo."
+            },
+            {
+              "icon": "🍕",
+              "text": "Compartir una pizza entera a partes iguales."
+            }
+          ]
+        }
+      },
+      "probabilidad": {
+        "heading": "Antes de jugar, mira qué puede pasar.",
+        "slides": [
+          {
+            "title": "Seguro",
+            "text": "Si todo lo que hay en la bolsa es de ese color, sacarlo es seguro."
+          },
+          {
+            "title": "Imposible",
+            "text": "Si no hay ningún objeto de ese color, sacarlo es imposible."
+          }
+        ],
+        "real": {
+          "title": "Probabilidad en tu vida",
+          "items": [
+            {
+              "icon": "🌧️",
+              "text": "Mañana puede llover o no llover."
+            },
+            {
+              "icon": "🎲",
+              "text": "Al lanzar un dado, puede salir un 6."
+            },
+            {
+              "icon": "🕐",
+              "text": "Es seguro que el día tiene 24 horas."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Datos y gráficos',
     title: '📊 Datos y gráficos',
     instructionMenu: 'Elige qué quieres practicar',

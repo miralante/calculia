@@ -10,6 +10,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      medidas: {
+        "heading": "Antes de jugar, mira qué medidas usamos.",
+        "slides": [
+          {
+            "title": "Cada medida tiene su unidad",
+            "text": "Los metros miden largos. Los litros miden líquidos. Los kilos miden pesos."
+          },
+          {
+            "title": "Elige la unidad",
+            "text": "Usa la unidad que tenga sentido para lo que mides."
+          }
+        ],
+        "real": {
+          "title": "Medidas en tu vida",
+          "items": [
+            {
+              "icon": "🚰",
+              "text": "Una botella de agua suele tener un litro."
+            },
+            {
+              "icon": "🛣️",
+              "text": "La distancia entre dos ciudades se mide en kilómetros."
+            },
+            {
+              "icon": "🍎",
+              "text": "Una manzana pesa unos cien gramos."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Medidas y escalas',
     title: '📏 Medidas',
     instructionMenu: 'Elige qué quieres practicar',

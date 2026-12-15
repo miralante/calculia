@@ -11,6 +11,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      clasificar: {
+        "heading": "Before we play, look at how sides are counted.",
+        "slides": [
+          {
+            "title": "Sides are the lines",
+            "text": "A side is a line that joins two points of the shape."
+          },
+          {
+            "title": "Equal sides",
+            "text": "The matching marks show which sides have the same length."
+          }
+        ],
+        "real": {
+          "title": "Shapes in your life",
+          "items": [
+            {
+              "icon": "🪟",
+              "text": "A square window has four equal sides."
+            },
+            {
+              "icon": "🛑",
+              "text": "A stop sign has eight sides."
+            },
+            {
+              "icon": "🍕",
+              "text": "A slice of pizza is a triangle."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Geometry',
     title: '📐 Geometry',
     instructionMenu: 'Choose what you want to practise',
@@ -33,6 +66,9 @@
       angulos: { name: 'Angles', detail: 'Right, acute or obtuse.', instruction: 'An angle is how open a corner is. A right angle is like the corner of a sheet of paper. Less is acute; more is obtuse.' },
     },
     level: {
+      q1: 'Equal sides',
+      q2: 'Name triangles',
+      q3: 'Name quadrilaterals'
     },
     figure: {
       equilateral: { name: 'equilateral', gloss: 'all three sides equal' },

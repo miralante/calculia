@@ -11,6 +11,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      graficas: {
+        "heading": "Before we play, look at how something changes on a graph.",
+        "slides": [
+          {
+            "title": "Up, down or the same",
+            "text": "If the line goes up, something grows. If it goes down, it falls. If it is flat, it stays the same."
+          },
+          {
+            "title": "The highest point",
+            "text": "The highest point of the line is where something reaches its maximum."
+          }
+        ],
+        "real": {
+          "title": "Graphs in your life",
+          "items": [
+            {
+              "icon": "🌡️",
+              "text": "Temperature for each hour can be drawn as a line."
+            },
+            {
+              "icon": "📈",
+              "text": "The price of a product can go up or down."
+            },
+            {
+              "icon": "🚆",
+              "text": "A train delay can be seen on a graph."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Algebra',
     title: '⚖️ The balance',
     instructionMenu: 'Choose what you want to practise',
@@ -44,6 +77,8 @@
       graficas: { name: 'Graphs', detail: 'Whether it goes up or down.', instruction: 'A graph shows how something changes. Up means it goes up; down means it goes down.' }
     },
     level: {
+      g1: 'Up or down',
+      g2: 'The highest point'
     },
     grow: {
       same: 'The same each time',

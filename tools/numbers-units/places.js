@@ -12,8 +12,8 @@
      stays free; when the three labels are in their place the game says it
      is done and offers another number.
 
-   The engine (assets/js/numbers-activity.js) asks for this content through
-   App.numbersPlaces.slideExtra(id, block): a slide of the exposition says in
+   The page (tools/numbers-units/app.js) asks for this content through
+   App.numbersPlaces.slideExtra(id, block): a slide of the explanation says in
    its `kind` which drawing it wants. The texts live in strings.<locale>.js.
    ============================================================ */
 (function () {

@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/locale-picker.css">
   <link rel="stylesheet" href="../../assets/css/place-value.css">
-  <link rel="stylesheet" href="../../assets/css/expo-screens.css">
+  <link rel="stylesheet" href="../../assets/css/activity-flow.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-suite-kind="activity">
@@ -25,81 +25,7 @@
       <span class="stars" data-suite-stars id="stars">0 ⭐</span>
     </header>
     <main id="content" class="suite-main">
-
-    <section id="screenMenu" class="stack screen-body">
-      <div class="row center-row">
-        <p data-suite-instruction class="instruction" id="instruction" data-i18n="instructionMenu">Elige qué quieres practicar</p>
-      </div>
-      <div id="activitiesMenu"></div>
-    </section>
-
-    
-
-    <section id="screenTest" data-body="screenTest" class="hidden stack screen-body">
-      <div id="progressBar" class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressFill"></div>
-        <span class="progress-text" id="progressText">0 / 6</span>
-        <span class="act-difficulty" id="difficulty"></span>
-      </div>
-
-      <div class="situation-block">
-        <div class="card centered stack">
-          <p class="act-prompt" id="prompt"></p>
-          <div class="visual" id="visual"></div>
-          <p class="act-legend hidden" id="legend"></p>
-        </div>
-  
-        <div class="stack options" id="options"></div>
-  
-        <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
-        <div class="row explanation hidden help-block" id="explanationWrap">
-          <p id="explanation" aria-live="polite"></p>
-        </div>
-      </div>
-      <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next" data-suite-flow-button>Siguiente →</button>
-    </section>
-
-    <!-- Explanation + real-life screens of «Cuentas rápidas de los números»
-         (placevalue). Painted from strings keyed by the sub-activity id
-         (assets/js/expo-screens.js). -->
-    <!-- Explanation (screenLearn): the slides (learnExplain) and the real-life examples (learnReal). -->
-    <section id="screenLearn" data-body="screenLearn" class="hidden stack screen-body">
-    <div id="learnExplain" class="stack" aria-labelledby="expoTitleEl">
-      <div class="row center-row">
-        <p data-suite-instruction class="instruction" id="expoInstructionEl" data-i18n="expoInstruction"></p>
-      </div>
-      <div class="card stack carousel-card expo-lesson-card">
-        <h2 id="expoTitleEl" class="carousel-name"></h2>
-        <div class="expo-lesson">
-          <p id="expoIntroEl"></p>
-          <ul id="expoBulletsEl"></ul>
-        </div>
-        <p class="expo-note" id="expoNoteEl"></p>
-        <p class="carousel-caption" id="expoProgressEl" aria-live="polite"></p>
-        <div class="carousel-controls">
-          <button type="button" class="btn btn-secondary" id="expoBack">←</button>
-          <button type="button" class="btn btn-secondary" id="expoNext">→</button>
-        </div>
-      </div>
-      <div class="row intro-buttons">
-        <button type="button" class="btn btn-secondary hidden" id="expoReal"></button>
-      </div>
-    </div>
-
-    <div id="learnReal" class="hidden stack" aria-labelledby="realTitleEl">
-      <div class="row center-row">
-        <p data-suite-instruction class="instruction" id="realInstructionEl" data-i18n="realInstruction"></p>
-      </div>
-      <div class="card centered stack expo-lesson-card">
-        <h2 id="realTitleEl"></h2>
-        <div class="real-list" id="realListEl"></div>
-      </div>
-      <div class="row lesson-actions">
-        <button type="button" class="btn btn-secondary" id="realBack" data-i18n="realBack"></button>
-        <button type="button" class="btn" id="realNext" data-i18n="realNext"></button>
-      </div>
-    </div>
-    </section>
+      <div id="activity"></div>
 
     </main>
     <div data-suite-flow-block data-suite-up="../../"></div>
@@ -114,15 +40,17 @@
   <script src="../../assets/js/achievements.js"></script>
   <script src="../../assets/js/stars-engine.js"></script>
   <script src="../../assets/js/feedback.js"></script>
+  <script src="../../assets/js/tts.js"></script>
   <script src="../../assets/js/suite-chrome.js"></script>
   <script src="strings.es.js"></script>
   <script src="strings.en.js"></script>
   <script src="data.js"></script>
   <script src="../../assets/js/place-value.js"></script>
-  <script src="../../assets/js/expo-screens.js"></script>
-  <script src="../../assets/js/activity-glue.js"></script>
-  <script src="../../assets/js/learn-stages.js"></script>
-  <script src="../../assets/js/classic-quiz.js"></script>
+  <script src="../../assets/js/activity-core.js"></script>
+  <script src="../../assets/js/restart-button.js"></script>
+  <script src="../../assets/js/activity-flow.js"></script>
+  <script src="../../assets/js/shuffle-engine.js"></script>
+  <script src="../../assets/js/activity-flow-options.js"></script>
   <script src="app.js"></script>
   <script src="../../assets/js/sw-register.js"></script>
   <script src="../../assets/js/locale-picker-config.js"></script>

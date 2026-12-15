@@ -12,6 +12,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      cuadrado: {
+        "heading": "Antes de jugar, mira qué es un cuadrado de números.",
+        "slides": [
+          {
+            "title": "Un número por sí mismo",
+            "text": "x por x también se escribe x². Es el número multiplicado por sí mismo."
+          },
+          {
+            "title": "Buscar el lado es deshacerlo",
+            "text": "Si conoces el área del cuadrado, busca el número que se multiplica por sí mismo."
+          }
+        ],
+        "real": {
+          "title": "Cuadrados en tu vida",
+          "items": [
+            {
+              "icon": "🧱",
+              "text": "Un suelo cuadrado de 4 baldosas por lado tiene 16 baldosas."
+            },
+            {
+              "icon": "🖼️",
+              "text": "Un cuadro cuadrado mide lo mismo de alto que de ancho."
+            },
+            {
+              "icon": "♟️",
+              "text": "Un tablero de ajedrez tiene 8 filas y 8 columnas."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Álgebra',
     title: '⚖️ La balanza',
     instructionMenu: 'Elige qué quieres practicar',

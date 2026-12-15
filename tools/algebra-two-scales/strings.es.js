@@ -12,6 +12,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      dosBalanzas: {
+        "heading": "Antes de jugar, mira dos balanzas a la vez.",
+        "slides": [
+          {
+            "title": "Dos balanzas, dos pistas",
+            "text": "Cada balanza da una pista. Usa las dos juntas."
+          },
+          {
+            "title": "Busca lo que sirve en las dos",
+            "text": "Si un peso aparece en las dos, sabes cuánto pesa."
+          }
+        ],
+        "real": {
+          "title": "Dos pistas en tu vida",
+          "items": [
+            {
+              "icon": "🧃",
+              "text": "Dos ofertas en el súper: compara las dos."
+            },
+            {
+              "icon": "🕐",
+              "text": "Dos relojes marcan la misma hora: mira los dos."
+            },
+            {
+              "icon": "🌦️",
+              "text": "Dos mapas del tiempo dan una idea mejor."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Álgebra',
     title: '⚖️ La balanza',
     instructionMenu: 'Elige qué quieres practicar',
@@ -45,6 +78,8 @@
       graficas: { name: 'Las gráficas', detail: 'Si sube o si baja.', instruction: 'Una gráfica muestra cómo cambia algo. Si sube, aumenta; si baja, disminuye.' }
     },
     level: {
+      s1: 'Las dos balanzas',
+      s2: 'Balanzas inclinadas'
     },
     grow: {
       same: 'Siempre lo mismo',

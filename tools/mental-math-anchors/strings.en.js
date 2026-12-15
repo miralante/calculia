@@ -7,6 +7,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      anchors: {
+        "heading": "Before we play, look at round numbers.",
+        "slides": [
+          {
+            "title": "A round number is easy",
+            "text": "Near 10, 100 or 1,000 is easier to add."
+          },
+          {
+            "title": "Adjust the other number",
+            "text": "Round one of the two and fix the difference at the end."
+          }
+        ],
+        "real": {
+          "title": "Mental maths in your life",
+          "items": [
+            {
+              "icon": "🛍️",
+              "text": "Nineteen plus five: think 20 plus 5, that is 25."
+            },
+            {
+              "icon": "🚗",
+              "text": "A 48-kilometre trip plus 2 is about 50."
+            },
+            {
+              "icon": "🍪",
+              "text": "Eight plus nine: think ten plus seven, that is 17."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Subtraction and Mental Math',
     answerIs: 'The answer is {answer}.',
     title: '🧠 Subtraction and Mental Math',

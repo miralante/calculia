@@ -38,9 +38,10 @@
         bullets: [
           '10 × 1 = 1 decena (10)',
           '10 × 10 = 1 centena (100)',
-          '10 × 100 = 1 millar (1.000)'
-        ],
-        note: 'Multiplicar por 10 mueve cada cifra a la izquierda. Añade un cero.'
+          '10 × 100 = 1 millar (1.000)',
+          'Multiplicar por 10 mueve cada cifra a la izquierda.',
+          'Añade un cero.'
+        ]
       }
     },
     real: {

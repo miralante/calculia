@@ -2,36 +2,21 @@
    Calculia — Cuentas grandes
    Data and levels in data.js. Shared modules in assets/js/.
    Questions are generated on the fly based on the level type.
+   The six activities run on the three-stage flow (assets/js/activity-flow.js):
+   five are test only; Cuentas rápidas (placevalue) also has its explanation and
+   its real-life examples.
    ============================================================ */
 (function () {
   'use strict';
 
   var TOOL_ID = 'operations';
-  var $ = App.utils.$;
 
-  var screenMenu = $('#screenMenu');
-  var screenTest = $('#screenTest');
-  /* Explanation and real-life screens of the placevalue sub-activity (assets/js/expo-screens.js). */
-  var screenLearn = $('#screenLearn');
-  var screenExpo = $('#learnExplain');
-  var screenReal = $('#learnReal');
-  var promptEl = $('#prompt');
-  var visualEl = $('#visual');
-  var legendEl = $('#legend');
-  var optionsEl = $('#options');
-  var feedbackEl = $('#feedback');
-  var explanationWrap = $('#explanationWrap');
-  var explanationEl = $('#explanation');
-  var btnNext = $('#btnNext');
-  var progressFill = $('#progressFill');
-  var progressText = $('#progressText');
-  var starsEl = $('#stars');
+  function t(key) { return App.i18n.t(key); }
 
-  /* Persistent progress */
-  var progress = App.storage.progressWith(TOOL_ID, { stars: 0, completedRounds: 0, roundsByActivity: {} });
-  /* Cuentas rápidas de los números used to be a sub-activity of tools/numbers/,
+  /* Persistent progress. Cuentas rápidas used to be a sub-activity of tools/numbers/,
      where its rounds were counted. Carry that count over once, so a person who
      had reached a later level keeps it. */
+  var progress = App.storage.progressWith(TOOL_ID, { stars: 0, completedRounds: 0, roundsByActivity: {} });
   if (!progress.placevalueMigrated) {
     var oldNumbers = App.storage.get('numbers');
     var oldRounds = oldNumbers.roundsByActivity && oldNumbers.roundsByActivity.placevalue;
@@ -39,68 +24,6 @@
     progress.placevalueMigrated = true;
     App.storage.set(TOOL_ID, progress);
   }
-
-  /* Round state */
-  var activity = null;
-  /* Reinforcement: see core in assets/js/feedback.js (App.reinforce). */
-  var reinforcement = App.reinforce.session({ titleKey: 'reinforceTitle', introKey: 'reinforceIntro', show: function (q) { paintQuestion(q); } });
-
-  var glue = App.activityGlue({
-    toolId: TOOL_ID,
-    progress: function () { return progress; },
-    starsEl: function () { return starsEl; },
-    activity: function () { return activity; },
-    roundCorrect: function () { return round.roundCorrect; },
-    show: function (el) { show(el); }
-  });
-  var save = glue.save, paintStars = glue.paintStars;
-
-  /* The level rises one step per completed round, capped at the last one, so a
-     person who comes back continues where they were. A sub-activity that has
-     ownProgress counts its own rounds (data.js); the others share the tool's count. */
-  function levelFromProgress() {
-    var levels = activity.levels;
-    var done = activity.ownProgress
-      ? (progress.roundsByActivity[activity.id] || 0)
-      : (progress.completedRounds || 0);
-    return levels[Math.min(done, levels.length - 1)];
-  }
-
-  /* Closes a round: counts it for the sub-activity that owns its progress, then
-     lets the glue save it and show the achievement screen. */
-  function endRound() {
-    if (activity.ownProgress) {
-      progress.roundsByActivity[activity.id] = (progress.roundsByActivity[activity.id] || 0) + 1;
-    }
-    glue.endRound();
-  }
-
-  /* The round state and the shared answer, hint and next step (assets/js/classic-quiz.js). */
-  var round = { level: null, index: 0, roundCorrect: 0, answered: false, attempts: 0, question: null };
-  var quiz = App.classicQuiz({
-    round: round, progress: progress, reinforcement: reinforcement,
-    save: function () { save(); }, paintStars: function () { paintStars(); },
-    feedback: feedbackEl, explanation: explanationEl, explanationWrap: explanationWrap, btnNext: btnNext,
-    perRound: DATA.perRound,
-    showExplanation: function (isCorrect) { showExplanation(isCorrect); },
-    render: function () { render(); },
-    endRound: function () { endRound(); }
-  });
-  var answer = quiz.answer, showHint = quiz.showHint, next = quiz.next;
-
-  /* Painting and starting a round, shared with the other classic activities (assets/js/classic-quiz.js). */
-  var painter = App.classicPainter({
-    round: round, reinforcement: reinforcement,
-    els: { prompt: promptEl, visual: visualEl, legend: legendEl, options: optionsEl, feedback: feedbackEl,
-      explanationWrap: explanationWrap, explanation: explanationEl, btnNext: btnNext,
-      progressFill: progressFill, progressText: progressText },
-    perRound: DATA.perRound,
-    generate: function (level, index) { return GENERATORS[level.tipo](level, index); },
-    answer: answer,
-    paintStars: function () { paintStars(); },
-    showGame: function () { show(screenTest); }
-  });
-  var startRound = painter.startRound, paintQuestion = painter.paintQuestion, render = painter.render;
 
   /* ---- Data invariants ----
      Nothing that can be worked out is stored, so the only thing that can
@@ -471,101 +394,71 @@
   };
 
   /* ============================================================
-     Screens and flow
+     The flow
      ============================================================ */
+  function copyOf(kind, id) { return App.i18n.data(kind + '.' + id); }
 
-  function show(screen) {
-    [screenMenu, screenTest, screenLearn].forEach(function (p) {
-      p.classList.toggle('hidden', p !== screen);
-    });
-  }
-
-  /* One stage of the explanation: 'explain' (the slides) or 'real' (the real-life examples). */
-  function showStage(stage) {
-    show(screenLearn);
-    App.learnStages.pick(stage);
-  }
-
-  /* The header's «← Volver» goes to this activity's menu (its sub-activities) from any screen
-     inside a sub-activity; from the menu it returns false and the link goes to the hub. */
-  App.backStep = function () {
-    if (!screenTest.classList.contains('hidden') || !screenLearn.classList.contains('hidden')) {
-      show(screenMenu);
-      App.menuSubtitle();
-      return true;
+  /* One menu entry per activity. The explanation and the real-life examples exist only where
+     the activity has them (hasExpoReal in data.js); the others go straight to their test. */
+  var activities = Object.keys(DATA.activities).map(function (id) {
+    var a = DATA.activities[id];
+    var def = {
+      id: id,
+      picto: a.picto,
+      levels: a.levels,
+      name: function () { return t('activity.' + id + '.name'); },
+      detail: function () { return t('activity.' + id + '.detail'); }
+    };
+    if (a.hasExpoReal) {
+      def.intro = [{}];
+      def.real = copyOf('real', id).items.map(function (item) { return { visual: { icon: item.icon } }; });
     }
-    return false;
-  };
-
-  /* The explanation and the real-life screens, for the sub-activities that set
-     hasExpoReal in data.js (assets/js/expo-screens.js). */
-  var expositions = App.expoScreens({
-    show: show,
-    showStage: showStage,
-    current: function () { return activity; },
-    startCurrentRound: function () { startRound(levelFromProgress()); },
-    screens: { menu: screenMenu, expo: screenExpo, real: screenReal }
+    return def;
   });
-  var startExpoScreen = expositions.startExpoScreen;
 
-  /* ---- Activity menu (flat grid, one button per DATA.activities entry) ---- */
-
-  function openActivity(id) {
-    activity = DATA.activities[id];
-    activity.id = id;
-    if (activity.hasExpoReal) {
-      startExpoScreen(id);
-      return;
+  App.activityFlow.setup({
+    toolId: TOOL_ID,
+    test: 'options',
+    socratic: true,
+    reinforce: true,
+    activities: activities,
+    introHeading: function () { return t('expoInstruction'); },
+    introCopy: function (i, src) {
+      var c = copyOf('expo', src.id);
+      return { title: c.title, text: c.intro, bullets: c.bullets };
+    },
+    realTitle: function (i, src) { return copyOf('real', src.id).title; },
+    realText: function (i, src) { return copyOf('real', src.id).items[i].text; },
+    realVisualHtml: function (spec) {
+      return '<span class="real-object" aria-hidden="true">' + spec.icon + '</span>';
+    },
+    /* The levels of one round: the same level ten times (the level comes from the rounds done). */
+    buildRound: function (def, level) {
+      var round = [];
+      for (var i = 0; i < DATA.perRound; i += 1) round.push(level);
+      return round;
+    },
+    /* One question of a round: the generator draws it; the answer text is the explanation the flow
+       shows after a wrong try (it adds its own prefix). */
+    makeQuestion: function (level, index) {
+      var question = GENERATORS[level.tipo](level, index);
+      var correct = question.options.filter(function (o) { return o.correct; })[0];
+      var said = App.utils.plainText(correct.html).replace(/\s+/g, ' ').trim();
+      question.explanation = (said || correct.aria || '') + '.';
+      return question;
     }
-    startRound(levelFromProgress());
-  }
+  });
 
-  var activityMenu = App.activityMenu({ container: $('#activitiesMenu'), activities: DATA.activities, open: openActivity });
-
-  /* ---- Game ---- */
-
-  /* Visible text of an option (its html may wrap spans). */
-  var plainText = App.utils.plainText;
-
-
-  function showExplanation(isCorrect) {
-    if (isCorrect && reinforcement.active()) {
-      explanationEl.textContent = '';
-      explanationWrap.classList.add('hidden');
-      return;
-    }
-    var correct = round.question.options.filter(function (o) { return o.correct; })[0];
-    var said = plainText(correct.html).replace(/\s+/g, ' ').trim();
-    explanationEl.textContent =
-      (isCorrect ? App.i18n.t('correctExplanation') : App.i18n.t('incorrectExplanationA')) +
-      (said || correct.aria || '') + '.';
-    explanationWrap.classList.remove('hidden');
-  }
-
-  /* Socratic method: the first mistake does not give the answer away,
-     it invites another look. Only the second one explains it.
-     The invitation is the one written for THIS question —which is what
-     to do with the figure in front of you— and not the same sentence for
-     every question. The generic line is only the fallback, for a question
-     that forgot to bring its own. */
-
-  /* ---- Events ---- */
-
-  $('#btnNext').addEventListener('click', next);
-
-
-
-  activityMenu.paint();
-  paintStars();
-  /* End screen: the only button is "Volver al inicio", which goes back
-     to the Calculia landing. The end screen is a closing card, not a
-     second menu: picking another activity is a tap away on the home
-     page, so it does not need its own button here. */
-
-  /* Opened from another tool with ?sub=<id> (e.g. an old link to the
-     placevalue sub-activity, now here): go straight to that sub-activity,
-     skipping the menu. Without a valid id the menu is shown as before. */
+  /* Opened with ?sub=<id> (an old link to Cuentas rápidas, from the numbers group): goes straight
+     to that activity's menu entry, as count-numbers does. */
   var initialSub = new URLSearchParams(window.location.search).get('sub');
-  if (initialSub && DATA.activities[initialSub]) openActivity(initialSub);
-
+  if (initialSub && DATA.activities[initialSub]) {
+    var index = Object.keys(DATA.activities).indexOf(initialSub);
+    var tries = 0;
+    (function pick() {
+      var entries = document.querySelectorAll('#activitiesMenu .btn-activity');
+      if (entries[index]) entries[index].click();
+      else if (tries++ < 100) setTimeout(pick, 20);
+    })();
+  }
 })();

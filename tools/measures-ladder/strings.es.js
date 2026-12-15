@@ -10,6 +10,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      escalera: {
+        "heading": "Antes de jugar, mira cómo se pasa de una unidad a otra.",
+        "slides": [
+          {
+            "title": "Cada escalón vale 10",
+            "text": "Un metro son 10 decímetros. Un decímetro son 10 centímetros."
+          },
+          {
+            "title": "Sube o baja la escalera",
+            "text": "Si bajas un escalón, multiplicas por 10. Si subes, divides entre 10."
+          }
+        ],
+        "real": {
+          "title": "Escalones en tu vida",
+          "items": [
+            {
+              "icon": "📏",
+              "text": "Un metro de tela se corta en diez trozos de 10 centímetros."
+            },
+            {
+              "icon": "🧃",
+              "text": "Un litro son diez decilitros."
+            },
+            {
+              "icon": "🏃",
+              "text": "Una carrera de un kilómetro son mil metros."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Medidas y escalas',
     title: '📏 Medidas',
     instructionMenu: 'Elige qué quieres practicar',

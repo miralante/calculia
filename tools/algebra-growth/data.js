@@ -1,6 +1,13 @@
 /* ============================================================
-   Calculia — Cómo crece (Álgebra): page data.
-   The only thing this page sets is which of the seven activities it is. The data the
-   activities share is in assets/js/algebra-data.js.
+   Calculia — Cómo crece (hub): data.
+
+   The levels of this activity, each one a page of its own (tools/<slug>/).
+   `slug` is the folder of the level; `name` is the key of its name and `detail` the key of
+   the activity's line, both in strings.<locale>.js.
    ============================================================ */
-var ALGEBRA_ACTIVITY = { id: 'crecer' };
+var DATA = {
+  activities: [
+    { slug: 'algebra-growth-1', picto: '📈', name: 'level.c1', detail: 'activity.crecer.detail' },
+    { slug: 'algebra-growth-2', picto: '📈', name: 'level.c2', detail: 'activity.crecer.detail' }
+  ]
+};

@@ -343,6 +343,32 @@ paso. Son de este tipo:
 El cuerpo es el mismo en las tres: solo cambia el contenido de cada diapositiva.
 Usa la definición de §3.3 y no tiene una propia.
 
+### 3.7 Botones y acciones: propuesta de gestión (no implementada)
+
+> **Estado: propuesta.** Describe cómo deberían gestionarse los botones de acción y de flujo. El código de hoy todavía no funciona así; su situación actual está al final de esta sección.
+
+Hoy cada botón de flujo se define en un sitio, se muestra en otro y se conecta en un tercero. `assets/js/restart-button.js` y `assets/js/activity-flow.js` construyen el marcado como cadenas de texto; cada página conecta el clic por id; y `assets/js/suite-chrome.js` mueve los botones marcados con `data-suite-flow-button` a la barra de flujo, llevando la cuenta de su origen (`_suiteOrigin`) con un observador. El icono de la flecha está repetido en varios sitios, y algunas páginas cargan `restart-button.js` sin usarlo.
+
+La propuesta:
+
+1. **Cada acción se define una vez.** Un registro `App.actions` guarda, por id, la clave de texto de su etiqueta, su icono, su variante (`primary` o `secondary`), si es de flujo o va dentro del cuerpo (`role: 'flow' | 'inline'`), si lleva a una subetapa (`kind: 'substage'`) y su manejador.
+2. **La página declara qué acciones tiene cada pantalla, sin dibujarlas ni moverlas.** `App.flow.set(['restart'])` pide a `suite-chrome.js` que dibuje la barra. «Salir» va siempre como último botón, lo pone el chrome.
+3. **Un solo punto de clic.** Un listener en el documento lee `data-action` y llama al manejador de la acción. Las páginas no conectan cada id a mano.
+4. **La visibilidad se decide por estado.** `App.actions.show(id)` y `App.actions.hide(id)` sustituyen a quitar y poner la clase `hidden` en cada página.
+5. **Las reglas viven en el registro.** La regla de `CLAUDE.md` sobre el carrusel (si la pantalla tiene `.carousel-controls` y la acción lleva a una subetapa, se pinta como `secondary`) se aplica en un solo lugar, en vez de depender de que cada página la recuerde.
+
+**Migración sin romper nada:**
+
+- Mientras dure, se mantienen `data-suite-flow-button` y los ids; el registro los acepta tal cual.
+- Se empieza por «Empezar otra vez» y «Salir», que son los casos más claros, y después se pasa página a página.
+- Un check en `scripts/checks/` comprueba que cada `data-action` usado existe en el registro y que cada acción definida se usa al menos una vez.
+- Los ids siguen siendo el contrato de los tests, así que no cambian.
+- Cualquier cambio en `restart-button.js` o `suite-chrome.js` exige subir `VERSION` en `sw.js`.
+
+**Situación actual.** «Empezar otra vez» lo construye `restart-button.js` (`html(id)`) y lo usan `activity-flow.js`, `count-numbers` y `temperature`. «Salir» lo crea `suite-chrome.js` (`menuButton`) y lo añade al final de `[data-suite-flow-block]`, sobre el pie. No hay registro de acciones ni `data-action`.
+
+Esta propuesta no cambia el aspecto de los botones, que sigue en §3.1 y §3.2, ni el tamaño táctil de §4, pauta 4.
+
 ## 4. Las pautas de diseño, en lista
 
 Estas son las que se comprueban. La fuente normativa es
@@ -548,6 +574,8 @@ tokens el resultado sale limpio sin tocar nada.
   señal de que el componente va a `components.css`.
 - Si una regla depende de un token, que el token exista: una búsqueda de
   `--mod-` en `assets/css/tokens.css` lo confirma en un segundo.
+- Un botón nuevo de flujo se define en el registro de acciones cuando exista
+  (§3.7). Hasta entonces, sigue la forma actual de `restart-button.js`.
 - Cuando toques algo de la interfaz, la comprobación es
   `check.js` **más** una mirada a la pantalla. Las dos.
 

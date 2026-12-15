@@ -48,9 +48,9 @@
         bullets: [
           'If one digit is greater, that number wins.',
           'If they tie, look at the next digit.',
-          'If all digits are the same, the numbers are equal.'
-        ],
-        note: 'The sign opens towards the bigger number.'
+          'If all digits are the same, the numbers are equal.',
+          'The sign opens towards the bigger number.'
+        ]
       },
       unidades: {
         slides: [
@@ -64,51 +64,51 @@
             bullets: [
               'The 3 is in the hundreds.',
               'The 4 is in the tens.',
-              'The 5 is in the ones.'
-            ],
-            note: 'The colour of each digit says which place it is in.'
+              'The 5 is in the ones.',
+              'The colour of each digit says which place it is in.'
+            ]
           },
           {
             kind: 'placesGame',
             title: 'Your turn: put the labels in their place',
             intro: 'Tap a label, then its place. You can also drag it.',
-            note: 'Count from the right: ones, tens and hundreds.'
+            bullets: ['Count from the right: ones, tens and hundreds.']
           },
           {
             title: 'Ones',
             intro: 'Ones are the digit furthest to the right.',
             bullets: [
               'Ones: 1, 2, 3… up to 9.',
-              'In 7 there are 7 ones.'
-            ],
-            note: 'Blue: ones.'
+              'In 7 there are 7 ones.',
+              'Blue: ones.'
+            ]
           },
           {
             title: 'Tens',
             intro: 'One ten is 10 ones put together.',
             bullets: [
               '1 ten = 10 ones.',
-              'In 40 there are 4 tens and 0 ones.'
-            ],
-            note: 'Green: tens.'
+              'In 40 there are 4 tens and 0 ones.',
+              'Green: tens.'
+            ]
           },
           {
             title: 'Hundreds',
             intro: 'One hundred is 10 tens: 100.',
             bullets: [
               '1 hundred = 10 tens = 100.',
-              'In 300 there are 3 hundreds.'
-            ],
-            note: 'Purple: hundreds.'
+              'In 300 there are 3 hundreds.',
+              'Purple: hundreds.'
+            ]
           },
           {
             title: 'Thousands',
             intro: 'One thousand is 10 hundreds: 1,000.',
             bullets: [
               '1 thousand = 10 hundreds = 1,000.',
-              'In 4,000 there are 4 thousands.'
-            ],
-            note: 'Big numbers have a comma every three digits.'
+              'In 4,000 there are 4 thousands.',
+              'Big numbers have a comma every three digits.'
+            ]
           },
           {
             title: 'Ten thousands',
@@ -135,9 +135,9 @@
               '5 thousands = 5,000',
               '6 hundreds = 600',
               '7 tens = 70',
-              '8 ones = 8'
-            ],
-            note: 'Each place is worth 10 times less than the place on its left.'
+              '8 ones = 8',
+              'Each place is worth 10 times less than the place on its left.'
+            ]
           }
         ]
       },

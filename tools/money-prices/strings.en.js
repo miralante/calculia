@@ -7,6 +7,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      decimales: {
+        "heading": "Before we play, look at how prices with decimals are read.",
+        "slides": [
+          {
+            "title": "The point separates the cents",
+            "text": "In 2.50 euros, the 2 are euros and the 50 are cents."
+          },
+          {
+            "title": "One hundred cents make one euro",
+            "text": "So 0.50 euros is 50 cents."
+          }
+        ],
+        "real": {
+          "title": "Prices in your life",
+          "items": [
+            {
+              "icon": "🍞",
+              "text": "A loaf of bread costs 1.20 euros."
+            },
+            {
+              "icon": "🧃",
+              "text": "A 0.80-euro juice is 80 cents."
+            },
+            {
+              "icon": "🎁",
+              "text": "A 12.75-euro gift has 75 cents."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Money',
     title: '💰 Money',
     instructionMenu: 'Choose what you want to practise',

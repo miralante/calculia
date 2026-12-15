@@ -12,6 +12,99 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of each activity of the three-stage flow (explain.<activity>). */
+    explain: {
+      "operacion": {
+        "heading": "Before we play, look at whether to add or take away.",
+        "slides": [
+          {
+            "title": "Joining means adding",
+            "text": "If things join or arrive, add."
+          },
+          {
+            "title": "Taking away means subtracting",
+            "text": "If things leave, get taken or spent, subtract."
+          }
+        ],
+        "real": {
+          "title": "Adding or subtracting in your life",
+          "items": [
+            {
+              "icon": "🍎",
+              "text": "You have 3 apples and buy 2 more: 3 plus 2 is 5."
+            },
+            {
+              "icon": "🎈",
+              "text": "There are 8 balloons and 3 pop: 8 minus 3 leaves 5."
+            },
+            {
+              "icon": "🚌",
+              "text": "A bus has 12 people and 4 get off: 12 minus 4 leaves 8."
+            }
+          ]
+        }
+      },
+      "dosPasos": {
+        "heading": "Before we play, look at two things that happen one after another.",
+        "slides": [
+          {
+            "title": "First one, then the other",
+            "text": "Do the first sum. Use its result for the second."
+          },
+          {
+            "title": "Do not look only at the end",
+            "text": "If you skip the first step, the result is wrong."
+          }
+        ],
+        "real": {
+          "title": "Two steps in your life",
+          "items": [
+            {
+              "icon": "💶",
+              "text": "You have 10 euros, spend 3 and then earn 5: 10 minus 3 is 7, plus 5 is 12."
+            },
+            {
+              "icon": "🍪",
+              "text": "You have 6 biscuits, eat 2 and then buy 5: 9 are left."
+            },
+            {
+              "icon": "🚌",
+              "text": "A bus has 7 people, 3 get off and 2 get on: 6 are on it."
+            }
+          ]
+        }
+      },
+      "resultado": {
+        "heading": "Before we play, look at how many are left at the end.",
+        "slides": [
+          {
+            "title": "The crossed-out ones are gone",
+            "text": "What is crossed out no longer counts. Count what is left."
+          },
+          {
+            "title": "Solve the sum",
+            "text": "Do the addition or subtraction in the problem. Its result is the answer."
+          }
+        ],
+        "real": {
+          "title": "What is left in your life",
+          "items": [
+            {
+              "icon": "🍬",
+              "text": "You have 9 sweets and eat 4: 5 are left."
+            },
+            {
+              "icon": "📚",
+              "text": "There are 14 books on the shelf and you lend 6: 8 are left."
+            },
+            {
+              "icon": "⚽",
+              "text": "You have 3 balls and buy 4: now you have 7."
+            }
+          ]
+        }
+      }
+    },
     title: '🤔 Problems',
     instructionMenu: 'Choose what you want to practise',
     btnMenu: 'Back to start',

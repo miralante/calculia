@@ -7,6 +7,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      decimales: {
+        "heading": "Antes de jugar, mira cómo se leen los precios con coma.",
+        "slides": [
+          {
+            "title": "La coma separa los céntimos",
+            "text": "En 2,50 euros, el 2 son euros y el 50 son céntimos."
+          },
+          {
+            "title": "Cien céntimos son un euro",
+            "text": "Por eso 0,50 euros son 50 céntimos."
+          }
+        ],
+        "real": {
+          "title": "Precios en tu vida",
+          "items": [
+            {
+              "icon": "🍞",
+              "text": "Una barra de pan cuesta 1,20 euros."
+            },
+            {
+              "icon": "🧃",
+              "text": "Un zumo de 0,80 euros son 80 céntimos."
+            },
+            {
+              "icon": "🎁",
+              "text": "Un regalo de 12,75 euros tiene 75 céntimos."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Dinero',
     title: '💰 Dinero',
     instructionMenu: 'Elige qué quieres practicar',

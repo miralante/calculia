@@ -11,6 +11,159 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of each activity of the three-stage flow (explain.<activity>). */
+    explain: {
+      "porcentaje": {
+        "heading": "Before we play, look at what a percentage is.",
+        "slides": [
+          {
+            "title": "Out of every hundred",
+            "text": "Per cent means out of every hundred. The hundred is the whole."
+          },
+          {
+            "title": "Count the squares",
+            "text": "Count the coloured squares out of the hundred. That count is the percentage."
+          }
+        ],
+        "real": {
+          "title": "Percentages in your life",
+          "items": [
+            {
+              "icon": "🏷️",
+              "text": "A 20% discount: out of every hundred euros, twenty come off."
+            },
+            {
+              "icon": "🔋",
+              "text": "A battery at 50%: half of it is charged."
+            },
+            {
+              "icon": "🗳️",
+              "text": "A 30% of votes: out of every hundred votes, thirty go to one candidate."
+            }
+          ]
+        }
+      },
+      "dinero": {
+        "heading": "Before we play, look at how much a percentage of the price is.",
+        "slides": [
+          {
+            "title": "A part of the price",
+            "text": "To find 10%, divide the price by ten. That gives the part."
+          },
+          {
+            "title": "Take off or add on",
+            "text": "If there is a discount, take the part off. If the price rises, add it."
+          }
+        ],
+        "real": {
+          "title": "Discounts and rises in your life",
+          "items": [
+            {
+              "icon": "🛍️",
+              "text": "A 20% discount on a 50-euro shirt makes it 40 euros."
+            },
+            {
+              "icon": "🚆",
+              "text": "If a 20-euro ticket rises by 10%, it costs 22 euros."
+            },
+            {
+              "icon": "🍕",
+              "text": "A 50% discount on a 12-euro pizza makes it 6 euros."
+            }
+          ]
+        }
+      },
+      "proporcion": {
+        "heading": "Before we play, look at how two amounts grow together.",
+        "slides": [
+          {
+            "title": "Double the recipe, double everything",
+            "text": "If the recipe is made twice, every ingredient doubles."
+          },
+          {
+            "title": "More people, fewer hours",
+            "text": "If the work is shared among more people, each one works fewer hours."
+          }
+        ],
+        "real": {
+          "title": "Ratios in your life",
+          "items": [
+            {
+              "icon": "🍪",
+              "text": "A recipe with 2 eggs for 4 biscuits needs 4 eggs for 8."
+            },
+            {
+              "icon": "🧱",
+              "text": "Three workers take 6 hours. Six workers take 3."
+            },
+            {
+              "icon": "🍝",
+              "text": "Double the pasta, double the sauce."
+            }
+          ]
+        }
+      },
+      "limite": {
+        "heading": "Before we play, look at how many things fit in your money.",
+        "slides": [
+          {
+            "title": "How many fit",
+            "text": "Divide the money by the price. That gives how many you can buy."
+          },
+          {
+            "title": "What is left over",
+            "text": "Take what you can buy from the money. What remains is left over."
+          }
+        ],
+        "real": {
+          "title": "Limits in your life",
+          "items": [
+            {
+              "icon": "🎬",
+              "text": "With 30 euros and 6-euro tickets, five fit."
+            },
+            {
+              "icon": "🎮",
+              "text": "With 40 euros and 15-euro games, you buy two and have 10 left."
+            },
+            {
+              "icon": "🧃",
+              "text": "With 10 euros and 3-euro juices, three fit and 1 is left."
+            }
+          ]
+        }
+      },
+      "escala": {
+        "heading": "Before we play, look at what each small square of a plan is worth.",
+        "slides": [
+          {
+            "title": "Each square is worth something",
+            "text": "On a plan, each square stands for a real measure, for example one metre."
+          },
+          {
+            "title": "Multiply",
+            "text": "Count the squares and multiply by what each one is worth."
+          }
+        ],
+        "real": {
+          "title": "Plans in your life",
+          "items": [
+            {
+              "icon": "🏠",
+              "text": "On the plan of a house, each square is one metre."
+            },
+            {
+              "icon": "🗺️",
+              "text": "A map uses scales to show real distances."
+            },
+            {
+              "icon": "🛏️",
+              "text": "To know how long the room is, count the squares."
+            }
+          ]
+        }
+      }
+    },
     title: '💯 Percentages',
     instructionMenu: 'Choose what you want to practise',
     btnMenu: 'Back to start',

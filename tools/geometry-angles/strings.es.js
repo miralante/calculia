@@ -11,6 +11,39 @@
   'use strict';
 
   App.i18n.register({
+    /* The explanation and the real-life examples of the three-stage flow (explain.<activity>). */
+    explain: {
+      angulos: {
+        "heading": "Antes de jugar, mira qué abre un ángulo.",
+        "slides": [
+          {
+            "title": "Un ángulo es una abertura",
+            "text": "Dos rayos salen del mismo punto. La abertura entre ellos es el ángulo."
+          },
+          {
+            "title": "Mide la abertura, no el largo",
+            "text": "El largo de los rayos no cambia el ángulo. Solo importa cuánto se abren."
+          }
+        ],
+        "real": {
+          "title": "Ángulos en tu vida",
+          "items": [
+            {
+              "icon": "🚪",
+              "text": "Una puerta abierta a medio camino forma un ángulo."
+            },
+            {
+              "icon": "🕐",
+              "text": "Las agujas del reloj forman un ángulo a cada hora."
+            },
+            {
+              "icon": "📐",
+              "text": "La esquina de una mesa forma un ángulo recto."
+            }
+          ]
+        }
+      }
+    },
     hubTitle: 'Geometría',
     title: '📐 Geometría',
     instructionMenu: 'Elige qué quieres practicar',
@@ -33,6 +66,11 @@
       angulos: { name: 'Los ángulos', detail: 'Recto, agudo u obtuso.', instruction: 'Un ángulo mide lo abierta que está una esquina. El recto es como la esquina de una hoja. Menos es agudo; más, obtuso.' },
     },
     level: {
+      n1: 'Ángulos agudos',
+      n2: 'Ángulos obtusos',
+      n3: 'Todos los ángulos',
+      n4: 'Medir un ángulo',
+      n5: 'Ángulos del reloj'
     },
     figure: {
       equilateral: { name: 'equilátero', gloss: 'los tres lados iguales' },

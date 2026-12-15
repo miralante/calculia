@@ -6,6 +6,7 @@
   <title>Contar números | Calculia</title>
   <meta name="theme-color" content="#FAF7F2">
   <link rel="stylesheet" href="../../assets/css/suite-base.css">
+  <link rel="stylesheet" href="../../assets/css/activity-flow.css">
   <link rel="stylesheet" href="../../assets/css/brand.css">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
@@ -27,64 +28,10 @@
     <main id="content" class="suite-main">
 
     <!-- Menú: una tarjeta por cada forma de contar. -->
-    <section id="screenMenu" class="stack screen-body">
-      <div class="row center-row">
-        <p data-suite-instruction class="instruction" id="instruction" data-i18n="instructionMenu">Elige cómo quieres contar</p>
-      </div>
-      <div id="menuList"></div>
-    </section>
-
-    <!-- Contador: se ve el salto antes de jugar. El botón del salto lleva
-         el número del salto (+5, −5, +0,1…) y lo pinta app.js. -->
-    <section id="screenGame" data-body="screenGame" class="hidden stack screen-body">
-      <div class="row center-row">
-        <p data-suite-instruction class="instruction" id="counterInstruction"></p>
-      </div>
-      <!-- La recta numerada de «De dos en dos» (activity.line): la pinta app.js. -->
-      <div class="count-line hidden" id="countLine" aria-hidden="true">
-        <p class="count-line-total" id="countLineTotal"></p>
-        <div class="count-line-viewport"><div class="count-line-track" id="countLineTrack"></div></div>
-      </div>
-      <div class="frames hidden" id="countFrames" aria-hidden="true"></div>
-      <div class="units hidden" id="countUnits" aria-hidden="true"></div>
-      <div class="card centered stack counter-card">
-        <p class="count-before hidden" id="counterBefore"></p>
-        <div class="counter-number" id="counterNumber" aria-live="polite"></div>
-        <p class="counter-written" id="counterWords"></p>
-      </div>
-      <div class="counter-controls">
-        <div class="counter-row">
-          <button type="button" class="btn-counter count-jump" id="counterJumpDown"></button>
-          <button type="button" class="btn-counter count-jump" id="counterJump"></button>
-          <div id="counterResetSlot"></div>
-        </div>
-      </div>
-      <button type="button" class="btn" id="counterPlay" data-i18n="counterPlay">A jugar →</button>
-    </section>
+    
 
     <!-- Juego: una serie de cuatro números y el que falta. -->
-    <section id="screenTest" data-body="screenTest" class="hidden stack screen-body">
-      <div id="progressBar" class="progress-bar" data-suite-progress>
-        <div class="progress-fill" id="progressFill"></div>
-        <span class="progress-text" id="progressText"></span>
-      </div>
-
-      <div class="situation-block">
-        <div class="card centered stack">
-          <p class="act-prompt" id="prompt"></p>
-          <div class="visual" id="visual"></div>
-          <p class="act-legend hidden" id="legend"></p>
-        </div>
-
-        <div class="stack options" id="options"></div>
-
-        <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
-        <div class="row explanation hidden help-block" id="explanationWrap">
-          <p id="explanation" aria-live="polite"></p>
-        </div>
-      </div>
-      <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next" data-suite-flow-button>Siguiente →</button>
-    </section>
+    <div id="activity"></div>
 
     </main>
     <div data-suite-flow-block data-suite-up="../numbers-group/"></div>
@@ -106,9 +53,12 @@
   <script src="../../assets/js/place-value.js"></script>
   <script src="../../assets/js/numbers-data.js"></script>
   <script src="../../assets/js/numbers-model.js"></script>
-  <script src="../../assets/js/activity-glue.js"></script>
-  <script src="../../assets/js/classic-quiz.js"></script>
+  <script src="../../assets/js/activity-core.js"></script>
   <script src="../../assets/js/restart-button.js"></script>
+  <script src="../../assets/js/restart-button.js"></script>
+  <script src="../../assets/js/activity-flow.js"></script>
+  <script src="../../assets/js/shuffle-engine.js"></script>
+  <script src="../../assets/js/activity-flow-options.js"></script>
   <script src="app.js"></script>
   <script src="../../assets/js/sw-register.js"></script>
   <script src="../../assets/js/locale-picker-config.js"></script>
