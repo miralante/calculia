@@ -76,14 +76,6 @@
   align-items: center;
   gap: 2px;
 }
-.slide-visual .comp-label,
-.slide-visual .comp-legend {
-  margin: 0;
-  font-size: var(--text-large);
-  font-weight: 800;
-  text-align: center;
-}
-
 /* Eyebrow de la card de «vida real» (aparece solo en kind: 'real').
    Se diferencia del título y del visual en peso y color. */
 .slide-eyebrow {

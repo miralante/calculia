@@ -178,9 +178,9 @@
   }
 
   /* Comparación 1: Naturales y Enteros. Dos rectas paralelas:
-     arriba los naturales (0..5), abajo los enteros (-3..3), cada
-     una con su nombre en su color encima. El ojo ve que la de los
-     enteros es "más grande". */
+     arriba los naturales (0..5), abajo los enteros (-3..3). El
+     título ya nombra cada tipo en su color, así que las rectas no
+     llevan etiqueta. El ojo ve que la de los enteros es "más grande". */
   function visualCompNE() {
     var natLabels = [0, 1, 2, 3, 4, 5].map(function (n) {
       return { n: n, isMain: true, color: 'var(--mod-secuencia)' };
@@ -191,17 +191,15 @@
     }
     return '' +
       '<div class="comp-stack">' +
-        '<div class="comp-row"><p class="comp-label">' + typeName('Naturales') + '</p>' +
-          lineTicks(0, 5, natLabels, 'var(--mod-secuencia)') + '</div>' +
-        '<div class="comp-row"><p class="comp-label">' + typeName('Enteros') + '</p>' +
-          lineTicks(-3, 3, entLabels, 'var(--mod-coordinacion)') + '</div>' +
+        '<div class="comp-row">' + lineTicks(0, 5, natLabels, 'var(--mod-secuencia)') + '</div>' +
+        '<div class="comp-row">' + lineTicks(-3, 3, entLabels, 'var(--mod-coordinacion)') + '</div>' +
       '</div>';
   }
 
   /* Comparación 2: Naturales y Decimales. Una sola recta 0..2
      con naturales en verde y decimales en morado. Los decimales
-     "rellenan" los huecos entre naturales. La leyenda debajo dice
-     qué color es cada tipo. */
+     "rellenan" los huecos entre naturales. El título ya nombra
+     cada tipo en su color, así que no hace falta leyenda. */
   function visualCompND() {
     var labels = [
       { n: 0,   isMain: true,  color: 'var(--mod-secuencia)' },
@@ -210,9 +208,7 @@
       { n: 1.5, isMain: false, color: 'var(--mod-emocional)' },
       { n: 2,   isMain: true,  color: 'var(--mod-secuencia)' }
     ];
-    return '' +
-      lineTicks(0, 2, labels, 'var(--mod-emocional)') +
-      '<p class="comp-legend">' + typeName('Naturales') + ' · ' + typeName('Decimales') + '</p>';
+    return lineTicks(0, 2, labels, 'var(--mod-emocional)');
   }
 
 
