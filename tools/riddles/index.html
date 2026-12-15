@@ -31,18 +31,20 @@
         <div class="progress-fill" id="progressFill"></div>
         <span class="progress-text" id="progressText">0 / 10</span>
       </div>
-      <div class="situation-block">
-        <div class="card centered stack">
-          <p class="body-text" id="textQuestion" data-i18n="core.loading">Cargando…</p>
+      <section class="stack screen-body">
+        <div class="situation-block">
+          <div class="card centered stack">
+            <p class="body-text" id="textQuestion" data-i18n="core.loading">Cargando…</p>
+          </div>
+          <h2 class="act-question centered" data-i18n="question">¿Qué es?</h2>
+          <div class="stack" id="options"></div>
+          <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
+          <div class="row explanation hidden help-block" id="explanationWrap">
+            <p id="explanation" aria-live="polite"></p>
+          </div>
         </div>
-        <h2 class="act-question centered" data-i18n="question">¿Qué es?</h2>
-        <div class="stack" id="options"></div>
-        <div class="response-block"><div class="feedback" id="feedback" aria-live="polite"></div></div>
-        <div class="row explanation hidden help-block" id="explanationWrap">
-          <p id="explanation" aria-live="polite"></p>
-        </div>
-      </div>
-      <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next" data-suite-flow-button>Siguiente →</button>
+        <button type="button" class="btn hidden" id="btnNext" data-i18n="core.next" data-suite-flow-button>Siguiente →</button>
+      </section>
     </main>
 
     <div data-suite-flow-block data-suite-up="../../"></div>

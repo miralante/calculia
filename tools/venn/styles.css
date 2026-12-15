@@ -115,14 +115,21 @@
   box-sizing: border-box;
   width: 13%;
   aspect-ratio: 1 / 1;
-  padding: 12%;
+  /* A fixed padding: a percentage padding is a share of the diagram's width, not of the disc, and
+     at 12% it left the picture 0 px wide inside the disc. */
+  padding: 10px;
   border-radius: 50%;
   background: var(--color-surface);
   overflow: hidden;
 }
 
+/* The pictures are SVG: they fill their box. A grid track sized to its content gives a
+   percentage-sized SVG no width (it collapsed to 0 and its drawing covered the circles), so the
+   picture of a counted object is a block, and its height follows its square viewBox. */
+.vn-num { display: block; }
+.vn-num svg { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+
 /* The pictures are SVG: they fill their box. */
-.vn-num svg,
 .vn-cell svg,
 .vn-emoji svg {
   display: block;

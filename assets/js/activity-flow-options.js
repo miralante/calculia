@@ -78,7 +78,7 @@
     var rule = isRule(config);
     var visual = config.socratic || config.testVisuals;
     var html = [
-      '<section id="screenTest" data-body="screenTest" data-suite-bar class="hidden stack">'
+      '<section id="screenTest" data-body="screenTest" data-suite-bar class="hidden stack screen-body">'
     ];
     html.push(
       '  <p class="round-header hidden" id="chainBanner" aria-live="polite"></p>',

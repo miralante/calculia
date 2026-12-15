@@ -65,13 +65,18 @@ const QUERY_VARIANTS = {
   'math-tables': ['?op=add', '?op=multiply', '?op=subtract', '?op=divide'],
 };
 
-/* Every activity page with a .screen-body section (menus, explanations, games and tests), with its
-   query variants. */
+/* Every activity page (data-suite-kind="activity", or a page with a .screen-body section in its own
+   HTML: menus and hubs), with its query variants. Activity screens built by activity-flow.js are not
+   in the static HTML, so the activity kind is what finds them. */
 function activityRoutes() {
   const toolsDir = path.join(ROOT, 'tools');
   return fs.readdirSync(toolsDir).sort()
-    .filter(slug => fs.existsSync(path.join(toolsDir, slug, 'index.html')) &&
-      /screen-body/.test(fs.readFileSync(path.join(toolsDir, slug, 'index.html'), 'utf8')))
+    .filter(slug => {
+      const file = path.join(toolsDir, slug, 'index.html');
+      if (!fs.existsSync(file)) return false;
+      const html = fs.readFileSync(file, 'utf8');
+      return /data-suite-kind="activity"/.test(html) || /screen-body/.test(html);
+    })
     .flatMap(slug => (QUERY_VARIANTS[slug] || ['']).map(query => '/tools/' + slug + '/' + query));
 }
 

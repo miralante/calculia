@@ -29,7 +29,7 @@
   var DRAG_PX = 6;
 
   var MARKUP = [
-    '<section id="screenGame" data-body="screenGame" class="hidden stack">',
+    '<section id="screenGame" data-body="screenGame" class="hidden stack screen-body">',
     '  <div class="row center-row"><p data-suite-instruction class="instruction" id="agrupaPrompt"></p></div>',
       '  <article class="card centered stack act-card--order">',
     '    <div class="parity-universe">',
