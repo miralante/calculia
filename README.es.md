@@ -12,239 +12,131 @@
 [![CI](https://img.shields.io/badge/CI-node%20scripts%2Fcheck.js-blue.svg)](.github/workflows/validate.yml)
 [![Pacto del colaborador](https://img.shields.io/badge/Pacto%20del%20colaborador-2.1-4baaaa.svg)](CODE_OF_CONDUCT.es.md)
 
-Una aplicación web gratuita, estática y sin dependencias con 11
-actividades para practicar **cálculo y razonamiento lógico**: Los
-Números, Cantidades, Las Tablas, Números Romanos, Adivinanzas, Patrones,
-El Monedero, El Reloj, Historias, ¿Qué no encaja? y Puzzle. Sin
-cuentas, sin cookies, sin analítica: todo se ejecuta en el navegador y el
-progreso solo se guarda en `localStorage`, en tu propio dispositivo.
+Calculia es una aplicación web gratuita, estática y sin dependencias, con actividades
+cortas y visuales para practicar **cálculo y razonamiento lógico**. Sin cuentas, sin
+cookies y sin analítica: todo se ejecuta en el navegador y el progreso solo se guarda en
+`localStorage`, en tu propio dispositivo.
 
 - 🌐 **Aplicación**: [calculia.apptonomia.uk](https://calculia.apptonomia.uk/)
 - 📦 **Repositorio**: [github.com/miralante/calculia](https://github.com/miralante/calculia)
-- 💻 **Ejecutar en local**: abre `index.html` directamente en un
-  navegador, o sirve la carpeta con cualquier servidor estático
-  (
-npx serve .` / `python -m http.server 8080`) para la experiencia PWA
-  completa, con soporte sin conexión.
+- 💻 **Ejecutar en local**: abre `index.html` en un navegador, o sirve la carpeta con
+  cualquier servidor estático (`npx serve .` / `python -m http.server 8080`) para la
+  experiencia PWA completa, con soporte sin conexión.
 
 ---
 
-## 🚀 Pruébalo en vivo
+## 📖 Acerca de
 
-Calculia está desplegada en **[calculia.apptonomia.uk](https://calculia.apptonomia.uk/)**
-— ábrela en un navegador, instálala en la pantalla de inicio para usarla
-sin conexión, y elige una actividad para empezar. Sin cuentas, sin
-telemetría.
+Calculia es un **catálogo de actividades cortas de cálculo y razonamiento**: números,
+cantidades, dinero, tiempo, formas, fracciones, patrones, adivinanzas y más. Cada
+actividad es autónoma, cabe en una pantalla y no tiene un orden obligatorio. La
+definición del producto está en [`doc/es/SPEC.md`](doc/es/SPEC.md) §1; la lista de
+actividades está en [`doc/es/actividades.md`](doc/es/actividades.md).
 
----
-
-## ✨ Características
-
-Calculia es un **catálogo multi-actividad** construido sobre la misma
-arquitectura de tres niveles que Apptonomia (núcleo compartido en
-`assets/js/`, una carpeta por actividad en `tools/<slug>/`, una
-portada en la raíz del sitio), más una página de ajustes para ver el progreso.
-
-- 🧮 **10 actividades** — Cantidades, Las Tablas, Números
-  Romanos, Adivinanzas, Patrones, El Monedero, El Reloj, Historias,
-  ¿Qué no encaja? y Puzzle.
-- 🪶 **Cero dependencias en tiempo de ejecución** — HTML/CSS/JS puros,
-  sin paso de build.
-- 🌐 **Bilingüe** — español (por defecto) e inglés.
-- 🔒 **Privacidad por defecto** — sin cuentas, sin cookies, sin
-  analítica: el progreso solo se guarda en `localStorage` en el
-  dispositivo del usuario.
-- 📦 **PWA instalable** — se puede añadir a la pantalla de inicio,
-  funciona sin conexión.
-- 🖐️ **Accesibilidad** — botones ≥ 64×64 px, contraste WCAG AA,
-  navegación completa por teclado, `prefers-reduced-motion`,
-  compatible con lectores de pantalla (ARIA).
-- ⭐ **Estrellas progresivas** — solo se suman, nunca se restan; la
-  única presión de gamificación es "puedes volver".
-
----
-
-## � Acerca de
-
-Calculia es un **catálogo multi-actividad** para practicar cálculo y
-razonamiento lógico en actividades cortas y visuales: los números,
-cantidades, las tablas, números romanos, adivinanzas, patrones,
-el monedero, el reloj, historias, qué no encaja y puzzles. Cada
-actividad es autónoma, cabe en una pantalla y se abre desde una
-portada única — no hay tutorial ni orden previo, así que la
-persona usuaria elige la que encaje con el momento.
-
-Calculia se publica como web estática sin dependencias y como
-PWA instalable. Es una de las **siete apps** de la suite
-**Miralante** — la lista completa está en
-[🌐 La suite Miralante](#-la-suite-miralante--proyectos-del-grupo)
-más abajo. La especificación real del producto vive en
-[`doc/es/spec.md`](doc/es/spec.md); este README rehúye
-reformular decisiones de producto para que la descripción
-pública y la especificación no se separen.
+Calculia es una de las siete apps de la suite **Miralante**; ver
+[🌐 La suite Miralante](#-la-suite-miralante--proyectos-del-grupo) más abajo.
 
 ---
 
 ## 🎯 Objetivos
 
-Calculia se construye para:
+- 🧮 **Actividades cortas** que se terminan en pocos minutos, sin instrucción previa.
+- ⭐ **Progreso que solo sube**: las estrellas nunca se quitan.
+- 🌐 **Mantenerse bilingüe**: el español es la fuente de verdad y el inglés mantiene paridad.
+- 🔒 **Guardar el progreso en el dispositivo**: cada estrella vive en `localStorage`.
+- 📦 **Funcionar sin conexión** como PWA.
+- ♿ **Cumplir la base de accesibilidad de la suite**: lectura fácil, WCAG AA como mínimo y AAA cuando sea posible.
 
-- 🧮 **Ofrecer 11 actividades cortas y visuales** que se completen
-  en menos de cinco minutos y sin instrucción previa.
-- ⭐ **Recompensar la práctica con estrellas que solo suman**,
-  nunca restan — sin tablas de marcas, sin rachas que romper,
-  sin pantallas de "has fallado".
-- 🌐 **Mantener la paridad bilingüe** — español por defecto y
-  fuente de verdad; inglés con paridad en cada cadena y cada
-  actividad.
-- 🔒 **Guardar el progreso solo en el dispositivo** — cada
-  estrella vive en `localStorage` bajo el prefijo `calculia:`;
-  nada se sube nunca.
-- 📦 **Funcionar sin conexión como PWA** — instalar en la
-  pantalla de inicio, usar en una tablet sin señal, sin
-  depender de una llamada de red.
-- 🖐️ **Cumplir WCAG AA de contraste y nivel de lectura AAA**
-  para la audiencia (ver [`doc/es/spec.md`](doc/es/spec.md) §3).
-
-Cada objetivo referencia una sección de
-[`doc/es/spec.md`](doc/es/spec.md); si un objetivo no está allí,
-añádelo a la especificación o sácalo de la lista.
+Cada objetivo está respaldado por una sección de [`doc/es/SPEC.md`](doc/es/SPEC.md).
 
 ---
 
 ## 👥 Audiencia y roles
 
-Calculia está pensada para una **persona tipo** — quien quiera
-practicar cálculo y razonamiento lógico en actividades cortas y
-autónomas, en su propio dispositivo, sin cuenta ni presión. La
-especificación real del producto vive en
-[`doc/es/spec.md`](doc/es/spec.md); este README evita a propósito
-cualquier etiqueta clínica para que la descripción pública se
-mantenga genérica.
+Calculia está pensada para el usuario/persona tipo: quien quiera practicar en su propio
+dispositivo, sin cuenta ni presión. Los tres roles están definidos una sola vez, en
+[`doc/es/roles.md`](doc/es/roles.md). Para este repositorio:
 
-El proyecto reconoce tres roles alrededor de la app, cada uno
-con su propio punto de entrada:
+| Rol | Qué hace aquí |
+|---|---|
+| 👤 **Persona usuaria** | Abre la app y elige una actividad. No hace falta leer nada más. |
+| ❤️ **Apoyo** | Ayuda a elegir actividades, o usa Calculia con un grupo. Ver [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md). |
+| 💻 **Construcción** | Mantiene las actividades, el núcleo compartido y el CI. Empieza por [`CLAUDE.md`](CLAUDE.md). |
 
-| Rol | Quién es | Cómo participa | Dónde mira primero |
-|---|---|---|---|
-| 👤 **Persona usuaria** (persona tipo) | Practica actividades de cálculo y razonamiento | Abre la app en un navegador; no lee ni escribe código | La aplicación — no hace falta leer nada más |
-| ❤️ **Apoyo / familia / docente** | Acompaña a la persona usuaria o usa Calculia con un grupo | Elige actividades que encajen con un objetivo de aprendizaje; supervisa el progreso por las estrellas ⭐ | [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) (la sección "Apoyo") |
-| 💻 **Construcción / desarrollador/a** | Mantiene el catálogo, el núcleo compartido y el CI | Implementa actividades en `tools/<slug>/`, ejecuta `node scripts/checks/check.js`, despliega | [`CLAUDE.md`](CLAUDE.md) |
+---
 
-Ver [`doc/es/roles.md`](doc/es/roles.md) para la descripción completa
-de los roles y los patrones trio/par/único en el conjunto de la suite.
+## ✨ Características
+
+- 🧮 **Actividades cortas** de cálculo y razonamiento, cada una en su carpeta bajo `tools/`.
+- 🪶 **Sin dependencias en tiempo de ejecución**: HTML, CSS y JavaScript puros, sin paso de build.
+- 🌍 **Español e inglés**, con navegación por teclado y compatibilidad con lectores de pantalla.
+- 🔒 **Privacidad por defecto**: sin cuentas, cookies ni analítica.
+
+Cómo está construida la app: [`doc/es/tecnico.md`](doc/es/tecnico.md).
 
 ---
 
 ## 📚 Documentación del proyecto (bilingüe)
 
-Toda la documentación del proyecto vive en la carpeta `doc/`:
+Empieza por este índice y abre el documento que responde a tu pregunta.
 
-| Idioma | Punto de entrada |
+| Quiero… | Leer |
 |---|---|
-| 🇪🇸 Español (este archivo) | [`doc/es/indice.md`](doc/es/indice.md) |
-| 🇬🇧 English | [`doc/en/index.md`](doc/en/index.md) |
+| Entender qué es Calculia y por qué | [`doc/es/SPEC.md`](doc/es/SPEC.md) |
+| Saber quién hace qué | [`doc/es/roles.md`](doc/es/roles.md) |
+| Ver cómo está construida la app | [`doc/es/tecnico.md`](doc/es/tecnico.md) |
+| Ver todas las actividades | [`doc/es/actividades.md`](doc/es/actividades.md) |
+| Añadir o cambiar un idioma | [`doc/es/I18N.md`](doc/es/I18N.md) |
+| Crear una actividad nueva | [`doc/es/guia-crear-elementos.md`](doc/es/guia-crear-elementos.md) |
+| Saber cómo se despliega | [`CI-CD.md`](CI-CD.md) |
+| Ver todos los documentos | [`doc/es/indice.md`](doc/es/indice.md) |
 
-Según tu rol y perfil, te interesa una u otra documentación:
-
-| Soy… | Empieza por… |
-|---|---|
-| 👤 Persona usuaria o familiar | [`doc/es/readme.md`](doc/es/readme.md) |
-| ❤️ Terapeuta, familiar o profesional de apoyo | [`doc/es/equipo.md`](doc/es/equipo.md) |
-| 🤔 Quiero entender qué es Calculia y por qué | [`doc/es/spec.md`](doc/es/spec.md) |
-| 💻 Desarrollador/a | [`doc/es/tecnico.md`](doc/es/tecnico.md) |
+La versión en inglés de cada documento está en `doc/en/` (índice: [`doc/en/index.md`](doc/en/index.md)).
 
 ### 📄 Otros documentos del repo
 
 | Documento | Para quién |
 |---|---|
-| [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) | Familias, terapeutas y desarrolladores que quieran contribuir |
-| `CLAUDE.md` | Agentes IA: reglas obligatorias y estado del proyecto |
-| [`CI-CD.md`](CI-CD.md) | Guía de CI/CD y despliegue en Cloudflare de este proyecto |
-| Historial del proyecto | En `git log`; no se mantiene una hoja de ruta externa |
-| `doc/es/i18n.md` / `doc/en/i18n.md` | Detalles del sistema multiidioma ES/EN |
+| [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) | Cualquiera que quiera contribuir |
+| [`CODE_OF_CONDUCT.es.md`](CODE_OF_CONDUCT.es.md) | Pacto del colaborador (Contributor Covenant 2.1) |
+| [`SECURITY.es.md`](SECURITY.es.md) | Cómo reportar un problema de seguridad de forma privada |
+| [`CLAUDE.md`](CLAUDE.md) | Agentes de IA: reglas operativas |
 
 ---
 
-## 🛠️ Preparar / Ampliar contenido
+## 🛠️ Añadir o ampliar contenido
 
-Calculia crece añadiendo **actividades** bajo `tools/<slug>/`. Cada
-actividad trae los seis archivos canónicos (`index.html`, `app.js`,
-`data.js`, `strings.es.js`, `strings.en.js`, `styles.css`); cualquier
-cambio tiene que respetar el catálogo: la portada muestra todas las
-actividades salvo los hijos de un hub (a los que se llega desde su hub), y
-junto con los hubs cubren todos los slugs de actividad en `tools/`; `sw.js`
-lista los archivos que hacen falta para servir las actividades sin conexión.
-
-Para añadir una actividad nueva:
-
-1. Crea `tools/<slug>/` con los seis archivos canónicos (usa una
-   actividad existente como plantilla).
-2. Registra la actividad: añade su tarjeta a `index.html` (+ las
-   claves en ambos `strings.<locale>.js`) y sus archivos a `ARCHIVOS` de
-   `sw.js`. El progreso se guarda desde la propia actividad; no hay una
-   página `config/`. `index.html` pública mantiene Números Romanos y Formas.
-3. Sube el `VERSION` en `sw.js` (p. ej. `calculia-vN` → `calculia-vN+1`).
-4. Añade el slug a `STRING_LOCALES` en `scripts/checks/check.js` solo si vas a
-   añadir un idioma nuevo (raro).
-
-Para ampliar los **datos** de una actividad existente, edita su
-`data.js` (más `data.js` dividido por idioma si lo hay) —
-
-ode scripts/checks/check.js` impone paridad de claves entre
-`strings.es.js` y `strings.en.js`.
+Cada actividad vive en `tools/<slug>/` y aparece en la portada y en la lista de archivos
+del service worker. Para añadir una, sigue [`doc/es/guia-crear-elementos.md`](doc/es/guia-crear-elementos.md)
+y [`doc/es/tecnico.md`](doc/es/tecnico.md). Sube `VERSION` en `sw.js` cada vez que cambie un archivo cacheado.
 
 ---
 
-## ✅ Validar los cambios
+## ✅ Validar cambios
 
 ```bash
 node scripts/checks/check.js
 ```
 
-No hace falta 
-pm install` — el script solo usa la librería estándar de
-Node. Comprueba sintaxis JS en `tools/`, la ra�z del sitio y `assets/js/`, la
-anatomía canónica de cada carpeta de actividad, paridad entre `sw.js`
-y el contenido en disco, paridad de claves es/en, y la regla de paridad
-del catálogo: Números Romanos y Formas son la portada muestra todas las actividades salvo los hijos de un hub (comprobado en `scripts/checks/catalog.js`);
-la portada muestra todas las actividades (los hijos de un hub, en su hub), y entre ambas están todos los slugs de `tools/`. `sw.js`
-se comprueba contra los archivos del disco. El
-mismo script corre en cada push y PR vía
-[`.github/workflows/validate.yml`](.github/workflows/validate.yml).
-
-Si tocas cualquier archivo listado en `ARCHIVOS` de `sw.js`, sube
-también el `VERSION` en `sw.js` — el bloqueo del catálogo +
-`check.js` lo imponen.
+No hace falta `npm install`: el script solo usa la biblioteca estándar de Node. Qué
+comprueba, y los controles que hay que pasar antes de subir cambios, está en
+[`CLAUDE.md`](CLAUDE.md) y [`doc/es/tecnico.md`](doc/es/tecnico.md).
 
 ---
 
 ## ☁️ Despliegue
 
-Calculia es un sitio totalmente estático (HTML/CSS/JS, sin build), así
-que se publica directamente en **[Cloudflare Workers (static assets)](https://developers.cloudflare.com/workers/static-assets/)**
-mediante su integración nativa con GitHub. Las cabeceras de seguridad
-HTTP viven en [`_headers`](_headers), el fallback 404 en
-[`_redirects`](_redirects), y la metadata del proyecto en
-[`wrangler.toml`](wrangler.toml). Consulta [`CI-CD.md`](CI-CD.md)
-con la guía completa (rebuild, rollback, dominio personalizado,
-rotación de credenciales).
-
-Las pull requests reciben automáticamente una URL de previsualización
-en `*.pages.dev` — sin necesidad de un workflow extra.
+Calculia es un sitio estático en **Cloudflare Workers (static assets)**. La publicación,
+el rollback y la recuperación están descritos en [`CI-CD.md`](CI-CD.md).
 
 ---
 
-## 🔐 Seguridad
+## 🛡️ Seguridad
 
-Calculia es un sitio estático completamente del lado del cliente: sin
-backend, sin base de datos, sin telemetría, sin servicios de terceros en
-tiempo de ejecución. El modelo de amenaza es esencialmente "qué podría
-hacer una página maliciosa offline contra el mismo origen", algo que el
-navegador ya aísla. Ver [`SECURITY.es.md`](SECURITY.es.md) (o
-[`SECURITY.md`](SECURITY.md)) para reportar una sospecha de forma
-privada (canal preferido:
-[`hello@apptonomia.uk`](mailto:hello@apptonomia.uk)).
+Calculia es totalmente del lado del cliente: sin backend, sin base de datos y sin
+telemetría. Para reportar una sospecha de problema de forma privada, consulta
+[`SECURITY.es.md`](SECURITY.es.md) (o [`SECURITY.md`](SECURITY.md)); el canal preferido es
+[`hello@apptonomia.uk`](mailto:hello@apptonomia.uk).
 
 ---
 
@@ -254,54 +146,34 @@ GNU AGPL v3.0 — ver [`LICENSE`](LICENSE).
 
 ---
 
-## Contribuir
+## 🤝 Contribuir
 
 Issues y pull requests son bienvenidos. Ver [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md)
-para el flujo de trabajo (y [`CONTRIBUTING.md`](CONTRIBUTING.md) para la versión en inglés).
-Todas las personas participantes deben seguir
-[`CODE_OF_CONDUCT.es.md`](CODE_OF_CONDUCT.es.md).
+(en inglés: [`CONTRIBUTING.md`](CONTRIBUTING.md)). Todas las personas participantes deben
+seguir el [`CODE_OF_CONDUCT.es.md`](CODE_OF_CONDUCT.es.md).
 
 ---
 
 ## 🧹 Mantenimiento
 
-Este repo no tiene 
-ode_modules`, artefactos de build, ni directorio
-de caché. Para limpiar la caché local del service worker durante el
-desarrollo, desregistra el SW desde DevTools (`Application → Service
-workers → Unregister`) y borra los datos del sitio. Para forzar una
-re-validación tras cambios grandes:
-
-```bash
-rm -rf .cache tools/.cache assets/.cache  # solo si están presentes
-```
-
-El script `scripts/checks/check.js` es el único paso de "test" y el único
-script que necesita correr en local.
+Este repo no tiene `node_modules` ni artefactos de build. Para limpiar la caché local de la
+PWA durante el desarrollo, desregistra el service worker desde DevTools
+(`Application → Service workers → Unregister`) y borra los datos del sitio.
 
 ---
 
 ## 🌐 La suite Miralante — proyectos del grupo
 
-Calculia es una de las **siete apps** de la suite **Miralante**, que
-comparten autor, la misma filosofía de accesibilidad sin backend, y la
-misma historia de despliegue en Cloudflare. Apptonomia, además de
-ser una app en sí misma, actúa como **portal de la suite** que la
-presenta al mundo. Ninguno de los siete repos es el "principal" —
-son iguales; este es el producto original del que nació el grupo.
+Calculia es una de las **siete apps** de la suite **Miralante**. Apptonomia es el portal
+que presenta la suite; las apps son iguales, cada una con su propio repositorio.
 
 | Proyecto | Qué es | Repositorio |
 |---|---|---|
-| **Apptonomia** *(portal — landing only, no es app)* | Landing que presenta la suite Miralante (no es una app en tiempo de ejecución) | [github.com/miralante/apptonomia](https://github.com/miralante/apptonomia) |
-| [Calculia](https://calculia.apptonomia.uk/) | Cálculo y razonamiento lógico | [github.com/miralante/calculia](https://github.com/miralante/calculia) |
+| **Apptonomia** *(portal — landing, no es app)* | Landing que presenta la suite Miralante | [github.com/miralante/apptonomia](https://github.com/miralante/apptonomia) |
+| **Calculia** *(este repo)* | Cálculo y razonamiento lógico | [github.com/miralante/calculia](https://github.com/miralante/calculia) |
 | [Ludia](https://ludia.apptonomia.uk/) | Juegos adaptados con reglas, ejercicios y partidas | [github.com/miralante/ludia](https://github.com/miralante/ludia) |
 | [Memofun](https://memofun.apptonomia.uk/) | Tarjetas de memoria con aprendizaje significativo | [github.com/miralante/memofun](https://github.com/miralante/memofun) |
 | [Okeymoney](https://okeymoney.apptonomia.uk/) | Finanzas personales y autonomía cotidiana | [github.com/miralante/okeymoney](https://github.com/miralante/okeymoney) |
 | [Routime](https://routime.apptonomia.uk/) | Actividades para rutinas y vida cotidiana | [github.com/miralante/routime](https://github.com/miralante/routime) |
 | [Sinonimia](https://sinonimia.apptonomia.uk/) | Diccionario en lectura fácil | [github.com/miralante/sinonimia](https://github.com/miralante/sinonimia) |
 | [Teclatlon](https://teclatlon.apptonomia.uk/) | Mecanografía con el teclado físico | [github.com/miralante/teclatlon](https://github.com/miralante/teclatlon) |
-
-La matriz CI/CD común está en la guía de Apptonomia. Este proyecto usa Cloudflare Workers con static assets; consulta su [`CI-CD.md`](CI-CD.md) para la configuración, el despliegue y la recuperación.
-para la guía local.
-
-

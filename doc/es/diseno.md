@@ -1,4 +1,4 @@
-# Diseño de producto y usuario/a tipo
+# Diseño de producto y usuario/persona tipo
 
 > Las **pautas de diseño** de Calculia en un solo sitio: para quién
 > diseñamos, dónde vive el sistema de diseño, qué reglas no se negocian y
@@ -8,9 +8,13 @@
 
 ---
 
-## 1. Para quién diseñamos: el usuario/a tipo
+## 1. Para quién diseñamos: el usuario/persona tipo
 
-El usuario/a tipo de Calculia practica cálculo y razonamiento lógico
+**Regla de interfaz:** la persona usuaria tiene discapacidad intelectual; el término real no debe aparecer en nada que ella vea u oiga (interfaz, `strings.*.js`, páginas about y legal, texto alternativo, voz, contenido de actividades). En la interfaz se usa solo el eufemismo «usuario/persona tipo». Este documento de diseño sí usa «discapacidad intelectual».
+
+**Orientación del diseño:** el diseño parte de las necesidades de personas con discapacidad intelectual; cada pauta de interfaz se valida pensando en ese perfil.
+
+El usuario/persona tipo de Calculia practica cálculo y razonamiento lógico
 **de forma autónoma**. En la práctica son dos perfiles que comparten las
 mismas necesidades de interfaz:
 
@@ -48,10 +52,10 @@ Regla de la suite, fijada en [`CLAUDE.md`](../../CLAUDE.md) y en
 - **"Discapacidad intelectual"** es el término canónico y solo puede
   aparecer en **documentación interna** (este documento, `CLAUDE.md`,
   `SPEC.md`, `tecnico.md`, `roles.md`, `CONTRIBUTING.md`).
-- **"Usuario/a tipo"** es el eufemismo aceptado en las **superficies
+- **"Usuario/persona tipo"** es el eufemismo aceptado en las **superficies
   públicas** (README, talks, redes, notas de prensa).
 - **El producto —lo que lee quien usa la app— no lleva ninguna mención**,
-  ni siquiera "usuario/a tipo". Ni `index.html`, ni `tools/<slug>/`, ni
+  ni siquiera "usuario/persona tipo". Ni `index.html`, ni `tools/<slug>/`, ni
   `strings.<locale>.js`, ni `legal/`. `scripts/checks/check.js` lo verifica y
   falla si aparece un término prohibido en una página visible.
 
@@ -274,7 +278,7 @@ Reglas:
    una estrella y una explicación al cerrar la ronda.
 6. **Las flechas son de la diapositiva; el juego tiene su propio botón.** ←
    → pertenecen al carrusel. El botón que empieza una práctica sigue siendo
-   `btn` primario, como `realContinue` (ver `CLAUDE.md`, *Stage navigation
+   `btn` primario, como `realContinue` (ver §3.8, *Stage navigation
    outranks transition*).
 
 El flujo lo marca `assets/js/activity-flow.js`: escribe `data-slide-kind`
@@ -355,7 +359,7 @@ La propuesta:
 2. **La página declara qué acciones tiene cada pantalla, sin dibujarlas ni moverlas.** `App.flow.set(['restart'])` pide a `suite-chrome.js` que dibuje la barra. «Salir» va siempre como último botón, lo pone el chrome.
 3. **Un solo punto de clic.** Un listener en el documento lee `data-action` y llama al manejador de la acción. Las páginas no conectan cada id a mano.
 4. **La visibilidad se decide por estado.** `App.actions.show(id)` y `App.actions.hide(id)` sustituyen a quitar y poner la clase `hidden` en cada página.
-5. **Las reglas viven en el registro.** La regla de `CLAUDE.md` sobre el carrusel (si la pantalla tiene `.carousel-controls` y la acción lleva a una subetapa, se pinta como `secondary`) se aplica en un solo lugar, en vez de depender de que cada página la recuerde.
+5. **Las reglas viven en el registro.** La regla de §3.8 sobre el carrusel (si la pantalla tiene `.carousel-controls` y la acción lleva a una subetapa, se pinta como `secondary`) se aplica en un solo lugar, en vez de depender de que cada página la recuerde.
 
 **Migración sin romper nada:**
 
@@ -368,6 +372,18 @@ La propuesta:
 **Situación actual.** «Empezar otra vez» está registrado en `assets/js/actions.js` y se pide con `App.actions.html('restart', id)`; lo usan `activity-flow.js`, `temperature` y `los-numeros`. «Salir» lo crea `suite-chrome.js` (`menuButton`) y lo añade al final de `[data-suite-flow-block]`, sobre el pie. El registro solo tiene esa acción: la barra de flujo gestionada por el chrome y `data-action` todavía no existen.
 
 Esta propuesta no cambia el aspecto de los botones, que sigue en §3.1 y §3.2, ni el tamaño táctil de §4, pauta 4.
+
+### 3.8 La navegación por etapas tiene prioridad sobre el paso a una subetapa
+
+Cuando una pantalla tiene su propia navegación de galería (una fila `.carousel-controls` con flechas ← / →), cualquier botón primario de esa misma pantalla que lleve a una **subetapa** de la actividad (por ejemplo «Ver en la vida real», «Siguiente» hacia la siguiente diapositiva del carrusel, «Recuerda» hacia el panel de recordatorio) debe pintarse como `btn-secondary`, no como `btn`. Las flechas del carrusel son la interacción natural de la etapa actual. Un botón primario de «saltar a la subetapa» les quita protagonismo y corta la navegación por la galería, como se observó repetidamente en las pruebas con usuarios.
+
+La regla, como decisión:
+
+- **La pantalla tiene `.carousel-controls` y el botón primario es una transición a una subetapa**: se degrada ese botón a `btn-secondary`. Ejemplos: `introContinue` / `introNext` en `shapes`, `scale`, `ordinals`; `famousNextBtn` en `ordinals`, `mental-math`, `roman-numerals`; `btnRealExamples` en `trigonometry`; `introNext` en `mental-math`, `roman-numerals`.
+- **La pantalla tiene `.carousel-controls` y el botón primario inicia el juego real** (por ejemplo `realContinue`, «Empezar a practicar →»): se mantiene `btn`. La persona ha terminado el carrusel y elige empezar la prueba, que es el momento adecuado para una acción primaria.
+- **La pantalla no tiene `.carousel-controls`**: los botones primarios siguen siendo primarios. Ejemplos: `referenceNext` en `ordinals`, `mental-math`, `roman-numerals` (el panel de recordatorio antes del juego); la familia `btnStart` en `odd-one-out`, `patterns`, `stories`; `learnStart` en `clock`; los botones de práctica en `math-tables` (`#practiceModes`).
+
+La comprobación es estructural, no basada en la etiqueta: se cuenta `.carousel-controls` en el mismo `<section>` que el botón primario. Si el recuento es al menos 1 y el botón es una transición a subetapa, se degrada. Las clases son `class="btn btn-secondary"` (la regla está en `assets/css/components.css`). Los botones a degradar no pueden compartir una clase propia, así que el `index.html` de cada actividad lista el botón afectado por su id.
 
 ## 4. Las pautas de diseño, en lista
 
@@ -590,4 +606,4 @@ tokens el resultado sale limpio sin tocar nada.
 | [`guia-crear-elementos.md`](guia-crear-elementos.md) | Receta para crear una actividad nueva |
 | [`actividades.md`](actividades.md) | Catálogo de las 30 actividades |
 | [`roles.md`](roles.md) | Quién decide qué |
-| [`../../CLAUDE.md`](../../CLAUDE.md) | Normas de la suite, incluida la regla de "usuario/a tipo" |
+| [`../../CLAUDE.md`](../../CLAUDE.md) | Normas de la suite, incluida la regla de "usuario/persona tipo" |

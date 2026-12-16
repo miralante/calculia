@@ -366,6 +366,24 @@ Two options let an activity use the 'options' mode without copying its flow:
   practice; «A por más» is its `after` hook (`celebrate(message, after, line)`), and
   closing it brings out the screen of results with the three powers of the round.
 
+#### 2.2.3.2 One question per slide, and the achievement screen
+
+Every test shows **one question per slide** (the `'options'` mode of `assets/js/activity-flow-options.js`). The explanation, the real-life examples and the test are the same three stages in every activity. The test is a slide per question, each with its own check, and the round ends on the achievement screen. The former `sheet` mode, which showed the whole round on one page, was replaced by `'options'`. Since then, `date-format`, `lines`, `primes`, `time-convert`, `shapes`, `time-compare` and `time-durations` also use `'options'`, and no activity uses `test: 'sheet'`.
+
+The achievement screen is the only closing screen of a round. Each round ends with the achievement screen (`App.feedback.celebrate`; the suite block is in `assets/js/feedback.js`, canonical in `apptonomia/scripts/suite/celebrate.js`): a congratulation, the progress line (`App.feedback.starsGoal`), and the button **«A por más»**, which starts another round or the next step of a chain. There is no timer and no separate end screen (`screenEnd`, `screenFinish`, `endNextStep`, `#endSummary`): do not reintroduce them. The header «← Volver» stays as the only exit. The flows give this screen for free: `activity-flow-options.js`, `activity-flow-gallery.js` and `word-problems.js` call it. Hand-written activities call `glue.endRound()` from `App.activityGlue` and pass `again` in the host object (the round to start on «A por más»).
+
+The achievement carries only the short congratulation (the star, and at most `feedback.success`, «¡Muy bien!») plus the progress line. The explanation and its list stay on the page, never in the achievement message. `scripts/checks/check-achievement.js` (a copy of the suite's `apptonomia/scripts/suite/check-achievement.js`) fails when a `celebrate(...)` call carries the explanation.
+
+#### 2.2.3.3 The removed sheet mode (reference)
+
+The sheet mode (`'sheet'`, with `assets/js/activity-flow-sheet.js` and `assets/js/sheet-test.js`) was removed: no activity used it. These notes describe how it worked, as a reference for a future whole-round test:
+
+- `checkAnswers` refuses to verify while at least one question is unanswered. The sheet scrolls to the first unanswered card, shakes it and returns without updating progress. The **Comprobar** button verifies every answer in place: right answers lock with ✅, and a missed question shows its socratic hint, never the correct answer, and stays open for another try (SPEC §3.8). **Otra ronda** starts again without going through a `screenEnd`. Stars and round counters are scored on the first **Comprobar** only; retries add no stars.
+- `startRound` pre-generates all the questions for the level via `GENERATORS` and shuffles them once. The order of the options inside each question is already randomised by the generators, so the sheet had two layers of randomness: question order (per round) and option order (fixed at generation time). The same key goes to `App.utils.drawRoundReset()` at the start of each round.
+- `progress.stars` increases by `roundCorrect` (the number of correct answers, not of answered questions) once `checkAnswers` succeeds. `progress.completedRounds` increases by 1 on the same event. `#screenEnd` is no longer reached between rounds.
+- `children` is a banned word in this repo (see the `children` term in `scripts/checks/check.js`), so DOM access uses `querySelectorAll('.test-sheet-card')`, not `.children`.
+- The Shapes round dropped the two questions that asked the learner to fold an open net in their head: `fromNet` and `solidParts` with `net: 'pyramid'`. They were too hard for the target user. Their generators and strings are kept in place; see the comment block in `tools/shapes/data.js`.
+
 #### 2.2.4 Activity skeletons: general, teach–real life–test, and play
 
 Every activity is built from two layers. The **general skeleton** is the

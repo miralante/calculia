@@ -387,6 +387,24 @@ Dos opciones permiten usar el modo 'options' sin copiar su flujo:
   (`celebrate(mensaje, after, línea)`), y al cerrarlo sale la pantalla de los
   resultados con las tres potencias de la ronda.
 
+#### 2.2.3.2 Una pregunta por diapositiva, y la pantalla de logro
+
+Cada prueba muestra **una pregunta por diapositiva** (el modo `'options'` de `assets/js/activity-flow-options.js`). La explicación, los ejemplos de vida real y la prueba son las mismas tres etapas en toda actividad. La prueba es una diapositiva por pregunta, cada una con su propia comprobación, y la ronda termina en la pantalla de logro. El antiguo modo `sheet`, que mostraba la ronda entera en una página, fue sustituido por `'options'`. Desde entonces, `date-format`, `lines`, `primes`, `time-convert`, `shapes`, `time-compare` y `time-durations` también usan `'options'`, y ninguna actividad usa `test: 'sheet'`.
+
+La pantalla de logro es la única pantalla de cierre de una ronda. Cada ronda termina en la pantalla de logro (`App.feedback.celebrate`; el bloque de la suite está en `assets/js/feedback.js`, y el canónico en `apptonomia/scripts/suite/celebrate.js`): una felicitación, la línea de progreso (`App.feedback.starsGoal`) y el botón **«A por más»**, que empieza otra ronda o el siguiente paso de una cadena. No hay temporizador ni pantalla final aparte (`screenEnd`, `screenFinish`, `endNextStep`, `#endSummary`): no volver a introducirlos. La cabecera «← Volver» sigue siendo la única salida. Los flujos dan esta pantalla gratis: `activity-flow-options.js`, `activity-flow-gallery.js` y `word-problems.js` la llaman. Las actividades escritas a mano llaman a `glue.endRound()` desde `App.activityGlue` y pasan `again` en el objeto host (la ronda con la que empezar al pulsar «A por más»).
+
+La pantalla de logro lleva solo la felicitación corta (la estrella y, como mucho, `feedback.success`, «¡Muy bien!») más la línea de progreso. La explicación y su lista se quedan en la página, nunca en el mensaje de logro. `scripts/checks/check-achievement.js` (una copia de `apptonomia/scripts/suite/check-achievement.js` de la suite) falla cuando una llamada a `celebrate(...)` incluye la explicación.
+
+#### 2.2.3.3 El modo hoja eliminado (referencia)
+
+El modo hoja (`'sheet'`, con `assets/js/activity-flow-sheet.js` y `assets/js/sheet-test.js`) se eliminó: ninguna actividad lo usaba. Estas notas describen cómo funcionaba, como referencia para una futura prueba de ronda completa:
+
+- `checkAnswers` se niega a verificar mientras haya al menos una pregunta sin contestar. La hoja hace scroll a la primera tarjeta sin contestar, la sacude y vuelve sin actualizar el progreso. El botón **Comprobar** verifica cada respuesta en su sitio: las respuestas correctas se bloquean con ✅, y una pregunta fallida muestra su pista socrática, nunca la respuesta correcta, y queda abierta para otro intento (SPEC §3.8). **Otra ronda** empieza de nuevo sin pasar por un `screenEnd`. Las estrellas y los contadores de ronda se puntúan solo en el primer **Comprobar**; los reintentos no suman estrellas.
+- `startRound` genera de antemano todas las preguntas del nivel mediante `GENERATORS` y las baraja una vez. El orden de las opciones dentro de cada pregunta ya lo aleatorizan los generadores, así que la hoja tenía dos capas de aleatoriedad: el orden de las preguntas (por ronda) y el orden de las opciones (fijo al generarse). La misma clave se pasa a `App.utils.drawRoundReset()` al inicio de cada ronda.
+- `progress.stars` aumenta en `roundCorrect` (el número de respuestas correctas, no de preguntas contestadas) cuando `checkAnswers` tiene éxito. `progress.completedRounds` aumenta en 1 en ese mismo evento. `#screenEnd` ya no se alcanza entre rondas.
+- `children` es una palabra prohibida en este repositorio (ver el término `children` en `scripts/checks/check.js`), así que el acceso al DOM usa `querySelectorAll('.test-sheet-card')`, no `.children`.
+- La ronda de Formas eliminó las dos preguntas que pedían plegar mentalmente una plantilla abierta: `fromNet` y `solidParts` con `net: 'pyramid'`. Eran demasiado difíciles para la persona usuaria objetivo. Sus generadores y sus cadenas se conservan en su sitio; ver el bloque de comentario en `tools/shapes/data.js`.
+
 #### 2.2.4 Esqueletos de actividad: general, enseñar–vida real–test y juegos
 
 Cada actividad se construye en dos capas. El **esqueleto general** es la parte

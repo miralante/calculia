@@ -41,6 +41,10 @@ for it to work, the design is wrong.
 
 ### 1.2 How this audience is named
 
+**Interface rule:** the end user has an intellectual disability; the real term must never appear in anything the user sees or hears (UI, `strings.*.js`, about and legal pages, alt text, voice, activity content). The interface uses only the euphemism "usuario/persona tipo". This design document uses the real term.
+
+**Design orientation:** design starts from the needs of people with intellectual disability; every interface guideline is checked against that profile.
+
 Suite-wide rule, set in [`CLAUDE.md`](../../CLAUDE.md) and
 [`SPEC.md`](SPEC.md) §4:
 
@@ -274,7 +278,7 @@ Rules:
    when the round closes.
 6. **The arrows belong to the slide; the game has its own button.** ← → belong to
    the carousel. The button that starts a practice stays a primary `btn`, like
-   `realContinue` (see `CLAUDE.md`, *Stage navigation outranks transition*).
+   `realContinue` (see §3.8 below).
 
 `assets/js/activity-flow.js` sets `data-slide-kind` (`static`, `animated` or
 `game`) on the explanation screen.
@@ -352,7 +356,7 @@ The proposal:
 2. **A page declares which actions a screen has, without drawing or moving them.** `App.flow.set(['restart'])` asks `suite-chrome.js` to draw the bar. "Exit" always comes last; the chrome puts it there.
 3. **One click point.** A listener on the document reads `data-action` and calls the action's handler. Pages do not wire each id by hand.
 4. **Visibility is decided by state.** `App.actions.show(id)` and `App.actions.hide(id)` replace adding and removing the `hidden` class on each page.
-5. **The rules live in the registry.** The carousel rule in `CLAUDE.md` (if the screen has `.carousel-controls` and the action leads to a sub-stage, it is drawn as `secondary`) is applied in one place, instead of depending on each page remembering it.
+5. **The rules live in the registry.** The carousel rule in §3.8 (if the screen has `.carousel-controls` and the action leads to a sub-stage, it is drawn as `secondary`) is applied in one place, instead of depending on each page remembering it.
 
 **Migrating without breaking anything:**
 
@@ -365,6 +369,18 @@ The proposal:
 **Current situation.** "Start over" is registered in `assets/js/actions.js` and requested with `App.actions.html('restart', id)`; it is used by `activity-flow.js`, `temperature` and `los-numeros`. "Exit" is created by `suite-chrome.js` (`menuButton`) and appended to the end of `[data-suite-flow-block]`, above the footer. The registry holds only that action: the flow bar managed by the chrome and `data-action` do not exist yet.
 
 This proposal does not change the look of the buttons, which stays in §3.1 and §3.2, nor the touch size in §4, guideline 4.
+
+### 3.8 Stage navigation outranks the transition to a sub-stage
+
+When a screen has its own gallery navigation (a `.carousel-controls` row with ← / → arrows), any primary button on that same screen that leads to a **sub-stage** of the activity (for example «Ver en la vida real», «Siguiente» to the next carousel slide, «Recuerda» to the reminder panel) must be styled as `btn-secondary`, not `btn`. The carousel arrows are the natural interaction of the current stage. A primary "jump to the sub-stage" button outshines them and short-circuits the gallery browsing, as observed repeatedly in user testing.
+
+The rule, as a decision:
+
+- **The screen has `.carousel-controls` and the primary button is a transition to a sub-stage**: demote that button to `btn-secondary`. Examples: `introContinue` / `introNext` in `shapes`, `scale`, `ordinals`; `famousNextBtn` in `ordinals`, `mental-math`, `roman-numerals`; `btnRealExamples` in `trigonometry`; `introNext` in `mental-math`, `roman-numerals`.
+- **The screen has `.carousel-controls` and the primary button starts the actual game** (for example `realContinue`, «Empezar a practicar →»): keep it `btn`. The learner has finished the carousel and is choosing to begin the test, which is the right moment for a primary action.
+- **The screen has no `.carousel-controls`**: keep primary buttons primary. Examples: `referenceNext` in `ordinals`, `mental-math`, `roman-numerals` (the reminder panel before the game); the `btnStart` family in `odd-one-out`, `patterns`, `stories`; `learnStart` in `clock`; the practice buttons in `math-tables` (`#practiceModes`).
+
+The check is structural, not label-based: count `.carousel-controls` in the same `<section>` as the primary button. If the count is at least 1 and the button is a sub-stage transition, demote it. The classes are `class="btn btn-secondary"` (the rule is in `assets/css/components.css`). The buttons to demote cannot share a custom class, so each activity's `index.html` lists the affected button by id.
 
 ## 4. The design guidelines, as a list
 
