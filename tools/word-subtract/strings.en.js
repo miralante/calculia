@@ -7,16 +7,9 @@
 
   App.i18n.register({
     title: '➖ Subtracting problems',
-    instruction: 'Read the problem and type the answer with the keys.',
+    instruction: 'Read the problem and type the answer.',
     explain: '{a} − {b} = {r}: {r} are left.',
     hint: '🤔 Is something taken away, or are we asked how many are missing? Then subtract.',
-    typeAnswer: 'First type the answer with the keys.',
-    checkAnswer: 'Check the answer',
-    eraseDigit: 'Erase the last digit',
-    next: 'Next →',
-    endTitle: 'You have finished',
-    endSummary: 'You got {n} of {total} right the first time. You now have {stars} {starsWord}.',
-    btnMenu: 'Back to the start',
 
     problems: {
       1: 'You had {a} biscuits and you eat {b}. How many are left?',

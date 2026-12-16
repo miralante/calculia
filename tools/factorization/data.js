@@ -14,6 +14,8 @@ var DATA = {
     { id: 6, icon: '🌳', a: 45, b: 0, answer: '3 × 3 × 5', wrong: ['5 × 9', '3 × 15'] },
     /* Factorial numbers: 4! = 24 and 5! = 120. Their prime factors come from the product 4 × 3 × 2 × 1 and 5 × 4 × 3 × 2 × 1. */
     { id: 7, icon: '❗', a: '4!', b: 0, answer: '2 × 2 × 2 × 3', wrong: ['4 × 6', '2 × 12'] },
-    { id: 8, icon: '❗', a: '5!', b: 0, answer: '2 × 2 × 2 × 3 × 5', wrong: ['5 × 24', '2 × 60'] }
+    { id: 8, icon: '❗', a: '5!', b: 0, answer: '2 × 2 × 2 × 3 × 5', wrong: ['5 × 24', '2 × 60'] },
+    { id: 9, icon: '🌳', a: 28, b: 0, answer: '2 × 2 × 7', wrong: ['4 × 7', '2 × 14'] },
+    { id: 10, icon: '🌳', a: 42, b: 0, answer: '2 × 3 × 7', wrong: ['6 × 7', '2 × 21'] }
   ]
 };

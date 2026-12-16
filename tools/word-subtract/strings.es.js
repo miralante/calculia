@@ -7,16 +7,9 @@
 
   App.i18n.register({
     title: '➖ Problemas de restar',
-    instruction: 'Lee el problema y escribe la respuesta con los botones.',
+    instruction: 'Lee el problema y escribe la respuesta.',
     explain: '{a} − {b} = {r}: quedan {r}.',
     hint: '🤔 ¿Se quita algo o se pregunta cuánto falta? Entonces se resta.',
-    typeAnswer: 'Escribe primero la respuesta con los botones.',
-    checkAnswer: 'Comprobar la respuesta',
-    eraseDigit: 'Borrar la última cifra',
-    next: 'Siguiente →',
-    endTitle: 'Has terminado',
-    endSummary: 'Has acertado {n} de {total} a la primera. Ahora tienes {stars} {starsWord}.',
-    btnMenu: 'Volver al inicio',
 
     problems: {
       1: 'Tenías {a} galletas y te comes {b}. ¿Cuántas te quedan?',

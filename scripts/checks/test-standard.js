@@ -2,7 +2,7 @@
 /* Checks: the test of every activity page is built on the standard test (CLAUDE.md, "One
    question per slide"): the engine's options mode, assets/js/activity-flow-options.js. A page
    has a test when it loads that engine, a test of its own (a family module
-   such as algebra-activity.js or word-problems.js), or writes a #screenTest section by hand.
+   such as algebra-activity.js), or writes a #screenTest section by hand.
    A page is on the standard when it loads the engine and nothing of its own.
 
    PENDING lists the pages that still use their own test code. The check fails when:
@@ -12,13 +12,12 @@
    */
 
 var PENDING = [
-  'clock', 'factorization', 'head-math-decompose', 'head-math-divide', 'head-math-steps',
-  'math-tables', 'mental-math-groups', 'puzzle', 'quantities', 'stories', 'word-add',
-  'word-divide', 'word-multiply', 'word-subtract'
+  'clock', 'head-math-decompose', 'head-math-divide', 'head-math-steps', 'math-tables',
+  'mental-math-groups', 'puzzle', 'quantities', 'stories'
 ];
 
 var ENGINE = /activity-flow-options\.js/;
-var OWN_TEST = /head-math-activity\.js|word-problems\.js/;
+var OWN_TEST = /head-math-activity\.js/;
 
 module.exports = function (ctx) {
   var fs = ctx.fs, path = ctx.path, ROOT = ctx.ROOT;

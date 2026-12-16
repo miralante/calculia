@@ -7,16 +7,9 @@
 
   App.i18n.register({
     title: '➗ Problemas de dividir',
-    instruction: 'Lee el problema y escribe la respuesta con los botones.',
+    instruction: 'Lee el problema y escribe la respuesta.',
     explain: '{a} ÷ {b} = {r}: a cada uno le tocan {r}.',
     hint: '🤔 ¿Se reparte en partes iguales o se cuentan grupos? Entonces se divide.',
-    typeAnswer: 'Escribe primero la respuesta con los botones.',
-    checkAnswer: 'Comprobar la respuesta',
-    eraseDigit: 'Borrar la última cifra',
-    next: 'Siguiente →',
-    endTitle: 'Has terminado',
-    endSummary: 'Has acertado {n} de {total} a la primera. Ahora tienes {stars} {starsWord}.',
-    btnMenu: 'Volver al inicio',
 
     problems: {
       1: 'Tienes {a} galletas y las repartes entre {b} amigos, todos igual. ¿Cuántas le tocan a cada uno?',

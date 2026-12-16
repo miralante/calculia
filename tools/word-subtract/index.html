@@ -11,8 +11,6 @@
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/locale-picker.css">
-  <link rel="stylesheet" href="../../assets/css/word-problems.css">
-  <link rel="stylesheet" href="styles.css">
 </head>
 <body data-suite-kind="activity">
   <div class="container">
@@ -24,25 +22,10 @@
       <span class="stars" data-suite-stars id="stars">0 ⭐</span>
     </header>
     <main id="content" class="suite-main">
-
-    <section id="screenTest" data-body="screenTest" class="stack screen-body">
-      <div class="row center-row">
-        <p data-suite-instruction class="instruction" data-i18n="instruction">Lee el problema y elige la respuesta.</p>
-      </div>
-      <div class="progress-bar" data-suite-progress id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
-      <article class="card problem-card">
-        <div class="problem-icon" id="problemIcon" aria-hidden="true"></div>
-        <p class="problem-statement" id="statement"></p>
-        <div class="problem-options" id="options"></div>
-        <div class="response-block"><p class="feedback hidden" id="feedback" aria-live="polite"></p></div>
-        <div class="help-block row explanation hidden" id="ayudaProblema"></div>
-      </article>
-      <div class="row sheet-actions">
-        <button type="button" class="btn hidden" id="btnNext" data-i18n="next" data-suite-flow-button>Siguiente →</button>
-      </div>
-    </section>
-
-
+      <p data-suite-instruction class="instruction" data-i18n="instruction">Lee el problema y escribe la respuesta con los botones.</p>
+      <div class="progress-bar" id="progressBar" data-suite-progress role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
+      <!-- The explanation and the test are built by assets/js/activity-flow.js into this element. -->
+      <div id="activity"></div>
     </main>
     <div data-suite-flow-block data-suite-up="../../"></div>
     <footer data-suite-footer data-suite-base="../../" data-suite-contact="hello@apptonomia.uk"></footer>
@@ -59,6 +42,11 @@
   <script src="strings.es.js"></script>
   <script src="strings.en.js"></script>
   <script src="data.js"></script>
+  <script src="../../assets/js/activity-core.js"></script>
+  <script src="../../assets/js/actions.js"></script>
+  <script src="../../assets/js/activity-flow.js"></script>
+  <script src="../../assets/js/shuffle-engine.js"></script>
+  <script src="../../assets/js/activity-flow-options.js"></script>
   <script src="../../assets/js/word-problems.js"></script>
   <script src="app.js"></script>
   <script src="../../assets/js/sw-register.js"></script>

@@ -361,7 +361,7 @@ or the next step of a chain. There is no timer and no separate end screen
 The header «← Volver» stays as the only exit.
 
 The flows give this screen for free: `activity-flow-options.js` and
-`activity-flow-gallery.js` call it, and `word-problems.js` too. Hand-rolled activities
+`activity-flow-gallery.js` call it. Hand-rolled activities
 count the round (`progress.completedRounds += 1`) and call
 `App.activityCore.celebrate(progress, TOOL_ID, null, onAgain)`, where `onAgain` is the round
 to start on "A por más" (or null).

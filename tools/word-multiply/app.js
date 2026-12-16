@@ -1,17 +1,15 @@
 /* ============================================================
-   Calculia — Problemas de multiplicar.
-   The ten problems are in data.js and their texts in
-   strings.<locale>.js. The shared engine (assets/js/word-problems.js)
-   shows them, scores them and ends the round.
+   Calculia — word-multiply.
+   The ten problems are in data.js and their texts in strings.<locale>.js. The
+   three-stage flow (assets/js/activity-flow.js) builds the test; word-problems.js
+   gives it the questions.
    ============================================================ */
 (function () {
   'use strict';
 
-  App.wordProblems.setup({
+  App.activityFlow.setup(App.wordProblems.flowConfig({
     toolId: 'word-multiply',
-    answer: 'keypad',
-    buildRound: function () {
-      return App.utils.shuffle(DATA.problems.slice());
-    }
-  });
+    icon: '✖️',
+    typed: true
+  }));
 })();

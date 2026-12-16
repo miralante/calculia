@@ -22,7 +22,7 @@ const PER_ROUND = 10;
 /* Of the ten questions of a round, at least this many must change their numbers in the next one. */
 const MIN_CHANGED = 5;
 const ENGINE = /activity-flow-options\.js/;
-const OWN_TEST = /algebra-activity\.js|calendar-activity\.js|charts-activity\.js|fractions-activity\.js|geometry-activity\.js|head-math-activity\.js|measures-activity\.js|mental-math-activity\.js|money-activity\.js|numbers-activity\.js|word-problems\.js/;
+const OWN_TEST = /algebra-activity\.js|calendar-activity\.js|charts-activity\.js|fractions-activity\.js|geometry-activity\.js|head-math-activity\.js|measures-activity\.js|mental-math-activity\.js|money-activity\.js|numbers-activity\.js/;
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',

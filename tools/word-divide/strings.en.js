@@ -7,16 +7,9 @@
 
   App.i18n.register({
     title: '➗ Dividing problems',
-    instruction: 'Read the problem and type the answer with the keys.',
+    instruction: 'Read the problem and type the answer.',
     explain: '{a} ÷ {b} = {r}: each one gets {r}.',
     hint: '🤔 Are things shared into equal parts, or are groups counted? Then divide.',
-    typeAnswer: 'First type the answer with the keys.',
-    checkAnswer: 'Check the answer',
-    eraseDigit: 'Erase the last digit',
-    next: 'Next →',
-    endTitle: 'You have finished',
-    endSummary: 'You got {n} of {total} right the first time. You now have {stars} {starsWord}.',
-    btnMenu: 'Back to the start',
 
     problems: {
       1: 'You have {a} biscuits and share them among {b} friends, all the same. How many does each friend get?',

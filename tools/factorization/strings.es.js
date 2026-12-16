@@ -11,10 +11,6 @@
     instruction: 'Elige la descomposición en factores primos.',
     explain: '{a} = {r}: sus factores primos son {r}.',
     hint: '🤔 Divide entre 2, 3, 5… hasta que solo queden números primos.',
-    next: 'Siguiente →',
-    endTitle: 'Has terminado',
-    endSummary: 'Has acertado {n} de {total} a la primera. Ahora tienes {stars} {starsWord}.',
-    btnMenu: 'Volver al inicio',
 
     problems: {
       1: '¿Cuáles son los factores primos de {a}?',
@@ -24,7 +20,9 @@
       5: '¿Cuáles son los factores primos de {a}?',
       6: '¿Cuáles son los factores primos de {a}?',
       7: '¿Cuáles son los factores primos de {a}?',
-      8: '¿Cuáles son los factores primos de {a}?'
+      8: '¿Cuáles son los factores primos de {a}?',
+      9: '¿Cuáles son los factores primos de {a}?',
+      10: '¿Cuáles son los factores primos de {a}?'
     }
   }, 'es');
 })();
