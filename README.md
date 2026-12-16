@@ -53,9 +53,7 @@ Each goal is backed by a section of [`doc/en/SPEC.md`](doc/en/SPEC.md).
 
 ## 👥 Audience & roles
 
-Calculia is designed for the **typical user profile** (usuario/persona tipo): anyone
-who wants to practise on their own device, with no account and no pressure. The three
-roles are defined once, in [`doc/en/roles.md`](doc/en/roles.md). For this repository:
+Calculia is designed for the **typical user profile** (usuario/persona tipo): anyone who wants to practise on their own device, with no account and no pressure. The three roles are defined once, in [`doc/en/roles.md`](doc/en/roles.md). For this repository:
 
 | Role | What they do here |
 |---|---|
