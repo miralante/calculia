@@ -66,6 +66,8 @@
     toolId: TOOL_ID,
     test: 'options',
     socratic: true,
+    /* No slides here: there is nothing to review, so the test has no review button. */
+    review: 'none',
     testVisualClass: 'serie',
     activities: [{ id: TOOL_ID, picto: '🔵', name: t('title'), detail: t('instruction'), levels: bank().levels }],
     /* The old progress counted the rounds in completedRounds only: those rounds are this

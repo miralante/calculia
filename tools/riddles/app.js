@@ -17,6 +17,8 @@
     toolId: TOOL_ID,
     test: 'options',
     socratic: true,
+    /* No slides here: there is nothing to review, so the test has no review button. */
+    review: 'none',
     activities: [{ id: TOOL_ID, picto: '🧩', name: t('title'), detail: t('instruction') }],
     buildRound: function () {
       return App.utils.shuffle(bank()).slice(0, PER_ROUND);
