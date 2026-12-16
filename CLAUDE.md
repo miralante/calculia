@@ -364,15 +364,10 @@ check.js does not carry them yet, because a new app has no SEO head. The
 canonical source for the policy is the metaproject's guide §7.
 
 ### B.6 Stars (shared engine)
+
 If the app shows stars, use the shared engine `assets/js/stars-engine.js` (`window.ApptonomiaStars`). Its rules are the same in every app: an achievement at every multiple of 10, and the next goal is the nearest multiple of 5 above the total. Do not copy the logic. The file is identical in every app and the metaproject maintains it: `node apptonomia/scripts/suite/sync-stars-engine.js --apply`.
 
 Keep the phrases in the app's locale strings and render the goal line with `ApptonomiaStars.goal(el, total, strings)`. Where the app keeps its last celebrated total, pass that storage key to `ApptonomiaStars.useStorageKey(key)` so the ⚙️ drawer's reset clears it too. Add a `.stars-goal` class (display block, slightly smaller) to the app's shared stylesheet.
-
-The flows give this screen for free: `activity-flow-options.js` and
-`activity-flow-gallery.js` call it. Hand-rolled activities
-count the round (`progress.completedRounds += 1`) and call
-`App.activityCore.celebrate(progress, TOOL_ID, null, onAgain)`, where `onAgain` is the round
-to start on "A por más" (or null).
 
 The achievement screen uses the phrase `core.starEarned` ("You earned a star!") as its congratulation. Define it in the locale strings.
 
