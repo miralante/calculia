@@ -90,7 +90,7 @@ location.
 
 #### What this is
 
-Calculia is a static, dependency-free web app with 29 activities for practising math and logical reasoning. See [`doc/en/spec.md`](doc/en/spec.md) (or [`doc/es/spec.md`](doc/es/spec.md)) for the full product definition — target audience, accessibility rules and the activity catalogue. It is the source of truth, not this file.
+Calculia is a sibling of Apptonomia and inherits the suite's accessibility-first, no-pressure, easy-read design language. Its scope is calculation and reasoning only (see Project-specific rules). The audience, accessibility rules and activity catalogue are defined in [`doc/en/spec.md`](doc/en/spec.md) (or [`doc/es/spec.md`](doc/es/spec.md)), which is the source of truth, not this file.
 
 ## Scripts layout (suite-wide)
 
