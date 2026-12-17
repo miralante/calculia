@@ -41,20 +41,7 @@ Use this repository's configured test commands. See the
 for the full test matrix, release steps, and Cloudflare deployment process.
 
 ## About this project
-Calculia is a static, dependency-free web app with 29 activities for
-practicing math and logical reasoning: Numbers, Shapes, Geometry, Trigonometry, Same shapes, Fractions, Measures, Scale,
-Subtraction and Mental Math, Money, Percentages, Math Tables, Exact groups, Quick sums, Quantities, Roman
-Numerals, Problems, Up and down (positives and negatives), The balance, Data and charts, The Calendar, Riddles, Patterns,
-The Wallet, The Clock, Stories, What Doesn't Belong?, and Puzzle. See
-[`doc/en/SPEC.md`](doc/en/SPEC.md) (or [`doc/es/SPEC.md`](doc/es/SPEC.md))
-for the full product definition — target audience, accessibility rules,
-and non-negotiable product principles.
-
-Calculia is a sibling project to Apptonomia (a broader
-occupational-therapy activity suite): its scope is calculation and
-reasoning specifically, not the 6 classic board games (chess, checkers,
-dominoes, tic-tac-toe, visual sudoku, connect four) that are part of
-Apptonomia's activity catalog instead.
+Calculia is a static, dependency-free web app of math and logical-reasoning activities for practice, and a sibling of Apptonomia. The activity list and the full product definition (audience, accessibility rules, non-negotiable principles) are in [`doc/en/spec.md`](doc/en/spec.md) (or [`doc/es/spec.md`](doc/es/spec.md)).
 
 ## Other projects in the Apptonomia suite
 
@@ -93,7 +80,7 @@ location.
 
 | Topic | Canonical source |
 |---|---|
-| Product, audience, accessibility rules, non-negotiable principles | [`doc/en/SPEC.md`](doc/en/SPEC.md) ↔ [`doc/es/SPEC.md`](doc/es/SPEC.md) |
+| Product, audience, accessibility rules, non-negotiable principles | [`doc/en/spec.md`](doc/en/spec.md) ↔ [`doc/es/spec.md`](doc/es/spec.md) |
 | Project roles (user, support, build) and who reads what first | [`doc/en/roles.md`](doc/en/roles.md) ↔ [`doc/es/roles.md`](doc/es/roles.md) |
 | Architecture, structure, APIs, tests, deploy | *(structure, activity anatomy, APIs, tests, deploy)* [`doc/en/technical.md`](doc/en/technical.md) ↔ [`doc/es/tecnico.md`](doc/es/tecnico.md) |
 | Internationalization | *(App.i18n core, formatting, adding a language)* [`doc/en/I18N.md`](doc/en/I18N.md) ↔ [`doc/es/I18N.md`](doc/es/I18N.md) |
@@ -103,7 +90,7 @@ location.
 
 #### What this is
 
-Calculia is a static, dependency-free web app with 29 activities for practising math and logical reasoning. See [`doc/en/SPEC.md`](doc/en/SPEC.md) (or [`doc/es/SPEC.md`](doc/es/SPEC.md)) for the full product definition — target audience, accessibility rules and the activity catalogue. It is the source of truth, not this file.
+Calculia is a static, dependency-free web app with 29 activities for practising math and logical reasoning. See [`doc/en/spec.md`](doc/en/spec.md) (or [`doc/es/spec.md`](doc/es/spec.md)) for the full product definition — target audience, accessibility rules and the activity catalogue. It is the source of truth, not this file.
 
 ## Scripts layout (suite-wide)
 
@@ -186,7 +173,7 @@ belongs to the in-flight work before adding new changes.
 
 1. Classify the task with the canonical-sources table in §A.1.
 2. Read the relevant sections and the affected code files.
-3. For UI, content, or activities, always check `SPEC.md` §3–§4 and
+3. For UI, content, or activities, always check `spec.md` §3–§4 and
    `technical.md` §5.
 4. Closed project plan lives in `git log`. The canonical doc to use
    depends on the topic, not on an external roadmap.
@@ -396,9 +383,10 @@ Every app follows the same general rewards policy; only what is rewarded and the
 | Coverage and therapeutic guidance | [`doc/en/team.md`](doc/en/team.md) ↔ [`doc/es/equipo.md`](doc/es/equipo.md) |
 | Contents / TOC | [`doc/en/contents.md`](doc/en/contents.md) ↔ [`doc/es/contenidos.md`](doc/es/contenidos.md) |
 | Doc index | [`doc/en/index.md`](doc/en/index.md) ↔ [`doc/es/indice.md`](doc/es/indice.md) |
+
+**Scope.** Calculia covers calculation and reasoning only. The six classic board games (chess, checkers, dominoes, tic-tac-toe, visual sudoku, connect four) are part of Apptonomia's activity catalogue, not of this app.
 | Quick guide | [`doc/en/quick-guide.md`](doc/en/quick-guide.md) ↔ [`doc/es/guia-rapida.md`](doc/es/guia-rapida.md) |
 
-Rules that only this app has. Keep them short: a long procedure or ruleset moves to the technical or internal guide, in both languages (§A.4).
 
 ### Shared components (this app)
 
@@ -441,7 +429,7 @@ Adopted AAA criteria that this app honours:
 - **1.4.6 Contrast (Enhanced)**: Okeymoney's verified pairs (`#F2F4F8` on `#161A21` = 14.6:1, `#B7BDC9` on `#161A21` = 8.4:1) already meet AAA; this project aims at the same ratio when its token palette is next touched.
 - **1.4.1 Use of Color**: every feedback state (success / hint / error / lock) also uses shape, icon, text or sound. `App.feedback.success()`, `App.feedback.encourage()` and `App.feedback.lockUntilAck()` already encode this.
 
-The product-facing wording in `doc/en/SPEC.md` §3.5 / §5 / §6 (and the Spanish mirror in `doc/es/SPEC.md`) uses the literal phrase **"WCAG AA minimum, AAA whenever possible"**.
+The product-facing wording in `doc/en/spec.md` §3.5 / §5 / §6 (and the Spanish mirror in `doc/es/spec.md`) uses the literal phrase **"WCAG AA minimum, AAA whenever possible"**.
 
 Interface rule, as it applies here: `strings.*.js`, `about/`, `legal/`, voice, alt text and activity content. The rule for public surfaces (where each term may appear and why) is in [`doc/en/spec.md` §4.1](doc/en/spec.md) (mirror [`doc/es/spec.md` §4.1](doc/es/spec.md)). Read it before writing any text the public can read.
 

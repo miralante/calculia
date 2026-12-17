@@ -68,7 +68,7 @@ usuario.
 
 Acierto → mensaje de ánimo y una estrella; error → mensaje de
 ánimo y reintento ilimitado. **No hay puntuación negativa** en
-ningún sitio — ver [`SPEC.md`](SPEC.md) §3.1.
+ningún sitio — ver [`spec.md`](spec.md) §3.1.
 
 ## 7. Ganar estrellas
 
@@ -104,7 +104,7 @@ Calculia.
 
 ## 12. Más ayuda
 
-- Producto: [`SPEC.md`](SPEC.md).
+- Producto: [`spec.md`](spec.md).
 - Arquitectura: [`tecnico.md`](tecnico.md).
 - Catálogo de actividades: [`actividades.md`](actividades.md).
 - Para familias y terapeutas: [`equipo.md`](equipo.md).

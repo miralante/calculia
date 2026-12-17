@@ -2,7 +2,7 @@
 
 > Las **pautas de diseño** de Calculia en un solo sitio: para quién
 > diseñamos, dónde vive el sistema de diseño, qué reglas no se negocian y
-> **cómo se comprueban**. Complementa a [`SPEC.md`](SPEC.md) (producto y
+> **cómo se comprueban**. Complementa a [`spec.md`](spec.md) (producto y
 > accesibilidad) y [`tecnico.md`](tecnico.md) (arquitectura).
 > Other language: [English](../en/design.md)
 
@@ -47,11 +47,11 @@ explicar cómo funciona algo, el diseño está mal.
 ### 1.2 Cómo se nombra a esta audiencia
 
 Regla de la suite, fijada en [`CLAUDE.md`](../../CLAUDE.md) y en
-[`SPEC.md`](SPEC.md) §4:
+[`spec.md`](spec.md) §4:
 
 - **"Discapacidad intelectual"** es el término canónico y solo puede
   aparecer en **documentación interna** (este documento, `CLAUDE.md`,
-  `SPEC.md`, `tecnico.md`, `roles.md`, `CONTRIBUTING.md`).
+  `spec.md`, `tecnico.md`, `roles.md`, `CONTRIBUTING.md`).
 - **"Usuario/persona tipo"** es el eufemismo aceptado en las **superficies
   públicas** (README, talks, redes, notas de prensa).
 - **El producto —lo que lee quien usa la app— no lleva ninguna mención**,
@@ -388,7 +388,7 @@ La comprobación es estructural, no basada en la etiqueta: se cuenta `.carousel-
 ## 4. Las pautas de diseño, en lista
 
 Estas son las que se comprueban. La fuente normativa es
-[`SPEC.md`](SPEC.md) §3.5 y §6.
+[`spec.md`](spec.md) §3.5 y §6.
 
 1. **Un acento por actividad**, el de su sección (§3.2).
 2. **Todo control pulsable es un `<button type="button">`** con etiqueta
@@ -601,7 +601,7 @@ tokens el resultado sale limpio sin tocar nada.
 
 | Documento | Qué aporta |
 |---|---|
-| [`SPEC.md`](SPEC.md) | Definición de producto, restricciones no negociables y reglas de accesibilidad (§3.5, §6) |
+| [`spec.md`](spec.md) | Definición de producto, restricciones no negociables y reglas de accesibilidad (§3.5, §6) |
 | [`tecnico.md`](tecnico.md) | Arquitectura, core compartido y anatomía de una actividad |
 | [`guia-crear-elementos.md`](guia-crear-elementos.md) | Receta para crear una actividad nueva |
 | [`actividades.md`](actividades.md) | Catálogo de las 30 actividades |

@@ -7,7 +7,7 @@ actividades se agrupan por la habilidad que trabajan, no por carpeta
 de pantalla.
 
 > La descripción canónica del producto (audiencia, reglas
-> innegociables, modelo de datos) está en [`SPEC.md`](SPEC.md) §2. La
+> innegociables, modelo de datos) está en [`spec.md`](spec.md) §2. La
 > receta para crear una actividad nueva está en
 > [`tecnico.md`](tecnico.md) §9 y en
 > [`guia-crear-elementos.md`](guia-crear-elementos.md).

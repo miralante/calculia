@@ -2,7 +2,7 @@
 
 > Documentación para desarrolladores que quieran entender, mantener o
 > ampliar Calculia. El alcance de producto y las reglas de accesibilidad
-> viven en [`SPEC.md`](SPEC.md); este documento es solo arquitectura.
+> viven en [`spec.md`](spec.md); este documento es solo arquitectura.
 
 ---
 
@@ -81,7 +81,7 @@ calculia/
 │   ├── js/actions.js      #   window.App.actions (registro de los botones de acción: «Empezar otra vez»)
 │   ├── js/number-sort.js  #   window.App.numberSort (las actividades de ordenar)
 │   ├── fonts/              #   woff2 autoalojadas (Atkinson Hyperlegible, Nunito)
-│   └── img/icono.svg       #   icono de la app (también icono PWA)
+│   └── img/logo.svg       #   icono de la app (también icono PWA)
 ├── tools/<slug>/          # Nivel 2: una carpeta por ACTIVIDAD (28 en total)
 │   ├── index.html         #   estructura y carga de assets
 │   ├── app.js             #   solo lógica
@@ -708,7 +708,7 @@ otras secciones de este archivo es específico del proyecto y
 se queda ahí.
 
 > **Fuente de verdad de las reglas de producto** en este
-> repo: [`SPEC.md`](SPEC.md).
+> repo: [`spec.md`](spec.md).
 > **Fuente de verdad del i18n**: [`I18N.md`](I18N.md).
 > Esta sección **no** redefine esas; codifica el patrón que
 > todas comparten.
@@ -820,7 +820,7 @@ la **plantilla**; las desviaciones se indican donde apliquen.
       <div class="suite-controls">
         <div id="locale-picker"></div>
       </div>
-      <img src="../assets/img/icono.svg" alt="" width="80" height="80"
+      <img src="../assets/img/logo.svg" alt="" width="80" height="80"
            class="logo-{legal|about}">
       <h1>…</h1>
       <p class="lema" data-i18n="tagline">…</p>
@@ -1009,7 +1009,7 @@ var FILES = [
   './assets/js/tts.js',
   './assets/js/storage.js',
   './assets/js/feedback.js',
-  './assets/img/icono.svg'
+  './assets/img/logo.svg'
 ];
 ```
 
@@ -1166,7 +1166,7 @@ demás en el mismo PR.
   las invariantes de i18n intactas.
 - [`CI-CD.md`](../../CI-CD.md) — Contratos de
   deploy y SW/headers a nivel de Cloudflare Workers.
-- [`SPEC.md`](SPEC.md) §"Mandatory rule" — Las invariantes
+- [`spec.md`](spec.md) §"Mandatory rule" — Las invariantes
   de accesibilidad y "ninguna mención clínica" que cada
   página debe respetar.
 

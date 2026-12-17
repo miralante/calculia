@@ -6,7 +6,7 @@ families: **mathematics** (numbers, shapes, operations, measures, money) and
 grouped by the skill they work on, not by screen folder.
 
 > The canonical product description (audience, non-negotiable rules,
-> data model) lives in [`SPEC.md`](SPEC.md) §2. The recipe to build a
+> data model) lives in [`spec.md`](spec.md) §2. The recipe to build a
 > new activity lives in [`technical.md`](technical.md) §9 and in
 > [`creating-elements-guide.md`](creating-elements-guide.md).
 

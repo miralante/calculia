@@ -1,4 +1,4 @@
-# Calculia 🧮
+# <img src="assets/img/logo.svg" alt="" height="40"> Calculia
 
 > 🌐 **Other languages:** [Español](README.es.md)
 >
@@ -30,7 +30,7 @@ own device.
 Calculia is a **catalogue of short math and reasoning activities**: numbers,
 quantities, money, time, shapes, fractions, patterns, riddles and more. Each activity
 is self-contained, fits on one screen and has no required order. The product
-definition is in [`doc/en/SPEC.md`](doc/en/SPEC.md) §1; the list of activities is in
+definition is in [`doc/en/spec.md`](doc/en/spec.md) §1; the list of activities is in
 [`doc/en/activities.md`](doc/en/activities.md).
 
 Calculia is part of the **Miralante** suite; see [🌐 The Miralante suite](#-the-miralante-suite--projects-in-the-suite) below.
@@ -47,7 +47,7 @@ Calculia is part of the **Miralante** suite; see [🌐 The Miralante suite](#-th
 - ♿ **Meet the suite's accessibility baseline**: easy-read text, WCAG AA minimum,
   AAA where feasible.
 
-Each goal is backed by a section of [`doc/en/SPEC.md`](doc/en/SPEC.md).
+Each goal is backed by a section of [`doc/en/spec.md`](doc/en/spec.md).
 
 ---
 
@@ -80,7 +80,7 @@ Start from this index and open the document that answers your question.
 
 | I want to… | Read |
 |---|---|
-| Understand what Calculia is and why | [`doc/en/SPEC.md`](doc/en/SPEC.md) |
+| Understand what Calculia is and why | [`doc/en/spec.md`](doc/en/spec.md) |
 | Know who does what | [`doc/en/roles.md`](doc/en/roles.md) |
 | See how the app is built | [`doc/en/technical.md`](doc/en/technical.md) |
 | See every activity | [`doc/en/activities.md`](doc/en/activities.md) |

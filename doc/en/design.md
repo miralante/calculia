@@ -2,7 +2,7 @@
 
 > Calculia's **design guidelines** in one place: who we design for, where
 > the design system lives, which rules are non-negotiable, and **how they
-> are verified**. Complements [`SPEC.md`](SPEC.md) (product and
+> are verified**. Complements [`spec.md`](spec.md) (product and
 > accessibility) and [`technical.md`](technical.md) (architecture).
 > Other language: [Español](../es/diseno.md)
 
@@ -46,10 +46,10 @@ for it to work, the design is wrong.
 **Design orientation:** design starts from the needs of people with intellectual disability; every interface guideline is checked against that profile.
 
 Suite-wide rule, set in [`CLAUDE.md`](../../CLAUDE.md) and
-[`SPEC.md`](SPEC.md) §4:
+[`spec.md`](spec.md) §4:
 
 - **"Intellectual disability"** is the canonical term and may only appear
-  in **internal documentation** (this document, `CLAUDE.md`, `SPEC.md`,
+  in **internal documentation** (this document, `CLAUDE.md`, `spec.md`,
   `technical.md`, `roles.md`, `CONTRIBUTING.md`).
 - **"Typical user"** is the accepted euphemism on **public surfaces**
   (README, talks, social media, press notes).
@@ -385,7 +385,7 @@ The check is structural, not label-based: count `.carousel-controls` in the same
 ## 4. The design guidelines, as a list
 
 These are the ones that get verified. The normative source is
-[`SPEC.md`](SPEC.md) §3.5 and §6.
+[`spec.md`](spec.md) §3.5 and §6.
 
 1. **One accent per activity**, the one from its section (§3.2).
 2. **Every pressable control is a `<button type="button">`** with a text
@@ -596,7 +596,7 @@ clean without touching anything.
 
 | Document | What it adds |
 |---|---|
-| [`SPEC.md`](SPEC.md) | Product definition, non-negotiable constraints and accessibility rules (§3.5, §6) |
+| [`spec.md`](spec.md) | Product definition, non-negotiable constraints and accessibility rules (§3.5, §6) |
 | [`technical.md`](technical.md) | Architecture, shared core and activity anatomy |
 | [`creating-elements-guide.md`](creating-elements-guide.md) | Recipe for building a new activity |
 | [`activities.md`](activities.md) | Catalogue of the 30 activities |

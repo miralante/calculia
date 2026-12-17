@@ -54,7 +54,7 @@
   #                                                single `style-src` directive
   #                                                is enough here.
   #   img-src 'self' data:                        — local images + data: URIs
-  #                                                (icono.svg is a self-hosted
+  #                                                (logo.svg is a self-hosted
   #                                                SVG, no remote CDNs used)
   #   font-src 'self' data:                       — self-hosted fonts in
   #                                                assets/fonts/ + data: URIs

@@ -8,10 +8,10 @@ module.exports = function (ctx) {
   var slugs = ctx.shared.slugs, toolsDir = ctx.shared.toolsDir, slugCode = ctx.shared.slugCode, EXTRA_MODULES = ctx.shared.EXTRA_MODULES, CANONICAL_BASE = ctx.shared.CANONICAL_BASE, STRING_LOCALES = ctx.shared.STRING_LOCALES, swContent = ctx.shared.swContent;
 
   /* --- 6. Mandatory rule: zero disability / occupational therapy / minors mentions ---
-     doc/<locale>/SPEC.md §4: the end user never sees terms naming
+     doc/<locale>/spec.md §4: the end user never sees terms naming
      intellectual disability, occupational therapy, minors, or equivalents.
      This scan only covers the files the end user actually reaches;
-     internal docs (SPEC.md, README.md, CONTRIBUTING.md, CLAUDE.md) are
+     internal docs (spec.md, README.md, CONTRIBUTING.md, CLAUDE.md) are
      out of scope by design (they explain the project's real objective,
      which is the very reason this rule exists).
 

@@ -16,7 +16,7 @@
       children of group hubs; dev/ must not exist; together with the hubs
       they cover all activity slugs in tools/, and sw.js FILES.
    6. Mandatory rule: zero mentions of disability, occupational therapy
-      or minors in user-facing files (see doc/<locale>/SPEC.md §4).
+      or minors in user-facing files (see doc/<locale>/spec.md §4).
  6.1 Zero school-year / syllabus labels in anything served to the
       browser (same scope as 6, comments included). The curriculum
       decides the order activities are built and shown in, but the

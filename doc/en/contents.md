@@ -19,7 +19,7 @@ Use this document as the **workbook for Calculia**: when a new
 activity is proposed, when content is reviewed, or when the catalog
 is rebalanced, this is the document to read first.
 
-> **Source of truth for product rules**: [`SPEC.md`](SPEC.md).
+> **Source of truth for product rules**: [`spec.md`](spec.md).
 > **Source of truth for pedagogy**:
 > [`creating-elements-guide.md`](creating-elements-guide.md).
 > This document does **not** redefine rules; it indexes the content
@@ -262,7 +262,7 @@ Rules for the data bank:
 ## 5. Restrictions and forbidden content
 
 These rules apply to **every** activity and are **never** broken
-(full rationale in [`SPEC.md`](SPEC.md) §3 and
+(full rationale in [`spec.md`](spec.md) §3 and
 [`creating-elements-guide.md`](creating-elements-guide.md)
 §2):
 
@@ -282,7 +282,7 @@ These rules apply to **every** activity and are **never** broken
 
 ## 6. See also
 
-- Product: [`SPEC.md`](SPEC.md).
+- Product: [`spec.md`](spec.md).
 - Architecture: [`technical.md`](technical.md).
 - Activity catalogue (short): [`activities.md`](activities.md).
 - Pedagogical guide (long): [`creating-elements-guide.md`](creating-elements-guide.md).

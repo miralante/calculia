@@ -1,7 +1,7 @@
 # Guide to creating activities
 
 > **How to design and build a new activity in Calculia, applying the
-> product rules in [`SPEC.md`](SPEC.md) §3, the accessibility rules in
+> product rules in [`spec.md`](spec.md) §3, the accessibility rules in
 > [`technical.md`](technical.md) §5, the technical recipe in §9, and a
 > set of **didactic**, **gamification**, **persuasion** and
 > **neuromarketing** techniques adapted for the project's audience.**
@@ -68,7 +68,7 @@ writing any code.**
       `tools/<slug>/strings.en.js` with the same keys.
 - [ ] Copy is short: at most 3 sentences per explanation slide and 2
       per answer message, each sentence at most 12 words (see
-      [`SPEC.md`](SPEC.md) §3.3). Users have intellectual disability.
+      [`spec.md`](spec.md) §3.3). Users have intellectual disability.
 - [ ] Levels (1, 2, 3) configured with progressive difficulty.
 - [ ] Hint ladder follows the Socratic method (see Apptonomia's
       guide, §3).
@@ -85,6 +85,6 @@ writing any code.**
 - Technical recipe:
   [`technical.md`](technical.md) §9.
 - Product non-negotiables:
-  [`SPEC.md`](SPEC.md) §3.
+  [`spec.md`](spec.md) §3.
 - Activity catalogue:
   [`activities.md`](activities.md).

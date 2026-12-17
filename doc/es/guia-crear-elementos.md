@@ -1,7 +1,7 @@
 # Guía para crear actividades
 
 > **Cómo diseñar y construir una actividad nueva en Calculia,
-> aplicando las reglas de producto de [`SPEC.md`](SPEC.md) §3, las
+> aplicando las reglas de producto de [`spec.md`](spec.md) §3, las
 > reglas de accesibilidad de [`tecnico.md`](tecnico.md) §5, la receta
 > técnica de §9, y un conjunto de técnicas **didácticas**, de
 > **gamificación**, de **persuasión** y de **neuromarketing**
@@ -72,7 +72,7 @@ ningún código.**
       `tools/<slug>/strings.en.js` con las mismas claves.
 - [ ] Texto corto: como máximo 3 frases por diapositiva de explicación
       y 2 por mensaje de respuesta, cada frase de como mucho 12 palabras
-      (ver [`SPEC.md`](SPEC.md) §3.3). Las personas usuarias tienen
+      (ver [`spec.md`](spec.md) §3.3). Las personas usuarias tienen
       discapacidad intelectual.
 - [ ] Niveles (1, 2, 3) configurados con dificultad progresiva.
 - [ ] Escalera de pistas con método socrático (ver la guía de
@@ -90,5 +90,5 @@ ningún código.**
   [guia-crear-elementos.md](https://github.com/miralante/apptonomia/blob/main/doc/es/guia-crear-elementos.md).
 - Receta técnica: [`tecnico.md`](tecnico.md) §9.
 - Reglas innegociables del producto:
-  [`SPEC.md`](SPEC.md) §3.
+  [`spec.md`](spec.md) §3.
 - Catálogo de actividades: [`actividades.md`](actividades.md).

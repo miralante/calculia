@@ -41,7 +41,7 @@ de la suite Teclatlon (solo teclado de ordenador).
 Estas restricciones vienen del **producto**, no son técnicas. Son las
 "leyes" que nunca se rompen porque definen qué tipo de experiencia
 ofrece Calculia. Calculia comparte esta constitución con la otra app
-de la suite Apptonomia (ver el `SPEC.md` de Apptonomia) — están
+de la suite Apptonomia (ver el `spec.md` de Apptonomia) — están
 adaptadas a que Calculia practica cálculo y razonamiento, no
 habilidades de vida diaria ni terapia ocupacional.
 
@@ -613,6 +613,6 @@ inglés.
 
 ## 10. Cómo está organizado este documento
 
-Este SPEC.md es la **definición del producto**: QUÉ, PARA QUIÉN y POR
+Este spec.md es la **definición del producto**: QUÉ, PARA QUIÉN y POR
 QUÉ. El resto de la documentación cubre el CÓMO — arquitectura técnica
 y API compartida en [`tecnico.md`](tecnico.md).

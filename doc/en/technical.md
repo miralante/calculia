@@ -2,7 +2,7 @@
 
 > Documentation for developers who want to understand, maintain or extend
 > Calculia. Product scope and accessibility rules live in
-> [`SPEC.md`](SPEC.md); this document is architecture only.
+> [`spec.md`](spec.md); this document is architecture only.
 
 ---
 
@@ -73,7 +73,7 @@ calculia/
 │   ├── js/actions.js      #   window.App.actions (registry of the action buttons: "Start over")
 │   ├── js/number-sort.js  #   window.App.numberSort (the ordering activities)
 │   ├── fonts/              #   self-hosted woff2 (Atkinson Hyperlegible, Nunito)
-│   └── img/icono.svg       #   app icon (also the PWA icon)
+│   └── img/logo.svg       #   app icon (also the PWA icon)
 ├── tools/<slug>/          # Level 2: one folder per ACTIVITY (30 total)
 │   ├── index.html         #   structure and asset loading
 │   ├── app.js             #   logic only
@@ -666,7 +666,7 @@ applied to every repo. A change to a project's other sections
 in this file is project-specific and stays there.
 
 > **Source of truth for product rules** in this repo:
-> [`SPEC.md`](SPEC.md).
+> [`spec.md`](spec.md).
 > **Source of truth for i18n**: [`I18N.md`](I18N.md).
 > This section does **not** redefine those; it codifies the
 > pattern they all share.
@@ -777,7 +777,7 @@ the **template**; deviations are called out where they apply.
       <div class="suite-controls">
         <div id="locale-picker"></div>
       </div>
-      <img src="../assets/img/icono.svg" alt="" width="80" height="80"
+      <img src="../assets/img/logo.svg" alt="" width="80" height="80"
            class="logo-{legal|about}">
       <h1>…</h1>
       <p class="lema" data-i18n="tagline">…</p>
@@ -960,7 +960,7 @@ var FILES = [
   './assets/js/tts.js',
   './assets/js/storage.js',
   './assets/js/feedback.js',
-  './assets/img/icono.svg'
+  './assets/img/logo.svg'
 ];
 ```
 
@@ -1105,7 +1105,7 @@ in one repo, mirror it across the others in the same PR.
   the i18n invariants intact.
 - [`CI-CD.md`](../../CI-CD.md) — deploy and SW/header
   contracts at the Cloudflare Workers level.
-- [`SPEC.md`](SPEC.md) §"Mandatory rule" — the accessibility and
+- [`spec.md`](spec.md) §"Mandatory rule" — the accessibility and
   no-clinical-mention invariants every page must respect.
 
 ---

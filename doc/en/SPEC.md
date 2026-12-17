@@ -41,7 +41,7 @@ the suite Teclatlon (computer keyboard only).
 These constraints come from the **product**, not technical. They are the
 "laws" that are never broken, because they define what kind of
 experience Calculia offers. Calculia shares this constitution with the
-other app of the suite Apptonomia (see Apptonomia's `SPEC.md`) —
+other app of the suite Apptonomia (see Apptonomia's `spec.md`) —
 adapted to the fact that Calculia practices calculation and reasoning,
 not daily living skills or occupational therapy.
 
@@ -594,6 +594,6 @@ Code (identifiers, comments, commit messages) is always English.
 
 ## 10. How this document is organized
 
-This SPEC.md is the **product definition**: WHAT, FOR WHOM and WHY. The
+This spec.md is the **product definition**: WHAT, FOR WHOM and WHY. The
 rest of the documentation covers the HOW — technical architecture and
 the shared API in [`technical.md`](technical.md).

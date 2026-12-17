@@ -80,6 +80,18 @@ function hubCards(hub) {
   return cards;
 }
 
+/* A hub that is not on the landing (a sub-hub, such as money-change inside the Dinero group) hangs
+   from the group whose data.js lists it as a card: its header names that group. */
+function topGroupOf(hub, hubs, landingBySlug) {
+  let top = hub;
+  for (let depth = 0; depth < 5 && !landingBySlug[top]; depth++) {
+    const parent = hubs.find(h => h !== top && hubCards(h).some(c => c.slug === top));
+    if (!parent) break;
+    top = parent;
+  }
+  return top;
+}
+
 /* Every page that must show a header, in every locale. Each case says the route to open, the
    role of the page, and the four texts it must show: title, logo, subtitle, subtitle logo. */
 function cases() {
@@ -101,7 +113,7 @@ function cases() {
     }
   }
   for (const { hub, card } of subs) {
-    const hubCard = landingBySlug[hub];
+    const hubCard = landingBySlug[topGroupOf(hub, hubs, landingBySlug)];
     for (const locale of LOCALES) {
       out.push({
         route: 'tools/' + card.slug + '/' + (card.hash ? '#' + card.hash : ''), slug: card.slug, locale,

@@ -63,7 +63,7 @@ out" reading the word). Tap the 🔊 button to replay. Audio respects
 
 Correct → encouraging message and a star; incorrect → an
 "encourage" message and an unlimited retry. There is **no negative
-score** anywhere — see [`SPEC.md`](SPEC.md) §3.1.
+score** anywhere — see [`spec.md`](spec.md) §3.1.
 
 ## 7. Earning stars
 
@@ -98,7 +98,7 @@ version, etc.) apply identically to Calculia.
 
 ## 12. More help
 
-- Product: [`SPEC.md`](SPEC.md).
+- Product: [`spec.md`](spec.md).
 - Architecture: [`technical.md`](technical.md).
 - Activity catalogue: [`activities.md`](activities.md).
 - For families and therapists: [`team.md`](team.md).

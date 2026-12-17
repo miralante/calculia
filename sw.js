@@ -14,7 +14,7 @@
    the load with net::ERR_FAILED ("No se puede acceder a este sitio")
    on every activity link. Reproduced against production with a one-off probe (removed; see git history).
    ============================================================ */
-var VERSION = 'calculia-v1034';
+var VERSION = 'calculia-v1037';
 
 var FILES = [
   './',
@@ -74,7 +74,7 @@ var FILES = [
   /* External script that used to be inline on about/ and team/: the CSP is
      `script-src 'self'`, so those pages had dead language buttons. */
   './assets/js/locale-picker-config.js',
-  './assets/img/icono.svg',
+  './assets/img/logo.svg',
   './tools/algebra/',
   './tools/algebra/app.js',
   './tools/algebra/data.js',
