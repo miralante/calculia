@@ -23,22 +23,22 @@
   English. UI text (`strings.es.js` / `strings.en.js`, activity content
   in `data.js`) stays in the language it represents.
 
-### 1.1 Hosting and deployment — Cloudflare Pages
+### 1.1 Hosting and deployment — Cloudflare Workers (static assets)
 
-Deployed on Cloudflare Pages via the Git connector, following the same
-pattern as the sibling projects Apptonomia, Sinonimia and Teclatlon:
+Deployed as a Cloudflare Worker with static assets. A push to `main` is the
+deploy: Cloudflare Workers Builds (the Git connector) publishes it
+automatically, following the same pattern as the sibling projects. The full
+runbook is in [`CI-CD.md`](../../CI-CD.md).
 
 - **No build step.** The repo root *is* the build output.
-- **No `_redirects`, no `wrangler.toml`, no `functions/`.** Cloudflare
-  Pages serves every static file with implicit `index.html` lookup per
-  directory, so `/tools/<slug>/` resolves to `tools/<slug>/index.html`
-  automatically.
-- **Cache headers live in `_headers`** at the repo root. every file, HTML and
+- **`wrangler.toml` defines the Worker and its static assets** (`[assets]
+  directory = "."`, no `main` script, `not_found_handling = "404-page"`).
+  Keep it. Folder pages use implicit `index.html` lookup, so
+  `/tools/<slug>/` resolves to `tools/<slug>/index.html`.
+- **Cache headers live in `_headers`** at the repo root. Every file, HTML and
   assets included, is served `no-cache, must-revalidate`.
 - **`manifest.json` and `sw.js` must use relative paths** (start `./`)
   so the app works on any host without changes.
-- A one-off preview deploy from a dirty worktree, without committing any
-  Wrangler config: `npx wrangler pages deploy . --project-name calculia`.
 
 ### 1.2 Cross-browser support
 
@@ -85,7 +85,7 @@ calculia/
 ├── legal/                 # Data-protection page (linked from every footer)
 ├── manifest.json          # PWA
 ├── sw.js                  # Service worker: cache list + VERSION
-└── _headers                # Cloudflare Pages cache and security headers
+└── _headers                # Cloudflare cache and security headers
 ```
 
 Same three-level architecture as Apptonomia, scoped to 30 activities. The landing `index.html` links every activity except the children of group hubs (Numbers, Common, Time, Order Numbers), which are reached from their hub. There is no `dev/` page: `scripts/checks/catalog.js` fails if one appears. The slug list lives in `scripts/checks/check.js`.
@@ -577,8 +577,8 @@ Multi-file pattern, **designed for more than two languages** since
 the first commit (the architecture comes from Apptonomia's mature
 i18n). Currently ships Spanish (`es`, default) and English (`en`);
 adding a third locale follows the recipe in
-[`doc/en/i18n.md`](I18N.md) (and its Spanish mirror
-[`doc/es/i18n.md`](../es/I18N.md)).
+[`doc/en/i18n.md`](i18n.md) (and its Spanish mirror
+[`doc/es/i18n.md`](../es/i18n.md)).
 
 Short version: `strings.<locale>.js` per activity/landing each
 register one language via `App.i18n.register(dict, '<locale>')`;
@@ -587,7 +587,7 @@ active. `scripts/checks/check.js` checks key parity between every locale
 file for every `tools/<slug>/`, plus the site root, `settings/` and
 `legal/`.
 
-The core is multi-locale-ready from day one — see `I18N.md` §4 for
+The core is multi-locale-ready from day one — see `i18n.md` §4 for
 the three binary `es`/`en` spots that have to be generalized when
 adding a third language (`BCP47` map in `i18n.js`, `DECIMAL_SEP` in
 `dinero.js`, and the shared dropdown (`#locale-picker` +
@@ -635,12 +635,11 @@ and check `settings/index.html`'s progress table and reset actions.
 
 ## 6. Deployment
 
-Cloudflare Pages, same pattern as Apptonomia, Sinonimia and Teclatlon:
-the repository root is the build output, no bundler. Push to `main`
-triggers the build through the Cloudflare Git connector; pull requests
-get an automatic preview channel. A deploy — even to a preview channel —
-is a network operation: ask before running one (see `CLAUDE.md` §"Agent
-workflow").
+Cloudflare Workers (static assets), same pattern as Apptonomia, Sinonimia and
+Teclatlon: the repository root is the build output, no bundler. A push to
+`main` is a production deploy, published automatically by Workers Builds
+through the Cloudflare Git connector. Ask for approval before pushing (see
+`CLAUDE.md` §"A.3"). Never run `wrangler deploy` by hand.
 
 ---
 
@@ -667,7 +666,7 @@ in this file is project-specific and stays there.
 
 > **Source of truth for product rules** in this repo:
 > [`spec.md`](spec.md).
-> **Source of truth for i18n**: [`I18N.md`](I18N.md).
+> **Source of truth for i18n**: [`i18n.md`](i18n.md).
 > This section does **not** redefine those; it codifies the
 > pattern they all share.
 
@@ -1011,7 +1010,7 @@ incomplete until **every** file in this list is updated:
    the script still passes after the locale is added.
 
 The full step-by-step recipe (with example code) is in
-[`I18N.md`](I18N.md).
+[`i18n.md`](i18n.md).
 
 ### 8.5 What is **forbidden** (across the suite)
 
@@ -1101,7 +1100,7 @@ in one repo, mirror it across the others in the same PR.
 
 - §2 above — Teclatlon-specific recipes and contracts that
   build on this pattern.
-- [`I18N.md`](I18N.md) — how to add a new language while keeping
+- [`i18n.md`](i18n.md) — how to add a new language while keeping
   the i18n invariants intact.
 - [`CI-CD.md`](../../CI-CD.md) — deploy and SW/header
   contracts at the Cloudflare Workers level.

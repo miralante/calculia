@@ -203,11 +203,11 @@ module.exports = function (ctx) {
     var REDIR_DYNAMIC_LIMIT = 100;
     if (staticCount > REDIR_STATIC_LIMIT) {
       failures.push('_redirects: ' + staticCount + ' static redirects, maximo es ' + REDIR_STATIC_LIMIT +
-        ' (Cloudflare Pages rechaza el archivo)');
+        ' (Cloudflare rechaza el archivo)');
     }
     if (dynamicCount > REDIR_DYNAMIC_LIMIT) {
       failures.push('_redirects: ' + dynamicCount + ' dynamic redirects, maximo es ' + REDIR_DYNAMIC_LIMIT +
-        ' (Cloudflare Pages rechaza el archivo)');
+        ' (Cloudflare rechaza el archivo)');
     }
   }
 
@@ -261,11 +261,11 @@ module.exports = function (ctx) {
     var HEADERS_RULE_LIMIT = 100;
     if (ruleCount > HEADERS_RULE_LIMIT) {
       failures.push('_headers: ' + ruleCount + ' lineas de regla (path-globs + headers), maximo es ' +
-        HEADERS_RULE_LIMIT + ' (Cloudflare Pages rechaza el archivo)');
+        HEADERS_RULE_LIMIT + ' (Cloudflare rechaza el archivo)');
     }
   }
 
-  /* --- 12. No shipped file exceeds Cloudflare Pages' 25 MB per-file
+  /* --- 12. No shipped file exceeds Cloudflare's 25 MB per-file
      limit (https://developers.cloudflare.com/pages/limits/). Warns at
      20 MB (legal but worth a nudge before the next content commit
      pushes it over) and fails at 25 MB (Cloudflare will reject the
@@ -292,7 +292,7 @@ module.exports = function (ctx) {
         var sizeMb = size / (1024 * 1024);
         if (sizeMb >= FILE_SIZE_FAIL_MB) {
           failures.push(rel(full) + ': pesa ' + sizeMb.toFixed(2) + ' MB, maximo por archivo es ' +
-            FILE_SIZE_FAIL_MB + ' MB (Cloudflare Pages rechaza el deploy)');
+            FILE_SIZE_FAIL_MB + ' MB (Cloudflare rechaza el deploy)');
         } else if (sizeMb >= FILE_SIZE_WARN_MB) {
           // Non-blocking warning — emitted later via a per-project
           // array collected during the walk (kept here to keep the

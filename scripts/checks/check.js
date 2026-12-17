@@ -60,7 +60,7 @@
       indented header lines), so the wildcards of `/assets/*` plus
       its two Cache-Control lines count as one rule each, not three.
       If the file is absent the check is skipped.
-  12. No shipped file exceeds Cloudflare Pages' 25 MB per-file
+  12. No shipped file exceeds Cloudflare's 25 MB per-file
       limit. Recursively walks the repo, excluding `.git/`,
       `node_modules/`, `.claude/` (graphify skill + agent settings,
       never uploaded), and `graphify-out*` (build artifacts). Warns

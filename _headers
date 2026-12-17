@@ -1,4 +1,4 @@
-# Cloudflare Pages custom headers
+# Cloudflare custom headers
 # (https://developers.cloudflare.com/pages/configuration/headers/).
 #
 # Calculia is a fully static site with no API: activity data ships in
