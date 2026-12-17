@@ -26,7 +26,7 @@
      and App.utils.drawRound refills the bag when it runs out. */
 
   /* Separador decimal (',' es / '.' en). No es solo estilo: intercambiar
-     el separador entre idiomas es obligatorio (ver I18N.md §2). */
+     el separador entre idiomas es obligatorio (ver i18n.md §2). */
   function decimalSeparator() { return App.i18n.locale() === 'en' ? '.' : ','; }
 
   var POS_CLASS = ['pv-digit--u', 'pv-digit--d', 'pv-digit--c'];

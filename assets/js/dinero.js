@@ -79,7 +79,7 @@
   }
 
   /* Decimal separators per locale. Add a new entry here when adding a
-     language — see doc/I18N.md §4 for the recipe and the conventions to
+     language — see doc/i18n.md §4 for the recipe and the conventions to
      follow (Spanish uses ',', English uses '.', French uses ',' but with
      a thin-space thousands separator). */
   var DECIMAL_SEP = { es: ',', en: '.' };

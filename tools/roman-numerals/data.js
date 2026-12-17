@@ -2,7 +2,7 @@
    Datos: Números Romanos (orientado a reconocer siglos y
    reyes/reinas reales).
    Los símbolos y números son iguales en cualquier idioma: no se
-   duplican por idioma (patrón 3 de I18N.md §1.4). Solo el texto
+   duplican por idioma (patrón 3 de i18n.md §1.4). Solo el texto
    que envuelve al número ("Siglo {roman}") vive en
    strings.<locale>.js.
    Formato:
@@ -11,7 +11,7 @@
      porque hoy vivimos en el siglo XXI; no hace falta L/C/D/M).
    DATA.monarchs = { es: [...], en: [...] } — 8 reyes/reinas reales
      por idioma, cada uno { id, name, n }. Contenido cultural, no
-     traducción literal (I18N.md §3): cada idioma usa monarcas de
+     traducción literal (i18n.md §3): cada idioma usa monarcas de
      su propia referencia cultural (España en es, Reino Unido en
      en), cubriendo del 1 al 8 una vez cada uno. El texto de apoyo
      ("Isabel I fue Reina de Castilla...") vive en

@@ -29,7 +29,7 @@
   /* ---- Color-coded digits by place value ---- */
 
   /* Thousands separator ('.' is / ',' in). Not only styling: switching
-     the separator between locales is mandatory (see I18N.md §2). */
+     the separator between locales is mandatory (see i18n.md §2). */
   /* html for the digits of n, grouped in 3s with a thousands separator.
      highlight: absolute place (0=units, 1=tens, 2=hundreds, 3=thousands…)
      that gets underlined. */

@@ -8,7 +8,7 @@
      locale (NUMBERS_DATA.readings[locale][lista]). NOTE: the numeric scale
      differs between locales (10^9 is "mil millones" in Spanish but
      "one billion" in English; 10^12 is "un billón" in Spanish but
-     "one trillion" in English). See I18N.md §2.
+     "one trillion" in English). See i18n.md §2.
    Activity and level names do NOT live here: they are UI text and
    live in strings.js, keyed by 'id': App.i18n.t('activity.<id>.name'),
    App.i18n.t('activity.<id>.detail'), App.i18n.t('activity.<id>.instruction'),
@@ -141,7 +141,7 @@ var NUMBERS_DATA = {
 
   /* Words for the powers of ten (index = exponent, 0..12), used by the
      'escalera' (×10 ladder) generator to speak the numbers aloud.
-     Note the scale change between languages (I18N.md §2): 10^9 is
+     Note the scale change between languages (i18n.md §2): 10^9 is
      "mil millones" (es) but "one billion" (en); 10^12 is "un billón"
      (es) but "one trillion" (en). */
   potencias: {
