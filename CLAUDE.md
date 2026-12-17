@@ -58,7 +58,7 @@ location.
 | Product, audience, accessibility rules, non-negotiable principles | [`doc/en/spec.md`](doc/en/spec.md) ↔ [`doc/es/spec.md`](doc/es/spec.md) |
 | Project roles (user, support, build) and who reads what first | [`doc/en/roles.md`](doc/en/roles.md) ↔ [`doc/es/roles.md`](doc/es/roles.md) |
 | Architecture, structure, APIs, tests, deploy | *(structure, activity anatomy, APIs, tests, deploy)* [`doc/en/technical.md`](doc/en/technical.md) ↔ [`doc/es/tecnico.md`](doc/es/tecnico.md) |
-| Internationalization | *(App.i18n core, formatting, adding a language)* [`doc/en/I18N.md`](doc/en/I18N.md) ↔ [`doc/es/I18N.md`](doc/es/I18N.md) |
+| Internationalization | *(App.i18n core, formatting, adding a language)* [`doc/en/i18n.md`](doc/en/i18n.md) ↔ [`doc/es/i18n.md`](doc/es/i18n.md) |
 | Human contribution flow | [`CONTRIBUTING.md`](CONTRIBUTING.md) ↔ [`CONTRIBUTING.es.md`](CONTRIBUTING.es.md) |
 | Cloudflare deploy and CI | [`CI-CD.md`](CI-CD.md) |
 | AI agent operational flow | `CLAUDE.md` (this file) |
@@ -172,7 +172,7 @@ serving the old version after a deploy". Full contract:
 - **Content language: Spanish (`es`).** Spanish is the source of truth for the content (copy, lessons, activities, didactic text). The English version exists because the project is multilingual, and it must keep parity with Spanish.
 - **UI**: multilingual. Every visible string must exist in both `es` and `en`; UI text lives in `strings.<locale>.js` (or the equivalent locale files) and is never hardcoded in `app.js` or `index.html`.
 - **Product changes apply to all locales by default**: any change to product content must be applied to every supported locale, at minimum `es` and `en`. Never ship a product change that exists only in one language.
-- Full policy (App.i18n core, number/time formatting, recipe to add a locale): [`doc/en/I18N.md`](doc/en/I18N.md) ↔ [`doc/es/I18N.md`](doc/es/I18N.md) and [`doc/en/technical.md`](doc/en/technical.md) §6.
+- Full policy (App.i18n core, number/time formatting, recipe to add a locale): [`doc/en/i18n.md`](doc/en/i18n.md) ↔ [`doc/es/i18n.md`](doc/es/i18n.md) and [`doc/en/technical.md`](doc/en/technical.md) §6.
 
 ### B.3 Accessibility and public-facing wording
 **Interface rule (agents):** never write "discapacidad intelectual" or "intellectual disability" in anything the end user sees or hears: UI, strings, about and legal pages, voice, alt text, activity content. Use only the euphemism "usuario/persona tipo" there. The full term may appear in internal documents.
@@ -394,7 +394,7 @@ If you add or rename an activity: create `tools/<slug>/` with the 6 canonical fi
 
 ### Service worker cache policy
 
-The version literal in this app is `calculia-vN` (for example `calculia-v21` → `calculia-v22`). The offline copy is re-precached only when `VERSION` changes, so a changed file without a bump stays stale offline. `doc/en/technical.md` §4 and `doc/en/I18N.md` step 6 also call out the bump.
+The version literal in this app is `calculia-vN` (for example `calculia-v21` → `calculia-v22`). The offline copy is re-precached only when `VERSION` changes, so a changed file without a bump stays stale offline. `doc/en/technical.md` §4 and `doc/en/i18n.md` step 6 also call out the bump.
 
 #### Asset cache policy (no `?v=` tokens)
 
@@ -404,11 +404,11 @@ Every asset is served `Cache-Control: no-cache, must-revalidate` (see `_headers`
 
 - UI text lives in per-activity `strings.<locale>.js` files, plus a couple of root ones (`strings.<locale>.js` at the site root, `legal/strings.<locale>.js`). UI copy is never hardcoded in `app.js` or `index.html`.
 - Self-test: change the `es` file, then mirror in the `en` file before opening the PR. `scripts/checks/check.js` enforces key parity but not translation quality, so proofread both.
-- Full reference (App.i18n core, number/time formatting, landing selector, recipe to add a third language): [`doc/en/I18N.md`](doc/en/I18N.md) · [`doc/es/I18N.md`](doc/es/I18N.md).
+- Full reference (App.i18n core, number/time formatting, landing selector, recipe to add a third language): [`doc/en/i18n.md`](doc/en/i18n.md) · [`doc/es/i18n.md`](doc/es/i18n.md).
 
 #### Adding a language
 
-The i18n architecture is multi-locale-ready from the start (multi-file `strings.<locale>.js`, detection by `navigator.languages`, per-locale BCP-47 map, per-locale decimal separator). To add a third language, see [`doc/en/I18N.md`](doc/en/I18N.md) (or its Spanish mirror [`doc/es/I18N.md`](doc/es/I18N.md)). It documents the three remaining binary `es`/`en` spots and the recipe (registers the locale, adds a button, writes 12 `strings.<locale>.js` files, updates `sw.js` and `scripts/checks/check.js`'s `STRING_LOCALES`, bumps `VERSION`).
+The i18n architecture is multi-locale-ready from the start (multi-file `strings.<locale>.js`, detection by `navigator.languages`, per-locale BCP-47 map, per-locale decimal separator). To add a third language, see [`doc/en/i18n.md`](doc/en/i18n.md) (or its Spanish mirror [`doc/es/i18n.md`](doc/es/i18n.md)). It documents the three remaining binary `es`/`en` spots and the recipe (registers the locale, adds a button, writes 12 `strings.<locale>.js` files, updates `sw.js` and `scripts/checks/check.js`'s `STRING_LOCALES`, bumps `VERSION`).
 
 ### Accessibility evidence (this app)
 

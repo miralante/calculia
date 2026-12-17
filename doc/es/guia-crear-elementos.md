@@ -40,7 +40,7 @@ Léela antes de diseñar nada. Cubre (entre otras cosas):
   **dígitos** (p. ej. `12`) como **palabras** (`doce`) como entrada
   cuando aplique. Las formas en palabras en español y en inglés se
   guardan en `assets/js/numbers.<locale>.js` (ver
-  [`I18N.md`](I18N.md)).
+  [`i18n.md`](i18n.md)).
 - **Dinero**: los importes se almacenan internamente en **céntimos**
   para evitar problemas de coma flotante. La capa de presentación
   los formatea con el separador del idioma

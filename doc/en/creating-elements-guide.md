@@ -37,7 +37,7 @@ Read it before designing anything. It covers (non-exhaustive):
   possible (`App.audio.speakNumber`) and accept both **digits**
   (e.g. `12`) and **words** (`doce`) as input where applicable. The
   Spanish and English word forms are stored in
-  `assets/js/numbers.<locale>.js` (see [`I18N.md`](I18N.md)).
+  `assets/js/numbers.<locale>.js` (see [`i18n.md`](i18n.md)).
 - **Money**: amounts are entered in **cents** internally to avoid
   floating-point issues. The display layer formats with the locale
   separator (`I18N.formatCurrency`).

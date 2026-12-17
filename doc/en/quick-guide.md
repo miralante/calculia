@@ -72,7 +72,7 @@ Each level completed = 1 star. Up to 3 stars per activity.
 ## 8. Changing language
 
 Open the language menu from the header (globe icon 🌐). Available:
-**Spanish (default)** and **English**. See [`I18N.md`](I18N.md) for
+**Spanish (default)** and **English**. See [`i18n.md`](i18n.md) for
 the recipe to add a new locale.
 
 ## 9. Personal settings

@@ -81,7 +81,7 @@ authoritative description.
   [`doc/en/creating-elements-guide.md`](doc/en/creating-elements-guide.md)
   for the full recipe (six canonical files, catalog parity, SW bump,
   didactics + easy-read rules).
-- **New language** — see `doc/en/I18N.md` for the full recipe.
+- **New language** — see `doc/en/i18n.md` for the full recipe.
 - **Accessibility** — contrast, focus order, focus visibility, reduced
   motion, ARIA labels, easy-read copy (UNE 153101).
 - **Bug fixes** — anything that breaks in any supported browser.
@@ -104,7 +104,7 @@ without a separate architecture review.
 
 ### New language
 
-See `doc/en/I18N.md` for the full step-by-step. The architecture is
+See `doc/en/i18n.md` for the full step-by-step. The architecture is
 multi-locale-ready from the start: every page goes through
 `App.i18n.t()` and `data-i18n` attributes, so adding a language
 requires **no changes** to the bootstrap or app code.

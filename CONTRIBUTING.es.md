@@ -84,7 +84,7 @@ hermano afectado para la descripción autorizada.
   [`doc/es/guia-crear-elementos.md`](doc/es/guia-crear-elementos.md)
   para la receta completa (seis ficheros canónicos, paridad de
   catálogo, bump de SW, reglas de didáctica y lectura fácil).
-- **Nuevo idioma** — consulta el `doc/es/I18N.md` del hermano para
+- **Nuevo idioma** — consulta el `doc/es/i18n.md` del hermano para
   la receta completa.
 - **Accesibilidad** — contraste, orden de foco, visibilidad de foco,
   `prefers-reduced-motion`, etiquetas ARIA, copy en lectura fácil
@@ -113,7 +113,7 @@ de abajo la cubran sin una revisión arquitectónica aparte.
 
 ### Nuevo idioma
 
-Consulta el `doc/es/I18N.md` para el paso a paso completo. La
+Consulta el `doc/es/i18n.md` para el paso a paso completo. La
 arquitectura está lista para multi-idioma desde el inicio: cada
 página va a través de `App.i18n.t()` y atributos `data-i18n`, así
 que añadir un idioma **no requiere cambios** en el bootstrap ni en el

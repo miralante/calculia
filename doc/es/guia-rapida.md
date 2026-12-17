@@ -78,7 +78,7 @@ Cada nivel completado = 1 estrella. Hasta 3 estrellas por actividad.
 
 Abre el ⚙️ de la cabecera: el idioma está en la primera fila del cajón.
 Disponibles: **Español (predeterminado)** e **Inglés**. Consulta
-[`I18N.md`](I18N.md) para la receta para añadir un nuevo idioma.
+[`i18n.md`](i18n.md) para la receta para añadir un nuevo idioma.
 
 ## 9. Ajustes personales
 
