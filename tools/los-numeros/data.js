@@ -123,5 +123,32 @@ var DATA = {
       '<rect x="10" y="30" width="80" height="60" rx="10" fill="#FFCC80" stroke="#E65100" stroke-width="3"/>' +
       '<text x="50" y="68" text-anchor="middle" font-size="20" font-weight="800" fill="#E65100" font-family="Nunito, sans-serif">0,5 kg</text>' +
       '</svg>'
+  },
+
+  /* ============================================================
+     La práctica: los dos juegos que se abren al terminar la
+     galería (el botón «Empezar a practicar» de la última
+     diapositiva).
+       1. Los nombres — una fila de números y los nombres de los
+          tipos en fichas, como el juego de Potencias.
+       2. Los conjuntos — una rejilla de números mezclados y una
+          ronda por tipo, como la rejilla de Primos.
+     ============================================================ */
+  practice: {
+    /* Los números de cada tipo, de donde se sacan los de cada ronda.
+       Los decimales se guardan como número (0.5) y se escriben con
+       la coma o el punto del idioma; las fracciones, como parte y
+       denominador (1/2). Los enteros son solo negativos: los
+       naturales son los que no lo son. */
+    pool: {
+      /* 0, 1, 2, 3… */
+      Naturales: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50, 100],
+      /* Los negativos: el 0 separa los negativos de los positivos. */
+      Enteros: [-1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -12, -15, -20, -30, -50, -100],
+      /* Con coma: lo que va detrás de la coma vale menos de 1. */
+      Decimales: [0.5, 1.5, 2.25, 0.75, 3.5, 1.25, 2.5, 0.25, 4.75, 1.75, 2.75, 3.25],
+      /* Partes sobre partes iguales. */
+      Fracciones: [[1, 2], [1, 4], [3, 4], [1, 3], [2, 3], [3, 2], [1, 5], [2, 5], [3, 5], [4, 5], [5, 4], [3, 8]]
+    }
   }
 };

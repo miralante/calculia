@@ -26,7 +26,8 @@
     <main id="content" class="suite-main">
     <!-- The three-stage flow (assets/js/activity-flow.js, test 'gallery') builds its
          screens here: the gallery of ten cards, with ← and →, and the button that
-         ends it on the last card. There is no test. -->
+         opens the practice on the last card. The practice itself (the two games)
+         is in practice.js, on its own screen (#screenGame). -->
     <div id="activity"></div>
     </main>
     <div data-suite-flow-block data-suite-up="../numbers-group/"></div>
@@ -34,6 +35,7 @@
   </div>
 
   <script src="../../assets/js/utils.js"></script>
+  <script src="../../assets/js/shuffle-engine.js"></script>
   <script src="../../assets/js/i18n.js"></script>
   <script src="../../assets/js/storage.js"></script>
   <script src="../../assets/js/achievements-engine.js"></script>
@@ -48,6 +50,7 @@
   <script src="../../assets/js/activity-core.js"></script>
   <script src="../../assets/js/activity-flow.js"></script>
   <script src="../../assets/js/activity-flow-gallery.js"></script>
+  <script src="practice.js"></script>
   <script src="app.js"></script>
   <script src="../../assets/js/sw-register.js"></script>
   <script src="../../assets/js/locale-picker-config.js"></script>

@@ -1,9 +1,11 @@
 'use strict';
 
 /* Browser test for tools/los-numeros ("Tipos de Números"), the gallery of ten
-   slides. Drives the real page with Chromium through Playwright: walks every
+   slides and the practice of two games that opens at the end of it.
+   Drives the real page with Chromium through Playwright: walks every
    slide with the arrows, checks what each card shows in Spanish and in English,
-   finishes the activity once, and checks the layout at phone and desktop widths.
+   plays the two games of the practice (the names and the sets), finishes the
+   activity once, and checks the layout at phone and desktop widths.
    Run with: npm run test:los-numeros-ui
    The content and wiring are checked without a browser by los-numeros-test.js. */
 
@@ -58,6 +60,20 @@ const INTEGERS_DRAWING = 2;
 const DECIMALS_DRAWING = 6;
 const LOCALE_INDEX = { es: 0, en: 1 };
 const CLOCK_LOCALE = { es: 'es-ES', en: 'en-US' };
+
+/* The four types of the practice, and what the page says of each one
+   (the line of the right answer and of the hint of a mistake). */
+const TYPES = ['Naturales', 'Enteros', 'Decimales', 'Fracciones'];
+const IS = {
+  es: {
+    Naturales: 'es natural', Enteros: 'es un entero',
+    Decimales: 'es un decimal', Fracciones: 'es una fracción'
+  },
+  en: {
+    Naturales: 'is a natural number', Enteros: 'is an integer',
+    Decimales: 'is a decimal', Fracciones: 'is a fraction'
+  }
+};
 
 function startServer() {
   const server = http.createServer((request, response) => {
@@ -150,6 +166,71 @@ async function walk(page, locale, onSlide) {
   }
 }
 
+/* ---------- La práctica (los dos juegos) ---------- */
+
+/* The button of the last slide opens the practice: the gallery leaves and the
+   screen of the games comes on. */
+async function openPractice(page, locale = 'es') {
+  for (let i = 0; i < TOTAL - 1; i++) await page.locator('#introNext').click();
+  const label = (await page.textContent('#introContinue')).trim();
+  const wanted = locale === 'es' ? 'Empezar a practicar' : 'Start practising';
+  assert.ok(label.includes(wanted), `the last slide offers the practice, got "${label}"`);
+  await page.locator('#introContinue').click();
+  await page.waitForSelector('#screenGame .tipo-card');
+}
+
+/* Game 1: a chip (the name of a type) and then the slot of the number of that
+   type. The row is painted again after every right answer, so each slot is
+   looked up again by its type. */
+async function playNamesRound(page) {
+  const types = await page.$$eval('#tipoGame .tipo-slot', els => els.map(e => e.getAttribute('data-type')));
+  assert.equal(types.length, TYPES.length, 'the round has one number of each type');
+  for (const type of types) {
+    await page.locator(`#tipoGame .tipo-chip[data-name="${type}"]`).click();
+    await page.locator(`#tipoGame .tipo-slot[data-type="${type}"]`).click();
+  }
+}
+
+/* Game 2: the numbers of the type the round asks for. A number of another type
+   is tapped first: the page says what that number is. */
+async function playSetsRound(page, locale = 'es') {
+  const roundType = await page.getAttribute('#tipoGame .tipo-grid', 'data-round-type');
+  const cells = await page.$$eval('#tipoGame .tipo-cell', els => els.map(e => e.getAttribute('data-type')));
+  const wrong = cells.findIndex(type => type !== roundType);
+  assert.notEqual(wrong, -1, 'the round has numbers of other types');
+  await page.locator(`#tipoGame .tipo-cell[data-cell="${wrong}"]`).click();
+  const feedback = await page.textContent('#tipoFeedback');
+  assert.ok(feedback.includes(IS[locale][cells[wrong]]),
+    `the mistake explains the number, got "${feedback}"`);
+  assert.equal(await page.locator('#tipoGame .tipo-cell.is-no').count(), 1, 'the wrong cell is marked');
+  for (let i = 0; i < cells.length; i++) {
+    if (cells[i] !== roundType) continue;
+    await page.locator(`#tipoGame .tipo-cell[data-cell="${i}"]`).click();
+  }
+  return roundType;
+}
+
+/* The rounds of the names, until the grid of the sets comes on. */
+async function playNamesGame(page) {
+  while (await page.locator('#tipoGame .tipo-slot').count() > 0) {
+    await playNamesRound(page);
+    await page.locator('#tipoNext').click();
+  }
+}
+
+/* The whole practice: every round of the names and every round of the sets.
+   The last button closes it with the achievement screen. */
+async function playPractice(page, locale = 'es') {
+  const total = Number(await page.getAttribute('#tipoProgressBar', 'aria-valuemax'));
+  for (let round = 1; round <= total; round++) {
+    if (await page.locator('#tipoGame .tipo-slot').count() > 0) await playNamesRound(page);
+    else await playSetsRound(page, locale);
+    assert.equal(await page.locator('#tipoDone').isVisible(), true, 'the round says it is done');
+    if (round < total) await page.locator('#tipoNext').click();
+  }
+  await page.locator('#tipoNext').click();
+}
+
 /* ---------- Tests ---------- */
 
 async function testWalksAllSlidesInSpanish(browser, base) {
@@ -191,19 +272,78 @@ async function testEnglishCards(browser, base) {
   }
 }
 
-async function testFinishGivesOneStarAndKeepsIt(browser, base) {
+async function testTheLastSlideOpensThePractice(browser, base) {
   const { context, page, errors } = await openGallery(browser, base, 'es');
   try {
-    for (let i = 0; i < TOTAL - 1; i++) await page.locator('#introNext').click();
-    /* Reaching the last card gives no star: the button that ends the gallery does. */
-    assert.equal(await page.textContent('#stars'), '0 ⭐', 'reaching the last card gives no star yet');
-    await page.locator('#introContinue').click();
-    assert.equal(await page.textContent('#stars'), '1 ⭐', 'finishing gives one star');
+    await openPractice(page);
+    assert.equal(await page.locator('#screenGame').isVisible(), true, 'the practice is on screen');
+    assert.equal(await page.locator('#screenLearn').isVisible(), false, 'the gallery is not on screen');
+    /* The star comes at the end of the practice, not at the end of the gallery. */
+    assert.equal(await page.textContent('#stars'), '0 ⭐', 'the practice has not given the star yet');
+    assert.deepEqual(errors, [], 'no page errors opening the practice');
+  } finally {
+    await context.close();
+  }
+}
+
+async function testTheNamesGame(browser, base) {
+  for (const locale of ['es', 'en']) {
+    const { context, page, errors } = await openGallery(browser, base, locale);
+    try {
+      await openPractice(page, locale);
+      /* A name in the wrong place: the slot stays empty and the page says what the number is. */
+      const type = await page.getAttribute('#tipoGame .tipo-slot', 'data-type');
+      const other = TYPES.find(name => name !== type);
+      await page.locator(`#tipoGame .tipo-chip[data-name="${other}"]`).click();
+      await page.locator(`#tipoGame .tipo-slot[data-type="${type}"]`).click();
+      const feedback = await page.textContent('#tipoFeedback');
+      assert.ok(feedback.includes(IS[locale][type]), `the mistake explains the number, got "${feedback}"`);
+      assert.equal(await page.locator('#tipoGame .tipo-slot.is-ok').count(), 0, 'the slot is still empty');
+      /* The right names: the four slots are filled and the round says it is done. */
+      await playNamesRound(page);
+      assert.equal(await page.locator('#tipoGame .tipo-slot.is-ok').count(), TYPES.length, 'the four slots are filled');
+      assert.equal(await page.locator('#tipoDone').isVisible(), true, 'the round says it is done');
+      assert.equal(await page.locator('#tipoNext').isVisible(), true, 'the next round is offered');
+      assert.deepEqual(errors, [], `no page errors in the names game (${locale})`);
+    } finally {
+      await context.close();
+    }
+  }
+}
+
+async function testTheSetsGame(browser, base) {
+  const { context, page, errors } = await openGallery(browser, base, 'es');
+  try {
+    await openPractice(page);
+    await playNamesGame(page);
+    assert.equal(await page.locator('#tipoGame .tipo-grid').count(), 1, 'the grid of the sets is on screen');
+    const roundType = await playSetsRound(page);
+    assert.equal(await page.locator('#tipoGame .tipo-cell.is-ok').count(), 4,
+      'the four numbers of the type asked for are marked');
+    const count = await page.textContent('#tipoGame .tipo-count');
+    assert.ok(count.includes('4'), `the count says the four found, got "${count}"`);
+    assert.equal(await page.locator('#tipoDone').isVisible(), true, 'the round says it is done');
+    assert.equal(await page.locator('#tipoNext').isVisible(), true, 'the next round is offered');
+    assert.ok(roundType, 'the round asks for a type');
+    assert.deepEqual(errors, [], 'no page errors in the sets game');
+  } finally {
+    await context.close();
+  }
+}
+
+async function testPracticeGivesOneStarAndKeepsIt(browser, base) {
+  const { context, page, errors } = await openGallery(browser, base, 'es');
+  try {
+    await openPractice(page);
+    /* Reaching the last card gives no star: the practice does. */
+    assert.equal(await page.textContent('#stars'), '0 ⭐', 'the gallery alone gives no star');
+    await playPractice(page);
+    assert.equal(await page.textContent('#stars'), '1 ⭐', 'finishing the practice gives one star');
     /* The star is kept after a reload. */
     await page.reload();
     await page.waitForSelector('#introVisual .slide-title');
     assert.equal(await page.textContent('#stars'), '1 ⭐', 'the star is still there after a reload');
-    assert.deepEqual(errors, [], 'no page errors on the last slide');
+    assert.deepEqual(errors, [], 'no page errors while finishing the practice');
   } finally {
     await context.close();
   }
@@ -234,19 +374,30 @@ async function testBackFromTheFirstSlideStays(browser, base) {
 
 async function testNoHorizontalScrollOnAnyWidth(browser, base) {
   const { context, page, errors } = await openGallery(browser, base, 'es');
+  const overflow = () => page.evaluate(() => {
+    const doc = document.documentElement;
+    return doc.scrollWidth - doc.clientWidth;
+  });
   try {
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 800 });
       for (let i = 0; i < TOTAL; i++) {
-        const overflow = await page.evaluate(() => {
-          const doc = document.documentElement;
-          return doc.scrollWidth - doc.clientWidth;
-        });
-        assert.ok(overflow <= 0, `${width}px, slide ${i + 1}: the page scrolls sideways by ${overflow}px`);
+        const over = await overflow();
+        assert.ok(over <= 0, `${width}px, slide ${i + 1}: the page scrolls sideways by ${over}px`);
         if (i < TOTAL - 1) await page.locator('#introNext').click();
       }
-      /* Back to the first slide for the next width. */
-      await page.locator('#introRestart').click();
+      /* The practice too: the names and the grid. */
+      await page.locator('#introContinue').click();
+      await page.waitForSelector('#screenGame .tipo-card');
+      const overNames = await overflow();
+      assert.ok(overNames <= 0, `${width}px, the names game scrolls sideways by ${overNames}px`);
+      await playNamesGame(page);
+      const overSets = await overflow();
+      assert.ok(overSets <= 0, `${width}px, the sets game scrolls sideways by ${overSets}px`);
+      /* Back to the first slide for the next width (the review button of the
+         practice opens the explanation again, at its first slide). */
+      await page.locator('#tipoReview').click();
+      await page.waitForSelector('#introVisual .slide-title');
     }
     assert.deepEqual(errors, [], 'no page errors while resizing');
   } finally {
@@ -258,7 +409,10 @@ const TESTS = [
   ['walks the ten slides in Spanish, with the right parts on each card', testWalksAllSlidesInSpanish],
   ['drawings show the decimal comma in Spanish and the point in English', testDrawingsFollowTheLanguage],
   ['walks the ten slides in English', testEnglishCards],
-  ['finishing gives one star, kept after a reload', testFinishGivesOneStarAndKeepsIt],
+  ['the last slide opens the practice', testTheLastSlideOpensThePractice],
+  ['the names game: a name in its place, and the mistake explained', testTheNamesGame],
+  ['the sets game: the numbers of the type asked for, marked', testTheSetsGame],
+  ['finishing the practice gives one star, kept after a reload', testPracticeGivesOneStarAndKeepsIt],
   ['"Empezar otra vez" goes back to the first slide', testStartOverFromTheLastSlide],
   ['← on the first slide stays on the first one', testBackFromTheFirstSlideStays],
   ['no sideways scroll at 320, 375, 768 or 1280 px', testNoHorizontalScrollOnAnyWidth],

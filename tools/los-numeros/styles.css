@@ -130,3 +130,159 @@
   height: 5.5rem;
 }
 .slide-examples .ex-text { text-align: center; }
+
+/* ---- La práctica: los dos juegos (tools/los-numeros/practice.js) ----
+   Una pantalla aparte, con su barra de progreso. El juego 1 (los
+   nombres) pone los números en una fila con un hueco debajo; el
+   juego 2 (los conjuntos) los pone en una rejilla. */
+
+.tipo-card {
+  border-color: var(--mod-razonamiento-suave);
+}
+
+/* Los botones de abajo de la card: «Siguiente» y «Repasar la explicación». */
+.tipo-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio);
+}
+
+/* La línea que explica el juego 1 (qué hay que hacer). */
+.tipo-hint {
+  margin: 0 0 var(--espacio);
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--color-text-soft);
+  text-align: center;
+}
+
+/* Juego 1: los números con su hueco. */
+.tipo-names-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--espacio);
+}
+
+.tipo-names-item {
+  display: flex;
+  /* Dos por fila en un móvil (la base es 5,5 rem: con el texto de la app
+     (rem = 20 px) entran dos en el ancho de una card). */
+  flex: 1 1 5.5rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 0;
+}
+
+.tipo-num {
+  font-size: var(--text-large);
+  font-weight: 800;
+  color: var(--tipo, var(--color-text));
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* El hueco donde va el nombre del tipo. */
+.tipo-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  width: 100%;
+  min-height: var(--button-min);
+  padding: 0.3em 0.5em;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-align: center;
+}
+
+.tipo-slot.is-ok {
+  border-style: solid;
+  border-color: var(--tipo, var(--color-success));
+}
+
+.tipo-slot-name { color: var(--tipo, var(--color-text)); }
+.tipo-mark { color: var(--color-success); font-weight: 800; }
+
+/* El hueco equivocado se sacude (el juego de Potencias lo hace igual). */
+.tipo-slot.is-wrong { animation: tipo-shake 0.4s ease-in-out; }
+
+@keyframes tipo-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tipo-slot.is-wrong { animation: none; }
+}
+
+/* Las fichas con los nombres de los tipos. */
+.tipo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio);
+  margin-top: var(--espacio);
+}
+
+.tipo-chip.is-selected {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.tipo-chip.is-used { opacity: 0.45; }
+
+/* Juego 2: la rejilla de números. */
+.tipo-count {
+  margin: 0 0 var(--espacio);
+  font-size: var(--text-large);
+  font-weight: 800;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.tipo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+  gap: var(--espacio);
+}
+
+.tipo-cell {
+  min-height: var(--button-min);
+  padding: 0.3em 0.2em;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--text-large);
+  font-weight: 800;
+  text-align: center;
+}
+
+.tipo-cell.is-ok {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+.tipo-cell.is-no {
+  border-color: var(--color-animo);
+  background: var(--color-animo-suave);
+}
+
+/* La línea de «¡Muy bien!» al terminar una ronda. */
+.tipo-done {
+  margin: var(--espacio) 0 0;
+  font-size: var(--text-large);
+  font-weight: 800;
+  color: var(--color-success);
+  text-align: center;
+}

@@ -43,6 +43,36 @@
 
     /* ---- Comparison slides: title only ---- */
 
+    /* ---- The practice (the two games) ----
+       The button of the last slide opens the practice. */
+    practiceButton: 'Start practising',
+
+    practice: {
+      /* Game 1: the names. */
+      namesPrompt: 'Tap a name and then the number of that type.',
+      namesMsg: 'Put each name in the slot of its number.',
+      namesDone: 'Well done! All four numbers have their name.',
+      pickFirst: 'First tap a name.',
+      slotAria: 'Slot of the number {n}',
+      /* Game 2: the sets (the grid). */
+      found: 'Found: {i} of {total}.',
+      setsDone: 'Well done! You found them all.',
+      /* What each number is, for the right answer and for the hint of a miss. */
+      is: {
+        Naturales: '{n} is a natural number.',
+        Enteros: '{n} is an integer.',
+        Decimales: '{n} is a decimal.',
+        Fracciones: '{n} is a fraction.'
+      },
+      /* What each round of the grid asks for. */
+      ask: {
+        Naturales: 'Tap the natural numbers.',
+        Enteros: 'Tap the integers.',
+        Decimales: 'Tap the decimals.',
+        Fracciones: 'Tap the fractions.'
+      }
+    },
+
     /* The end is the achievement screen (App.feedback.celebrate): no end texts here. */
   }, 'en');
 })();

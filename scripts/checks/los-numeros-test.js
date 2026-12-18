@@ -158,6 +158,57 @@ const TESTS = [
     assert.ok(hub.includes("slug: 'los-numeros'"), 'the numbers hub does not list los-numeros');
   }],
 
+  ['the practice is wired: its own file, the shuffle engine and the screens of the flow', () => {
+    const page = read(path.join(TOOL, 'index.html'));
+    assert.ok(page.includes('practice.js'), 'index.html does not load practice.js');
+    assert.ok(page.includes('shuffle-engine.js'), 'index.html does not load the shuffle engine');
+    const sw = read(path.join(ROOT, 'sw.js'));
+    assert.ok(sw.includes("'./tools/los-numeros/practice.js'"), 'sw.js is missing ./tools/los-numeros/practice.js');
+    /* The flow needs its own screen for the practice and its own markup. */
+    assert.ok(appSource.includes('extraScreens'), 'app.js does not give the practice its own screen');
+    assert.ok(appSource.includes("'#screenGame'"), 'app.js does not name the screen of the practice');
+    assert.ok(appSource.includes('extraMarkup'), 'app.js does not give the practice its own markup');
+    assert.ok(appSource.includes('practice:'), 'app.js does not start the practice from the last slide');
+    assert.ok(appSource.includes('practiceKey'), 'app.js does not name the button that starts the practice');
+  }],
+
+  ['the gallery mode opens the practice of the activity', () => {
+    const mode = read(path.join(ROOT, 'assets', 'js', 'activity-flow-gallery.js'));
+    assert.ok(mode.includes('config.practice'), 'the gallery mode does not call the practice of the activity');
+    assert.ok(mode.includes('config.practiceKey'), 'the gallery mode does not use the key of the button of the practice');
+  }],
+
+  ['every type has numbers to practise', () => {
+    const pool = DATA.practice && DATA.practice.pool;
+    assert.ok(pool, 'data.js has no pool for the practice');
+    for (const type of TYPE_IDS) {
+      assert.ok(Array.isArray(pool[type]) && pool[type].length >= 4, `the pool of ${type} is too small`);
+    }
+    /* The naturals are not negative and the integers are: the two types cannot
+       be confused, or the practice would have two right answers. */
+    assert.ok(pool.Naturales.every(n => n >= 0 && Number.isInteger(n)), 'the naturals must be whole and not negative');
+    assert.ok(pool.Enteros.every(n => n < 0 && Number.isInteger(n)), 'the integers of the practice must be negative');
+    assert.ok(pool.Decimales.every(n => !Number.isInteger(n)), 'the decimals must have a decimal part');
+    assert.ok(pool.Fracciones.every(f => Array.isArray(f) && f.length === 2 && f[1] > 0),
+      'the fractions must be a part and a denominator');
+  }],
+
+  ['the practice has its texts in both languages', () => {
+    for (const [name, bundle] of [['es', es], ['en', en]]) {
+      assert.ok(bundle.practice, `${name} has no texts for the practice`);
+      for (const key of ['namesPrompt', 'namesMsg', 'namesDone', 'pickFirst', 'slotAria', 'found', 'setsDone']) {
+        assert.ok(bundle.practice[key], `${name} is missing practice.${key}`);
+      }
+      for (const type of TYPE_IDS) {
+        assert.ok(bundle.practice.is[type], `${name} is missing practice.is.${type}`);
+        assert.ok(bundle.practice.ask[type], `${name} is missing practice.ask.${type}`);
+        assert.ok(bundle.practice.is[type].includes('{n}'), `${name} practice.is.${type} needs the {n} of the number`);
+      }
+    }
+    assert.ok(es.practiceButton, 'es has no label for the button that starts the practice');
+    assert.ok(en.practiceButton, 'en has no label for the button that starts the practice');
+  }],
+
   ['every local file the page references exists', () => {
     const page = read(path.join(TOOL, 'index.html'));
     const refs = [...page.matchAll(/(?:src|href)="([^"?#]+)/g)].map(m => m[1])

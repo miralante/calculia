@@ -2,8 +2,9 @@
    Calculia — Los Números
    Three-stage activity flow (assets/js/activity-flow.js), test 'gallery':
    the explanation only, one card at a time with ← and →. On the last
-   card the button «Terminar» ends it: one star, then the achievement
-   screen. There is no test.
+   card the button «Empezar a practicar» opens the practice: the two
+   games of practice.js (the names and the sets). The practice gives
+   one star and the achievement screen.
      • kind: 'expo'    → title + drawing (number line, pizza) + traits
      • kind: 'real'    → title + eyebrow «En la vida real:» + examples,
                          each with its picture
@@ -233,10 +234,21 @@
   }
 
   /* One activity, so the header names it (the subtitle), and the flow has
-     no menu. The gallery shows the slides from the start. */
+     no menu. The gallery shows the slides from the start, and the button of
+     the last slide opens the practice: the two games of practice.js (the
+     names and the sets). */
   App.activityFlow.setup({
     toolId: TOOL_ID,
     test: 'gallery',
+    /* The practice is its own screen (extraScreens) with its own markup
+       (extraMarkup): the flow hides it while the gallery is on. */
+    extraScreens: ['#screenGame'],
+    extraMarkup: App.losNumerosPractice.markup,
+    /* The last slide says «Empezar a practicar» and starts the practice
+       instead of ending the activity (the star and the achievement screen
+       are the practice's own). */
+    practice: function (ctx) { App.losNumerosPractice.start(ctx); },
+    practiceKey: 'practiceButton',
     intro: DATA.slides.map(function (slide) { return { visual: slide }; }),
     visualHtml: slideHtml,
     /* The card holds the whole slide (title included), so the flow's own title and text stay hidden. */

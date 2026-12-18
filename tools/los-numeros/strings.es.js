@@ -43,6 +43,36 @@
 
     /* ---- Slides de comparación: solo título ---- */
 
+    /* ---- La práctica (los dos juegos) ----
+       El botón de la última diapositiva abre la práctica. */
+    practiceButton: 'Empezar a practicar',
+
+    practice: {
+      /* Juego 1: los nombres. */
+      namesPrompt: 'Toca un nombre y después el número que es de ese tipo.',
+      namesMsg: 'Pon cada nombre en el hueco de su número.',
+      namesDone: '¡Muy bien! Los cuatro números tienen su nombre.',
+      pickFirst: 'Primero toca un nombre.',
+      slotAria: 'Hueco del número {n}',
+      /* Juego 2: los conjuntos (la rejilla). */
+      found: 'Encontrados: {i} de {total}.',
+      setsDone: '¡Muy bien! Los has encontrado todos.',
+      /* Lo que es cada número, para el acierto y para la pista del fallo. */
+      is: {
+        Naturales: 'El {n} es natural.',
+        Enteros: 'El {n} es un entero.',
+        Decimales: 'El {n} es un decimal.',
+        Fracciones: 'El {n} es una fracción.'
+      },
+      /* Lo que se pide en cada ronda de la rejilla. */
+      ask: {
+        Naturales: 'Toca los naturales.',
+        Enteros: 'Toca los enteros.',
+        Decimales: 'Toca los decimales.',
+        Fracciones: 'Toca las fracciones.'
+      }
+    },
+
     /* El cierre lo da la pantalla de logro (App.feedback.celebrate): no hay textos de cierre aquí. */
   }, 'es');
 })();
