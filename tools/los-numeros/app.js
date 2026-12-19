@@ -170,10 +170,12 @@
      «Enteros», «Decimales») va en su color, así el título dice qué color
      es cada cosa. */
   function titleHtml(s) {
-    var text = t('slide' + s.id + 'Title') || '';
+    var titleKey = 'slide' + s.id + 'Title';
+    var text = App.i18n.has(titleKey) ? t(titleKey) : '';
     if (s.kind !== 'compare') return '<h2 class="slide-title">' + esc(text) + '</h2>';
     var names = s.types.map(function (id) {
-      return { id: id, text: t('slide' + id + 'Title') || '' };
+      var idKey = 'slide' + id + 'Title';
+      return { id: id, text: App.i18n.has(idKey) ? t(idKey) : '' };
     });
     var html = '';
     var rest = text;

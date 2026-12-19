@@ -40,8 +40,7 @@
     elev: {
       name:    'Elevator',
       detail:  'Go up and down between the basement and the floors.',
-      unitOne: 'floor',
-      unitMany: 'floors',
+      unitCount: { one: 'floor', other: 'floors' },
 
       /* Floor names: 0 is the ground floor; negative floors are the basement. */
       groundLabel:   'ground floor',
@@ -60,8 +59,7 @@
     water: {
       name:    'Water thermometer',
       detail:  'Raise and lower the temperature of the water: ice, water or steam.',
-      unitOne: 'degree',
-      unitMany: 'degrees',
+      unitCount: { one: 'degree', other: 'degrees' },
 
 
       stateIce:    'ice',

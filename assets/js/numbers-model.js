@@ -134,9 +134,9 @@
       var d = Math.floor((n % 100) / 10);
       var u = n % 10;
       var parts = [];
-      if (c) parts.push(c + ' ' + App.i18n.t(c === 1 ? 'centenaSingular' : 'centenaPlural'));
-      if (d) parts.push(d + ' ' + App.i18n.t(d === 1 ? 'decenaSingular' : 'decenaPlural'));
-      if (u) parts.push(u + ' ' + App.i18n.t(u === 1 ? 'unidadSingular' : 'unidadPlural'));
+      if (c) parts.push(c + ' ' + App.i18n.t('centenaCount', { count: c }));
+      if (d) parts.push(d + ' ' + App.i18n.t('decenaCount', { count: d }));
+      if (u) parts.push(u + ' ' + App.i18n.t('unidadCount', { count: u }));
       var conjunction = App.i18n.locale() === 'en' ? ' and $1' : ' y $1';
       var text = parts.join(', ').replace(/, ([^,]+)$/, conjunction);
       var html = '<div class="blocks">';

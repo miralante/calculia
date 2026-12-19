@@ -26,12 +26,9 @@
     leyendaDecenasTxt: 'decenas',
     leyendaCentenasTxt: 'centenas',
     /* Place names read by the 'bloques' question (aria label of the blocks). */
-    unidadSingular: 'unidad',
-    unidadPlural: 'unidades',
-    decenaSingular: 'decena',
-    decenaPlural: 'decenas',
-    centenaSingular: 'centena',
-    centenaPlural: 'centenas',
+    unidadCount: { one: 'unidad', other: 'unidades' },
+    decenaCount: { one: 'decena', other: 'decenas' },
+    centenaCount: { one: 'centena', other: 'centenas' },
     activity: {
       unidades: { name: 'Unidades, decenas, centenas', detail: '¿Qué número es?', instruction: 'Cada color ayuda a leer el número. Azul: unidades. Verde: decenas, morado: centenas.' },
       comparar: { name: 'Mayor, menor o igual', detail: 'Los signos <, > y =.', instruction: 'Mira los dos números. El signo se abre hacia el número más grande. Si los dos son iguales, el signo es =.' }

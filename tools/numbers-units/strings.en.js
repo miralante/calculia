@@ -26,12 +26,9 @@
     leyendaDecenasTxt: 'tens',
     leyendaCentenasTxt: 'hundreds',
     /* Place names read by the 'bloques' question (aria label of the blocks). */
-    unidadSingular: 'one',
-    unidadPlural: 'ones',
-    decenaSingular: 'ten',
-    decenaPlural: 'tens',
-    centenaSingular: 'hundred',
-    centenaPlural: 'hundreds',
+    unidadCount: { one: 'one', other: 'ones' },
+    decenaCount: { one: 'ten', other: 'tens' },
+    centenaCount: { one: 'hundred', other: 'hundreds' },
 
     activity: {
       unidades: { name: 'Ones, tens, hundreds', detail: 'What number is it?', instruction: 'Each colour helps read the number. Blue: ones. Green: tens, purple: hundreds.' },

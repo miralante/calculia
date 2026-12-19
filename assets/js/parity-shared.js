@@ -14,7 +14,7 @@
   'use strict';
 
   var fill = App.utils.fill;
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* Colours of the balls. Each pair takes the next colour of pairColors; the leftover ball
      (odd numbers) paints in leftoverColor, which is not in the list. */
@@ -43,7 +43,7 @@
       html += '<div class="parity-ball-pair">' + ballHtml(2 * i + 1, color, false) + ballHtml(2 * i + 2, color, false) + '</div>';
     }
     if (n % 2) html += '<div class="parity-ball-pair">' + ballHtml(n, leftoverColor, true) + '</div>';
-    var label = pairs + ' ' + t('pairsWord') + (n % 2 ? ', ' + t('oneLeftWord') : '');
+    var label = pairs + ' ' + t('pairCount', { count: pairs }) + (n % 2 ? ', ' + t('oneLeftWord') : '');
     return '<div class="parity-dots" role="img" aria-label="' + label + '">' + html + '</div>';
   }
 
@@ -82,7 +82,7 @@
       p: mark(wordFor(n)),
       k: bold(t('oneWord')),
       kp: bold(String(pairs)),
-      kw: bold(t(pairs === 1 ? 'onePairWord' : 'pairsWord'))
+      kw: bold(t('pairCount', { count: pairs }))
     };
     if (item.block.kind === 'dots') {
       /* Zero or one ball: there is no pair to count, so the explanation is the plain one. */

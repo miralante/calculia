@@ -60,7 +60,7 @@
   function wordsPrice(cent) {
     var e = Math.floor(cent / 100);
     var c = cent % 100;
-    var pe = e === 1 ? App.i18n.t('euroUno') : App.i18n.t('euroVarios').replace('{e}', e);
+    var pe = App.i18n.t('euroAmount', { count: e, e: e });
     return c === 0 ? pe : App.i18n.t('precioConCentimos').replace('{euros}', pe).replace('{c}', c);
   }
 
@@ -79,7 +79,7 @@
       var c = [5, 10, 25, 50, 75, 90][rint(0, 5)];
       var cent = e * 100 + c;
       var mal1 = App.i18n.t('precioConCentimos')
-        .replace('{euros}', App.i18n.t('euroVarios').replace('{e}', c === e ? e + 1 : c))
+        .replace('{euros}', App.i18n.t('euroAmount', { count: c === e ? e + 1 : c, e: c === e ? e + 1 : c }))
         .replace('{c}', c === e ? c : e);
       var mal2 = String(e) + (c < 10 ? '0' : '') + c + ' euros';
       return {

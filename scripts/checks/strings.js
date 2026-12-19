@@ -61,6 +61,22 @@ module.exports = function (ctx) {
     return result;
   }
 
+  /* A plural entry ({ one, other }) is one key: its path counts as registered,
+     so a call t('key', { count }) is not reported as missing. */
+  function pluralKeys(obj, prefix) {
+    var result = [];
+    Object.keys(obj || {}).forEach(function (k) {
+      var value = obj[k];
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return;
+      var key = prefix ? prefix + '.' + k : k;
+      if (Object.prototype.hasOwnProperty.call(value, 'one') || Object.prototype.hasOwnProperty.call(value, 'other')) {
+        result.push(key);
+      }
+      result = result.concat(pluralKeys(value, key));
+    });
+    return result;
+  }
+
   function compareEsEn(dir, label) {
     var esFile = path.join(dir, 'strings.es.js');
     var enFile = path.join(dir, 'strings.en.js');
@@ -176,8 +192,8 @@ module.exports = function (ctx) {
     var dictEs = extractDictFromStrings(esFile);
     var dictEn = extractDictFromStrings(enFile);
     if (!dictEs || !dictEn) return; /* ya reportado en el punto 4 */
-    var keysEs = flatKeys(dictEs, '');
-    var keysEn = flatKeys(dictEn, '');
+    var keysEs = flatKeys(dictEs, '').concat(pluralKeys(dictEs, ''));
+    var keysEn = flatKeys(dictEn, '').concat(pluralKeys(dictEn, ''));
     var used = extractKeysFromHtml(path.join(dir, 'index.html'))
       .concat(extractKeysFromAppJs(path.join(dir, 'app.js')))
       .concat(EXTRA_MODULES.reduce(function (acc, name) {

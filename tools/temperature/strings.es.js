@@ -40,8 +40,7 @@
     elev: {
       name:    'Ascensor',
       detail:  'Sube y baja entre el sótano y las plantas.',
-      unitOne: 'planta',
-      unitMany: 'plantas',
+      unitCount: { one: 'planta', other: 'plantas' },
 
       /* Floor names: 0 is the ground floor; negative floors are the basement. */
       groundLabel:   'planta baja',
@@ -60,8 +59,7 @@
     water: {
       name:    'Termómetro del agua',
       detail:  'Sube y baja la temperatura del agua: hielo, agua o vapor.',
-      unitOne: 'grado',
-      unitMany: 'grados',
+      unitCount: { one: 'grado', other: 'grados' },
 
 
       stateIce:    'hielo',

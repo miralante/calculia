@@ -247,14 +247,12 @@
       rest: {
         prompt: 'You have {T} and put them in groups of {e}. How many full groups are there?',
         hint: '🤔 Count the groups that are full. What does not fill a group is left over.',
-        explain: '{q} groups are full and {r} are left over.',
-        explainOne: '{q} groups are full and 1 is left over.'
+        explain: { one: '{q} groups are full and 1 is left over.', other: '{q} groups are full and {r} are left over.' }
       },
       leftover: {
         prompt: 'You have {T} and put them in groups of {e}. How many are left over?',
         hint: '🤔 First count the full groups. What is outside them is left over.',
-        explain: '{q} groups are full and {r} are left over.',
-        explainOne: '{q} groups are full and 1 is left over.'
+        explain: { one: '{q} groups are full and 1 is left over.', other: '{q} groups are full and {r} are left over.' }
       },
       relation: {
         prompt: 'You share {T} into groups of {e}. Which division is it?',

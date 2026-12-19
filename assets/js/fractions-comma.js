@@ -214,7 +214,7 @@
     function comaMoveHint(gap) {
       var digitsToRight = String(comaCase.n).length - 1 - gap;
       var gapsToMove = Math.abs(digitsToRight - comaCase.decimals);
-      var moves = gapsToMove === 1 ? comaT('oneGap') : comaT('manyGaps').replace('{n}', gapsToMove);
+      var moves = comaT('gapCount', { count: gapsToMove, n: gapsToMove });
       var direction = digitsToRight > comaCase.decimals ? comaT('moveRight') : comaT('moveLeft');
       return comaT('wrongHint').replace('{moves}', moves).replace('{direction}', direction);
     }

@@ -35,8 +35,8 @@
      Helpers
      ============================================================ */
 
-  function t(key) {
-    return App.i18n.t(key);
+  function t(key, params) {
+    return App.i18n.t(key, params);
   }
 
   /* Replaces every {name} in the text with its value. */
@@ -250,7 +250,7 @@
   };
 
   function unit(prefix, n) {
-    return t(prefix + (Math.abs(n) === 1 ? '.unitOne' : '.unitMany'));
+    return t(prefix + '.unitCount', { count: Math.abs(n) });
   }
 
   /* Every whole value from min to max, highest first. */

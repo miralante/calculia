@@ -91,8 +91,7 @@
     oddLabel: 'Odd',
     wordEven: 'even',
     wordOdd: 'odd',
-    pairsWord: 'pairs',
-    onePairWord: 'pair',
+    pairCount: { one: 'pair', other: 'pairs' },
     oneWord: 'one',
     oneLeftWord: 'one left over',
 

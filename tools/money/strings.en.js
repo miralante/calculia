@@ -20,8 +20,7 @@
     refuerzoIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     leyendaEurosTxt: 'euros',
     leyendaComaTxt: 'the comma and the cents',
-    euroUno: '1 euro',
-    euroVarios: '{e} euros',
+    euroAmount: { one: '1 euro', other: '{e} euros' },
     precioConCentimos: '{euros} and {c} cents',
     activity: {
       llega: { name: 'Is it enough?', detail: 'Do you have enough money?', instruction: 'See how much money you have. See how much it costs. Decide if it is enough or not.' },

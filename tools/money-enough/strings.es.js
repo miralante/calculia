@@ -54,8 +54,7 @@
     refuerzoIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     leyendaEurosTxt: 'euros',
     leyendaComaTxt: 'la coma y los céntimos',
-    euroUno: '1 euro',
-    euroVarios: '{e} euros',
+    euroAmount: { one: '1 euro', other: '{e} euros' },
     precioConCentimos: '{euros} y {c} céntimos',
     activity: {
       llega: { name: '¿Te llega?', detail: '¿Tienes bastante dinero?', instruction: 'Mira cuánto dinero tienes. Mira cuánto cuesta. Piensa si te llega o si te falta.' },

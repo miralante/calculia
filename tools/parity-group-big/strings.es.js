@@ -98,8 +98,7 @@
     oddLabel: 'Impar',
     wordEven: 'par',
     wordOdd: 'impar',
-    pairsWord: 'parejas',
-    onePairWord: 'pareja',
+    pairCount: { one: 'pareja', other: 'parejas' },
     oneWord: 'uno',
     oneLeftWord: 'uno que sobra',
 

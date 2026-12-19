@@ -21,7 +21,7 @@
   var resolved = false;
   var fixedQuestion = null;
 
-  function comaT(key) { return App.i18n.t('coma.' + key); }
+  function comaT(key, params) { return App.i18n.t('coma.' + key, params); }
 
   /* Decimal separator of the locale: comma in Spanish, point in English. */
   function comaSeparator() { return App.i18n.locale() === 'en' ? '.' : ','; }
@@ -83,9 +83,7 @@
     /* Read before the comma is placed: the number itself, digit by digit.
        It never says where the comma goes. */
     var spokenDigits = digits.split('').map(function (d) { return words[Number(d)]; }).join(' ');
-    var prompt = step.decimales === 1
-      ? comaT('promptDecimalOne')
-      : comaT('promptDecimal').replace('{count}', step.decimales);
+    var prompt = comaT('promptDecimal', { count: step.decimales });
     return {
       n: n,
       gap: step.enteras - 1,

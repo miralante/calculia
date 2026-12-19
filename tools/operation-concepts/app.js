@@ -13,7 +13,7 @@
 (function () {
   'use strict';
 
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
   var fill = App.utils.fill;
   var rint = App.utils.rint;
 
@@ -1252,7 +1252,7 @@
       return {
         prompt: fill(q, { T: full * size + left, e: size }), visual: restHtml(full * size + left, size, icon), hint: hint,
         input: { answer: full },
-        explanation: fill(t(left === 1 ? 'q.rest.explainOne' : 'q.rest.explain'), { q: full, r: left })
+        explanation: fill(t('q.rest.explain', { count: left }), { q: full, r: left })
       };
     }
     /* leftover: the same packs, asking for what is left outside the full groups. Small leftovers come up often. */
@@ -1261,7 +1261,7 @@
       return {
         prompt: fill(q, { T: lfull * lsize + lleft, e: lsize }), visual: restHtml(lfull * lsize + lleft, lsize, icon), hint: hint,
         input: { answer: lleft },
-        explanation: fill(t(lleft === 1 ? 'q.leftover.explainOne' : 'q.leftover.explain'), { q: lfull, r: lleft })
+        explanation: fill(t('q.leftover.explain', { count: lleft }), { q: lfull, r: lleft })
       };
     }
     /* swap: changing the order of the two addends keeps the total (commutative). */

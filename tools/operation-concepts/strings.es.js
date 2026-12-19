@@ -252,14 +252,12 @@
       rest: {
         prompt: 'Tienes {T} y los metes en grupos de {e}. ¿Cuántos grupos llenos salen?',
         hint: '🤔 Cuenta los grupos que van completos. Lo que no llena un grupo, sobra.',
-        explain: 'Salen {q} grupos llenos y sobran {r}.',
-        explainOne: 'Salen {q} grupos llenos y sobra 1.'
+        explain: { one: 'Salen {q} grupos llenos y sobra 1.', other: 'Salen {q} grupos llenos y sobran {r}.' }
       },
       leftover: {
         prompt: 'Tienes {T} y los metes en grupos de {e}. ¿Cuántos sobran?',
         hint: '🤔 Primero cuenta los grupos llenos. Lo que queda fuera de ellos, sobra.',
-        explain: 'Salen {q} grupos llenos y sobran {r}.',
-        explainOne: 'Salen {q} grupos llenos y sobra 1.'
+        explain: { one: 'Salen {q} grupos llenos y sobra 1.', other: 'Salen {q} grupos llenos y sobran {r}.' }
       },
       relation: {
         prompt: 'Repartes {T} en grupos de {e}. ¿Qué división sale?',
