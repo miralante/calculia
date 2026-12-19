@@ -204,8 +204,7 @@
     });
     var msg;
     if (left === 0) msg = fill(t('rows.exact'), { n: n, r: r, c: c });
-    else if (left === 1) msg = fill(t('rows.leftOne'), { r: r });
-    else msg = fill(t('rows.left'), { r: r, left: left });
+    else msg = fill(t('rows.left', { count: left }), { r: r, left: left });
     box.querySelector('.pz-msg').textContent = msg;
   }
 

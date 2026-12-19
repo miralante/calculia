@@ -56,7 +56,7 @@
       tipo: 'points',
       gaps: gaps,
       correct: format(n),
-      prompt: gaps.length === 1 ? t('promptPointsOne') : t('promptPoints').replace('{count}', gaps.length),
+      prompt: App.i18n.t('promptPoints', { count: gaps.length }),
       detail: t('detailPoints'),
       audio: readNumber(n, App.i18n.locale())
     };

@@ -69,8 +69,7 @@
       ask: '¿En cuántas filas lo pones?',
       aria: 'Poner en {r} filas',
       exact: '{n} = {r} × {c}. Sale exacto.',
-      left: 'Con {r} filas sobran {left} puntos. No sale exacto.',
-      leftOne: 'Con {r} filas sobra 1 punto. No sale exacto.'
+      left: { one: 'Con {r} filas sobra 1 punto. No sale exacto.', other: 'Con {r} filas sobran {left} puntos. No sale exacto.' }
     },
 
     /* Los números que el alumno toca en la cuadrícula del 1 al 20. */

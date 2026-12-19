@@ -113,8 +113,7 @@
       ask: '¿Qué probabilidad hay de sacar una bola {color}?',
       optionAria: 'Probabilidad {n} de {d}',
       hint: 'Cuenta otra vez. Primero las bolas del color que piden, luego todas.',
-      rightOne: 'Hay 1 bola {color} de {total}. La probabilidad es 1/{total}.',
-      rightMany: 'Hay {n} bolas {color} de {total}. La probabilidad es {n}/{total}.',
+      rightCount: { one: 'Hay 1 bola {color} de {total}. La probabilidad es 1/{total}.', other: 'Hay {n} bolas {color} de {total}. La probabilidad es {n}/{total}.' },
       rightNone: 'No hay ninguna bola {color}. La probabilidad es 0/{total}: es imposible.',
       rightAll: 'Todas las bolas son {color}. La probabilidad es {total}/{total}: es seguro.'
     }

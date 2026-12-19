@@ -37,8 +37,7 @@
 
     /* ---------- Commas game ----------
        {count} = commas still to place in this number. */
-    promptPoints: 'Put {count} commas in this number.',
-    promptPointsOne: 'Put 1 comma in this number.',
+    promptPoints: { one: 'Put 1 comma in this number.', other: 'Put {count} commas in this number.' },
     detailPoints: 'Drag a comma to its gap. Tap a placed comma to remove it.',
     pointsMissing: 'Some commas are still to be placed.',
     pointsWrongPlace: 'Wrong place.',

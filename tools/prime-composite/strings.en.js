@@ -54,8 +54,7 @@
       ask: 'How many rows do you make?',
       aria: 'Make {r} rows',
       exact: '{n} = {r} × {c}. It works exactly.',
-      left: 'With {r} rows, {left} dots are left over. It does not work exactly.',
-      leftOne: 'With {r} rows, 1 dot is left over. It does not work exactly.'
+      left: { one: 'With {r} rows, 1 dot is left over. It does not work exactly.', other: 'With {r} rows, {left} dots are left over. It does not work exactly.' }
     },
 
     /* The numbers the learner taps on the grid from 1 to 20. */

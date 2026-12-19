@@ -40,8 +40,7 @@
 
     /* ---------- Juego de los puntos ----------
        {count} = puntos que faltan por colocar en este número. */
-    promptPoints: 'Pon {count} puntos en este número.',
-    promptPointsOne: 'Pon 1 punto en este número.',
+    promptPoints: { one: 'Pon 1 punto en este número.', other: 'Pon {count} puntos en este número.' },
     detailPoints: 'Arrastra un punto al hueco donde va. Toca un punto para quitarlo.',
     pointsMissing: 'Todavía quedan puntos por colocar.',
     pointsWrongPlace: 'Posición incorrecta.',

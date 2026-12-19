@@ -294,8 +294,7 @@
     var n = bag.total;
     if (f === 0) return fill(t('practice.rightNone'), { color: t('bag.one.' + bag.color), total: n });
     if (f === n) return fill(t('practice.rightAll'), { color: t('bag.many.' + bag.color), total: n });
-    if (f === 1) return fill(t('practice.rightOne'), { color: t('bag.one.' + bag.color), total: n });
-    return fill(t('practice.rightMany'), { n: f, color: t('bag.many.' + bag.color), total: n });
+    return fill(t('practice.rightCount', { count: f, n: f }), { color: t('bag.' + (f === 1 ? 'one' : 'many') + '.' + bag.color), total: n });
   }
 
   /* One question: a new bag, with its picture, the colour asked and its four fractions. */
