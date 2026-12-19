@@ -6,6 +6,7 @@
     "test:i18n": "node scripts/checks/i18n.js",
     "lint:markup": "node scripts/checks/suite-markup.js && node scripts/checks/suite-branding.js",
     "test:ui": "playwright test",
+    "test:picker": "node scripts/browser/picker-smoke.js",
     "test:crawl": "node scripts/browser/ui-smoke.js",
     "test:progress-bars": "node scripts/browser/progress-bars-test.js",
     "test:sw": "node scripts/checks/smoke-sw.js",
