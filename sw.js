@@ -14,7 +14,7 @@
    the load with net::ERR_FAILED ("No se puede acceder a este sitio")
    on every activity link. Reproduced against production with a one-off probe (removed; see git history).
    ============================================================ */
-var VERSION = 'calculia-v1045';
+var VERSION = 'calculia-v1046';
 
 var FILES = [
   './',
@@ -50,6 +50,7 @@ var FILES = [
   './assets/js/utils.js',
   './assets/js/carousel.js',
   './assets/js/i18n.js',
+  './assets/js/prepaint.js',
   './assets/js/suite-chrome.js',
   './assets/js/tts.js',
   './assets/js/place-value.js',

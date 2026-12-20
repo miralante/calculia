@@ -1,7 +1,7 @@
 {
   "note": "Written by apptonomia/scripts/suite/check-suite-i18n-doc.js --lock. Records the i18n guides as reviewed. Do not edit by hand.",
   "docs": {
-    "doc/en/i18n.md": "ed22e589e838b7ef9815513c9c6d37dfea6545b1b0a18482c549f06156f78181",
-    "doc/es/i18n.md": "611635a23f99ec4854f63b02dd441831d3e530f0a26f26ec771c50a4876eecea"
+    "doc/en/i18n.md": "45bd75be82998a84ec35ff55ff78114e6d37eea0bc45ae1c1aedd87fab894903",
+    "doc/es/i18n.md": "6a7f65e15cf39325ad07e2a7cdc4ffba35442c3672291691d99b9f83352f4126"
   }
 }
