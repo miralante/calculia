@@ -212,7 +212,11 @@ async function languageLocator(page, language) {
       await drawer.waitFor({ state: 'visible', timeout: 5000 });
     }
     const panel = page.locator('#locale-picker .locale-picker-panel');
-    if (!await panel.isVisible().catch(() => false)) await btn.click();
+    /* aria-expanded is the picker's own state (set on open and on close). A panel that is still
+       fading out reads as visible, so the button is pressed only when the picker is closed, and
+       the panel is awaited before its option is read. */
+    if (await btn.getAttribute('aria-expanded') !== 'true') await btn.click();
+    await panel.waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
     return panel.locator('li[data-locale="' + language + '"]');
   }
   return page.locator([
@@ -244,6 +248,44 @@ async function languageIsActive(page, button, language) {
     (await button.getAttribute('class')) || '');
 }
 
+/* Waits up to 5 seconds for the picker to show the language: the page language, or the
+   option the picker marks as active. A click that changes the language may take effect a
+   little after it returns (the page reloads or repaints), so reading the state at once
+   can miss it. Returns whether the language was reached. */
+async function waitForLanguage(page, language) {
+  const deadline = Date.now() + 5000;
+  do {
+    const reached = await page.evaluate((loc) => {
+      if ((document.documentElement.lang || '').toLowerCase().startsWith(loc)) return true;
+      const option = document.querySelector('.locale-picker-panel li[data-locale="' + loc + '"]');
+      return !!option && option.getAttribute('aria-selected') === 'true';
+    }, language).catch(() => false);
+    if (reached) return true;
+    await page.waitForTimeout(100);
+  } while (Date.now() < deadline);
+  return false;
+}
+
+/* What the picker shows and what sits under the option, for the failure message: a click
+   can land on another element when the layout differs. */
+async function pickerState(page, language) {
+  return page.evaluate((loc) => {
+    const option = document.querySelector('.locale-picker-panel li[data-locale="' + loc + '"]');
+    let under = null;
+    if (option) {
+      const box = option.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      under = hit ? hit.tagName + (hit.id ? '#' + hit.id : '') + (typeof hit.className === 'string' && hit.className ? '.' + hit.className.trim().split(/\s+/).join('.') : '') : null;
+    }
+    return {
+      lang: document.documentElement.lang || '',
+      option: !!option,
+      selected: option ? option.getAttribute('aria-selected') : null,
+      under: under,
+    };
+  }, language).catch(error => ({ error: error.message.split('\n')[0] }));
+}
+
 /* Clicks a language option and waits for the app to settle. Returns
    false when the click could not be completed: some apps rebuild the
    picker while it is clicked (Sinonimia repaints live when the language changes:
@@ -251,7 +293,9 @@ async function languageIsActive(page, button, language) {
    element may never become stable. */
 async function clickLanguageOption(page, language) {
   const option = await languageLocator(page, language);
-  if (!await option.count() || !await option.isVisible().catch(() => false)) return false;
+  if (!await option.count()) return false;
+  await option.waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
+  if (!await option.isVisible().catch(() => false)) return false;
   try {
     await option.click({ timeout: 5000 });
   } catch (error) {
@@ -300,10 +344,13 @@ async function exerciseLanguages(page) {
         process.stdout.write('\n[sinonimia] NOTICE: the picker could not be clicked back to Español');
         return;
       }
-      const esAgain = await languageLocator(page, 'es');
-      const backToEs = await languageIsActive(page, esAgain, 'es');
+      /* The language may land a moment after the click (see waitForLanguage). */
+      const backToEs = await waitForLanguage(page, 'es')
+        || await languageIsActive(page, await languageLocator(page, 'es'), 'es');
       if (!backToEs) {
-        if (APP !== 'sinonimia') assert.ok(backToEs, 'The picker does not switch back to Español');
+        if (APP !== 'sinonimia') {
+          assert.fail('The picker does not switch back to Español: ' + JSON.stringify(await pickerState(page, 'es')));
+        }
         process.stdout.write('\n[sinonimia] NOTICE: the picker did not switch back to Español');
       }
     }
