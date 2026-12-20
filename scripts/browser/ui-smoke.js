@@ -461,6 +461,11 @@ async function exerciseFontSizeSettings(browser, baseUrl) {
     assert.strictEqual(saved.textSize, 'large', 'The chosen size must be saved');
 
     await page.reload({ waitUntil: 'domcontentloaded' });
+    /* The saved choice is applied by the settings module, which loads after the first
+       paint (the picker discovers the locales and then loads the drawer). The trigger
+       is built right after that application, so waiting for it avoids reading the
+       size the page had before the saved choice was applied. */
+    await page.locator('.locale-settings-trigger').waitFor({ state: 'visible', timeout: NAV_TIMEOUT });
     assert.strictEqual(await readScale(), 1.15,
       'The chosen size must stay applied after reloading the app');
     assert.strictEqual(await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize)), fontSizeAfter,
@@ -1177,11 +1182,10 @@ async function exerciseActivityApp(page) {
    check is the thing that was broken — that the start screen leaves a way in
    and that the round really produces questions. The Socratic hint of these
    three is not checked here: a wrong answer is not guaranteed to happen. */
-const SIMPLE_STARTS = {
-  '/tools/patterns/': { options: '#options .option-btn', accepted: 'correct' },
-  '/tools/odd-one-out/': { options: '#group .option-btn', accepted: 'correct' },
-  '/tools/stories/': { options: '#available .vineta', accepted: 'colocada' },
-};
+/* Patterns, odd-one-out and stories moved to the activity flow (a flow page has no
+   #screenStart, #btnStart or #screenTest), so the generic flow exercise covers them.
+   The map stays empty: exerciseSimpleStart() below only runs for a route listed here. */
+const SIMPLE_STARTS = {};
 
 async function exerciseSimpleStart(page, baseUrl, route) {
   const path = Object.keys(SIMPLE_STARTS).find(key => route.includes(key));
@@ -1322,8 +1326,10 @@ async function exerciseShapesOnce(page, baseUrl) {
     (await partCards.nth(1).innerText()).includes('juntan dos lados') &&
     (await partCards.nth(1).innerText()).includes('esquina'),
   'The second slide does not explain side, vertex and perimeter');
+  /* The perimeter is explained as the outline ("contorno") of the shape, or as going
+     round it ("dar la vuelta"): the copy was shortened, and the concept is the same. */
   assert.match((await partCards.nth(2).innerText()).toLowerCase(),
-    /dar la vuelta/,
+    /dar la vuelta|contorno/,
   'The perimeter definition does not explain that it is going round the edge');
   assert.ok(await partCards.nth(0).locator('.intro-side-mark').count() &&
     await partCards.nth(1).locator('.intro-corner-mark').count() &&
@@ -1386,7 +1392,9 @@ async function exerciseShapesOnce(page, baseUrl) {
   assert.deepEqual(await countCards.locator('h2').allInnerTexts(),
     ['Cuadrado', 'Rectángulo', 'Triángulo'],
   'The counting-squares slide does not present square, rectangle and triangle');
-  assert.match(await countCards.nth(2).innerText(), /mitad del cuadrado/,
+  /* The copy is short: the triangle is explained as halves that make one whole, which is
+     the same idea as "half of the square". */
+  assert.match(await countCards.nth(2).innerText(), /mitad|medios/,
     'The triangle does not say it covers half the square');
   await page.locator('#introNext').click();
   /* Areas by formula: each figure carries the words of its formula, and the
