@@ -21,7 +21,7 @@
   /* Applies right away the font-size preference saved in /settings/
      (rule: only once in the shared core, never per tool — storage.js
      is loaded on the landing page and in every activity before anything is
-     painted). --escala-texto defaults to 1 (tokens.css), so anyone
+     painted). --text-scale defaults to 1 (tokens.css), so anyone
      who hasn't touched the preference sees no change. */
   (function applyFontSize() {
     try {
@@ -29,7 +29,7 @@
       var prefs = raw ? JSON.parse(raw) : {};
       var SCALE = { normal: 1, grande: 1.15, muygrande: 1.3 };
       var scale = SCALE[prefs.fontSize] || 1;
-      document.documentElement.style.setProperty('--escala-texto', scale);
+      document.documentElement.style.setProperty('--text-scale', scale);
     } catch (e) { /* silent: keeps the default size */ }
   })();
 

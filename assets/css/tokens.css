@@ -47,16 +47,16 @@
      (crema) y el dorado claro encima queda ilegible. */
   --accent-2-soft: #F7EFDD;
 
-  /* Typography. --escala-texto is applied by assets/js/storage.js based
+  /* Typography. --text-scale is applied by assets/js/storage.js based
      on the preference saved in /settings/ (Normal=1/Large/Extra large);
      defaults to 1, so anyone who hasn't touched that preference sees
      no change. */
   --font-text: 'Atkinson Hyperlegible', 'Nunito', system-ui, -apple-system, sans-serif;
-  --escala-texto: 1;
-  --texto-base: calc(20px * var(--escala-texto));
-  --text-small: calc(17px * var(--escala-texto));
-  --text-large: calc(28px * var(--escala-texto));
-  --texto-titulo: calc(36px * var(--escala-texto));
+  --text-scale: 1;
+  --texto-base: calc(20px * var(--text-scale));
+  --text-small: calc(17px * var(--text-scale));
+  --text-large: calc(28px * var(--text-scale));
+  --texto-titulo: calc(36px * var(--text-scale));
 
   /* Touch and spacing */
   --button-min: 64px;
