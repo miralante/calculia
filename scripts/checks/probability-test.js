@@ -111,8 +111,15 @@ check('the hint never starts with «No» and never says «No» (SPEC §3.8)', ()
 
 check('the right answers start with the count, not with «Sí» or «Yes»', () => {
   for (const [locale, bundle] of [['es', es], ['en', en]]) {
-    for (const key of ['rightOne', 'rightMany']) {
-      assert.doesNotMatch(bundle.practice[key], /^(Sí|Yes)\b/, `${locale} ${key}: ${bundle.practice[key]}`);
+    const texts = [
+      ['rightCount.one', bundle.practice.rightCount.one],
+      ['rightCount.other', bundle.practice.rightCount.other],
+      ['rightNone', bundle.practice.rightNone],
+      ['rightAll', bundle.practice.rightAll],
+    ];
+    for (const [key, text] of texts) {
+      assert.ok(text, `${locale} practice.${key} exists`);
+      assert.doesNotMatch(text, /^(Sí|Yes)\b/, `${locale} ${key}: ${text}`);
     }
   }
 });
