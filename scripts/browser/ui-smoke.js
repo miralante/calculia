@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -351,6 +351,7 @@ async function exerciseLanguages(page) {
         if (APP !== 'sinonimia') {
           assert.fail('The picker does not switch back to Español: ' + JSON.stringify(await pickerState(page, 'es')));
         }
+
         process.stdout.write('\n[sinonimia] NOTICE: the picker did not switch back to Español');
       }
     }
@@ -1080,7 +1081,7 @@ async function exerciseSinonimia(page, route) {
     await search.fill('a');
     // The app debounces the search, so wait for the result state instead of
     // sleeping a fixed time.
-    await page.waitForSelector('#word-list .card, #no-results:not([hidden])',
+    await page.waitForSelector('#word-list .card, #word-list .card-item, #no-results:not([hidden])',
       { state: 'attached', timeout: NAV_TIMEOUT })
       .catch(() => assert.fail('The Sinonimia search does not produce a visible state'));
     // A search with no match offers to look the text up elsewhere: two links
@@ -1108,7 +1109,7 @@ async function exerciseSinonimia(page, route) {
         'External links must be https, open in a new tab and carry noopener: ' + link.href);
     });
     await search.fill('a');
-    await page.waitForSelector('#word-list .card', { state: 'attached', timeout: NAV_TIMEOUT });
+    await page.waitForSelector('#word-list .card, #word-list .card-item', { state: 'attached', timeout: NAV_TIMEOUT });
     actions += 1;
     const filter = page.locator('.filter-btn').nth(1);
     if (await filter.isVisible().catch(() => false)) { await filter.click(); actions += 1; }
@@ -1439,9 +1440,8 @@ async function exerciseShapesOnce(page, baseUrl) {
   assert.deepEqual(await countCards.locator('h2').allInnerTexts(),
     ['Cuadrado', 'Rectángulo', 'Triángulo'],
   'The counting-squares slide does not present square, rectangle and triangle');
-  /* The copy is short: the triangle is explained as halves that make one whole, which is
-     the same idea as "half of the square". */
-  assert.match(await countCards.nth(2).innerText(), /mitad|medios/,
+  /* The triangle is half the square cut by its diagonal: the copy says the two halves make a whole. */
+  assert.match(await countCards.nth(2).innerText(), /mitad del cuadrado|medios/,
     'The triangle does not say it covers half the square');
   await page.locator('#introNext').click();
   /* Areas by formula: each figure carries the words of its formula, and the
