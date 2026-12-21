@@ -108,7 +108,11 @@ async function checkTool(browser, base, tool) {
   const states = [];
   try {
     await page.goto(`${base}/tools/${tool}/index.html`, { waitUntil: 'load' });
-    await page.waitForSelector('#activity', { timeout: NAV_TIMEOUT });
+    /* The page is ready when its flow has drawn something: the activity block, or a screen of
+       its own that is on. The comma exercise (fractions-decimal-point) has no explanation, so it
+       opens its practice screen at once and #activity stays empty. */
+    await page.waitForFunction(() => Array.from(document.querySelectorAll('#activity, section[data-body]'))
+      .some(el => el.getClientRects().length > 0), null, { timeout: NAV_TIMEOUT });
     for (let step = 0; step < MAX_STEPS; step += 1) {
       /* The page settles before it is measured: a click changes the screen and the
          chrome shows or hides the bars right after it. */
