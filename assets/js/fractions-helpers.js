@@ -45,7 +45,7 @@
   }
 
   function decimalSeparator() {
-    return App.i18n.locale() === 'en' ? '.' : ',';
+    return App.utils.decimalSeparator();
   }
 
   function decimalText(f) {

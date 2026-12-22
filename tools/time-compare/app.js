@@ -38,7 +38,7 @@
   function withSeconds(d) {
     var label = durationLabel(d);
     if (d[1] === 'second') return label;
-    var n = seconds(d).toLocaleString(App.i18n.locale() === 'en' ? 'en-US' : 'es-ES');
+    var n = seconds(d).toLocaleString(App.i18n.lang());
     return label + ' (' + n + ' ' + t('units.second.many') + ')';
   }
 

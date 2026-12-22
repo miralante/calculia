@@ -207,8 +207,25 @@
     div.innerHTML = html;
     return div.textContent;
   }
+  /* The decimal and thousands separators of the active language, read from Intl
+     (es-ES: ',' and '.'; en-US: '.' and ','), so a new language needs no edit here. */
+  var separatorsByTag = {};
+  function separators() {
+    var tag = App.i18n.lang();
+    if (!separatorsByTag[tag]) {
+      var parts = new Intl.NumberFormat(tag).formatToParts(1234567.5);
+      var find = function (type, fallback) {
+        for (var i = 0; i < parts.length; i++) if (parts[i].type === type) return parts[i].value;
+        return fallback;
+      };
+      separatorsByTag[tag] = { decimal: find('decimal', ','), group: find('group', '.') };
+    }
+    return separatorsByTag[tag];
+  }
   /* The character that separates thousands in the current locale. */
-  function thousandsSeparator() { return App.i18n.locale() === 'en' ? ',' : '.'; }
+  function thousandsSeparator() { return separators().group; }
+  /* The character that separates the decimals in the current locale. */
+  function decimalSeparator() { return separators().decimal; }
   /* Answer options for a numeric question: the correct value plus up to two of the wrong ones
      (non-negative, no repeats), shuffled. Each option is { html, aria, correct }. */
   function numericOptions(correct, wrongs) {
@@ -237,6 +254,7 @@
     pickRandomInt: pickRandomInt,
     plainText: plainText,
     thousandsSeparator: thousandsSeparator,
+    decimalSeparator: decimalSeparator,
     numericOptions: numericOptions
   };
 })();

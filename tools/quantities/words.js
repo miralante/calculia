@@ -9,7 +9,7 @@
 
   /* Project rule: below 10.000 NO separator is used; from 10.000 up
      it is. This is the only place in the activity that encodes it. */
-  function separator() { return App.i18n.locale() === 'en' ? ',' : '.'; }
+  function separator() { return App.utils.thousandsSeparator(); }
 
   function format(n) {
     var negative = n < 0;

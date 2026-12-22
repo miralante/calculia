@@ -23,7 +23,7 @@
 
   function isEven(n) { return n % 2 === 0; }
   function wordFor(n) { return t(isEven(n) ? 'wordEven' : 'wordOdd'); }
-  function format(n) { return n.toLocaleString(App.i18n.locale() === 'en' ? 'en-US' : 'es-ES'); }
+  function format(n) { return n.toLocaleString(App.i18n.lang()); }
 
   /* ---- Balls ----
      n balls numbered 1..n, as HTML. Each pair is a column: the ball with the lower number sits on

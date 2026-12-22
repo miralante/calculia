@@ -84,8 +84,6 @@
   /* ---- Formatting -----------------------------------------------------
      Project rule: below 10.000 there is no thousands separator; from
      10.000 up there is. Negatives get a real minus sign. */
-  function isEnglish() { return App.i18n.locale() === 'en'; }
-
   function groupThousands(whole) {
     var s = whole;
     var parts = [];
@@ -94,14 +92,14 @@
       s = s.slice(0, s.length - 3);
     }
     parts.unshift(s);
-    return parts.join(isEnglish() ? ',' : '.');
+    return parts.join(App.utils.thousandsSeparator());
   }
 
   function fmtPlain(x, decimals) {
     var abs = Math.abs(x).toFixed(decimals);
     var parts = abs.split('.');
     var whole = Number(parts[0]) >= 10000 ? groupThousands(parts[0]) : parts[0];
-    var text = parts[1] ? whole + (isEnglish() ? '.' : ',') + parts[1] : whole;
+    var text = parts[1] ? whole + App.utils.decimalSeparator() + parts[1] : whole;
     return (x < 0 && Number(abs) !== 0 ? '−' : '') + text;
   }
 

@@ -45,7 +45,7 @@
     function pos(n) { return x0 + (n - min) * step; }
 
     var ticks = '';
-    var sep = App.i18n.locale() === 'en' ? '.' : ',';
+    var sep = App.utils.decimalSeparator();
     labels.forEach(function (e) {
       var x = pos(e.n);
       var c = e.color || color;

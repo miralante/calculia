@@ -76,12 +76,9 @@
      language — see doc/i18n.md §4 for the recipe and the conventions to
      follow (Spanish uses ',', English uses '.', French uses ',' but with
      a thin-space thousands separator). */
-  var DECIMAL_SEP = { es: ',', en: '.' };
-
-  /* "1,50 €" — amount with the active language's decimal separator. */
+  /* "1,50 €" — amount with the active language's decimal separator (App.utils reads it from Intl). */
   function format(cent) {
-    var sep = DECIMAL_SEP[App.i18n.locale()] || DECIMAL_SEP[App.i18n.DEFAULT_LOCALE];
-    return (cent / 100).toFixed(2).replace('.', sep) + ' €';
+    return (cent / 100).toFixed(2).replace('.', App.utils.decimalSeparator()) + ' €';
   }
 
   /* "2 euros and 50 cents" — for speech and for hints. */

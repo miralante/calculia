@@ -32,7 +32,7 @@
      Los números como se pintan y como se escriben
      ============================================================ */
 
-  function decimalSeparator() { return App.i18n.locale() === 'en' ? '.' : ','; }
+  function decimalSeparator() { return App.utils.decimalSeparator(); }
 
   function isDecimal() { return activity.tipo === 'decimal'; }
 

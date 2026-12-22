@@ -394,7 +394,7 @@
   }
 
   function groupsFormat(n) {
-    var sep = App.i18n.locale() === 'en' ? ',' : '.';
+    var sep = App.utils.thousandsSeparator();
     var s = String(Math.abs(Math.round(n)));
     var out = '';
     while (s.length > 3) {
@@ -452,7 +452,7 @@
   var GROUPS_DIGIT_CLASSES = ['grp-unit', 'grp-ten', 'grp-hundred', 'grp-thousand'];
   function groupsColoredDigits(n) {
     var s = String(Math.abs(n));
-    var sep = App.i18n.locale() === 'en' ? ',' : '.';
+    var sep = App.utils.thousandsSeparator();
     var groups = [];
     for (var i = s.length; i > 0; i -= 3) groups.unshift(s.slice(Math.max(0, i - 3), i));
     var html = '';

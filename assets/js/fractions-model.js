@@ -24,7 +24,7 @@
   function comaT(key, params) { return App.i18n.t('coma.' + key, params); }
 
   /* Decimal separator of the locale: comma in Spanish, point in English. */
-  function comaSeparator() { return App.i18n.locale() === 'en' ? '.' : ','; }
+  function comaSeparator() { return App.utils.decimalSeparator(); }
 
   var COMA_WORDS = {
     es: {

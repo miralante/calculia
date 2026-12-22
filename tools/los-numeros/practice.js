@@ -76,7 +76,7 @@
   function numberText(type, value) {
     if (type === 'Fracciones') return value[0] + '/' + value[1];
     var text = String(value);
-    if (text.indexOf('.') !== -1) text = text.replace('.', App.i18n.locale() === 'en' ? '.' : ',');
+    if (text.indexOf('.') !== -1) text = text.replace('.', App.utils.decimalSeparator());
     return text.replace('-', '−');
   }
 
