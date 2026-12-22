@@ -604,6 +604,27 @@
     }
     ctx.mode.bind(ctx);
     if (ctx.mode.init) ctx.mode.init(ctx);
+
+    /* Language change without a reload. The picker saves the choice, then calls onChange:
+       repaint the static text, the title, and the slides or menu in view, from the same
+       state, so the activity keeps its place. A game or test in view keeps its question
+       and answers, and takes the new language on its next screen. */
+    window.LocalePicker = window.LocalePicker || {};
+    var repaints = window.LocalePicker.repaint = window.LocalePicker.repaint || [];
+    repaints.push(function () {
+      App.i18n.apply();
+      paintActivityTitle(ctx);
+      var learn = $('#screenLearn'), menu = $('#screenMenu');
+      if (learn && !learn.classList.contains('hidden')) paintIntro(ctx);
+      if (menu && !menu.classList.contains('hidden')) {
+        paintMenu(ctx, function (def) { ctx.mode.pick(ctx, def); });
+      }
+    });
+    window.LocalePicker.onChange = function (locale) {
+      document.documentElement.lang = locale;
+      repaints.forEach(function (repaint) { repaint(locale); });
+    };
+
     /* The mode says where the activity starts: the slides, or the menu of activities. */
     if (ctx.mode.start) {
       ctx.mode.start(ctx);
