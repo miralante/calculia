@@ -51,7 +51,7 @@ The Miralante suite has eight apps. Paths are relative to this folder.
 ## 4. Layout
 
 ### 4.1 Layers
-Content (`strings.<locale>.js`, activity data) → interface (`index.html`, `tools/<slug>/app.js`) → shared core (`assets/js/`, `assets/css/`) → service worker (`sw.js`) and checks (`scripts/checks/`). The shared core (`utils.js`, `i18n.js`, `tts.js`, `storage.js`, `feedback.js`, `dinero.js`) is ported from Apptonomia and rebranded (`calculia:` storage prefix). Several activities depend on its less common APIs, such as `App.dinero`, `App.feedback.lockUntilAck` or `App.i18n.data()`, so do not remove a function from `assets/js/` without checking every `tools/<slug>/app.js` for a caller first. Full architecture: [`doc/en/technical.md`](doc/en/technical.md).
+Content (`strings.<locale>.js`, activity data) → interface (`index.html`, `tools/<slug>/app.js`) → shared core (`assets/js/`, `assets/css/`) → service worker (`sw.js`) and checks (`scripts/checks/`). The shared core (`utils.js`, `i18n.js`, `tts.js`, `storage.js`, `feedback.js`, `money.js`) is ported from Apptonomia and rebranded (`calculia:` storage prefix). Several activities depend on its less common APIs, such as `App.dinero`, `App.feedback.lockUntilAck` or `App.i18n.data()`, so do not remove a function from `assets/js/` without checking every `tools/<slug>/app.js` for a caller first. Full architecture: [`doc/en/technical.md`](doc/en/technical.md).
 
 ### 4.2 Folder structure
 - `assets/`: the shared core (JS, CSS, icons).

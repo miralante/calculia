@@ -367,7 +367,7 @@ button.locked {
 /* The instruction line is always left-aligned, and spans its row so the text starts at the left edge. */
 .instruction { text-align: left; width: 100%; max-width: none; }
 
-/* ---- Visual money (euros drawn with CSS; logic in assets/js/dinero.js) ---- */
+/* ---- Visual money (euros drawn with CSS; logic in assets/js/money.js) ---- */
 .money {
   display: inline-flex;
   align-items: center;

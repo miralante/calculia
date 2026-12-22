@@ -33,7 +33,7 @@
    ONE configuration object.
 
    The visual money catalogue and helpers live in the shared module
-   assets/js/dinero.js (App.dinero). Amounts are kept in cents
+   assets/js/money.js (App.dinero). Amounts are kept in cents
    (integers) to avoid floating-point errors. app.js uses
    DATA[App.i18n.locale()] || DATA.es.
    ============================================================ */

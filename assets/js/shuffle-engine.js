@@ -1,7 +1,7 @@
 /* ============================================================
    Shuffle engine: the one shuffle of the suite.
    Canonical source: apptonomia/scripts/suite/shuffle-engine.js. Copies are
-   written by sync-whole-files.js (calculia assets/js, the template js/). Do not
+   written by sync-whole-files.js (calculia assets/js, the template assets/js/). Do not
    edit a copy.
 
    Every app that runs a test or a round of questions uses this file, so the

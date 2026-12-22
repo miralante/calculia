@@ -75,7 +75,7 @@ calculia/
 │   ├── js/tts.js          #   window.App.tts
 │   ├── js/storage.js      #   window.App.storage
 │   ├── js/feedback.js     #   window.App.feedback
-│   ├── js/dinero.js       #   window.App.dinero (usado por El Monedero)
+│   ├── js/money.js       #   window.App.dinero (usado por El Monedero)
 │   ├── js/actions.js      #   window.App.actions (registro de los botones de acción: «Empezar otra vez»)
 │   ├── js/number-sort.js  #   window.App.numberSort (las actividades de ordenar)
 │   ├── fonts/              #   woff2 autoalojadas (Atkinson Hyperlegible, Nunito)
@@ -106,7 +106,7 @@ pudo eliminar funciones sin usar con seguridad porque solo el código de
 una actividad llamaba al núcleo—, Calculia tiene 14 actividades
 distintas, y entre todas usan casi cada rincón de la API:
 
-- `App.dinero` (`dinero.js`): usado por El Monedero para dibujar y
+- `App.dinero` (`money.js`): usado por El Monedero para dibujar y
   razonar sobre monedas y billetes de euro.
 - `App.i18n.data()` / `.datos()` / `.registerStructure()`: usado por
   varias actividades (p. ej. Los Números, Adivinanzas, El Monedero, El
@@ -625,7 +625,7 @@ los archivos de locale para cada `tools/<slug>/`, además de la raíz del sitio,
 El núcleo está listo para multi-idioma desde el inicio — ver
 `i18n.md` §4 para los tres puntos binarios `es`/`en` que hay que
 generalizar al añadir un tercer idioma (mapa `BCP47` en `i18n.js`,
-`DECIMAL_SEP` en `dinero.js` y el desplegable compartido
+`DECIMAL_SEP` en `money.js` y el desplegable compartido
 (`#locale-picker` + `locale-picker-config.js`) para ofrecer el idioma).
 
 ---

@@ -69,7 +69,7 @@ calculia/
 │   ├── js/tts.js          #   window.App.tts
 │   ├── js/storage.js      #   window.App.storage
 │   ├── js/feedback.js     #   window.App.feedback
-│   ├── js/dinero.js       #   window.App.dinero (used by The Wallet)
+│   ├── js/money.js       #   window.App.dinero (used by The Wallet)
 │   ├── js/actions.js      #   window.App.actions (registry of the action buttons: "Start over")
 │   ├── js/number-sort.js  #   window.App.numberSort (the ordering activities)
 │   ├── fonts/              #   self-hosted woff2 (Atkinson Hyperlegible, Nunito)
@@ -100,7 +100,7 @@ unused functions because only one activity's code called into the
 core — Calculia has 14 different activities, and between them they use
 nearly every corner of the API:
 
-- `App.dinero` (`dinero.js`): used by The Wallet to draw and reason
+- `App.dinero` (`money.js`): used by The Wallet to draw and reason
   about euro coins/notes.
 - `App.i18n.data()` / `.datos()` / `.registerStructure()`: used by
   several activities (e.g. Numbers, Riddles, The Wallet, The Clock,
@@ -591,7 +591,7 @@ file for every `tools/<slug>/`, plus the site root, `settings/` and
 The core is multi-locale-ready from day one — see `i18n.md` §4 for
 the three binary `es`/`en` spots that have to be generalized when
 adding a third language (`BCP47` map in `i18n.js`, `DECIMAL_SEP` in
-`dinero.js`, and the shared dropdown (`#locale-picker` +
+`money.js`, and the shared dropdown (`#locale-picker` +
 `locale-picker-config.js`) to offer the language).
 
 ---

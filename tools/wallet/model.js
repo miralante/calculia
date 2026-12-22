@@ -18,7 +18,7 @@
   }
 
   /* ============================================================
-     Money: shared module App.dinero (assets/js/dinero.js)
+     Money: shared module App.dinero (assets/js/money.js)
      ============================================================ */
   var format = App.dinero.format;
   var spoken = App.dinero.spoken;

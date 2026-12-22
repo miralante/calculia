@@ -14,7 +14,7 @@
    the load with net::ERR_FAILED ("No se puede acceder a este sitio")
    on every activity link. Reproduced against production with a one-off probe (removed; see git history).
    ============================================================ */
-var VERSION = 'calculia-v1050';
+var VERSION = 'calculia-v1051';
 
 var FILES = [
   './',
@@ -71,7 +71,7 @@ var FILES = [
   './assets/js/achievements-engine.js',
   './assets/js/achievements.js',
   './assets/js/stars-engine.js',
-  './assets/js/dinero.js',
+  './assets/js/money.js',
   './assets/js/sw-register.js',
   /* External script that used to be inline on about/ and team/: the CSP is
      `script-src 'self'`, so those pages had dead language buttons. */
