@@ -20,17 +20,13 @@
   // keys (App.i18n.apply() in i18n.js ran before they were loaded).
   App.i18n.apply();
 
-  /* Language change without a reload. The picker saves the choice, then calls
-     onChange: this page repaints its static text and stars, and runs every
-     repaint added to window.LocalePicker.repaint (an activity adds its own
-     screen there). A page without a hook would reload, so this one always has it. */
-  window.LocalePicker = window.LocalePicker || {};
-  var repaints = window.LocalePicker.repaint = window.LocalePicker.repaint || [];
-  window.LocalePicker.onChange = function (locale) {
-    document.documentElement.lang = locale;
-    App.i18n.apply();
-    totalEl.title = App.i18n.t('yourStars');
-    App.chrome.paintStars(App.storage.totalStars(), totalEl);
-    repaints.forEach(function (repaint) { repaint(locale); });
-  };
+  /* Language change without a reload (repaint standard). The picker is deferred, so the
+     page registers its repaint after DOMContentLoaded: the picker has run by then. */
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.LocalePicker || typeof window.LocalePicker.repaint !== 'function') return;
+    window.LocalePicker.repaint(function () {
+      totalEl.title = App.i18n.t('yourStars');
+      App.chrome.paintStars(App.storage.totalStars(), totalEl);
+    });
+  });
 })();
