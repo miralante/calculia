@@ -27,7 +27,14 @@ function hubList() {
 }
 
 /* The strings of a folder in one locale: the object its App.i18n.register() call holds. */
+const stringsRead = new Map(); // every card asks for the strings of its folder: each file is run once
 function stringsOf(dir, locale) {
+  const key = dir + '|' + locale;
+  if (!stringsRead.has(key)) stringsRead.set(key, readStrings(dir, locale));
+  return stringsRead.get(key);
+}
+
+function readStrings(dir, locale) {
   const file = path.join(dir, 'strings.' + locale + '.js');
   if (!fs.existsSync(file)) return null;
   let captured = null;
