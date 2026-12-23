@@ -109,13 +109,17 @@ function problemsOf(expected, shown) {
       await context.addInitScript((loc) => {
         try { localStorage.setItem('calculia:locale', loc); } catch (e) { /* private window */ }
       }, locale);
+      /* Several pages at a time (HEADER_WORKERS, 4 by default), each worker in its own tab. */
+      const pending = all.filter(c => c.locale === locale);
+      await Promise.all(Array.from({ length: Number(process.env.HEADER_WORKERS || 4) }, async () => {
       const page = await context.newPage();
-      for (const item of all.filter(c => c.locale === locale)) {
+      for (let item = pending.shift(); item; item = pending.shift()) {
         checked += 1;
         const shown = await renderedHeader(page, base, item.route);
         const problems = shown.missing ? ['no activity header is drawn'] : problemsOf(item, shown);
         if (problems.length) failures.push(`${locale} ${item.route} (${item.role}): ${problems.join('; ')}`);
       }
+      }));
       await context.close();
     }
     if (failures.length) {

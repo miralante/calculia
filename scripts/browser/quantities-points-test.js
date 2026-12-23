@@ -165,7 +165,7 @@ async function testWrongDropShowsSocraticHint(browser, base) {
       'the point should stay in the wrong gap, marked as wrong');
     const feedback = await page.textContent('#feedback');
     assert.match(feedback, /Posición incorrecta\./, 'the wrong place should be said in text');
-    assert.match(feedback, /Tiene que haber un punto después de tres cifras/,
+    assert.match(feedback, /Pon un punto cada tres cifras/,
       'the hint should say where the point goes, without naming the gap');
   } finally {
     await context.close();

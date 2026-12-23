@@ -131,10 +131,9 @@ async function testReminderThenTest(browser, base) {
     await goThroughRealLife(page, REAL_TITLES.es.length);
     await page.waitForSelector('#reminderNext', { state: 'visible' });
     assert.equal(await page.textContent('#reminderTitle'), 'Recuerda la regla', 'the reminder is titled "Recuerda la regla"');
-    const body = await page.textContent('#reminderBody');
-    for (const digits of ['0 · 2 · 4 · 6 · 8', '1 · 3 · 5 · 7 · 9']) {
-      assert.ok(body.includes(digits), `the reminder lists ${digits}`);
-    }
+    const sets = await page.locator('#reminderBody .parity-set').allTextContents();
+    assert.deepEqual(sets.map(text => text.replace(/\D/g, '')), ['02468', '13579'],
+      'the reminder shows the even digits and the odd digits');
     await page.locator('#reminderNext').click();
     await page.waitForSelector('#testOptions button', { state: 'visible' });
     assert.deepEqual(errors, [], 'no page errors on the reminder and the test start');
@@ -154,6 +153,18 @@ async function solveQuestion(page) {
     await page.locator('#explanationWrap button').first().click();
   }
   throw new Error('the question was not solved in three tries');
+}
+
+/* After the round, the questions with a wrong try come back once (App.reinforce). Answers them
+   until the celebration shows. */
+async function finishReplay(page) {
+  for (let i = 0; i <= QUESTIONS; i++) {
+    await page.locator('#app-celebration:visible, #testOptions button:visible').first().waitFor();
+    if (await page.locator('#app-celebration:visible').count()) return;
+    await solveQuestion(page);
+    await page.locator('#btnNext').click();
+  }
+  throw new Error('the replay of the missed questions does not end');
 }
 
 /* A full round: ten questions, one star per right answer, the explanation names
@@ -177,11 +188,12 @@ async function testFullRoundGivesAStarPerAnswer(browser, base) {
       else assert.ok(w.oddWord.test(explanation), `question ${q + 1}: ${n} is explained as impar, got "${explanation}"`);
       await page.locator('#btnNext').click();
     }
-    await page.waitForSelector('#app-celebration:not(.hidden)');
     assert.equal(await page.textContent('#stars'), `${QUESTIONS} ⭐`, 'one star per right answer');
+    await finishReplay(page);
+    const stars = await page.textContent('#stars');
     await page.reload();
     await page.waitForSelector('#introNext', { state: 'visible' });
-    assert.equal(await page.textContent('#stars'), `${QUESTIONS} ⭐`, 'the stars are still there after a reload');
+    assert.equal(await page.textContent('#stars'), stars, 'the stars are still there after a reload');
     assert.deepEqual(errors, [], 'no page errors during a full round');
   } finally {
     await context.close();

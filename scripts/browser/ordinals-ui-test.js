@@ -160,6 +160,18 @@ async function solveQuestion(page) {
   throw new Error('the question was not solved in four tries');
 }
 
+/* After the round, the questions with a wrong try come back once (App.reinforce). Answers them
+   until the celebration shows. */
+async function finishReplay(page) {
+  for (let i = 0; i <= QUESTIONS; i++) {
+    await page.locator('#app-celebration:visible, #testOptions button:visible').first().waitFor();
+    if (await page.locator('#app-celebration:visible').count()) return;
+    await solveQuestion(page);
+    await page.locator('#btnNext').click();
+  }
+  throw new Error('the replay of the missed questions does not end');
+}
+
 /* A full round: every question is answered, one star per right answer, and the
    round ends with the celebration. */
 async function testFullRoundGivesAStarPerAnswer(browser, base) {
@@ -175,12 +187,13 @@ async function testFullRoundGivesAStarPerAnswer(browser, base) {
       await solveQuestion(page);
       await page.locator('#btnNext').click();
     }
-    await page.waitForSelector('#app-celebration:not(.hidden)');
     assert.equal(await page.textContent('#stars'), `${QUESTIONS} ⭐`, 'one star per right answer');
+    await finishReplay(page);
+    const stars = await page.textContent('#stars');
     /* The star count is kept after a reload. */
     await page.reload();
     await page.waitForSelector('#introNext', { state: 'visible' });
-    assert.equal(await page.textContent('#stars'), `${QUESTIONS} ⭐`, 'the stars are still there after a reload');
+    assert.equal(await page.textContent('#stars'), stars, 'the stars are still there after a reload');
     assert.deepEqual(errors, [], 'no page errors during a full round');
   } finally {
     await context.close();

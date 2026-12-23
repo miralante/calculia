@@ -156,8 +156,11 @@ function orderProblem(rowState) {
   let unreached = 0;
   try {
     const context = await browser.newContext({ locale: 'es-ES' });
+    /* Several pages at a time (FLOW_WORKERS, 4 by default), each worker in its own tab. */
+    const pending = [...pages];
+    await Promise.all(Array.from({ length: Number(process.env.FLOW_WORKERS || 4) }, async () => {
     const page = await context.newPage();
-    for (const rel of pages) {
+    for (let rel = pending.shift(); rel; rel = pending.shift()) {
       const url = base + '/' + rel + (PAGE_QUERY[rel] || '');
       const seen = new Set();
       const queue = [{ path: [], steps: [] }];
@@ -197,6 +200,7 @@ function orderProblem(rowState) {
       if (loaded) pagesWithFlow += 1;
       console.log((loaded ? 'ok   ' : 'skip ') + rel + '  (' + pageStates + ' screen' + (pageStates === 1 ? '' : 's') + ')');
     }
+    }));
   } finally {
     await browser.close();
     server.close();

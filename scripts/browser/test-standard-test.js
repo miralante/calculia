@@ -19,6 +19,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright')
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const PER_ROUND = 10;
+const PAGES_AT_ONCE = 4;
 /* Of the ten questions of a round, at least this many must change their numbers in the next one. */
 const MIN_CHANGED = 5;
 const ENGINE = /activity-flow-options\.js/;
@@ -100,29 +101,38 @@ async function roundSize(page) {
   return match ? Number(match[2]) : 0;
 }
 
+/* What the person sees of the question: the prompt, its picture and its options (sorted, so the
+   shuffle of the options does not count as a new question). Some questions only change their
+   picture, so the prompt alone does not tell them apart. */
+function questionOf(page) {
+  return page.evaluate(() => {
+    const text = id => (document.getElementById(id) || {}).textContent || '';
+    const picture = (document.getElementById('testVisual') || {}).innerHTML || '';
+    const options = [...document.querySelectorAll('#testOptions button')]
+      .map(b => (b.getAttribute('aria-label') || '') + ' ' + b.textContent.trim()).sort().join('|');
+    return text('testPrompt').trim() + '\n' + picture + '\n' + options;
+  });
+}
+
 /* Plays one round, answering each question with its options in order until the next question
    (or the achievement) comes. Returns the prompts of the round, or a reason it could not play. */
 async function playRound(page) {
   const prompts = [];
-  let size = await roundSize(page);
-  if (!size) return { error: 'the bar does not show the round size' };
+  /* A page without slides (slideProgress: false) has no bar by design. There the question itself
+     tells that the round moved on, and the round size is the number of different questions seen
+     until the achievement (a «repaso» only repeats them). */
+  const hasBar = await page.locator('#progressText').count() > 0;
+  const size = await roundSize(page);
+  if (hasBar && !size) return { error: 'the bar does not show the round size' };
+  const position = () => hasBar ? page.locator('#progressText').textContent() : questionOf(page);
   /* The round ends on the achievement. A missed question comes back in a «repaso» mini-round
      (reinforce), so the driver goes on until the achievement; only the first «size» questions
      are the round's own and are compared. */
   for (let q = 0; q < 80; q++) {
     if (await page.getByRole('button', { name: /A por m[áa]s/i }).first().isVisible().catch(() => false)) break;
-    /* What the person sees of the question: the prompt, its picture and its options (sorted, so the
-       shuffle of the options does not count as a new question). Some questions only change their
-       picture, so the prompt alone does not tell them apart. */
-    const signature = await page.evaluate(() => {
-      const text = id => (document.getElementById(id) || {}).textContent || '';
-      const picture = (document.getElementById('testVisual') || {}).innerHTML || '';
-      const options = [...document.querySelectorAll('#testOptions button')]
-        .map(b => b.getAttribute('aria-label') || b.textContent.trim()).sort().join('|');
-      return text('testPrompt').trim() + '\n' + picture + '\n' + options;
-    });
-    if (prompts.length < size) prompts.push(signature);
-    const before = await page.locator('#progressText').textContent();
+    const signature = await questionOf(page);
+    if (hasBar ? prompts.length < size : !prompts.includes(signature)) prompts.push(signature);
+    const before = await position();
     let advanced = false;
     /* Wrong options lock, the right one leads on: the loop tries the enabled options in turn,
        presses «next» when it shows, and stops when the bar moves on (or the round ends).
@@ -163,7 +173,7 @@ async function playRound(page) {
       /* The bar moves at once or after the feedback: poll for it before deciding. */
       for (let poll = 0; poll < 15 && !advanced; poll++) {
         await page.waitForTimeout(100);
-        const now = await page.locator('#progressText').textContent();
+        const now = await position();
         /* The last question ends the round on the achievement, and the bar keeps its text. */
         advanced = now !== before || await page.getByRole('button', { name: /A por m[áa]s/i }).first().isVisible().catch(() => false);
         if (!advanced && await page.locator('#btnNext, .btn-got-it').first().isVisible().catch(() => false)) break;
@@ -248,25 +258,50 @@ async function checkPage(browser, base, slug) {
 async function main() {
   const server = await startServer();
   const base = 'http://127.0.0.1:' + server.address().port;
-  const browser = await chromium.launch();
+  /* No sound: a missing audio device can bring the test browser down. */
+  const launch = () => chromium.launch({ args: ['--mute-audio'] });
+  /* A crashed browser may never answer to close(). */
+  const close = browser => Promise.race([browser.close().catch(() => {}), new Promise(done => setTimeout(done, 5000))]);
   const failures = [];
-  try {
-    /* SLUGS=a,b runs only those pages (for a fix in progress); the whole standard otherwise. */
-    const only = process.env.SLUGS ? process.env.SLUGS.split(',') : null;
-    for (const slug of standardSlugs().filter(s => !only || only.includes(s))) {
-      const result = await checkPage(browser, base, slug).catch(error => ({ slug, status: 'fail', note: error.message }));
+  /* SLUGS=a,b runs only those pages (for a fix in progress); the whole standard otherwise. */
+  const only = process.env.SLUGS ? process.env.SLUGS.split(',') : null;
+  const queue = standardSlugs().filter(s => !only || only.includes(s));
+
+  /* The pages are independent: each worker has its own browser and takes the next page. */
+  async function worker() {
+    let browser = await launch();
+    while (queue.length) {
+      const slug = queue.shift();
+      let result;
+      /* A browser that crashes says nothing about the page: try it again in a new one, twice at
+         most. A check that fails is never repeated. */
+      for (let attempt = 0; attempt < 3; attempt++) {
+        let crashed = false;
+        result = await checkPage(browser, base, slug).catch(error => {
+          crashed = /crashed|has been closed/i.test(error.message);
+          return { slug, status: 'fail', note: error.message };
+        });
+        if (!crashed) break;
+        console.log('retry ' + slug + ': the test browser crashed');
+        await close(browser);
+        browser = await launch();
+      }
       console.log(result.status.padEnd(5) + ' ' + slug + ': ' + result.note);
       if (result.status === 'fail') failures.push(slug);
     }
+    await close(browser);
+  }
+  try {
+    await Promise.all(Array.from({ length: PAGES_AT_ONCE }, worker));
   } finally {
-    await browser.close();
     server.close();
   }
   assert.deepEqual(failures, [], 'pages that do not meet the standard test');
   console.log('standard test: all pages on the standard meet it');
 }
 
-main().catch(error => {
+/* Exits by itself: a crashed browser can leave a handle open. */
+main().then(() => process.exit(0), error => {
   console.error(error.message);
-  process.exitCode = 1;
+  process.exit(1);
 });

@@ -282,14 +282,19 @@ async function main() {
   let totalStates = 0;
   const lines = [];
   try {
-    for (const route of routes) {
-      const { states, findings } = await walkPage(browser, base, route);
-      if (states > 0) pagesWithBody += 1;
-      totalStates += states;
-      for (const f of findings) {
-        lines.push(`${f.route} (${f.state}), ${f.widths.join(', ')} px: ${f.problem}`);
+    /* Several pages at a time (BODY_WORKERS, 4 by default), each in its own context. */
+    const queue = [...routes];
+    await Promise.all(Array.from({ length: Number(process.env.BODY_WORKERS || 4) }, async () => {
+      for (let route = queue.shift(); route; route = queue.shift()) {
+        const { states, findings } = await walkPage(browser, base, route);
+        if (states > 0) pagesWithBody += 1;
+        totalStates += states;
+        for (const f of findings) {
+          lines.push(`${f.route} (${f.state}), ${f.widths.join(', ')} px: ${f.problem}`);
+        }
       }
-    }
+    }));
+    lines.sort();
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
