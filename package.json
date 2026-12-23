@@ -9,6 +9,7 @@
     "test:ui": "playwright test",
     "test:picker": "node scripts/browser/picker-smoke.js",
     "test:crawl": "node scripts/browser/ui-smoke.js",
+    "test:activities": "node scripts/browser/run-activity-tests.js",
     "test:progress-bars": "node scripts/browser/progress-bars-test.js",
     "test:sw": "node scripts/checks/smoke-sw.js",
     "test:sw-redirects": "node scripts/browser/check-sw-redirects.js",
@@ -27,10 +28,11 @@
     "test:header": "node scripts/browser/header-test.js",
     "test:flow-order": "node scripts/browser/flow-order-test.js",
     "test:hub-header": "node scripts/browser/hub-header-test.js",
-    "test:contrast": "powershell -ExecutionPolicy Bypass -File ..\\contrast\\check-contrast.ps1"
+    "test:contrast": "node scripts/browser/contrast/measure.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
+    "wrangler": "4.177.0",
     "playwright": "^1.63.0"
   }
 }

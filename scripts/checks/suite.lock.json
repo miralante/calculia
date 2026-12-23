@@ -16,18 +16,28 @@
       "from": "scripts/suite/git-hooks/pre-push",
       "id": "437d379e4fb240135b800990044827aa37b877e5"
     },
+    ".github/actions/ui-setup/action.yml": {
+      "type": "copy",
+      "from": "doc/templates/.github/actions/ui-setup/action.yml",
+      "id": "80c48d892f1dd9ce4b6b2ff9b3460124baeeb95c"
+    },
     ".github/workflows/smoke-prod.yml": {
       "type": "rendered",
-      "id": "88aa57b3215adbdd3338460137af25bc835c3594"
+      "id": "4bd3abd57d541f2e2090fa2aab52450c6c56204b"
     },
     ".github/workflows/validate.yml": {
       "type": "copy",
       "from": "doc/templates/.github/workflows/validate.yml",
-      "id": "d829b61d3c99065176214957509f35ff4ff40fd2"
+      "id": "93052100120a373e4ce1ee70c4d38c042a89c256"
+    },
+    ".node-version": {
+      "type": "copy",
+      "from": "doc/templates/.node-version",
+      "id": "a45fd52cc5891570d6299fab38643103c3955474"
     },
     "404.html": {
       "type": "rendered",
-      "id": "a51ec5aacf9523678e73481c099ec46a41575b08"
+      "id": "4b3820ad6d9a0186a0c95abc7409bf2b643f8825"
     },
     "AGENTS.md": {
       "type": "copy",
@@ -41,7 +51,7 @@
     "CI-CD.md": {
       "type": "copy",
       "from": "CI-CD.md",
-      "id": "9110cdc8ca1e4666dd51f2f33ab326b1c5835683"
+      "id": "4e8a8eb122a3712f7bb5d6d03b12c733937191de"
     },
     "CLAUDE.md": {
       "type": "reviewed",
@@ -188,7 +198,7 @@
     },
     "celebration/index.html": {
       "type": "rendered",
-      "id": "ccb861d7ddee712dec767f21fde8cd0bc5e09048"
+      "id": "77f09eedadb026c7677a47643105911cd218a90e"
     },
     "doc/en/i18n.md": {
       "type": "reviewed",
@@ -207,6 +217,16 @@
       "type": "copy",
       "from": "doc/es/roles.md",
       "id": "d513027aaaab8313a83811329a708e97a2f6a99a"
+    },
+    "scripts/browser/contrast/discover-pages.mjs": {
+      "type": "copy",
+      "from": "scripts/suite/contrast/discover-pages.mjs",
+      "id": "b733e69d9b9d9d69dd72c3795e5ea609bf9cc88c"
+    },
+    "scripts/browser/contrast/measure.mjs": {
+      "type": "copy",
+      "from": "scripts/suite/contrast/measure.mjs",
+      "id": "5c828e46578e150c1262cfe4ea075cdf279eeb7f"
     },
     "scripts/browser/header-test.js": {
       "type": "copy",
@@ -236,7 +256,12 @@
     "scripts/checks/check-config.js": {
       "type": "copy",
       "from": "scripts/suite/check-config.js",
-      "id": "bf7818e38b4356b7e0d748f83f0eea9c9e9d4b95"
+      "id": "57157f18a978c593c98c6c7374c49b73d15d6e56"
+    },
+    "scripts/checks/check-deploy.js": {
+      "type": "copy",
+      "from": "scripts/suite/check-deploy.js",
+      "id": "309a1bbbeb73a35f30766b8d247afccffe97d9e2"
     },
     "scripts/checks/check-secrets.js": {
       "type": "copy",
