@@ -155,8 +155,9 @@
   function openMenu(ctx) {
     paintMenu(ctx, function (def) { ctx.mode.pick(ctx, def); });
     ctx.show('#screenMenu');
-    /* The menu lists the subactivities: none of them is on screen, so the header names none. */
-    if (App.suiteChrome) App.suiteChrome.setSubtitle('');
+    /* The menu lists the subactivities: none of them is on screen, so the header names none. A page
+       of a group hub keeps its own name (its h1 carries data-hub-subtitle). */
+    if (App.suiteChrome && !(App.hubSubtitle && App.hubSubtitle.apply())) App.suiteChrome.setSubtitle('');
   }
 
   /* The slides and the examples: those of the activity picked from the menu when it has its own
@@ -197,6 +198,9 @@
      not in the body. Empty when the activity is the tool itself, so the header shows no line. */
   function paintActivityTitle(ctx) {
     if (!App.suiteChrome) return;
+    /* A page of a group hub with one activity (no menu) shows the name and the logo of its card in
+       the hub, not the name of its entry, which can be the name of the group. */
+    if (!hasMenu(ctx.config) && App.hubSubtitle && App.hubSubtitle.apply()) return;
     var label = activityLabel(ctx);
     if (label) App.suiteChrome.setSubtitle(label.name, label.icon);
     else App.suiteChrome.setSubtitle('');
