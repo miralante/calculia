@@ -42,7 +42,7 @@ The Miralante suite has eight apps. Paths are relative to this folder.
 - **Parallel work:** several agents or sessions may work on the same app at the same time. Each one works in its own git worktree (`git worktree add`) on its own branch, cut from the latest `main`. Never work inside another session's worktree or checkout.
 - **Before committing and before integrating:** run `git status --short` and `git log --oneline -3`. Changes that are not yours stay where they are: never stage, commit, stash, reset, check out or delete them.
 - **Commits:** commit when the user asks for the change to be delivered or integrated. One commit is one change: a feature, a fix, a documentation update or a dependency bump. A generated file goes in the same commit as the change that produced it. The subject is imperative and up to 72 characters; explain the why in the body when it is not obvious.
-- **Integrating into `main`:** fetch `main`, rebase your branch onto it, re-run the validate command (§7) on the rebased tree, then fast-forward `main` to your commit. A failed check stops the integration.
+- **Integrating into `main`:** fetch `main`, rebase your branch onto it, run `npm run validate` on the rebased tree, then fast-forward `main` to your commit. A failed check stops the integration.
 - **Conflicts:** when a rebase conflicts, re-read both sides, keep the intent of both changes, and re-run the checks. If the two changes disagree about what should happen, stop and ask the user; never pick a side silently.
 - **Never** force-push `main`, rewrite history that another session may have built on, or delete another session's branch or worktree.
 - **Push:** a push to `main` is a production deploy, published automatically (`CI-CD.md`). Ask for approval before each push (§5.2).
@@ -177,7 +177,7 @@ There is no build step. To preview, open `index.html` in a browser, or serve the
 - **Validate** (the gate that CI runs on every PR, in `.github/workflows/validate.yml`): `npm run lint`. It checks JS syntax, activity structure, es/en key parity, `sw.js` parity with disk, the catalogue lock, config, markup and branding, hub titles, suite CSS, shape, achievements, suite sync and docs, i18n docs and secrets.
 - **Markup**: `npm run lint:markup`.
 - **Tests**: `npm run test:ui` (Playwright); `npm run test:body` (all content of every screen stays inside its `.screen-body`, `doc/es/diseno.md` §4); `npm run test:sw` (service worker); `npm run test:i18n` (locale keys); `npm run test:progress-bars` (progress bars).
-- **Before a push**: `npm run lint`, `npm run test:ui`, `npm run test:body`, `npm run test:sw` and `node scripts/checks/check-version-bump.js`. Do not push if one fails.
+- **Before a push**, and only then: `npm run validate` (lint, VERSION and the browser tests, `test:body` included in `test:activities`; it skips what already passed with the same files). Do not push if it fails.
 
 The full test matrix, release steps and Cloudflare deployment are in [`CI-CD.md`](CI-CD.md).
 
@@ -185,7 +185,8 @@ The full test matrix, release steps and Cloudflare deployment are in [`CI-CD.md`
 <!-- fixed: verification -->
 Before a change is reported as done:
 
-- [ ] The validate command (§7) passes.
+- [ ] `npm run lint` passes, and so does the test that covers the change (one file: `npx playwright test tests/<file>`). Do not run the whole browser suite while editing.
+- [ ] Before a push, and only then: `npm run validate` passes. It runs the browser tests and skips the ones that already passed with the same files, so do not run them again by hand.
 - [ ] Every trigger in §6.2 that matches the change has run.
 - [ ] A cached file changed: `VERSION` is bumped (B.1).
 - [ ] User-visible text changed: every locale is changed in the same change (B.2).
