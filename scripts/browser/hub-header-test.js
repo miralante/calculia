@@ -48,6 +48,9 @@ function startServer() {
 
 /* What the header draws: the title and its logo, the subtitle and its logo when it is shown. */
 async function renderedHeader(page, base, route) {
+  /* Leave the page first: from clock/ to clock/#elapsed only the hash changes, and the browser would not load
+     the page again, so the tab would keep the previous header. */
+  await page.goto('about:blank');
   await page.goto(base + '/' + route);
   try {
     await page.waitForSelector('[data-suite-activity] h1', { state: 'attached', timeout: 10000 });
