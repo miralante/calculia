@@ -102,7 +102,7 @@ nearly every corner of the API:
 
 - `App.dinero` (`money.js`): used by The Wallet to draw and reason
   about euro coins/notes.
-- `App.i18n.data()` / `.datos()` / `.registerStructure()`: used by
+- `App.i18n.data()`: used by
   several activities (e.g. Numbers, Riddles, The Wallet, The Clock,
   Roman Numerals, Patterns, Stories, What Doesn't Belong?) whose
   `data.js` is locale-neutral and gets its text merged in from
@@ -545,7 +545,7 @@ mode, with the typed answer and the audio of the engine.)
 4. Must the person see the whole round at once? Only then, the `sheet` mode; no activity uses it now.
 5. Create the six canonical files in `tools/<slug>/`, plus `model.js` when the
    logic is large (2.2.2.1). Register the card in `index.html`, its progress
-   row in `settings/`, and its files in `sw.js` (`ARCHIVOS`), then bump
+   row in `settings/`, and its files in `sw.js` (`FILES`), then bump
    `VERSION`.
 6. Run `node scripts/checks/check.js`, `node scripts/checks/smoke-sw.js` and the UI test,
    and bump `VERSION` in `sw.js` if a cached file changed.
@@ -599,7 +599,7 @@ adding a third language (`BCP47` map in `i18n.js`, `DECIMAL_SEP` in
 ## 4. PWA and service worker
 
 - `sw.js` is network-first with a cache fallback for the app shell. Contract when touching files:
-  1. New file → add it to the `ARCHIVOS` list.
+  1. New file → add it to the `FILES` list.
   2. Any change to a cached file → bump `VERSION` (`calculia-vN`),
      otherwise users with the installed PWA won't receive the change.
 - **Bump `VERSION` on every committed change to a cached file.** This

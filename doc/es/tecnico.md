@@ -108,7 +108,7 @@ distintas, y entre todas usan casi cada rincón de la API:
 
 - `App.dinero` (`money.js`): usado por El Monedero para dibujar y
   razonar sobre monedas y billetes de euro.
-- `App.i18n.data()` / `.datos()` / `.registerStructure()`: usado por
+- `App.i18n.data()`: usado por
   varias actividades (p. ej. Los Números, Adivinanzas, El Monedero, El
   Reloj, Números Romanos, Patrones, Historias, ¿Qué no encaja?) cuyo
   `data.js` es neutral en idioma y recibe el texto fusionado desde
@@ -578,7 +578,7 @@ modo de opciones, con la respuesta escrita y el audio del motor.)
 4. ¿La persona debe ver la ronda entera a la vez? Solo entonces, el modo `sheet`; hoy ninguna actividad lo usa.
 5. Crear los seis ficheros canónicos en `tools/<slug>/`, más `model.js` cuando la
    lógica es grande (2.2.2.1). Registrar la tarjeta en `index.html`, su fila de
-   progreso en `settings/` y sus ficheros en `sw.js` (`ARCHIVOS`), y subir
+   progreso en `settings/` y sus ficheros en `sw.js` (`FILES`), y subir
    `VERSION`.
 6. Ejecutar `node scripts/checks/check.js`, `node scripts/checks/smoke-sw.js` y la prueba de
    interfaz, y subir `VERSION` en `sw.js` si cambió un fichero en caché.
@@ -633,7 +633,7 @@ generalizar al añadir un tercer idioma (mapa `BCP47` en `i18n.js`,
 ## 4. PWA y service worker
 
 - `sw.js` es network-first con caché de respaldo para la app shell. Contrato al tocar archivos:
-  1. Archivo nuevo → añádelo a la lista `ARCHIVOS`.
+  1. Archivo nuevo → añádelo a la lista `FILES`.
   2. Cualquier cambio a un archivo cacheado → sube `VERSION`
      (`calculia-vN`), o quienes tengan la PWA instalada no recibirán el cambio.
 - **Sube `VERSION` en cada commit que toque un archivo cacheado.** No
