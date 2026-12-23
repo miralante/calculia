@@ -34,7 +34,7 @@
         prompt: t('question'),
         hint: t('pistaIntruso'),
         options: group.common.concat([group.oddOne]).map(function (picto) {
-          return { html: picto, aria: t('dibujoAria'), correct: picto === group.oddOne };
+          return { html: picto, aria: bank().names[picto] || t('dibujoAria'), correct: picto === group.oddOne };
         }),
         explanation: t('explicacionIncorrectaA') + group.oddOne
       };
