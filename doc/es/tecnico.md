@@ -623,7 +623,7 @@ los archivos de locale para cada `tools/<slug>/`, además de la raíz del sitio,
 `settings/` y `legal/`.
 
 El núcleo está listo para multi-idioma desde el inicio — ver
-`i18n.md` §4 para los tres puntos binarios `es`/`en` que hay que
+`i18n.md` §8 para los tres puntos binarios `es`/`en` que hay que
 generalizar al añadir un tercer idioma (mapa `BCP47` en `i18n.js`,
 `DECIMAL_SEP` en `money.js` y el desplegable compartido
 (`#locale-picker` + `locale-picker-config.js`) para ofrecer el idioma).

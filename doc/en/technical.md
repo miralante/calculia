@@ -588,7 +588,7 @@ active. `scripts/checks/check.js` checks key parity between every locale
 file for every `tools/<slug>/`, plus the site root, `settings/` and
 `legal/`.
 
-The core is multi-locale-ready from day one — see `i18n.md` §4 for
+The core is multi-locale-ready from day one — see `i18n.md` §8 for
 the three binary `es`/`en` spots that have to be generalized when
 adding a third language (`BCP47` map in `i18n.js`, `DECIMAL_SEP` in
 `money.js`, and the shared dropdown (`#locale-picker` +
