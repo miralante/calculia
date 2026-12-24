@@ -5,12 +5,20 @@ This is the working handbook for AI agents in this repository. It holds what eve
 Blocks marked `fixed` have the same text in every app of the suite and are checked against the template. Everything else (the sections marked `slot`) holds this app's own content.
 
 ## 1. Overview
-Calculia is a static, dependency-free web app of math and logical-reasoning activities for practice. It is a sibling of Apptonomia and inherits its accessibility-first, no-pressure, easy-read design language. Its scope is calculation and reasoning only; board games belong to Ludia. The audience, accessibility rules, non-negotiable principles and the activity catalogue are defined in [`doc/en/spec.md`](doc/en/spec.md) (mirror [`doc/es/spec.md`](doc/es/spec.md)), which is the source of truth, not this file.
+Calculia is a static, dependency-free web app of math and logical-reasoning activities for practice. It is a sibling of Apptonomia and inherits its accessibility-first, no-pressure, easy-read design language. Its scope is calculation and reasoning only; board games belong to Ludia. The audience, the accessibility rules, the non-negotiable principles and the activity catalogue are in the product definition too.
+
+<!-- fixed: product-source -->
+The product definition is in [`doc/en/spec.md`](doc/en/spec.md) (mirror [`doc/es/spec.md`](doc/es/spec.md)), the source of truth, not this file.
+<!-- /fixed -->
 
 ## 2. Context
 
 ### 2.1 Stack
-Static HTML, CSS and vanilla JavaScript. No build step and no runtime dependency: the root `package.json` holds development and CI test tooling only. A service worker (`sw.js`) makes the app work offline. Interface and content are in Spanish and English; Spanish is the source for content. Tests: Node checks and Playwright. Deploy: Cloudflare Workers Builds, see [`CI-CD.md`](CI-CD.md).
+<!-- fixed: stack -->
+- Static HTML, CSS and vanilla JavaScript, with no build step and no runtime dependency. The root `package.json` holds development and test tooling only.
+- Languages: Spanish (`es`), the source of the content, and English (`en`), the default and the fallback.
+- Tests: Node checks and Playwright (§7). Deploy: Cloudflare Workers Builds, see [`CI-CD.md`](CI-CD.md).
+<!-- /fixed -->
 
 ### 2.2 Sibling apps
 <!-- fixed: sibling-apps -->
@@ -54,10 +62,9 @@ The Miralante suite has eight apps. Paths are relative to this folder.
 Content (`strings.<locale>.js`, activity data) → interface (`index.html`, `tools/<slug>/app.js`) → shared core (`assets/js/`, `assets/css/`) → service worker (`sw.js`) and checks (`scripts/checks/`). The shared core (`utils.js`, `i18n.js`, `tts.js`, `storage.js`, `feedback.js`, `money.js`) is ported from Apptonomia and rebranded (`calculia:` storage prefix). Several activities depend on its less common APIs, such as `App.dinero`, `App.feedback.lockUntilAck` or `App.i18n.data()`, so do not remove a function from `assets/js/` without checking every `tools/<slug>/app.js` for a caller first. Full architecture: [`doc/en/technical.md`](doc/en/technical.md).
 
 ### 4.2 Folder structure
-- `assets/`: the shared core (JS, CSS, icons).
 - `tools/<slug>/`: one folder per activity, with its six canonical files. Activities are grouped in two sections, Math and Reasoning and logic, and reached from the landing.
-- `about/`, `legal/`: the information pages. There is no `/team/` page and no `/dev/` page (`scripts/checks/catalog.js` fails if a `dev` folder exists).
-- `curriculum/`, `doc/`, `tests/`, `scripts/`: content notes, canonical documents, Playwright tests and Node checks.
+- There is no `/team/` page and no `/dev/` page (`scripts/checks/catalog.js` fails if a `dev` folder exists).
+- `curriculum/`: content notes.
 - Settings and the data reset are in the header gear drawer. There is no standalone settings page.
 
 #### 4.2.1 Scripts folder
@@ -76,12 +83,30 @@ Every app organises `scripts/` the same way, so a script that lives in one app c
 The npm script names are the contract (`npm run lint`, `npm run test:ui`, and so on); the folder only says what kind of script it is. The root of `scripts/` holds only entry points that run other scripts; everything else belongs to a folder.
 <!-- /fixed -->
 
+#### 4.2.2 Common folders and files
+<!-- fixed: common-layout -->
+Every app has these, for the same purpose.
+
+| Path | What it holds |
+|---|---|
+| `index.html`, `404.html` | the entry page and the error page |
+| `about/`, `legal/` | the information pages |
+| `celebration/` | the shared celebration page, rendered from the suite's original; never edit it by hand |
+| `assets/js/`, `assets/css/`, `assets/fonts/`, `assets/img/` | scripts, styles, fonts and images: the suite's shared copies and the app's own files |
+| `doc/en/`, `doc/es/` | the canonical documents, in both languages |
+| `tests/` | the Playwright tests |
+| `app.config.json` | the app's identity and SEO data, read by the build scripts |
+| `robots.txt`, `sitemap.xml`, `_headers`, `wrangler.toml` | crawler, server and deploy configuration |
+| `scripts/checks/check.js` | the app's structural gate; read it before changing the file layout |
+| `scripts/checks/suite.lock.json` | the file lock's record; never edit it by hand |
+
+Every app except Apptonomia is also installable and works offline: `manifest.json` describes it, and `sw.js` is its service worker, whose `VERSION` and file list are the cache contract (B.1).
+<!-- /fixed -->
+
 ### 4.3 File structure
 - `index.html`, `strings.es.js`, `strings.en.js`: the landing and its strings. The landing is the single catalogue: it links every activity in `tools/` except those reached from a group hub (`numbers-group`, `common-group`, `time-group`, `order-numbers`).
-- `sw.js`: the service worker. `VERSION` and `FILES` are its cache contract.
-- `scripts/checks/check.js`: the validate gate. Read it before changing the file layout: it encodes the invariants the layout relies on.
 - `doc/en/spec.md` (product) and `doc/en/technical.md` (architecture and tests).
-- `_headers`, `_redirects`, `wrangler.toml`: server and deploy configuration.
+- `_redirects`: redirects of moved pages.
 
 ## 5. Rules
 
