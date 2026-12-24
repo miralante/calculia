@@ -640,7 +640,7 @@ Cloudflare Workers (static assets), same pattern as Apptonomia, Sinonimia and
 Teclatlon: the repository root is the build output, no bundler. A push to
 `main` is a production deploy, published automatically by Workers Builds
 through the Cloudflare Git connector. Ask for approval before pushing (see
-`CLAUDE.md` §"A.3"). Never run `wrangler deploy` by hand.
+`CLAUDE.md` §5.2). Never run `wrangler deploy` by hand.
 
 ---
 

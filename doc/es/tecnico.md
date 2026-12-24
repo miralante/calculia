@@ -678,7 +678,7 @@ Cloudflare Workers (static assets), mismo patrón que Apptonomia, Sinonimia y
 Teclatlon: la raíz del repositorio es la salida del build, sin bundler. Un
 push a `main` es un despliegue de producción, publicado automáticamente por
 Workers Builds a través del conector de Git. Pide confirmación antes de
-hacer push (ver `CLAUDE.md` §"A.3"). Nunca ejecutes `wrangler deploy` a mano.
+hacer push (ver `CLAUDE.md` §5.2). Nunca ejecutes `wrangler deploy` a mano.
 
 ---
 

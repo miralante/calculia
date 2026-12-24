@@ -5,7 +5,7 @@ This is the working handbook for AI agents in this repository. It holds what eve
 Blocks marked `fixed` have the same text in every app of the suite and are checked against the template. Everything else (the sections marked `slot`) holds this app's own content.
 
 ## 1. Overview
-Calculia is a static, dependency-free web app of math and logical-reasoning activities for practice. It is a sibling of Apptonomia and inherits its accessibility-first, no-pressure, easy-read design language. Its scope is calculation and reasoning only; the six classic board games belong to Apptonomia. The audience, accessibility rules, non-negotiable principles and the activity catalogue are defined in [`doc/en/spec.md`](doc/en/spec.md) (mirror [`doc/es/spec.md`](doc/es/spec.md)), which is the source of truth, not this file.
+Calculia is a static, dependency-free web app of math and logical-reasoning activities for practice. It is a sibling of Apptonomia and inherits its accessibility-first, no-pressure, easy-read design language. Its scope is calculation and reasoning only; board games belong to Ludia. The audience, accessibility rules, non-negotiable principles and the activity catalogue are defined in [`doc/en/spec.md`](doc/en/spec.md) (mirror [`doc/es/spec.md`](doc/es/spec.md)), which is the source of truth, not this file.
 
 ## 2. Context
 
@@ -56,7 +56,7 @@ Content (`strings.<locale>.js`, activity data) → interface (`index.html`, `too
 ### 4.2 Folder structure
 - `assets/`: the shared core (JS, CSS, icons).
 - `tools/<slug>/`: one folder per activity, with its six canonical files. Activities are grouped in two sections, Math and Reasoning and logic, and reached from the landing.
-- `about/`, `legal/`: the information pages. There is no `/team/` page and no `dev/` page (`scripts/checks/catalog.js` fails if `dev/` exists).
+- `about/`, `legal/`: the information pages. There is no `/team/` page and no `/dev/` page (`scripts/checks/catalog.js` fails if a `dev` folder exists).
 - `curriculum/`, `doc/`, `tests/`, `scripts/`: content notes, canonical documents, Playwright tests and Node checks.
 - Settings and the data reset are in the header gear drawer. There is no standalone settings page.
 
@@ -73,12 +73,12 @@ Every app organises `scripts/` the same way, so a script that lives in one app c
 | `scripts/dev/` | local servers, git hooks and housekeeping |
 | `scripts/one-off/` | one-shot scripts, kept for the record |
 
-The npm script names are the contract (`npm run lint`, `npm run test:sw`, and so on); the folder only says what kind of script it is. The root of `scripts/` holds only entry points that run other scripts; everything else belongs to a folder.
+The npm script names are the contract (`npm run lint`, `npm run test:ui`, and so on); the folder only says what kind of script it is. The root of `scripts/` holds only entry points that run other scripts; everything else belongs to a folder.
 <!-- /fixed -->
 
 ### 4.3 File structure
 - `index.html`, `strings.es.js`, `strings.en.js`: the landing and its strings. The landing is the single catalogue: it links every activity in `tools/` except those reached from a group hub (`numbers-group`, `common-group`, `time-group`, `order-numbers`).
-- `sw.js`: the service worker. `VERSION` and `FILES` (`ARCHIVOS`) are its cache contract.
+- `sw.js`: the service worker. `VERSION` and `FILES` are its cache contract.
 - `scripts/checks/check.js`: the validate gate. Read it before changing the file layout: it encodes the invariants the layout relies on.
 - `doc/en/spec.md` (product) and `doc/en/technical.md` (architecture and tests).
 - `_headers`, `_redirects`, `wrangler.toml`: server and deploy configuration.
@@ -122,24 +122,24 @@ The npm script names are the contract (`npm run lint`, `npm run test:sw`, and so
 <!-- fixed: suite-policies -->
 Each policy is summarised here. Its canonical text is in the source named. A rule in §5.6 overrides a policy here for this app only.
 
-- **B.1 Service worker cache.** Bump `VERSION` in `sw.js` in the same change as any edit to a cached file, and add new shipped files to `FILES`. A missed bump leaves users on the old version. Contract: `CI-CD.md`, "Cache contract". Check: `node scripts/checks/check-version-bump.js`.
+- **B.1 Service worker cache.** Bump `VERSION` in `sw.js` in the same change as any edit to a cached file, and add new shipped files to its file list (`FILES`; `ARCHIVOS` in Routime). A missed bump leaves users on the old version. Contract: `CI-CD.md`, "Cache and service worker". Check: `node scripts/checks/check-version-bump.js`.
 - **B.2 Language.** Code, comments and commit messages are in English. Every visible string exists in every supported locale (at least `es` and `en`), and no product change ships in one language only. Policy: `doc/en/i18n.md`.
-- **B.3 Accessibility and wording.** Easy-read; WCAG AA, with AAA where feasible (UNE 153101). Public-facing wording is "usuario/persona tipo". Canon: `doc/en/spec.md` §3, and `apptonomia/doc/en/guia-de-cumplimiento.md`.
-- **B.4 graphify.** When `graphify-out/graph.json` exists, answer codebase questions with `graphify query`, `graphify path` or `graphify explain` before reading raw files. Run `graphify update .` after code changes. Details: `doc/en/technical.md`.
+- **B.3 Accessibility and wording.** Easy-read; WCAG AA, with AAA where feasible (UNE 153101). Public-facing wording is "usuario/persona tipo". Canon: `doc/en/spec.md`, and `apptonomia/doc/en/guia-de-cumplimiento.md` §1, §2 and §3.
+- **B.4 graphify.** When `graphify-out/graph.json` exists, answer codebase questions with `graphify query`, `graphify path` or `graphify explain` before reading raw files. Run `graphify update .` after code changes. Details: `apptonomia/doc/en/technical.md` §3.
 - **B.5 GEO, AEO and LLMO.** Dublin Core meta tags, FAQPage JSON-LD and `llms.txt`, built from `app.config.json` by the apptonomia build scripts, with the AI-crawler allowlist in `robots.txt`. Canon: `apptonomia/doc/en/guia-de-cumplimiento.md` §7.
-- **B.6 Stars.** If the app shows stars, use the shared stars engine and never copy its logic. Canon: `apptonomia/CLAUDE.md`, §B.6.
+- **B.6 Stars.** If the app shows stars, use the shared stars engine and never copy its logic. Canon: `apptonomia/doc/en/spec.md` §2.6 (policy) and `apptonomia/doc/en/shared-blocks.md` (engine).
 - **B.7 Rewards.** One common policy: stars for completed activities and never subtracted; no timers, streaks, lives or comparison between people; each achievement announced once, neutrally. Canon: `apptonomia/doc/en/spec.md` §2.6.
-- **B.8 Layout.** Fluid containers, no horizontal overflow, controls usable at 320, 375 and 768 px and on desktop. Canon: `apptonomia/CLAUDE.md`, "Responsive design contract".
+- **B.8 Layout.** Fluid containers, no horizontal overflow, controls usable at 320, 375 and 768 px and on desktop. Canon: `apptonomia/CLAUDE.md` §5.7.
 - **B.9 Shared components.** A component used by two pages is defined once, in the app's shared stylesheet, and never copied into a page's own stylesheet.
 - **B.10 Settings and data reset.** Settings and the data reset live in the header gear drawer, not on a separate page. Canon: `apptonomia/doc/en/crear-app.md`.
 <!-- /fixed -->
 
 ### 5.6 Project-specific rules
-- **Scope.** Calculation and reasoning only. The six classic board games (chess, checkers, dominoes, tic-tac-toe, visual sudoku, connect four) belong to Apptonomia.
-- **Adding an activity.** Create `tools/<slug>/` with the six canonical files (guide: [`doc/en/creating-elements-guide.md`](doc/en/creating-elements-guide.md)), add its card to `index.html` with its strings, add its six files to `sw.js` `ARCHIVOS`, then bump `VERSION`. Keep the copy short: at most three sentences per explanation slide and two per answer message (SPEC §3.3).
+- **Scope.** Calculation and reasoning only. Board games (chess, checkers, domino, tic-tac-toe, sudoku, connect four and the rest of its catalogue) belong to Ludia.
+- **Adding an activity.** Create `tools/<slug>/` with the six canonical files (guide: [`doc/en/creating-elements-guide.md`](doc/en/creating-elements-guide.md)), add its card to `index.html` with its strings, add its six files to `sw.js` `FILES`, then bump `VERSION`. Keep the copy short: at most three sentences per explanation slide and two per answer message (SPEC §3.3).
 - **Service worker.** The version literal is `calculia-vN` (for example `calculia-v21` → `calculia-v22`). The offline copy is re-precached only when `VERSION` changes, so a changed file without a bump stays stale offline. The cache contract is in [`doc/en/technical.md`](doc/en/technical.md) §4.
 - **Asset cache.** Every asset is served `Cache-Control: no-cache, must-revalidate` (`_headers`). Do not add `?v=` query strings to asset references. A changed cached file still needs the `VERSION` bump.
-- **Languages.** Mirror every change in `strings.es.js` into `strings.en.js` before opening the PR. `scripts/checks/check.js` enforces key parity, not translation quality, so proofread both. Adding a third language: [`doc/en/i18n.md`](doc/en/i18n.md).
+- **Languages.** Mirror every change in `strings.es.js` into `strings.en.js` in the same change. `scripts/checks/check.js` enforces key parity, not translation quality, so proofread both. Adding a third language: [`doc/en/i18n.md`](doc/en/i18n.md).
 - **Accessibility evidence.** Adopted AAA criteria: 1.4.6 Contrast (Enhanced), with Okeymoney's verified pairs as the reference ratio, to be met when the palette is next changed; and 1.4.1 Use of Color: every feedback state also uses shape, an icon, text or sound (`App.feedback.success()`, `App.feedback.encourage()`, `App.feedback.lockUntilAck()`). Public-surface wording: [`doc/en/spec.md`](doc/en/spec.md) §4.1.
 - **Shared components.** `assets/css/components.css` holds the shared components (the explanation carousel and the test sheet). `scripts/checks/design.js` (check 18) fails on a second copy.
 
@@ -174,7 +174,7 @@ Keep uncommitted changes that are not yours. If the validate command (§7) alrea
 ## 7. Commands
 There is no build step. To preview, open `index.html` in a browser, or serve the folder with any static server (for example `npx serve .`); everything runs client-side. Scripts in `scripts/browser/` drive a real browser; the rest of `scripts/checks/` runs with plain Node.
 
-- **Validate** (the gate that CI runs on every PR, in `.github/workflows/validate.yml`): `npm run lint`. It checks JS syntax, activity structure, es/en key parity, `sw.js` parity with disk, the catalogue lock, config, markup and branding, hub titles, suite CSS, shape, achievements, suite sync and docs, i18n docs and secrets.
+- **Validate** (the gate that CI runs on every push to `main`, in `.github/workflows/validate.yml`): `npm run lint`. It checks JS syntax, activity structure, es/en key parity, `sw.js` parity with disk, the catalogue lock, config, markup and branding, hub titles, suite CSS, shape, achievements, suite sync and docs, i18n docs and secrets.
 - **Markup**: `npm run lint:markup`.
 - **Tests**: `npm run test:ui` (Playwright); `npm run test:body` (all content of every screen stays inside its `.screen-body`, `doc/es/diseno.md` §4); `npm run test:sw` (service worker); `npm run test:i18n` (locale keys); `npm run test:progress-bars` (progress bars).
 - **Before a push**, and only then: `npm run validate` (lint, VERSION and the browser tests, `test:body` included in `test:activities`; it skips what already passed with the same files). Do not push if it fails.

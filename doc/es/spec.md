@@ -18,9 +18,9 @@ cálculo y razonamiento lógico:
 Calculia es una de las apps de la suite Miralante, junto a Apptonomia
 (la suite original, más amplia, de actividades de terapia ocupacional
 de la que se escindieron las demás): el alcance de Calculia es cálculo
-y razonamiento específicamente, no los 6 juegos de mesa clásicos
-(ajedrez, damas, dominó, tres en raya, sudoku visual, conecta 4) que
-forman parte del catálogo de actividades de Apptonomia. Comparte el
+y razonamiento específicamente, no los juegos de mesa
+(ajedrez, damas, dominó, tres en raya, sudoku, conecta 4), que
+forman parte del catálogo de Ludia. Comparte el
 lenguaje de diseño centrado en accesibilidad de Apptonomia (lectura
 fácil, sin presión, alto contraste, objetivos táctiles grandes) porque
 ese diseño sirve a cualquiera que practique matemáticas o lógica, no
@@ -461,7 +461,7 @@ AAA que sí son aplicables y que este proyecto honra son:
   de diseño.
 - **3.1.5 Nivel de lectura** — cuando el contenido es para el público
   general, no exige capacidad lectora avanzada. Ya se cumple a través
-  de UNE 153101 (ver `CLAUDE.md` §"UNE 153101 reference (suite-wide)")
+  de UNE 153101 (ver `apptonomia/doc/es/guia-de-cumplimiento.md` §1)
   y de las pautas europeas de lectura fácil de Inclusion Europe.
 - **1.4.1 Uso del color** — el color nunca es el único medio para
   transmitir información. Cada estado de feedback (acierto / pista /
@@ -469,8 +469,8 @@ AAA que sí son aplicables y que este proyecto honra son:
   excluir a personas con dificultades de visión cromática.
 
 La lista completa, la justificación y lo que queda explícitamente
-fuera del alcance de una aplicación web general viven en `CLAUDE.md`
-§"WCAG AAA baseline (suite-wide)".
+fuera del alcance de una aplicación web general viven en
+`apptonomia/doc/es/guia-de-cumplimiento.md` §2.
 
 ## 7. Criterios de éxito
 

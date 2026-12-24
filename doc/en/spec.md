@@ -19,9 +19,9 @@ logical reasoning:
 Calculia is one of the apps of the Miralante suite, alongside Apptonomia
 (the original, broader occupational-therapy activity suite that the
 others were spun out of): Calculia's scope is calculation and reasoning
-specifically, not the 6 classic board games (chess, checkers, dominoes,
-tic-tac-toe, visual sudoku, connect four) that are part of
-Apptonomia's activity catalog instead. It shares Apptonomia's
+specifically, not the board games (chess, checkers, domino,
+tic-tac-toe, sudoku, connect four) that are part of
+Ludia's catalogue instead. It shares Apptonomia's
 accessibility-first design language (Easy Reading, no pressure, high
 contrast, large touch targets) because that design serves anyone
 practicing math or logic, not only the audience Apptonomia was
@@ -450,7 +450,7 @@ that are applicable and that this project honours are:
   ≥ 4.5:1). AA (4.5:1) is the legal floor; AAA is the design target.
 - **3.1.5 Reading Level** — when content is for the general public it
   does not require advanced reading ability. Already complied with
-  through UNE 153101 (see `CLAUDE.md` §"UNE 153101 reference (suite-wide)")
+  through UNE 153101 (see `apptonomia/doc/en/guia-de-cumplimiento.md` §1)
   and Inclusion Europe's easy-read guidelines.
 - **1.4.1 Use of Color** — color is never the only means of conveying
   information. Every feedback state (success / hint / error / lock)
@@ -458,8 +458,8 @@ that are applicable and that this project honours are:
   deficiencies are not excluded.
 
 The full list, the rationale and what is explicitly out of scope for a
-general web application live in `CLAUDE.md` §"WCAG AAA baseline
-(suite-wide)".
+general web application live in
+`apptonomia/doc/en/guia-de-cumplimiento.md` §2.
 
 ## 7. Success criteria
 
