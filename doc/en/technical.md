@@ -576,7 +576,8 @@ than reinventing it.
 
 Multi-file pattern, **designed for more than two languages** since
 the first commit (the architecture comes from Apptonomia's mature
-i18n). Currently ships Spanish (`es`, default) and English (`en`);
+i18n). Currently ships Spanish (`es`, source of the content) and
+English (`en`, default interface language);
 adding a third locale follows the recipe in
 [`doc/en/i18n.md`](i18n.md) (and its Spanish mirror
 [`doc/es/i18n.md`](../es/i18n.md)).
@@ -584,15 +585,12 @@ adding a third locale follows the recipe in
 Short version: `strings.<locale>.js` per activity/landing each
 register one language via `App.i18n.register(dict, '<locale>')`;
 both files always load, and `App.i18n.locale()` decides which is
-active. `scripts/checks/check.js` checks key parity between every locale
-file for every `tools/<slug>/`, plus the site root, `settings/` and
-`legal/`.
+active. `npm run test:i18n` checks key parity between the locale files of
+every scope.
 
-The core is multi-locale-ready from day one — see `i18n.md` §8 for
-the three binary `es`/`en` spots that have to be generalized when
-adding a third language (`BCP47` map in `i18n.js`, `DECIMAL_SEP` in
-`money.js`, and the shared dropdown (`#locale-picker` +
-`locale-picker-config.js`) to offer the language).
+The places in the code that still branch `es`/`en` (reading numbers and
+fractions, and two checks) are in the table of `i18n.md`, "Project
+specifics". Generalise them before adding a third language.
 
 ---
 
@@ -903,7 +901,7 @@ in §2.1 above are the canonical rationale).
 | Module | Surface | Used by | Compatibility |
 |---|---|---|---|
 | `utils.js` | `App.utils.shuffle / $ / $$ / reducedMotion / wakeLock` | every page | — |
-| `i18n.js` | `App.i18n.{locale, setLocale, lang, register, t, pick, apply, SUPPORTED, DEFAULT_LOCALE, LABEL, FLAG}` | every page | — |
+| `i18n.js` | `App.i18n.{locale, setLocale, lang, register, addResolver, t, has, pick, data, apply, applyTo, starsWord, labelOf, SUPPORTED, DEFAULT_LOCALE, STORAGE_KEY}` | every page | — |
 | `tts.js` | `App.tts.speak` | pages that read aloud (most) | — |
 | `storage.js` | `App.storage.{get, set, remove, progressWith}` | pages that read or write `localStorage`, including the header drawer | — |
 | `feedback.js` (feedback) | `App.feedback.{success, encourage, celebrate}` | the round of every activity | `celebrate` is the only closing screen |
@@ -989,29 +987,10 @@ primes the SW for the SPA root the same way `index.html` does.
 
 ### 8.4 i18n invariants
 
-These are non-negotiable across the suite. A locale change is
-incomplete until **every** file in this list is updated:
-
-1. `assets/js/i18n.js#SUPPORTED` and `#DEFAULT_LOCALE`.
-2. `assets/js/i18n.js#BCP47` mapping (for `speechSynthesis`
-   voice selection).
-3. The pre-paint detector in `index.html` (the inline
-   `<script>` that picks the locale before first paint — see
-   §2.5 above).
-4. `strings.<locale>.js` and every per-folder
-   `strings.<locale>.js` pair (`legal/`, `about/`).
-5. `data.js`: every locale-split array
-   (`DATA.lessons.<locale>`, `DATA.words.<locale>`,
-   `DATA.templates.<locale>`, `DATA.numpadSteps.<locale>`).
-6. `sw.js`: add the new `strings.<locale>.js` files to
-   `FILES` and bump `VERSION`.
-7. `scripts/checks/check.js`: the parity check works in N locales
-   with no code change (it picks up every
-   `strings.<locale>.js` pair via `fs.readdirSync`); confirm
-   the script still passes after the locale is added.
-
-The full step-by-step recipe (with example code) is in
-[`i18n.md`](i18n.md).
+A locale change is incomplete until every step of the recipe is done: those common to
+the suite and those of this app, both in [`i18n.md`](i18n.md) (§9 and "Project
+specifics"). `npm run test:i18n` checks key parity, placeholders, and that
+`data-locales` matches the engine on every page.
 
 ### 8.5 What is **forbidden** (across the suite)
 
@@ -1034,11 +1013,10 @@ of these, stop and re-read this section".
 - **No `_redirects` SPA catch-all.** Cloudflare rejects it
   as a loop; documented in `CI-CD.md` and in the deploy
   recipe.
-- **No `data-app-blocked="mobile"` flash.** The pre-paint
-  script is a single inline `<script>` in `<head>`; do not
-  split it into a separate `.js` (CSP `script-src 'self'`
-  would still allow it, but the synchronous timing guarantee
-  only holds for inline scripts in the head).
+- **No flash before the first paint.** `assets/js/prepaint.js` is an external,
+  synchronous file in `<head>`. Do not move it into
+  an inline `<script>`, because the CSP (`script-src 'self'`) blocks it, and do not add
+  `defer` or `async`, because it would run late.
 - **No app runtime dependencies.** The root `package.json` contains
   development and CI test tooling only. `.assetsignore` excludes the
   package manifests, `node_modules/`, tests and scripts from uploaded
