@@ -50,3 +50,9 @@
   --accent-soft: #000000;
   --color-on-accent: #000000;
 }
+
+/* Skin of this app: the variables --suite-* it wants different from the suite. The list is in the
+   suite-skin block of suite-base.css. Everything not set here follows the suite. */
+:root {
+  --suite-header-space: var(--espacio);   /* room under the header of a subpage */
+}
