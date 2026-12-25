@@ -63,7 +63,7 @@ out" reading the word). Tap the 🔊 button to replay. Audio respects
 
 Correct → encouraging message and a star; incorrect → an
 "encourage" message and an unlimited retry. There is **no negative
-score** anywhere — see [`spec.md`](spec.md) §3.1.
+score** anywhere — see [`spec.md`](spec.md) §2.1.
 
 ## 7. Earning stars
 

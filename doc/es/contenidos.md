@@ -1,6 +1,6 @@
 # Contenidos detallados — Calculia
 
-> 🌐 **Otro idioma:** [English](../en/CONTENTS.md)
+> 🌐 **Otro idioma:** [English](../en/contents.md)
 
 Este documento es un **índice didáctico detallado** de Calculia.
 Amplía [`actividades.md`](actividades.md) y
@@ -266,7 +266,7 @@ Reglas del banco de datos:
 ## 5. Restricciones y contenido prohibido
 
 Estas reglas se aplican a **toda** actividad y **nunca** se rompen
-(justificación completa en [`spec.md`](spec.md) §3 y en
+(justificación completa en [`spec.md`](spec.md) §2 y en
 [`guia-crear-elementos.md`](guia-crear-elementos.md) §2):
 
 - **Sin cronómetros, sin puntuación, sin castigo** — el feedback es

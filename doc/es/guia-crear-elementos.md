@@ -1,8 +1,8 @@
 # Guía para crear actividades
 
 > **Cómo diseñar y construir una actividad nueva en Calculia,
-> aplicando las reglas de producto de [`spec.md`](spec.md) §3, las
-> reglas de accesibilidad de [`tecnico.md`](tecnico.md) §5, la receta
+> aplicando las reglas de producto de [`spec.md`](spec.md) §2, las
+> reglas de accesibilidad de [`accesibilidad.md`](accesibilidad.md) §4, la receta
 > técnica de §9, y un conjunto de técnicas **didácticas**, de
 > **gamificación**, de **persuasión** y de **neuromarketing**
 > adaptadas a la audiencia del proyecto.**
@@ -59,20 +59,20 @@ Léela antes de diseñar nada. Cubre (entre otras cosas):
 Cómo crear la carpeta, registrar la actividad en el fichero de
 catálogo, añadir las cadenas en ambos idiomas y subir la versión de
 caché del service worker se describe paso a paso en
-[`tecnico.md`](tecnico.md) §9. **Lee esa sección antes de escribir
+[`tecnico.md`](tecnico.md) §2.2.4. **Lee esa sección antes de escribir
 ningún código.**
 
 ## 4. Lista de comprobación antes de abrir un PR
 
 - [ ] Carpeta creada en `tools/<slug>/` con la anatomía estándar
-      descrita en [`tecnico.md`](tecnico.md) §5.
+      descrita en [`accesibilidad.md`](accesibilidad.md) §4.
 - [ ] Actividad registrada en el fichero de catálogo (visible en la
       cuadrícula de inicio).
 - [ ] Cadenas añadidas en AMBOS `tools/<slug>/strings.es.js` **y**
       `tools/<slug>/strings.en.js` con las mismas claves.
 - [ ] Texto corto: como máximo 3 frases por diapositiva de explicación
       y 2 por mensaje de respuesta, cada frase de como mucho 12 palabras
-      (ver [`spec.md`](spec.md) §3.3). Las personas usuarias tienen
+      (ver [`accesibilidad.md`](accesibilidad.md) §2). Las personas usuarias tienen
       discapacidad intelectual.
 - [ ] Niveles (1, 2, 3) configurados con dificultad progresiva.
 - [ ] Escalera de pistas con método socrático (ver la guía de
@@ -88,7 +88,7 @@ ningún código.**
 
 - Guía pedagógica canónica (Apptonomia):
   [guia-crear-elementos.md](https://github.com/miralante/apptonomia/blob/main/doc/es/guia-crear-elementos.md).
-- Receta técnica: [`tecnico.md`](tecnico.md) §9.
+- Receta técnica: [`tecnico.md`](tecnico.md) §2.2.4.
 - Reglas innegociables del producto:
-  [`spec.md`](spec.md) §3.
+  [`spec.md`](spec.md) §2.
 - Catálogo de actividades: [`actividades.md`](actividades.md).

@@ -30,7 +30,7 @@ cookies y sin analítica: todo se ejecuta en el navegador y el progreso solo se 
 Calculia es un **catálogo de actividades cortas de cálculo y razonamiento**: números,
 cantidades, dinero, tiempo, formas, fracciones, patrones, adivinanzas y más. Cada
 actividad es autónoma, cabe en una pantalla y no tiene un orden obligatorio. La
-definición del producto está en [`doc/es/spec.md`](doc/es/spec.md) §1; la lista de
+definición del producto está en [`doc/es/producto.md`](doc/es/producto.md) §1; la lista de
 actividades está en [`doc/es/actividades.md`](doc/es/actividades.md).
 
 Calculia es una de las siete apps de la suite **Miralante**; ver
@@ -80,7 +80,10 @@ Empieza por este índice y abre el documento que responde a tu pregunta.
 
 | Quiero… | Leer |
 |---|---|
-| Entender qué es Calculia y por qué | [`doc/es/spec.md`](doc/es/spec.md) |
+| Conocer los principios generales de la suite | [`doc/es/spec.md`](doc/es/spec.md) |
+| Entender qué es Calculia y para quién es | [`doc/es/producto.md`](doc/es/producto.md) |
+| Ver el diseño y la interfaz | [`doc/es/diseno.md`](doc/es/diseno.md) |
+| Conocer las reglas de accesibilidad y a la persona usuaria | [`doc/es/accesibilidad.md`](doc/es/accesibilidad.md) |
 | Saber quién hace qué | [`doc/es/roles.md`](doc/es/roles.md) |
 | Ver cómo está construida la app | [`doc/es/tecnico.md`](doc/es/tecnico.md) |
 | Ver todas las actividades | [`doc/es/actividades.md`](doc/es/actividades.md) |

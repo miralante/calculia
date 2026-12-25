@@ -1,63 +1,83 @@
-# Product design and the target user
+# Design — Calculia
 
-> Calculia's **design guidelines** in one place: who we design for, where
-> the design system lives, which rules are non-negotiable, and **how they
-> are verified**. Complements [`spec.md`](spec.md) (product and
-> accessibility) and [`technical.md`](technical.md) (architecture).
-> Other language: [Español](../es/diseno.md)
+> What the screens of Calculia are like and why. The principles are in [`spec.md`](spec.md); who the design is for
+> and the 13 interface rules, in [`accessibility.md`](accessibility.md); what the app does, in
+> [`product.md`](product.md).
+>
+> 🌐 **Other language:** [Español](../es/diseno.md)
 
----
+<!-- suite:design:begin -->
+## C. Common design of the suite
 
-## 1. Who we design for: the target user
+This block is the same in every app and is locked: it is changed in
+`apptonomia/doc/templates/doc/en/design.md` and replicated.
 
-The typical user of Calculia practises calculation and logical reasoning
-**on their own**. In practice there are two profiles that share the same
-interface needs:
+### C.1 Every screen
 
-| Profile | What they bring | What the interface must give them |
-|---|---|---|
-| **Person who benefits from easy read** (easy read, an unpressured pace, predictable screens) | Reads little and slowly; visual load competes with the task | One idea per screen, short text, no noise, no surprises |
-| **Student of any age** reviewing material | Reads fast, but often in a hurry or on a phone | Large touch targets, immediate response, no getting stuck |
+1. **One main action per screen.** A single button stands out; the others are secondary.
+2. **The button says what it does.** "See it in real life", not "Next". The screen it leads to keeps the
+   promise.
+3. **The same pieces, in the same order**: header, instruction, body, button bar and footer. Each piece has
+   one shared definition; no app writes it again.
+4. **All the content fits.** Nothing is cut off and there is no sideways scrolling at 320, 375, 768 and
+   1280 px.
+5. **The explanation comes before the practice**, above it on a phone. A screen explains or asks for an
+   action, and it is clear which of the two it is.
+6. **Nothing appears or disappears by surprise.** No carousels that move on their own and no windows that
+   interrupt.
 
-Both **use the app with nobody beside them**. That is why nearly every
-rule in the project is about *autonomy*: if something has to be explained
-for it to work, the design is wrong.
+### C.2 Header, title and card
 
-### 1.1 The five needs that generate every rule
+- The header and the footer are shared components. The header is compact to leave the room to the activity:
+  brand, title, stars and gear.
+- The language, the reading settings and the data deletion are in the gear drawer.
+- The title of a page is the name of its card in the menu, and its icon is the icon of that card. The person
+  sees the same thing before and after pressing.
+- "Menu" and "Exit" always go one level up.
 
-1. **See at a glance what can be pressed.** Every control is a
-   `<button>` at ≥ 64×64 px, ≥ 16 px apart, with a text label. A control
-   you only recognise by hovering over it — because its background went
-   transparent — **does not exist** for someone who is not looking for it.
-2. **Know where you are.** Fixed header, back link always top left, and
-   chained screens always end in a button that names the *next* concrete
-   action ("Move the thermometer →", not "Next").
-3. **Not feel that they are failing.** An error gives encouragement,
-   never punishment: no timers, no lost stars, hints before the answer.
-4. **Understand without being told.** Teach before you ask: context →
-   reference → practice.
-5. **Be able to use their ears.** A 🔊 button and `App.tts.speak()`
-   **only** where the activity's content needs it, not everywhere.
+### C.3 Colour, type and size
 
-### 1.2 How this audience is named
+- **Never a literal colour when there is a variable.** That is what makes the three themes work: light (the
+  default), dark and high contrast. If the background changes with the theme, the text on it comes from a
+  variable too.
+- Each app has its **accent colour**, declared in its `brand.css`. The common look comes from the `--suite-*`
+  variables.
+- Two typefaces, served by the app itself: **Atkinson Hyperlegible** for reading and **Nunito** for titles. A
+  third one is not added.
+- The person can change the text size. No screen breaks at the largest size.
 
-**Interface rule:** the end user has an intellectual disability; the real term must never appear in anything the user sees or hears (UI, `strings.*.js`, about and legal pages, alt text, voice, activity content). The interface uses only the euphemism "usuario/persona tipo". This design document uses the real term.
+### C.4 Motion, sound and response
 
-**Design orientation:** design starts from the needs of people with intellectual disability; every interface guideline is checked against that profile.
+- One animation at a time, slow (300 ms or more), with no flashes. It is turned off with
+  `prefers-reduced-motion`.
+- Success, hint and mistake are told apart by shape, icon and text, as well as colour.
+- Encouragement uses a warm colour, never an aggressive red.
+- The celebration appears inside the page, does not cover it, has no clock and offers to go on or to leave.
 
-Suite-wide rule, set in [`CLAUDE.md`](../../CLAUDE.md) and
-[`spec.md`](spec.md) §4:
+### C.5 How it is checked
 
-- **"Intellectual disability"** is the canonical term and may only appear
-  in **internal documentation** (this document, `CLAUDE.md`, `spec.md`,
-  `technical.md`, `roles.md`, `CONTRIBUTING.md`).
-- **"Typical user"** is the accepted euphemism on **public surfaces**
-  (README, talks, social media, press notes).
-- **The product — what the user actually reads — carries no mention at
-  all**, not even "typical user". Neither `index.html`, nor
-  `tools/<slug>/`, nor `strings.<locale>.js`, nor `legal/`.
-  `scripts/checks/check.js` enforces this and fails if a forbidden term appears
-  on a visible page.
+A screen that has not been opened in the browser is not checked. The code checks do not see an invisible
+button.
+
+1. Open the screen and go through it in the three themes and at 320, 375, 768 and 1280 px.
+2. `npm run lint` and `npm run test:ui`.
+3. From `apptonomia/`, `npm run test:contrast`.
+
+The detail of the shared pieces is in `apptonomia/doc/en/shared-blocks.md`; the order of each kind of page,
+in `apptonomia/doc/en/page-structure.md`; the navigation, in `apptonomia/doc/en/navigation-flow.md`.
+<!-- suite:design:end -->
+
+## 1. Who the design is for
+
+The person, their five needs and how they are named are in [`accessibility.md`](accessibility.md) §1 and §7. In
+Calculia they become:
+
+- **See what can be pressed**: every control is a `<button>` of 64×64 px or more, with text and its own
+  background.
+- **Know where they are**: on chained screens, the button names the next action ("Move the thermometer", not
+  "Next").
+- **Understand without being told**: context, reference and practice, in that order
+  ([`product.md`](product.md) §3).
 
 ---
 
@@ -382,10 +402,18 @@ The rule, as a decision:
 
 The check is structural, not label-based: count `.carousel-controls` in the same `<section>` as the primary button. If the count is at least 1 and the button is a sub-stage transition, demote it. The classes are `class="btn btn-secondary"` (the rule is in `assets/css/components.css`). The buttons to demote cannot share a custom class, so each activity's `index.html` lists the affected button by id.
 
+### 3.9 Progress indicator
+
+Activity progress uses a compact horizontal capsule: advancement is
+shown by the bar fill and a short counter (`current / total`) is centered
+inside it, layered over the fill. A separate sentence such as “X of Y”
+is not used, leaving more visual space for the activity. The counter
+remains dynamic and accessible to assistive technologies.
+
 ## 4. The design guidelines, as a list
 
 These are the ones that get verified. The normative source is
-[`spec.md`](spec.md) §3.5 and §6.
+[`accessibility.md`](accessibility.md) §3 and §4.
 
 1. **One accent per activity**, the one from its section (§3.2).
 2. **Every pressable control is a `<button type="button">`** with a text
@@ -596,9 +624,11 @@ clean without touching anything.
 
 | Document | What it adds |
 |---|---|
-| [`spec.md`](spec.md) | Product definition, non-negotiable constraints and accessibility rules (§3.5, §6) |
+| [`spec.md`](spec.md) | General principles of the suite |
+| [`product.md`](product.md) | What Calculia is and how it teaches |
+| [`accessibility.md`](accessibility.md) | The user, the WCAG level and the 13 interface rules |
 | [`technical.md`](technical.md) | Architecture, shared core and activity anatomy |
 | [`creating-elements-guide.md`](creating-elements-guide.md) | Recipe for building a new activity |
 | [`activities.md`](activities.md) | Catalogue of the 30 activities |
 | [`roles.md`](roles.md) | Who decides what |
-| [`../../CLAUDE.md`](../../CLAUDE.md) | Suite-wide rules, including the "typical user" wording rule |
+| [`../../CLAUDE.md`](../../CLAUDE.md) | Working rules of the repository |

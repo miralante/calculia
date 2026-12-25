@@ -183,7 +183,7 @@ check('every rule of the data has its words in both locales', () => {
   }
 });
 
-check('the explanation texts are at most three sentences each (SPEC §3.3)', () => {
+check('the explanation texts are at most three sentences each (product.md §7)', () => {
   for (const [locale, bundle] of [['es', es], ['en', en]]) {
     for (const [id, concept] of Object.entries(bundle.concept)) {
       const sentences = concept.text.split(/[.!?](?:\s|$)/).filter(s => s.trim()).length;

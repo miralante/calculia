@@ -10,8 +10,8 @@
    mismos. Así no pueden decir cosas distintas.
    Los textos NO están aquí: viven en strings.<locale>.js.
 
-   Nivel de ambición: esta actividad es 💡 concepto (ver doc/es/spec.md
-   §8.1). No se pide manipular símbolos ni despejar: se pide entender
+   Nivel de ambición: esta actividad es 💡 concepto (ver doc/es/producto.md
+   §6). No se pide manipular símbolos ni despejar: se pide entender
    que una letra es un número que todavía no se sabe, que una balanza
    tiene que quedar equilibrada, y que una gráfica que sube significa
    que algo crece. Eso es lo que se presenta, y se presenta entero.

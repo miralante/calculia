@@ -215,7 +215,7 @@
     toolId: 'time-units',
     pairedTest: true,
     test: 'options',
-    /* The closing keeps the star and adds the sentence of transfer (SPEC §3.8). */
+    /* The closing keeps the star and adds the sentence of transfer (product.md §4). */
     celebrateKey: 'transfer.round',
     /* The answer is a typed number: the wrong tries get a hint, then the explanation. */
     socratic: true,

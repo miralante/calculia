@@ -1,63 +1,81 @@
-# Diseño de producto y usuario/persona tipo
+# Diseño — Calculia
 
-> Las **pautas de diseño** de Calculia en un solo sitio: para quién
-> diseñamos, dónde vive el sistema de diseño, qué reglas no se negocian y
-> **cómo se comprueban**. Complementa a [`spec.md`](spec.md) (producto y
-> accesibilidad) y [`tecnico.md`](tecnico.md) (arquitectura).
-> Other language: [English](../en/design.md)
+> Cómo son las pantallas de Calculia y por qué. Los principios están en [`spec.md`](spec.md); para quién se diseña
+> y las 13 reglas de interfaz, en [`accesibilidad.md`](accesibilidad.md); qué hace la app, en
+> [`producto.md`](producto.md).
+>
+> 🌐 **Other language:** [English](../en/design.md)
 
----
+<!-- suite:design:begin -->
+## C. Diseño común de la suite
 
-## 1. Para quién diseñamos: el usuario/persona tipo
+Este bloque es el mismo en todas las apps y está bloqueado: se cambia en
+`apptonomia/doc/templates/doc/es/diseno.md` y se replica.
 
-**Regla de interfaz:** la persona usuaria tiene discapacidad intelectual; el término real no debe aparecer en nada que ella vea u oiga (interfaz, `strings.*.js`, páginas about y legal, texto alternativo, voz, contenido de actividades). En la interfaz se usa solo el eufemismo «usuario/persona tipo». Este documento de diseño sí usa «discapacidad intelectual».
+### C.1 Cada pantalla
 
-**Orientación del diseño:** el diseño parte de las necesidades de personas con discapacidad intelectual; cada pauta de interfaz se valida pensando en ese perfil.
+1. **Una acción principal por pantalla.** Un solo botón destaca; los demás son secundarios.
+2. **El botón dice lo que hace.** "Ver en la vida real", no "Siguiente". La pantalla a la que lleva cumple
+   lo que promete.
+3. **Las mismas piezas, en el mismo orden**: cabecera, instrucción, cuerpo, barra de botones y pie. Cada
+   pieza tiene una sola definición compartida; ninguna app la vuelve a escribir.
+4. **Todo el contenido cabe.** Nada se corta ni hay desplazamiento lateral a 320, 375, 768 y 1280 px.
+5. **La explicación va antes que la práctica**, arriba en el móvil. Una pantalla explica o pide hacer algo, y
+   se nota cuál de las dos es.
+6. **Nada aparece ni desaparece por sorpresa.** Sin carruseles que avancen solos ni ventanas que
+   interrumpan.
 
-El usuario/persona tipo de Calculia practica cálculo y razonamiento lógico
-**de forma autónoma**. En la práctica son dos perfiles que comparten las
-mismas necesidades de interfaz:
+### C.2 Cabecera, título y tarjeta
 
-| Perfil | Qué trae | Qué necesita de la interfaz |
-|---|---|---|
-| **Persona que se beneficia de la lectura fácil** (lectura fácil, ritmo sin presión, pantallas predecibles) | Lee poco y despacio; la carga visual compite con la tarea | Una idea por pantalla, texto corto, sin ruido, sin sorpresas |
-| **Estudiante de cualquier edad** que repasa | Lee rápido, pero a menudo con prisa o en móvil | Objetivos táctiles grandes, respuesta inmediata, sin bloqueo |
+- La cabecera y el pie son componentes compartidos. La cabecera es compacta para dejar el sitio a la
+  actividad: marca, título, estrellas y engranaje.
+- El idioma, los ajustes de lectura y el borrado de datos están en el cajón del engranaje.
+- El título de una página es el nombre de su tarjeta en el menú, y su icono es el de esa tarjeta. La
+  persona ve lo mismo antes y después de pulsar.
+- "Menú" y "Salir" llevan siempre un nivel hacia arriba.
 
-Las dos personas **usan la app sin nadie al lado**. Esa es la razón de
-que casi todas las reglas del proyecto sean de *autonomía*: si hay que
-explicar cómo funciona algo, el diseño está mal.
+### C.3 Color, letra y tamaño
 
-### 1.1 Las cinco necesidades que generan cada regla
+- **Nunca un color literal si hay una variable.** Es lo que hace que funcionen los tres temas: claro (por
+  defecto), oscuro y alto contraste. Si el fondo cambia con el tema, el texto de encima también sale de una
+  variable.
+- Cada app tiene su **color de acento**, declarado en su `brand.css`. El aspecto común sale de las variables
+  `--suite-*`.
+- Dos letras, servidas desde la propia app: **Atkinson Hyperlegible** para leer y **Nunito** para títulos.
+  No se añade una tercera.
+- La persona puede cambiar el tamaño del texto. Ninguna pantalla se rompe con el tamaño mayor.
 
-1. **Ver sin esfuerzo qué se puede pulsar.** Por eso todo control es un
-   `<button>` con ≥ 64×64 px, separado ≥ 16 px, y con una etiqueta de
-   texto. Un control que solo se reconoce al pasar el ratón por encima
-   —porque su fondo se transparenta— **no existe** para quien no busca.
-2. **Saber dónde está.** Cabecera fija, vuelta atrás siempre arriba a la
-   izquierda, y las pantallas en cadena siempre con un botón que nombra
-   la *siguiente* acción concreta ("Mueve el termómetro →", no
-   "Siguiente").
-3. **No sentir que se falla.** El error da ánimo, nunca castigo: sin
-   cronómetros, sin restar estrellas, con pistas antes de la respuesta.
-4. **Entender sin que se lo expliquen.** Enseñar antes de preguntar:
-   contexto → referencia → práctica.
-5. **Poder usar el oído.** Botón 🔊 y `App.tts.speak()` **solo** en las
-   actividades cuyo contenido lo necesita, no en todas.
+### C.4 Movimiento, sonido y respuesta
 
-### 1.2 Cómo se nombra a esta audiencia
+- Una animación cada vez, lenta (300 ms o más), sin destellos. Se apaga con `prefers-reduced-motion`.
+- Acierto, pista y error se distinguen por forma, icono y texto, además del color.
+- El ánimo usa un color cálido, nunca un rojo agresivo.
+- La celebración aparece dentro de la página, no la tapa, no tiene reloj y ofrece seguir o salir.
 
-Regla de la suite, fijada en [`CLAUDE.md`](../../CLAUDE.md) y en
-[`spec.md`](spec.md) §4:
+### C.5 Cómo se comprueba
 
-- **"Discapacidad intelectual"** es el término canónico y solo puede
-  aparecer en **documentación interna** (este documento, `CLAUDE.md`,
-  `spec.md`, `tecnico.md`, `roles.md`, `CONTRIBUTING.md`).
-- **"Usuario/persona tipo"** es el eufemismo aceptado en las **superficies
-  públicas** (README, talks, redes, notas de prensa).
-- **El producto —lo que lee quien usa la app— no lleva ninguna mención**,
-  ni siquiera "usuario/persona tipo". Ni `index.html`, ni `tools/<slug>/`, ni
-  `strings.<locale>.js`, ni `legal/`. `scripts/checks/check.js` lo verifica y
-  falla si aparece un término prohibido en una página visible.
+Una pantalla que no se ha abierto en el navegador no está comprobada. Los controles del código no ven un
+botón invisible.
+
+1. Abrir la pantalla y recorrerla en los tres temas y a 320, 375, 768 y 1280 px.
+2. `npm run lint` y `npm run test:ui`.
+3. Desde `apptonomia/`, `npm run test:contrast`.
+
+El detalle de las piezas compartidas está en `apptonomia/doc/es/bloques-compartidos.md`; el orden de cada
+tipo de página, en `apptonomia/doc/es/estructura-de-pagina.md`; la navegación, en
+`apptonomia/doc/es/flujo-navegacion.md`.
+<!-- suite:design:end -->
+
+## 1. Para quién se diseña
+
+La persona, sus cinco necesidades y cómo se la nombra están en [`accesibilidad.md`](accesibilidad.md) §1 y §7.
+En Calculia se traducen así:
+
+- **Ver qué se puede pulsar**: todo control es un `<button>` de 64×64 px o más, con texto y con fondo propio.
+- **Saber dónde está**: en las pantallas en cadena, el botón nombra la acción siguiente ("Mueve el termómetro",
+  no "Siguiente").
+- **Entender sin que se lo expliquen**: contexto, referencia y práctica, en ese orden
+  ([`producto.md`](producto.md) §3).
 
 ---
 
@@ -385,10 +403,19 @@ La regla, como decisión:
 
 La comprobación es estructural, no basada en la etiqueta: se cuenta `.carousel-controls` en el mismo `<section>` que el botón primario. Si el recuento es al menos 1 y el botón es una transición a subetapa, se degrada. Las clases son `class="btn btn-secondary"` (la regla está en `assets/css/components.css`). Los botones a degradar no pueden compartir una clase propia, así que el `index.html` de cada actividad lista el botón afectado por su id.
 
+### 3.9 Indicador de progreso
+
+La barra de progreso de las actividades se diseña como una cápsula
+horizontal compacta: el avance se muestra mediante el relleno de la
+barra y el contador breve (`actual / total`) aparece centrado dentro de
+ella, superpuesto al relleno. No se utiliza una frase separada del tipo
+«X de Y», para reservar espacio visual a la actividad. El contador sigue
+siendo dinámico y accesible para tecnologías de asistencia.
+
 ## 4. Las pautas de diseño, en lista
 
 Estas son las que se comprueban. La fuente normativa es
-[`spec.md`](spec.md) §3.5 y §6.
+[`accesibilidad.md`](accesibilidad.md) §3 y §4.
 
 1. **Un acento por actividad**, el de su sección (§3.2).
 2. **Todo control pulsable es un `<button type="button">`** con etiqueta
@@ -601,9 +628,11 @@ tokens el resultado sale limpio sin tocar nada.
 
 | Documento | Qué aporta |
 |---|---|
-| [`spec.md`](spec.md) | Definición de producto, restricciones no negociables y reglas de accesibilidad (§3.5, §6) |
+| [`spec.md`](spec.md) | Principios generales de la suite |
+| [`producto.md`](producto.md) | Qué es Calculia y cómo enseña |
+| [`accesibilidad.md`](accesibilidad.md) | La persona usuaria, el nivel WCAG y las 13 reglas de interfaz |
 | [`tecnico.md`](tecnico.md) | Arquitectura, core compartido y anatomía de una actividad |
 | [`guia-crear-elementos.md`](guia-crear-elementos.md) | Receta para crear una actividad nueva |
 | [`actividades.md`](actividades.md) | Catálogo de las 30 actividades |
 | [`roles.md`](roles.md) | Quién decide qué |
-| [`../../CLAUDE.md`](../../CLAUDE.md) | Normas de la suite, incluida la regla de "usuario/persona tipo" |
+| [`../../CLAUDE.md`](../../CLAUDE.md) | Normas de trabajo en el repositorio |

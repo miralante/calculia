@@ -101,7 +101,7 @@ check('the explanation of the right answer is one sentence with no simplificatio
   assert.doesNotMatch(app, /gcd\(/);
 });
 
-check('the hint never starts with «No» and never says «No» (SPEC §3.8)', () => {
+check('the hint never starts with «No» and never says «No» (product.md §4)', () => {
   for (const [locale, bundle] of [['es', es], ['en', en]]) {
     const hint = bundle.practice.hint;
     assert.ok(hint, `${locale} has a hint`);

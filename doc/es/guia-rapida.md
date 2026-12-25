@@ -68,7 +68,7 @@ usuario.
 
 Acierto → mensaje de ánimo y una estrella; error → mensaje de
 ánimo y reintento ilimitado. **No hay puntuación negativa** en
-ningún sitio — ver [`spec.md`](spec.md) §3.1.
+ningún sitio — ver [`spec.md`](spec.md) §2.1.
 
 ## 7. Ganar estrellas
 

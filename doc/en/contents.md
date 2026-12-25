@@ -1,6 +1,6 @@
 # Detailed contents — Calculia
 
-> 🌐 **Other language:** [Español](../es/CONTENIDOS.md)
+> 🌐 **Other language:** [Español](../es/contenidos.md)
 
 This document is a **detailed didactic index** of Calculia. It
 expands on [`activities.md`](activities.md) and
@@ -262,7 +262,7 @@ Rules for the data bank:
 ## 5. Restrictions and forbidden content
 
 These rules apply to **every** activity and are **never** broken
-(full rationale in [`spec.md`](spec.md) §3 and
+(full rationale in [`spec.md`](spec.md) §2 and
 [`creating-elements-guide.md`](creating-elements-guide.md)
 §2):
 

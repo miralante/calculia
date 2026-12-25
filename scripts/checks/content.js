@@ -8,7 +8,7 @@ module.exports = function (ctx) {
   var slugs = ctx.shared.slugs, toolsDir = ctx.shared.toolsDir, slugCode = ctx.shared.slugCode, EXTRA_MODULES = ctx.shared.EXTRA_MODULES, CANONICAL_BASE = ctx.shared.CANONICAL_BASE, STRING_LOCALES = ctx.shared.STRING_LOCALES, swContent = ctx.shared.swContent;
 
   /* --- 6. Mandatory rule: zero disability / occupational therapy / minors mentions ---
-     doc/<locale>/spec.md §4: the end user never sees terms naming
+     doc/en/accessibility.md §6: the end user never sees terms naming
      intellectual disability, occupational therapy, minors, or equivalents.
      This scan only covers the files the end user actually reaches;
      internal docs (spec.md, README.md, CONTRIBUTING.md, CLAUDE.md) are
@@ -77,7 +77,7 @@ module.exports = function (ctx) {
         found = content.indexOf(term.toLowerCase()) !== -1;
       }
       if (found) {
-        failures.push(rel(archivo) + ': contiene "' + term + '" — ninguna página visible puede mencionar discapacidad, terapia ocupacional o menores (ver doc/es/spec.md §4)');
+        failures.push(rel(archivo) + ': contiene "' + term + '" — ninguna página visible puede mencionar discapacidad, terapia ocupacional o menores (ver doc/es/accesibilidad.md §6)');
       }
     });
   });
@@ -118,7 +118,7 @@ module.exports = function (ctx) {
         : content.indexOf(term) !== -1;
       if (found) {
         failures.push(rel(archivo) + ': contiene "' + entry.term +
-          '" — lo que se sirve al navegador no puede etiquetar el contenido por curso ni nombrar el temario (ver doc/es/spec.md §8.1)');
+          '" — lo que se sirve al navegador no puede etiquetar el contenido por curso ni nombrar el temario (ver doc/es/producto.md §6)');
       }
     });
   });

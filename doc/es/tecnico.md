@@ -8,55 +8,12 @@
 
 ## 1. Restricciones técnicas no negociables
 
-- **HTML5 + CSS3 + JavaScript vanilla.** Sin frameworks, bundlers,
-  paso de build, backend ni dependencias npm de ejecución. El
-  `package.json` de la raíz contiene solo herramientas de desarrollo y
-  pruebas de CI; la app sigue siendo estática.
-- **Scripts clásicos**, no módulos ES (compatibilidad con `file://` y
-  navegadores antiguos). Todo el código compartido se expone en
-  `window.App.*`.
-- **Sin CDNs de JS.** Las fuentes están autoalojadas en `assets/fonts/`.
-- **Persistencia solo en `localStorage`.** Sin login, sin cookies, sin
-  datos personales, sin analítica.
-- **PWA offline-first**: `manifest.json` + `sw.js` (network-first con caché
-  de respaldo para la app shell).
-- **Estilo de código**: JS estilo ES5 (`var`, funciones clásicas, IIFE
-  con `'use strict'`); identificadores, comentarios y mensajes de commit
-  siempre en inglés. El texto de interfaz (`strings.es.js` /
-  `strings.en.js`, contenido de actividades en `data.js`) se queda en el
-  idioma que representa.
+Las comunes están en §C. Lo propio:
 
-### 1.1 Alojamiento y despliegue — Cloudflare Workers (static assets)
-
-Desplegado como Worker de Cloudflare con static assets. Un push a `main` es
-el despliegue: Workers Builds (el conector de Git) lo publica automáticamente,
-siguiendo el mismo patrón que los proyectos hermanos. El runbook completo está
-en [`CI-CD.md`](../../CI-CD.md).
-
-- **Sin paso de build.** La raíz del repo *es* la salida del build.
-- **`wrangler.toml` define el Worker y sus static assets** (`[assets]
-  directory = "."`, sin script `main`, `not_found_handling = "404-page"`).
-  Consérvalo. Las páginas de carpeta usan búsqueda implícita de `index.html`,
-  así que `/tools/<slug>/` resuelve a `tools/<slug>/index.html`.
-- **Las cabeceras de caché viven en `_headers`** en la raíz del repo.
-  Los puntos de entrada HTML, `manifest.json` y `sw.js` se fuerzan a
-  `must-revalidate`; los assets JS/CSS/fuentes con huella de versión
-  reciben caché inmutable de 1 año.
-- **`manifest.json` y `sw.js` deben usar rutas relativas** (empezar con
-  `./`) para que la app funcione en cualquier host sin cambios.
-
-### 1.2 Soporte multi-navegador
-
-Verifica manualmente en Chromium, Firefox y WebKit (Safari), en
-escritorio y móvil, antes de publicar un cambio en los archivos del
-núcleo compartido (`assets/`) o en el `index.html`/`app.js`/`styles.css`
-de una actividad. Registra el service worker desde cada punto de entrada
-(`index.html`, `settings/`, `legal/`, cada
-`tools/<slug>/index.html`) — mismo patrón que Apptonomia, evita el error
-"no se puede abrir la página" de Safari cuando alguien llega directamente
-a una subpágina.
-
----
+- **Estilo ES5**: `var`, funciones clásicas y funciones autoejecutadas con `'use strict'`. Los identificadores y los
+  comentarios van en inglés; los textos, en su idioma.
+- **El service worker se registra desde cada punto de entrada**, no solo desde la portada. Así Safari puede abrir una
+  subpágina directamente.
 
 ## 2. Arquitectura
 
@@ -87,7 +44,6 @@ calculia/
 │   ├── strings.es.js      #   texto en español
 │   ├── strings.en.js      #   texto en inglés
 │   └── styles.css         #   estilos específicos únicamente
-├── settings/              # Ruta oculta: ver/borrar localStorage (§4)
 ├── legal/                 # Página de protección de datos (enlazada en cada pie)
 ├── manifest.json          # PWA
 ├── sw.js                  # Service worker: lista de caché + VERSION
@@ -132,8 +88,8 @@ distintas, y entre todas usan casi cada rincón de la API:
 - En la repetición de refuerzo, al acertar se mantiene el mensaje positivo,
   pero se oculta la explicación con la respuesta para reducir la carga visual.
 - `App.storage.estrellasTotales()` / `.listaToolIds()`: usado por
-  `index.html` (estrellas totales) y `settings/` (lista de
-  progreso, restablecimiento completo).
+  `index.html` (estrellas totales) y el cajón del engranaje (borrar el
+  progreso).
 
 Antes de eliminar algo de `assets/js/`, busca con grep cada
 `tools/<slug>/app.js` para encontrar quién lo llama — no asumas que una
@@ -210,6 +166,20 @@ explicación) y `assets/css/parity.css`. Lo comprueban `npm run test:parity-spli
 (`scripts/browser/parity-split-test.js`) y `npm run test:parity-ui`.
 
 Álgebra sigue el mismo esquema con siete actividades. El hub es tools/algebra/ y cada actividad tiene su página (tools/algebra-balance/ y las otras seis). El motor, los datos y los dibujos compartidos están en assets/js/algebra-*.js y assets/css/algebra.css; la clave de progreso sigue siendo algebra. El Calendario sigue el mismo esquema con cuatro actividades: el hub es tools/calendar/ y las páginas son tools/calendar-*/, con assets/js/calendar-*.js y assets/css/calendar.css compartidos. Datos y gráficos sigue el mismo esquema con nueve actividades: el hub es tools/charts/ y las páginas son tools/charts-*/, con assets/js/charts-*.js y assets/css/charts.css compartidos. Fracciones sigue el mismo esquema con tres actividades: el hub es tools/fractions-measures/ y las páginas son tools/fractions-parts/, fractions-decimals/ y fractions-decimal-point/, con assets/js/fractions-*.js y assets/css/fractions.css compartidos. Geometría sigue el mismo esquema con dos actividades: el hub es tools/geometry/ y las páginas son tools/geometry-angles/ y tools/geometry-sides/, con assets/js/geometry-activity.js y assets/js/geometry-data.js compartidos. Cálculo de cabeza sigue el mismo esquema con tres modos: el hub es tools/head-math/ y las páginas son tools/head-math-steps/, head-math-decompose/ y head-math-divide/, con assets/js/head-math-activity.js y assets/js/head-math-data.js compartidos. Medidas sigue el mismo esquema con dos actividades: el hub es tools/measures/ y las páginas son tools/measures-basics/ y tools/measures-ladder/, con assets/js/measures-activity.js y assets/js/measures-data.js compartidos. Cálculo mental (mental-math) sigue el mismo esquema con cuatro actividades: el hub es tools/mental-math/ y las páginas son tools/mental-math-anchors/, tools/mental-math-subtract/, tools/mental-math-head/ y tools/mental-math-groups/. Las tres páginas planas comparten assets/js/mental-math-activity.js y assets/js/mental-math-model.js, el recorrido comparte assets/js/mental-math-groups.js, y las cuatro comparten assets/js/mental-math-data.js y assets/css/mental-math.css. Dinero (money) sigue el mismo esquema con tres actividades: el hub es tools/money/ y las páginas son tools/money-enough/, tools/money-change/ y tools/money-prices/. Comparten assets/js/money-activity.js, assets/js/money-data.js y assets/css/money.css. Números (numbers) tiene dos actividades y no tiene hub: sus páginas son tools/numbers-units/ y tools/numbers-compare/, que enlazan directamente los hubs de grupo tools/numbers-group/ y tools/order-numbers/. Comparten assets/js/numbers-model.js, assets/js/numbers-typing.js, assets/js/numbers-counter.js, assets/js/numbers-data.js y assets/css/numbers.css.
+
+#### Módulos propios de Calculia
+
+Qué ofrece cada módulo y quién lo usa:
+
+| Módulo | Superficie | Lo usan | Compatibilidad |
+|---|---|---|---|
+| `feedback.js` (retroalimentación) | `App.feedback.{success, encourage, celebrate}` | la ronda de cada actividad | `celebrate` es la única pantalla de cierre |
+| `feedback.js` (refuerzo) | `App.reinforce`: `start, add, consume, clear, banner`; `App.reinforce.session`: `begin, active, position, total, nextItem, miss, finish` | el test de opciones (activo por defecto), las rondas escritas a mano (`clock`, `quantities`, `riddles`, `patterns`, `odd-one-out`) y la práctica escrita de `numbers-units` | la mini-ronda repite los fallos; una sesión por ronda |
+| `activity-flow.js`, `activity-flow-options.js`, `activity-flow-gallery.js` (flujo de tres etapas) | `App.activityFlow.setup(config)`; modos `options` (test pregunta a pregunta) y `gallery` (solo diapositivas) | las actividades del flujo y los adaptadores de familia de abajo | `options`: refuerzo, retroalimentación socrática, repaso. `gallery`: sin test ni refuerzo. Cada etapa es opcional |
+| adaptadores de familia: `money-activity.js`, `geometry-activity.js`, `algebra-activity.js` (con `algebra-questions.js`), `calendar-activity.js`, `charts-activity.js`, `measures-activity.js`, `mental-math-activity.js`, `fractions-activity.js` (con `fractions-generators.js`) | `App.<familia>Activity.start(id, levelIndex?)`: construye la configuración del flujo de una familia desde sus datos | las páginas de nivel de cada familia y su hub | un nivel por página; sin `levelIndex` se juegan todos los niveles de la actividad |
+| `numbers-model.js` | `App.numbersModel.GENERATORS` | `numbers-units`, `numbers-compare` | generadores de preguntas para `makeQuestion` del flujo |
+| `number-sort.js` (con `number-sort-game.js`) | `App.numberSort.setup({...})`: las actividades de ordenar, delegadas en `App.activityFlow` | las familias de ordenar (`order-*`) | el juego todavía no tiene refuerzo |
+| `place-value.js` | `App.placeValue`: `digits, paintNumber, paintSign, legendHtml, legendText, repeat` | las páginas de contar, fracciones, medidas y números | solo color y estilos (`assets/css/place-value.css`); independiente del flujo |
 
 ### 2.2 Nivel 2 — Actividades (`tools/<slug>/`)
 
@@ -349,7 +319,7 @@ la regla» bajo la pregunta, `introCard` añade una tarjeta sobre las
 diapositivas .
 
 **Todas las actividades del modo `options` son socráticas.** El ritmo es el de
-la suite (SPEC §3.8 y §12): al fallar sale la pista en el bloque de ayuda, las
+la suite (producto.md §4): al fallar sale la pista en el bloque de ayuda, las
 respuestas quedan ocultas y «Entendido» las devuelve para poder volver a
 intentar; al fallar por segunda vez se publica la explicación. Por eso cada
 pregunta necesita su `explanation`: una pregunta sin ella repetiría la pista,
@@ -397,7 +367,7 @@ La pantalla de logro lleva solo la felicitación corta (la estrella y, como much
 
 El modo hoja (`'sheet'`, con `assets/js/activity-flow-sheet.js` y `assets/js/sheet-test.js`) se eliminó: ninguna actividad lo usaba. Estas notas describen cómo funcionaba, como referencia para una futura prueba de ronda completa:
 
-- `checkAnswers` se niega a verificar mientras haya al menos una pregunta sin contestar. La hoja hace scroll a la primera tarjeta sin contestar, la sacude y vuelve sin actualizar el progreso. El botón **Comprobar** verifica cada respuesta en su sitio: las respuestas correctas se bloquean con ✅, y una pregunta fallida muestra su pista socrática, nunca la respuesta correcta, y queda abierta para otro intento (SPEC §3.8). **Otra ronda** empieza de nuevo sin pasar por un `screenEnd`. Las estrellas y los contadores de ronda se puntúan solo en el primer **Comprobar**; los reintentos no suman estrellas.
+- `checkAnswers` se niega a verificar mientras haya al menos una pregunta sin contestar. La hoja hace scroll a la primera tarjeta sin contestar, la sacude y vuelve sin actualizar el progreso. El botón **Comprobar** verifica cada respuesta en su sitio: las respuestas correctas se bloquean con ✅, y una pregunta fallida muestra su pista socrática, nunca la respuesta correcta, y queda abierta para otro intento (producto.md §4). **Otra ronda** empieza de nuevo sin pasar por un `screenEnd`. Las estrellas y los contadores de ronda se puntúan solo en el primer **Comprobar**; los reintentos no suman estrellas.
 - `startRound` genera de antemano todas las preguntas del nivel mediante `GENERATORS` y las baraja una vez. El orden de las opciones dentro de cada pregunta ya lo aleatorizan los generadores, así que la hoja tenía dos capas de aleatoriedad: el orden de las preguntas (por ronda) y el orden de las opciones (fijo al generarse). La misma clave se pasa a `App.utils.drawRoundReset()` al inicio de cada ronda.
 - `progress.stars` aumenta en `roundCorrect` (el número de respuestas correctas, no de preguntas contestadas) cuando `checkAnswers` tiene éxito. `progress.completedRounds` aumenta en 1 en ese mismo evento. `#screenEnd` ya no se alcanza entre rondas.
 - `children` es una palabra prohibida en este repositorio (ver el término `children` en `scripts/checks/check.js`), así que el acceso al DOM usa `querySelectorAll('.test-sheet-card')`, no `.children`.
@@ -577,8 +547,7 @@ modo de opciones, con la respuesta escrita y el audio del motor.)
 3. ¿Una pregunta encadena varias comprobaciones? Usar `steps`.
 4. ¿La persona debe ver la ronda entera a la vez? Solo entonces, el modo `sheet`; hoy ninguna actividad lo usa.
 5. Crear los seis ficheros canónicos en `tools/<slug>/`, más `model.js` cuando la
-   lógica es grande (2.2.2.1). Registrar la tarjeta en `index.html`, su fila de
-   progreso en `settings/` y sus ficheros en `sw.js` (`FILES`), y subir
+   lógica es grande (2.2.2.1). Registrar la tarjeta en `index.html` y sus ficheros en `sw.js` (`FILES`), y subir
    `VERSION`.
 6. Ejecutar `node scripts/checks/check.js`, `node scripts/checks/smoke-sw.js` y la prueba de
    interfaz, y subir `VERSION` en `sw.js` si cambió un fichero en caché.
@@ -587,75 +556,18 @@ Las familias y sus usuarios se anotan en la documentación en el momento de cada
 cambio; compruébalos buscando `App.activityFlow.setup` y `App.reinforce` antes
 de fiarte de una lista.
 
-### 2.3 `settings/` — recortado respecto al de Apptonomia
+### 2.3 Ajustes
 
-Dos acciones, mismo patrón de confirmación en dos pasos que Apptonomia:
-
-- **Restablecer datos de la persona**: solo elimina la preferencia de
-  idioma. Ninguna de las 14 actividades de Calculia guarda un nombre u
-  otro dato personal, así que aquí no hay lista `TOOLS_WITH_NAME`
-  (el settings/app.js de Apptonomia sí tiene una, para Piano).
-- **Restablecer toda la aplicación**: borra todas las claves `calculia:*`.
-
-Se eliminó respecto al settings/ de Apptonomia: copia de seguridad
-(exportar/importar), preferencias de tamaño de letra/sonidos, y el
-formulario de datos personales "Mis Datos" — nada de eso aplica al
-alcance de Calculia. Si una futura actividad necesita algo de esto,
-migra la pieza correspondiente desde `apptonomia/settings/app.js` en vez
-de reinventarla.
-
----
+No hay página de ajustes. El tamaño del texto, el tema, el idioma y el borrado de datos están en el cajón del engranaje de
+la cabecera, que es código compartido (§C.2).
 
 ## 3. Internacionalización
 
-Patrón multi-archivo, **diseñado para más de dos idiomas** desde el
-primer commit (la arquitectura viene del i18n maduro de Apptonomia).
-Hoy se distribuye en español (`es`, fuente del contenido) e inglés (`en`, idioma por
-defecto de la interfaz); para
-añadir un tercer locale se sigue la receta de
-[`doc/es/i18n.md`](i18n.md) (y su espejo en inglés
-[`doc/en/i18n.md`](../en/i18n.md)).
-
-Resumen: `strings.<locale>.js` por actividad/landing registra cada
-uno un idioma con `App.i18n.register(dict, '<locale>')`; ambos
-archivos se cargan siempre y `App.i18n.locale()` decide cuál está
-activo. `npm run test:i18n` comprueba la paridad de claves entre todos
-los archivos de locale de cada ámbito.
-
-Los puntos del código que aún se bifurcan `es`/`en` (lectura de números y
-fracciones, y dos comprobaciones) están en la tabla de `i18n.md`, «Particularidades
-del proyecto». Hay que generalizarlos antes de añadir un tercer idioma.
-
----
+Está en [`i18n.md`](i18n.md): cómo se elige el idioma, qué archivos hay y cómo se añade otro.
 
 ## 4. PWA y service worker
 
-- `sw.js` es network-first con caché de respaldo para la app shell. Contrato al tocar archivos:
-  1. Archivo nuevo → añádelo a la lista `FILES`.
-  2. Cualquier cambio a un archivo cacheado → sube `VERSION`
-     (`calculia-vN`), o quienes tengan la PWA instalada no recibirán el cambio.
-- **Sube `VERSION` en cada commit que toque un archivo cacheado.** No
-  es solo "añadir una actividad": aplica a cualquier retoque de CSS,
-  cualquier fix de cadena, cualquier refactor de JS en `tools/`,
-  cada asignación de color de un símbolo. La caché es silenciosa:
-  el desarrollador ve el código nuevo en un Ctrl+Shift+R, pero el
-  usuario ve la versión vieja hasta que desregistre el SW a mano. El
-  coste de subir el entero es trivial; el coste de no subirlo es
-  "el usuario cree que el fix no llegó". Sube liberalmente, no de
-  forma conservadora.
-  El patrón de bug en la práctica: el desarrollador edita una clase
-  CSS, espera ver el nuevo color en la app en ejecución, no lo ve,
-  "arregla" el código otra vez, sigue sin verlo — y lo único que
-  faltaba era el bump de `VERSION`. La solución es bumpear primero y
-  verificar después.
-- `manifest.json` actualmente incluye un único icono SVG (`sizes: "any"`).
-  Conviene añadir un conjunto de iconos PNG 192×192 / 512×512 para la
-  mejor experiencia de "Añadir a pantalla de inicio" en iOS, que no usa
-  de forma fiable iconos SVG del manifest — no se generaron aquí por
-  falta de un rasterizador en el entorno de autoría; sustitúyelos por
-  artwork real cuando esté disponible.
-
----
+El contrato (`FILES`, `VERSION` y la estrategia de red primero) está en [`CI-CD.md`](../../CI-CD.md). El `manifest.json` lleva un único icono SVG.
 
 ## 5. Verificación
 
@@ -665,495 +577,70 @@ node scripts/checks/check.js
 
 No hace falta `npm install`. Para una pasada manual: abre
 `index.html`, recorre varias actividades de cada bloque, en `es` y
-en `en`, y revisa la tabla de progreso y las acciones de
-restablecimiento de `settings/index.html`.
+en `en`, y revisa la tabla de progreso y el
+borrado de datos del cajón del engranaje.
 
 ---
 
 ## 6. Despliegue
 
-Cloudflare Workers (static assets), mismo patrón que Apptonomia, Sinonimia y
-Teclatlon: la raíz del repositorio es la salida del build, sin bundler. Un
-push a `main` es un despliegue de producción, publicado automáticamente por
-Workers Builds a través del conector de Git. Pide confirmación antes de
-hacer push (ver `CLAUDE.md` §5.2). Nunca ejecutes `wrangler deploy` a mano.
-
----
+Está en [`CI-CD.md`](../../CI-CD.md): cómo se publica, las cabeceras y la caché.
 
 ## 7. Licencia
 
 GNU AGPL v3.0. Ver [`LICENSE`](../../LICENSE).
 
-## 8. Patrón de la suite — cómo se construye cada app de Miralante
+<!-- suite:technical:begin -->
+## C. Técnica común de la suite
 
-> 🌐 **Other language:** [English](../en/technical.md#8-suite-pattern-how-every-app-of-miralante-is-built)
+Este bloque es el mismo en todas las apps y está bloqueado: se cambia en
+`apptonomia/doc/templates/doc/es/tecnico.md` y se replica. Lo que una app hace de otra manera está en el resto
+de este documento, con su motivo.
 
-Esta sección es la **guía canónica y transversal** de cómo se
-construye y mantiene cada app de la [suite Miralante](https://apptonomia.uk).
-Es la fuente de verdad que prevalece sobre el `technical.md`
-(tecnico.md) de cualquier repo cuando entran en conflicto,
-porque el objetivo es mantener las siete apps hermanas
-(Apptonomia, Calculia, Memofun, Okeymoney, Sinonimia, Teclatlon,
-Routime) consistentes: misma forma, mismas convenciones,
-mismo deploy, mismo i18n, mismo comportamiento offline.
+### C.1 La forma
 
-Un cambio en esta sección es un **cambio transversal a la
-suite** y debe aplicarse a todos los repos. Un cambio en
-otras secciones de este archivo es específico del proyecto y
-se queda ahí.
+- Cada app es un **sitio estático**: HTML, CSS y JavaScript sin frameworks y sin paso de build. La raíz del
+  repositorio es lo que se publica.
+- **Cada página es una dirección real.** Se navega con enlaces `<a>`. Las pantallas internas de una app de una
+  sola página siguen el contrato de `apptonomia/doc/es/app-una-pagina.md`.
+- `about/`, `legal/`, `celebration/` y `404.html` tienen la misma forma en todas. No hay página de ajustes: los
+  ajustes y el borrado de datos están en el cajón del engranaje.
+- El tipo de la app está en `shape`, dentro de `app.config.json`; `check-shape.js` comprueba lo que exige.
 
-> **Fuente de verdad de las reglas de producto** en este
-> repo: [`spec.md`](spec.md).
-> **Fuente de verdad del i18n**: [`i18n.md`](i18n.md).
-> Esta sección **no** redefine esas; codifica el patrón que
-> todas comparten.
+### C.2 El código compartido
 
-### 8.0 El patrón en un párrafo
+- Un componente que usan dos apps se define **una vez** en `apptonomia/scripts/suite/` y se copia. La copia
+  nunca se edita a mano: `scripts/checks/suite.lock.json` guarda su registro y el lint falla si cambia.
+- Hay dos tipos de copia: el fichero entero y el bloque entre las marcas `suite:<nombre>:begin` y
+  `suite:<nombre>:end`. Lo que queda fuera de las marcas es de la app.
+- Los scripts son clásicos y cuelgan de `window.App`. El orden de carga es parte del contrato: primero el
+  núcleo, luego los textos, luego los datos y al final la lógica.
 
-Cada app de la suite Miralante es una **PWA estática, sin
-dependencias y offline-first**, construida a partir del mismo
-esqueleto mínimo:
+### C.3 Datos en el dispositivo
 
-1. Un conjunto pequeño de **páginas HTML standalone** en la
-   raíz del repo (una sola actividad) o bajo `tools/<slug>/`
-   (hubs multi-actividad).
-2. Cada página es una **URL real y navegable** — **no hay
-   routing SPA**, ni cambio de vista en la misma página, ni
-   `pushState`. Cada página se recarga al entrar; la
-   navegación entre páginas es un clic normal en un `<a>`.
-3. Las páginas informativas (`about/`, `legal/`)
-   comparten la misma forma: `index.html` + `styles.css` + par
-   `strings.<locale>.js`, y se enlazan entre sí desde el pie. Los ajustes
-   y el borrado de datos están en el cajón del engranaje de la cabecera;
-   no hay una página `config/`.
-4. Un **service worker** (`sw.js`, network-first) cachea el
-   shell (lista `FILES`, `VERSION` bumped) para que la app
-   funcione offline.
-5. **Sin paso de build de la app ni dependencias npm de ejecución.**
-   El `package.json` de la raíz solo contiene herramientas de pruebas.
-   La raíz del repo es el output de deploy.
+- Solo `localStorage`, `sessionStorage` o IndexedDB. Sin servidor, sin cuentas y sin cookies.
+- Todas las claves llevan el prefijo propio de la app. El borrado se limita a ese prefijo; nunca se usa
+  `localStorage.clear()`, porque borraría datos de otras.
+- Qué se guarda y qué no lo decide [`spec.md`](spec.md) §2.4.
 
-### 8.1 La forma de las páginas standalone
+### C.4 Qué no se hace
 
-Este es el patrón que siguen todas las rutas ocultas y todas
-las rutas públicas. La forma es idéntica en la suite; solo
-cambian los contenidos.
+| No | Por qué |
+|---|---|
+| Dependencias de ejecución. `package.json` solo tiene herramientas de prueba | La app tiene que seguir funcionando sin mantenimiento |
+| Recursos de otros dominios: CDN, letras, analítica o API | Privacidad y uso sin conexión |
+| Módulos ES (`<script type="module">`) | La app se puede abrir desde `file://` |
+| Fundir `about/` o `legal/` dentro de `index.html` | Se probó y se retiró: rompía la navegación |
+| Textos de interfaz dentro del HTML o de la lógica | Van en `strings.<idioma>.js` |
+| Repetir aquí `i18n.md` o `CI-CD.md` | Dos copias acaban diciendo cosas distintas |
 
-#### 8.1.1 El esqueleto de cinco carpetas
+### C.5 Navegadores
 
-Cada app expone las mismas cinco carpetas:
+Las versiones actuales de Chrome, Edge, Firefox y **Safari, también en iPhone y iPad**. Una función que
+Safari no tenga necesita una alternativa que haga lo mismo.
 
-```
-<app>/
-  index.html              # Entrada pública (la actividad)
-  app.js                  # Lógica
-  data.js                 # Layouts sin locale + contenido por locale
-  strings.es.js           # Textos UI en español (fuente de verdad)
-  strings.en.js           # Textos UI en inglés
-  styles.css              # Estilos específicos de la app
-  assets/
-    css/{tokens,base,components}.css
-    fonts/                # Atkinson Hyperlegible + Nunito autohospedados
-    img/                  # Icono de la app + imágenes decorativas
-    js/{utils,i18n,tts,storage,feedback}.js
-  about/                  # Ruta oculta: presentación
-    index.html
-    styles.css
-    strings.es.js
-    strings.en.js
-    index.html
-    styles.css
-    strings.es.js
-    strings.en.js
-  legal/                  # Página de protección de datos (enlazada desde el pie)
-    index.html
-    styles.css
-    strings.es.js
-    strings.en.js
-  manifest.json
-  sw.js
-  _headers
-  404.html
-  robots.txt
-  sitemap.xml
-```
+### C.6 Antes de dar un cambio por bueno
 
-Las apps de una sola actividad (Teclatlon, Okeymoney) ponen el
-`index.html` en la raíz del repo. Las apps multi-actividad
-(Apptonomia, Calculia) ponen `tools/<slug>/index.html` por
-actividad y un landing `index.html`; las cuatro carpetas
-ocultas viven en la raíz del repo.
-
-#### 8.1.2 La concha HTML de una página standalone
-
-Cada página standalone abre con el mismo boilerplate. Abajo,
-la **plantilla**; las desviaciones se indican donde apliquen.
-
-```html
-<!DOCTYPE html>
-<html lang="es" data-i18n-title="pageTitle">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculia — Sobre este proyecto</title>
-  <!-- Hidden route: not linked from the main menu and should not be
-       indexed. Aimed at anyone who wants to know what Teclatlon is:
-       families, professionals, journalists, funders, contributors. -->
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="…">
-  <meta name="theme-color" content="#FAF7F2">
-  <link rel="stylesheet" href="../assets/css/tokens.css">
-  <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../assets/css/locale-picker.css">
-</head>
-<body>
-  <div class="container {legal|about}">
-    <header class="cabecera-{legal|about}">
-      <!-- El idioma vive dentro del cajon del engranaje, como primera fila: el componente compartido lo mueve alli. En la cabecera solo queda el engranaje. No hay ningun boton de idioma en el HTML. -->
-      <div class="suite-controls">
-        <div id="locale-picker"></div>
-      </div>
-      <img src="../assets/img/logo.svg" alt="" width="80" height="80"
-           class="logo-{legal|about}">
-      <h1>…</h1>
-      <p class="lema" data-i18n="tagline">…</p>
-      <p class="entradilla" data-i18n="lead">…</p>
-      <nav class="indice">…opcional, solo en páginas largas…</nav>
-    </header>
-
-    <main class="pila">
-      <section class="card">…</section>
-    </main>
-
-    <footer class="pie-{legal|about}">
-      <a class="btn btn-secundario" href="../"
-         data-i18n="footerActivities">Ir a la aplicación</a>
-      <a class="btn btn-secundario" href="../legal/"
-         data-i18n="footerDataProtection">Protección de datos</a>
-      <a class="btn btn-secundario" href="../about/"
-         data-i18n="footerAbout">Sobre este proyecto</a>
-    </footer>
-  </div>
-
-  <script src="../assets/js/utils.js"></script>
-  <script src="../assets/js/i18n.js"></script>
-  <script src="strings.es.js"></script>
-  <script src="strings.en.js"></script>
-  <!-- El desplegable necesita su configuracion ANTES que el
-       componente. Los dos van diferidos, y los diferidos se ejecutan
-       en orden de documento, con listarlos en ese orden basta. Los recursos se sirven sin caché, así que no hace falta ningún token de versión. -->
-  <script src="../assets/js/locale-picker-config.js"></script>
-  <script src="../assets/js/locale-picker.js" defer></script>
-  <script>
-    /* Register the SW from this entry point so it is active for any
-       later navigation, matching what the main index.html and the
-       other standalone pages already do. */
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('../sw.js').catch(function () {});
-    }
-  </script>
-</body>
-</html>
-```
-
-**Notas:**
-
-- `data-i18n-title="pageTitle"` en `<html>` permite que
-  `assets/js/i18n.js` rellene `document.title` durante
-  `init()`. El `<title>` hardcoded es el fallback que la
-  pestaña del navegador mostraría antes de que i18n.js se
-  ejecute (y el fallback de la cache del SW).
-- La clase propia de la página en el wrapper
-  `<div class="container …">` es bajo la que `styles.css` de
-  la página scopea sus reglas (`legal-page`, `about-page`,
-  `team-page`). Sin prefijos ancestro `.sp-*` (eran residuo
-  de la fusión SPA, retirado en 2026-09; ver `git log`).
-- El pie de `about/` y `legal/` enlaza las páginas informativas.
-  Los ajustes y el borrado de datos están en el cajón del engranaje.
-  La raíz de la app
-  (`index.html`) **no** renderiza este pie (tiene su propio
-  pie con el botón de reset y el enlace a protección de datos
-  — ver §2 arriba).
-
-#### 8.1.3 El par de strings
-
-Cada carpeta standalone trae su propio par `strings.es.js` /
-`strings.en.js`. Siguen el patrón **clave plana,
-IIFE-register**; `scripts/checks/check.js` extrae el diccionario vía
-`vm.createContext` con un stub `App.i18n.register` y verifica
-la paridad de claves entre locales.
-
-```javascript
-/* legal/strings.es.js — texto de la página (ES). */
-(function () {
-  'use strict';
-  App.i18n.register({
-    pageTitle: 'Protección de datos',
-    pageDescription: 'Teclatlon: qué datos guarda, dónde y por qué. …',
-    routeNotice: 'Esta página no se enlaza desde la aplicación. …',
-    tagline: 'Sin registro. Sin cookies. Sin analítica.',
-    lead: 'Teclatlon no pide tus datos personales. …',
-    navResponsible: 'Quién trata tus datos',
-    navData: 'Qué guardamos',
-    /* …más claves… */
-    footerActivities: 'Ir a la aplicación',
-    footerAbout: 'Sobre este proyecto',
-    footerSettings: 'Ajustes'
-  }, 'es');
-})();
-```
-
-Las claves son planas (sin namespacing tipo
-`legal.pageTitle`); la página **es** el namespace, porque el
-archivo vive en su propia carpeta. Las claves comunes
-(`core.back`, `core.listen`, `core.dataProtection`) ya vienen
-en `assets/js/i18n.js` y no se redefinen aquí.
-
-#### 8.1.4 La hoja de estilos standalone
-
-Cada carpeta standalone trae su propio `styles.css`. Es **el
-antiguo `assets/css/subpages.css` dividido por página**, con
-los prefijos ancestro `.sp-legal` / `.sp-about` eliminados
-(eran residuo de la fusión SPA). La clase wrapper de la
-página (`<div class="legal-page">`, `<div class="about-page">`,
-etc.) es la que usa el CSS para scope:
-
-```css
-.legal-page { max-width: 880px; }
-.legal-page .cabecera-legal { … }
-.legal-page .indice a { … }
-.legal-page section { … }
-```
-
-**No** introduzcas nombres de clase por página que colisionen
-con los componentes compartidos (`base.css` ya define
-`.cabecera`, `.lema`, `.indice`, `.btn`, `.card`, `.pila`, …).
-Cuando la página standalone necesite un aspecto distinto,
-scopea la regla bajo la clase de la página — nunca bajo un
-`.cabecera` o `.indice` genérico.
-
-### 8.2 El núcleo compartido
-
-Cada app de la suite trae los mismos seis ficheros bajo
-`assets/js/`, en el mismo orden de carga, con la misma forma
-exportada. Adelgazar está permitido; **añadir** funcionalidad
-de vuelta está prohibido a menos que sirva a una necesidad
-concreta (las notas de adelgazamiento en §2.1 arriba son la
-justificación canónica).
-
-| Módulo | Superficie | Lo usan | Compatibilidad |
-|---|---|---|---|
-| `utils.js` | `App.utils.shuffle / $ / $$ / reducedMotion / wakeLock` | cada página | — |
-| `i18n.js` | `App.i18n.{locale, setLocale, lang, register, addResolver, t, has, pick, data, apply, applyTo, starsWord, labelOf, SUPPORTED, DEFAULT_LOCALE, STORAGE_KEY}` | cada página | — |
-| `tts.js` | `App.tts.speak` | páginas que leen en voz alta (la mayoría) | — |
-| `storage.js` | `App.storage.{get, set, remove, progressWith}` | páginas que leen o escriben `localStorage`, incluido el cajón de la cabecera | — |
-| `feedback.js` (retroalimentación) | `App.feedback.{success, encourage, celebrate}` | la ronda de cada actividad | `celebrate` es la única pantalla de cierre |
-| `feedback.js` (refuerzo) | `App.reinforce`: `start, add, consume, clear, banner`; `App.reinforce.session`: `begin, active, position, total, nextItem, miss, finish` | el test de opciones (activo por defecto), las rondas escritas a mano (`clock`, `quantities`, `riddles`, `patterns`, `odd-one-out`) y la práctica escrita de `numbers-units` | la mini-ronda repite los fallos; una sesión por ronda |
-| `activity-flow.js`, `activity-flow-options.js`, `activity-flow-gallery.js` (flujo de tres etapas) | `App.activityFlow.setup(config)`; modos `options` (test pregunta a pregunta) y `gallery` (solo diapositivas) | las actividades del flujo y los adaptadores de familia de abajo | `options`: refuerzo, retroalimentación socrática, repaso. `gallery`: sin test ni refuerzo. Cada etapa es opcional |
-| adaptadores de familia: `money-activity.js`, `geometry-activity.js`, `algebra-activity.js` (con `algebra-questions.js`), `calendar-activity.js`, `charts-activity.js`, `measures-activity.js`, `mental-math-activity.js`, `fractions-activity.js` (con `fractions-generators.js`) | `App.<familia>Activity.start(id, levelIndex?)`: construye la configuración del flujo de una familia desde sus datos | las páginas de nivel de cada familia y su hub | un nivel por página; sin `levelIndex` se juegan todos los niveles de la actividad |
-| `numbers-model.js` | `App.numbersModel.GENERATORS` | `numbers-units`, `numbers-compare` | generadores de preguntas para `makeQuestion` del flujo |
-| `number-sort.js` (con `number-sort-game.js`) | `App.numberSort.setup({...})`: las actividades de ordenar, delegadas en `App.activityFlow` | las familias de ordenar (`order-*`) | el juego todavía no tiene refuerzo |
-| `place-value.js` | `App.placeValue`: `digits, paintNumber, paintSign, legendHtml, legendText, repeat` | las páginas de contar, fracciones, medidas y números | solo color y estilos (`assets/css/place-value.css`); independiente del flujo |
-
-Los módulos que sirven a una sola actividad (`numbers-typing.js`, `numbers-counter.js`, `tools/numbers-units/places.js`) no tienen fila: se describen en la sección de su actividad, y el motor al que sirven es el de la lista de arriba.
-
-El orden de carga es `utils.js → i18n.js → tts.js → storage.js →
-feedback.js → strings.<locale>.js → data.js → app.js`. `i18n.js`
-debe cargar **antes** que `tts.js` y `feedback.js`, que leen
-el idioma activo.
-
-Tanto `strings.es.js` como `strings.en.js` cargan siempre (no
-están gateados por `locale`); `App.i18n.locale()` decide cuál
-está activo. El locale se elige primero de
-`localStorage['teclatlon:locale']`, luego de `navigator.language`
-(fallback `'es'`).
-
-### 8.3 El contrato de la PWA
-
-El service worker es **network-first, cache-fallback**,
-declarado en `sw.js` y commiteado junto a `manifest.json`. El
-contrato:
-
-```javascript
-var VERSION = 'teclatlon-vN';
-var FILES = [
-  './index.html',
-  './404.html',
-  './manifest.json',
-  './app.js',
-  './data.js',
-  './strings.es.js',
-  './strings.en.js',
-  './styles.css',
-  /* una entrada por fichero del shell, incluyendo cada
-     index.html / styles.css / par strings.<locale>.js de las
-     páginas standalone */
-  './legal/index.html',
-  './legal/styles.css',
-  './legal/strings.es.js',
-  './legal/strings.en.js',
-  /* …about/ igual… */
-  './assets/css/tokens.css',
-  './assets/css/base.css',
-  './assets/css/components.css',
-  './assets/fonts/…woff2',
-  './assets/js/utils.js',
-  './assets/js/i18n.js',
-  './assets/js/tts.js',
-  './assets/js/storage.js',
-  './assets/js/feedback.js',
-  './assets/img/logo.svg'
-];
-```
-
-Dos reglas gobiernan cambios en `FILES`:
-
-1. **Fichero nuevo → añadirlo a `FILES`.** El handler
-   `install` mete cada fichero individualmente (nunca
-   `cache.addAll`, que aborta en el primer fallo y rompe la
-   cache para todos).
-2. **Cualquier cambio en un fichero cacheado → bumpear
-   `VERSION`** (`'teclatlon-vN'` → `'teclatlon-vN+1'`). Sin el
-   bump, un usuario offline queda atascado en la versión
-   vieja para siempre, porque el handler `activate` solo
-   purga caches con un nombre distinto.
-
-`scripts/checks/check-version-bump.js` aplica (2): hace
-`git show HEAD:sw.js` para ver qué `VERSION` había en el
-último commit, lo compara contra el `VERSION` actual, y
-verifica que `FILES` y el diff contra HEAD coincidan. Si no
-coinciden, el script falla y el job `cache-bump` de CI
-también falla.
-
-Cada página standalone también ejecuta
-`navigator.serviceWorker.register('../sw.js')` desde su
-script inline, así una visita directa a `/legal/`,
-`/about/` prima el SW para la raíz de la SPA del
-mismo modo que hace `index.html`.
-
-### 8.4 Invariantes de i18n
-
-Un cambio de idioma está incompleto hasta que se hayan seguido todos los pasos de la
-receta: los comunes a la suite y los propios de esta app, los dos en
-[`i18n.md`](i18n.md) (§9 y «Particularidades del proyecto»). `npm run test:i18n`
-comprueba la paridad de claves, los marcadores y que `data-locales` coincida en cada
-página con el motor.
-
-### 8.5 Lo que está **prohibido** (en toda la suite)
-
-Estos son antipatrones observados en algún momento y
-retirados explícitamente; el historial de commits es la fuente
-de verdad de cada retirada. La regla es: "si te ves tentado
-de usar uno de estos, para y vuelve a leer esta sección".
-
-- **Sin SPA / sin `pushState` / sin secciones `view-*`.**
-  Cada página es su propia URL. No fusionar `legal/`,
-  `about/` dentro de `index.html` como secciones
-  ocultas, ni siquiera con un redirect shim. Se intentó en
-  2026-09 (`spa: merge`) y se revirtió en la misma release;
-  ver `git log` para las lecciones aprendidas. La
-  navegación entre páginas debe ser siempre un clic real en
-  un `<a>`, y cada ruta oculta debe estar a un clic de
-  cualquier otra vía el pie compartido.
-- **Sin `App.goLegal` / `App.goAbout` / `view-legal` /
-  `view-about` / `sp-legal` / `sp-about` / `sp-idioma` /
-  `subpages.css`.** Todos pertenecen al modelo de fusión
-  SPA retirado.
-- **Sin `_redirects` SPA catch-all.** Cloudflare lo
-  rechaza como loop; documentado en `CI-CD.md` y en
-  la receta de deploy.
-- **Sin parpadeo antes del primer pintado.** `assets/js/prepaint.js` es un fichero
-  externo y síncrono en `<head>`. No lo pases a un
-  `<script>` en línea, porque la CSP (`script-src 'self'`) lo bloquea, ni le pongas
-  `defer` o `async`, porque se ejecutaría tarde.
-- **Sin dependencias de ejecución.** El `package.json` de la raíz solo
-  contiene herramientas de desarrollo y CI. `.assetsignore` excluye los
-  manifests, `node_modules/`, las pruebas y los scripts de los assets
-  publicados.
-- **Sin CDNs de JS.** Todas las fuentes, iconos y JS
-  vienen en `assets/`.
-- **Sin imports de ES modules** (`<script type="module">`).
-  La app debe funcionar desde `file://` para uso offline;
-  los ES modules rompen eso.
-- **Sin base de datos en tiempo real, sin login, sin
-  cookies, sin analítica.** La persistencia es solo
-  `localStorage`.
-- **Sin teclado en pantalla táctil** en apps que apuntan
-  al teclado físico del ordenador (Teclatlon, importes
-  tipeados de Okeymoney, palabras tipeadas de Sinonimia).
-  El teclado en pantalla es solo decorativo.
-
-### 8.6 Checklist de validación
-
-Ejecutar esto en cada PR que toque cualquiera de los
-ficheros de superficie (`*.html`, `*.js`, `*.css`, `sw.js`,
-`manifest.json`, `data.js`):
-
-```bash
-node scripts/checks/check.js           # debe reportar OK (N checks, sin fallos)
-node scripts/checks/check-version-bump.js   # debe pasar
-```
-
-Después abrir las páginas afectadas en un navegador en
-`http://localhost:<puerto>/<ruta>` y recorrer el smoke
-manual:
-
-- `index.html` arranca en la pantalla de nombre o en el menú
-  según el estado guardado; el roundtrip de `localStorage`
-  funciona; el botón "🗑️ Borrar mi progreso" resetea tanto
-  los datos como la UI.
-- `/legal/` carga con el h1, lema y pie localizados; el
-  selector de idioma cambia `lang`, `document.title` y cada
-  texto `data-i18n` sin parpadeo de valores antiguos.
-- `/about/` igual; el pie de las páginas informativas enlaza
-  `/about/` y `/legal/` sin recargas antes de que el SW se prime.
-- El cajón del engranaje abre y funcionan sus controles de ajustes
-  y borrado de datos.
-- Refrescar una vez tras la primera carga y verificar que
-  `navigator.serviceWorker.controller` no es null.
-
-Si algo falla, el cambio no encaja con el patrón de la suite
-y debe revisarse antes de aterrizarlo.
-
-### 8.7 Diferencias entre repos (lo que esta sección **no** cubre)
-
-Cada app es una variante de una sola actividad del patrón de
-arriba. Las diferencias por app — qué se comparte con la
-suite, qué se adelgaza, y qué es intencionalmente distinto —
-se documentan en el `tecnico.md` § "Other apps of the suite:
-real differences" (la "diferencia específica del proyecto")
-de cada repo. Usa esa sección para decidir si una
-desviación en un repo es intencional antes de copiarla a
-otro.
-
-Esta sección canónica vive en el `tecnico.md` /
-`technical.md` de **todos los repos** de la suite, mantenida
-en sincronía. Si la cambias en un repo, espejéala en los
-demás en el mismo PR.
-
-### 8.8 Ver también
-
-- §2 arriba — Recetas y contratos específicos de Teclatlon
-  que se construyen sobre este patrón.
-- [`i18n.md`](i18n.md) — Cómo añadir un idioma manteniendo
-  las invariantes de i18n intactas.
-- [`CI-CD.md`](../../CI-CD.md) — Contratos de
-  deploy y SW/headers a nivel de Cloudflare Workers.
-- [`spec.md`](spec.md) §"Mandatory rule" — Las invariantes
-  de accesibilidad y "ninguna mención clínica" que cada
-  página debe respetar.
-
----
-
-## Cabecera compacta de la aplicación
-
-La cabecera principal sigue el modelo de Memofun: icono de 44px (32px por
-debajo de 650px), título Nunito de 28px (22px en móvil), atribución a la suite
-y controles alineados. Usa un margen interior vertical de 8px y separa las
-filas 6px. El texto secundario tiene peso normal y el contador de estrellas
-es compacto. El desplegable de idioma, dentro del cajón del engranaje, muestra nombres completos en escritorio
-y ES/EN en móvil, con nombres accesibles completos. Teclatlon conserva sus
-controles de teclado y ajustes; Enroca conserva navegación y ajustes. Estos
-estilos de cabecera no cambian los controles de las actividades.
+`npm run lint` mientras se edita y `npm run validate` antes de integrar. Después se abre en el navegador lo que
+se ha tocado.
+<!-- suite:technical:end -->

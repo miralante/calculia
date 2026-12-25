@@ -4,7 +4,7 @@ Este documento traza cada punto de [`curriculum/`](curriculum/) (temario de
 referencia de Matemáticas, 1º de Primaria a 4º de ESO) contra las actividades
 actuales de `tools/`, y prioriza lo que falta por implementar.
 
-**Por qué existe este fichero**: [`doc/es/spec.md` §8.1](doc/es/spec.md) fija
+**Por qué existe este fichero**: [`doc/es/producto.md`](doc/es/producto.md) §6 fija
 el compromiso de cubrir el currículo completo como cuestión de igualdad de
 oportunidades, no de amplitud por amplitud — con dos niveles de ambición
 distintos según el contenido. Este documento es la lista de tareas concreta
@@ -25,7 +25,7 @@ producto servido al usuario.
   la persona lo hace con soltura.
 - 💡 **Concepto** — el objetivo es la exposición accesible: qué es la idea y,
   si es posible, para qué sirve — nunca pericia de cálculo o manipulación
-  simbólica. Ver `spec.md` §8.1 para la diferencia completa.
+  simbólica. Ver `producto.md` §6 para la diferencia completa.
 
 ## 1. Checklist completo por curso
 
@@ -193,7 +193,7 @@ producto servido al usuario.
 | Punto del temario | Estado | Actividad |
 |---|---|---|
 | Divisibilidad: primos y compuestos | ✅ | `divisibility` (`primos`) |
-| Números racionales | ✅ | `fractions-measures`: la fracción y el decimal como dos formas del mismo número (`d1`-`d3`), sumados en la misma cuenta (`d6`-`d7`) y comparados entre sí (`d8`). La palabra «racional» no aparece en el producto: es jerga sin significado cotidiano y `spec.md` §3.3 (UNE 153101) la prohíbe en lo que lee la persona; lo que se enseña es el concepto |
+| Números racionales | ✅ | `fractions-measures`: la fracción y el decimal como dos formas del mismo número (`d1`-`d3`), sumados en la misma cuenta (`d6`-`d7`) y comparados entre sí (`d8`). La palabra «racional» no aparece en el producto: es jerga sin significado cotidiano y `accesibilidad.md` §2 (UNE 153101) la prohíbe en lo que lee la persona; lo que se enseña es el concepto |
 | Sistema sexagesimal (ángulos y tiempo) | ✅ | `clock` las horas y los minutos, y `geometry` (`angulos`, nivel `n5`) el reloj como un círculo de 360 grados con 12 marcas: cada hora es un trozo de 30. Es el mismo sistema en los dos sitios donde aparece |
 | Potencias de números enteros | 🔶 | `divisibility` (`cuadrados`) cubre el cuadrado y la raíz de positivos; con enteros negativos no |
 | Polinomios: expresiones algebraicas | ✅ | `algebra` (`letras`) la letra y su notación, y `algebra` (`piezas`, nivel `t1`) el polinomio como un montón de piezas que se escribe |
@@ -256,7 +256,7 @@ producto servido al usuario.
 
 Agrupado por hebras temáticas (una actividad puede cubrir varios cursos, como
 ya hacen `numbers` o `fractions-measures`), no punto por punto — así no se
-multiplican actividades sin necesidad (`spec.md` §8.1, "cada actividad tiene
+multiplican actividades sin necesidad (`producto.md` §6, "cada actividad tiene
 un trabajo, y solo uno").
 
 ### 2.0 Cobertura medida
@@ -300,7 +300,7 @@ filas es la que tenía cada hebra al empezar, para poder medir el avance:
 
 Es decir: la parte más simbólica de la ESO (sistemas, segundo grado,
 polinomios, identidades, factorización, números reales y notación
-científica) está cubierta, pero **como 💡 concepto** (`spec.md` §8.1):
+científica) está cubierta, pero **como 💡 concepto** (`producto.md` §6):
 exposición accesible de qué es la idea, siempre con algo que se pueda contar
 o mirar — dos balanzas a la vez, un cuadrado del que se busca el lado, o
 piezas que se montan en un rectángulo — y nunca manipulación de símbolos.
@@ -420,7 +420,7 @@ sub-actividad. Afecta a `numbers`, `mental-math`, `money` y
 Consecuencia real: alguien que complete 5 rondas de `medidas` abre
 `fracciones` directamente en `f6` (restar fracciones) sin haber pasado por
 `f1` (reconocer una fracción). Cuanto más crece una escalera, más se nota —
-y choca de frente con la progresión gradual (`spec.md` §6, regla 13).
+y choca de frente con la progresión gradual (`accesibilidad.md` §4, regla 13).
 
 Arreglarlo requiere guardar el contador por sub-actividad
 (`progress.rounds[activityId]`), lo que cambia el formato de lo ya guardado
@@ -429,8 +429,8 @@ acepta empezar de nuevo. Es una decisión de producto, no solo técnica.
 
 ## 5. Qué NO cambia
 
-- El orden de implementación sigue siendo cimientos → conceptos (`spec.md`
-  §8.1): antes de empezar cualquier actividad nueva de Nivel 1 en adelante,
+- El orden de implementación sigue siendo cimientos → conceptos (`producto.md`
+  §6): antes de empezar cualquier actividad nueva de Nivel 1 en adelante,
   el Nivel 0 (extensiones de aritmética básica) debería estar cerrado.
 - "Cada actividad tiene un trabajo, y solo uno" sigue aplicando: no se debe
   meter aritmética de cimientos dentro de una actividad de concepto, ni al

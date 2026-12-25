@@ -93,7 +93,7 @@
     toolId: 'time-compare',
     pairedTest: true,
     test: 'options',
-    /* The socratic rhythm of the suite (SPEC §3.8 and §12): on a wrong answer
+    /* The socratic rhythm of the suite (product.md §4): on a wrong answer
        the hint shows, the answers hide and «Entendido» brings them back to try
        again; the second wrong try shows the explanation. */
     socratic: true,

@@ -417,7 +417,7 @@
     toolId: 'shapes',
     pairedTest: true,
     test: 'options',
-    /* El ritmo socrático de la suite (SPEC §3.8 y §12): al fallar se muestra
+    /* El ritmo socrático de la suite (product.md §4): al fallar se muestra
        la pista, las respuestas quedan ocultas y «Entendido» las devuelve para
        poder volver a intentarlo. Al fallar por segunda vez se publica la
        explicación, y al acertar también. Cada pregunta lleva la suya

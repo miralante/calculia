@@ -7,7 +7,7 @@ grouped by the skill they work on, not by screen folder.
 
 > The canonical product description (audience, non-negotiable rules,
 > data model) lives in [`spec.md`](spec.md) §2. The recipe to build a
-> new activity lives in [`technical.md`](technical.md) §9 and in
+> new activity lives in [`technical.md`](technical.md) §2.2.4 and in
 > [`creating-elements-guide.md`](creating-elements-guide.md).
 
 ---
@@ -66,5 +66,5 @@ grouped by the skill they work on, not by screen folder.
   practices. The full pedagogical intent, levels and didactic notes
   live in [`creating-elements-guide.md`](creating-elements-guide.md).
 - Each activity lives under its own folder in `tools/<slug>/`, follows
-  the anatomy described in [`technical.md`](technical.md) §5, and is
+  the anatomy described in [`accessibility.md`](accessibility.md) §4, and is
   registered in the catalog data file used by the home grid.

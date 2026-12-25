@@ -9,7 +9,7 @@ de pantalla.
 > La descripción canónica del producto (audiencia, reglas
 > innegociables, modelo de datos) está en [`spec.md`](spec.md) §2. La
 > receta para crear una actividad nueva está en
-> [`tecnico.md`](tecnico.md) §9 y en
+> [`tecnico.md`](tecnico.md) §2.2.4 y en
 > [`guia-crear-elementos.md`](guia-crear-elementos.md).
 
 ---
@@ -70,5 +70,5 @@ de pantalla.
   notas didácticas viven en
   [`guia-crear-elementos.md`](guia-crear-elementos.md).
 - Cada actividad vive en su carpeta `tools/<slug>/`, sigue la anatomía
-  descrita en [`tecnico.md`](tecnico.md) §5 y está registrada en el
+  descrita en [`accesibilidad.md`](accesibilidad.md) §4 y está registrada en el
   fichero de catálogo que consume la cuadrícula de inicio.

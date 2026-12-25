@@ -8,7 +8,7 @@ Blocks marked `fixed` have the same text in every app of the suite and are check
 Calculia is a static, dependency-free web app of math and logical-reasoning activities for practice. It is a sibling of Apptonomia and inherits its accessibility-first, no-pressure, easy-read design language. Its scope is calculation and reasoning only; board games belong to Ludia. The audience, the accessibility rules, the non-negotiable principles and the activity catalogue are in the product definition too.
 
 <!-- fixed: product-source -->
-The product definition is in [`doc/en/spec.md`](doc/en/spec.md) (mirror [`doc/es/spec.md`](doc/es/spec.md)), the source of truth, not this file.
+The product definition is in [`doc/en/product.md`](doc/en/product.md) (mirror [`doc/es/producto.md`](doc/es/producto.md)), the source of truth, not this file.
 <!-- /fixed -->
 
 ## 2. Context
@@ -105,7 +105,7 @@ Every app except Apptonomia is also installable and works offline: `manifest.jso
 
 ### 4.3 File structure
 - `index.html`, `strings.es.js`, `strings.en.js`: the landing and its strings. The landing is the single catalogue: it links every activity in `tools/` except those reached from a group hub (`numbers-group`, `common-group`, `time-group`, `order-numbers`).
-- `doc/en/spec.md` (product) and `doc/en/technical.md` (architecture and tests).
+- `doc/en/product.md` (product) and `doc/en/technical.md` (architecture and tests).
 - `_redirects`: redirects of moved pages.
 
 ## 5. Rules
@@ -149,7 +149,7 @@ Each policy is summarised here. Its canonical text is in the source named. A rul
 
 - **B.1 Service worker cache.** Bump `VERSION` in `sw.js` in the same change as any edit to a cached file, and add new shipped files to its file list (`FILES`; `ARCHIVOS` in Routime). A missed bump leaves users on the old version. Contract: `CI-CD.md`, "Cache and service worker". Check: `node scripts/checks/check-version-bump.js`.
 - **B.2 Language.** Code, comments and commit messages are in English. Every visible string exists in every supported locale (at least `es` and `en`), and no product change ships in one language only. Policy: `doc/en/i18n.md`.
-- **B.3 Accessibility and wording.** Easy-read; WCAG AA, with AAA where feasible (UNE 153101). Public-facing wording is "usuario/persona tipo". Canon: `doc/en/spec.md`, and `apptonomia/doc/en/guia-de-cumplimiento.md` §1, §2 and §3.
+- **B.3 Accessibility and wording.** Easy-read; WCAG AA, with AAA where feasible (UNE 153101). Public-facing wording is "usuario/persona tipo". Canon: `doc/en/accessibility.md`, the same file in every app.
 - **B.4 graphify.** When `graphify-out/graph.json` exists, answer codebase questions with `graphify query`, `graphify path` or `graphify explain` before reading raw files. Run `graphify update .` after code changes. Details: `apptonomia/doc/en/technical.md` §3.
 - **B.5 GEO, AEO and LLMO.** Dublin Core meta tags, FAQPage JSON-LD and `llms.txt`, built from `app.config.json` by the apptonomia build scripts, with the AI-crawler allowlist in `robots.txt`. Canon: `apptonomia/doc/en/guia-de-cumplimiento.md` §7.
 - **B.6 Stars.** If the app shows stars, use the shared stars engine and never copy its logic. Canon: `apptonomia/doc/en/spec.md` §2.6 (policy) and `apptonomia/doc/en/shared-blocks.md` (engine).
@@ -161,11 +161,11 @@ Each policy is summarised here. Its canonical text is in the source named. A rul
 
 ### 5.6 Project-specific rules
 - **Scope.** Calculation and reasoning only. Board games (chess, checkers, domino, tic-tac-toe, sudoku, connect four and the rest of its catalogue) belong to Ludia.
-- **Adding an activity.** Create `tools/<slug>/` with the six canonical files (guide: [`doc/en/creating-elements-guide.md`](doc/en/creating-elements-guide.md)), add its card to `index.html` with its strings, add its six files to `sw.js` `FILES`, then bump `VERSION`. Keep the copy short: at most three sentences per explanation slide and two per answer message (SPEC §3.3).
+- **Adding an activity.** Create `tools/<slug>/` with the six canonical files (guide: [`doc/en/creating-elements-guide.md`](doc/en/creating-elements-guide.md)), add its card to `index.html` with its strings, add its six files to `sw.js` `FILES`, then bump `VERSION`. Keep the copy short: at most three sentences per explanation slide and two per answer message ([`doc/en/product.md`](doc/en/product.md) §7).
 - **Service worker.** The version literal is `calculia-vN` (for example `calculia-v21` → `calculia-v22`). The offline copy is re-precached only when `VERSION` changes, so a changed file without a bump stays stale offline. The cache contract is in [`doc/en/technical.md`](doc/en/technical.md) §4.
 - **Asset cache.** Every asset is served `Cache-Control: no-cache, must-revalidate` (`_headers`). Do not add `?v=` query strings to asset references. A changed cached file still needs the `VERSION` bump.
 - **Languages.** Mirror every change in `strings.es.js` into `strings.en.js` in the same change. `scripts/checks/check.js` enforces key parity, not translation quality, so proofread both. Adding a third language: [`doc/en/i18n.md`](doc/en/i18n.md).
-- **Accessibility evidence.** Adopted AAA criteria: 1.4.6 Contrast (Enhanced), with Okeymoney's verified pairs as the reference ratio, to be met when the palette is next changed; and 1.4.1 Use of Color: every feedback state also uses shape, an icon, text or sound (`App.feedback.success()`, `App.feedback.encourage()`, `App.feedback.lockUntilAck()`). Public-surface wording: [`doc/en/spec.md`](doc/en/spec.md) §4.1.
+- **Accessibility evidence.** Adopted AAA criteria: 1.4.6 Contrast (Enhanced), with Okeymoney's verified pairs as the reference ratio, to be met when the palette is next changed; and 1.4.1 Use of Color: every feedback state also uses shape, an icon, text or sound (`App.feedback.success()`, `App.feedback.encourage()`, `App.feedback.lockUntilAck()`). Public-surface wording: [`doc/en/accessibility.md`](doc/en/accessibility.md) §7.
 - **Shared components.** `assets/css/components.css` holds the shared components (the explanation carousel and the test sheet). `scripts/checks/design.js` (check 18) fails on a second copy.
 
 ## 6. Workflows
@@ -232,11 +232,13 @@ Former numbering, so that older references still resolve: §A.1 is §9; §A.2.1 
 
 | Topic | Canonical source |
 |---|---|
-| Product, audience, accessibility rules, non-negotiable principles | [`doc/en/spec.md`](doc/en/spec.md) ↔ [`doc/es/spec.md`](doc/es/spec.md) |
+| General principles of the suite, and the map to the four documents below | [`doc/en/spec.md`](doc/en/spec.md) ↔ [`doc/es/spec.md`](doc/es/spec.md) |
+| Product: what this app is and its own rules | [`doc/en/product.md`](doc/en/product.md) ↔ [`doc/es/producto.md`](doc/es/producto.md) |
+| Design and interface | [`doc/en/design.md`](doc/en/design.md) ↔ [`doc/es/diseno.md`](doc/es/diseno.md) |
+| Accessibility and the user (shared file: never edit the copy) | [`doc/en/accessibility.md`](doc/en/accessibility.md) ↔ [`doc/es/accesibilidad.md`](doc/es/accesibilidad.md) |
 | Activity catalogue | [`doc/en/activities.md`](doc/en/activities.md) ↔ [`doc/es/actividades.md`](doc/es/actividades.md) |
 | Activity creation guide | [`doc/en/creating-elements-guide.md`](doc/en/creating-elements-guide.md) ↔ [`doc/es/guia-crear-elementos.md`](doc/es/guia-crear-elementos.md) |
 | Architecture, structure, APIs, tests, deploy | [`doc/en/technical.md`](doc/en/technical.md) ↔ [`doc/es/tecnico.md`](doc/es/tecnico.md) |
-| Design system and shared components | [`doc/en/design.md`](doc/en/design.md) ↔ [`doc/es/diseno.md`](doc/es/diseno.md) |
 | Internationalization | [`doc/en/i18n.md`](doc/en/i18n.md) ↔ [`doc/es/i18n.md`](doc/es/i18n.md) |
 | Project roles (user, support, build) | [`doc/en/roles.md`](doc/en/roles.md) ↔ [`doc/es/roles.md`](doc/es/roles.md) |
 | Coverage and therapeutic guidance | [`doc/en/team.md`](doc/en/team.md) ↔ [`doc/es/equipo.md`](doc/es/equipo.md) |

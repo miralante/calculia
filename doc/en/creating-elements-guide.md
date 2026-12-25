@@ -1,8 +1,8 @@
 # Guide to creating activities
 
 > **How to design and build a new activity in Calculia, applying the
-> product rules in [`spec.md`](spec.md) §3, the accessibility rules in
-> [`technical.md`](technical.md) §5, the technical recipe in §9, and a
+> product rules in [`spec.md`](spec.md) §2, the accessibility rules in
+> [`accessibility.md`](accessibility.md) §4, the technical recipe in §9, and a
 > set of **didactic**, **gamification**, **persuasion** and
 > **neuromarketing** techniques adapted for the project's audience.**
 >
@@ -55,20 +55,20 @@ Read it before designing anything. It covers (non-exhaustive):
 How to scaffold the folder, register the activity in the catalog
 data file, add the strings to both locales, and bump the service
 worker cache version, is described step by step in
-[`technical.md`](technical.md) §9. **Read that section before
+[`technical.md`](technical.md) §2.2.4. **Read that section before
 writing any code.**
 
 ## 4. Compliance checklist before opening a PR
 
 - [ ] Folder created under `tools/<slug>/` with the standard anatomy
-      described in [`technical.md`](technical.md) §5.
+      described in [`accessibility.md`](accessibility.md) §4.
 - [ ] Activity registered in the catalog data file (visible in the
       home grid).
 - [ ] Strings added to BOTH `tools/<slug>/strings.es.js` **and**
       `tools/<slug>/strings.en.js` with the same keys.
 - [ ] Copy is short: at most 3 sentences per explanation slide and 2
       per answer message, each sentence at most 12 words (see
-      [`spec.md`](spec.md) §3.3). Users have intellectual disability.
+      [`accessibility.md`](accessibility.md) §2). Users have intellectual disability.
 - [ ] Levels (1, 2, 3) configured with progressive difficulty.
 - [ ] Hint ladder follows the Socratic method (see Apptonomia's
       guide, §3).
@@ -83,8 +83,8 @@ writing any code.**
 - Canonical pedagogical guide (Apptonomia):
   [creating-elements-guide.md](https://github.com/miralante/apptonomia/blob/main/doc/en/creating-elements-guide.md).
 - Technical recipe:
-  [`technical.md`](technical.md) §9.
+  [`technical.md`](technical.md) §2.2.4.
 - Product non-negotiables:
-  [`spec.md`](spec.md) §3.
+  [`spec.md`](spec.md) §2.
 - Activity catalogue:
   [`activities.md`](activities.md).
