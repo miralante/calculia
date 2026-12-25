@@ -38,4 +38,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://calculia.pages.dev/sitemap.xml
+Sitemap: https://calculia.apptonomia.uk/sitemap.xml
