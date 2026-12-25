@@ -12,7 +12,8 @@
    levels: a menu option, then a button of the screen it opens), so the states of the game
    are measured, not only the first one. Every state is measured at 320, 375, 768 and
    1280 px. The walk runs once per page at 375 px and resizes the same page for the other
-   widths, so each state is measured at the four widths.
+   widths, so each state is measured at the four widths. A round drawn at random shows a different
+   first question each time, so the activities of EVERY_QUESTION are also opened question by question.
 
    Run with: npm run test:body
    Use --route=tools/<slug>/ to check one page. Like action-row-smoke.js, it serves the
@@ -134,6 +135,28 @@ function measure() {
   const hasOwnText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
   const isContent = el => el.matches('button,a,img,svg,input,select,textarea') || hasOwnText(el);
 
+  /* The box of the part of an element that can be seen. A drawing may cut its own lines with a
+     clip-path (the hatching of an area runs past the figure on purpose): getBoundingClientRect
+     ignores it, so the box is cut here with the box of the clip shape. Null when nothing is left. */
+  const shownBox = el => {
+    const r = el.getBoundingClientRect();
+    const box = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+    for (let node = el; node instanceof SVGElement; node = node.parentElement) {
+      const id = /^url\("?#([^")]+)"?\)$/.exec(getComputedStyle(node).clipPath);
+      const shape = id && document.getElementById(id[1]) && document.getElementById(id[1]).firstElementChild;
+      if (!shape || !node.getScreenCTM) continue;
+      const b = shape.getBBox();
+      const m = node.getScreenCTM();
+      const corners = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]]
+        .map(([x, y]) => new DOMPoint(x, y).matrixTransform(m));
+      box.left = Math.max(box.left, Math.min(...corners.map(c => c.x)));
+      box.right = Math.min(box.right, Math.max(...corners.map(c => c.x)));
+      box.top = Math.max(box.top, Math.min(...corners.map(c => c.y)));
+      box.bottom = Math.min(box.bottom, Math.max(...corners.map(c => c.y)));
+    }
+    return box.left < box.right && box.top < box.bottom ? box : null;
+  };
+
   const main = document.querySelector('main');
   const bodies = [...document.querySelectorAll('section.screen-body')].filter(visible);
 
@@ -151,7 +174,8 @@ function measure() {
     const box = body.getBoundingClientRect();
     body.querySelectorAll('*').forEach(el => {
       if (!visible(el)) return;
-      const r = el.getBoundingClientRect();
+      const r = shownBox(el);
+      if (!r) return;
       if (r.left < box.left - TOLERANCE || r.right > box.right + TOLERANCE) {
         problems.push(describe(body) + ' › ' + describe(el) + ' sale del body en horizontal');
         return;
@@ -272,6 +296,80 @@ async function walkPage(browser, base, route) {
   return { states, findings };
 }
 
+/* Activities whose round draws its questions at random and whose questions carry a drawing. The walk
+   only meets the question that chance puts first, so here every question is opened on its own. */
+const EVERY_QUESTION = { shapes: 'shapesModel' };
+
+/* The questions of one activity are shared out in this many parts, so that they are measured at the same time. */
+const PARTS = 4;
+
+/* Opens every question of an activity of EVERY_QUESTION (one part of them), one by one, and measures
+   it at every width. */
+async function walkQuestions(browser, base, slug, part) {
+  const route = '/tools/' + slug + '/';
+  const model = EVERY_QUESTION[slug];
+  const findings = [];
+  let states = 0;
+  const { context, page, errors } = await newPage(browser);
+  try {
+    await setWidth(page, 375);
+    await page.goto(base + route, { waitUntil: 'load' });
+    /* `start` is the menu entry with no slides in front of its test: every question is opened from it. */
+    const { start, ids } = await page.evaluate(name => {
+      const sheets = App[name].SHEETS;
+      return {
+        start: sheets.findIndex(sheet => !sheet.noTest && !sheet.intro),
+        ids: sheets.flatMap(sheet => (sheet.levels || []).flatMap(level => level.questions.map(q => q.id))),
+      };
+    }, model);
+    for (const id of ids.filter((_, index) => index % PARTS === part)) {
+      await page.goto(base + route, { waitUntil: 'load' });
+      /* A round has ten questions: here, ten times the same one. */
+      await page.evaluate(([name, questionId]) => {
+        const all = App[name].SHEETS.flatMap(sheet => (sheet.levels || []).flatMap(level => level.questions));
+        const wanted = all.find(question => question.id === questionId);
+        const draw = App.shuffle.draw;
+        App.shuffle.draw = (battery, n) => (battery.some(item => all.includes(item)) ? Array(n).fill(wanted) : draw(battery, n));
+      }, [model, id]);
+      await page.evaluate(candidates, SKIP_LABEL.source);
+      await pressCandidate(page, start);
+      await page.locator('#screenTest').waitFor({ state: 'visible', timeout: 5000 });
+      states += 1;
+      for (const [problem, widths] of await measureAllWidths(page)) {
+        findings.push({ route, state: 'pregunta ' + id, problem, widths });
+      }
+    }
+    errors.forEach(error => findings.push({ route, state: 'preguntas', problem: 'error de página: ' + error, widths: [375] }));
+    if (!states) findings.push({ route, state: 'preguntas', problem: 'no se ha encontrado ninguna pregunta', widths: [375] });
+  } finally {
+    await context.close();
+  }
+  return { states, findings };
+}
+
+/* The measure itself, on a page made for it: a line that a clip-path keeps inside the drawing is
+   fine; the same line without it, or with a clip shape that is too big, is not. */
+async function checkMeasure(browser) {
+  const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
+  const drawing = (clip, use) => '<main><section class="screen-body" style="width:200px;margin:0 auto">' +
+    '<svg viewBox="0 0 100 100" width="100" height="100" style="overflow:hidden;display:block">' +
+    `<defs><clipPath id="c"><rect x="10" y="10" width="${clip}" height="80"/></clipPath></defs>` +
+    `<g ${use ? 'clip-path="url(#c)"' : ''}><line x1="0" y1="0" x2="300" y2="90" stroke="#000"/></g></svg></section></main>`;
+  try {
+    for (const [name, html, expected] of [
+      ['a clipped line', drawing(80, true), false],
+      ['a line with no clip', drawing(80, false), true],
+      ['a clip shape that is too big', drawing(280, true), true],
+    ]) {
+      await page.setContent(html);
+      const problems = await page.evaluate(measure);
+      assert.equal(problems.length > 0, expected, `${name}: ${JSON.stringify(problems)}`);
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   const only = (process.argv.find(arg => arg.startsWith('--route=')) || '').slice('--route='.length);
   const routes = only ? ['/' + only.replace(/^\/+/, '').replace(/^([^?]*?)\/?(\?|$)/, '$1/$2')] : activityRoutes();
@@ -281,17 +379,25 @@ async function main() {
   let pagesWithBody = 0;
   let totalStates = 0;
   const lines = [];
+  const report = (states, findings) => {
+    totalStates += states;
+    for (const f of findings) lines.push(`${f.route} (${f.state}), ${f.widths.join(', ')} px: ${f.problem}`);
+  };
   try {
+    await checkMeasure(browser);
     /* Several pages at a time (BODY_WORKERS, 4 by default), each in its own context. */
     const queue = [...routes];
+    const parts = Object.keys(EVERY_QUESTION).filter(slug => routes.includes('/tools/' + slug + '/'))
+      .flatMap(slug => Array.from({ length: PARTS }, (_, part) => [slug, part]));
     await Promise.all(Array.from({ length: Number(process.env.BODY_WORKERS || 4) }, async () => {
       for (let route = queue.shift(); route; route = queue.shift()) {
         const { states, findings } = await walkPage(browser, base, route);
         if (states > 0) pagesWithBody += 1;
-        totalStates += states;
-        for (const f of findings) {
-          lines.push(`${f.route} (${f.state}), ${f.widths.join(', ')} px: ${f.problem}`);
-        }
+        report(states, findings);
+      }
+      for (let job = parts.shift(); job; job = parts.shift()) {
+        const { states, findings } = await walkQuestions(browser, base, ...job);
+        report(states, findings);
       }
     }));
     lines.sort();
