@@ -10,6 +10,37 @@ module.exports = function (h) {
 const SIMPLE_STARTS = {};
 
 
+/* "Count in groups" has its own screens, so no generic exercise reaches its test: the crawl
+   only opened it when its random clicks happened to. This walk always does, and checks that
+   the bar and the counter follow the questions. */
+async function exerciseGroups(page, baseUrl) {
+  await page.goto(baseUrl + '/tools/mental-math-groups/', { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
+  for (const selector of ['#introNext', '#famousNextBtn', '#referenceNext']) {
+    await page.locator(selector).click({ timeout: NAV_TIMEOUT });
+  }
+  await page.locator('#levelsGrid .btn-activity').first().click({ timeout: NAV_TIMEOUT });
+  await page.waitForSelector('#testQuiz:not(.hidden)', { timeout: NAV_TIMEOUT });
+  const state = () => page.evaluate(() => ({
+    counter: document.querySelector('#groupsProgressText').textContent,
+    width: parseFloat(document.querySelector('#progressFill').style.width),
+  }));
+  const first = await state();
+  assert.match(first.counter, /^1 \/ \d+$/, 'groups: the test does not show its first question');
+  assert.strictEqual(first.width, 0, 'groups: the bar does not start empty');
+  const options = page.locator('#groupsOptions .option-btn');
+  for (let i = 0; i < await options.count(); i += 1) {
+    if (await page.locator('#groupsNext').isVisible()) break;
+    if (await options.nth(i).isEnabled()) await options.nth(i).click({ timeout: NAV_TIMEOUT });
+    const ack = page.locator('.btn-got-it:visible');
+    if (await ack.count()) await ack.first().click({ timeout: NAV_TIMEOUT });
+  }
+  await page.locator('#groupsNext').click({ timeout: NAV_TIMEOUT });
+  const second = await state();
+  assert.match(second.counter, /^2 \/ /, 'groups: the counter does not move to the second question');
+  assert.ok(second.width > 0, 'groups: the bar does not move with the questions');
+  return 1;
+}
+
 async function exerciseSimpleStart(page, baseUrl, route) {
   const path = Object.keys(SIMPLE_STARTS).find(key => route.includes(key));
   if (!path) return 0;
@@ -743,6 +774,7 @@ async function exerciseNumbers(page, baseUrl) {
     journeyFor: async function (page, route, baseUrl) {
       if (route.includes('/tools/numbers-units/')) return exerciseNumbers(page, baseUrl);
       if (route.includes('/tools/shapes/')) return exerciseShapes(page, baseUrl);
+      if (route.includes('/tools/mental-math-groups/')) return exerciseGroups(page, baseUrl);
       if (Object.keys(SIMPLE_STARTS).some(key => route.includes(key))) return exerciseSimpleStart(page, baseUrl, route);
       return exerciseActivityApp(page);
     },

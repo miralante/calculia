@@ -43,7 +43,7 @@
     var gEndScreen = $('#testEnd');
     var gLearnSection = $('#screenLearn');
     var gTestSection = $('#screenTest');
-    var gProgressFill = $('#groupsProgressFill');
+    var gProgressFill = $('#progressFill');
     var gProgressText = $('#groupsProgressText');
     var gStep = $('#groupsStep');
     var gChainBanner = $('#groupsChainBanner');
