@@ -3,7 +3,7 @@
    Network-first strategy with a cache fallback (works offline).
    The server copy wins whenever the device is online, so a deploy
    reaches installed PWAs without anyone bumping VERSION by hand.
-   When adding new files: add them to ARCHIVOS and bump VERSION (the
+   When adding new files: add them to FILES and bump VERSION (the
    precache still needs the list for offline use).
 
    Canonical URLs only. List "./about/", never "./about/":

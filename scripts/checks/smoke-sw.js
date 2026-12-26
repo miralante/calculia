@@ -29,8 +29,8 @@ async function main() {
   const sw = fs.readFileSync(SW_PATH, 'utf8');
   const version = sw.match(/VERSION\s*=\s*['"]([^'"]+)['"]/);
   assert.ok(version, 'sw.js debe declarar VERSION');
-  const filesBlock = sw.match(/(?:FILES|ARCHIVOS)\s*=\s*\[([\s\S]*?)\]/);
-  assert.ok(filesBlock, 'sw.js debe declarar FILES o ARCHIVOS');
+  const filesBlock = sw.match(/FILES\s*=\s*\[([\s\S]*?)\]/);
+  assert.ok(filesBlock, 'sw.js debe declarar FILES');
   /* Comments live inside the array too, and one of them quotes the CSP
      keyword `script-src 'self'`. Reading every quoted string as a path
      made the gate fail on a file that was never cached, so comments are

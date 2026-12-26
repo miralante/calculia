@@ -88,7 +88,7 @@
 # most commits. They are revalidated on each request, so when content
 # does change, the service worker picks up the new files via its
 # `VERSION` bump in sw.js (see "When adding new files: add them to
-# ARCHIVOS and bump VERSION" at the top of sw.js).
+# FILES and bump VERSION" at the top of sw.js).
 #
 # Every page, including the HTML entry points and the service worker, is
 # revalidated on each request (no-cache), so the PWA never pins an old shell.
