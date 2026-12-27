@@ -359,82 +359,23 @@
 
   /* Three options: the right one and two wrong ones, shuffled. */
   function buildOptions(correct, wrongs) {
-    var values = [correct];
-    wrongs.forEach(function (v) {
-      if (values.length < 3 && v >= 0 && values.indexOf(v) === -1) values.push(v);
-    });
-    var extra = correct + 1;
-    while (values.length < 3) {
-      if (values.indexOf(extra) === -1) values.push(extra);
-      extra += 1;
-    }
-    return shuffle(values).map(function (v) {
-      return { html: paintValue(v, null), aria: textOf(v), correct: v === correct };
+    return App.utils.numericOptions(correct, wrongs, {
+      zero: true, html: function (v) { return paintValue(v, null); }, aria: textOf
     });
   }
 
 
-  function copyOf(id) { return App.i18n.data('explain.' + id); }
-
-  function activityDef(id) {
-    var copy = copyOf(id);
-    var act = DATA.activities[id];
-    return {
-      id: id,
-      picto: act.picto,
-      levels: act.levels,
-      name: function () { return App.i18n.t('activity.' + id + '.name'); },
-      detail: function () { return App.i18n.t('activity.' + id + '.detail'); },
-      introHeading: function () { return copy.heading; },
-      intro: copy.slides.map(function () { return {}; }),
-      real: copy.real.items.map(function (item) { return { visual: { icon: item.icon } }; })
-    };
-  }
-
-  App.activityFlow.setup({
+  App.activityFlow.setup(App.activityFamily.menu({
     toolId: TOOL_ID,
-    test: 'options',
-    socratic: true,
-    reinforce: true,
-    introHeading: function () { return ''; },
-    intro: [],
-    introCopy: function (i, src) {
-      var c = copyOf(src.id).slides[i];
-      return { title: c.title, text: c.text };
-    },
-    real: [],
-    realTitle: function (i, src) { return copyOf(src.id).real.title; },
-    realText: function (i, src) { return copyOf(src.id).real.items[i].text; },
-    realVisualHtml: function (spec) {
-      return '<span class="real-object" aria-hidden="true">' + spec.icon + '</span>';
-    },
-    activities: Object.keys(DATA.activities).map(activityDef),
-    buildRound: function (def, level) {
-      activity = DATA.activities[def.id];
-      activity.id = def.id;
+    data: DATA,
+    generate: generate,
+    onRound: function (id) {
+      activity = DATA.activities[id];
+      activity.id = id;
       planRound();
-      var round = [];
-      for (var i = 0; i < DATA.perRound; i += 1) round.push(level);
-      return round;
-    },
-    makeQuestion: function (level, index) {
-      var question = generate(level, index);
-      var correct = question.options.filter(function (o) { return o.correct; })[0];
-      question.explanation = (correct.aria || App.utils.plainText(correct.html)) + '.';
-      return question;
     }
-  });
+  }));
 
   /* Opened from the group with ?sub=<id>: goes straight to that game (its menu entry). */
-  var initialSub = new URLSearchParams(window.location.search).get('sub');
-  if (initialSub && DATA.activities[initialSub]) {
-    var index = Object.keys(DATA.activities).indexOf(initialSub);
-    /* The flow paints its menu when the page starts: the entry is picked as soon as it exists. */
-    var tries = 0;
-    (function pick() {
-      var entries = document.querySelectorAll('#activitiesMenu .btn-activity');
-      if (entries[index]) entries[index].click();
-      else if (tries++ < 100) setTimeout(pick, 20);
-    })();
-  }
+  App.activityFamily.openFromLink(Object.keys(DATA.activities));
 })();

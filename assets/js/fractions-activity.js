@@ -16,7 +16,7 @@
   'use strict';
 
   var M = App.fractionsMeasuresModel;
-  var GENERATORS = M.GENERATORS, INTRO = M.INTRO, plainText = App.utils.plainText;
+  var GENERATORS = M.GENERATORS, INTRO = M.INTRO;
 
   var TOOL_ID = 'fractions-measures';
 
@@ -94,25 +94,6 @@
   function introText(id, key) { return App.i18n.t('intro.' + id + '.' + key); }
   function realText(id, key) { return App.i18n.t('real.' + id + '.' + key); }
 
-  /* ---- The test ----
-     A round is ten questions of the level picked (the flow picks it from the rounds done).
-     The generator of the level makes each question, and the explanation of a wrong answer
-     names the right one, as the old test did. */
-  function buildRound(def, level) {
-    var round = [];
-    for (var i = 0; i < FRACTIONS_DATA.perRound; i += 1) round.push(level);
-    return round;
-  }
-
-  function makeQuestion(level, index) {
-    var question = GENERATORS[level.tipo](level, index);
-    var correct = question.options.filter(function (o) { return o.correct; })[0];
-    /* Fraction options draw a pie, so their visible text would read "12" for 1/2; their aria
-       label says "1 de 2 partes" instead. */
-    question.explanation = (correct.aria || plainText(correct.html)) + '.';
-    return question;
-  }
-
   /* ---- The three stages of an activity with a test ---- */
   function flowConfig(id, activity) {
     var slides = INTRO[id].slides;
@@ -128,9 +109,7 @@
       visualHtml: function (i) { return slides[i].visual(); },
       introCopy: function (i) { return { title: '', text: introText(id, slides[i].key) }; },
       real: real.map(function (example, i) { return { visual: i }; }),
-      realVisualHtml: function (i) {
-        return '<span class="real-object" aria-hidden="true">' + real[i].picto + '</span>';
-      },
+      realVisualHtml: function (i) { return App.activityFamily.realIcon(real[i].picto); },
       realText: function (i) { return realText(id, real[i].key); },
       activities: [{
         id: id,
@@ -139,8 +118,12 @@
         detail: function () { return App.i18n.t('activity.' + id + '.detail'); },
         levels: activity.levels
       }],
-      buildRound: buildRound,
-      makeQuestion: makeQuestion
+      /* Fraction options draw a pie, so their visible text would read "12" for 1/2; the explanation
+         names the right answer by its aria label, "1 de 2 partes". */
+      buildRound: App.activityFamily.levelRound(FRACTIONS_DATA.perRound),
+      makeQuestion: function (level, index) {
+        return App.activityFamily.explained(GENERATORS[level.tipo](level, index));
+      }
     };
   }
 
@@ -181,8 +164,6 @@
     comma.roundCorrect = 0;
     comma.start();
   }
-
-  var $ = App.utils.$;
 
   /* The page names its activity: the comma exercise has its own screen; the other two have an
      introduction, real-life examples and a test. */

@@ -32,6 +32,8 @@ module.exports = function (ctx) {
      constant it names). Each entry has one picto; the bracket is matched so that the pictos of
      other lists in the file are not counted. */
   function activityEntries(src) {
+    /* A page with a menu built from its data (assets/js/activity-family.js). */
+    if (/App\.activityFamily\.menu\(/.test(src)) return 2;
     var m = src.match(/\bactivities\s*:\s*(\[|[A-Za-z_]\w*)/);
     if (!m) return 0;
     var open = -1;
@@ -88,6 +90,10 @@ module.exports = function (ctx) {
     }
     if (kind === 'hub' && !hasScreen) {
       failures.push(rel(file) + ': es un hub y no tiene la sección #screenMenu');
+    }
+    /* One hub code for all (assets/js/hub.js): a page does not build its cards by hand. */
+    if (kind === 'hub' && !/App\.hub\.paint\(/.test(fs.readFileSync(path.join(path.dirname(file), 'app.js'), 'utf8'))) {
+      failures.push(rel(file) + ': es un hub y su app.js no usa App.hub.paint (assets/js/hub.js)');
     }
   }
 

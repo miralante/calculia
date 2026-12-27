@@ -65,6 +65,8 @@ var FILES = [
   './assets/js/actions.js',
   './assets/js/shuffle-engine.js',
   './assets/js/activity-flow-options.js',
+  './assets/js/activity-family.js',
+  './assets/js/hub.js',
   './assets/js/common-factors.js',
   './assets/img/operaciones.svg',
   './assets/img/dado.svg',

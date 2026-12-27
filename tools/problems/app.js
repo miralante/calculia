@@ -61,20 +61,7 @@
      with the same number would make one of them wrong for no reason the
      person could see. */
   function pickOptions(correct, candidates) {
-    var seen = {};
-    var list = [correct];
-    seen[correct] = true;
-    candidates.forEach(function (v) {
-      if (v >= 0 && !seen[v] && list.length < 3) { seen[v] = true; list.push(v); }
-    });
-    var extra = correct + 1;
-    while (list.length < 3) {
-      if (!seen[extra]) { seen[extra] = true; list.push(extra); }
-      extra += 1;
-    }
-    return App.utils.shuffle(list).map(function (v) {
-      return { html: String(v), correct: v === correct };
-    });
+    return App.utils.numericOptions(correct, candidates, { zero: true });
   }
 
   function questionLine(p) { return App.i18n.t('ask.' + p.id); }
@@ -114,14 +101,7 @@
 
   /* Three numbers around the right one: one less, the answer, one more.
      Being out by one is the mistake this activity actually produces. */
-  function numberOptions(value) {
-    var values = [value, value - 1, value + 1].filter(function (v) { return v >= 0; });
-    var extra = value + 2;
-    while (values.length < 3) { values.push(extra); extra += 1; }
-    return App.utils.shuffle(values.slice(0, 3)).map(function (v) {
-      return { html: String(v), correct: v === value };
-    });
-  }
+  function numberOptions(value) { return pickOptions(value, [value - 1, value + 1]); }
 
   var GENERATORS = {
 
@@ -191,53 +171,9 @@
   };
 
 
-  /* ---- The three-stage flow, with the menu of the activities ----
-     Each activity carries its own explanation and real-life examples (explain.<id>). */
-  function copyOf(id) { return App.i18n.data('explain.' + id); }
-
-  function activityDef(id) {
-    var copy = copyOf(id);
-    var act = DATA.activities[id];
-    return {
-      id: id,
-      picto: act.picto,
-      levels: act.levels,
-      name: function () { return App.i18n.t('activity.' + id + '.name'); },
-      detail: function () { return App.i18n.t('activity.' + id + '.detail'); },
-      introHeading: function () { return copy.heading; },
-      intro: copy.slides.map(function () { return {}; }),
-      real: copy.real.items.map(function (item) { return { visual: { icon: item.icon } }; })
-    };
-  }
-
-  App.activityFlow.setup({
+  App.activityFlow.setup(App.activityFamily.menu({
     toolId: TOOL_ID,
-    test: 'options',
-    socratic: true,
-    reinforce: true,
-    introHeading: function () { return ''; },
-    intro: [],
-    introCopy: function (i, src) {
-      var c = copyOf(src.id).slides[i];
-      return { title: c.title, text: c.text };
-    },
-    real: [],
-    realTitle: function (i, src) { return copyOf(src.id).real.title; },
-    realText: function (i, src) { return copyOf(src.id).real.items[i].text; },
-    realVisualHtml: function (spec) {
-      return '<span class="real-object" aria-hidden="true">' + spec.icon + '</span>';
-    },
-    activities: Object.keys(DATA.activities).map(activityDef),
-    buildRound: function (def, level) {
-      var round = [];
-      for (var i = 0; i < DATA.perRound; i += 1) round.push(level);
-      return round;
-    },
-    makeQuestion: function (level, index) {
-      var question = GENERATORS[level.tipo](level, index);
-      var correct = question.options.filter(function (o) { return o.correct; })[0];
-      question.explanation = (correct.aria || App.utils.plainText(correct.html)) + '.';
-      return question;
-    }
-  });
+    data: DATA,
+    generate: App.activityFamily.byType(GENERATORS)
+  }));
 })();

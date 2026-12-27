@@ -49,20 +49,9 @@
 
   function paintSign(s) { return '<span class="act-sign">' + s + '</span>'; }
 
+  /* The wrong answers that fill up are far from the right one: the near ones are the distractors. */
   function buildOptions(correct, distractors, format) {
-    var values = [correct];
-    for (var i = 0; i < distractors.length && values.length < 3; i++) {
-      var d = distractors[i];
-      if (d > 0 && values.indexOf(d) === -1) values.push(d);
-    }
-    var extra = correct + 2;
-    while (values.length < 3) {
-      if (values.indexOf(extra) === -1) values.push(extra);
-      extra += 3;
-    }
-    return App.utils.shuffle(values).map(function (v) {
-      return { html: format ? format(v) : String(v), correct: v === correct };
-    });
+    return App.utils.numericOptions(correct, distractors, { html: format, fillFrom: 2, fillStep: 3 });
   }
 
   function repeat(html, times) {

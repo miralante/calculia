@@ -10,12 +10,6 @@
 (function () {
   'use strict';
 
-  var $ = App.utils.$;
-  var $ = App.utils.$;
-  var TOOL_ID = "geometry";
-  var plainText = App.utils.plainText;
-
-
   /* ---- Nothing that can be worked out is stored ----
      The kind of an angle comes from its degrees, and whether a figure is
      symmetrical from folding it. So the drawing and the right answer cannot
@@ -226,17 +220,8 @@
      number goes alone. `step` is how far apart the padding may be: a question read off a
      scale needs its wrong answers on the scale too. */
   function threeNumbers(correct, candidates, labelKey, step) {
-    var d = step || 1;
-    var seen = {};
-    var list = [correct];
-    seen[correct] = true;
-    candidates.concat([correct + d, correct + 2 * d, correct + 3 * d]).forEach(function (v) {
-      if (v > 0 && !seen[v] && list.length < 3) { seen[v] = true; list.push(v); }
-    });
-    return App.utils.shuffle(list).map(function (v) {
-      var text = labelKey ? App.i18n.t(labelKey, { n: v }) : String(v);
-      return { html: text, aria: text, correct: v === correct };
-    });
+    var label = labelKey ? function (v) { return App.i18n.t(labelKey, { n: v }); } : String;
+    return App.utils.numericOptions(correct, candidates, { html: label, aria: label, fillFrom: step, fillStep: step });
   }
 
   var GENERATORS = {
@@ -372,52 +357,9 @@
      Screens and flow
      ============================================================ */
 
-
-  function flowConfig(id, activity) {
-    var copy = App.i18n.data('explain.' + id);
-    return {
-      toolId: TOOL_ID,
-      test: 'options',
-      socratic: true,
-      reinforce: true,
-      introHeading: function () { return copy.heading; },
-      intro: copy.slides.map(function () { return {}; }),
-      introCopy: function (i) { return { title: copy.slides[i].title, text: copy.slides[i].text }; },
-      real: copy.real.items.map(function (item, i) { return { visual: i }; }),
-      realTitle: function () { return copy.real.title; },
-      realVisualHtml: function (i) {
-        return '<span class="real-object" aria-hidden="true">' + copy.real.items[i].icon + '</span>';
-      },
-      realText: function (i) { return copy.real.items[i].text; },
-      activities: [{
-        id: id,
-        picto: activity.picto,
-        name: function () { return App.i18n.t('activity.' + id + '.name'); },
-        detail: function () { return App.i18n.t('activity.' + id + '.detail'); },
-        levels: activity.levels
-      }],
-      buildRound: function (def, level) {
-        var round = [];
-        for (var i = 0; i < GEOMETRY_DATA.perRound; i += 1) round.push(level);
-        return round;
-      },
-      makeQuestion: function (level, index) {
-        var question = GENERATORS[level.tipo](level, index);
-        var correct = question.options.filter(function (o) { return o.correct; })[0];
-        question.explanation = (correct.aria || plainText(correct.html)) + '.';
-        return question;
-      }
-    };
-  }
-
-  /* The page names its activity, and the level it practises (its index in the activity's levels).
-     Without a level every level of the activity is played. */
-  function start(id, levelIndex) {
-    var activity = GEOMETRY_DATA.activities[id];
-    activity.id = id;
-    var levels = levelIndex === undefined ? activity.levels : [activity.levels[levelIndex]];
-    App.activityFlow.setup(flowConfig(id, Object.assign({}, activity, { levels: levels })));
-  }
-
-  App.geometryActivity = { start: start };
+  App.geometryActivity = App.activityFamily.adapter({
+    toolId: 'geometry',
+    data: GEOMETRY_DATA,
+    generators: GENERATORS
+  });
 })();

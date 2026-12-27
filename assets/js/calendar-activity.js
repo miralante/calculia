@@ -11,8 +11,6 @@
 (function () {
   'use strict';
 
-  var TOOL_ID = 'calendar';
-
   function dayName(id) { return App.i18n.t('day.' + id); }
   function monthName(id) { return App.i18n.t('month.' + id); }
   function seasonName(id) { return App.i18n.t('season.' + id); }
@@ -77,14 +75,7 @@
 
   /* Three counts around the right one. Being out by one is the mistake
      counting a strip actually produces. */
-  function countOptions(value) {
-    var values = [value, value - 1, value + 1].filter(function (v) { return v > 0; });
-    var extra = value + 2;
-    while (values.length < 3) { values.push(extra); extra += 1; }
-    return App.utils.shuffle(values.slice(0, 3)).map(function (v) {
-      return { html: String(v), correct: v === value };
-    });
-  }
+  function countOptions(value) { return App.utils.numericOptions(value, [value - 1, value + 1]); }
 
   /* Three options: the right one and two of its own neighbours. Being out
      by one step is the mistake this activity actually produces. */
@@ -260,51 +251,11 @@
     unidades: ['week', 'year', null]
   };
 
-  function flowConfig(id, activity) {
-    var copy = App.i18n.data('explain.' + id);
-    var visuals = VISUAL_OF[id];
-    return {
-      toolId: TOOL_ID,
-      test: 'options',
-      socratic: true,
-      reinforce: true,
-      introHeading: function () { return copy.heading; },
-      intro: copy.slides.map(function (slide, i) { return { visual: visuals[i] || null }; }),
-      visualHtml: function (kind) { return unitStrip(kind); },
-      introCopy: function (i) { return { title: copy.slides[i].title, text: copy.slides[i].text }; },
-      real: copy.real.items.map(function (item, i) { return { visual: i }; }),
-      realTitle: function () { return copy.real.title; },
-      realVisualHtml: function (i) {
-        return '<span class="real-object" aria-hidden="true">' + copy.real.items[i].icon + '</span>';
-      },
-      realText: function (i) { return copy.real.items[i].text; },
-      activities: [{
-        id: id,
-        picto: activity.picto,
-        name: function () { return App.i18n.t('activity.' + id + '.name'); },
-        detail: function () { return App.i18n.t('activity.' + id + '.detail'); },
-        levels: activity.levels
-      }],
-      buildRound: function (def, level) {
-        var round = [];
-        for (var i = 0; i < CALENDAR_DATA.perRound; i += 1) round.push(level);
-        return round;
-      },
-      makeQuestion: function (level, index) {
-        var question = GENERATORS[level.tipo](level, index);
-        var correct = question.options.filter(function (o) { return o.correct; })[0];
-        question.explanation = (correct.aria || App.utils.plainText(correct.html)) + '.';
-        return question;
-      }
-    };
-  }
-
-  /* The page names its activity. */
-  function start(id) {
-    var activity = CALENDAR_DATA.activities[id];
-    activity.id = id;
-    App.activityFlow.setup(flowConfig(id, activity));
-  }
-
-  App.calendarActivity = { start: start };
+  App.calendarActivity = App.activityFamily.adapter({
+    toolId: 'calendar',
+    data: CALENDAR_DATA,
+    generators: GENERATORS,
+    slideVisual: function (id, i) { return VISUAL_OF[id][i]; },
+    visualHtml: function (kind) { return unitStrip(kind); }
+  });
 })();

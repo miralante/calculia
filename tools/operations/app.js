@@ -70,33 +70,13 @@
 
   function numberOptions(value, step) {
     var d = step || 1;
-    var values = [value, value - d, value + d].filter(function (v) { return v > 0; });
-    var extra = value + 2 * d;
-    while (values.length < 3) { values.push(extra); extra += d; }
-    return App.utils.shuffle(values.slice(0, 3)).map(function (v) {
-      return { html: String(v), correct: v === value };
-    });
+    return App.utils.numericOptions(value, [value - d, value + d], { fillFrom: 2 * d, fillStep: d });
   }
 
   /* Options built from a list of numbers, keeping them distinct: two
      buttons with the same number would make one of them wrong for no
      reason the person could see. */
-  function pickOptions(correct, candidates) {
-    var seen = {};
-    var list = [correct];
-    seen[correct] = true;
-    candidates.forEach(function (v) {
-      if (v > 0 && !seen[v] && list.length < 3) { seen[v] = true; list.push(v); }
-    });
-    var extra = correct + 1;
-    while (list.length < 3) {
-      if (!seen[extra]) { seen[extra] = true; list.push(extra); }
-      extra += 1;
-    }
-    return App.utils.shuffle(list).map(function (v) {
-      return { html: String(v), correct: v === correct };
-    });
-  }
+  var pickOptions = App.utils.numericOptions;
 
   /* ---- The pictures ----
      Every multiplication is a rectangle of dots, so it can be counted,
@@ -145,9 +125,7 @@
 
   /* Three distinct numbers, drawn as numbers with their colours. */
   function pickPlaceOptions(correct, candidates) {
-    return pickOptions(correct, candidates).map(function (o) {
-      return { html: paintNumber(Number(o.html)), correct: o.correct };
-    });
+    return pickOptions(correct, candidates, { html: paintNumber });
   }
 
   var GENERATORS = {
@@ -414,15 +392,9 @@
     },
     realTitle: function (i, src) { return copyOf('real', src.id).title; },
     realText: function (i, src) { return copyOf('real', src.id).items[i].text; },
-    realVisualHtml: function (spec) {
-      return '<span class="real-object" aria-hidden="true">' + spec.icon + '</span>';
-    },
+    realVisualHtml: function (spec) { return App.activityFamily.realIcon(spec.icon); },
     /* The levels of one round: the same level ten times (the level comes from the rounds done). */
-    buildRound: function (def, level) {
-      var round = [];
-      for (var i = 0; i < DATA.perRound; i += 1) round.push(level);
-      return round;
-    },
+    buildRound: App.activityFamily.levelRound(DATA.perRound),
     /* One question of a round: the generator draws it; the answer text is the explanation the flow
        shows after a wrong try (it adds its own prefix). */
     makeQuestion: function (level, index) {
@@ -436,14 +408,5 @@
 
   /* Opened with ?sub=<id> (an old link to Cuentas rápidas, from the numbers group): goes straight
      to that activity's menu entry, as count-numbers does. */
-  var initialSub = new URLSearchParams(window.location.search).get('sub');
-  if (initialSub && DATA.activities[initialSub]) {
-    var index = Object.keys(DATA.activities).indexOf(initialSub);
-    var tries = 0;
-    (function pick() {
-      var entries = document.querySelectorAll('#activitiesMenu .btn-activity');
-      if (entries[index]) entries[index].click();
-      else if (tries++ < 100) setTimeout(pick, 20);
-    })();
-  }
+  App.activityFamily.openFromLink(Object.keys(DATA.activities));
 })();

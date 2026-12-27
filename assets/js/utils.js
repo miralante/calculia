@@ -220,15 +220,24 @@
   function thousandsSeparator() { return separators().group; }
   /* The character that separates the decimals in the current locale. */
   function decimalSeparator() { return separators().decimal; }
-  /* Answer options for a numeric question: the correct value plus up to two of the wrong ones
-     (non-negative, no repeats), shuffled. Each option is { html, aria, correct }. */
-  function numericOptions(correct, wrongs) {
+  /* Three answer options for a numeric question, shuffled: the correct value, then the wrong ones
+     given (positive, no repeats), then numbers after the correct one until there are three.
+     Each option is { html, correct } and, with options.aria, aria. All the settings are optional:
+       html(v)     how a value is shown (its digits by default)
+       aria(v)     its name for a screen reader, when the html does not read well
+       zero        true when zero is a possible wrong answer
+       fillFrom    how far after the correct value the numbers that fill up start (1)
+       fillStep    the step between them (1) */
+  function numericOptions(correct, wrongs, options) {
+    var o = options || {};
     var values = [correct];
-    wrongs.forEach(function (v) {
-      if (values.length < 3 && v >= 0 && values.indexOf(v) === -1) values.push(v);
-    });
+    function add(v) { if (values.length < 3 && values.indexOf(v) === -1) values.push(v); }
+    wrongs.forEach(function (v) { if (v > 0 || (o.zero && v === 0)) add(v); });
+    for (var extra = correct + (o.fillFrom || 1); values.length < 3; extra += o.fillStep || 1) add(extra);
     return shuffle(values).map(function (v) {
-      return { html: String(v), aria: String(v), correct: v === correct };
+      var option = { html: o.html ? o.html(v) : String(v), correct: v === correct };
+      if (o.aria) option.aria = o.aria(v);
+      return option;
     });
   }
 

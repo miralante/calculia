@@ -161,9 +161,9 @@ module.exports = function (ctx) {
     ctx.checks += 1;
     var appJs = slugCode(path.join(toolsDir, slug));
     if (SHARED_CODE[slug]) appJs += fs.readFileSync(path.join(ctx.ROOT, SHARED_CODE[slug]), 'utf8');
-    /* An activity on the options engine (activityFlow.setup) is shuffled by the engine itself
+    /* An activity on the options engine (activityFlow.setup, or a family adapter over it) is shuffled by the engine itself
        (activity-flow-options.js), unless it sets keepOrder. */
-    var viaEngine = appJs.indexOf('activityFlow.setup') !== -1 && !/\bkeepOrder\b/.test(appJs) &&
+    var viaEngine = /activityFlow\.setup|activityFamily\.(adapter|menu)\(/.test(appJs) && !/\bkeepOrder\b/.test(appJs) &&
       /App\.shuffle\.(round|options)\(/.test(fs.readFileSync(path.join(ctx.ROOT, 'assets/js/activity-flow-options.js'), 'utf8'));
     if (appJs.indexOf('App.utils.shuffle') === -1 && !viaEngine) {
       failures.push('tools/' + slug + '/app.js: la ronda no llama a App.utils.shuffle ' +

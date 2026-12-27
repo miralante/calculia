@@ -59,12 +59,7 @@
      Being out by one is the mistake reading a chart actually produces. */
   function numberOptions(value, step) {
     var d = step || 1;
-    var values = [value, value - d, value + d].filter(function (v) { return v >= 0; });
-    var extra = value + 2 * d;
-    while (values.length < 3) { values.push(extra); extra += d; }
-    return App.utils.shuffle(values.slice(0, 3)).map(function (v) {
-      return { html: String(v), correct: v === value };
-    });
+    return App.utils.numericOptions(value, [value - d, value + d], { zero: true, fillFrom: 2 * d, fillStep: d });
   }
 
   /* The categories themselves as options: the confusion on offer is the
