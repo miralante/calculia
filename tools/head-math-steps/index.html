@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
   <link rel="stylesheet" href="../../assets/css/locale-picker.css">
+  <link rel="stylesheet" href="../../assets/css/activity-flow.css">
   <link rel="stylesheet" href="../../assets/css/head-math.css">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -26,31 +27,9 @@
 
 
     <main id="content" class="suite-main">
-      <!-- Choose operation -->
-
-      <!-- Choose step size (count in your head only) -->
-      <section id="screenLevels" class="stack hidden screen-body" aria-labelledby="levelsTitle">
-        <h2 id="levelsTitle" data-i18n="chooseLevel">Elige un paso.</h2>
-        <div class="menu-grid" id="levelGrid"></div>
-      </section>
-
-      <!-- Practice quiz -->
-      <section id="screenTest" data-body="screenTest" class="stack hidden screen-body" aria-live="polite">
-        <div id="progressBar" class="progress-bar" data-suite-progress>
-          <div class="progress-fill" id="progressFill"></div>
-          <span class="progress-text" id="progressText">0 / 10</span>
-        </div>
-        <article class="card act-card--task stack">
-          <h2 class="equation" id="quizPrompt"></h2>
-          <div class="visual-card" id="quizVisual" role="img"></div>
-          <div class="option-row" id="options"></div>
-          <div class="response-block"><p class="feedback" id="feedback" aria-live="polite"></p></div>
-          <p class="help-block explanation hidden" id="explanation" aria-live="polite"></p>
-          <button type="button" class="btn hidden" id="nextFact" data-i18n="core.next">Siguiente →</button>
-        </article>
-      </section>
-
-      <!-- Round finished -->
+      <div class="progress-bar" id="progressBar" data-suite-progress role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
+      <!-- The menu and the test are built by assets/js/activity-flow.js into this element. -->
+      <div id="activity"></div>
     </main>
     <div data-suite-flow-block data-suite-up="../head-math/"></div>
     <footer data-suite-footer data-suite-base="../../" data-suite-contact="hello@apptonomia.uk"></footer>
@@ -68,7 +47,13 @@
   <script src="../../assets/js/strings/head-math/strings.en.js"></script>
   <script src="../../assets/js/head-math-data.js"></script>
   <script src="data.js"></script>
+  <script src="../../assets/js/actions.js"></script>
   <script src="../../assets/js/activity-core.js"></script>
+  <script src="../../assets/js/activity-flow.js"></script>
+  <script src="../../assets/js/shuffle-engine.js"></script>
+  <script src="../../assets/js/activity-flow-round.js"></script>
+  <script src="../../assets/js/activity-flow-judge.js"></script>
+  <script src="../../assets/js/activity-flow-options.js"></script>
   <script src="../../assets/js/head-math-activity.js"></script>
   <script src="../../assets/js/hub-subtitle.js"></script>
   <script src="app.js"></script>

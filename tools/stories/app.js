@@ -105,5 +105,5 @@
     explanationWrap.classList.remove('hidden');
   }
 
-  $('#btnStart').addEventListener('click', round.start);
+  $('#btnStart').addEventListener('click', function () { round.start(); });
 })();

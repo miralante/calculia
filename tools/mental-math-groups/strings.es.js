@@ -160,7 +160,6 @@
     hintHowMany: '{elegida} no es el total. Cuenta los grupos y multiplica por lo que vale cada uno.',
 
     groupsTransfer: 'Contar en grupos te sirve con huevos, cajas y dinero.',
-    level: { a1: 'Sumar 1', a2: 'Restar 1', a3: 'Sumar 10', a4: 'Restar 10', a5: 'Sumar 5', a6: 'Restar 5', a7: 'Juntar decenas y unidades', a8: 'Quitar las unidades', a9: 'Sumar formando una decena nueva', a10: 'Restar rompiendo una decena', r10: 'Restas hasta 10', r20: 'Restas hasta 20', k1: 'Dobles', k2: 'Sumar 10', k3: 'Sumar 100', k4: 'Sumar 1.000', k5: 'Restar 10', k6: 'Restar 100', k7: 'Restar 1.000', k8: 'Multiplicar x10', k9: 'Multiplicar x100' },
     gen: {
       anchorAddPrompt: '¿Cuánto es {a} + {step}?',
       anchorSubtractPrompt: '¿Cuánto es {a} − {step}?',

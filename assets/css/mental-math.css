@@ -10,12 +10,6 @@
   color: var(--color-text-soft, #666);
 }
 
-
-
-
-#screenLevels h2 { text-align: center; color: var(--mod-razonamiento); }
-#btnBackToMenu { align-self: center; }
-
 /* Color-coded digits by place value */
 .pv-number { font-weight: 800; letter-spacing: 2px; }
 .pv-digit--u { color: var(--mod-coordinacion); }   /* blue — units */
@@ -131,12 +125,8 @@
   gap: var(--espacio);
 }
 
-/* --- Pantalla 1: carrusel --- */
-
-
-
-
-
+/* --- La explicación --- */
+.group-slide { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 
 /* El nombre del grupo en su color y en grande (≥20px bold, así que
    cuenta como texto grande a efectos de contraste AAA), y su valor
@@ -144,23 +134,20 @@
 
 .carousel-value { font-size: var(--text-large); font-weight: 700; color: var(--color-text); font-variant-numeric: tabular-nums; }
 
-
-
-
-
-
-
-
 /* --- Pantalla 2: ejemplos reales --- */
 
-.famoso-ejemplo { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1 1 240px; }
+.famoso-ejemplo { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 auto; }
 .famoso-group { font-size: 44px; line-height: 1.1; }
 .famoso-value { display: flex; align-items: baseline; justify-content: center; gap: 6px; }
 .famoso-equals { color: var(--color-text-soft); font-size: var(--text-large); }
 .famoso-number { font-size: var(--text-large); color: var(--color-text); font-variant-numeric: tabular-nums; }
 
 
-/* --- Pantalla 3: recordatorio --- */
+/* --- El menú de pasos --- */
+.detail-card .practice-stars { display: block; margin-top: 4px; }
+.detail-card .practice-done { display: inline-block; }
+
+/* --- El recordatorio --- */
 
 .groups-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--espacio); width: 100%; }
 
@@ -202,8 +189,8 @@
 .ex-op { color: var(--color-text-soft); }
 .ex-total { color: var(--color-text); }
 
-/* --- Pantalla 4: juego --- */
-.quiz-card { border-color: var(--mod-razonamiento-suave); }
+/* --- El test --- */
+.quiz-card { display: flex; flex-direction: column; border-color: var(--mod-razonamiento-suave); }
 
 .quiz-shown {
   font-size: 72px;
@@ -223,42 +210,6 @@
 .quiz-shown--phrase { font-size: var(--texto-titulo); letter-spacing: 1px; }
 
 
-.act-question { color: var(--color-text-soft); font-size: var(--text-large); }
-
-.groups-progress-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espacio);
-  flex-wrap: wrap;
-}
-
-/* Cabecera de la mini-ronda encadenada: sólo aparece al pasar de un
-   sub-nivel al siguiente dentro de un grupo, para que se entienda
-   que el nivel cambió a propósito y no por error. */
-.round-header {
-  margin: 0;
-  padding: var(--espacio);
-  border-radius: var(--radius);
-  background: var(--mod-razonamiento-suave);
-  color: var(--color-text);
-  font-weight: 700;
-  text-align: center;
-}
-
-/* minmax(110px) en vez de tres columnas fijas: a 375px, tres
-   columnas de ~90px obligaban a partir la frase ("4 dece/nas"), y
-   una frase de grupo partida se lee mal. Con 110px mínimos salen
-   dos columnas cómodas a 320-375px y tres en tablet y escritorio. */
-.options-grid { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--espacio); }
-
-/* Opciones de texto: `break-word` y no `anywhere` — `anywhere` parte
-   la frase aunque haya sitio; `break-word` sólo corta si de verdad
-   no cabe. */
-.option-btn--word { font-size: var(--texto-base); overflow-wrap: break-word; padding: 12px 10px; }
-
-.transfer-groups { color: var(--color-text-soft); max-width: 480px; }
-
 /* ============================================================
    Responsive — 320 / 375 / 768 / desktop
    ============================================================ */
@@ -268,7 +219,6 @@
   .quiz-shown--phrase { font-size: var(--text-large); }
   .rule-example { font-size: var(--texto-base); }
   .group-chip { min-width: 0; flex: 1 1 120px; }
-  .big-emoji { font-size: 64px; }
 }
 
 /* Muy estrecho (320px): tres opciones en fila se quedan sin sitio,

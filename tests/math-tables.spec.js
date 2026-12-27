@@ -106,8 +106,8 @@ test.describe('math tables: addition, subtraction and multiplication', () => {
         await expect(input).toBeEnabled();
         await input.fill(await answerOf(page, op));
         await page.locator('#checkDivide').click();
-        await expect(page.locator('#nextFact')).toBeVisible();
-        await page.locator('#nextFact').click();
+        await expect(page.locator('#btnNext')).toBeVisible();
+        await page.locator('#btnNext').click();
       }
       await expect(page.locator('#testQuiz')).toBeHidden();
       expect(errors).toEqual([]);
@@ -121,9 +121,9 @@ test.describe('math tables: addition, subtraction and multiplication', () => {
       await input.fill(String(Number(await answerOf(page, op)) + 1));
       await page.locator('#checkDivide').click();
       await expect(input).toBeDisabled();
-      await expect(page.locator('#nextFact')).toBeVisible();
+      await expect(page.locator('#btnNext')).toBeVisible();
 
-      await page.locator('#nextFact').click();
+      await page.locator('#btnNext').click();
       await expect(input).toBeEnabled();
       await expect(page.locator('#quizPrompt')).not.toHaveText('');
     });
@@ -137,7 +137,7 @@ test.describe('math tables: addition, subtraction and multiplication', () => {
         prompts.add(await page.locator('#quizPrompt').textContent());
         await input.fill(await answerOf(page, op));
         await page.locator('#checkDivide').click();
-        await page.locator('#nextFact').click();
+        await page.locator('#btnNext').click();
       }
       expect(prompts.size).toBe(FACTS);
       await expect(page.locator('#testQuiz')).toBeHidden();
@@ -223,8 +223,8 @@ test.describe('math tables: the table of zero', () => {
       await expect(page.locator('#quizPrompt')).toHaveText(`0 × ${i + 1} = ?`);
       await input.fill('0');
       await page.locator('#checkDivide').click();
-      await expect(page.locator('#nextFact')).toBeVisible();
-      await page.locator('#nextFact').click();
+      await expect(page.locator('#btnNext')).toBeVisible();
+      await page.locator('#btnNext').click();
     }
     await expect(page.locator('#testQuiz')).toBeHidden();
     expect(errors).toEqual([]);
@@ -242,8 +242,8 @@ test.describe('math tables: the table of zero', () => {
       await expect(page.locator('#quizPrompt')).toHaveText(`0 + ${i + 1} = ?`);
       await input.fill(String(i + 1));
       await page.locator('#checkDivide').click();
-      await expect(page.locator('#nextFact')).toBeVisible();
-      await page.locator('#nextFact').click();
+      await expect(page.locator('#btnNext')).toBeVisible();
+      await page.locator('#btnNext').click();
     }
     await expect(page.locator('#testQuiz')).toBeHidden();
     expect(errors).toEqual([]);
@@ -278,8 +278,8 @@ test.describe('math tables: the table of zero', () => {
       await expect(page.locator('#quizPrompt')).toHaveText(`${i + 1} − 0 = ?`);
       await input.fill(String(i + 1));
       await page.locator('#checkDivide').click();
-      await expect(page.locator('#nextFact')).toBeVisible();
-      await page.locator('#nextFact').click();
+      await expect(page.locator('#btnNext')).toBeVisible();
+      await page.locator('#btnNext').click();
     }
     await expect(page.locator('#testQuiz')).toBeHidden();
     expect(errors).toEqual([]);

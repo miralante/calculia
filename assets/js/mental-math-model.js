@@ -377,106 +377,6 @@
     }
   };
 
-  function groupsT(key, params) {
-    return (typeof App !== 'undefined' && App.i18n && App.i18n.t) ? App.i18n.t(key, params) : key;
-  }
-
-  function groupsFormat(n) {
-    var sep = App.utils.thousandsSeparator();
-    var s = String(Math.abs(Math.round(n)));
-    var out = '';
-    while (s.length > 3) {
-      out = sep + s.slice(s.length - 3) + out;
-      s = s.slice(0, s.length - 3);
-    }
-    out = s + out;
-    return n < 0 ? '−' + out : out;
-  }
-
-  var RULE_EXAMPLES = [
-    { count: 3, group: 'ten' },
-    { count: 4, group: 'hundred' },
-    { count: 5, group: 'ten' }
-  ];
-  var DOZEN_EXAMPLES = [
-    { count: 2, group: 'dozen' },
-    { count: 3, group: 'halfDozen' },
-    { count: 2, group: 'ten' }
-  ];
-
-  function groupsLevelStars(level) {
-    if (level.sublevels) {
-      return level.sublevels.reduce(function (max, sn) {
-        return Math.max(max, sn.stars || 1);
-      }, 1);
-    }
-    return level.stars || 1;
-  }
-
-  function groupsLevelIcon(level) {
-    return { learn: '📚', apply: '🧩', test: '🎲' }[level.id] || '⭐';
-  }
-
-  function groupsEntryKey(entry) {
-    return entry.mode + '|' + entry.groupId + '|' + entry.count + '|' + entry.digit;
-  }
-
-  function groupsTakeTwo(pool, correct) {
-    var out = [];
-    pool.forEach(function (v) {
-      if (out.length < 2 && v !== correct && out.indexOf(v) === -1) out.push(v);
-    });
-    /* Fallback when the pool was too small (only possible with a
-       group of size 1). Fill from the other groups' sizes. */
-    var extra = [6, 10, 12, 100, 1000];
-    var k = 0;
-    while (out.length < 2 && k < extra.length) {
-      if (extra[k] !== correct && out.indexOf(extra[k]) === -1) out.push(extra[k]);
-      k += 1;
-    }
-    return out;
-  }
-
-  var GROUPS_DIGIT_CLASSES = ['grp-unit', 'grp-ten', 'grp-hundred', 'grp-thousand'];
-  function groupsColoredDigits(n) {
-    var s = String(Math.abs(n));
-    var sep = App.utils.thousandsSeparator();
-    var groups = [];
-    for (var i = s.length; i > 0; i -= 3) groups.unshift(s.slice(Math.max(0, i - 3), i));
-    var html = '';
-    for (var g = 0; g < groups.length; g++) {
-      var body = '';
-      for (var j = 0; j < groups[g].length; j++) {
-        var posAbs = (groups.length - 1 - g) * 3 + (groups[g].length - 1 - j);
-        var cls = GROUPS_DIGIT_CLASSES[posAbs] || 'grp-dozen';
-        body += '<span class="' + cls + '">' + groups[g][j] + '</span>';
-      }
-      if (g > 0) html += '<span class="pv-digit--sep">' + sep + '</span>';
-      html += body;
-    }
-    return '<span class="pv-number">' + html + '</span>';
-  }
-
-  function groupsPlainShown(roundData) {
-    var entry = roundData.entry;
-    if (entry.mode === 'digitValue') return groupsFormat(entry.n);
-    return roundData.shown;
-  }
-
-  function groupsPickHint(entry, chosen) {
-    if (entry.mode === 'digitValue') {
-      return groupsT('hintDigitValue', { elegida: chosen });
-    }
-    if (entry.mode === 'numberToGroup' || entry.mode === 'numberToDozen') {
-      return groupsT('hintWhichGroup', { elegida: chosen });
-    }
-    if (entry.groupId === 'dozen' || entry.groupId === 'halfDozen') {
-      return groupsT('hintDozen', { elegida: chosen });
-    }
-    return groupsT('hintHowMany', { elegida: chosen });
-  }
-
-
   App.mentalMathModel = {
     POS_CLASS: POS_CLASS,
     thousandsSeparator: thousandsSeparator,
@@ -495,18 +395,6 @@
     baseTenBorrow: baseTenBorrow,
     carryStart: carryStart,
     borrowStart: borrowStart,
-    GENERATORS: GENERATORS,
-    groupsT: groupsT,
-    groupsFormat: groupsFormat,
-    RULE_EXAMPLES: RULE_EXAMPLES,
-    DOZEN_EXAMPLES: DOZEN_EXAMPLES,
-    groupsLevelStars: groupsLevelStars,
-    groupsLevelIcon: groupsLevelIcon,
-    groupsEntryKey: groupsEntryKey,
-    groupsTakeTwo: groupsTakeTwo,
-    GROUPS_DIGIT_CLASSES: GROUPS_DIGIT_CLASSES,
-    groupsColoredDigits: groupsColoredDigits,
-    groupsPlainShown: groupsPlainShown,
-    groupsPickHint: groupsPickHint
+    GENERATORS: GENERATORS
   };
 })();

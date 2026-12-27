@@ -81,7 +81,7 @@ async function answerItem(page, locale) {
   await page.locator('#feedback .btn-got-it').click();
   await page.locator('#answerInput').fill(words);
   await page.locator('#checkAnswer').click();
-  await page.waitForSelector('#nextTask:not(.hidden)');
+  await page.waitForSelector('#btnNext:not(.hidden)');
   return { words, shown, locale };
 }
 
@@ -90,7 +90,7 @@ async function playRound(page, locale, practice) {
   const items = [];
   for (let i = 0; i < ITEMS; i++) {
     items.push(await answerItem(page, locale));
-    await page.locator('#nextTask').click();
+    await page.locator('#btnNext').click();
   }
   return items;
 }
@@ -135,7 +135,7 @@ async function testWriteTypesTheSpokenNumber(browser, base) {
       await page.locator('#feedback .btn-got-it').click();
       await page.locator('#answerInput').fill(words);
       await page.locator('#checkAnswer').click();
-      await page.waitForSelector('#nextTask:not(.hidden)');
+      await page.waitForSelector('#btnNext:not(.hidden)');
       assert.deepEqual(errors, [], `${locale}: no page errors in the write practice`);
     } finally {
       await context.close();
@@ -156,7 +156,7 @@ async function testFullWriteRoundGivesStars(browser, base) {
       if (await page.locator('#app-celebration:not(.hidden)').count()) break;
       await answerItem(page, 'es');
       answered += 1;
-      await page.locator('#nextTask').click();
+      await page.locator('#btnNext').click();
     }
     await page.waitForSelector('#app-celebration:not(.hidden)');
     assert.ok(answered >= ITEMS, `a write round has at least ${ITEMS} numbers, got ${answered}`);

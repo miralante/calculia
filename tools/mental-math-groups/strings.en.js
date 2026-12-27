@@ -158,7 +158,6 @@
     hintHowMany: '{elegida} is not the total. Count the groups and multiply by what each one is worth.',
 
     groupsTransfer: 'Counting in groups helps with eggs, boxes and money.',
-    level: { a1: 'Add 1', a2: 'Take away 1', a3: 'Add 10', a4: 'Take away 10', a5: 'Add 5', a6: 'Take away 5', a7: 'Join tens and units', a8: 'Take the units off', a9: 'Add and make a new ten', a10: 'Subtract by breaking a ten', r10: 'Subtract up to 10', r20: 'Subtract up to 20', k1: 'Doubles', k2: 'Add 10', k3: 'Add 100', k4: 'Add 1,000', k5: 'Subtract 10', k6: 'Subtract 100', k7: 'Subtract 1,000', k8: 'Multiply by 10', k9: 'Multiply by 100' },
     gen: {
       anchorAddPrompt: 'How much is {a} + {step}?',
       anchorSubtractPrompt: 'How much is {a} − {step}?',

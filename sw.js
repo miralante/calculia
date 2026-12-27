@@ -759,6 +759,7 @@ var FILES = [
   './tools/mental-math-groups/strings.en.js',
   './tools/mental-math-groups/strings.es.js',
   './tools/mental-math-groups/styles.css',
+  './tools/mental-math-groups/model.js',
   './tools/mental-math-head/',
   './tools/mental-math-head/app.js',
   './tools/mental-math-head/data.js',
@@ -875,7 +876,6 @@ var FILES = [
   './assets/css/measures.css',
   // shared shell files added by scripts/dev/sync-sw-files.js
   './assets/js/mental-math-model.js',
-  './assets/js/mental-math-groups.js',
   './assets/js/mental-math-data.js',
   './assets/js/mental-math-activity.js',
   './assets/css/mental-math.css',

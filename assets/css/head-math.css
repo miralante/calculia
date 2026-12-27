@@ -11,7 +11,6 @@
 .visual-sign { font-size: var(--text-large); font-weight: 700; color: var(--color-text-soft); }
 .equation { margin: 0; color: var(--mod-razonamiento); font-size: var(--text-large); font-variant-numeric: tabular-nums; }
 .explanation { color: var(--color-text-soft) }
-#nextFact { align-self: center; }
 
 .emoji-large { font-size: 96px; }
 

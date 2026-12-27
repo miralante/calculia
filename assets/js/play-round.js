@@ -1,12 +1,13 @@
 /* ============================================================
    Calculia — The round of the activities with a mechanic of their own (placing pieces, ordering
-   panels, setting a clock). They do not ask one question with options, so they are not on the test
+   panels, setting a clock, writing a number). They do not ask one question with options, so they are not on the test
    of the flow (activity-flow-options.js), but their round is the same in all of them. This file has
    that round; the page has its mechanic.
 
      var round = App.playRound.create({
        toolId     storage key
        levels     function() -> the list of levels; each finished round goes up one
+                  (optional: without it the page names the level in start)
        items      function(level) -> the items of one round, already shuffled
        show       function(item, level): paints one item, with its mechanic
        reinforce  { titleKey, introKey }: the missed items are played again at the end of the
@@ -14,8 +15,10 @@
      })
 
      round.progress       the saved progress of the activity
-     round.start()        starts a round at the level its progress has reached
+     round.start(level)   starts a round at that level (an object with an id) or, without one,
+                          at the level its progress has reached
      round.solved()       the item on screen is done: one star, and «Siguiente»
+     round.offerNext()    shows «Siguiente» with no star: the item can be left undone
      round.miss()         notes the item on screen for the reinforcement
      round.replaying()    true while the missed items are played again
 
@@ -63,9 +66,13 @@
       paintStars();
     }
 
-    function start() {
+    function reachedLevel() {
       var levels = config.levels();
-      level = levels[Math.min(progress.completedRounds || 0, levels.length - 1)];
+      return levels[Math.min(progress.completedRounds || 0, levels.length - 1)];
+    }
+
+    function start(chosen) {
+      level = chosen || reachedLevel();
       items = config.items(level);
       index = 0;
       if (session) session.begin();
@@ -78,9 +85,11 @@
       progress.stars += 1;
       App.activityCore.save(config.toolId, progress);
       paintStars();
-      btnNext.classList.remove('hidden');
+      offerNext();
       btnNext.focus();
     }
+
+    function offerNext() { btnNext.classList.remove('hidden'); }
 
     function miss() { App.reinforce.add(level.id + ':' + index, current); }
 
@@ -108,7 +117,9 @@
     btnNext.addEventListener('click', next);
     paintStars();
 
-    return { progress: progress, start: start, solved: solved, miss: miss, replaying: replaying };
+    return {
+      progress: progress, start: start, solved: solved, offerNext: offerNext, miss: miss, replaying: replaying
+    };
   }
 
   App.playRound = { create: create };

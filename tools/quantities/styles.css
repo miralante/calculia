@@ -20,7 +20,7 @@
 .act-card--task { display: flex; flex-direction: column; align-items: center; gap: var(--espacio); text-align: center }
 .act-card--task h2 { margin: 0; color: var(--mod-razonamiento); font-size: var(--text-large); }
 
-#nextTask { align-self: center; }
+#btnNext { align-self: center; }
 
 .number-shown {
   font-size: 52px;

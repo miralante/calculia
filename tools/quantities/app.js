@@ -45,11 +45,6 @@
   var TOOL_ID = 'quantities';
   var $ = App.utils.$;
 
-  /* Persistent state */
-  var progress = App.storage.progressWith(TOOL_ID, { stars: 0 });
-
-  function save() { App.activityCore.save(TOOL_ID, progress); }
-  function paintStars() { App.activityCore.paintStars(progress, starsEl); }
   function show(el) { if (el) el.classList.remove('hidden'); }
   function hide(el) { if (el) el.classList.add('hidden'); }
 
@@ -57,27 +52,27 @@
   var menuScreen = $('#screenMenu');
   var taskScreen = $('#screenTest');
 
-  var starsEl = $('#stars');
-
   /* ============================================================
      Part 1 — the practices
      ============================================================ */
 
   /* Round state */
   var practice = null;
-  var round = [];
-  var index = 0;
   var case_ = null;           /* current question */
   var attempts = 0;
   var waitingCheck = true;
-  /* Reinforcement: see core in assets/js/feedback.js (App.reinforce).
-     fixedCase allows reusing paint() with an external case (the
-     reinforcement one); if null, paint() takes the current case. */
-  var fixedCase = null;
-  var reinforcement = App.reinforce.session({
-    titleKey: 'reinforceTitle',
-    introKey: 'reinforceIntro',
-    show: function (c) { showReinforce(c); paintReinforceProgress(); }
+  /* The round, its reinforcement, its bar and its end are the shared ones (assets/js/play-round.js).
+     The digits of each number come from DATA. They are not shuffled on purpose: the numbers get
+     bigger as the round goes on. */
+  var round = App.playRound.create({
+    toolId: TOOL_ID,
+    items: function (level) {
+      return (level.id === 'points' ? DATA.pointsDigits : DATA.wordDigits).map(function (digits) {
+        return GENERATORS[level.id](level.id, { digits: digits });
+      });
+    },
+    show: paint,
+    reinforce: { titleKey: 'reinforceTitle', introKey: 'reinforceIntro' }
   });
   /* Points game: the gaps the user has filled, and the ones the last
      check marked as wrong. A gap is numbered from the left: gap i
@@ -88,8 +83,6 @@
      it is picked, the chip shows as selected and the empty gaps as
      places to put it. */
   var pickedFromTray = false;
-
-  var rint = App.utils.rint;
 
   /* ----------- Points game: board and tray ----------- */
 
@@ -357,8 +350,8 @@
       return;
     }
     attempts += 1;
-    /* Reinforcement: register the first miss of the item. */
-    if (attempts === 1) App.reinforce.add(practice + ':' + case_.correct, case_);
+    /* The first miss of the item goes to the reinforcement. */
+    if (attempts === 1) round.miss();
     App.feedback.encourage($('#feedback'));
     $('#feedback').textContent = t('pointsWrongMarked') + ' ' + t('hintPoints');
     renderPointsBoard();
@@ -374,12 +367,8 @@
     $('#answerInput').value = '';
   }
 
-  function paint() {
-    /* If fixedCase is set (reinforcement case), use it; otherwise
-       keep the current case. fixedCase is cleared at the end of the
-       reinforcement. */
-    if (fixedCase) case_ = fixedCase;
-    fixedCase = null;
+  function paint(item) {
+    case_ = item;
     waitingCheck = true;
     attempts = 0;
     hideAllZones();
@@ -408,12 +397,8 @@
       show($('#listenBtn'));
     }
 
-    $('#progressFill').style.width = ((index / round.length) * 100) + '%';
-    $('#progressText').textContent = '';
-    $('#feedback').textContent = '';
     showFeedbackZone();
     show($('#checkAnswer'));
-    hide($('#nextTask'));
 
     /* The points game is tap-driven: there is nothing to type. */
     if (practice === 'points') return;
@@ -436,9 +421,8 @@
       correct();
     } else {
       attempts += 1;
-      /* Reinforcement: register the first miss of the item. The key
-         is stable because case_ is regenerated each round. */
-      if (attempts === 1) App.reinforce.add(practice + ':' + case_.correct, case_);
+      /* The first miss of the item goes to the reinforcement. */
+      if (attempts === 1) round.miss();
       App.feedback.encourage($('#feedback'));
       showSolution();
     }
@@ -485,8 +469,6 @@
   }
 
   function correct() {
-    progress.stars += 1;
-    save();
     /* Only the praise: the number is already on screen (or was just typed),
        so it is not written out again. */
     showFeedbackZone();
@@ -496,86 +478,25 @@
        own colour, so it is easier to see its groups. */
     if (practice === 'points') $('#pointsBoard').innerHTML = coloredDigits(case_.n);
     hide($('#checkAnswer'));
-    show($('#nextTask'));
-    $('#nextTask').focus();
-  }
-
-  function goNext() {
-    waitingCheck = false;
-    /* Mini-round: go to the next item of the reinforcement or close. */
-    if (reinforcement.active()) {
-      if (!reinforcement.nextItem()) {
-        closeRound();
-      }
-      return;
-    }
-    index += 1;
-    if (index < round.length) {
-      case_ = GENERATORS[practice](practice, round[index]);
-      paint();
-      return;
-    }
-    /* consume() fires the callback if there are misses. If not,
-       closeRound closes the normal round. */
-    var consume = App.reinforce.consume();
-    if (consume.length === 0) closeRound();
-  }
-
-  /* Closes the round and shows the final screen. Used both when
-     closing the normal round and when the reinforcement mini-round
-     ends (in that case consume's callback already started the
-     mini-round, and this runs only when the queue empties). */
-  function closeRound() {
-    /* The achievement screen is the only closing screen (see CLAUDE.md). The
-       old end-screen elements (#contexto, #explanation) are gone from the page,
-       so writing to them threw here and the round never reached the closing
-       screen: «Siguiente» on the last item did nothing. */
-    App.feedback.celebrate(t('roundComplete'), null, App.feedback.starsGoal(progress.stars));
-    switchTo(menuScreen);
+    round.solved();
   }
 
   /* ----------- Start a practice ----------- */
 
   function startPractice(id) {
     practice = id;
-    round = [];
-    if (id === 'points') {
-      /* One entry per number, from 4 digits up to 12. Not shuffled on
-         purpose: the numbers get bigger as the round goes on. */
-      round = DATA.pointsDigits.map(function (digits) { return { digits: digits }; });
-    } else {
-      /* Read and write: one entry per number, from 4 digits (thousands)
-         up to 9. Not shuffled on purpose: the numbers get bigger as the
-         round goes on, like the points game. */
-      round = DATA.wordDigits.map(function (digits) { return { digits: digits }; });
-    }
-    index = 0;
-    fixedCase = null;
-    reinforcement.begin();
-    case_ = GENERATORS[practice](practice, round[index]);
     switchTo(taskScreen);
-    paint();
-  }
-
-  function showReinforce(c) {
-    fixedCase = c;
-    paint();
-  }
-
-  function paintReinforceProgress() {
-    $('#progressText').textContent = t('progress', { current: reinforcement.position() + 1, stars: reinforcement.total() });
+    round.start({ id: id });
   }
 
   /* ----------- Screen switching -----------
-     One place decides which screen is visible, so the header star
-     counter and the scroll position are consistent whichever way the
-     person navigates. */
+     One place decides which screen is visible, so the scroll position is
+     consistent whichever way the person navigates. */
   var ALL_SCREENS = [menuScreen, taskScreen];
 
   function switchTo(screen) {
     ALL_SCREENS.forEach(function (s) { hide(s); });
     show(screen);
-    paintStars();
     window.scrollTo(0, 0);
   }
 
@@ -610,7 +531,6 @@
       check();
     }
   });
-  $('#nextTask').addEventListener('click', goNext);
   $('#pointsBoard').addEventListener('pointerdown', onBoardPointerDown);
   $('#pointsTray').addEventListener('pointerdown', onTrayPointerDown);
   /* Audio: reads the current number aloud. The single listen button
@@ -625,7 +545,6 @@
 
   function init() {
     App.i18n.apply();
-    paintStars();
     switchTo(menuScreen);
   }
 

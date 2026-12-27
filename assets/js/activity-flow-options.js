@@ -41,7 +41,8 @@
    its box), visualAria, legend (a line under the picture). options is
    [{ html, aria, correct }]; aria is only needed when the html does not read well. Instead of options: input { answer } (typedAnswers),
    and speak (the text read aloud, audio). explanationVisual is the picture of
-   the explanation after a right answer (socratic).
+   the explanation (socratic); it also comes with the hint, so it must not give the answer away.
+   solvedVisual is the picture that takes the place of visual once the answer is right.
    Above the slides, the line that names the activity (its icon and its name).
    It is left out when the activity carries the name the header already shows
    —the tool's own name— so the screen never repeats the title and its icon.
@@ -346,11 +347,13 @@
       if (menuFirst(config)) {
         $('#testBack').addEventListener('click', function () { ctx.openMenu(); });
         $('#newRound').addEventListener('click', function () { startRound(ctx); });
-        /* The slides have the same way back to the menu. */
-        var back = $('#introBack');
-        back.textContent = t(config.menuBackKey || 'ui.menuBack');
-        back.classList.remove('hidden');
-        back.addEventListener('click', function () { ctx.openMenu(); });
+        /* The slides, when there are any, have the same way back to the menu. */
+        var back = document.querySelector('#introBack');
+        if (back) {
+          back.textContent = t(config.menuBackKey || 'ui.menuBack');
+          back.classList.remove('hidden');
+          back.addEventListener('click', function () { ctx.openMenu(); });
+        }
       } else if (isRule(config)) {
         $('#reviewRule').addEventListener('click', function () { openRule(ctx); });
       } else if (config.review !== 'none') {

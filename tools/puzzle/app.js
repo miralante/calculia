@@ -101,5 +101,5 @@
     }
   }
 
-  $('#btnStart').addEventListener('click', round.start);
+  $('#btnStart').addEventListener('click', function () { round.start(); });
 })();

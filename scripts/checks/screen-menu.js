@@ -9,11 +9,12 @@
    check fails when an entry no longer has a menu (remove it) and when any other page breaks
    the rule. */
 
-/* The 10 pages with a menu of several activities, not yet split (slugs under tools/). */
+/* The pages with a menu of several activities, not yet split (slugs under tools/). The menu of
+   mental-math-groups is the three steps of its one activity, for the person to choose. */
 var LEGACY = [
   'operations', 'percent', 'problems', 'quantities',
   'temperature', 'wallet', 'linear-functions', 'operation-concepts', 'scale', 'shapes',
-  'count-numbers'
+  'count-numbers', 'mental-math-groups'
 ];
 
 /* The page types that may list activity cards. */

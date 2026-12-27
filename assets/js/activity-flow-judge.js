@@ -75,6 +75,7 @@
       ctx.save();
       ctx.paintStars();
     }
+    if (s.question.solvedVisual) $('#testVisual').innerHTML = s.question.solvedVisual;
     if (socratic) {
       if (hasExplanation(s.question)) {
         setExplanation(t('ui.rightPrefix'), s.question);

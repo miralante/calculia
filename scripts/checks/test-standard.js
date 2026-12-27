@@ -11,13 +11,9 @@
    Migrating a page means moving it to the engine and deleting its line here; the list only shrinks.
    */
 
-var PENDING = [
-  'clock', 'head-math-decompose', 'head-math-divide', 'head-math-steps', 'math-tables',
-  'mental-math-groups', 'puzzle', 'quantities', 'stories'
-];
+var PENDING = ['clock', 'math-tables', 'puzzle', 'quantities', 'stories'];
 
 var ENGINE = /activity-flow-options\.js/;
-var OWN_TEST = /head-math-activity\.js/;
 
 module.exports = function (ctx) {
   var fs = ctx.fs, path = ctx.path, ROOT = ctx.ROOT;
@@ -33,7 +29,7 @@ module.exports = function (ctx) {
     if (!fs.existsSync(file)) return;
     var src = fs.readFileSync(file, 'utf8');
     var engine = ENGINE.test(src);
-    var own = OWN_TEST.test(src) || /id="screenTest"/.test(src);
+    var own = /id="screenTest"/.test(src);
     if (!engine && !own) {
       // No test: a hub, a timer, a tool without questions. A page listed as pending must have one.
       if (pending[slug]) failures.push('tools/' + slug + ': ya no tiene test; quítala de PENDING en scripts/checks/test-standard.js');

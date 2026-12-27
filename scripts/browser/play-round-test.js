@@ -53,6 +53,33 @@ async function playRound(slug) {
       open: () => { all('#modes button')[1].click(); $('#learnStart').click(); },
       dirty: () => all('#options .correct, #options .encourage').length,
       finish: () => tryEach('#options .option-btn')
+    },
+    quantities: {
+      open: () => { $('#practiceGrid button').click(); },
+      dirty: () => all('#feedback .solution-text').length + $('#answerInput').value.length,
+      finish: async () => {
+        const answer = $('#answerInput');
+        answer.value = 'zzz';
+        $('#checkAnswer').click();
+        const words = $('#feedback .solution-words').textContent;
+        await acknowledge();
+        answer.value = words;
+        $('#checkAnswer').click();
+      }
+    },
+    'math-tables': {
+      open: () => {
+        $('#tableGrid button').click();
+        $('#entryPractice').click();
+        $('[data-channel="written"][data-order="random"]').click();
+      },
+      dirty: () => $('#explanationText').textContent.length + $('#divideInput').value.length,
+      finish: async () => {
+        const [a, b] = $('#quizPrompt').textContent.match(/\d+/g).map(Number);
+        const tried = async (value) => { $('#divideInput').value = String(value); $('#checkDivide').click(); await acknowledge(); };
+        await tried(a + b + 1);
+        await tried(a + b);
+      }
     }
   };
   const mechanic = mechanics[slug];
@@ -79,12 +106,12 @@ async function main() {
   const base = 'http://127.0.0.1:' + server.address().port;
   const browser = await chromium.launch({ args: ['--mute-audio'] });
   let failures = 0;
-  for (const slug of ['puzzle', 'stories', 'clock']) {
+  for (const [slug, query] of [['puzzle', ''], ['stories', ''], ['clock', ''], ['quantities', ''], ['math-tables', '?op=add']]) {
     const context = await browser.newContext({ serviceWorkers: 'block' });
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (error) => errors.push('script error: ' + error.message));
-    await page.goto(base + '/tools/' + slug + '/', { waitUntil: 'load' });
+    await page.goto(base + '/tools/' + slug + '/' + query, { waitUntil: 'load' });
     const { items, problems } = await page.evaluate(playRound, slug);
     const found = errors.concat(problems);
     if (found.length) failures += 1;

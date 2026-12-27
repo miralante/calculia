@@ -138,7 +138,7 @@ async function testProgressionAndAudio(browser, base) {
         `item ${i + 1}: the gaps should be replaced by the coloured number`);
       const coloured = await page.$$eval('#pointsBoard span[class^="dot-group-"]', els => els.length);
       assert.equal(coloured, digits.length, `item ${i + 1}: every digit should have a group colour`);
-      await page.locator('#nextTask').click();
+      await page.locator('#btnNext').click();
     }
     /* The round ends with the shared achievement screen: there is no
        #screenFinish any more (see closeRound in app.js). */
@@ -201,7 +201,7 @@ async function testDropOnOccupiedGapReturnsPoint(browser, base) {
       const digits = await readDigits(page);
       await placeCorrectly(page, digits);
       await page.locator('#checkAnswer').click();
-      await page.locator('#nextTask').click();
+      await page.locator('#btnNext').click();
     }
     const digits = await readDigits(page);
     const [first, second] = correctGaps(digits);

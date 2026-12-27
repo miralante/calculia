@@ -1,30 +1,20 @@
 /* ============================================================
-   Calculia — Cálculo de cabeza: the shared activity engine.
-   Used by the three activity pages (head-math-steps, head-math-decompose and
-   head-math-divide). Each page names its mode and the engine starts it. The data is in
-   assets/js/head-math-data.js.
+   Calculia — Cálculo de cabeza: the questions of its three activity pages (head-math-steps,
+   head-math-decompose and head-math-divide). Each page names its mode and calls
+   App.headMathActivity.start(mode). The data is in assets/js/head-math-data.js.
+
+   The test is the standard one of the flow (assets/js/activity-flow-options.js, socratic): this
+   file makes the operations of a round, their dots and their options. None of the pages has slides:
+   'steps' starts at the menu, where the person picks the size of the step, and the other two start
+   at the first question.
    ============================================================ */
 (function () {
   'use strict';
 
-  var TOOL_ID = 'head-math';
-  var $ = App.utils.$;
-  var progress = App.storage.get(TOOL_ID);
-  var mode = null;    // 'steps' | 'decompose' | 'divide'
-  var step = null;    // chosen step size (steps mode only)
-  var round = [];     // items: { a, b, sym } with sym '+' or '−' (steps),
-                      // '+' (decompose) or '÷' (divide)
-  var index = 0;
-  var attempts = 0;
-
-  if (typeof progress.stars !== 'number') progress.stars = 0;
-
-  function saveProgress() { App.storage.set(TOOL_ID, progress); }
-  function show(element) { element.classList.remove('hidden'); }
-  function hide(element) { element.classList.add('hidden'); }
   var rint = App.utils.rint;
+  function t(key, params) { return App.i18n.t(key, params); }
 
-
+  /* An item is { a, b, sym }, with sym '+' or '−' (steps), '+' (decompose) or '÷' (divide). */
   function itemResult(item) {
     if (item.sym === '÷') return item.a / item.b;
     if (item.sym === '−') return item.a - item.b;
@@ -32,28 +22,18 @@
   }
 
   /* Steps of 5 and 10 are drawn and counted in rows instead of one by one. */
-  function stepsInRows(item) { return mode === 'steps' && item.b >= 5; }
+  function stepsInRows(mode, item) { return mode === 'steps' && item.b >= 5; }
 
-  /* i18n key suffix for the hint/explanation of the current question. */
-  function keySuffix(item) {
-    if (mode === 'steps') {
-      var base = item.sym === '+' ? 'StepsAdd' : 'StepsSubtract';
-      return stepsInRows(item) ? base + 'Row' : base;
-    }
+  /* i18n key suffix for the hint, the explanation and the picture of an item. */
+  function keySuffix(mode, item) {
     if (mode === 'decompose') return 'Decompose';
     if (mode === 'divide') return 'Divide';
-    return '';
+    return (item.sym === '+' ? 'StepsAdd' : 'StepsSubtract') + (stepsInRows(mode, item) ? 'Row' : '');
   }
 
   function itemValues(item) {
     var toTen = 10 - item.a;
-    return {
-      a: item.a,
-      b: item.b,
-      result: itemResult(item),
-      toTen: toTen,
-      rest: item.b - toTen
-    };
+    return { a: item.a, b: item.b, result: itemResult(item), toTen: toTen, rest: item.b - toTen };
   }
 
   /* ---- Dots visuals ---- */
@@ -182,19 +162,20 @@
     container.appendChild(line);
   }
 
-  function renderVisual(container, item, showTotal) {
-    container.innerHTML = '';
-    container.setAttribute('aria-label', App.i18n.t('visual' + keySuffix(item), itemValues(item)));
+  /* The picture of an item as HTML. With showTotal it also shows the result. */
+  function visualHtml(mode, item, showTotal) {
+    var container = document.createElement('div');
     if (mode === 'divide') renderDivideVisual(container, item);
     else if (mode === 'decompose') renderDecomposeVisual(container, item, showTotal);
-    else if (stepsInRows(item)) renderStepsRowVisual(container, item, showTotal);
+    else if (stepsInRows(mode, item)) renderStepsRowVisual(container, item, showTotal);
     else if (item.sym === '−') renderSubtractVisual(container, item);
     else renderAddVisual(container, item, showTotal);
+    return container.innerHTML;
   }
 
   /* ---- Round generation ---- */
 
-  function stepsRound() {
+  function stepsRound(step) {
     var items = [];
     var inRows = step >= 5;
     for (var i = 0; i < HEAD_MATH_DATA.perRound; i += 1) {
@@ -204,7 +185,7 @@
       else base = subtract ? rint(step, HEAD_MATH_DATA.stepBaseMax) : rint(1, HEAD_MATH_DATA.stepBaseMax);
       items.push({ a: base, b: step, sym: subtract ? '−' : '+' });
     }
-    return App.utils.shuffle(items);
+    return items;
   }
 
   function divideRound() {
@@ -225,133 +206,63 @@
     return App.utils.shuffle(pairs).slice(0, HEAD_MATH_DATA.perRound);
   }
 
-  /* ---- Quiz screen ---- */
+  /* ---- The questions ---- */
 
-  function answerOptions(item) {
+  /* The right answer and two near ones: one step away first, then one or two units away. */
+  function answerOptions(mode, item) {
     var correct = itemResult(item);
     var stepSize = 1;
     if (mode === 'divide') stepSize = HEAD_MATH_DATA.divide.divisor;
-    else if (stepsInRows(item)) stepSize = item.b;
-    var candidates = [correct - stepSize, correct + stepSize, correct - 1, correct + 1, correct - 2, correct + 2];
-    var options = [correct];
-    candidates.forEach(function (value) {
-      if (options.length < 3 && value >= 0 && options.indexOf(value) === -1) options.push(value);
+    else if (stepsInRows(mode, item)) stepSize = item.b;
+    var values = [correct];
+    [correct - stepSize, correct + stepSize, correct - 1, correct + 1, correct - 2, correct + 2].forEach(function (value) {
+      if (values.length < 3 && value >= 0 && values.indexOf(value) === -1) values.push(value);
     });
-    return App.utils.shuffle(options);
+    return values.map(function (value) { return { html: String(value), correct: value === correct }; });
   }
 
-  function renderQuiz() {
-    var item = round[index];
-    attempts = 0;
-    $('#progressFill').style.width = ((index / round.length) * 100) + '%';
-    $('#progressText').textContent = '';
-    $('#quizPrompt').textContent = '';
-    renderVisual($('#quizVisual'), item, false);
-    $('#feedback').textContent = '';
-    $('#explanation').textContent = '';
-    hide($('#explanation'));
-    hide($('#nextFact'));
-    var options = $('#options');
-    options.innerHTML = '';
-    var choices = answerOptions(item).map(function (v) { return { value: v, label: String(v) }; });
-    choices.forEach(function (choice) {
-      var button = App.buttons.create('btn option-btn');
-      button.textContent = choice.label;
-      button.addEventListener('click', function () { checkAnswer(item, choice.value, button); });
-      options.appendChild(button);
-    });
+  function makeQuestion(mode, item) {
+    var suffix = keySuffix(mode, item);
+    var values = itemValues(item);
+    return {
+      prompt: item.a + ' ' + item.sym + ' ' + item.b + ' = ?',
+      visual: visualHtml(mode, item, false),
+      visualAria: t('visual' + suffix, values),
+      hint: function (chosen) { return t('hint' + suffix, Object.assign({ elegida: chosen }, values)); },
+      explanation: t('explain' + suffix, values),
+      solvedVisual: visualHtml(mode, item, true),
+      options: answerOptions(mode, item)
+    };
   }
 
-  function checkAnswer(item, value, button) {
-    var feedback = $('#feedback');
-    var correct = itemResult(item);
-    if (value !== correct) {
-      attempts += 1;
-      button.disabled = true;
-      App.feedback.encourage(feedback, App.feedback.hintText(function (chosen) {
-        return App.i18n.t('hint' + keySuffix(item), Object.assign({ elegida: chosen }, itemValues(item)));
-      }, button ? button.textContent : ''));
-      App.feedback.lockUntilAck($('#options').querySelectorAll('button'), feedback, null, feedback);
-      return;
-    }
-    progress.stars += 1;
-    saveProgress();
-    App.chrome.paintStars(progress.stars, $('#stars'));
-    App.feedback.success(feedback);
-    renderVisual($('#quizVisual'), item, true);
-    $('#explanation').textContent = App.i18n.t('explain' + keySuffix(item), itemValues(item));
-    show($('#explanation'));
-    $('#options').querySelectorAll('button').forEach(function (option) { option.disabled = true; });
-    show($('#nextFact'));
-    $('#nextFact').focus();
-  }
-
-  function nextFact() {
-    index += 1;
-    if (index < round.length) {
-      renderQuiz();
-      return;
-    }
-    hide($('#screenTest'));
-    App.feedback.celebrate(App.i18n.t('core.roundComplete'), null, App.feedback.starsGoal(progress.stars));
-  }
-
-  /* ---- Navigation ---- */
-
-  function showOnly(id) {
-    ['#screenLevels', '#screenTest'].forEach(function (screen) {
-      if (screen === id) show($(screen));
-      else hide($(screen));
+  /* The menu of 'steps': one entry per step size. */
+  function stepEntries() {
+    return HEAD_MATH_DATA.stepLevels.map(function (step) {
+      return {
+        id: 'step' + step,
+        step: step,
+        picto: '🔢',
+        name: function () { return t('stepLevel', { n: step }); },
+        detail: function () { return ''; }
+      };
     });
   }
 
-  function startRound() {
-    if (mode === 'steps') round = stepsRound();
-    else if (mode === 'decompose') round = decomposeRound();
-    else round = divideRound();
-    index = 0;
-    showOnly('#screenTest');
-    renderQuiz();
-  }
-
-  /* The level picker screen holds the step-size buttons for "count in
-     your head". decompose and divide have no picker and call startRound
-     straight from the menu. */
-  function openStepPicker() {
-    var grid = $('#levelGrid');
-    grid.innerHTML = '';
-    HEAD_MATH_DATA.stepLevels.forEach(function (value) {
-      var button = App.buttons.create('btn-activity');
-      button.innerHTML = '<span class="picto" aria-hidden="true">🔢</span><span>' +
-        App.i18n.t('stepLevel', { n: value }) + '</span>';
-      button.addEventListener('click', function () {
-        step = value;
-        startRound();
-      });
-      grid.appendChild(button);
+  function start(mode) {
+    App.activityFlow.setup({
+      toolId: 'head-math',
+      test: 'options',
+      socratic: true,
+      review: 'none',
+      testVisualClass: 'visual-card',
+      activities: mode === 'steps' ? stepEntries() : undefined,
+      buildRound: function (def) {
+        if (mode === 'steps') return stepsRound(def.step);
+        return mode === 'decompose' ? decomposeRound() : divideRound();
+      },
+      makeQuestion: function (item) { return makeQuestion(mode, item); }
     });
-    showOnly('#screenLevels');
   }
-
-  function init() {
-    App.i18n.apply();
-    App.chrome.paintStars(progress.stars, $('#stars'));
-    $('#nextFact').addEventListener('click', nextFact);
-  }
-
-  /* The page names its mode: "steps" opens the step picker, the others start the round. */
-  function start(id) {
-    mode = id;
-    if (mode === 'steps') openStepPicker();
-    else startRound();
-  }
-
-  document.addEventListener('DOMContentLoaded', init);
-  /* End screen: the only button is "Volver al inicio", which goes back
-     to the Calculia landing. The end screen is a closing card, not a
-     second menu: picking another activity is a tap away on the home
-     page, so it does not need its own button here. */
 
   App.headMathActivity = { start: start };
-
 })();

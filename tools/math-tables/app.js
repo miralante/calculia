@@ -25,18 +25,15 @@
 
   var TOOL_ID = 'math-tables';
   var $ = App.utils.$;
-  var progress = App.storage.get(TOOL_ID);
   var mode = null;    // 'add' | 'multiply' | 'subtract' | 'divide'
   var table = null;   // chosen table number
-  var round = [];     // items: { a, b, sym } with sym '+' or '×' or '−' or '÷'
-  var index = 0;
-  var attempts = 0;
+  var current = null; // the item on screen: { a, b, sym } with sym '+' or '×' or '−' or '÷'
   var channel = 'written';   // 'written' | 'audio': how the question reaches the user
   var order = 'random';      // 'sequential' | 'random': the order of the facts in a round
 
-  if (typeof progress.stars !== 'number') progress.stars = 0;
+  /* The round, its bar, its stars and its end are the shared ones (assets/js/play-round.js). */
+  var round = App.playRound.create({ toolId: TOOL_ID, items: tablesRound, show: renderQuiz });
 
-  function saveProgress() { App.storage.set(TOOL_ID, progress); }
   function show(element) { element.classList.remove('hidden'); }
   function hide(element) { element.classList.add('hidden'); }
 
@@ -235,11 +232,8 @@
 
   /* ---- Quiz screen ---- */
 
-  function renderQuiz() {
-    var item = round[index];
-    attempts = 0;
-    $('#progressFill').style.width = ((index / round.length) * 100) + '%';
-    $('#progressText').textContent = '';
+  function renderQuiz(item) {
+    current = item;
     /* The question has no balls: they come in the help block, after a try (right or wrong). */
     $('#quizVisual').classList.add('hidden');
     $('#quizVisual').innerHTML = '';
@@ -253,19 +247,17 @@
       $('#quizPrompt').textContent = equationText(item, false) + ' = ?';
       $('#quizReplay').classList.add('hidden');
     }
-    $('#feedback').textContent = '';
     clearHelp();
-    hide($('#nextFact'));
     $('#restLine').classList.add('hidden');
 
-    renderInputAnswer(item);
+    renderInputAnswer();
   }
 
   /* Free-text input for every operation. The input clears and
      re-focuses on every new question, because most users will leave
      the previous answer in place if we don't reset it. Enter in the
      input clicks "check" for keyboard-only users. */
-  function renderInputAnswer(item) {
+  function renderInputAnswer() {
     var options = $('#options');
     options.innerHTML = '';
     options.classList.add('hidden');
@@ -296,7 +288,6 @@
     var feedback = $('#feedback');
     var correct = itemResult(item);
     if (value !== correct) {
-      attempts += 1;
       if (button) button.disabled = true;
       App.feedback.encourage(feedback);
       showHelp(App.feedback.hintText(function (chosen) {
@@ -307,12 +298,9 @@
       /* The answer box is locked until «Entendido», but the person can always
          move on: «Siguiente» is offered after a wrong try too, so an answer
          they do not know never blocks the round. */
-      show($('#nextFact'));
+      round.offerNext();
       return;
     }
-    progress.stars += 1;
-    saveProgress();
-    $('#stars').textContent = '';
     App.feedback.success(feedback);
     if (isAudio()) $('#quizPrompt').textContent = equationText(item, true);
     /* For division, the explanation text reflects the remainder; for
@@ -337,12 +325,11 @@
       restEl.appendChild(num);
       restEl.classList.remove('hidden');
     }
-    show($('#nextFact'));
-    $('#nextFact').focus();
+    round.solved();
   }
 
   function checkDivideAnswer() {
-    var item = round[index];
+    var item = current;
     var raw = $('#divideInput').value;
     var value = parseInt(raw, 10);
     if (isNaN(value) || value < 0) {
@@ -353,17 +340,6 @@
       return;
     }
     checkAnswer(item, value, null);
-  }
-
-  function nextFact() {
-    index += 1;
-    if (index < round.length) {
-      renderQuiz();
-      return;
-    }
-    hide($('#testQuiz'));
-    hide($('#screenTest'));
-    App.feedback.celebrate(App.i18n.t('core.roundComplete'), null, App.feedback.starsGoal(progress.stars));
   }
 
   /* ---- Navigation ---- */
@@ -401,27 +377,13 @@
     return true;
   };
 
-  /* Between rounds the input becomes disabled (see checkAnswer). Reset
-     it back to enabled for the next round so it accepts input again. */
-  function resetInputControls() {
-    var input = $('#divideInput');
-    if (input) input.disabled = false;
-    var btn = $('#checkDivide');
-    if (btn) btn.disabled = false;
-  }
-
   /* The four practice modules of the learn screen (written or audio, in
      order or random). The button carries both choices in data attributes. */
-  var lastPractice = null;
   function startPractice(button) {
-    lastPractice = button;
     channel = button.getAttribute('data-channel');
     order = button.getAttribute('data-order');
-    round = tablesRound();
-    index = 0;
-    resetInputControls();
     showOnly('#testQuiz');
-    renderQuiz();
+    round.start({ id: mode + table });
   }
 
   /* The entry of a table: two choices, see the table or practise it. */
@@ -500,7 +462,6 @@
 
   function init() {
     App.i18n.apply();
-    $('#stars').textContent = '';
     mode = operationFromUrl();
     if (!mode) {
       window.location.replace('../../');
@@ -523,11 +484,10 @@
     App.utils.$$('#practiceModes [data-channel]').forEach(function (button) {
       button.addEventListener('click', function () { startPractice(button); });
     });
-    $('#quizReplay').addEventListener('click', function () { speakItem(round[index]); });
+    $('#quizReplay').addEventListener('click', function () { speakItem(current); });
     /* «← Volver a las tablas» leaves the demo and goes back to the table picker,
        the same place as «← Elegir otra tabla» below the list of operations. */
     $('#demoBack').addEventListener('click', showLearnList);
-    $('#nextFact').addEventListener('click', nextFact);
 
     /* Division input-row wiring. The input's "Enter" key counts as a
        click on the check button so keyboard-only users are not stuck
