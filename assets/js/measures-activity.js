@@ -106,13 +106,9 @@
       var pair = twoRungs(nv.id + ladder.id, ladder, MEASURES_DATA.maxSteps);
       var steps = stepsBetween(ladder, pair[0], pair[1]);
       return {
-        prompt: App.i18n.t('gen.stepsApart')
-          .replace(/\{big\}/g, unitName(pair[0]))
-          .replace(/\{small\}/g, unitName(pair[1])),
+        prompt: App.i18n.t('gen.stepsApart', { big: unitName(pair[0]), small: unitName(pair[1]) }),
         visual: ladderHtml(ladder, pair[0], pair[1]),
-        visualAria: App.i18n.t('gen.ladderAria')
-          .replace(/\{big\}/g, unitName(pair[0]))
-          .replace(/\{small\}/g, unitName(pair[1])),
+        visualAria: App.i18n.t('gen.ladderAria', { big: unitName(pair[0]), small: unitName(pair[1]) }),
         legend: App.i18n.t('gen.stepsHint'),
         hint: App.i18n.t('gen.socraticSteps'),
         /* Counting the rungs instead of the gaps between them gives one
@@ -128,13 +124,9 @@
       var steps = stepsBetween(ladder, pair[0], pair[1]);
       var answer = factorFor(steps);
       return {
-        prompt: App.i18n.t('gen.stepFactor')
-          .replace(/\{small\}/g, unitPlural(pair[1]))
-          .replace(/\{big\}/g, unitName(pair[0])),
+        prompt: App.i18n.t('gen.stepFactor', { small: unitPlural(pair[1]), big: unitName(pair[0]) }),
         visual: ladderHtml(ladder, pair[0], pair[1]),
-        visualAria: App.i18n.t('gen.ladderAria')
-          .replace(/\{big\}/g, unitName(pair[0]))
-          .replace(/\{small\}/g, unitName(pair[1])),
+        visualAria: App.i18n.t('gen.ladderAria', { big: unitName(pair[0]), small: unitName(pair[1]) }),
         legend: App.i18n.t('gen.factorHint'),
         hint: App.i18n.t('gen.socraticFactor'),
         /* Multiplying by ten times the number of steps, instead of by ten
@@ -154,14 +146,9 @@
       var n = App.utils.drawRound(nv.id + 'many', MEASURES_DATA.ladderAmounts);
       var answer = n * factorFor(steps);
       return {
-        prompt: App.i18n.t('gen.ladderConvert')
-          .replace(/\{n\}/g, n)
-          .replace(/\{big\}/g, unitPlural(pair[0]))
-          .replace(/\{small\}/g, unitPlural(pair[1])),
+        prompt: App.i18n.t('gen.ladderConvert', { n: n, big: unitPlural(pair[0]), small: unitPlural(pair[1]) }),
         visual: ladderHtml(ladder, pair[0], pair[1]),
-        visualAria: App.i18n.t('gen.ladderAria')
-          .replace(/\{big\}/g, unitName(pair[0]))
-          .replace(/\{small\}/g, unitName(pair[1])),
+        visualAria: App.i18n.t('gen.ladderAria', { big: unitName(pair[0]), small: unitName(pair[1]) }),
         legend: App.i18n.t('gen.convertHint'),
         hint: App.i18n.t('gen.socraticConvert'),
         /* One step too many or too few is what actually goes wrong. */

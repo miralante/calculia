@@ -12,7 +12,6 @@
   'use strict';
 
   var t = App.i18n.t;
-  var fill = App.utils.fill;
   var rint = App.utils.rint;
   var P = App.parity;
 
@@ -38,8 +37,8 @@
     var evens = [], odds = [];
     for (var k = 0; k <= SEQ_MAX; k += 1) (isEven(k) ? evens : odds).push(String(k));
     return '<div class="parity-review">' +
-      '<p class="parity-review-line">' + fill(t('reviewEven'), { list: evens.join(', ') }) + '</p>' +
-      '<p class="parity-review-line">' + fill(t('reviewOdd'), { list: odds.join(', ') }) + '</p>' +
+      '<p class="parity-review-line">' + t('reviewEven', { list: evens.join(', ') }) + '</p>' +
+      '<p class="parity-review-line">' + t('reviewOdd', { list: odds.join(', ') }) + '</p>' +
       '</div>';
   }
 
@@ -219,7 +218,7 @@
 
   function question(item) {
     return {
-      prompt: fill(t('parityPrompt'), { a: format(item.a) }),
+      prompt: t('parityPrompt', { a: format(item.a) }),
       hint: hintFor(item),
       visual: item.block.kind === 'dots' ? P.dotsHtml(item.a) : '',
       visualAria: item.block.kind === 'dots' ? String(item.a) : '',
@@ -258,7 +257,7 @@
     }
     var a = part(n1);
     var b = part(n2);
-    return fill(t('reminderExample'), { n1: a.n, d1: a.d, p1: a.p, n2: b.n, d2: b.d, p2: b.p });
+    return t('reminderExample', { n1: a.n, d1: a.d, p1: a.p, n2: b.n, d2: b.d, p2: b.p });
   }
 
   /* A set of numbered balls, one colour per parity (the colours of the sets and the examples). */

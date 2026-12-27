@@ -232,7 +232,7 @@
     moneyButtons = {};
     levelP.cents.slice().sort(function (a, b) { return b - a; }).forEach(function (cent) {
       var btn = createToken(cent, true);
-      btn.setAttribute('aria-label', App.i18n.t('addMoney').replace('{d}', ariaMoney(cent)));
+      btn.setAttribute('aria-label', App.i18n.t('addMoney', { d: ariaMoney(cent) }));
       btn.addEventListener('click', function () { addMoney(cent); });
       moneyEl.appendChild(btn);
       moneyButtons[cent] = btn;
@@ -244,7 +244,7 @@
   }
 
   function paintTotal() {
-    totalPlacedEl.textContent = App.i18n.t('placed').replace('{total}', format(placedTotal()));
+    totalPlacedEl.textContent = App.i18n.t('placed', { total: format(placedTotal()) });
   }
 
   function paintPayProgress() {
@@ -263,9 +263,7 @@
     btnNextPay.classList.add('hidden');
     btnCheck.disabled = false;
     productEl.textContent = item.picto;
-    priceTextEl.textContent = App.i18n.t('costs')
-      .replace('{name}', item.name)
-      .replace('{price}', format(item.priceCent));
+    priceTextEl.textContent = App.i18n.t('costs', { name: item.name, precio: format(item.priceCent) });
     clearPayHint();
     paintTotal();
     paintPayProgress();
@@ -323,8 +321,7 @@
       text = App.i18n.t(missing ? 'missingMoney1' : 'tooMuchMoney1');
     } else {
       var diff = Math.abs(target - placed);
-      text = App.i18n.t(missing ? 'missingMoney2' : 'tooMuchMoney2')
-        .replace('{dif}', spoken(diff));
+      text = App.i18n.t(missing ? 'missingMoney2' : 'tooMuchMoney2', { dif: spoken(diff) });
     }
     payFeedbackEl.textContent = text;
     payFeedbackEl.className = 'feedback encourage';

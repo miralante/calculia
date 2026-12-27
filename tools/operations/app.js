@@ -171,11 +171,9 @@
           '<span class="stop-num">' + v + '</span></span>';
       }
       return {
-        prompt: App.i18n.t(nv.dir === 'up' ? 'gen.walkUp' : 'gen.walkDown')
-          .replace(/\{from\}/g, w.from).replace(/\{step\}/g, w.step),
+        prompt: App.i18n.t(nv.dir === 'up' ? 'gen.walkUp' : 'gen.walkDown', { from: w.from, step: w.step }),
         visual: html + '</span></div>',
-        visualAria: App.i18n.t('gen.lineAria')
-          .replace(/\{from\}/g, w.from).replace(/\{step\}/g, w.step),
+        visualAria: App.i18n.t('gen.lineAria', { from: w.from, step: w.step }),
         legend: App.i18n.t('gen.walkHint'),
         hint: App.i18n.t('gen.socraticWalk'),
         /* Forgetting the sign and answering as if you had started at zero
@@ -191,17 +189,13 @@
       var p = App.utils.drawRound(nv.id, DATA.pairs);
       var total = p.a * p.b;
       return {
-        prompt: App.i18n.t('gen.commute')
-          .replace(/\{first\}/g, times(p.a, p.b))
-          .replace(/\{total\}/g, total)
-          .replace(/\{second\}/g, times(p.b, p.a)),
+        prompt: App.i18n.t('gen.commute', { first: times(p.a, p.b), total: total, second: times(p.b, p.a) }),
         visual: '<div class="calc-stage">' +
           block(p.a, p.b, times(p.a, p.b) + ' = ' + total, 1) +
           '<span class="calc-sign" aria-hidden="true">=</span>' +
           block(p.b, p.a, times(p.b, p.a) + ' = ?', 2) +
           '</div>',
-        visualAria: App.i18n.t('gen.commuteAria')
-          .replace(/\{a\}/g, p.a).replace(/\{b\}/g, p.b),
+        visualAria: App.i18n.t('gen.commuteAria', { a: p.a, b: p.b }),
         legend: App.i18n.t('gen.commuteHint'),
         hint: App.i18n.t('gen.socraticCommute'),
         /* The two real mistakes: adding instead of multiplying, and
@@ -217,17 +211,14 @@
       var left = s.a * s.cut;
       var right = s.a * rest;
       return {
-        prompt: App.i18n.t('gen.howMuch').replace(/\{op\}/g, times(s.a, s.b)),
+        prompt: App.i18n.t('gen.howMuch', { op: times(s.a, s.b) }),
         visual: '<div class="calc-stage">' +
           block(s.a, s.cut, times(s.a, s.cut) + ' = ' + left, 1) +
           '<span class="calc-sign" aria-hidden="true">+</span>' +
           block(s.a, rest, times(s.a, rest) + ' = ' + right, 2) +
           '</div>',
-        visualAria: App.i18n.t('gen.splitAria')
-          .replace(/\{a\}/g, s.a).replace(/\{b\}/g, s.b)
-          .replace(/\{cut\}/g, s.cut).replace(/\{rest\}/g, rest),
-        legend: App.i18n.t('gen.splitHint')
-          .replace(/\{left\}/g, left).replace(/\{right\}/g, right),
+        visualAria: App.i18n.t('gen.splitAria', { a: s.a, b: s.b, cut: s.cut, rest: rest }),
+        legend: App.i18n.t('gen.splitHint', { left: left, right: right }),
         hint: App.i18n.t('gen.socraticSplit'),
         options: pickOptions(left + right, [left + right - s.a, left + right + s.a, left])
       };
@@ -242,16 +233,14 @@
       var left = tens * m.b;
       var right = units * m.b;
       return {
-        prompt: App.i18n.t('gen.howMuch').replace(/\{op\}/g, times(m.a, m.b)),
+        prompt: App.i18n.t('gen.howMuch', { op: times(m.a, m.b) }),
         visual: '<div class="calc-stage">' +
           block(m.b, tens, times(tens, m.b) + ' = ' + left, 1) +
           '<span class="calc-sign" aria-hidden="true">+</span>' +
           block(m.b, units, times(units, m.b) + ' = ' + right, 2) +
           '</div>',
-        visualAria: App.i18n.t('gen.splitTensAria')
-          .replace(/\{a\}/g, m.a).replace(/\{tens\}/g, tens).replace(/\{units\}/g, units),
-        legend: App.i18n.t('gen.splitHint')
-          .replace(/\{left\}/g, left).replace(/\{right\}/g, right),
+        visualAria: App.i18n.t('gen.splitTensAria', { a: m.a, tens: tens, units: units }),
+        legend: App.i18n.t('gen.splitHint', { left: left, right: right }),
         hint: App.i18n.t('gen.socraticSplitTens'),
         options: pickOptions(left + right, [left + right - m.b, left + right + m.b, left])
       };
@@ -262,11 +251,9 @@
       var s = App.utils.drawRound(nv.id, DATA.shares);
       var each = s.total / s.groups;
       return {
-        prompt: App.i18n.t('gen.share')
-          .replace(/\{total\}/g, s.total).replace(/\{groups\}/g, s.groups),
+        prompt: App.i18n.t('gen.share', { total: s.total, groups: s.groups }),
         visual: '<div class="calc-stage">' + groupsHtml(s.groups, each, 1) + '</div>',
-        visualAria: App.i18n.t('gen.shareAria')
-          .replace(/\{groups\}/g, s.groups).replace(/\{each\}/g, each),
+        visualAria: App.i18n.t('gen.shareAria', { groups: s.groups, each: each }),
         legend: App.i18n.t('gen.shareHint'),
         hint: App.i18n.t('gen.socraticShare'),
         options: numberOptions(each)
@@ -280,11 +267,9 @@
       var g = App.utils.drawRound(nv.id, DATA.groups);
       var count = g.total / g.size;
       return {
-        prompt: App.i18n.t('gen.groups')
-          .replace(/\{total\}/g, g.total).replace(/\{size\}/g, g.size),
+        prompt: App.i18n.t('gen.groups', { total: g.total, size: g.size }),
         visual: '<div class="calc-stage stage-stack">' + groupsHtml(count, g.size, 2) + '</div>',
-        visualAria: App.i18n.t('gen.groupsAria')
-          .replace(/\{count\}/g, count).replace(/\{size\}/g, g.size),
+        visualAria: App.i18n.t('gen.groupsAria', { count: count, size: g.size }),
         legend: App.i18n.t('gen.groupsHint'),
         hint: App.i18n.t('gen.socraticGroups'),
         options: numberOptions(count)
@@ -321,7 +306,7 @@
       var right = parens ? (o.a + o.b) * o.c : o.a + o.b * o.c;
       var other = parens ? o.a + o.b * o.c : (o.a + o.b) * o.c;
       return {
-        prompt: App.i18n.t('gen.howMuch').replace(/\{op\}/g, expression(o, parens)),
+        prompt: App.i18n.t('gen.howMuch', { op: expression(o, parens) }),
         visual: '<div class="calc-stage"><span class="expression">' +
           expression(o, parens) + '</span></div>',
         visualAria: expression(o, parens),
@@ -348,11 +333,11 @@
         var k = App.utils.rint(2, [5, 4, 3][nv.lugar]);
         var n = k * 10;
         return {
-          prompt: App.i18n.t('gen.canjeDirecto' + nv.lugar).replace('{n}', n),
+          prompt: App.i18n.t('gen.canjeDirecto' + nv.lugar, { n: n }),
           visual: '<div class="blocks">' +
             repeatHtml('<span class="trade-group">' + repeatHtml(blocks[nv.lugar], 10) + '</span>', k) +
             '</div><p class="act-hint">' + hint + '</p>',
-          visualAria: App.i18n.t('gen.canjeAriaDirecto').replace('{k}', k),
+          visualAria: App.i18n.t('gen.canjeAriaDirecto', { k: k }),
           legend: legendPlace(),
           hint: App.i18n.t('gen.socraticTradeUp'),
           options: pickPlaceOptions(k, [n, k + 1, k - 1])
@@ -360,11 +345,11 @@
       }
       var kInv = App.utils.rint(2, 9);
       return {
-        prompt: App.i18n.t('gen.canjeInverso' + nv.lugar).replace('{k}', kInv),
+        prompt: App.i18n.t('gen.canjeInverso' + nv.lugar, { k: kInv }),
         visual: '<div class="blocks"><span class="blocks-group">' +
           repeatHtml(blocks[nv.lugar + 1], kInv) +
           '</span></div><p class="act-hint">' + hint + '</p>',
-        visualAria: App.i18n.t('gen.canjeAriaInverso').replace('{k}', kInv),
+        visualAria: App.i18n.t('gen.canjeAriaInverso', { k: kInv }),
         legend: legendPlace(),
         hint: App.i18n.t('gen.socraticTradeDown'),
         options: pickPlaceOptions(kInv * 10, [kInv, kInv * 10 + 10, (kInv - 1) * 10])

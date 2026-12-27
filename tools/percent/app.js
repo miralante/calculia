@@ -158,7 +158,7 @@
     var html = '<div class="plan"><div class="plan-row">';
     for (var i = 0; i < squares; i++) html += '<span class="plan-cell"></span>';
     return html + '</div><p class="plan-key">' +
-      App.i18n.t('gen.scaleKey').replace(/\{unit\}/g, unit) + '</p></div>';
+      App.i18n.t('gen.scaleKey', { unit: unit }) + '</p></div>';
   }
 
   var GENERATORS = {
@@ -169,7 +169,7 @@
       return {
         prompt: App.i18n.t('gen.whatPercent'),
         visual: hundredGrid(value),
-        visualAria: App.i18n.t('gen.gridAria').replace(/\{n\}/g, value),
+        visualAria: App.i18n.t('gen.gridAria', { n: value }),
         legend: App.i18n.t('gen.percentHint'),
         hint: App.i18n.t('gen.socraticReadPercent'),
         options: pickOptions(value, [value + nv.step, value - nv.step, 100 - value], '%')
@@ -183,13 +183,13 @@
         return v !== value;
       })).slice(0, 2);
       return {
-        prompt: App.i18n.t('gen.whichGrid').replace(/\{n\}/g, value),
+        prompt: App.i18n.t('gen.whichGrid', { n: value }),
         legend: App.i18n.t('gen.percentHint'),
         hint: App.i18n.t('gen.socraticPickPercent'),
         options: App.utils.shuffle([value].concat(others).map(function (v) {
           return {
             html: hundredGrid(v),
-            aria: App.i18n.t('gen.gridAria').replace(/\{n\}/g, v),
+            aria: App.i18n.t('gen.gridAria', { n: v }),
             correct: v === value
           };
         })),
@@ -207,11 +207,9 @@
       var promptKey = nv.dir === 'part' ? 'gen.howMuchPart'
         : (nv.dir === 'less' ? 'gen.afterDiscount' : 'gen.afterRise');
       return {
-        prompt: App.i18n.t(promptKey)
-          .replace(/\{price\}/g, item.price).replace(/\{percent\}/g, item.percent),
+        prompt: App.i18n.t(promptKey, { price: item.price, percent: item.percent }),
         visual: coins(nv.dir === 'more' ? item.price + part : item.price, part),
-        visualAria: App.i18n.t('gen.coinsAria')
-          .replace(/\{total\}/g, item.price).replace(/\{part\}/g, part),
+        visualAria: App.i18n.t('gen.coinsAria', { total: item.price, part: part }),
         legend: App.i18n.t('gen.moneyHint'),
         /* How much the percentage takes, and how much is left after it,
            are not the same question, so they do not get the same hint. */
@@ -229,15 +227,12 @@
       var recipe = App.utils.drawRound(nv.id, DATA.recipes);
       var answer = recipe.b * nv.times;
       return {
-        prompt: App.i18n.t('gen.ratioPrompt')
-          .replace(/\{a\}/g, recipe.a).replace(/\{b\}/g, recipe.b)
-          .replace(/\{first\}/g, App.i18n.t('ingredient.' + recipe.id + '.a'))
-          .replace(/\{second\}/g, App.i18n.t('ingredient.' + recipe.id + '.b'))
-          .replace(/\{many\}/g, recipe.a * nv.times),
+        prompt: App.i18n.t('gen.ratioPrompt', {
+          a: recipe.a, b: recipe.b, first: App.i18n.t('ingredient.' + recipe.id + '.a'),
+          second: App.i18n.t('ingredient.' + recipe.id + '.b'), many: recipe.a * nv.times
+        }),
         visual: servings(recipe, nv.times),
-        visualAria: App.i18n.t('gen.servingsAria')
-          .replace(/\{times\}/g, nv.times)
-          .replace(/\{a\}/g, recipe.a).replace(/\{b\}/g, recipe.b),
+        visualAria: App.i18n.t('gen.servingsAria', { times: nv.times, a: recipe.a, b: recipe.b }),
         legend: App.i18n.t('gen.ratioHint'),
         hint: App.i18n.t('gen.socraticRatio'),
         /* Forgetting to grow the second thing too is the mistake. */
@@ -251,14 +246,12 @@
       var job = App.utils.drawRound(nv.id, DATA.jobs);
       var answer = hoursFor(job, job.to);
       return {
-        prompt: App.i18n.t('gen.inversePrompt')
-          .replace(/\{from\}/g, job.from).replace(/\{hours\}/g, job.hours)
-          .replace(/\{to\}/g, job.to)
-          .replace(/\{job\}/g, App.i18n.t('job.' + job.id)),
+        prompt: App.i18n.t('gen.inversePrompt', {
+          from: job.from, hours: job.hours, to: job.to, job: App.i18n.t('job.' + job.id)
+        }),
         visual: workRows(job.from, job.hours, job.picto),
-        visualAria: App.i18n.t('gen.workAria')
-          .replace(/\{people\}/g, job.from).replace(/\{hours\}/g, job.hours),
-        legend: App.i18n.t('gen.inverseHint').replace(/\{to\}/g, job.to),
+        visualAria: App.i18n.t('gen.workAria', { people: job.from, hours: job.hours }),
+        legend: App.i18n.t('gen.inverseHint', { to: job.to }),
         hint: App.i18n.t('gen.socraticInverse'),
         /* Answering with the same hours as before is the whole mistake
            this level exists for; the total work is the other one. */
@@ -271,12 +264,9 @@
       var b = App.utils.drawRound(nv.id, DATA.budgets);
       var answer = howMany(b.budget, b.price);
       return {
-        prompt: App.i18n.t('gen.howManyFit')
-          .replace(/\{budget\}/g, b.budget).replace(/\{price\}/g, b.price)
-          .replace(/\{thing\}/g, App.i18n.t('item.' + b.id)),
+        prompt: App.i18n.t('gen.howManyFit', { budget: b.budget, price: b.price, thing: App.i18n.t('item.' + b.id) }),
         visual: budgetStage(b),
-        visualAria: App.i18n.t('gen.budgetAria')
-          .replace(/\{budget\}/g, b.budget).replace(/\{price\}/g, b.price),
+        visualAria: App.i18n.t('gen.budgetAria', { budget: b.budget, price: b.price }),
         legend: App.i18n.t('gen.fitHint'),
         hint: App.i18n.t('gen.socraticFit'),
         /* Counting the leftover as one more is the mistake here. */
@@ -289,12 +279,9 @@
       var b = App.utils.drawRound(nv.id, DATA.budgets);
       var answer = leftOver(b.budget, b.price);
       return {
-        prompt: App.i18n.t('gen.whatIsLeft')
-          .replace(/\{budget\}/g, b.budget).replace(/\{price\}/g, b.price)
-          .replace(/\{thing\}/g, App.i18n.t('item.' + b.id)),
+        prompt: App.i18n.t('gen.whatIsLeft', { budget: b.budget, price: b.price, thing: App.i18n.t('item.' + b.id) }),
         visual: budgetStage(b),
-        visualAria: App.i18n.t('gen.budgetAria')
-          .replace(/\{budget\}/g, b.budget).replace(/\{price\}/g, b.price),
+        visualAria: App.i18n.t('gen.budgetAria', { budget: b.budget, price: b.price }),
         legend: App.i18n.t('gen.leftHint'),
         hint: App.i18n.t('gen.socraticLeft'),
         /* Giving the number bought, or the price, instead of what is
@@ -309,10 +296,9 @@
       var s = App.utils.drawRound(nv.id, DATA.scales);
       var answer = s.unit * s.squares;
       return {
-        prompt: App.i18n.t('gen.scalePrompt').replace(/\{n\}/g, s.squares),
+        prompt: App.i18n.t('gen.scalePrompt', { n: s.squares }),
         visual: plan(s.squares, s.unit),
-        visualAria: App.i18n.t('gen.planAria')
-          .replace(/\{n\}/g, s.squares).replace(/\{unit\}/g, s.unit),
+        visualAria: App.i18n.t('gen.planAria', { n: s.squares, unit: s.unit }),
         legend: App.i18n.t('gen.scaleHint'),
         hint: App.i18n.t('gen.socraticScale'),
         /* Adding the two numbers instead of multiplying is the mistake a

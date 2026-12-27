@@ -173,8 +173,7 @@
       var correct = adding ? a + step : a - step;
       var hintKey = step === 1 ? 'anchorHintOne' : (step === 5 ? 'anchorHintFive' : 'anchorHintTen');
       return {
-        prompt: App.i18n.t(adding ? 'gen.anchorAddPrompt' : 'gen.anchorSubtractPrompt')
-          .replace('{a}', a).replace('{step}', step),
+        prompt: App.i18n.t(adding ? 'gen.anchorAddPrompt' : 'gen.anchorSubtractPrompt', { a: a, step: step }),
         visual: '<div class="expression">' + paintNumber(a) +
           paintSign(adding ? '+' : '−') + paintNumber(step) + paintSign('=') +
           '<span class="pv-box pv-box--empty">?</span></div>' +
@@ -202,7 +201,7 @@
       if (adding) {
         var sum = whole + units;
         return {
-          prompt: App.i18n.t('gen.placeValueAddPrompt').replace('{a}', whole).replace('{b}', units),
+          prompt: App.i18n.t('gen.placeValueAddPrompt', { a: whole, b: units }),
           visual: '<div class="expression">' + paintNumber(whole) + paintSign('+') +
             paintNumber(units) + paintSign('=') + '<span class="pv-box pv-box--empty">?</span></div>' +
             '<div class="dot-array" aria-hidden="true">' + baseTen(whole) +
@@ -218,7 +217,7 @@
       }
       var start = whole + units;
       return {
-        prompt: App.i18n.t('gen.placeValueSubtractPrompt').replace('{a}', start).replace('{b}', units),
+        prompt: App.i18n.t('gen.placeValueSubtractPrompt', { a: start, b: units }),
         visual: '<div class="expression">' + paintNumber(start) + paintSign('−') +
           paintNumber(units) + paintSign('=') + '<span class="pv-box pv-box--empty">?</span></div>' +
           '<div class="dot-array" aria-hidden="true">' + baseTen(start, units) + '</div>' +
@@ -242,7 +241,7 @@
          forget to carry the extra ten into the tens place. */
       var forgotCarry = Math.floor(a / 10) * 10 + (unitsA + b) % 10;
       return {
-        prompt: App.i18n.t('gen.carryAddPrompt').replace('{a}', a).replace('{b}', b),
+        prompt: App.i18n.t('gen.carryAddPrompt', { a: a, b: b }),
         visual: '<div class="expression">' + paintNumber(a) + paintSign('+') +
           paintNumber(b) + paintSign('=') + '<span class="pv-box pv-box--empty">?</span></div>' +
           '<div class="dot-array" aria-hidden="true">' + baseTen(a) +
@@ -266,11 +265,11 @@
          regardless of order, leaving the tens untouched. */
       var flipped = Math.floor(a / 10) * 10 + Math.abs(unitsA - b);
       return {
-        prompt: App.i18n.t('gen.borrowSubtractPrompt').replace('{a}', a).replace('{b}', b),
+        prompt: App.i18n.t('gen.borrowSubtractPrompt', { a: a, b: b }),
         visual: '<div class="expression">' + paintNumber(a) + paintSign('−') +
           paintNumber(b) + paintSign('=') + '<span class="pv-box pv-box--empty">?</span></div>' +
           '<div class="dot-array" aria-hidden="true">' + baseTenBorrow(a, b) + '</div>' +
-          '<p class="act-hint">' + App.i18n.t('gen.borrowSubtractHint').replace('{b}', b) + '</p>',
+          '<p class="act-hint">' + App.i18n.t('gen.borrowSubtractHint', { b: b }) + '</p>',
         hint: App.i18n.t('gen.socraticBorrow'),
         options: buildOptions(correct, [flipped, correct - 10, a],
           function (v) { return paintNumber(v); })
@@ -282,11 +281,11 @@
       var b = rint(1, Math.min(nv.maxB, a));
       var correct = a - b;
       return {
-        prompt: App.i18n.t('gen.restarEnunciado').replace('{a}', a).replace('{b}', b),
+        prompt: App.i18n.t('gen.restarEnunciado', { a: a, b: b }),
         visual: '<div class="expression">' + paintNumber(a) + paintSign('−') + paintNumber(b) +
           paintSign('=') + '<span class="pv-box pv-box--empty">?</span></div>' +
           '<div class="dot-array" aria-hidden="true">' + dotsGroupSubtract(a, b) + '</div>' +
-          '<p class="act-hint">' + App.i18n.t('gen.restarPista').replace('{b}', b) + '</p>',
+          '<p class="act-hint">' + App.i18n.t('gen.restarPista', { b: b }) + '</p>',
         hint: App.i18n.t('gen.socraticRestar'),
         options: buildOptions(correct, [correct - 1, correct + 1, a],
           function (v) { return paintNumber(v); })
@@ -296,7 +295,7 @@
     doubles: function () {
       var a = rint(2, 12);
       return {
-        prompt: App.i18n.t('gen.doblesEnunciado').replace(/\{a\}/g, a),
+        prompt: App.i18n.t('gen.doblesEnunciado', { a: a }),
         visual: '<div class="expression">' + paintNumber(a) + paintSign('+') + paintNumber(a) +
           paintSign('=') + '<span class="pv-box pv-box--empty">?</span></div>' +
           '<div class="dot-array" aria-hidden="true">' + dotsGroup(a, 'pa') +
@@ -326,7 +325,7 @@
       }
       var correct = n + nv.suma;
       return {
-        prompt: App.i18n.t('gen.sumaGrandeEnunciado').replace('{n}', n).replace('{suma}', nv.suma),
+        prompt: App.i18n.t('gen.sumaGrandeEnunciado', { n: n, suma: nv.suma }),
         visual: '<div class="expression">' + paintNumber(n, { highlight: highlight }) +
           paintSign('+') + paintNumber(nv.suma) + paintSign('=') +
           '<span class="pv-box pv-box--empty">?</span></div>' +
@@ -357,7 +356,7 @@
       }
       var correct = n - nv.resta;
       return {
-        prompt: App.i18n.t('gen.restaGrandeEnunciado').replace('{n}', n).replace('{resta}', nv.resta),
+        prompt: App.i18n.t('gen.restaGrandeEnunciado', { n: n, resta: nv.resta }),
         visual: '<div class="expression">' + paintNumber(n, { highlight: highlight }) +
           paintSign('−') + paintNumber(nv.resta) + paintSign('=') +
           '<span class="pv-box pv-box--empty">?</span></div>' +
@@ -378,10 +377,10 @@
         [n, n * 100, correct + 1] :
         [n, n * 10, correct + 10];
       return {
-        prompt: App.i18n.t('gen.multiplicaGrandeEnunciado').replace('{n}', n).replace('{factor}', nv.factor),
+        prompt: App.i18n.t('gen.multiplicaGrandeEnunciado', { n: n, factor: nv.factor }),
         visual: '<div class="expression">' + paintNumber(n) + paintSign('×') + paintNumber(nv.factor) +
           paintSign('=') + '<span class="pv-box pv-box--empty">?</span></div>' +
-          '<p class="act-hint">' + App.i18n.t('gen.multiplicaGrandePista').replace('{ceros}', zeros).replace('{n}', n) + '</p>',
+          '<p class="act-hint">' + App.i18n.t('gen.multiplicaGrandePista', { ceros: zeros, n: n }) + '</p>',
         hint: App.i18n.t('gen.socraticMultiplyLarge'),
         options: buildOptions(correct, App.utils.shuffle(distractors),
           function (v) { return paintNumber(v); })
@@ -389,8 +388,8 @@
     }
   };
 
-  function groupsT(key) {
-    return (typeof App !== 'undefined' && App.i18n && App.i18n.t) ? App.i18n.t(key) : key;
+  function groupsT(key, params) {
+    return (typeof App !== 'undefined' && App.i18n && App.i18n.t) ? App.i18n.t(key, params) : key;
   }
 
   function groupsFormat(n) {

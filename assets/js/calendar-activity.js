@@ -113,11 +113,10 @@
       var id = App.utils.drawRound(nv.id, CALENDAR_DATA.days);
       var answer = step(CALENDAR_DATA.days, id, nv.dir);
       return {
-        prompt: App.i18n.t(nv.dir === 'prev' ? 'gen.dayBefore' : 'gen.dayAfter')
-          .replace(/\{day\}/g, dayName(id)),
+        prompt: App.i18n.t(nv.dir === 'prev' ? 'gen.dayBefore' : 'gen.dayAfter', { day: dayName(id) }),
         hint: App.i18n.t('gen.socraticDaySeq'),
         visual: strip('week', CALENDAR_DATA.days, dayName, id, null),
-        visualAria: App.i18n.t('gen.weekAria').replace(/\{day\}/g, dayName(id)),
+        visualAria: App.i18n.t('gen.weekAria', { day: dayName(id) }),
         options: neighbourOptions(CALENDAR_DATA.days, answer, dayName)
       };
     },
@@ -138,11 +137,10 @@
       var id = App.utils.drawRound(nv.id, CALENDAR_DATA.months);
       var answer = step(CALENDAR_DATA.months, id, nv.dir);
       return {
-        prompt: App.i18n.t(nv.dir === 'prev' ? 'gen.monthBefore' : 'gen.monthAfter')
-          .replace(/\{month\}/g, monthName(id)),
+        prompt: App.i18n.t(nv.dir === 'prev' ? 'gen.monthBefore' : 'gen.monthAfter', { month: monthName(id) }),
         hint: App.i18n.t('gen.socraticMonthSeq'),
         visual: strip('year', CALENDAR_DATA.months, monthName, id, null),
-        visualAria: App.i18n.t('gen.yearAria').replace(/\{month\}/g, monthName(id)),
+        visualAria: App.i18n.t('gen.yearAria', { month: monthName(id) }),
         options: neighbourOptions(CALENDAR_DATA.months, answer, monthName)
       };
     },
@@ -171,7 +169,7 @@
           '<span class="season-name">' + seasonName(o.id) + '</span>';
       };
       return {
-        prompt: App.i18n.t('gen.seasonOf').replace(/\{month\}/g, monthName(month)),
+        prompt: App.i18n.t('gen.seasonOf', { month: monthName(month) }),
         hint: App.i18n.t('gen.socraticSeason'),
         visual: '<div class="month-card"><span class="month-big">' +
           monthName(month) + '</span></div>',
@@ -194,9 +192,7 @@
         prompt: App.i18n.t('gen.howManyIn.' + unit.id),
         hint: App.i18n.t('gen.socraticHowManyIn'),
         visual: unitStrip(unit.kind),
-        visualAria: App.i18n.t('gen.unitAria')
-          .replace(/\{n\}/g, unit.n)
-          .replace(/\{what\}/g, App.i18n.t('gen.unitName.' + unit.id)),
+        visualAria: App.i18n.t('gen.unitAria', { n: unit.n, what: App.i18n.t('gen.unitName.' + unit.id) }),
         legend: App.i18n.t('gen.countThem'),
         options: countOptions(unit.n)
       };
@@ -209,14 +205,14 @@
       var askLonger = App.utils.drawRound(nv.id + 'dir', [true, false]);
       var answer = askLonger ? pair.big : pair.small;
       return {
-        prompt: App.i18n.t(askLonger ? 'gen.whichLonger' : 'gen.whichShorter')
-          .replace(/\{a\}/g, App.i18n.t('unit.' + pair.small))
-          .replace(/\{b\}/g, App.i18n.t('unit.' + pair.big)),
+        prompt: App.i18n.t(askLonger ? 'gen.whichLonger' : 'gen.whichShorter', {
+          a: App.i18n.t('unit.' + pair.small), b: App.i18n.t('unit.' + pair.big)
+        }),
         hint: App.i18n.t('gen.socraticLongerUnit'),
         visual: unitStrip(pair.kind, true),
-        visualAria: App.i18n.t('gen.pairAria')
-          .replace(/\{small\}/g, App.i18n.t('unit.' + pair.small))
-          .replace(/\{big\}/g, App.i18n.t('unit.' + pair.big)),
+        visualAria: App.i18n.t('gen.pairAria', {
+          small: App.i18n.t('unit.' + pair.small), big: App.i18n.t('unit.' + pair.big)
+        }),
         legend: App.i18n.t('gen.containsHint'),
         options: App.utils.shuffle([pair.small, pair.big].map(function (u) {
           return {
@@ -238,7 +234,7 @@
         return o.id !== s.id;
       })).slice(0, 2).map(function (o) { return App.utils.shuffle(o.months)[0]; });
       return {
-        prompt: App.i18n.t('gen.monthOfSeason').replace(/\{season\}/g, seasonName(s.id)),
+        prompt: App.i18n.t('gen.monthOfSeason', { season: seasonName(s.id) }),
         hint: App.i18n.t('gen.socraticSeasonMonth'),
         visual: '<div class="month-card"><span class="season-big" aria-hidden="true">' +
           s.icon + '</span><span class="season-name">' + seasonName(s.id) + '</span></div>',

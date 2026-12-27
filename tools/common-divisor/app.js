@@ -11,10 +11,9 @@
 (function () {
   'use strict';
 
-  var fill = App.activityFlow.fill;
   var pick = App.utils.pick;
   var items = App.activityFlow.items;
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* ---- Numbers ----------------------------------------------------------- */
   function divisorsOf(n) {
@@ -35,7 +34,7 @@
         items(a / g, iconA, 'ops-item') + items(b / g, iconB, 'ops-item') + '</div></div>';
     }
     return html + '</div><p class="ops-expr">' +
-      fill(t('ui.share'), { g: g, x: a / g, y: b / g }) + '</p>';
+      t('ui.share', { g: g, x: a / g, y: b / g }) + '</p>';
   }
   /* A floor of a × b, covered with squares of g × g: a/g squares wide, b/g high. */
   function tilesHtml(a, b, g) {
@@ -43,7 +42,7 @@
     for (var r = 0; r < b / g; r += 1) {
       html += '<div class="ops-row">' + items(a / g, '', 'cm-tile') + '</div>';
     }
-    return html + '</div><p class="ops-expr">' + fill(t('ui.tiles'), { a: a, b: b, g: g }) + '</p>';
+    return html + '</div><p class="ops-expr">' + t('ui.tiles', { a: a, b: b, g: g }) + '</p>';
   }
   /* One row of numbers, the ones that are in both lists marked, the greatest of them filled in. */
   var chipRow = App.commonFactors.chipRow;
@@ -54,8 +53,8 @@
     var common = la.filter(function (v) { return lb.indexOf(v) !== -1; });
     var best = gcd(a, b);
     return '<div class="cm-lists">' +
-      chipRow(fill(t('ui.divisorsOf'), { n: a }), la, common, best) +
-      chipRow(fill(t('ui.divisorsOf'), { n: b }), lb, common, best) +
+      chipRow(t('ui.divisorsOf', { n: a }), la, common, best) +
+      chipRow(t('ui.divisorsOf', { n: b }), lb, common, best) +
       '</div>';
   }
   function visualHtml(spec) {
@@ -72,10 +71,7 @@
     return { a: g * p[0], b: g * p[1], g: g };
   }
   function explanation(p) {
-    return fill(t('q.gcd.explain'), {
-      a: p.a, b: p.b, g: p.g,
-      la: divisorsOf(p.a).join(', '), lb: divisorsOf(p.b).join(', ')
-    });
+    return t('q.gcd.explain', { a: p.a, b: p.b, g: p.g });
   }
 
   /* The greatest common divisor, asked as a number. The wrong answers are other
@@ -84,8 +80,8 @@
     var p = pair();
     var values = { a: p.a, b: p.b };
     return {
-      prompt: fill(t('q.gcd.prompt'), values),
-      hint: fill(t('q.gcd.hint'), values),
+      prompt: t('q.gcd.prompt', values),
+      hint: t('q.gcd.hint', values),
       input: { answer: p.g },
       explanation: explanation(p)
     };
@@ -96,7 +92,7 @@
     var p = pair();
     var values = { a: p.a, b: p.b };
     return {
-      prompt: fill(t('q.story.prompt'), values),
+      prompt: t('q.story.prompt', values),
       hint: t('q.story.hint'),
       input: { answer: p.g },
       explanation: explanation(p)
@@ -109,10 +105,10 @@
     var p = pair();
     var values = { a: p.a, b: p.b, g: p.g };
     return {
-      prompt: fill(t('q.common.prompt'), values),
-      hint: fill(t('q.common.hint'), values),
+      prompt: t('q.common.prompt', values),
+      hint: t('q.common.hint', values),
       input: { answer: p.g },
-      explanation: fill(t('q.common.explain'), values)
+      explanation: t('q.common.explain', values)
     };
   }
 

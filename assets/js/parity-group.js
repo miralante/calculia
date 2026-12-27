@@ -20,9 +20,8 @@
   'use strict';
 
   var $ = App.utils.$;
-  var fill = App.utils.fill;
   var P = App.parity;
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* How many numbers a round puts in their sets (the range comes from the entry picked). */
   var COUNT = 8;
@@ -159,7 +158,7 @@
     /* A one-digit number is its own last digit: the hint about the last digit only fits the
        numbers of two digits or more. */
     var wrongKey = v < 10 ? 'agrupa.wrongSingle' : 'agrupa.wrong';
-    App.feedback.encourage($('#agrupaFeedback'), fill(t(wrongKey), { a: String(v), g: groupName(group) }));
+    App.feedback.encourage($('#agrupaFeedback'), t(wrongKey, { a: String(v), g: groupName(group) }));
     /* Socratic, as in the test: the first wrong answer gives the hint; the second one publishes the
        explanation, and the number goes to its set once the pause is over. */
     st.misses[v] = (st.misses[v] || 0) + 1;
@@ -180,7 +179,7 @@
   function select(v) {
     if (st.done || st.waiting || st.placed[v] !== undefined) return;
     st.sel = st.sel === v ? null : v;
-    say(st.sel === null ? '' : fill(t('agrupa.selected'), { a: String(v) }));
+    say(st.sel === null ? '' : t('agrupa.selected', { a: String(v) }));
     paint();
   }
 
@@ -245,7 +244,7 @@
   /* The progress bar counts the rounds of the session: the round on screen out of ROUNDS. */
   function paintBar() {
     var bar = $('#progressBar');
-    bar.setAttribute('aria-label', fill(t('ui.count'), { i: st.round, n: ROUNDS }));
+    bar.setAttribute('aria-label', t('ui.count', { i: st.round, n: ROUNDS }));
     bar.setAttribute('aria-valuemax', String(ROUNDS));
     bar.setAttribute('aria-valuenow', String(st.round));
     $('#progressFill').style.width = (st.round / ROUNDS * 100) + '%';

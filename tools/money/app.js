@@ -22,7 +22,8 @@
 
   var note = document.createElement('p');
   note.className = 'extra-note';
-  note.innerHTML = App.i18n.t('notaMonedero')
-    .replace('{link}', '<a href="../wallet/">' + App.i18n.t('notaMonederoLink') + '</a>');
+  note.innerHTML = App.i18n.t('notaMonedero', {
+    link: '<a href="../wallet/">' + App.i18n.t('notaMonederoLink') + '</a>'
+  });
   menu.appendChild(note);
 })();

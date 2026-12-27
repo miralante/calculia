@@ -54,10 +54,7 @@
   function result(p) { return p.op === 'add' ? p.a + p.b : p.a - p.b; }
 
   function sentence(p) {
-    return App.i18n.t('problem.' + p.id)
-      .replace(/\{a\}/g, p.a)
-      .replace(/\{b\}/g, p.b)
-      .replace(/\{c\}/g, p.c);
+    return App.i18n.t('problem.' + p.id, { a: p.a, b: p.b, c: p.c });
   }
 
   /* Options from a list of candidates, keeping them distinct: two buttons
@@ -112,9 +109,7 @@
   }
 
   function pictureAria(p) {
-    return App.i18n.t(p.op === 'add' ? 'gen.ariaAdd' : 'gen.ariaSub')
-      .replace(/\{a\}/g, p.a)
-      .replace(/\{b\}/g, p.b);
+    return App.i18n.t(p.op === 'add' ? 'gen.ariaAdd' : 'gen.ariaSub', { a: p.a, b: p.b });
   }
 
   /* Three numbers around the right one: one less, the answer, one more.
@@ -187,8 +182,7 @@
         visual: '<div class="problem-stage"><span class="token-group">' +
           tokens(end.left, p.picto, false) + tokens(end.gone, p.picto, true) +
           '</span></div>',
-        visualAria: App.i18n.t('gen.ariaTwoStep')
-          .replace(/\{total\}/g, end.total).replace(/\{gone\}/g, end.gone),
+        visualAria: App.i18n.t('gen.ariaTwoStep', { total: end.total, gone: end.gone }),
         legend: App.i18n.t('gen.twoStepHint'),
         hint: App.i18n.t('gen.socraticTwoStep'),
         options: pickOptions(end.left, [afterFirst, end.left + 1, end.left - 1])

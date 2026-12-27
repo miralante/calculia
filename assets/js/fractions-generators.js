@@ -52,11 +52,8 @@
             '<span class="frac-sign">' + (adding ? '+' : '−') + '</span>' +
             svgFraccion(b[0], b[1], 110) +
           '</div>' +
-          '<p class="act-hint">' + App.i18n.t('gen.mixFracHint')
-            .replace(/\{den\}/g, den) + '</p>',
-        visualAria: App.i18n.t('gen.mixFracAria')
-          .replace('{na}', a[0]).replace('{da}', a[1])
-          .replace('{nb}', b[0]).replace('{db}', b[1]),
+          '<p class="act-hint">' + App.i18n.t('gen.mixFracHint', { den: den }) + '</p>',
+        visualAria: App.i18n.t('gen.mixFracAria', { na: a[0], da: a[1], nb: b[0], db: b[1] }),
         options: App.utils.shuffle(
           [{ html: fracOption(result), aria: fracAria(result), correct: true }].concat(
             wrong.map(function (f) {
@@ -88,16 +85,13 @@
       }
 
       return {
-        prompt: App.i18n.t('gen.fracOfPrompt')
-          .replace(/\{total\}/g, total)
-          .replace(/\{thing\}/g, App.i18n.t('thing.' + thing.id))
-          .replace(/\{part\}/g, App.i18n.t('part.' + den)),
+        prompt: App.i18n.t('gen.fracOfPrompt', {
+          total: total, thing: App.i18n.t('thing.' + thing.id), part: App.i18n.t('part.' + den)
+        }),
         hint: App.i18n.t('gen.socraticFracOf'),
         visual: '<div class="frac-groups">' + groups + '</div>' +
-          '<p class="act-hint">' + App.i18n.t('gen.fracOfHint')
-            .replace(/\{den\}/g, den) + '</p>',
-        visualAria: App.i18n.t('gen.fracOfAria')
-          .replace(/\{den\}/g, den).replace(/\{each\}/g, each),
+          '<p class="act-hint">' + App.i18n.t('gen.fracOfHint', { den: den }) + '</p>',
+        visualAria: App.i18n.t('gen.fracOfAria', { den: den, each: each }),
         /* Answering with the whole amount, or with the number of groups,
            are the two real confusions. When one of those happens to equal
            the answer (a quarter of 16 is 4, and there are 4 groups), the
@@ -127,9 +121,9 @@
       return {
         /* The prompt is set as plain text, so the fraction goes in as 1/2
            and not as markup. */
-        prompt: App.i18n.t(adding ? 'gen.mixedAdd' : 'gen.mixedSub')
-          .replace('{a}', frac[0] + '/' + frac[1])
-          .replace('{b}', decimalText([tenths, 10])),
+        prompt: App.i18n.t(adding ? 'gen.mixedAdd' : 'gen.mixedSub', {
+          a: frac[0] + '/' + frac[1], b: decimalText([tenths, 10])
+        }),
         hint: App.i18n.t('gen.socraticMixedOp'),
         visual: '<div class="frac-visual-row">' +
             svgFraccion(frac[0], frac[1], 110) +
@@ -137,10 +131,9 @@
             svgFraccion(tenths, 10, 110) +
           '</div>' +
           '<p class="act-hint">' + App.i18n.t('gen.mixedOpHint') + '</p>',
-        visualAria: App.i18n.t('gen.mixedOpAria')
-          .replace('{a}', App.i18n.t('gen.fraccionAria')
-            .replace('{num}', frac[0]).replace('{den}', frac[1]))
-          .replace('{b}', decimalText([tenths, 10])),
+        visualAria: App.i18n.t('gen.mixedOpAria', {
+          a: App.i18n.t('gen.fraccionAria', { num: frac[0], den: frac[1] }), b: decimalText([tenths, 10])
+        }),
         options: tenthOptions(resultTenths, [otherWay, resultTenths + 1]),
         inline: true
       };
@@ -164,8 +157,7 @@
           {
             html: '<span class="op-frac">' + svgFraccion(frac[0], frac[1], 120) +
               htmlFraccion(frac) + '</span>',
-            aria: App.i18n.t('gen.fraccionAria')
-              .replace('{num}', frac[0]).replace('{den}', frac[1]),
+            aria: App.i18n.t('gen.fraccionAria', { num: frac[0], den: frac[1] }),
             correct: fracWins
           },
           {
@@ -193,8 +185,9 @@
       var otherWay = adding ? Math.abs(x - y) : x + y;
 
       return {
-        prompt: App.i18n.t(adding ? 'gen.decimalAdd' : 'gen.decimalSub')
-          .replace('{a}', decimalText([x, 10])).replace('{b}', decimalText([y, 10])),
+        prompt: App.i18n.t(adding ? 'gen.decimalAdd' : 'gen.decimalSub', {
+          a: decimalText([x, 10]), b: decimalText([y, 10])
+        }),
         hint: App.i18n.t('gen.socraticDecimalOp'),
         visual: '<div class="frac-visual-row">' +
             svgFraccion(x, 10, 110) +
@@ -202,8 +195,7 @@
             svgFraccion(y, 10, 110) +
           '</div>' +
           '<p class="act-hint">' + App.i18n.t('gen.decimalOpHint') + '</p>',
-        visualAria: App.i18n.t('gen.decimalOpAria')
-          .replace('{a}', decimalText([x, 10])).replace('{b}', decimalText([y, 10])),
+        visualAria: App.i18n.t('gen.decimalOpAria', { a: decimalText([x, 10]), b: decimalText([y, 10]) }),
         options: tenthOptions(resultTenths, [otherWay, resultTenths + 1]),
         inline: true
       };
@@ -219,12 +211,16 @@
         prompt: App.i18n.t('gen.fraccionesEnunciado'),
         hint: App.i18n.t('gen.socraticFracciones'),
         visual: svgFraccion(f[0], f[1], 170),
-        visualAria: App.i18n.t('gen.fraccionesVisualAria').replace('{den}', f[1]).replace('{num}', f[0]),
+        visualAria: App.i18n.t('gen.fraccionesVisualAria', { den: f[1], num: f[0] }),
         legend: leyendaFrac(),
         options: App.utils.shuffle(
-          [{ html: htmlFraccion(f), aria: App.i18n.t('gen.fraccionAria').replace('{num}', f[0]).replace('{den}', f[1]), correct: true }].concat(
+          [{ html: htmlFraccion(f), aria: App.i18n.t('gen.fraccionAria', {
+            num: f[0], den: f[1]
+          }), correct: true }].concat(
             otros.map(function (o) {
-              return { html: htmlFraccion(o), aria: App.i18n.t('gen.fraccionAria').replace('{num}', o[0]).replace('{den}', o[1]), correct: false };
+              return { html: htmlFraccion(o), aria: App.i18n.t('gen.fraccionAria', {
+                num: o[0], den: o[1]
+              }), correct: false };
             })
           )),
         inline: true
@@ -314,8 +310,7 @@
           '<p class="act-hint">' + App.i18n.t('gen.sumaFracPista') + '</p>',
         /* {den} appears twice, so it needs a global replace — a plain
            string replace would leave the second one in the spoken text. */
-        visualAria: App.i18n.t(adding ? 'gen.sumaFracAria' : 'gen.restaFracAria')
-          .replace('{x}', x).replace('{y}', y).replace(/\{den\}/g, den),
+        visualAria: App.i18n.t(adding ? 'gen.sumaFracAria' : 'gen.restaFracAria', { x: x, y: y, den: den }),
         options: App.utils.shuffle(
           [{ html: fracOption(result), aria: fracAria(result), correct: true }].concat(
             wrong.map(function (f) {

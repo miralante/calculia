@@ -180,7 +180,7 @@
   function paintLearn() {
     $('#learnClock').innerHTML = referenceClockSvg(3, 0);
     $('#learnExample').textContent =
-      App.i18n.t('learnExample').replace('{t}', timeText(3, 0));
+      App.i18n.t('learnExample', { t: timeText(3, 0) });
   }
 
   /* Determina el nivel según el progress: cada ronda completada, sube un nivel. */
@@ -356,8 +356,7 @@
         btn.type = 'button';
         btn.className = 'option-btn';
         btn.innerHTML = '<span class="dig-pair">' + timeDigital(op.h, op.m) + '</span>';
-        btn.setAttribute('aria-label', App.i18n.t('clockAria')
-          .replace('{text}', timeDigital(op.h, op.m)));
+        btn.setAttribute('aria-label', App.i18n.t('clockAria', { text: timeDigital(op.h, op.m) }));
         btn.addEventListener('click', function () { answer(btn, op.isCorrect, p); });
         optionsEl.appendChild(btn);
       });
@@ -371,8 +370,7 @@
         btn.type = 'button';
         btn.className = 'option-btn option-clock';
         btn.innerHTML = clockSvg(op.h, op.m);
-        btn.setAttribute('aria-label', App.i18n.t('clockAria')
-          .replace('{text}', timeText(op.h, op.m)));
+        btn.setAttribute('aria-label', App.i18n.t('clockAria', { text: timeText(op.h, op.m) }));
         btn.addEventListener('click', function () { answer(btn, op.isCorrect, p); });
         optionsEl.appendChild(btn);
       });
@@ -396,7 +394,7 @@
     $('#elapsedNowFace').innerHTML = clockSvg(h, m);
     $('#elapsedNowText').textContent = timeDigital(h, m);
     $('#elapsedTotal').textContent = walk.passed > 0
-      ? App.i18n.t('elapsedPassed').replace('{t}', App.i18n.t('gap.' + walk.passed))
+      ? App.i18n.t('elapsedPassed', { t: App.i18n.t('gap.' + walk.passed) })
       : '';
   }
 
@@ -465,7 +463,7 @@
 
   /* The sentence that explains a right answer of the elapsed walk. */
   function explanationBody(p) {
-    return App.i18n.t('explainElapsed').replace('{gap}', App.i18n.t('gap.' + p.gap));
+    return App.i18n.t('explainElapsed', { gap: App.i18n.t('gap.' + p.gap) });
   }
 
   function showExplanation(isCorrect, p) {

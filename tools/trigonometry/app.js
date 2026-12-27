@@ -16,7 +16,7 @@
   var laddersSvg = F.laddersSvg;
   var rampPairHtml = Q.rampPairHtml, rampPairAria = Q.rampPairAria, GENERATOR_FOR = Q.GENERATOR_FOR;
 
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* ---- Explanation drawings ---- */
 
@@ -30,10 +30,10 @@
       html: '<div class="tri-stage">' + laddersSvg(pair.map(function (item) { return item.ladder; }), {
         labels: pair.map(function (item) { return item.letter; })
       }) + '</div>',
-      aria: t('gen.twoLaddersAria')
-        .replace(/\{a\}/g, pair[0].letter).replace(/\{b\}/g, pair[0].ladder.rise)
-        .replace(/\{c\}/g, pair[0].ladder.run).replace(/\{d\}/g, pair[1].letter)
-        .replace(/\{e\}/g, pair[1].ladder.rise).replace(/\{f\}/g, pair[1].ladder.run)
+      aria: t('gen.twoLaddersAria', {
+        a: pair[0].letter, b: pair[0].ladder.rise, c: pair[0].ladder.run, d: pair[1].letter,
+        e: pair[1].ladder.rise, f: pair[1].ladder.run
+      })
     };
   }
 

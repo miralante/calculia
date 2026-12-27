@@ -32,9 +32,8 @@
 
   var NS = App.numberSort;
   var $ = App.utils.$;
-  var fill = App.utils.fill;
   var rint = App.utils.rint;
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* How many numbers one round puts in order (fewer when the level has fewer values). */
   var COUNT = 4;
@@ -350,7 +349,7 @@
     });
     st.wrong = wrong;
     if (wrong.length === 0) finish();
-    else say(fill(t('order.wrong'), { n: wrong.length }) + ' ' + socraticFor(wrong[0]));
+    else say(t('order.wrong', { n: wrong.length }) + ' ' + socraticFor(wrong[0]));
     paint();
   }
 
@@ -366,7 +365,7 @@
     ctx.save();
     ctx.paintStars();
     /* The page shows the congratulation and the explanation with the list. */
-    say(fill(t('order.done'), { total: st.count }) + ' ' + fill(t('q.explainOrder'), { list: list }));
+    say(t('order.done', { total: st.count }) + ' ' + t('q.explainOrder', { list: list }));
     if (App.feedback && App.feedback.celebrate) {
       /* The achievement screen carries only the short congratulation ("¡Has ganado una
          estrella! ¡Muy bien!") and the progress line ("Ya tienes X estrellas · A por las Y
@@ -406,8 +405,8 @@
       btn.setAttribute('data-slot', String(s));
       btn.setAttribute('aria-disabled', locked || st.done ? 'true' : 'false');
       var label = item
-        ? fill(t('order.slotFilled'), { n: s + 1, total: st.count, v: item.text }) + t(locked ? 'order.slotRight' : (bad ? 'order.slotWrong' : ''))
-        : fill(t('order.slotEmpty'), { n: s + 1, total: st.count });
+        ? t('order.slotFilled', { n: s + 1, total: st.count, v: item.text }) + t(locked ? 'order.slotRight' : (bad ? 'order.slotWrong' : ''))
+        : t('order.slotEmpty', { n: s + 1, total: st.count });
       btn.setAttribute('aria-label', label);
       if (item) btn.appendChild(el('span', 'order-slot-val', item.text));
       if (locked) btn.appendChild(el('span', 'order-mark', '✓'));
@@ -425,7 +424,7 @@
       var btn = el('button', 'btn btn-secondary order-tile' + (picked ? ' is-selected' : ''), item.text);
       btn.type = 'button';
       btn.setAttribute('data-tile', String(i));
-      btn.setAttribute('aria-label', fill(t('order.tileAria'), { v: item.text }));
+      btn.setAttribute('aria-label', t('order.tileAria', { v: item.text }));
       btn.setAttribute('aria-pressed', picked ? 'true' : 'false');
       btn.disabled = st.done;
       tray.appendChild(btn);

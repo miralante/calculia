@@ -95,7 +95,7 @@
   /* "Coin of 2 euros" / "Banknote of 5 euros" (aria label). */
   function aria(cent) {
     var key = info(cent).type === 'banknote' ? 'dinero.billeteDe' : 'dinero.monedaDe';
-    return App.i18n.t(key).replace('{v}', spoken(cent));
+    return App.i18n.t(key, { v: spoken(cent) });
   }
 
   /* Creates the visual token (decorative span or interactive button). */
@@ -133,7 +133,7 @@
     var parts = groups.map(function (g) {
       var banknote = info(g.cent).type === 'banknote';
       var key = banknote ? 'dinero.billeteCountDe' : 'dinero.monedaCountDe';
-      return App.i18n.t(key, { count: g.n, n: g.n }).replace('{v}', spoken(g.cent));
+      return App.i18n.t(key, { count: g.n, n: g.n, v: spoken(g.cent) });
     });
     if (parts.length === 1) return parts[0];
     return parts.slice(0, -1).join(', ') + ' ' + App.i18n.t('dinero.y') + ' ' + parts[parts.length - 1];

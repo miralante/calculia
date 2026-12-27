@@ -24,7 +24,6 @@
   'use strict';
 
   var $ = App.utils.$;
-  var fill = App.utils.fill;
 
   function t(key) { return App.i18n.t(key); }
 

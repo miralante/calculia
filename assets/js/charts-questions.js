@@ -25,13 +25,12 @@
       });
       var goesUp = cloud.points[cloud.points.length - 1] > cloud.points[0];
       return {
-        prompt: App.i18n.t('gen.scatterPrompt')
-          .replace(/\{a\}/g, App.i18n.t('cloud.' + cloud.id + '.a'))
-          .replace(/\{b\}/g, App.i18n.t('cloud.' + cloud.id + '.b')),
+        prompt: App.i18n.t('gen.scatterPrompt', {
+          a: App.i18n.t('cloud.' + cloud.id + '.a'), b: App.i18n.t('cloud.' + cloud.id + '.b')
+        }),
         hint: App.i18n.t('gen.socraticScatter'),
         visual: html + '</div>',
-        visualAria: App.i18n.t('gen.scatterAria')
-          .replace(/\{n\}/g, cloud.points.length),
+        visualAria: App.i18n.t('gen.scatterAria', { n: cloud.points.length }),
         legend: App.i18n.t('gen.scatterHint'),
         options: App.utils.shuffle(['up', 'down'].map(function (k) {
           return {
@@ -69,8 +68,7 @@
       }
       var left = after.filter(function (i) { return i.id === taken; })[0].n;
       return {
-        prompt: App.i18n.t('gen.afterDraw')
-          .replace(/\{thing\}/g, catName(taken)),
+        prompt: App.i18n.t('gen.afterDraw', { thing: catName(taken) }),
         hint: App.i18n.t('gen.socraticAfterDraw'),
         visual: '<div class="before-after">' +
           '<span class="ba-one"><span class="ba-label">' + App.i18n.t('gen.before') +
@@ -78,7 +76,7 @@
           '<span class="ba-arrow" aria-hidden="true">\u2192</span>' +
           '<span class="ba-one"><span class="ba-label">' + App.i18n.t('gen.after') +
           '</span>' + drawBag(after, 'is-after') + '</span></div>',
-        visualAria: App.i18n.t('gen.afterAria').replace(/\{n\}/g, left),
+        visualAria: App.i18n.t('gen.afterAria', { n: left }),
         legend: App.i18n.t('gen.afterHint'),
         /* Answering with what there was before is the mistake this teaches
            about: the second draw is not the same as the first. */
@@ -99,12 +97,10 @@
         });
       });
       return {
-        prompt: App.i18n.t('gen.howManyOutfits')
-          .replace(/\{tops\}/g, set.tops.length)
-          .replace(/\{bottoms\}/g, set.bottoms.length),
+        prompt: App.i18n.t('gen.howManyOutfits', { tops: set.tops.length, bottoms: set.bottoms.length }),
         hint: App.i18n.t('gen.socraticOutfits'),
         visual: html + '</div>',
-        visualAria: App.i18n.t('gen.outfitsAria').replace(/\{n\}/g, total),
+        visualAria: App.i18n.t('gen.outfitsAria', { n: total }),
         legend: App.i18n.t('gen.outfitsHint'),
         /* Adding the two instead of pairing them off is the mistake this
            actually produces, so it is one of the buttons. */
@@ -163,10 +159,10 @@
       });
       var total = kinds.length * kinds.length;
       return {
-        prompt: App.i18n.t('gen.twoDraws').replace(/\{n\}/g, kinds.length),
+        prompt: App.i18n.t('gen.twoDraws', { n: kinds.length }),
         hint: App.i18n.t('gen.socraticTwoDraws'),
         visual: html + '</div>',
-        visualAria: App.i18n.t('gen.coinsResultAria').replace(/\{n\}/g, total),
+        visualAria: App.i18n.t('gen.coinsResultAria', { n: total }),
         legend: App.i18n.t('gen.twoDrawsHint'),
         /* Answering with the number of colours, or with twice that, are
            the two real confusions. */
@@ -180,7 +176,7 @@
       var cat = App.utils.shuffle(set.cats)[0];
       return {
         prompt: setTitle(set.id) + ' ' +
-          App.i18n.t('gen.howMany').replace(/\{thing\}/g, catName(cat.id)),
+          App.i18n.t('gen.howMany', { thing: catName(cat.id) }),
         visual: pictogram(set, cat.id),
         hint: App.i18n.t('gen.socraticReadRow'),
         visualAria: setAria(set),
@@ -211,7 +207,7 @@
       var cat = App.utils.shuffle(set.cats)[0];
       return {
         prompt: setTitle(set.id) + ' ' +
-          App.i18n.t('gen.howMany').replace(/\{thing\}/g, catName(cat.id)),
+          App.i18n.t('gen.howMany', { thing: catName(cat.id) }),
         visual: barChart(set, cat.id),
         hint: App.i18n.t('gen.socraticReadBar'),
         visualAria: setAria(set),
@@ -240,7 +236,7 @@
       var cat = App.utils.shuffle(set.cats)[0];
       return {
         prompt: setTitle(set.id) + ' ' +
-          App.i18n.t('gen.howMany').replace(/\{thing\}/g, catName(cat.id)),
+          App.i18n.t('gen.howMany', { thing: catName(cat.id) }),
         visual: frequencyTable(set, null),
         visualAria: setAria(set),
         legend: App.i18n.t('gen.readTable'),
@@ -300,12 +296,10 @@
         return '<span class="chance-name">' + App.i18n.t('chance.' + k) + '</span>';
       };
       return {
-        prompt: App.i18n.t('gen.chanceOf')
-          .replace(/\{thing\}/g, catName(token.id)) + ' ' + token.picto,
+        prompt: App.i18n.t('gen.chanceOf', { thing: catName(token.id) }) + ' ' + token.picto,
         hint: App.i18n.t('gen.socraticChance'),
         visual: bagHtml(bag),
-        visualAria: App.i18n.t('gen.bagAria').replace(/\{n\}/g,
-          bag.items.reduce(function (s, it) { return s + it.n; }, 0)),
+        visualAria: App.i18n.t('gen.bagAria', { n: bag.items.reduce(function (s, it) { return s + it.n; }, 0) }),
         options: App.utils.shuffle(['certain', 'possible', 'impossible'].map(function (k) {
           return { html: label(k), aria: App.i18n.t('chance.' + k), correct: k === kind };
         })),
@@ -326,13 +320,12 @@
       })[0];
       var promptKey = which === 'same' ? 'gen.whenSame' : 'gen.whenMore';
       return {
-        prompt: App.i18n.t(promptKey)
-          .replace(/\{a\}/g, catName(which === 'b' ? set.b : set.a))
-          .replace(/\{b\}/g, catName(which === 'b' ? set.a : set.b)),
+        prompt: App.i18n.t(promptKey, {
+          a: catName(which === 'b' ? set.b : set.a), b: catName(which === 'b' ? set.a : set.b)
+        }),
         hint: App.i18n.t('gen.socraticTwoSeries'),
         visual: pairChart(set),
-        visualAria: App.i18n.t('gen.pairAria')
-          .replace(/\{a\}/g, catName(set.a)).replace(/\{b\}/g, catName(set.b)) + ' ' +
+        visualAria: App.i18n.t('gen.pairAria', { a: catName(set.a), b: catName(set.b) }) + ' ' +
           set.cats.map(function (c) {
             return catName(c.id) + ': ' + c.an + ', ' + c.bn;
           }).join('. ') + '.',
@@ -361,8 +354,7 @@
         hint: App.i18n.t('gen.socraticRange'),
         visual: '<div class="spread-stage">' +
           spreadLine(values, App.i18n.t('gen.groupA')) + '</div>',
-        visualAria: App.i18n.t('gen.rangeAria')
-          .replace(/\{low\}/g, low).replace(/\{high\}/g, high),
+        visualAria: App.i18n.t('gen.rangeAria', { low: low, high: high }),
         legend: App.i18n.t('gen.rangeHint'),
         /* Answering with the highest mark, or with the lowest, is what
            happens when the question is read as "which is the biggest". */
@@ -383,7 +375,7 @@
       var part = bag.items.filter(function (it) { return it.id === item; })[0].n;
       var total = bag.items.reduce(function (s, it) { return s + it.n; }, 0);
       var say = function (k, n) {
-        return App.i18n.t('gen.outOf').replace(/\{k\}/g, k).replace(/\{n\}/g, n);
+        return App.i18n.t('gen.outOf', { k: k, n: n });
       };
       var option = function (k, n) {
         return { html: '<span class="answer-name">' + say(k, n) + '</span>', aria: say(k, n) };
@@ -402,11 +394,10 @@
         throw new Error('charts: only ' + list.length + ' distinct chances for bag ' + bag.id);
       }
       return {
-        prompt: App.i18n.t('gen.chanceNumber')
-          .replace(/\{thing\}/g, catName(item)) + ' ' + tokenById(item).picto,
+        prompt: App.i18n.t('gen.chanceNumber', { thing: catName(item) }) + ' ' + tokenById(item).picto,
         hint: App.i18n.t('gen.socraticChanceNumber'),
         visual: bagHtml(bag),
-        visualAria: App.i18n.t('gen.bagAria').replace(/\{n\}/g, total),
+        visualAria: App.i18n.t('gen.bagAria', { n: total }),
         legend: App.i18n.t('gen.chanceNumberHint'),
         options: App.utils.shuffle(list).map(function (o) {
           return { html: o.html, aria: o.aria, correct: o === right };
@@ -428,8 +419,7 @@
         prompt: App.i18n.t('gen.moreLikely'),
         hint: App.i18n.t('gen.socraticMoreLikely'),
         visual: bagHtml(bag),
-        visualAria: App.i18n.t('gen.bagAria').replace(/\{n\}/g,
-          bag.items.reduce(function (s, it) { return s + it.n; }, 0)),
+        visualAria: App.i18n.t('gen.bagAria', { n: bag.items.reduce(function (s, it) { return s + it.n; }, 0) }),
         legend: App.i18n.t('gen.moreLikelyHint'),
         options: App.utils.shuffle(bag.items.map(function (it) {
           return {

@@ -13,7 +13,6 @@
   'use strict';
 
   var t = App.i18n.t;
-  var fill = App.utils.fill;
   var shuffled = App.utils.shuffle;
 
   /* ---- Numbers ----
@@ -109,8 +108,8 @@
     var total = 0;
     DATA.colors.forEach(function (color) { total += spec.counts[color] || 0; });
     var text = '';
-    if (spec.caption === 'possible') text = fill(t('visual.possible'), { n: total });
-    if (spec.caption === 'favorable') text = fill(t('visual.favorable'), { n: spec.counts[spec.mark] });
+    if (spec.caption === 'possible') text = t('visual.possible', { n: total });
+    if (spec.caption === 'favorable') text = t('visual.favorable', { n: spec.counts[spec.mark] });
     return '<div class="pr-figure">' + bagHtml(spec.counts, spec.mark || null) + (text ? caption(text) : '') + '</div>';
   }
 
@@ -127,12 +126,12 @@
 
   /* The six faces of a die, dots as on a real die; the face that counts is outlined. */
   function diceSlide(face) {
-    var html = '<div class="pr-dice" role="img" aria-label="' + fill(t('visual.dieAria'), { face: face }) + '">';
+    var html = '<div class="pr-dice" role="img" aria-label="' + t('visual.dieAria', { face: face }) + '">';
     for (var i = 1; i <= 6; i += 1) {
       html += '<span class="pr-die' + (i === face ? ' is-mark' : '') + '" aria-hidden="true">' + pipsHtml(i) + '</span>';
     }
     html += '</div>';
-    return '<div class="pr-figure">' + html + caption(fill(t('visual.die'), { face: face, n: 6 })) + '</div>';
+    return '<div class="pr-figure">' + html + caption(t('visual.die', { face: face, n: 6 })) + '</div>';
   }
 
   /* One coin with its two sides, in the currency of the language (euro in Spanish, dollar in English).
@@ -170,7 +169,7 @@
         PRIZE_ICON[id] + '<span class="pr-spin-name"> ' + t('prize.' + id) + '</span></span></span>';
     });
     var html = '<div class="pr-spin-wrap"><div class="pr-spin-pointer" aria-hidden="true"></div>' +
-      '<div class="pr-spinner' + (n >= 6 ? ' is-dense' : '') + '" role="img" aria-label="' + fill(t('visual.spinnerAria'), { total: n }) +
+      '<div class="pr-spinner' + (n >= 6 ? ' is-dense' : '') + '" role="img" aria-label="' + t('visual.spinnerAria', { total: n }) +
       '" data-prizes="' + prizes.join(',') + '" data-rot="' + rot + '" style="background: conic-gradient(' + stops.join(', ') +
       '); transform: rotate(' + rot + 'deg)">' + labels + '</div></div>';
     html += '<button type="button" class="btn btn-secondary pr-spin-btn" aria-label="' + t('visual.spinAria') + '">' + t('visual.spin') + '</button>';
@@ -178,11 +177,11 @@
     html += '<div class="pr-count" role="group" aria-label="' + t('visual.countAria') + '">' +
       '<button type="button" class="btn btn-secondary pr-count-btn" data-dir="-1" aria-label="' + t('visual.countLess') + '"' +
       (n <= PRIZE_MIN ? ' disabled' : '') + '>&minus;</button>' +
-      '<span class="pr-count-num">' + fill(t('visual.count'), { n: n }) + '</span>' +
+      '<span class="pr-count-num">' + t('visual.count', { n: n }) + '</span>' +
       '<button type="button" class="btn btn-secondary pr-count-btn" data-dir="1" aria-label="' + t('visual.countMore') + '"' +
       (n >= PRIZE_MAX ? ' disabled' : '') + '>+</button></div>';
     html += fractionHtml(1, n, 'pr-frac--big');
-    return html + caption(fill(t('visual.spinner'), { total: n }));
+    return html + caption(t('visual.spinner', { total: n }));
   }
 
   function spinnerSlide(prizes) {
@@ -202,7 +201,7 @@
     /* The example's text above the wheel names the same number of gifts. */
     var article = figure.closest('article');
     var copy = article ? article.querySelector('.real-text') : null;
-    if (copy) copy.textContent = fill(t('real.spinner.text'), { total: next });
+    if (copy) copy.textContent = t('real.spinner.text', { total: next });
     var again = figure.querySelector('.pr-count-btn[data-dir="' + dir + '"]:not([disabled])') || figure.querySelector('.pr-count-btn:not([disabled])');
     if (again) again.focus();
   }
@@ -226,7 +225,7 @@
     result.textContent = '';
     setTimeout(function () {
       /* Read again: the figure may have been drawn again meanwhile. */
-      figure.querySelector('.pr-spin-result').textContent = fill(t('visual.spinResult'), { prize: PRIZE_ICON[prizes[win]] + ' ' + t('prize.' + prizes[win]) });
+      figure.querySelector('.pr-spin-result').textContent = t('visual.spinResult', { prize: PRIZE_ICON[prizes[win]] + ' ' + t('prize.' + prizes[win]) });
       figure.querySelector('.pr-spin-btn').disabled = false;
     }, 3100);
   }
@@ -260,7 +259,7 @@
     var html = '<div class="pr-compare">';
     spec.list.forEach(function (item) {
       html += '<div class="pr-compare-side">' + bagHtml(spec.counts, item.color) +
-        caption(fill(t('visual.draw'), { color: t('bag.one.' + item.color) })) +
+        caption(t('visual.draw', { color: t('bag.one.' + item.color) })) +
         fractionHtml(item.num, item.den, 'pr-frac--big') + '</div>';
     });
     return html + '</div>';
@@ -292,23 +291,25 @@
   function rightText(bag) {
     var f = bag.wanted;
     var n = bag.total;
-    if (f === 0) return fill(t('practice.rightNone'), { color: t('bag.one.' + bag.color), total: n });
-    if (f === n) return fill(t('practice.rightAll'), { color: t('bag.many.' + bag.color), total: n });
-    return fill(t('practice.rightCount', { count: f, n: f }), { color: t('bag.' + (f === 1 ? 'one' : 'many') + '.' + bag.color), total: n });
+    if (f === 0) return t('practice.rightNone', { color: t('bag.one.' + bag.color), total: n });
+    if (f === n) return t('practice.rightAll', { color: t('bag.many.' + bag.color), total: n });
+    return t('practice.rightCount', {
+        count: f, n: f, total: n, color: t('bag.' + (f === 1 ? 'one' : 'many') + '.' + bag.color)
+      });
   }
 
   /* One question: a new bag, with its picture, the colour asked and its four fractions. */
   function bagQuestion() {
     var bag = makeBag();
     return {
-      prompt: fill(t('practice.ask'), { color: t('bag.one.' + bag.color) }),
+      prompt: t('practice.ask', { color: t('bag.one.' + bag.color) }),
       visual: bagHtml(bag.counts, null),
       hint: t('practice.hint'),
       explanation: rightText(bag),
       options: bag.options.map(function (option) {
         return {
           html: fractionHtml(option.num, option.den),
-          aria: fill(t('practice.optionAria'), { n: option.num, d: option.den }),
+          aria: t('practice.optionAria', { n: option.num, d: option.den }),
           correct: option.correct
         };
       })
@@ -342,7 +343,7 @@
     /* The text of the wheel names its number of gifts: the same as the wheel shows. */
     realText: function (i) {
       var example = DATA.real[i];
-      return fill(t('real.' + example.id + '.text'), example.prizes ? { total: example.prizes.length } : {});
+      return t('real.' + example.id + '.text', example.prizes ? { total: example.prizes.length } : {});
     },
     visualHtml: visualHtml
   });

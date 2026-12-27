@@ -227,7 +227,7 @@
       running = true;
       App.reinforce.banner.set(
         App.i18n.t(options.titleKey) + ' — ' +
-        App.i18n.t(options.introKey).replace('{n}', items.length)
+        App.i18n.t(options.introKey, { n: items.length })
       );
       options.show(items[0]);
     }
@@ -301,10 +301,8 @@
     if (!window.ApptonomiaStars) return '';
     window.ApptonomiaStars.mark(stars); // so the achievement can congratulate a new star
     var i18n = window.App.i18n;
-    return i18n.t('core.starsReached')
-      .replace('{n}', stars)
-      .replace('{starsWord}', i18n.starsWord(stars)) + ' · ' +
-      i18n.t('core.starsGoal').replace('{n}', window.ApptonomiaStars.goalFor(stars));
+    return i18n.t('core.starsReached', { n: stars, starsWord: i18n.starsWord(stars) }) + ' · ' +
+      i18n.t('core.starsGoal', { n: window.ApptonomiaStars.goalFor(stars) });
   };
 
   /* suite:answer-round:begin

@@ -63,11 +63,10 @@
   'use strict';
 
   var $ = App.utils.$;
-  var fill = App.utils.fill;
   /* The questions of one test: the standard of the suite (diseno.md §14). */
   var ROUND_SIZE = 10;
 
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   function hasMenu(config) { return App.activityFlow.hasMenu(config); }
   /* The menu comes first (each activity has its own slides), or after the examples. */
@@ -185,7 +184,7 @@
       banner.textContent = '';
       return;
     }
-    banner.textContent = fill(t('ui.chainStep'), { n: c.index + 1, total: c.steps.length, name: ctx.current.name() });
+    banner.textContent = t('ui.chainStep', { n: c.index + 1, total: c.steps.length, name: ctx.current.name() });
     banner.classList.remove('hidden');
   }
 
@@ -257,7 +256,7 @@
     s.replay = misses.map(function (f) { return f.payload; });
     s.replayIndex = 0;
     s.inReinforce = true;
-    App.reinforce.banner.set(t('ui.reinforceTitle') + ' — ' + fill(t('ui.reinforceIntro'), { n: s.replay.length }));
+    App.reinforce.banner.set(t('ui.reinforceTitle') + ' — ' + t('ui.reinforceIntro', { n: s.replay.length }));
     renderQuestion(ctx, s.replay[0]);
   }
 
@@ -355,7 +354,7 @@
     legend.textContent = view.legend || s.question.legend || '';
     legend.classList.toggle('hidden', !legend.textContent);
     var label = $('#stepLabel');
-    label.textContent = steps ? fill(t('ui.stepOf'), { i: s.stepIndex + 1, n: steps.length }) : '';
+    label.textContent = steps ? t('ui.stepOf', { i: s.stepIndex + 1, n: steps.length }) : '';
     label.classList.toggle('hidden', !steps || steps.length < 2);
     if (socratic) {
       $('#explanation').textContent = '';

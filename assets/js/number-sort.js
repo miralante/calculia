@@ -20,8 +20,7 @@
 
   var rint = App.utils.rint;
   function pow10(k) { return Math.pow(10, k); }
-  function t(key) { return App.i18n.t(key); }
-  var fill = App.utils.fill;
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* ---- Kinds of value -------------------------------------------------
      Each kind draws a whole number of units. `scale` says how many units
@@ -154,8 +153,7 @@
       inline: true,
       options: optionsFrom(values, pool.kind, answer),
       hint: t('q.hint' + (type === 'smallest' ? 'Smallest' : 'Largest') + suffix),
-      explanation: fill(t('q.explain' + (type === 'smallest' ? 'Smallest' : 'Largest') + suffix),
-        { v: show(answer, pool.kind) })
+      explanation: t('q.explain' + (type === 'smallest' ? 'Smallest' : 'Largest') + suffix, { v: show(answer, pool.kind) })
     };
   }
 
@@ -180,7 +178,7 @@
         return { html: rowText(r.list), aria: rowText(r.list), correct: r.correct };
       }),
       hint: t(neg ? 'q.hintOrderNeg' : 'q.hintOrder'),
-      explanation: fill(t('q.explainOrder'), { list: rowText(sorted) })
+      explanation: t('q.explainOrder', { list: rowText(sorted) })
     };
   }
 
@@ -198,13 +196,13 @@
     var values = { a: show(a, pool.kind), b: show(b, pool.kind) };
     return {
       type: 'between',
-      prompt: fill(t('q.promptBetween'), values),
+      prompt: t('q.promptBetween', values),
       visual: null,
       options: App.utils.shuffle(options.map(function (v) {
         return { html: show(v, pool.kind), aria: show(v, pool.kind), correct: v === answer };
       })),
-      hint: fill(t('q.hintBetween'), values),
-      explanation: fill(t('q.explainBetween'), {
+      hint: t('q.hintBetween', values),
+      explanation: t('q.explainBetween', {
         v: show(answer, pool.kind), a: values.a, b: values.b
       })
     };
@@ -240,10 +238,10 @@
         type: 'missing',
         prompt: t('q.promptMissing'),
         visual: '<div class="ns-row">' + row + '</div>',
-        visualAria: fill(t('q.rowAria'), { row: rowLabel }),
+        visualAria: t('q.rowAria', { row: rowLabel }),
         options: optionsFrom([answer].concat(extra), pool.kind, answer),
         hint: t('q.hintMissing'),
-        explanation: fill(t('q.explainMissing'), {
+        explanation: t('q.explainMissing', {
           v: show(answer, pool.kind), list: ascending(four).map(function (v) { return show(v, pool.kind); }).join(' · ')
         })
       };
@@ -269,7 +267,7 @@
       visual: '<div class="ns-row"><span class="ns-chip">' + values.a + '</span>' +
         '<span class="ns-sep" aria-hidden="true">?</span>' +
         '<span class="ns-chip">' + values.b + '</span></div>',
-      visualAria: fill(t('q.compareAria'), values),
+      visualAria: t('q.compareAria', values),
       inline: true,
       options: App.utils.shuffle(['less', 'eq', 'greater'].map(function (r) {
         return {
@@ -279,7 +277,7 @@
         };
       })),
       hint: t('q.hintCompare'),
-      explanation: fill(t('q.explainCompare'), values)
+      explanation: t('q.explainCompare', values)
     };
   }
 

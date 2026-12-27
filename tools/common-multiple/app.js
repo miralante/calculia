@@ -10,10 +10,9 @@
 (function () {
   'use strict';
 
-  var fill = App.activityFlow.fill;
   var pick = App.utils.pick;
   var items = App.activityFlow.items;
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* ---- Numbers ----------------------------------------------------------- */
   var gcd = App.commonFactors.gcd;
@@ -38,8 +37,8 @@
     var lb = multiplesOf(b, best);
     var common = la.filter(function (v) { return lb.indexOf(v) !== -1; });
     return '<div class="cm-lists">' +
-      chipRow(fill(t('ui.multiplesOf'), { n: a }), la, common, best) +
-      chipRow(fill(t('ui.multiplesOf'), { n: b }), lb, common, best) +
+      chipRow(t('ui.multiplesOf', { n: a }), la, common, best) +
+      chipRow(t('ui.multiplesOf', { n: b }), lb, common, best) +
       '</div>';
   }
   /* The same total in packs of a and in packs of b, side by side. */
@@ -53,7 +52,7 @@
         boxes += '<div class="ops-group-box"><div class="ops-row cm-pack">' + items(size, icon, 'ops-item') + '</div></div>';
       }
       html += '<div class="ops-compare-side">' + boxes + '</div>' +
-        '<p class="ops-expr">' + fill(t('ui.packs'), { c: count, s: size, m: total }) + '</p>';
+        '<p class="ops-expr">' + t('ui.packs', { c: count, s: size, m: total }) + '</p>';
     });
     return html + '</div>';
   }
@@ -68,10 +67,7 @@
     return { a: p[0], b: p[1], m: lcm(p[0], p[1]) };
   }
   function explanation(p) {
-    return fill(t('q.lcm.explain'), {
-      a: p.a, b: p.b, m: p.m,
-      la: multiplesOf(p.a, p.m).join(', '), lb: multiplesOf(p.b, p.m).join(', ')
-    });
+    return t('q.lcm.explain', { a: p.a, b: p.b, m: p.m });
   }
 
   /* The least common multiple, asked as a number. The wrong answers are common
@@ -81,8 +77,8 @@
     var p = pair();
     var values = { a: p.a, b: p.b };
     return {
-      prompt: fill(t('q.lcm.prompt'), values),
-      hint: fill(t('q.lcm.hint'), values),
+      prompt: t('q.lcm.prompt', values),
+      hint: t('q.lcm.hint', values),
       input: { answer: p.m },
       explanation: explanation(p)
     };
@@ -93,8 +89,8 @@
     var p = pair();
     var values = { a: p.a, b: p.b };
     return {
-      prompt: fill(t('q.story.prompt'), values),
-      hint: fill(t('q.story.hint'), values),
+      prompt: t('q.story.prompt', values),
+      hint: t('q.story.hint', values),
       input: { answer: p.m },
       explanation: explanation(p)
     };
@@ -106,10 +102,10 @@
     var p = pair();
     var values = { a: p.a, b: p.b, m: p.m };
     return {
-      prompt: fill(t('q.common.prompt'), values),
-      hint: fill(t('q.common.hint'), values),
+      prompt: t('q.common.prompt', values),
+      hint: t('q.common.hint', values),
       input: { answer: p.m },
-      explanation: fill(t('q.common.explain'), values)
+      explanation: t('q.common.explain', values)
     };
   }
 

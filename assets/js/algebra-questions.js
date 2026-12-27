@@ -74,7 +74,7 @@
         /* Reading the strips as a multiplier is the mistake: `a` of them
            along the side means x plus a, not a times x. */
         options: threeWritten(right, [
-          { html: a + 'x', aria: App.i18n.t('gen.ariaTimesX').replace(/\{n\}/g, a) },
+          { html: a + 'x', aria: App.i18n.t('gen.ariaTimesX', { n: a }) },
           sidePlus(a + 1),
           sidePlus(a - 1)
         ]),
@@ -90,8 +90,7 @@
       var bag = (item.total + item.diff) / 2;
       var box = item.total - bag;
       var label = function (a, b) {
-        return App.i18n.t('gen.pairLabel')
-          .replace(/\{bag\}/g, a).replace(/\{box\}/g, b);
+        return App.i18n.t('gen.pairLabel', { bag: a, box: b });
       };
       /* The near-miss pairs are the ones that satisfy ONE of the two
          balances but not the other, which is exactly the mistake a system
@@ -108,8 +107,7 @@
           '<span class="and-also">' + App.i18n.t('gen.andAlso') + '</span>' +
           balance(bags(1), boxes(1) + weights(item.diff)) +
           '</div>',
-        visualAria: App.i18n.t('gen.systemAria')
-          .replace(/\{total\}/g, item.total).replace(/\{diff\}/g, item.diff),
+        visualAria: App.i18n.t('gen.systemAria', { total: item.total, diff: item.diff }),
         legend: App.i18n.t('gen.systemHint'),
         hint: App.i18n.t('gen.socraticSystem'),
         options: App.utils.shuffle(
@@ -140,8 +138,7 @@
           '<div class="beam" aria-hidden="true">' + (leftHeavier ? '>' : '<') + '</div>' +
           '<div class="pan">' + weights(item.right) + '</div>' +
           '</div>',
-        visualAria: App.i18n.t('gen.tiltAria')
-          .replace(/\{left\}/g, item.left).replace(/\{right\}/g, item.right),
+        visualAria: App.i18n.t('gen.tiltAria', { left: item.left, right: item.right }),
         legend: App.i18n.t('gen.tiltHint'),
         hint: App.i18n.t('gen.socraticTilted'),
         options: App.utils.shuffle([
@@ -166,11 +163,10 @@
         html += '</span>';
       }
       return {
-        prompt: App.i18n.t('gen.squareEquation').replace(/\{n\}/g, total),
+        prompt: App.i18n.t('gen.squareEquation', { n: total }),
         visual: html + '</span><span class="letter-expr">x × x = ' + total +
           '</span></div>',
-        visualAria: App.i18n.t('gen.squareEqAria')
-          .replace(/\{n\}/g, total).replace(/\{side\}/g, side),
+        visualAria: App.i18n.t('gen.squareEqAria', { n: total, side: side }),
         legend: App.i18n.t('gen.squareEqHint'),
         hint: App.i18n.t('gen.socraticSquareEquation'),
         /* Answering with the total, or with half of it, are the two real
@@ -189,7 +185,7 @@
       return {
         prompt: App.i18n.t('gen.howItGrows'),
         visual: growthGraph(g.values),
-        visualAria: App.i18n.t('gen.growthAria').replace(/\{n\}/g, g.values.length),
+        visualAria: App.i18n.t('gen.growthAria', { n: g.values.length }),
         legend: App.i18n.t('gen.growthHint'),
         hint: App.i18n.t('gen.socraticHowItGrows'),
         options: App.utils.shuffle([true, false].map(function (v) {
@@ -236,8 +232,7 @@
       return {
         prompt: App.i18n.t('gen.howMuchBag'),
         visual: balance(bags(1) + weights(item.add), weights(item.total)),
-        visualAria: App.i18n.t('gen.balanceAria')
-          .replace(/\{left\}/g, item.add).replace(/\{right\}/g, item.total),
+        visualAria: App.i18n.t('gen.balanceAria', { left: item.add, right: item.total }),
         legend: App.i18n.t('gen.simpleHint'),
         hint: App.i18n.t('gen.socraticOnePlusWeights'),
         /* Answering with the whole side, or with the weights that are
@@ -252,11 +247,10 @@
       var item = App.utils.drawRound(nv.id, ALGEBRA_DATA.groups);
       var answer = bagWeight(item);
       return {
-        prompt: App.i18n.t('gen.howMuchEachBag').replace(/\{bags\}/g, item.bags),
+        prompt: App.i18n.t('gen.howMuchEachBag', { bags: item.bags }),
         visual: balance(bags(item.bags), weights(item.total)),
-        visualAria: App.i18n.t('gen.manyAria')
-          .replace(/\{bags\}/g, item.bags).replace(/\{total\}/g, item.total),
-        legend: App.i18n.t('gen.manyHint').replace(/\{bags\}/g, item.bags),
+        visualAria: App.i18n.t('gen.manyAria', { bags: item.bags, total: item.total }),
+        legend: App.i18n.t('gen.manyHint', { bags: item.bags }),
         hint: App.i18n.t('gen.socraticManyBags'),
         options: threeOf(answer, [item.total, item.bags], App.i18n.t('gen.kilo'))
       };
@@ -270,8 +264,7 @@
       return {
         prompt: App.i18n.t('gen.howMuchBag'),
         visual: balance(bags(1) + weights(item.left), weights(item.right)),
-        visualAria: App.i18n.t('gen.balanceAria')
-          .replace(/\{left\}/g, item.left).replace(/\{right\}/g, item.right),
+        visualAria: App.i18n.t('gen.balanceAria', { left: item.left, right: item.right }),
         legend: App.i18n.t('gen.bothHint'),
         hint: App.i18n.t('gen.socraticBothSides'),
         options: threeOf(answer, [item.right, item.left], App.i18n.t('gen.kilo'))
@@ -284,14 +277,12 @@
       var item = App.utils.drawRound(nv.id, ALGEBRA_DATA.values);
       var answer = item.x * item.times;
       return {
-        prompt: App.i18n.t('gen.substitute')
-          .replace(/\{x\}/g, item.x).replace(/\{times\}/g, item.times),
+        prompt: App.i18n.t('gen.substitute', { x: item.x, times: item.times }),
         visual: '<div class="letter-stage">' +
           '<span class="letter-key">x = ' + item.x + '</span>' +
           '<span class="letter-expr">' + item.times + 'x</span></div>',
-        visualAria: App.i18n.t('gen.substituteAria')
-          .replace(/\{times\}/g, item.times).replace(/\{x\}/g, item.x),
-        legend: App.i18n.t('gen.substituteHint').replace(/\{times\}/g, item.times),
+        visualAria: App.i18n.t('gen.substituteAria', { times: item.times, x: item.x }),
+        legend: App.i18n.t('gen.substituteHint', { times: item.times }),
         hint: App.i18n.t('gen.socraticSubstitute'),
         /* Adding instead of multiplying, and answering with the letter's
            own value, are the two real confusions. */
@@ -310,10 +301,10 @@
       var right = times + 'x';
       var wrong = ['x' + times, 'x + ' + times];
       return {
-        prompt: App.i18n.t('gen.writeIt').replace(/\{times\}/g, times),
+        prompt: App.i18n.t('gen.writeIt', { times: times }),
         visual: '<div class="letter-stage"><span class="letter-expr">' +
           bags(times) + '</span></div>',
-        visualAria: App.i18n.t('gen.writeItAria').replace(/\{times\}/g, times),
+        visualAria: App.i18n.t('gen.writeItAria', { times: times }),
         legend: App.i18n.t('gen.writeItHint'),
         hint: App.i18n.t('gen.socraticWriteIt'),
         options: App.utils.shuffle([right].concat(wrong).map(function (s) {
@@ -340,12 +331,11 @@
       var after = series.values[i];
       var trend = after > before ? 'up' : (after < before ? 'down' : 'same');
       return {
-        prompt: App.i18n.t('gen.upOrDown')
-          .replace(/\{a\}/g, series.from + i - 1).replace(/\{b\}/g, series.from + i)
-          .replace(/\{what\}/g, App.i18n.t('series.' + series.id)),
+        prompt: App.i18n.t('gen.upOrDown', {
+          a: series.from + i - 1, b: series.from + i, what: App.i18n.t('series.' + series.id)
+        }),
         visual: graph(series, series.from + i - 1, series.from + i),
-        visualAria: App.i18n.t('gen.graphAria')
-          .replace(/\{what\}/g, App.i18n.t('series.' + series.id)),
+        visualAria: App.i18n.t('gen.graphAria', { what: App.i18n.t('series.' + series.id) }),
         legend: App.i18n.t('gen.trendHint'),
         hint: App.i18n.t('gen.socraticUpOrDown'),
         options: App.utils.shuffle(['up', 'down', 'same'].map(function (k) {
@@ -368,17 +358,15 @@
         return series.from + i;
       }).filter(function (h) { return h !== at; })).slice(0, 2);
       return {
-        prompt: App.i18n.t('gen.whenHighest')
-          .replace(/\{what\}/g, App.i18n.t('series.' + series.id)),
+        prompt: App.i18n.t('gen.whenHighest', { what: App.i18n.t('series.' + series.id) }),
         visual: graph(series, null, null),
-        visualAria: App.i18n.t('gen.graphAria')
-          .replace(/\{what\}/g, App.i18n.t('series.' + series.id)),
+        visualAria: App.i18n.t('gen.graphAria', { what: App.i18n.t('series.' + series.id) }),
         legend: App.i18n.t('gen.highestHint'),
         hint: App.i18n.t('gen.socraticHighestPoint'),
         options: App.utils.shuffle([at].concat(others).map(function (h) {
           return {
-            html: App.i18n.t('gen.hour').replace(/\{h\}/g, h),
-            aria: App.i18n.t('gen.hour').replace(/\{h\}/g, h),
+            html: App.i18n.t('gen.hour', { h: h }),
+            aria: App.i18n.t('gen.hour', { h: h }),
             correct: h === at
           };
         }))

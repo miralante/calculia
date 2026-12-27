@@ -13,7 +13,6 @@
   'use strict';
 
   var t = App.i18n.t;
-  var fill = App.utils.fill;
   var shuffled = App.utils.shuffle;
 
   /* The three kinds of question of the test, one of each in every three. */
@@ -137,7 +136,7 @@
     var buttons = '';
     for (var r = 1; r <= n; r += 1) {
       buttons += '<button type="button" class="btn btn-secondary pz-rows-btn" data-rows="' + r + '" aria-pressed="false" aria-label="' +
-        fill(t('rows.aria'), { r: r }) + '">' + r + '</button>';
+        t('rows.aria', { r: r }) + '">' + r + '</button>';
     }
     return '<div class="pz-rows" data-n="' + n + '">' +
       '<div class="pz-stage">' + ringSvg(n) + '</div>' +
@@ -163,7 +162,7 @@
       cells += '<button type="button" class="pz-cell" data-n="' + n + '" aria-label="' + n + '" aria-pressed="false">' + n + '</button>';
     }
     return '<div class="pz-grid" data-mode="' + mode + '" data-total="' + total + '">' +
-      '<p class="pz-count" aria-live="polite">' + fill(t('grid.found'), { i: 0, total: total }) + '</p>' +
+      '<p class="pz-count" aria-live="polite">' + t('grid.found', { i: 0, total: total }) + '</p>' +
       '<div class="pz-cells">' + cells + '</div>' +
       '<p class="pz-msg" aria-live="polite">' + t(mode === 'composite' ? 'grid.startComposite' : 'grid.startPrime') + '</p>' +
       '</div>';
@@ -176,7 +175,7 @@
       var html = '<div class="pz-compare">';
       spec.list.forEach(function (pair) {
         html += '<div class="pz-compare-side">' + arrayHtml(pair[0], pair[1], 0) +
-          '<p class="pz-expr">' + fill(t('ui.product'), { k: pair[0], d: pair[1], m: pair[0] * pair[1] }) + '</p></div>';
+          '<p class="pz-expr">' + t('ui.product', { k: pair[0], d: pair[1], m: pair[0] * pair[1] }) + '</p></div>';
       });
       return html + '</div>';
     }
@@ -203,8 +202,8 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     var msg;
-    if (left === 0) msg = fill(t('rows.exact'), { n: n, r: r, c: c });
-    else msg = fill(t('rows.left', { count: left }), { r: r, left: left });
+    if (left === 0) msg = t('rows.exact', { n: n, r: r, c: c });
+    else msg = t('rows.left', { count: left, r: r, left: left });
     box.querySelector('.pz-msg').textContent = msg;
   }
 
@@ -222,15 +221,15 @@
     if (right) {
       cell.classList.add('is-ok');
       cell.setAttribute('aria-pressed', 'true');
-      msg = mode === 'composite' ? fill(t('grid.yesComposite'), { n: n, a: a, b: b }) : fill(t('grid.yesPrime'), { n: n });
+      msg = mode === 'composite' ? t('grid.yesComposite', { n: n, a: a, b: b }) : t('grid.yesPrime', { n: n });
     } else {
       cell.classList.add('is-no');
       if (n === 1) msg = t('grid.noOne');
-      else if (mode === 'composite') msg = fill(t('grid.noPrime'), { n: n });
-      else msg = fill(t('grid.noComposite'), { n: n, a: a, b: b });
+      else if (mode === 'composite') msg = t('grid.noPrime', { n: n });
+      else msg = t('grid.noComposite', { n: n, a: a, b: b });
     }
     var found = grid.querySelectorAll('.pz-cell.is-ok').length;
-    grid.querySelector('.pz-count').textContent = fill(t('grid.found'), { i: found, total: total });
+    grid.querySelector('.pz-count').textContent = t('grid.found', { i: found, total: total });
     if (right && found === total) msg = t('grid.done');
     grid.querySelector('.pz-msg').textContent = msg;
   }
@@ -251,10 +250,10 @@
     var a = smallestFactor(n);
     var values = { n: n, a: a, b: n / a };
     return {
-      prompt: fill(t('q.classify.prompt'), values),
+      prompt: t('q.classify.prompt', values),
       hint: t('q.classify.hint'),
       visual: '<div class="pz-test">' + ringSvg(n) + '</div>',
-      visualAria: fill(t('q.classify.visualAria'), values),
+      visualAria: t('q.classify.visualAria', values),
       options: shuffled(['prime', 'composite', 'neither'].map(function (k) {
         return {
           html: '<span class="answer-name">' + t('answer.' + k) + '</span>',
@@ -262,7 +261,7 @@
           correct: k === answer
         };
       })),
-      explanation: fill(t('q.classify.' + answer), values)
+      explanation: t('q.classify.' + answer, values)
     };
   }
 
@@ -279,7 +278,7 @@
           correct: n === set.prime
         };
       })),
-      explanation: fill(t('q.pick.explain'), { p: set.prime })
+      explanation: t('q.pick.explain', { p: set.prime })
     };
   }
 
@@ -298,8 +297,8 @@
       ['1'].concat(parts).join(' × ')
     ];
     return {
-      prompt: fill(t('q.factors.prompt'), { n: n }),
-      hint: fill(t('q.factors.hint'), { n: n }),
+      prompt: t('q.factors.prompt', { n: n }),
+      hint: t('q.factors.hint', { n: n }),
       visual: '<div class="pz-big" aria-hidden="true">' + n + '</div>',
       options: shuffled(texts.map(function (text, i) {
         return {
@@ -308,7 +307,7 @@
           correct: i === 0
         };
       })),
-      explanation: fill(t('q.factors.explain'), { n: n, f: parts.join(' × ') })
+      explanation: t('q.factors.explain', { n: n, f: parts.join(' × ') })
     };
   }
 

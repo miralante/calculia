@@ -187,7 +187,7 @@
   function coordText(x, y) { return '(' + x + ', ' + y + ')'; }
 
   function coordAria(x, y) {
-    return App.i18n.t('gen.coordAria').replace('{x}', x).replace('{y}', y);
+    return App.i18n.t('gen.coordAria', { x: x, y: y });
   }
 
   function coordOption(p, isCorrect) {
@@ -256,7 +256,7 @@
         [p[1], p[0]], [p[0] + 1, p[1]], [p[0], p[1] + 1], [p[0] - 1, p[1]]
       ], PICK_MAX, 1)[0];
       return {
-        prompt: App.i18n.t('gen.findPoint').replace('{where}', coordText(p[0], p[1])),
+        prompt: App.i18n.t('gen.findPoint', { where: coordText(p[0], p[1]) }),
         hint: App.i18n.t('gen.socraticFindPoint'),
         legend: App.i18n.t('gen.coordHint'),
         options: App.utils.shuffle([
@@ -283,20 +283,18 @@
       }
       var explainKey = nv.affine ? 'gen.explainAffine' : 'gen.explainLinear';
       return {
-        prompt: App.i18n.t('gen.tablePrompt').replace('{x}', x),
+        prompt: App.i18n.t('gen.tablePrompt', { x: x }),
         hint: App.i18n.t('gen.socraticTable'),
         visual: '<div class="grid-stage"><table class="fn-table"><thead><tr>' +
           '<th scope="col">x</th><th scope="col">y</th></tr></thead><tbody>' + rows +
           '</tbody></table></div>',
-        visualAria: App.i18n.t('gen.tableAria').replace('{x}', x),
+        visualAria: App.i18n.t('gen.tableAria', { x: x }),
         legend: App.i18n.t('gen.tableHint'),
         options: App.utils.shuffle([numberOption(y, true)].concat(wrongs.map(function (v) {
           return numberOption(v, false);
         }))),
         inline: true,
-        explain: App.i18n.t(explainKey)
-          .replace(/\{m\}/g, rule.m).replace(/\{n\}/g, rule.n)
-          .replace(/\{x\}/g, x).replace(/\{y\}/g, y)
+        explain: App.i18n.t(explainKey, { m: rule.m, n: rule.n, x: x, y: y })
       };
     },
 
@@ -324,7 +322,7 @@
         prompt: App.i18n.t('gen.offTheLine'),
         hint: App.i18n.t('gen.socraticOffLine'),
         visual: '<div class="grid-stage">' + gridSvg(Y_MAX, body) + '</div>',
-        visualAria: App.i18n.t('gen.pointsAria').replace('{n}', points.length),
+        visualAria: App.i18n.t('gen.pointsAria', { n: points.length }),
         legend: App.i18n.t('gen.lineUpHint'),
         options: App.utils.shuffle(points.map(function (p, i) {
           return {
@@ -376,7 +374,7 @@
           return numberOption(v, false);
         }))),
         inline: true,
-        explain: App.i18n.t('gen.explainSlope').replace('{m}', rule.m)
+        explain: App.i18n.t('gen.explainSlope', { m: rule.m })
       };
     },
 
@@ -398,7 +396,7 @@
           return numberOption(v, false);
         }))),
         inline: true,
-        explain: App.i18n.t('gen.explainStart').replace('{n}', rule.n)
+        explain: App.i18n.t('gen.explainStart', { n: rule.n })
       };
     }
   };

@@ -11,7 +11,6 @@
   'use strict';
 
   var t = App.i18n.t;
-  var fill = App.utils.fill;
   var shuffled = App.utils.shuffle;
 
   /* ---- Numbers ----
@@ -75,7 +74,7 @@
     var buttons = '';
     for (var r = 1; r <= n; r += 1) {
       buttons += '<button type="button" class="btn btn-secondary pc-rows-btn" data-rows="' + r + '" aria-pressed="false" aria-label="' +
-        fill(t('rows.aria'), { r: r }) + '">' + r + '</button>';
+        t('rows.aria', { r: r }) + '">' + r + '</button>';
     }
     return '<div class="pc-rows" data-n="' + n + '">' +
       '<div class="pc-stage">' + ringSvg(n) + '</div>' +
@@ -100,7 +99,7 @@
       cells += '<button type="button" class="pc-cell" data-n="' + n + '" aria-label="' + n + '">' + n + '</button>';
     }
     return '<div class="pc-grid" data-mode="' + mode + '" data-total="' + total + '">' +
-      '<p class="pc-count" aria-live="polite">' + fill(t('grid.found'), { i: 0, total: total }) + '</p>' +
+      '<p class="pc-count" aria-live="polite">' + t('grid.found', { i: 0, total: total }) + '</p>' +
       '<div class="pc-cells">' + cells + '</div>' +
       '<p class="pc-msg" aria-live="polite">' + t(mode === 'composite' ? 'grid.startComposite' : 'grid.startPrime') + '</p>' +
       '</div>';
@@ -113,7 +112,7 @@
       var html = '<div class="pc-compare">';
       spec.list.forEach(function (pair) {
         html += '<div class="pc-compare-side">' + arrayHtml(pair[0], pair[1], 0) +
-          '<p class="pc-expr">' + fill(t('ui.product'), { k: pair[0], d: pair[1], m: pair[0] * pair[1] }) + '</p></div>';
+          '<p class="pc-expr">' + t('ui.product', { k: pair[0], d: pair[1], m: pair[0] * pair[1] }) + '</p></div>';
       });
       return html + '</div>';
     }
@@ -137,8 +136,8 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     var msg;
-    if (left === 0) msg = fill(t('rows.exact'), { n: n, r: r, c: c });
-    else msg = fill(t('rows.left', { count: left }), { r: r, left: left });
+    if (left === 0) msg = t('rows.exact', { n: n, r: r, c: c });
+    else msg = t('rows.left', { count: left, r: r, left: left });
     box.querySelector('.pc-msg').textContent = msg;
   }
 
@@ -156,15 +155,15 @@
     if (right) {
       cell.classList.add('is-ok');
       cell.setAttribute('aria-pressed', 'true');
-      msg = mode === 'composite' ? fill(t('grid.yesComposite'), { n: n, a: a, b: b }) : fill(t('grid.yesPrime'), { n: n });
+      msg = mode === 'composite' ? t('grid.yesComposite', { n: n, a: a, b: b }) : t('grid.yesPrime', { n: n });
     } else {
       cell.classList.add('is-no');
       if (n === 1) msg = t('grid.noOne');
-      else if (mode === 'composite') msg = fill(t('grid.noPrime'), { n: n });
-      else msg = fill(t('grid.noComposite'), { n: n, a: a, b: b });
+      else if (mode === 'composite') msg = t('grid.noPrime', { n: n });
+      else msg = t('grid.noComposite', { n: n, a: a, b: b });
     }
     var found = grid.querySelectorAll('.pc-cell.is-ok').length;
-    grid.querySelector('.pc-count').textContent = fill(t('grid.found'), { i: found, total: total });
+    grid.querySelector('.pc-count').textContent = t('grid.found', { i: found, total: total });
     if (right && found === total) msg = t('grid.done');
     grid.querySelector('.pc-msg').textContent = msg;
   }
@@ -209,11 +208,11 @@
     return {
       prompt: t(q.prime ? 'quiz.askPrime' : 'quiz.askComposite'),
       hint: t(q.prime ? 'quiz.hintPrime' : 'quiz.hintComposite'),
-      explanation: q.prime ? fill(t('quiz.primeRight'), { n: n }) : fill(t('quiz.compositeRight'), { n: n, a: a, b: b }),
+      explanation: q.prime ? t('quiz.primeRight', { n: n }) : t('quiz.compositeRight', { n: n, a: a, b: b }),
       options: [n].concat(q.wrong).map(function (x) {
         return {
           html: String(x),
-          aria: fill(t('quiz.optionAria'), { n: x }),
+          aria: t('quiz.optionAria', { n: x }),
           correct: x === n
         };
       })

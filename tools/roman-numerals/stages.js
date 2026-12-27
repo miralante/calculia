@@ -21,8 +21,8 @@
   var CAROUSEL_ORDER = M.CAROUSEL_ORDER;
   var wrapRomanLetters = M.wrapRomanLetters;
   var wrapTrailingRoman = M.wrapTrailingRoman;
-  var coloredCaption = M.coloredCaption;
-  var paintFamousPhrase = M.paintFamousPhrase;
+  var carouselCaption = M.carouselCaption;
+  var famousPhrase = M.famousPhrase;
   var letterClass = M.letterClass;
 
   /* One symbol slide: the symbol in its colours, then its caption. The
@@ -32,7 +32,7 @@
     var label = t('carousel.' + key + '.label');
     return '<span class="carousel-figure roman-symbol" role="img" aria-label="' + label.split('').join(' ') + '">' +
       wrapRomanLetters(label) + '</span>' +
-      '<p class="carousel-caption">' + coloredCaption(key, t('carousel.' + key + '.caption')) + '</p>';
+      '<p class="carousel-caption">' + carouselCaption(key) + '</p>';
   }
 
   /* The famous numeral: its label, then the sentence that explains it,
@@ -40,11 +40,11 @@
      sentence is cut at its colon, which the formula follows. */
   function famousHtml(item) {
     var label = item.label || item.roman;
-    var phrase = t('famous.' + item.factKey);
+    var phrase = famousPhrase(item);
     var colon = phrase.lastIndexOf(':');
     var lead = colon >= 0 ? phrase.slice(0, colon + 1) : phrase;
     return '<div class="famoso-ejemplo" role="img" aria-label="' + label + '">' + wrapTrailingRoman(label) + '</div>' +
-      '<p class="famous-text">' + paintFamousPhrase(item.roman, lead) + ' ' +
+      '<p class="famous-text">' + lead + ' ' +
       D.decompositionFormula(DATA.decompose(item.roman)) + '</p>';
   }
 

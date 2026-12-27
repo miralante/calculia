@@ -61,9 +61,9 @@
       },
       hint: function () { return App.i18n.t('countHint'); },
       explanation: function (c, right) {
-        return App.i18n.t(right ? 'correctExplanation' : 'almostExplanation')
-          .replace('{d}', breakdownText(c.pieces))
-          .replace('{total}', format(c.total));
+        return App.i18n.t(right ? 'correctExplanation' : 'almostExplanation', {
+          d: breakdownText(c.pieces), total: format(c.total)
+        });
       }
     },
 
@@ -93,17 +93,15 @@
         };
       },
       prompt: function (c) {
-        return c.picto + ' ' + App.i18n.t('payWithPrompt')
-          .replace('{name}', c.name)
-          .replace('{precio}', format(c.price));
+        return c.picto + ' ' + App.i18n.t('payWithPrompt', { name: c.name, precio: format(c.price) });
       },
       table: function () { return null; },
       options: function (c) { return c.list; },
       hint: function () { return App.i18n.t('payWithHint'); },
       explanation: function (c, right) {
-        return App.i18n.t(right ? 'payCorrectExplanation' : 'payAlmostExplanation')
-          .replace('{pagado}', spoken(c.paid))
-          .replace('{cambio}', format(c.change));
+        return App.i18n.t(right ? 'payCorrectExplanation' : 'payAlmostExplanation', {
+          pagado: spoken(c.paid), cambio: format(c.change)
+        });
       },
       /* When resolved, the change appears as tokens on the table:
          connects paying with the physical change. */
@@ -131,9 +129,7 @@
         return { price: pair.price, paid: pair.paid, right: right, shown: shown, isRight: shown === right };
       },
       prompt: function (c) {
-        return App.i18n.t('changePrompt')
-          .replace('{precio}', format(c.price))
-          .replace('{pagado}', spoken(c.paid));
+        return App.i18n.t('changePrompt', { precio: format(c.price), pagado: spoken(c.paid) });
       },
       table: function (c) { return breakdown(c.shown); },
       /* Yes/No in fixed (natural) order, not shuffled. */
@@ -147,9 +143,7 @@
       explanation: function (c) {
         var key = c.isRight ? 'changeCorrectExplanation' :
           (c.shown < c.right ? 'changeShortExplanation' : 'changeOverExplanation');
-        return App.i18n.t(key)
-          .replace('{bueno}', format(c.right))
-          .replace('{mostrado}', format(c.shown));
+        return App.i18n.t(key, { bueno: format(c.right), mostrado: format(c.shown) });
       }
     },
 
@@ -179,9 +173,7 @@
       },
       prompt: function (c) {
         var name = c.name.charAt(0).toLowerCase() + c.name.slice(1);
-        return c.picto + ' ' + App.i18n.t('piggyBankPrompt')
-          .replace('{name}', name)
-          .replace('{precio}', format(c.price));
+        return c.picto + ' ' + App.i18n.t('piggyBankPrompt', { name: name, precio: format(c.price) });
       },
       table: function (c) { return breakdown(c.have); },
       options: function (c) {
@@ -191,10 +183,9 @@
       },
       hint: function () { return App.i18n.t('piggyBankHint'); },
       explanation: function (c, right) {
-        return App.i18n.t(right ? 'piggyBankCorrectExplanation' : 'piggyBankAlmostExplanation')
-          .replace('{precio}', format(c.price))
-          .replace('{tienes}', format(c.have))
-          .replace('{falta}', format(c.missing));
+        return App.i18n.t(right ? 'piggyBankCorrectExplanation' : 'piggyBankAlmostExplanation', {
+          precio: format(c.price), tienes: format(c.have), falta: format(c.missing)
+        });
       }
     },
 
@@ -225,16 +216,14 @@
         };
       },
       prompt: function (c) {
-        return c.picto + ' ' + App.i18n.t('roundingPrompt')
-          .replace('{name}', c.name)
-          .replace('{precio}', format(c.shown));
+        return c.picto + ' ' + App.i18n.t('roundingPrompt', { name: c.name, precio: format(c.shown) });
       },
       table: function () { return null; },
       /* Three consecutive euros, in order (no shuffle: this is a
          number line, not a distraction quiz). */
       options: function (c) {
         return c.candidates.map(function (n) {
-          return { text: App.i18n.t('aboutEuros').replace('{n}', n), correct: n === c.target };
+          return { text: App.i18n.t('aboutEuros', { n: n }), correct: n === c.target };
         });
       },
       hint: function () { return App.i18n.t('roundingHint'); },
@@ -242,9 +231,7 @@
         var key = c.isHalf ?
           (right ? 'roundingHalfCorrectExplanation' : 'roundingHalfAlmostExplanation') :
           (right ? 'roundingCorrectExplanation' : 'roundingAlmostExplanation');
-        return App.i18n.t(key)
-          .replace('{precio}', format(c.shown))
-          .replace(/\{n\}/g, c.target);
+        return App.i18n.t(key, { precio: format(c.shown), n: c.target });
       }
     },
 

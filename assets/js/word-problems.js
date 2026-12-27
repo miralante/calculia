@@ -16,15 +16,15 @@
 (function () {
   'use strict';
 
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* The question of one problem, as the flow asks it. */
   function question(p, typed) {
     var values = { a: p.a, b: p.b, r: p.answer };
     var q = {
-      prompt: App.activityFlow.fill(t('problems.' + p.id), values),
+      prompt: t('problems.' + p.id, values),
       hint: t('hint'),
-      explanation: App.activityFlow.fill(t('explain'), values),
+      explanation: t('explain', values),
       visual: '<span aria-hidden="true">' + p.icon + '</span>'
     };
     if (typed) {

@@ -222,9 +222,10 @@
   }
 
   /* Three distinct numbers, the answer first, then the given confusions.
-     `step` is how far apart the padding may be: a question read off a
+     `labelKey` is the text that carries the number ({n}); without it the
+     number goes alone. `step` is how far apart the padding may be: a question read off a
      scale needs its wrong answers on the scale too. */
-  function threeNumbers(correct, candidates, suffix, step) {
+  function threeNumbers(correct, candidates, labelKey, step) {
     var d = step || 1;
     var seen = {};
     var list = [correct];
@@ -233,7 +234,7 @@
       if (v > 0 && !seen[v] && list.length < 3) { seen[v] = true; list.push(v); }
     });
     return App.utils.shuffle(list).map(function (v) {
-      var text = suffix ? suffix.replace(/\{n\}/g, v) : String(v);
+      var text = labelKey ? App.i18n.t(labelKey, { n: v }) : String(v);
       return { html: text, aria: text, correct: v === correct };
     });
   }
@@ -252,15 +253,15 @@
         prompt: App.i18n.t('gen.measureAngle'),
         hint: App.i18n.t('gen.socraticProtractor'),
         visual: '<div class="angle-stage">' + protractorSvg(angle.deg) + '</div>',
-        visualAria: App.i18n.t('gen.protractorAria').replace(/\{n\}/g, angle.deg),
-        legend: App.i18n.t('gen.protractorHint').replace(/\{step\}/g, DEG_STEP),
+        visualAria: App.i18n.t('gen.protractorAria', { n: angle.deg }),
+        legend: App.i18n.t('gen.protractorHint', { step: DEG_STEP }),
         /* Reading the scale from the wrong end is what really goes wrong
            with a protractor, so 180 minus the angle is on offer. Every
            wrong answer lands on a numbered mark too: one that did not
            could be ruled out without reading the scale at all. */
         options: threeNumbers(angle.deg,
           [180 - angle.deg, angle.deg + DEG_LABEL, angle.deg - DEG_LABEL],
-          App.i18n.t('gen.degrees'), DEG_LABEL)
+          'gen.degrees', DEG_LABEL)
       };
     },
 
@@ -272,21 +273,16 @@
       var marks = marksApart(pair.from, pair.to);
       var answer = marks * degreesPerMark();
       return {
-        prompt: App.i18n.t('gen.clockAngle')
-          .replace(/\{a\}/g, pair.from).replace(/\{b\}/g, pair.to),
+        prompt: App.i18n.t('gen.clockAngle', { a: pair.from, b: pair.to }),
         hint: App.i18n.t('gen.socraticClock'),
         visual: '<div class="angle-stage">' + clockSvg(pair.from, pair.to) + '</div>',
-        visualAria: App.i18n.t('gen.clockAria')
-          .replace(/\{a\}/g, pair.from).replace(/\{b\}/g, pair.to),
-        legend: App.i18n.t('gen.clockHint')
-          .replace(/\{turn\}/g, GEOMETRY_DATA.fullTurn)
-          .replace(/\{marks\}/g, GEOMETRY_DATA.clockMarks)
-          .replace(/\{each\}/g, degreesPerMark()),
+        visualAria: App.i18n.t('gen.clockAria', { a: pair.from, b: pair.to }),
+        legend: App.i18n.t('gen.clockHint', { turn: GEOMETRY_DATA.fullTurn, each: degreesPerMark() }),
         /* Answering with the hours instead of the degrees, and counting the
            long way round, are the two real confusions. */
         options: threeNumbers(answer,
           [marks, GEOMETRY_DATA.fullTurn - answer, answer + degreesPerMark()],
-          App.i18n.t('gen.degrees'))
+          'gen.degrees')
       };
     },
 
@@ -340,7 +336,7 @@
         prompt: App.i18n.t('gen.howManyEqual'),
         hint: App.i18n.t('gen.socraticEqualSides'),
         visual: '<div class="grid-stage">' + figureSvgByPoints(fig.points, true) + '</div>',
-        visualAria: App.i18n.t('gen.equalAria').replace(/\{n\}/g, n),
+        visualAria: App.i18n.t('gen.equalAria', { n: n }),
         legend: App.i18n.t('gen.equalHint'),
         options: App.utils.shuffle(unique.map(function (v) {
           return { html: String(v), correct: v === n };

@@ -4,7 +4,7 @@
      stories: [{ id, panels: string[] }] }]
    'vinetas' está en el orden correcto (el first pasa first).
    Los nombres NO están aquí: son texto y viven en strings.js.
-   Nivel: App.i18n.t('nivelDescripcion').replace('{n}', viñetas del nivel).
+   Nivel: App.i18n.t('nivelDescripcion', { n: viñetas del nivel }).
    Historia: App.i18n.t('historia.' + historia.id).
    Progresión (regla 13, un solo cambio por nivel): solo cambia el número
    de viñetas por historia (nivel 1: 3, nivel 2: 4, nivel 3: 5).

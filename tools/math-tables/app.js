@@ -40,14 +40,6 @@
   function show(element) { element.classList.remove('hidden'); }
   function hide(element) { element.classList.add('hidden'); }
 
-  function fillKey(key, values) {
-    var text = App.i18n.t(key);
-    Object.keys(values).forEach(function (name) {
-      text = text.split('{' + name + '}').join(values[name]);
-    });
-    return text;
-  }
-
   function itemResult(item) {
     if (mode === 'add') return item.a + item.b;
     if (mode === 'multiply') return item.a * item.b;
@@ -123,7 +115,7 @@
      it when `below` is set (subtraction). The quiz never passes a label. */
   function renderVisual(container, item, showTotal, numbered) {
     container.innerHTML = '';
-    container.setAttribute('aria-label', fillKey(visualKey(item), itemValues(item)));
+    container.setAttribute('aria-label', App.i18n.t(visualKey(item), itemValues(item)));
     if (mode === 'multiply') renderMultiplyVisual(container, item, numbered);
     else if (mode === 'subtract') renderSubtractVisual(container, item, numbered);
     else if (mode === 'divide') renderDivideVisual(container, item, numbered);
@@ -204,7 +196,7 @@
         ask.type = 'button';
         ask.className = 'btn btn-secondary fact-ask';
         ask.textContent = '?';
-        ask.setAttribute('aria-label', fillKey('factAsk', { eq: equationText(item, false) }));
+        ask.setAttribute('aria-label', App.i18n.t('factAsk', { eq: equationText(item, false) }));
         ask.addEventListener('click', function () { showDemo(index); });
         row.appendChild(text);
         row.appendChild(ask);
@@ -229,7 +221,7 @@
     $('#demoEquation').textContent = equationText(item, true);
     renderVisual($('#learnVisual'), item, true, true);
     var demoBar = $('#demoProgress');
-    demoBar.setAttribute('aria-label', fillKey('demoCounter', { i: index + 1, n: DATA.factsPerTable }));
+    demoBar.setAttribute('aria-label', App.i18n.t('demoCounter', { i: index + 1, n: DATA.factsPerTable }));
     demoBar.setAttribute('aria-valuemax', String(DATA.factsPerTable));
     demoBar.setAttribute('aria-valuenow', String(index + 1));
     $('#demoProgressFill').style.width = ((index + 1) / DATA.factsPerTable * 100) + '%';
@@ -308,7 +300,7 @@
       if (button) button.disabled = true;
       App.feedback.encourage(feedback);
       showHelp(App.feedback.hintText(
-        fillKey(isAudio() ? 'hintAudio' : ('hint' + keySuffix()), itemValues(item)),
+        App.i18n.t(isAudio() ? 'hintAudio' : ('hint' + keySuffix()), itemValues(item)),
         button ? button.textContent : String(value)), item);
       App.feedback.lockUntilAck([$('#divideInput'), $('#checkDivide')], $('#explanation'), null, feedback);
       /* The answer box is locked until «Entendido», but the person can always
@@ -326,9 +318,9 @@
        the other three the explain* key alone covers it. The audio module
        has no dots to point at, so it explains with the equation itself. */
     var explanation = isAudio()
-      ? fillKey(itemRemainder(item) > 0 ? 'explainSpokenRest' : 'explainSpoken',
+      ? App.i18n.t(itemRemainder(item) > 0 ? 'explainSpokenRest' : 'explainSpoken',
           Object.assign({ op: spokenOperation() }, itemValues(item)))
-      : fillKey(explainKey(item), itemValues(item));
+      : App.i18n.t(explainKey(item), itemValues(item));
     showHelp(explanation, item);
     $('#divideInput').disabled = true;
     $('#checkDivide').disabled = true;
@@ -433,7 +425,7 @@
 
   /* The entry of a table: two choices, see the table or practise it. */
   function openEntry() {
-    $('#entryTitle').textContent = fillKey('tableButton', { n: table });
+    $('#entryTitle').textContent = App.i18n.t('tableButton', { n: table });
     showOnly('#testEntry');
   }
 
@@ -468,7 +460,7 @@
       label.textContent = App.i18n.t('tableLabel');
       button.appendChild(label);
       button.appendChild(badge);
-      button.setAttribute('aria-label', fillKey('tableButton', { n: value }));
+      button.setAttribute('aria-label', App.i18n.t('tableButton', { n: value }));
       button.addEventListener('click', function () {
         table = value;
         openEntry();
@@ -520,7 +512,7 @@
       renderLearn();
     });
     $('#entryPractice').addEventListener('click', function () {
-      $('#modesTitle').textContent = fillKey('tableButton', { n: table });
+      $('#modesTitle').textContent = App.i18n.t('tableButton', { n: table });
       showOnly('#testModes');
     });
     $('#entryBack').addEventListener('click', function () { showOnly('#testTables'); });

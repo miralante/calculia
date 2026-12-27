@@ -14,11 +14,11 @@
 
   /* "8 en punto", "8 y cuarto", "8 y media", "9 menos cuarto". */
   function timeText(h, minute) {
-    if (minute === 0) return App.i18n.t('oClock').replace('{h}', h);
-    if (minute === 15) return App.i18n.t('quarterPast').replace('{h}', h);
-    if (minute === 30) return App.i18n.t('halfPast').replace('{h}', h);
+    if (minute === 0) return App.i18n.t('oClock', { h: h });
+    if (minute === 15) return App.i18n.t('quarterPast', { h: h });
+    if (minute === 30) return App.i18n.t('halfPast', { h: h });
     var next = h === 12 ? 1 : h + 1;
-    return App.i18n.t('quarterTo').replace('{h}', next);
+    return App.i18n.t('quarterTo', { h: next });
   }
 
   /* "08:00" — locale-neutral, two digits each. */

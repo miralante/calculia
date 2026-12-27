@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
   /* ----------- Number formatting ----------- */
 
   /* Project rule: below 10.000 NO separator is used; from 10.000 up

@@ -14,7 +14,6 @@
   'use strict';
 
   var t = App.i18n.t;
-  var fill = App.utils.fill;
   var shuffled = App.utils.shuffle;
 
   var REGIONS = ['a', 'ab', 'b', 'out'];
@@ -45,7 +44,7 @@
 
   /* The sentence that says why: "La manzana tiene color rojo y es una fruta." */
   function sentenceOf(pair, obj) {
-    return fill(t('sentence'), {
+    return t('sentence', {
       name: t('obj.' + obj.id),
       ra: t((inRule(pair.a, obj) ? 'pos.' : 'neg.') + pair.a),
       rb: t((inRule(pair.b, obj) ? 'pos.' : 'neg.') + pair.b)
@@ -133,12 +132,12 @@
 
   /* "Los círculos son: frutas y cosas rojas." */
   function legendText(pair) {
-    return fill(t('legend'), { a: t('rule.' + pair.a), b: t('rule.' + pair.b) });
+    return t('legend', { a: t('rule.' + pair.a), b: t('rule.' + pair.b) });
   }
 
   /* The name of a region in the game: "Solo frutas", "En los dos", ... */
   function regionName(pair, region) {
-    return fill(t('region.' + region), { a: t('rule.' + pair.a), b: t('rule.' + pair.b) });
+    return t('region.' + region, { a: t('rule.' + pair.a), b: t('rule.' + pair.b) });
   }
 
   /* The tap slide: the diagram with the objects to tap, the count and the message. */
@@ -150,7 +149,7 @@
     return '<div class="vn-pick" data-mode="' + mode + '" data-total="' + total + '">' +
       '<p class="vn-legend">' + legendText(SETS) + '</p>' +
       tagsHtml(SETS) +
-      '<p class="vn-count" aria-live="polite">' + fill(t('grid.found'), { i: 0, total: total }) + '</p>' +
+      '<p class="vn-count" aria-live="polite">' + t('grid.found', { i: 0, total: total }) + '</p>' +
       diagramHtml(true) +
       '<p class="vn-msg feedback" aria-live="polite">' + t('mode.' + mode + '.start') + '</p>' +
       '</div>';
@@ -187,12 +186,12 @@
       cell.classList.add('is-no');
     }
     var found = box.querySelectorAll('.vn-cell.is-ok').length;
-    box.querySelector('.vn-count').textContent = fill(t('grid.found'), { i: found, total: total });
+    box.querySelector('.vn-count').textContent = t('grid.found', { i: found, total: total });
     /* The praise and the hint come from App.feedback (as in the other activities):
        a right tap is praised with its reason, a wrong one is encouraged with its hint. */
-    if (!right) App.feedback.encourage(zone, fill(t('mode.' + mode + '.no'), { s: sentence }));
+    if (!right) App.feedback.encourage(zone, t('mode.' + mode + '.no', { s: sentence }));
     else if (found === total) App.feedback.success(zone, t('grid.done'));
-    else App.feedback.success(zone, fill(t('mode.' + mode + '.yes'), { s: sentence }));
+    else App.feedback.success(zone, t('mode.' + mode + '.yes', { s: sentence }));
   }
 
   document.addEventListener('click', function (event) {
@@ -251,7 +250,7 @@
         '<span class="vn-name">' + t('obj.' + obj.id) + '</span>',
       legend: legendText(round.pair),
       hint: sentence,
-      explanation: fill(t('game.right'), { s: sentence, where: regionName(round.pair, right) }),
+      explanation: t('game.right', { s: sentence, where: regionName(round.pair, right) }),
       options: REGIONS.map(function (region) {
         var name = regionName(round.pair, region);
         return { html: name, aria: name, correct: region === right };

@@ -32,7 +32,7 @@
      language, and the one the texts of the slide talk about. */
   var LESSON_NUMBER = 345;
 
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   function placeOf(pos) {
     for (var i = 0; i < PLACES.length; i++) {
@@ -76,7 +76,7 @@
       cells += '<div class="places-cell ' + place.cls + '">' +
         '<span class="places-digit">' + s.charAt(i) + '</span>' +
         '<button type="button" class="places-slot" data-slot="' + place.pos + '" aria-label="' +
-          t('places.slotAria').replace('{label}', nameOf(place)) + '"></button>' +
+          t('places.slotAria', { label: nameOf(place) }) + '"></button>' +
         '</div>';
     }
     var chips = '';

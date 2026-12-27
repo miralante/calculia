@@ -22,10 +22,10 @@
     var values = { shown: shown, factor: conv.factor, answer: answer };
 
     return {
-      prompt: t('q.' + conv.id).replace('{n}', shown),
+      prompt: t('q.' + conv.id, { n: shown }),
       hint: t('gen.hint'),
       input: { answer: answer },
-      explanation: App.utils.fill(t(conv.back ? 'gen.explainDivide' : 'gen.explainMultiply'), values)
+      explanation: t(conv.back ? 'gen.explainDivide' : 'gen.explainMultiply', values)
     };
   }
 

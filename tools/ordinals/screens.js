@@ -16,7 +16,7 @@
 (function () {
   'use strict';
 
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* Cifra abreviada del ordinal: el dígito pegado al indicador de
      ordinal (en español) o al sufijo st/nd/rd/th (en inglés). Se
@@ -107,7 +107,7 @@
     return '<div class="ordinal-hero-wrap" role="img" aria-label="' + abbrev(n) + ' — ' + t('ord.' + n + 'Name') + '">' +
       '<span class="ordinal-hero ' + o.cls + '" aria-hidden="true">' + abbrev(n) + '</span>' +
       '<span class="ordinal-hero-name ' + o.cls + '" aria-hidden="true">' + t('ord.' + n + 'Name') + '</span>' +
-      '<span class="ordinal-hero-place" aria-hidden="true">' + t('placePrefix').replace('{n}', n) + '</span>' +
+      '<span class="ordinal-hero-place" aria-hidden="true">' + t('placePrefix', { n: n }) + '</span>' +
     '</div>';
   }
 
@@ -123,7 +123,7 @@
       rows.push(
         '<div class="building-floor ' + o.cls + (isHere ? ' building-floor--current' : '') + '">' +
           '<span class="building-floor-ord ' + o.cls + '">' + abbrev(i) + '</span>' +
-          '<span class="building-floor-label">' + t('buildingFloor').replace('{n}', i) + '</span>' +
+          '<span class="building-floor-label">' + t('buildingFloor', { n: i }) + '</span>' +
           (isHere ? '<span class="building-here">' + t('buildingHere') + '</span>' : '') +
           '<span class="building-person" aria-hidden="true">' + neighbourEmoji(i) + '</span>' +
         '</div>'
@@ -187,16 +187,15 @@
     if (spec.id === 'edificio') {
       cls = 'famous-stage famous-building';
       body = buildingHtml(spec.n, DATA.buildingHere);
-      aria = t('buildingAria').replace('{n}', spec.n).replace('{top}', spec.n)
-        .replace('{current}', DATA.buildingHere);
+      aria = t('buildingAria', { n: spec.n, top: spec.n, current: DATA.buildingHere });
     } else if (spec.id === 'cola') {
       cls = 'famous-stage famous-queue';
       body = queueHtml(spec.n);
-      aria = t('queueAriaLabel').replace('{n}', spec.n);
+      aria = t('queueAriaLabel', { n: spec.n });
     } else if (spec.id === 'clasificacion') {
       cls = 'famous-stage famous-classification';
       body = rankingHtml(spec.n);
-      aria = t('classificationAria').replace('{n}', spec.n);
+      aria = t('classificationAria', { n: spec.n });
     } else {
       cls = 'famous-stage famous-podium';
       body = podiumHtml();
@@ -217,7 +216,7 @@
       return '<div class="ord-chip ' + o.cls + '">' +
         '<span class="ord-chip-figure ' + o.cls + '">' + medal + abbrev(n) + '</span>' +
         '<span class="ord-chip-name">' + t('ord.' + n + 'Name') + '</span>' +
-        '<span class="ord-chip-place">' + t('placePrefix').replace('{n}', n) + '</span>' +
+        '<span class="ord-chip-place">' + t('placePrefix', { n: n }) + '</span>' +
       '</div>';
     }).join('');
   }
@@ -231,7 +230,7 @@
       '<span class="ex-op"> · </span>' +
       '<span class="ex-name">' + t('ord.' + n + 'Name') + '</span>' +
       '<span class="ex-op"> · </span>' +
-      '<span class="ex-natural">' + t('placePrefix').replace('{n}', n) + '</span>' +
+      '<span class="ex-natural">' + t('placePrefix', { n: n }) + '</span>' +
     '</div>';
   }
 

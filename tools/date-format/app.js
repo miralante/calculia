@@ -25,10 +25,7 @@
   var monthName = App.time.monthNameByNumber;
 
   function longDate(d) {
-    return App.i18n.t('longDate')
-      .replace('{d}', String(d.day))
-      .replace('{m}', monthName(d.month))
-      .replace('{y}', String(d.year));
+    return App.i18n.t('longDate', { d: d.day, m: monthName(d.month), y: d.year });
   }
 
   /* Numbers close to `answer`, inside [min, max], that are not in `avoid`.
@@ -63,19 +60,19 @@
     if (kind === 'day') {
       answer = String(d.day);
       wrong = wrongOnly(answer, [String(d.month)].concat(nearNumbers(d.day, 1, 28, [d.month]).map(String)));
-      prompt = App.i18n.t(key).replace('{date}', slashDate(d));
+      prompt = App.i18n.t(key, { date: slashDate(d) });
       inline = true;
     } else if (kind === 'month') {
       answer = monthName(d.month);
       var otherMonths = [];
       for (var m = 1; m <= 12; m += 1) if (m !== d.month) otherMonths.push(monthName(m));
       wrong = App.utils.shuffle(otherMonths).slice(0, 2);
-      prompt = App.i18n.t(key).replace('{date}', slashDate(d));
+      prompt = App.i18n.t(key, { date: slashDate(d) });
       inline = true;
     } else if (kind === 'year') {
       answer = String(d.year);
       wrong = wrongOnly(answer, nearNumbers(d.year, 2020, 2030, []).map(String));
-      prompt = App.i18n.t(key).replace('{date}', slashDate(d));
+      prompt = App.i18n.t(key, { date: slashDate(d) });
       inline = true;
     } else {
       /* Written in words: the right way is day/month/year. The wrong ones are the
@@ -86,7 +83,7 @@
         d.year + '/' + pad(d.month) + '/' + pad(d.day),
         pad(d.day) + '/' + pad(d.month) + '/' + String(d.year).slice(2)
       ]);
-      prompt = App.i18n.t(key).replace('{long}', longDate(d));
+      prompt = App.i18n.t(key, { long: longDate(d) });
       inline = true;
     }
 

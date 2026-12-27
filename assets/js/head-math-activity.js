@@ -25,14 +25,6 @@
   var rint = App.utils.rint;
 
 
-  function fill(key, values) {
-    var text = App.i18n.t(key);
-    Object.keys(values).forEach(function (name) {
-      text = text.split('{' + name + '}').join(values[name]);
-    });
-    return text;
-  }
-
   function itemResult(item) {
     if (item.sym === '÷') return item.a / item.b;
     if (item.sym === '−') return item.a - item.b;
@@ -192,7 +184,7 @@
 
   function renderVisual(container, item, showTotal) {
     container.innerHTML = '';
-    container.setAttribute('aria-label', fill('visual' + keySuffix(item), itemValues(item)));
+    container.setAttribute('aria-label', App.i18n.t('visual' + keySuffix(item), itemValues(item)));
     if (mode === 'divide') renderDivideVisual(container, item);
     else if (mode === 'decompose') renderDecomposeVisual(container, item, showTotal);
     else if (stepsInRows(item)) renderStepsRowVisual(container, item, showTotal);
@@ -277,7 +269,7 @@
       attempts += 1;
       button.disabled = true;
       App.feedback.encourage(feedback, App.feedback.hintText(
-        fill('hint' + keySuffix(item), itemValues(item)), button ? button.textContent : ''));
+        App.i18n.t('hint' + keySuffix(item), itemValues(item)), button ? button.textContent : ''));
       App.feedback.lockUntilAck($('#options').querySelectorAll('button'), feedback, null, feedback);
       return;
     }
@@ -286,7 +278,7 @@
     App.chrome.paintStars(progress.stars, $('#stars'));
     App.feedback.success(feedback);
     renderVisual($('#quizVisual'), item, true);
-    $('#explanation').textContent = fill('explain' + keySuffix(item), itemValues(item));
+    $('#explanation').textContent = App.i18n.t('explain' + keySuffix(item), itemValues(item));
     show($('#explanation'));
     $('#options').querySelectorAll('button').forEach(function (option) { option.disabled = true; });
     show($('#nextFact'));
@@ -330,7 +322,7 @@
     HEAD_MATH_DATA.stepLevels.forEach(function (value) {
       var button = App.buttons.create('btn-activity');
       button.innerHTML = '<span class="picto" aria-hidden="true">🔢</span><span>' +
-        App.i18n.t('stepLevel').replace('{n}', value) + '</span>';
+        App.i18n.t('stepLevel', { n: value }) + '</span>';
       button.addEventListener('click', function () {
         step = value;
         startRound();

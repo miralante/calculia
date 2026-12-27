@@ -34,10 +34,10 @@
         ? rulerSvg({ from: nv.from, to: nv.to, step: nv.step, labelEvery: nv.labelEvery, value: value, unit: nv.unit })
         : gaugeSvg({ shape: nv.shape, from: nv.from, to: nv.to, step: nv.step, labelEvery: nv.labelEvery, value: value, unit: nv.unit });
       var aria = isRuler
-        ? App.i18n.t('gen.readAria').replace(/\{value\}/g, value)
+        ? App.i18n.t('gen.readAria', { value: value })
         : (nv.shape === 'jar'
-          ? App.i18n.t('gen.jarAria').replace(/\{value\}/g, value)
-          : App.i18n.t('gen.levelAria').replace(/\{value\}/g, value));
+          ? App.i18n.t('gen.jarAria', { value: value })
+          : App.i18n.t('gen.levelAria', { value: value }));
       var prompt = isRuler
         ? App.i18n.t('gen.readPromptRuler')
         : (nv.shape === 'jar'
@@ -64,10 +64,7 @@
       return {
         prompt: App.i18n.t('gen.stepPrompt'),
         visual: spanSvg(span, nv.unit),
-        visualAria: App.i18n.t('gen.stepAria')
-          .replace(/\{gaps\}/g, span.gaps)
-          .replace(/\{from\}/g, span.from)
-          .replace(/\{to\}/g, span.to),
+        visualAria: App.i18n.t('gen.stepAria', { gaps: span.gaps, from: span.from, to: span.to }),
         legend: App.i18n.t('gen.stepHint'),
         hint: App.i18n.t('gen.socraticStep'),
         /* The total between the two numbers is the mistake here: it is
@@ -87,9 +84,7 @@
       return {
         prompt: App.i18n.t('gen.stepsPrompt'),
         visual: objectSpanSvg(rec, nv.unit),
-        visualAria: App.i18n.t('gen.stepsAria')
-          .replace(/\{from\}/g, rec.from)
-          .replace(/\{to\}/g, rec.to),
+        visualAria: App.i18n.t('gen.stepsAria', { from: rec.from, to: rec.to }),
         legend: App.i18n.t('gen.stepsHint'),
         hint: App.i18n.t('gen.socraticSteps'),
         options: optionsFor(answer, [answer - 1, answer + 1, rec.to], nv.unit)
@@ -108,22 +103,15 @@
       var cm = App.utils.drawRound('d1:' + plano.key + ':' + plano.unit, plano.cm);
       var answer = cm * plano.key;
       return {
-        prompt: App.i18n.t('gen.planPrompt')
-          .replace(/\{cm\}/g, cm)
-          .replace(/\{unit\}/g, unitWord(plano.unit)),
+        prompt: App.i18n.t('gen.planPrompt', { cm: cm, unit: unitWord(plano.unit) }),
         visual: planSvg({ key: plano.key, unit: plano.unit, cm: cm }),
-        visualAria: App.i18n.t('gen.planAria')
-          .replace(/\{key\}/g, plano.key)
-          .replace(/\{unit\}/g, plano.unit)
-          .replace(/\{cm\}/g, cm),
+        visualAria: App.i18n.t('gen.planAria', { key: plano.key, unit: plano.unit, cm: cm }),
         /* The key and then the advice, in that order: the drawing does not
            carry the numbers, so the sentence that states them has to be
            there. The advice does not repeat them — saying "each
            centimetre is 10 m" twice on one screen is two readings of
            the same line. */
-        legend: App.i18n.t('gen.planKey')
-          .replace(/\{key\}/g, plano.key)
-          .replace(/\{unit\}/g, plano.unit) + ' ' + App.i18n.t('gen.planHint'),
+        legend: App.i18n.t('gen.planKey', { key: plano.key, unit: plano.unit }) + ' ' + App.i18n.t('gen.planHint'),
         hint: App.i18n.t('gen.socraticPlanToReal'),
         /* Adding instead of multiplying is the mistake a plan really
            produces: two numbers are written and the eye adds them. */
@@ -140,20 +128,11 @@
       var real = App.utils.drawRound('d2:' + plano.key + ':' + plano.unit, plano.real);
       var answer = real / plano.key;
       return {
-        prompt: App.i18n.t('gen.planBackPrompt')
-          .replace(/\{real\}/g, real)
-          .replace(/\{unit\}/g, unitWord(plano.unit)),
+        prompt: App.i18n.t('gen.planBackPrompt', { real: real, unit: unitWord(plano.unit) }),
         visual: planSvg({ key: plano.key, unit: plano.unit, real: real }),
-        visualAria: App.i18n.t('gen.planBackAria')
-          .replace(/\{key\}/g, plano.key)
-          .replace(/\{unit\}/g, plano.unit)
-          .replace(/\{real\}/g, real),
-        legend: App.i18n.t('gen.planKey')
-          .replace(/\{key\}/g, plano.key)
-          .replace(/\{unit\}/g, plano.unit) + ' ' +
-          App.i18n.t('gen.planBackHint')
-            .replace(/\{real\}/g, real)
-            .replace(/\{unit\}/g, plano.unit),
+        visualAria: App.i18n.t('gen.planBackAria', { key: plano.key, unit: plano.unit, real: real }),
+        legend: App.i18n.t('gen.planKey', { key: plano.key, unit: plano.unit }) + ' ' +
+          App.i18n.t('gen.planBackHint', { real: real, unit: plano.unit, key: plano.key }),
         hint: App.i18n.t('gen.socraticRealToPlan'),
         options: optionsFor(answer, [answer - 1, answer + 1, answer * 2], 'cm')
       };

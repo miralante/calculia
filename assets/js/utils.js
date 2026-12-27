@@ -181,12 +181,6 @@
     });
   }
 
-  /* Replaces each {name} in a text with the value given for it. */
-  function fill(text, values) {
-    var out = text;
-    Object.keys(values).forEach(function (k) { out = out.split('{' + k + '}').join(values[k]); });
-    return out;
-  }
   /* A whole number from min to max, both included. */
   function rint(min, max) { return min + Math.floor(Math.random() * (max - min + 1)); }
   /* One element of a list, at random. */
@@ -248,7 +242,6 @@
     $$: $$,
     today: today,
     reducedMotion: reducedMotion,
-    fill: fill,
     rint: rint,
     pick: pick,
     pickRandomInt: pickRandomInt,

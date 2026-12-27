@@ -39,7 +39,7 @@
       var from = (k - 1) * unit.size + 1;
       var to = k * unit.size;
       tiles += '<li class="part-tile"><span class="part-label">' +
-        esc(t('unit.' + unit.id + '.part').replace('{n}', String(k))) + '</span>' +
+        esc(t('unit.' + unit.id + '.part', { n: k })) + '</span>' +
         '<span class="part-range">' + esc(monthName(from)) + '</span>' +
         '<span class="part-range">– ' + esc(monthName(to)) + '</span></li>';
     }
@@ -52,7 +52,7 @@
     var tiles = '';
     months.forEach(function (m) {
       tiles += '<li class="month-tile"><span class="month-name">' + esc(monthName(m)) + '</span>' +
-        '<span class="month-num">' + esc(t('days').replace('{n}', String(DATA.monthDays[m - 1]))) + '</span>' +
+        '<span class="month-num">' + esc(t('days', { n: DATA.monthDays[m - 1] })) + '</span>' +
         (m === 2 ? '<span class="month-leap">' + esc(t('leapDays')) + '</span>' : '') + '</li>';
     });
     return '<ol class="month-grid' + (months.length === 1 ? ' month-grid-one' : '') + '">' + tiles + '</ol>';

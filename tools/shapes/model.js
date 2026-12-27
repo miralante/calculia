@@ -159,7 +159,7 @@
     var square = shape === 'square';
     var measure = function (word, value) {
       return App.i18n.t(word) +
-        (withNumbers ? ' ' + App.i18n.t('gen.cmValue').replace('{n}', value) : '');
+        (withNumbers ? ' ' + App.i18n.t('gen.cmValue', { n: value }) : '');
     };
     /* The triangle's height is the dashed line from the top corner down to
        the middle of the base; the rectangles have no line, their sides are
@@ -548,13 +548,12 @@
         ? DATA.nets.find(function (item) { return item.id === nv.net; })
         : App.utils.drawRound(nv.id, DATA.nets);
       return {
-        prompt: App.i18n.t('gen.howManyFaces').replace(/\{name\}/g, netName(net.id)),
+        prompt: App.i18n.t('gen.howManyFaces', { name: netName(net.id) }),
         visual: netSvg(net),
-        visualAria: App.i18n.t('gen.netAria')
-          .replace(/\{n\}/g, net.faces).replace(/\{name\}/g, netName(net.id)),
+        visualAria: App.i18n.t('gen.netAria', { n: net.faces, name: netName(net.id) }),
         legend: App.i18n.t('gen.facesHint'),
         hint: App.i18n.t('gen.socraticFaces'),
-        explanation: App.utils.fill(App.i18n.t('gen.explainFaces'), {
+        explanation: App.i18n.t('gen.explainFaces', {
           name: netName(net.id),
           n: net.faces
         }),
@@ -572,10 +571,10 @@
       return {
         prompt: App.i18n.t('gen.fromNet'),
         visual: netSvg(net),
-        visualAria: App.i18n.t('gen.netPiecesAria').replace(/\{n\}/g, net.faces),
+        visualAria: App.i18n.t('gen.netPiecesAria', { n: net.faces }),
         legend: App.i18n.t('gen.netHint'),
         hint: App.i18n.t('gen.socraticNet'),
-        explanation: App.utils.fill(App.i18n.t('gen.explainNet'), { name: netName(net.id) }),
+        explanation: App.i18n.t('gen.explainNet', { name: netName(net.id) }),
         options: App.utils.shuffle(DATA.nets.map(function (o) {
           return {
             html: '<span class="solid-name">' + netName(o.id) + '</span>' +
@@ -607,7 +606,7 @@
         /* El círculo no está en DATA.sides: no tiene lados rectos, así que su
            explicación es la del círculo y no la del número de lados. */
         explanation: DATA.sides[id]
-          ? App.utils.fill(App.i18n.t('gen.explainName'), {
+          ? App.i18n.t('gen.explainName', {
             name: shapeName(id),
             n: DATA.sides[id].sides
           })
@@ -636,7 +635,7 @@
         visual: '<div class="shape-stage">' + shapeSvg(id, true) + '</div>',
         visualAria: shapeName(id),
         hint: App.i18n.t(counting ? 'gen.socraticCorners' : 'gen.socraticSides'),
-        explanation: App.utils.fill(App.i18n.t(counting ? 'gen.explainCorners' : 'gen.explainSides'), {
+        explanation: App.i18n.t(counting ? 'gen.explainCorners' : 'gen.explainSides', {
           name: shapeName(id),
           n: DATA.sides[id][nv.count]
         }),
@@ -653,7 +652,7 @@
     shapePerimeter: function (nv) {
       var total = DATA.sides[nv.shape].sides * nv.side;
       return {
-        prompt: App.i18n.t('gen.perimeterPrompt').replace(/\{side\}/g, nv.side),
+        prompt: App.i18n.t('gen.perimeterPrompt', { side: nv.side }),
         /* The figure is drawn with a thin 1.5px outline (`thin=true`) so the
            four corners of the square, pentagon, etc. don't look like
            painted vertices sitting on top of an already visible figure.
@@ -664,7 +663,7 @@
         visual: '<div class="shape-stage">' + shapeSvg(nv.shape, false, true) + '</div>',
         visualAria: shapeName(nv.shape),
         hint: App.i18n.t('gen.socraticPerimeter'),
-        explanation: App.utils.fill(App.i18n.t('gen.explainPerimeter'), {
+        explanation: App.i18n.t('gen.explainPerimeter', {
           name: shapeName(nv.shape),
           n: DATA.sides[nv.shape].sides,
           side: nv.side,
@@ -723,11 +722,11 @@
         ? [base * height, base + height]
         : [2 * (base + height), base + height];
       return {
-        prompt: App.i18n.t('gen.areaCalcPrompt').replace(/\{name\}/g, shapeName(nv.shape)),
+        prompt: App.i18n.t('gen.areaCalcPrompt', { name: shapeName(nv.shape) }),
         visual: '<div class="shape-stage">' + areaCalcSvg(nv.shape, base, height, true) + '</div>',
         visualAria: shapeName(nv.shape),
         hint: App.i18n.t('gen.socraticAreaCalc'),
-        explanation: App.utils.fill(App.i18n.t(nv.shape === 'triangle' ? 'gen.explainAreaCalcTriangle' : 'gen.explainAreaCalc'), {
+        explanation: App.i18n.t(nv.shape === 'triangle' ? 'gen.explainAreaCalcTriangle' : 'gen.explainAreaCalc', {
           base: base,
           height: height,
           area: area
@@ -756,9 +755,9 @@
            under the prompt; the three big/mini thumbs are already on
            screen, so the line was repeating the picture. It moved to
            the socratic hint, which only fires on a wrong answer. */
-        visualAria: App.i18n.t('gen.volumeAria').replace(/\{name\}/g, solidName(nv.solid)),
+        visualAria: App.i18n.t('gen.volumeAria', { name: solidName(nv.solid) }),
         hint: App.i18n.t('gen.socraticVolume'),
-        explanation: App.utils.fill(App.i18n.t('gen.explainVolume'), { name: solidName(nv.solid) }),
+        explanation: App.i18n.t('gen.explainVolume', { name: solidName(nv.solid) }),
         options: App.utils.shuffle(others.concat([{
           html: solidThumb(nv.solid, true),
           aria: App.i18n.t('solid.' + nv.solid),
@@ -775,11 +774,11 @@
     shapeSymmetry: function (nv) {
       var keys = App.utils.shuffle(['vertical', 'horizontal', 'diagonal']);
       return {
-        prompt: App.i18n.t('gen.symmetryPrompt').replace(/\{name\}/g, shapeName(nv.shape)),
+        prompt: App.i18n.t('gen.symmetryPrompt', { name: shapeName(nv.shape) }),
         visual: '<div class="shape-stage">' + shapeSvg(nv.shape, false) + '</div>',
         visualAria: shapeName(nv.shape),
         hint: App.i18n.t('gen.socraticSymmetry'),
-        explanation: App.utils.fill(App.i18n.t('gen.explainSymmetry'), { name: shapeName(nv.shape) }),
+        explanation: App.i18n.t('gen.explainSymmetry', { name: shapeName(nv.shape) }),
         options: keys.map(function (key) {
           return {
             html: shapeThumb(nv.shape, AXES[key]),
@@ -796,11 +795,11 @@
        picking the biggest or the smallest would be a different question. */
     shapeSimilar: function (nv) {
       return {
-        prompt: App.i18n.t('gen.similarPrompt').replace(/\{name\}/g, shapeName(nv.shape)),
+        prompt: App.i18n.t('gen.similarPrompt'),
         visual: '<div class="shape-stage">' + shapeSvg(nv.shape, false) + '</div>',
         visualAria: shapeName(nv.shape),
         hint: App.i18n.t('gen.socraticSimilar'),
-        explanation: App.utils.fill(App.i18n.t('gen.explainSimilar'), { name: shapeName(nv.shape) }),
+        explanation: App.i18n.t('gen.explainSimilar', { name: shapeName(nv.shape) }),
         options: App.utils.shuffle(
           [{ id: nv.shape, correct: true }].concat(nv.against.map(function (id) {
             return { id: id, correct: false };
@@ -834,7 +833,7 @@
 
       if (nv.dir === 'toObject') {
         return {
-          prompt: App.i18n.t('gen.solidToObjectPrompt').replace('{name}', nameOf(solid)),
+          prompt: App.i18n.t('gen.solidToObjectPrompt', { name: nameOf(solid) }),
           /* The visible "think about the shape, not what it's for"
              reminder used to live under the prompt; the three object
              thumbs are already on screen, so the line was repeating
@@ -842,7 +841,7 @@
              fires on a wrong answer. */
           visualAria: nameOf(solid),
           hint: App.i18n.t('gen.socraticSolid'),
-          explanation: App.utils.fill(App.i18n.t('gen.explainSolidObject'), { name: nameOf(solid) }),
+          explanation: App.i18n.t('gen.explainSolidObject', { name: nameOf(solid) }),
           options: App.utils.shuffle(
             [{ html: '<span class="solid-object">' + object + '</span>',
                aria: nameOf(solid), correct: true }].concat(
@@ -874,7 +873,7 @@
           '</div>',
         visualAria: nameOf(solid),
         hint: App.i18n.t('gen.socraticSolid'),
-        explanation: App.utils.fill(App.i18n.t('gen.explainSolidName'), { name: nameOf(solid) }),
+        explanation: App.i18n.t('gen.explainSolidName', { name: nameOf(solid) }),
         options: App.utils.shuffle(
           [{ html: nameOf(solid), correct: true }].concat(
             others.map(function (s) {
@@ -956,7 +955,7 @@
     }
   };
 
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   function galleryName(item) {
     return item.type === 'flat' ? shapeName(item.id) : solidName(item.id);
@@ -971,7 +970,7 @@
     if (i < CONCEPT_SLIDES) return null;
     var item = DATA.gallery[i - CONCEPT_SLIDES];
     return {
-      title: t('gallery.' + item.type + '.' + item.id).replace('{name}', galleryName(item)),
+      title: t('gallery.' + item.type + '.' + item.id, { name: galleryName(item) }),
       text: ''
     };
   }

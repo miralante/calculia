@@ -228,7 +228,7 @@
         save();
         paintStars();
         App.feedback.success(feedbackEl,
-          App.i18n.t("lecturaInputCorrect").replace("{n}", current().question.correct));
+          App.i18n.t("lecturaInputCorrect", { n: current().question.correct }));
         lecturaInput.disabled = true;
         lecturaCheck.classList.add("hidden");
         lecturaReveal.classList.add("hidden");
@@ -260,8 +260,7 @@
       lecturaReveal.classList.add("hidden");
       /* "Siguiente" is the only forward path after a reveal. */
       lecturaNext.classList.remove("hidden");
-      feedbackEl.textContent = App.i18n.t("lecturaInputRevealed")
-        .replace("{n}", current().question.correct);
+      feedbackEl.textContent = App.i18n.t("lecturaInputRevealed", { n: current().question.correct });
       feedbackEl.className = "feedback";
       feedbackEl.classList.add("success");
       lecturaNext.focus();
@@ -418,7 +417,7 @@
         save();
         paintStars();
         App.feedback.success(feedbackEl,
-          App.i18n.t("escribirInputCorrect").replace("{n}", current().question.correct));
+          App.i18n.t("escribirInputCorrect", { n: current().question.correct }));
         writeInput.disabled = true;
         writeCheck.classList.add("hidden");
         writeReveal.classList.add("hidden");
@@ -447,8 +446,7 @@
       writeReveal.classList.add("hidden");
       writeReplay.classList.add("hidden");
       writeNext.classList.remove("hidden");
-      feedbackEl.textContent = App.i18n.t("escribirInputRevealed")
-        .replace("{n}", current().question.correct);
+      feedbackEl.textContent = App.i18n.t("escribirInputRevealed", { n: current().question.correct });
       feedbackEl.className = "feedback";
       feedbackEl.classList.add("success");
       writeNext.focus();

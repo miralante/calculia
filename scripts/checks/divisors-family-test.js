@@ -40,8 +40,12 @@ function lookup(bundle, key) {
   return key.split('.').reduce((node, part) => (node && node[part] !== undefined ? node[part] : undefined), bundle);
 }
 
-function fill(text, values) {
-  return String(text).replace(/\{(\w+)\}/g, (match, name) => (name in values ? String(values[name]) : match));
+/* App.i18n.t with its parameters: the form of the plural that params.count asks for, and each {name} filled. */
+function translate(bundle, key, params = {}) {
+  let text = lookup(bundle, key);
+  if (text && typeof text === 'object' && 'count' in params) text = params.count === 1 ? text.one : text.other;
+  if (typeof text !== 'string') return text;
+  return text.replace(/\{(\w+)\}/g, (match, name) => (name in params ? String(params[name]) : match));
 }
 
 function shuffle(list) {
@@ -65,10 +69,9 @@ function captureConfig(tool, bundle) {
     App: {
       utils: {
         $: () => null,
-        fill,
         shuffle,
       },
-      i18n: { t: (key) => lookup(bundle, key) },
+      i18n: { t: (key, params) => translate(bundle, key, params) },
       activityFlow: {
         setup(cfg) { config = cfg; },
       },

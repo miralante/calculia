@@ -225,7 +225,7 @@
   function tileAria(t) {
     var parts = [];
     var say = function (n, key) {
-      if (n) parts.push(App.i18n.t(key).replace(/\{n\}/g, n));
+      if (n) parts.push(App.i18n.t(key, { n: n }));
     };
     say(t.sq, 'gen.ariaSq');
     say(t.str, 'gen.ariaStr');
@@ -255,7 +255,7 @@
 
   /* A side written as x plus so many, and said out loud the same way. */
   function sidePlus(a) {
-    return { html: 'x + ' + a, aria: App.i18n.t('gen.ariaSide').replace(/\{n\}/g, a) };
+    return { html: 'x + ' + a, aria: App.i18n.t('gen.ariaSide', { n: a }) };
   }
 
   /* Three distinct written answers. The wrong ones are given first

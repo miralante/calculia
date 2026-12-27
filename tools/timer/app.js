@@ -123,7 +123,7 @@
     stopTicking();
     targetMs = choice.seconds * 1000;
     elapsedMs = 0;
-    goalEl.textContent = t('goal').replace('{t}', format(targetMs));
+    goalEl.textContent = t('goal', { t: format(targetMs) });
     barEl.setAttribute('aria-valuemax', '100');
     alarmEl.classList.add('hidden');
     btnStart.classList.remove('hidden');
@@ -149,7 +149,7 @@
     btnStart.classList.add('hidden');
     btnPause.classList.add('hidden');
     btnStop.classList.add('hidden');
-    alarmTextEl.textContent = t('alarmText').replace('{t}', format(targetMs));
+    alarmTextEl.textContent = t('alarmText', { t: format(targetMs) });
     alarmEl.classList.remove('hidden');
     alarmEl.focus();
     startRinging();

@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   var CAROUSEL_ORDER = ['i', 'v', 'x', 'vi', 'xi', 'iv', 'ix'];
   function wrapRomanLetters(raw) {
@@ -40,32 +40,26 @@
     return head + coloredTail;
   }
 
-  function applyRomanPlaceholders(raw, isSubtract) {
-    if (!raw) return '';
+  /* The values of the {I}, {V}, {X}... marks of a text: each letter, or its
+     number, in its colour. */
+  function romanMarks(isSubtract) {
     var iClass = 'letter-i' + (isSubtract ? ' letter-subtract' : '');
-    return raw
-      .replace(/\{V\}/g, '<span aria-hidden="true" class="letter-v">V</span>')
-      .replace(/\{X\}/g, '<span aria-hidden="true" class="letter-x">X</span>')
-      .replace(/\{I\}/g, '<span aria-hidden="true" class="' + iClass + '">I</span>')
-      .replace(/\{v\}/g, '<span aria-hidden="true" class="letter-v">5</span>')
-      .replace(/\{x\}/g, '<span aria-hidden="true" class="letter-x">10</span>')
-      .replace(/\{i\}/g, '<span aria-hidden="true" class="' + iClass + '">1</span>')
-      .replace(/\{i4\}/g, '<span aria-hidden="true" class="' + iClass + '">4</span>')
-      .replace(/\{i6\}/g, '<span aria-hidden="true" class="' + iClass + '">6</span>')
-      .replace(/\{i9\}/g, '<span aria-hidden="true" class="' + iClass + '">9</span>')
-      .replace(/\{i11\}/g, '<span aria-hidden="true" class="' + iClass + '">11</span>')
-      .replace(/\{i19\}/g, '<span aria-hidden="true" class="' + iClass + '">19</span>');
+    function mark(cls, text) { return '<span aria-hidden="true" class="' + cls + '">' + text + '</span>'; }
+    return {
+      V: mark('letter-v', 'V'), X: mark('letter-x', 'X'), I: mark(iClass, 'I'),
+      v: mark('letter-v', '5'), x: mark('letter-x', '10'), i: mark(iClass, '1'),
+      i4: mark(iClass, '4'), i6: mark(iClass, '6'), i9: mark(iClass, '9'),
+      i11: mark(iClass, '11'), i19: mark(iClass, '19')
+    };
   }
 
-  function coloredCaption(key, raw) {
-    var isSubtract = key === 'iv' || key === 'ix';
-    return applyRomanPlaceholders(raw, isSubtract);
+  function carouselCaption(key) {
+    return t('carousel.' + key + '.caption', romanMarks(key === 'iv' || key === 'ix'));
   }
 
-  function paintFamousPhrase(roman, raw) {
-    var deco = DATA.decompose(roman);
-    var hasSubtract = deco.tokens.some(function (tok) { return tok.sign === '-'; });
-    return applyRomanPlaceholders(raw, hasSubtract);
+  function famousPhrase(item) {
+    var hasSubtract = DATA.decompose(item.roman).tokens.some(function (tok) { return tok.sign === '-'; });
+    return t('famous.' + item.factKey, romanMarks(hasSubtract));
   }
 
   function famousFor() {
@@ -87,7 +81,7 @@
     }
     if (mode === 'centuryToNumber') {
       /* "Twentieth century" → "Twentieth " + ordinal(item.n) */
-      return t('centuryRomanLabel').split('{roman}')[0] + ordinalFor(item.n);
+      return t('centuryRomanLabel', { roman: ordinalFor(item.n) });
     }
     if (mode === 'numberToRoman') {
       /* The decimal number is shown: read as cardinal, not as ordinal
@@ -205,9 +199,8 @@
     CAROUSEL_ORDER: CAROUSEL_ORDER,
     wrapRomanLetters: wrapRomanLetters,
     wrapTrailingRoman: wrapTrailingRoman,
-    applyRomanPlaceholders: applyRomanPlaceholders,
-    coloredCaption: coloredCaption,
-    paintFamousPhrase: paintFamousPhrase,
+    carouselCaption: carouselCaption,
+    famousPhrase: famousPhrase,
     famousFor: famousFor,
     totalColorClass: totalColorClass,
     speakForQuiz: speakForQuiz,

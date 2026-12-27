@@ -236,7 +236,7 @@
           '<span class="picto" aria-hidden="true">' + (level.icon || groupsLevelIcon(level)) + '</span>' +
           '<span>' + groupsT('level.' + level.id + 'Name') + '</span>' +
           '<span class="detail-card">' + groupsT('level.' + level.id + 'Detail') + '</span>' +
-          '<div class="practice-stars" aria-label="' + groupsT('starsCount').replace('{n}', groupsLevelStars(level)) + '">' +
+          '<div class="practice-stars" aria-label="' + groupsT('starsCount', { n: groupsLevelStars(level) }) + '">' +
           '⭐'.repeat(groupsLevelStars(level)) + '</div>' +
           (done ? '<div class="practice-done">' + groupsT('levelDone') + '</div>' : '');
         btn.addEventListener('click', function () { groupsStartLevel(level); });
@@ -478,9 +478,9 @@
            colour of their group. aria-label carries the plain number so
            the screen reader does not read the spans separately. */
         shown = groupsColoredDigits(entry.n);
-        question = groupsT('qDigitValue')
-          .replace('{digit}', entry.digit)
-          .replace('{plural}', groupsT('group.' + entry.groupId + 'Plural'));
+        question = groupsT('qDigitValue', {
+          digit: entry.digit, plural: groupsT('group.' + entry.groupId + 'Plural')
+        });
         correctValue = entry.value;
         options = App.utils.shuffle([correctValue].concat(groupsValueDistractors(entry, correctValue)));
         context = groupsSceneFor(entry);
@@ -508,10 +508,9 @@
       var totalSteps = GROUPS_DATA.levels.filter(function (l) { return l.id === groupId; })[0];
       var flat = totalSteps && totalSteps.sublevels ? totalSteps.sublevels : [currentLevel];
       flat.forEach(function (sn, i) { if (sn.id === currentLevel.id) position = i + 1; });
-      gStep.textContent = groupsT('stepLabel')
-        .replace('{n}', position)
-        .replace('{total}', flat.length)
-        .replace('{name}', groupsT('level.' + groupId + 'Name'));
+      gStep.textContent = groupsT('stepLabel', {
+        n: position, total: flat.length, name: groupsT('level.' + groupId + 'Name')
+      });
     }
 
     function groupsRender() {
@@ -613,15 +612,16 @@
          chain keeps the progression visible). */
       if (currentGroup && currentSubIdx + 1 < currentGroup.sublevels.length) {
         currentSubIdx += 1;
-        chainBanner = groupsT('chainNext')
-          .replace('{name}', groupsT('level.' + currentGroup.sublevels[currentSubIdx].group + 'Name'));
+        chainBanner = groupsT('chainNext', {
+          name: groupsT('level.' + currentGroup.sublevels[currentSubIdx].group + 'Name')
+        });
         groupsStartLevel(currentGroup.sublevels[currentSubIdx], true);
         return;
       }
-      $('#groupsFinalSummary').textContent = groupsT('groupsFinal')
-        .replace('{n}', gCorrect)
-        .replace('{total}', items.length)
-        .replace('{stars}', groupsProgress.stars).replace('{starsWord}', App.i18n.starsWord(groupsProgress.stars));
+      $('#groupsFinalSummary').textContent = groupsT('groupsFinal', {
+        n: gCorrect, total: items.length,
+        stars: groupsProgress.stars, starsWord: App.i18n.starsWord(groupsProgress.stars)
+      });
       groupsSwitchTo(gEndScreen);
       /* The progress line of the stars ("Ya tienes X estrellas · A por las Y
          estrellas"), as in every other achievement screen. */

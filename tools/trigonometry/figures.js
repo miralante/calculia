@@ -160,9 +160,7 @@
      and App.utils.drawRound refills the bag when it runs out. */
 
   function ratioText(up, along) {
-    return App.i18n.t('gen.reason')
-      .replace(/\{up\}/g, up)
-      .replace(/\{along\}/g, along);
+    return App.i18n.t('gen.reason', { up: up, along: along });
   }
 
   /* ---- Drawing a right triangle ----

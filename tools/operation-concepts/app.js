@@ -14,7 +14,6 @@
   'use strict';
 
   function t(key, params) { return App.i18n.t(key, params); }
-  var fill = App.utils.fill;
   var rint = App.utils.rint;
 
   var pickQueue = [];      // the «¿qué operación usarías?» stories of this round, not yet asked
@@ -140,7 +139,7 @@
   function restHtml(total, size, icon) { return packHtml(total, size, icon); }
   /* The name of group `n` in a drawing: «Amigo n», «Paquete n», «Estante n» or «Caja n», in the same auxiliary style. */
   function groupTag(key, n) {
-    return '<span class="ops-tag">' + fill(t('ui.' + key), { n: n }) + '</span>';
+    return '<span class="ops-tag">' + t('ui.' + key, { n: n }) + '</span>';
   }
   /* The deal drawing: a pool of pieces, empty groups, and the buttons. «Repartir» moves the next piece into the
      next group, in turn, so the sharing is seen happening. The result line shows once the pool is empty. */
@@ -185,7 +184,7 @@
       '</div>';
   }
   function dealHtml(total, groups, ball) {
-    var result = fill(t('ui.dealResult'), { T: total, g: groups, e: total / groups });
+    var result = t('ui.dealResult', { T: total, g: groups, e: total / groups });
     return '<div class="ops-deal" data-total="' + total + '" data-groups="' + groups + '" data-ball="' + (ball ? '1' : '0') +
       '" data-result="' + result + '">' + dealInner(total, groups, result, ball) + '</div>';
   }
@@ -214,14 +213,14 @@
      part as a part of one pack. Hidden until then. */
   function calcLineHtml(total, size) {
     var r = total % size;
-    return '<p class="ops-expr ops-calc" hidden>' + fill(t('ui.calcValue'), { T: total, e: size, v: calcValueHtml(total, size) }) + '</p>' +
-      '<p class="ops-story ops-calc-parts" hidden>' + fill(t('ui.calcWhole'), { q: Math.floor(total / size) }) +
-      (r ? ' ' + fill(t('ui.calcDecimal'), { dec: '0' + t('ui.decimalSep') + digitsOf(r, size), r: r, e: size }) : '') + '</p>';
+    return '<p class="ops-expr ops-calc" hidden>' + t('ui.calcValue', { T: total, e: size, v: calcValueHtml(total, size) }) + '</p>' +
+      '<p class="ops-story ops-calc-parts" hidden>' + t('ui.calcWhole', { q: Math.floor(total / size) }) +
+      (r ? ' ' + t('ui.calcDecimal', { dec: '0' + t('ui.decimalSep') + digitsOf(r, size), r: r, e: size }) : '') + '</p>';
   }
   /* The relation between the two operations, once the groups are made: the same balls as a multiplication. */
   function relationLineHtml(total, size) {
     return '<p class="ops-expr ops-calc" hidden>' +
-      fill(t('ui.relationLine'), { g: Math.floor(total / size), e: size, T: total }) + '</p>';
+      t('ui.relationLine', { g: Math.floor(total / size), e: size, T: total }) + '</p>';
   }
   /* The grouping drawing: `total` numbered balls and one empty box per group of `size`. The instruction names the
      task. Each press of «Agrupar» moves the next `size` balls into the next empty box. `calc`: false, true (the
@@ -237,7 +236,7 @@
       boxes += '<div class="ops-deal-slot">' + groupTag('packGroup', g + 1) +
         '<div class="ops-group-box ops-empty-box ops-deal-group"></div></div>';
     }
-    return '<p class="ops-story ops-pack-instruction">' + fill(t('ui.packInstruction'), { g: groups, e: size }) + '</p>' +
+    return '<p class="ops-story ops-pack-instruction">' + t('ui.packInstruction', { g: groups, e: size }) + '</p>' +
       '<div class="ops-pack-pool">' + pieces + '</div>' +
       '<div class="ops-row ops-deal-groups">' + boxes + '</div>' +
       '<p class="ops-expr ops-deal-result" hidden>' + result + '</p>' +
@@ -251,8 +250,7 @@
   /* `calc`: under the result, once the groups are made, the calculator's answer (true) or the multiplication (`relation`). */
   function frameGroupsHtml(total, size, calc) {
     var rest = total % size;
-    var result = fill(t(rest ? 'ui.packResultLeft' : 'ui.packResult'),
-      { T: total, e: size, g: Math.floor(total / size), r: rest });
+    var result = t(rest ? 'ui.packResultLeft' : 'ui.packResult', { T: total, e: size, g: Math.floor(total / size), r: rest });
     var attr = calc === 'relation' ? 'r' : (calc ? '1' : '0');
     return '<div class="ops-pack" data-total="' + total + '" data-size="' + size + '" data-calc="' + attr +
       '" data-result="' + result + '">' + frameGroupsInner(total, size, result, calc) + '</div>';
@@ -266,16 +264,16 @@
     var args = { g: times, e: size, T: size * times, sum: new Array(times).fill(String(size)).join(' + ') };
     var slots = '';
     for (var g = 0; g < times; g += 1) slots += '<div class="ops-repeat-slot ops-empty-box"></div>';
-    return '<p class="ops-story ops-pack-instruction">' + fill(t('ui.repeatInstruction'), args) + '</p>' +
+    return '<p class="ops-story ops-pack-instruction">' + t('ui.repeatInstruction', args) + '</p>' +
       '<div class="ops-repeat-row">' +
         '<div class="ops-repeat-pack"><div class="ops-group-box">' + row(size, icon) + '</div>' +
         '<button type="button" class="btn btn-secondary" data-repeat="one">' + t('ui.repeatOne') + '</button></div>' +
         '<div class="ops-repeat-copies">' + slots + '</div>' +
       '</div>' +
       '<div class="ops-repeat-result" aria-live="polite">' +
-        '<p class="ops-expr" hidden>' + fill(t('ui.repeatSum'), args) + '</p>' +
-        '<p class="ops-story" hidden>' + fill(t('ui.repeatSay'), args) + '</p>' +
-        '<p class="ops-expr" hidden>' + fill(t('ui.repeatProduct'), args) + '</p>' +
+        '<p class="ops-expr" hidden>' + t('ui.repeatSum', args) + '</p>' +
+        '<p class="ops-story" hidden>' + t('ui.repeatSay', args) + '</p>' +
+        '<p class="ops-expr" hidden>' + t('ui.repeatProduct', args) + '</p>' +
       '</div>' +
       '<div class="ops-deal-actions"><button type="button" class="btn btn-secondary" data-repeat="reset" style="visibility:hidden">' + t('ui.dealReset') + '</button></div>';
   }
@@ -364,8 +362,8 @@
       '<div class="ops-join-total" hidden>' + sign('=') +
       '<div class="ops-group-box ops-join-all ops-deal-group">' + applesHtml(APPLE_RED, a) + applesHtml(APPLE_GREEN, b) + '</div>' +
       '</div>' +
-      '<p class="ops-expr ops-deal-result" hidden>' + fill(t('ui.joinResult'), { a: a, b: b, T: a + b }) + '</p>' +
-      checkHtml(fill(t('ui.checkJoinQ'), { a: a, b: b }), numberChoices(a + b, [a + b + 1, a + b - 1, a + b + 2])) +
+      '<p class="ops-expr ops-deal-result" hidden>' + t('ui.joinResult', { a: a, b: b, T: a + b }) + '</p>' +
+      checkHtml(t('ui.checkJoinQ', { a: a, b: b }), numberChoices(a + b, [a + b + 1, a + b - 1, a + b + 2])) +
       '<div class="ops-deal-actions">' +
       '<button type="button" class="btn btn-secondary" data-join="one">' + t('ui.joinOne') + '</button>' +
       '<button type="button" class="btn btn-secondary" data-join="reset" style="visibility:hidden">' + t('ui.dealReset') + '</button>' +
@@ -392,11 +390,11 @@
      the taken ones. Below, the ones left, as the sum shows them. */
   function takeFrameInner(n, take, coin) {
     var pieces = coin ? coinsHtml : ballsHtml;
-    return '<p class="ops-story ops-pack-instruction">' + fill(t('ui.takeInstruction'), { t: take }) + '</p>' +
+    return '<p class="ops-story ops-pack-instruction">' + t('ui.takeInstruction', { t: take }) + '</p>' +
       '<div class="ops-pack-pool">' + pieces(n) + '</div>' +
       '<div class="ops-take-rest" hidden>' + sign('=') + '<div class="ops-take-left">' + pieces(n - take) + '</div></div>' +
-      '<p class="ops-expr ops-deal-result" hidden>' + fill(t('ui.takeResult'), { n: n, t: take, r: n - take }) + '</p>' +
-      checkHtml(fill(t('ui.checkTakeQ'), { n: n, t: take }), numberChoices(n - take, [n - take + 1, n - take - 1, n - take + 2])) +
+      '<p class="ops-expr ops-deal-result" hidden>' + t('ui.takeResult', { n: n, t: take, r: n - take }) + '</p>' +
+      checkHtml(t('ui.checkTakeQ', { n: n, t: take }), numberChoices(n - take, [n - take + 1, n - take - 1, n - take + 2])) +
       '<div class="ops-deal-actions">' +
       '<button type="button" class="btn btn-secondary" data-take="one">' + t('ui.takeOne') + '</button>' +
       '<button type="button" class="btn btn-secondary" data-take="reset" style="visibility:hidden">' + t('ui.dealReset') + '</button>' +
@@ -433,7 +431,7 @@
       holes += h < have ? fillItemHtml(mode, 'have', 'hole') : '<span class="ops-fill-empty" aria-hidden="true"></span>';
     }
     var values = { n: need, h: have, m: need - have };
-    return '<p class="ops-story ops-pack-instruction">' + fill(t(sub ? 'ui.fillInstructionSub' : 'ui.fillInstructionAdd'), values) + '</p>' +
+    return '<p class="ops-story ops-pack-instruction">' + t(sub ? 'ui.fillInstructionSub' : 'ui.fillInstructionAdd', values) + '</p>' +
       '<div class="ops-join-groups">' +
       '<div class="ops-group-box ops-deal-group">' + group(have, 'have') + '</div>' +
       sign('+') +
@@ -441,9 +439,9 @@
       '</div>' +
       '<div class="ops-row ops-fill-row">' + holes + '</div>' +
       /* The count of what is missing is the question's answer, so it stays out of sight until the question is answered. */
-      '<p class="ops-story ops-fill-left" hidden>' + fill(t(sub ? 'ui.fillLeftSub' : 'ui.fillLeftAdd'), values) + '</p>' +
-      '<p class="ops-expr ops-deal-result" hidden>' + fill(t(sub ? 'ui.fillResultSub' : 'ui.fillResultAdd'), values) + '</p>' +
-      checkHtml(fill(t(sub ? 'ui.checkFillSubQ' : 'ui.checkFillAddQ'), { n: need }), numberChoices(need - have, [need - have + 1, need - have - 1, need - have + 2])) +
+      '<p class="ops-story ops-fill-left" hidden>' + t(sub ? 'ui.fillLeftSub' : 'ui.fillLeftAdd', values) + '</p>' +
+      '<p class="ops-expr ops-deal-result" hidden>' + t(sub ? 'ui.fillResultSub' : 'ui.fillResultAdd', values) + '</p>' +
+      checkHtml(t(sub ? 'ui.checkFillSubQ' : 'ui.checkFillAddQ', { n: need }), numberChoices(need - have, [need - have + 1, need - have - 1, need - have + 2])) +
       '<div class="ops-deal-actions">' +
       '<button type="button" class="btn btn-secondary" data-fill="one">' + t(sub ? 'ui.fillOneSub' : 'ui.fillOneAdd') + '</button>' +
       '<button type="button" class="btn btn-secondary" data-fill="reset" style="visibility:hidden">' + t('ui.dealReset') + '</button>' +
@@ -461,7 +459,7 @@
     return '<p class="ops-story ops-pack-instruction">' + t('ui.swapInstruction') + '</p>' +
       '<div class="ops-swap-row">' + boxA + sign('+') + boxB + '</div>' +
       '<div class="ops-swap-total" hidden>' + sign('=') + '<div class="ops-swap-row">' + boxB + sign('+') + boxA + '</div></div>' +
-      '<p class="ops-expr ops-deal-result" hidden>' + fill(t('ui.swapResult'), { a: a, b: b, T: a + b }) + '</p>' +
+      '<p class="ops-expr ops-deal-result" hidden>' + t('ui.swapResult', { a: a, b: b, T: a + b }) + '</p>' +
       checkHtml(t('ui.checkSwapQ'), [{ label: t('ui.checkYes'), ok: false }, { label: t('ui.checkNo'), ok: true }]) +
       '<div class="ops-deal-actions">' +
       '<button type="button" class="btn btn-secondary" data-swap="one">' + t('ui.swapOne') + '</button>' +
@@ -527,7 +525,7 @@
     html += '</div></div>';
     if (caption) {
       var text = total + ' ÷ ' + (groups || size) + ' = ' + (groups ? each : full);
-      if (rem) text += ', ' + fill(t('ui.remainder'), { r: rem });
+      if (rem) text += ', ' + t('ui.remainder', { r: rem });
       /* `product` writes the opposite multiplication on the line below: 3 × 4 = 12. */
       if (product && !rem) text += '<br>' + (groups || full) + ' × ' + each + ' = ' + total;
       html += '<p class="ops-expr">' + text + '</p>';
@@ -660,14 +658,14 @@
         /* `product` puts the multiplication on the line below the sum. */
         if (spec.product) text += '<br>' + spec.groups + ' × ' + spec.each + ' = ' + (spec.groups * spec.each);
       } else if (spec.caption) {
-        text = fill(t('ui.groupsOf'), { g: spec.groups, e: spec.each });
+        text = t('ui.groupsOf', { g: spec.groups, e: spec.each });
       }
       /* A sum slide numbers its items: the sum counts them one by one. */
       return groupsHtml(spec.groups, spec.each, spec.icon, text, spec.alt, spec.sum);
     }
     if (spec.kind === 'divide') return divideHtml(spec.total, spec.groups, spec.size, icon, spec.caption, spec.product, spec.alt, spec.numbered, spec.label);
     if (spec.kind === 'pack') {
-      var caption = spec.caption ? fill(t('ui.groupsOf'), { g: spec.total / spec.size, e: spec.size }) : null;
+      var caption = spec.caption ? t('ui.groupsOf', { g: spec.total / spec.size, e: spec.size }) : null;
       return packHtml(spec.total, spec.size, spec.icon, caption);
     }
     if (spec.kind === 'rest') return restHtml(spec.total, spec.size, spec.icon);
@@ -819,14 +817,14 @@
     powerAwarded = false;
     byId('progressFill').style.width = '0%';
     byId('progressBar').setAttribute('aria-valuenow', '0');
-    byId('progressBar').setAttribute('aria-label', fill(t('ui.count'), { i: 0, n: POWER_SLIDES }));
+    byId('progressBar').setAttribute('aria-label', t('ui.count', { i: 0, n: POWER_SLIDES }));
   }
   function answerPower(key) {
     powerAnswered[key] = true;
     var n = Object.keys(powerAnswered).length;
     byId('progressFill').style.width = (n / POWER_SLIDES * 100) + '%';
     byId('progressBar').setAttribute('aria-valuenow', String(n));
-    byId('progressBar').setAttribute('aria-label', fill(t('ui.count'), { i: n, n: POWER_SLIDES }));
+    byId('progressBar').setAttribute('aria-label', t('ui.count', { i: n, n: POWER_SLIDES }));
     if (n === POWER_SLIDES) finishPower();
   }
   /* One star for the round, as the other activities give it; «A por más» starts a new round. */
@@ -1166,7 +1164,7 @@
 
   /* A question of the round: def is the operation being practised (its entry of ACTIVITIES). */
   function makeQuestion(type, index, def) {
-    var q = t('q.' + type + '.act-prompt');
+    var q = function (params) { return t('q.' + type + '.act-prompt', params); };
     var hint = t('q.' + type + '.act-hint');
     var icon = pickIcon(), pair = pickTwoIcons();
     if (type === 'pick') return makePick(def);
@@ -1177,55 +1175,55 @@
       var ivisual = restHtml(iT, isz, icon);
       if (type === 'integer') {
         return {
-          prompt: fill(q, idv), visual: ivisual, hint: hint,
+          prompt: q(idv), visual: ivisual, hint: hint,
           input: { answer: ifull },
-          explanation: fill(t('q.integer.explain'), idv)
+          explanation: t('q.integer.explain', idv)
         };
       }
       return {
-        prompt: fill(q, idv), visual: ivisual, hint: hint,
+        prompt: q(idv), visual: ivisual, hint: hint,
         options: textOptions(idv.dec, [String(ileft), String(ifull)]),
-        explanation: fill(t('q.decimal.explain'), idv)
+        explanation: t('q.decimal.explain', idv)
       };
     }
     if (type === 'more') {
       var ma = rint(2, 8), mb = rint(1, 6), MT = ma + mb;
       return {
-        prompt: fill(q, { a: ma, b: mb }), visual: joinHtml(ma, mb, pair[0], false, pair[1]), hint: hint,
+        prompt: q({ a: ma, b: mb }), visual: joinHtml(ma, mb, pair[0], false, pair[1]), hint: hint,
         input: { answer: MT },
-        explanation: fill(t('q.more.explain'), { a: ma, b: mb, T: MT })
+        explanation: t('q.more.explain', { a: ma, b: mb, T: MT })
       };
     }
     if (type === 'join') {
       var a = rint(1, 8), b = rint(1, 6), T = a + b;
       return {
-        prompt: q, visual: joinHtml(a, b, pair[0], false, pair[1]), hint: hint,
+        prompt: q(), visual: joinHtml(a, b, pair[0], false, pair[1]), hint: hint,
         input: { answer: T },
-        explanation: fill(t('q.join.explain'), { a: a, b: b, T: T })
+        explanation: t('q.join.explain', { a: a, b: b, T: T })
       };
     }
     if (type === 'take') {
       var n = rint(4, 12), take = rint(1, n - 1), r = n - take;
       return {
-        prompt: fill(q, { n: n, t: take }), visual: takeHtml(n, take, icon), hint: hint,
+        prompt: q({ n: n, t: take }), visual: takeHtml(n, take, icon), hint: hint,
         input: { answer: r },
-        explanation: fill(t('q.take.explain'), { n: n, t: take, r: r })
+        explanation: t('q.take.explain', { n: n, t: take, r: r })
       };
     }
     if (type === 'gap') {
       var need = rint(3, 10), have = rint(1, need - 1), m = need - have;
       return {
-        prompt: fill(q, { n: need, h: have }), visual: gapHtml(need, have, icon), hint: hint,
+        prompt: q({ n: need, h: have }), visual: gapHtml(need, have, icon), hint: hint,
         input: { answer: m },
-        explanation: fill(t('q.gap.explain'), { m: m, n: need, h: have })
+        explanation: t('q.gap.explain', { m: m, n: need, h: have })
       };
     }
     if (type === 'times') {
       var gt = rint(2, 5), et = rint(2, 6), Tt = gt * et;
       return {
-        prompt: fill(q, { g: gt, e: et }), visual: groupsHtml(gt, et, icon, gt + ' × ' + et + ' = ?'), hint: hint,
+        prompt: q({ g: gt, e: et }), visual: groupsHtml(gt, et, icon, gt + ' × ' + et + ' = ?'), hint: hint,
         input: { answer: Tt },
-        explanation: fill(t('q.times.explain'), { g: gt, e: et, T: Tt })
+        explanation: t('q.times.explain', { g: gt, e: et, T: Tt })
       };
     }
     if (type === 'repeat') {
@@ -1233,35 +1231,35 @@
       var sumOf = function (count) { return new Array(count).fill(er).join(' + '); };
       var correct = sumOf(gr);
       return {
-        prompt: fill(q, { g: gr, e: er }), visual: groupsHtml(gr, er, icon), hint: hint,
+        prompt: q({ g: gr, e: er }), visual: groupsHtml(gr, er, icon), hint: hint,
         options: textOptions(correct, [sumOf(gr + 1), gr + ' + ' + er, er + ' × ' + (gr - 1)]),
-        explanation: fill(t('q.repeat.explain'), { g: gr, e: er })
+        explanation: t('q.repeat.explain', { g: gr, e: er })
       };
     }
     if (type === 'share') {
       var people = rint(2, 4), each = rint(2, 6), total = people * each;
       return {
         /* The same deal drawing as the explanation: the slices can be dealt one by one, with the buttons to help. */
-        prompt: fill(q, { T: total, g: people }), visual: dealHtml(total, people), hint: hint,
+        prompt: q({ T: total, g: people }), visual: dealHtml(total, people), hint: hint,
         input: { answer: each },
-        explanation: fill(t('q.share.explain'), { each: each, T: total, g: people })
+        explanation: t('q.share.explain', { each: each, T: total, g: people })
       };
     }
     if (type === 'rest') {
       var size = rint(2, 5), full = rint(2, 4), left = rint(1, size - 1);
       return {
-        prompt: fill(q, { T: full * size + left, e: size }), visual: restHtml(full * size + left, size, icon), hint: hint,
+        prompt: q({ T: full * size + left, e: size }), visual: restHtml(full * size + left, size, icon), hint: hint,
         input: { answer: full },
-        explanation: fill(t('q.rest.explain', { count: left }), { q: full, r: left })
+        explanation: t('q.rest.explain', { count: left, q: full, r: left })
       };
     }
     /* leftover: the same packs, asking for what is left outside the full groups. Small leftovers come up often. */
     if (type === 'leftover') {
       var lsize = rint(3, 5), lfull = rint(2, 4), lleft = rint(1, lsize - 1);
       return {
-        prompt: fill(q, { T: lfull * lsize + lleft, e: lsize }), visual: restHtml(lfull * lsize + lleft, lsize, icon), hint: hint,
+        prompt: q({ T: lfull * lsize + lleft, e: lsize }), visual: restHtml(lfull * lsize + lleft, lsize, icon), hint: hint,
         input: { answer: lleft },
-        explanation: fill(t('q.leftover.explain', { count: lleft }), { q: lfull, r: lleft })
+        explanation: t('q.leftover.explain', { count: lleft, q: lfull, r: lleft })
       };
     }
     /* swap: changing the order of the two addends keeps the total (commutative). */
@@ -1269,9 +1267,9 @@
       var sa = rint(2, 8), sb = rint(1, 8);
       while (sb === sa) sb = rint(1, 8);
       return {
-        prompt: fill(q, { a: sa, b: sb }), visual: joinHtml(sa, sb, pair[0], false, pair[1]), hint: hint,
+        prompt: q({ a: sa, b: sb }), visual: joinHtml(sa, sb, pair[0], false, pair[1]), hint: hint,
         options: textOptions(sb + ' + ' + sa, [sa + ' + ' + (sb + 1), (sa + 1) + ' + ' + (sb + 1), sa + ' + ' + sa]),
-        explanation: fill(t('q.swap.explain'), { a: sa, b: sb, T: sa + sb })
+        explanation: t('q.swap.explain', { a: sa, b: sb, T: sa + sb })
       };
     }
     /* swapTimes: turning the groups around keeps the total (commutative). */
@@ -1286,22 +1284,22 @@
         };
       };
       return {
-        prompt: fill(q, { g: sg, e: se }), visual: groupsHtml(sg, se, icon), hint: hint,
+        prompt: q({ g: sg, e: se }), visual: groupsHtml(sg, se, icon), hint: hint,
         options: App.utils.shuffle([asGroups(se, sg, true), asGroups(sg, se + 1, false), asGroups(sg + 1, se, false)]),
-        explanation: fill(t('q.swapTimes.explain'), { g: sg, e: se, T: sg * se })
+        explanation: t('q.swapTimes.explain', { g: sg, e: se })
       };
     }
     /* relation */
     var gl = rint(2, 5), el = rint(2, 6), Tl = gl * el;
     var division = Tl + ' ÷ ' + el + ' = ' + gl;
     return {
-      prompt: fill(q, { T: Tl, e: el }), visual: groupsHtml(gl, el, icon), hint: fill(hint, { e: el }),
+      prompt: q({ T: Tl, e: el }), visual: groupsHtml(gl, el, icon), hint: t('q.' + type + '.act-hint', { e: el }),
       options: textOptions(division, [
         Tl + ' ÷ ' + el + ' = ' + (gl + 1),
         Tl + ' ÷ ' + gl + ' = ' + (el + 1),
         Tl + ' + ' + el + ' = ' + gl
       ]),
-      explanation: fill(t('q.relation.explain'), { T: Tl, e: el, g: gl })
+      explanation: t('q.relation.explain', { T: Tl, e: el, g: gl })
     };
   }
 
@@ -1325,7 +1323,7 @@
       visual: '<p class="ops-story">' + t('picks.' + item.id) + '</p>',
       hint: t('picks.hint'),
       options: options,
-      explanation: fill(t('pickExplain'), { op: t('answerName.' + answer.id) })
+      explanation: t('pickExplain', { op: t('answerName.' + answer.id) })
     };
   }
 
@@ -1394,7 +1392,7 @@
       if (left - size === 1) {
         var lone = pool.querySelector('.ops-deal-ball');
         lone.classList.add('ops-blink');
-        lone.insertAdjacentHTML('afterend', '<span class="ops-tag ops-rest-tag">' + fill(t('ui.remainder'), { r: 1 }) + '</span>');
+        lone.insertAdjacentHTML('afterend', '<span class="ops-tag ops-rest-tag">' + t('ui.remainder', { r: 1 }) + '</span>');
       }
       box.querySelector('[data-pack="one"]').hidden = true;
       /* The result and the calculator's line open only when the question is answered (they give it away). */
@@ -1647,7 +1645,7 @@
       empty.outerHTML = fillItemHtml(mode, 'add', 'hole');
       var left = fbox.querySelectorAll('.ops-fill-empty').length;
       if (left > 0) {
-        fbox.querySelector('.ops-fill-left').textContent = fill(t(mode === 'sub' ? 'ui.fillLeftSub' : 'ui.fillLeftAdd'), { m: left });
+        fbox.querySelector('.ops-fill-left').textContent = t(mode === 'sub' ? 'ui.fillLeftSub' : 'ui.fillLeftAdd', { m: left });
       } else {
         fbox.querySelector('.ops-fill-left').hidden = true;
         fillBtn.hidden = true;

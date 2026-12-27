@@ -35,7 +35,6 @@
   'use strict';
 
   var t = App.i18n.t;
-  var fill = App.utils.fill;
   var rint = App.utils.rint;
   var V = App.ordinalsVisuals;
   var abbrev = V.abbrev;
@@ -152,18 +151,18 @@
       }));
       /* La explicación también dice las dos formas: es donde se refuerza
          la regla de la pregunta. */
-      explanation = fill(t('explainPosition'), { ord: placeWord + ' (' + abbrev(entry.target) + ')' });
-      visualAria = fill(t('queueAria'), { n: entry.items, pos: entry.target });
+      explanation = t('explainPosition', { ord: placeWord + ' (' + abbrev(entry.target) + ')' });
+      visualAria = t('queueAria', { n: entry.items, pos: entry.target });
     } else {
       var member = q.row[entry.target - 1];
-      prompt = fill(t('qMember'), { place: placeName });
+      prompt = t('qMember', { place: placeName });
       list = [{ html: '<span class="queue-member">' + member + '</span>', aria: member, correct: true }]
         .concat(places.map(function (p) {
           var other = q.row[p - 1];
           return { html: '<span class="queue-member">' + other + '</span>', aria: other, correct: false };
         }));
-      explanation = fill(t('explainMember'), { place: placeName, animal: member });
-      visualAria = fill(t('queueAriaLabel'), { n: entry.items });
+      explanation = t('explainMember', { place: placeName, animal: member });
+      visualAria = t('queueAriaLabel', { n: entry.items });
     }
     return {
       prompt: prompt,
@@ -189,7 +188,7 @@
       visualAria: word,
       legend: '',
       hint: t('hintOrdinalToDigit'),
-      explanation: fill(t('explainOrdinalToDigit'), { ord: word, n: entry.n }),
+      explanation: t('explainOrdinalToDigit', { ord: word, n: entry.n }),
       options: App.utils.shuffle(list)
     };
   }
@@ -208,7 +207,7 @@
       visualAria: abbrev(entry.n),
       legend: '',
       hint: t('hintDigitToOrdinal'),
-      explanation: fill(t('explainDigitToOrdinal'), { n: entry.n, ord: word }),
+      explanation: t('explainDigitToOrdinal', { n: entry.n, ord: word }),
       options: App.utils.shuffle(list)
     };
   }

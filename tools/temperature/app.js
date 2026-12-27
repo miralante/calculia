@@ -39,14 +39,6 @@
     return App.i18n.t(key, params);
   }
 
-  /* Replaces every {name} in the text with its value. */
-  function fill(text, values) {
-    Object.keys(values).forEach(function (name) {
-      text = text.split('{' + name + '}').join(String(values[name]));
-    });
-    return text;
-  }
-
   /* Signed number, the same in both games: "+3", "−2", "0".
      The typographic minus keeps it visible and easy to tell from a dash. */
   function fmtSigned(n) {
@@ -113,7 +105,7 @@
   /* Floor name: "planta baja", "sótano 2", "planta 3". */
   function elevatorName(n) {
     if (n === 0) return t('elev.groundLabel');
-    return fill(t(n < 0 ? 'elev.basementLabel' : 'elev.floorLabel'), { n: Math.abs(n) });
+    return t(n < 0 ? 'elev.basementLabel' : 'elev.floorLabel', { n: Math.abs(n) });
   }
 
   /* Water state at 1 atm: ice at or below freezing, steam at or above boiling. */
@@ -319,7 +311,7 @@
       var amount = Math.abs(delta);
       var btn = textEl('button', 'step-btn', fmtSigned(delta));
       btn.type = 'button';
-      btn.setAttribute('aria-label', fill(t(delta < 0 ? 'game.stepDown' : 'game.stepUp'), {
+      btn.setAttribute('aria-label', t(delta < 0 ? 'game.stepDown' : 'game.stepUp', {
         n: amount, unit: unit(prefix, amount)
       }));
       btn.addEventListener('click', function () { step(delta); });
@@ -460,11 +452,11 @@
     var moved = Math.abs(now - order.from);
     var text;
     if (over) {
-      text = fill(t('water.remainOver'), { n: left, unit: unit(stage.prefix, left) });
+      text = t('water.remainOver', { n: left, unit: unit(stage.prefix, left) });
     } else if (moved === 0) {
-      text = fill(t('water.remainStart'), { n: left, unit: unit(stage.prefix, left) });
+      text = t('water.remainStart', { n: left, unit: unit(stage.prefix, left) });
     } else {
-      text = fill(t(order.dir === 'up' ? 'water.remainUp' : 'water.remainDown'), {
+      text = t(order.dir === 'up' ? 'water.remainUp' : 'water.remainDown', {
         n: moved, unit: unit(stage.prefix, moved),
         left: left, leftUnit: unit(stage.prefix, left)
       });
@@ -480,7 +472,7 @@
   }
 
   function paintOrder() {
-    els.orderText.textContent = fill(t(order.dir === 'up' ? 'game.orderUp' : 'game.orderDown'), {
+    els.orderText.textContent = t(order.dir === 'up' ? 'game.orderUp' : 'game.orderDown', {
       n: order.amount, unit: unit(stage.prefix, order.amount)
     });
     els.orderArrow.textContent = order.dir === 'up' ? '↑' : '↓';
@@ -498,7 +490,7 @@
     els.markNow.textContent = stage.markerOf(now);
     placeAt(els.markNow, now);
     placeAt(els.arrow, order.target);
-    els.arrow.setAttribute('aria-label', fill(t('game.targetText'), {
+    els.arrow.setAttribute('aria-label', t('game.targetText', {
       target: stage.valueText(order.target)
     }));
   }

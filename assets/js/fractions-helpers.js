@@ -37,7 +37,7 @@
   }
 
   function fracAria(f) {
-    return App.i18n.t('gen.fraccionAria').replace('{num}', f[0]).replace('{den}', f[1]);
+    return App.i18n.t('gen.fraccionAria', { num: f[0], den: f[1] });
   }
 
   function sameAmount(a, b) {

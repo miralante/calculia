@@ -46,15 +46,13 @@
   }
 
   function triAria(t) {
-    return App.i18n.t('gen.triAria')
-      .replace(/\{up\}/g, t.up)
-      .replace(/\{along\}/g, t.along);
+    return App.i18n.t('gen.triAria', { up: t.up, along: t.along });
   }
 
   /* Two ramps side by side, each with its letter and its numbers under it.
      The numbers are written down so the answer is never judged by eye alone. */
   function rampKeyText(t) {
-    return App.i18n.t('gen.steeperRampKey').replace('{up}', t.up).replace('{along}', t.along);
+    return App.i18n.t('gen.steeperRampKey', { up: t.up, along: t.along });
   }
 
   function rampPairHtml(named) {
@@ -66,9 +64,10 @@
   }
 
   function rampPairAria(named) {
-    return App.i18n.t('gen.steeperRampAria')
-      .replace(/\{x\}/g, named[0].letter).replace(/\{a\}/g, named[0].triangle.up).replace(/\{b\}/g, named[0].triangle.along)
-      .replace(/\{y\}/g, named[1].letter).replace(/\{c\}/g, named[1].triangle.up).replace(/\{d\}/g, named[1].triangle.along);
+    return App.i18n.t('gen.steeperRampAria', {
+      x: named[0].letter, a: named[0].triangle.up, b: named[0].triangle.along, y: named[1].letter,
+      c: named[1].triangle.up, d: named[1].triangle.along
+    });
   }
 
   var GENERATORS = {
@@ -111,7 +110,7 @@
         options: App.utils.shuffle(ALL_SIDES.map(function (side) {
           return {
             html: sideOptionHtml(t, side),
-            aria: App.i18n.t('gen.sideMarked').replace(/\{side\}/g, sideName(side)),
+            aria: App.i18n.t('gen.sideMarked', { side: sideName(side) }),
             correct: side === 'hyp'
           };
         })),
@@ -137,8 +136,9 @@
           role + '" side and got the hypotenuse, which touches every angle');
       }
       return {
-        prompt: App.i18n.t(role === 'opposite' ? 'gen.whichOpposite' : 'gen.whichAdjacent')
-          .replace(/\{where\}/g, App.i18n.t('gen.corner' + corner)),
+        prompt: App.i18n.t(role === 'opposite' ? 'gen.whichOpposite' : 'gen.whichAdjacent', {
+          where: App.i18n.t('gen.corner' + corner)
+        }),
         hint: App.i18n.t('gen.socraticSideByAngle'),
         visual: '<div class="tri-stage">' + triangleSvg(t, { angleAt: corner }) + '</div>',
         visualAria: triAria(t),
@@ -146,7 +146,7 @@
         options: App.utils.shuffle(ALL_SIDES.map(function (side) {
           return {
             html: sideOptionHtml(t, side, { angleAt: corner }),
-            aria: App.i18n.t('gen.sideMarked').replace(/\{side\}/g, sideName(side)),
+            aria: App.i18n.t('gen.sideMarked', { side: sideName(side) }),
             correct: side === wanted
           };
         })),
@@ -163,9 +163,7 @@
         hint: App.i18n.t('gen.socraticReason'),
         visual: '<div class="tri-stage">' + triangleSvg(t, {}) + '</div>',
         visualAria: triAria(t),
-        legend: App.i18n.t('gen.reasonHint')
-          .replace(/\{up\}/g, t.up)
-          .replace(/\{along\}/g, t.along),
+        legend: App.i18n.t('gen.reasonHint'),
         options: App.utils.shuffle(ratioOptions(t).map(function (o) {
           return { html: '<span class="reason-name">' + o.text + '</span>', aria: o.text, correct: o.correct };
         }))
@@ -188,7 +186,7 @@
       var asked = App.utils.drawRound(nv.id + 'asked', [true, false]);
       var target = candidates.filter(function (candidate) { return candidate.same === asked; })[0];
       return {
-        prompt: App.i18n.t('gen.sameReason').replace(/\{x\}/g, target.letter),
+        prompt: App.i18n.t('gen.sameReason', { x: target.letter }),
         hint: App.i18n.t('gen.socraticSameReason'),
         visual: '<div class="reason-compare-stage">' +
           '<div class="reason-example reason-reference"><span class="reason-example-label">' +
@@ -197,11 +195,11 @@
             return '<div class="reason-example"><span class="reason-example-label">' +
               candidate.letter + '</span>' + triangleSvg(candidate.triangle, { small: true, grid: true }) + '</div>';
           }).join('') + '</div>',
-        visualAria: App.i18n.t('gen.threeAria')
-          .replace(/\{a\}/g, pair.up).replace(/\{b\}/g, pair.along)
-          .replace(/\{c\}/g, candidates[0].triangle.up).replace(/\{d\}/g, candidates[0].triangle.along)
-          .replace(/\{e\}/g, candidates[1].triangle.up).replace(/\{f\}/g, candidates[1].triangle.along)
-          .replace(/\{x\}/g, candidates[0].letter).replace(/\{y\}/g, candidates[1].letter),
+        visualAria: App.i18n.t('gen.threeAria', {
+          a: pair.up, b: pair.along, c: candidates[0].triangle.up, d: candidates[0].triangle.along,
+          e: candidates[1].triangle.up, f: candidates[1].triangle.along, x: candidates[0].letter,
+          y: candidates[1].letter
+        }),
         legend: App.i18n.t('gen.sameReasonHint'),
         options: App.utils.shuffle([true, false].map(function (v) {
           return {
@@ -240,18 +238,15 @@
           wrongs.length + ' wrong answer(s) for pair "' + pair.id + '"');
       }
       return {
-        prompt: App.i18n.t('gen.whichSameReason')
-          .replace(/\{up\}/g, pair.up)
-          .replace(/\{along\}/g, pair.along),
+        prompt: App.i18n.t('gen.whichSameReason', { up: pair.up, along: pair.along }),
         hint: App.i18n.t('gen.socraticWhichSameReason'),
         visual: '<div class="tri-stage">' + triangleSvg(pair, {}) + '</div>',
-        visualAria: App.i18n.t('gen.triAria')
-          .replace(/\{up\}/g, pair.up).replace(/\{along\}/g, pair.along),
+        visualAria: App.i18n.t('gen.triAria', { up: pair.up, along: pair.along }),
         legend: App.i18n.t('gen.whichSameReasonHint'),
         options: App.utils.shuffle([right].concat(wrongs).map(function (t) {
           return {
             html: triangleSvg(t, { small: true, grid: true }),
-            aria: App.i18n.t('gen.reasonOf').replace(/\{up\}/g, t.up).replace(/\{along\}/g, t.along),
+            aria: App.i18n.t('gen.reasonOf', { up: t.up, along: t.along }),
             correct: sameReason(t, pair)
           };
         })),
@@ -270,20 +265,20 @@
       var right = named.filter(function (item) {
         return item.ladder.rise === Math.max(pair[0].rise, pair[1].rise);
       })[0];
-      var text = App.i18n.t('gen.ladderOption').replace(/\{x\}/g, right.letter);
+      var text = App.i18n.t('gen.ladderOption', { x: right.letter });
       return {
         prompt: App.i18n.t('gen.compareLadders'),
         hint: App.i18n.t('gen.socraticLadderCompare'),
-        explanation: App.i18n.t('gen.ladderCompareExplanation').replace(/\{x\}/g, right.letter),
+        explanation: App.i18n.t('gen.ladderCompareExplanation'),
         visual: '<div class="tri-stage">' + laddersSvg(named.map(function (item) { return item.ladder; }), {
           labels: named.map(function (item) { return item.letter; })
         }) + '</div>',
-        visualAria: App.i18n.t('gen.twoLaddersAria')
-          .replace(/\{a\}/g, named[0].letter).replace(/\{b\}/g, named[0].ladder.rise)
-          .replace(/\{c\}/g, named[0].ladder.run).replace(/\{d\}/g, named[1].letter)
-          .replace(/\{e\}/g, named[1].ladder.rise).replace(/\{f\}/g, named[1].ladder.run),
+        visualAria: App.i18n.t('gen.twoLaddersAria', {
+          a: named[0].letter, b: named[0].ladder.rise, c: named[0].ladder.run, d: named[1].letter,
+          e: named[1].ladder.rise, f: named[1].ladder.run
+        }),
         options: App.utils.shuffle(named.map(function (item) {
-          var optionText = App.i18n.t('gen.ladderOption').replace(/\{x\}/g, item.letter);
+          var optionText = App.i18n.t('gen.ladderOption', { x: item.letter });
           return { html: '<span class="act-kind-name">' + optionText + '</span>', aria: optionText, correct: item === right };
         })),
         inline: true
@@ -311,7 +306,7 @@
         visualAria: rampPairAria(named),
         legend: App.i18n.t('gen.steeperRampHint'),
         options: App.utils.shuffle(named.map(function (item) {
-          var text = App.i18n.t('gen.steeperRampOption').replace(/\{x\}/g, item.letter);
+          var text = App.i18n.t('gen.steeperRampOption', { x: item.letter });
           return { html: '<span class="act-kind-name">' + text + '</span>', aria: text, correct: item === steeper };
         })),
         inline: true
@@ -368,13 +363,10 @@
           labels: named.map(function (n) { return n.letter; }),
           guide: true
         }) + '</div>',
-        visualAria: App.i18n.t('gen.ladderAllAria')
-          .replace(/\{a\}/g, named[0].letter)
-          .replace(/\{b\}/g, named[1].letter)
-          .replace(/\{c\}/g, named[2].letter),
+        visualAria: App.i18n.t('gen.ladderAllAria', { a: named[0].letter, b: named[1].letter, c: named[2].letter }),
         legend: App.i18n.t('gen.ladderTallerHint'),
         options: App.utils.shuffle(named.map(function (n) {
-          var text = App.i18n.t('gen.ladderOption').replace(/\{x\}/g, n.letter);
+          var text = App.i18n.t('gen.ladderOption', { x: n.letter });
           return {
             html: '<span class="act-kind-name">' + text + '</span>' +
               '<span class="act-kind-gloss">' + App.i18n.t('gen.ladderOptionHint') + '</span>',

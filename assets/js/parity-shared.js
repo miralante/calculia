@@ -13,7 +13,6 @@
 (function () {
   'use strict';
 
-  var fill = App.utils.fill;
   function t(key, params) { return App.i18n.t(key, params); }
 
   /* Colours of the balls. Each pair takes the next colour of pairColors; the leftover ball
@@ -86,11 +85,11 @@
     };
     if (item.block.kind === 'dots') {
       /* Zero or one ball: there is no pair to count, so the explanation is the plain one. */
-      if (n < 2) return fill(t(even ? 'explainSingleEven' : 'explainSingleOdd'), args);
-      return fill(t(even ? 'explainDotsEven' : 'explainDotsOdd'), args);
+      if (n < 2) return t(even ? 'explainSingleEven' : 'explainSingleOdd', args);
+      return t(even ? 'explainDotsEven' : 'explainDotsOdd', args);
     }
-    if (n < 10) return fill(t(even ? 'explainSingleEven' : 'explainSingleOdd'), args);
-    return fill(t('explainLast'), args);
+    if (n < 10) return t(even ? 'explainSingleEven' : 'explainSingleOdd', args);
+    return t('explainLast', args);
   }
 
   /* ---- The tile of the cards ----

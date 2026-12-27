@@ -216,7 +216,7 @@
       var gapsToMove = Math.abs(digitsToRight - comaCase.decimals);
       var moves = comaT('gapCount', { count: gapsToMove, n: gapsToMove });
       var direction = digitsToRight > comaCase.decimals ? comaT('moveRight') : comaT('moveLeft');
-      return comaT('wrongHint').replace('{moves}', moves).replace('{direction}', direction);
+      return comaT('wrongHint', { moves: moves, direction: direction });
     }
   
     /* Marks a comma in a wrong gap at once, with its move, as the points game
@@ -261,7 +261,7 @@
       host.countCorrect();
       save();
       paintStars();
-      App.feedback.success(feedbackEl, comaT('correctFormat').replace('{n}', comaCase.correct));
+      App.feedback.success(feedbackEl, comaT('correctFormat', { n: comaCase.correct }));
       comaWaiting = false;
       renderComaBoard();
       $('#comaCheck').classList.add('hidden');
@@ -291,7 +291,7 @@
       var current = comaInReinforce ? comaReinforceIndex : comaIndex;
       var total = comaInReinforce ? comaReinforceList.length : host.steps().length;
       fillEl.style.width = ((current / total) * 100) + '%';
-      textEl.textContent = comaT('roundProgress').replace('{current}', current + 1).replace('{total}', total);
+      textEl.textContent = comaT('roundProgress', { current: current + 1, total: total });
     }
   
     function comaNext() {
@@ -339,7 +339,7 @@
       comaInReinforce = true;
       App.reinforce.banner.set(
         comaT('reinforceTitle') + ' — ' +
-        comaT('reinforceIntro').replace('{n}', comaReinforceList.length)
+        comaT('reinforceIntro', { n: comaReinforceList.length })
       );
       comaFixed = comaReinforceList[0];
       comaPaint();

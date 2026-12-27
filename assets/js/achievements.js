@@ -106,7 +106,7 @@
   var board = window.ApptonomiaAchievements.create({
     storageKey: 'calculia:achievements',
     catalog: CATALOG,
-    t: function (key) { return App.i18n.t(key); }
+    t: App.i18n.t
   });
 
   /** Snapshot of the saved progress. `extra.perfect` is set only by the

@@ -84,11 +84,10 @@
   'use strict';
 
   var $ = App.utils.$;
-  var fill = App.utils.fill;
   var rint = App.utils.rint;
   var pick = App.utils.pick;
 
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* `count` copies of an icon, each in a span with the given class. */
   function items(count, icon, cls) {
@@ -308,7 +307,7 @@
   function paintBar(ctx, barId, fillId, index, total) {
     var n = index + 1;
     var bar = $(barId);
-    bar.setAttribute('aria-label', fill(t('ui.count'), { i: n, n: total }));
+    bar.setAttribute('aria-label', t('ui.count', { i: n, n: total }));
     bar.setAttribute('aria-valuemax', String(total));
     bar.setAttribute('aria-valuenow', String(n));
     $(fillId).style.width = (n / total * 100) + '%';
@@ -424,7 +423,6 @@
 
   /* ---- setup: the context, the markup, the stages and the mode ----------- */
   App.activityFlow = {
-    fill: fill,
     items: items,
     actionRowHtml: actionRowHtml,
     modes: modes,

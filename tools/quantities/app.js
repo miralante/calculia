@@ -563,9 +563,7 @@
   }
 
   function paintReinforceProgress() {
-    $('#progressText').textContent = t('progress')
-      .replace('{current}', reinforcement.position() + 1)
-      .replace('{stars}', reinforcement.total()).replace('{starsWord}', App.i18n.starsWord(reinforcement.total()));
+    $('#progressText').textContent = t('progress', { current: reinforcement.position() + 1, stars: reinforcement.total() });
   }
 
   /* ----------- Screen switching -----------

@@ -10,7 +10,7 @@
   var TOOL_ID = 'riddles';
   var PER_ROUND = 10;
 
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
 
   App.activityFlow.setup({
@@ -30,7 +30,7 @@
         options: item.options.map(function (text, i) {
           return { html: text, aria: text, correct: i === item.correct };
         }),
-        explanation: App.activityFlow.fill(t('explicacionSolucion'), { r: item.answer })
+        explanation: t('explicacionSolucion', { r: item.answer })
       };
     }
   });

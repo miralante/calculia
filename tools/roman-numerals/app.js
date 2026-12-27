@@ -120,7 +120,7 @@
     } else if (mode === 'centuryToNumber') {
       /* Centuries are written in Roman numerals in real life, so a
          century is never shown with its decimal number. */
-      shown = t('centuryRomanLabel').replace('{roman}', item.roman);
+      shown = t('centuryRomanLabel', { roman: item.roman });
       question = t('whichCenturyNumber');
       correctValue = item.n;
       context = M.realContext('centuryContext.' + item.n);

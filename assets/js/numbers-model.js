@@ -113,7 +113,7 @@
           '<span class="compare-side">' + paintNumber(b) + '</span>' +
           '</div>' + blocksHtml +
           '<p class="act-hint">' + App.i18n.t('gen.compararPista') + '</p>',
-        visualAria: App.i18n.t('gen.compararAria').replace('{a}', a).replace('{b}', b),
+        visualAria: App.i18n.t('gen.compararAria', { a: a, b: b }),
         hint: App.i18n.t('gen.socraticCompare'),
         /* The whole inequality, so the answer is read as a sentence and not
            as a lonely sign: "4 < 9". The app shows it when it says which
@@ -148,7 +148,7 @@
       return {
         prompt: App.i18n.t('gen.bloquesEnunciado'),
         visual: html,
-        visualAria: App.i18n.t('gen.bloquesVisualAria').replace('{text}', text),
+        visualAria: App.i18n.t('gen.bloquesVisualAria', { text: text }),
         legend: legendPos(),
         hint: App.i18n.t('gen.socraticBlocks'),
         options: buildOptions(n,

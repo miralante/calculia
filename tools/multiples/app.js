@@ -11,9 +11,8 @@
 (function () {
   'use strict';
 
-  var fill = App.utils.fill;
   var shuffled = App.utils.shuffle;
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* Every test has ten questions (diseno.md §14). */
   var ROUND = 10;
@@ -24,7 +23,7 @@
   function rowHtml(each, k) {
     return '<div class="mul-row"><span class="mul-label">' + each + ' × ' + k + ' = </span>' +
       '<span class="mul-hit">' + (each * k) + '</span>' +
-      '<span class="mul-tag">' + fill(t('ui.multipleTag'), { d: each }) + '</span></div>';
+      '<span class="mul-tag">' + t('ui.multipleTag', { d: each }) + '</span></div>';
   }
   function timesHtml(each, count) {
     var html = '<div class="mul-ladder">';
@@ -64,13 +63,13 @@
   function makeQuestion(type, index) {
     var q = round[index];
     return {
-      prompt: fill(t('quiz.ask'), { d: q.d }),
-      hint: fill(t('quiz.hint'), { d: q.d }),
-      explanation: fill(t('quiz.right'), { m: q.m, d: q.d, k: q.k }),
+      prompt: t('quiz.ask', { d: q.d }),
+      hint: t('quiz.hint', { d: q.d }),
+      explanation: t('quiz.right', { m: q.m, d: q.d, k: q.k }),
       options: [q.m].concat(q.wrong).map(function (n) {
         return {
           html: String(n),
-          aria: fill(t('quiz.optionAria'), { b: n }),
+          aria: t('quiz.optionAria', { b: n }),
           correct: n === q.m
         };
       })

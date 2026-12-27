@@ -26,8 +26,7 @@
 (function () {
   'use strict';
 
-  var t = function (key) { return App.i18n.t(key); };
-  var fill = App.utils.fill;
+  var t = function (key, params) { return App.i18n.t(key, params); };
   var $ = App.utils.$;
   /* El motor de barajar de la suite (App.shuffle); el de utils es el
      mismo Fisher–Yates y queda como reserva. */
@@ -175,7 +174,7 @@
       html += '<div class="tipo-names-item" data-tipo="' + item.type + '">' +
         '<span class="tipo-num">' + esc(text) + '</span>' +
         '<button type="button" class="tipo-slot' + (placed ? ' is-ok' : '') + '" data-type="' + item.type +
-        '" data-num="' + esc(text) + '" aria-label="' + fill(t('practice.slotAria'), { n: text }) + '">' +
+        '" data-num="' + esc(text) + '" aria-label="' + t('practice.slotAria', { n: text }) + '">' +
         (placed ? '<span class="tipo-slot-name">' + esc(typeName(item.type)) + '</span><span class="tipo-mark">✓</span>' : '') +
         '</button></div>';
     });
@@ -195,7 +194,7 @@
   /* El juego 2: la rejilla de números mezclados de una ronda. */
   function paintSets() {
     var round = st.rounds.sets[st.round];
-    var html = '<p class="tipo-count">' + fill(t('practice.found'), { i: st.found, total: SETS_PER_TYPE }) + '</p>';
+    var html = '<p class="tipo-count">' + t('practice.found', { i: st.found, total: SETS_PER_TYPE }) + '</p>';
     html += '<div class="tipo-grid" data-round-type="' + round.type + '">';
     round.cells.forEach(function (cell, index) {
       var text = numberText(cell.type, cell.value);
@@ -217,7 +216,7 @@
     var index = (st.step === 'nombres' ? st.round : NAMES_ROUNDS + st.round) + 1;
     var bar = $('#tipoProgressBar');
     if (!bar) return;
-    bar.setAttribute('aria-label', fill(t('ui.count'), { i: index, n: total }));
+    bar.setAttribute('aria-label', t('ui.count', { i: index, n: total }));
     bar.setAttribute('aria-valuemax', String(total));
     bar.setAttribute('aria-valuenow', String(index));
     $('#tipoProgressFill').style.width = (index / total * 100) + '%';
@@ -258,7 +257,7 @@
     if (st.sel === type) {
       st.placed[type] = true;
       st.sel = null;
-      App.feedback.success($('#tipoFeedback'), fill(t('practice.is.' + type), { n: text }));
+      App.feedback.success($('#tipoFeedback'), t('practice.is.' + type, { n: text }));
       paint();
       if (Object.keys(st.placed).length === TYPES.length) {
         st.done = true;
@@ -269,7 +268,7 @@
       return;
     }
     /* El sitio equivocado: la ficha se queda en la mano y el hueco se sacude. */
-    App.feedback.encourage($('#tipoFeedback'), fill(t('practice.is.' + type), { n: text }));
+    App.feedback.encourage($('#tipoFeedback'), t('practice.is.' + type, { n: text }));
     slot.classList.remove('is-wrong');
     /* La clase se quita y se vuelve a poner para que la animación se repita. */
     void slot.offsetWidth;
@@ -287,7 +286,7 @@
     if (type === st.rounds.sets[st.round].type) {
       st.marked[index] = 'ok';
       st.found += 1;
-      App.feedback.success($('#tipoFeedback'), fill(t('practice.is.' + type), { n: text }));
+      App.feedback.success($('#tipoFeedback'), t('practice.is.' + type, { n: text }));
       paint();
       if (st.found === SETS_PER_TYPE) {
         st.done = true;
@@ -298,7 +297,7 @@
       return;
     }
     st.marked[index] = 'no';
-    App.feedback.encourage($('#tipoFeedback'), fill(t('practice.is.' + type), { n: text }));
+    App.feedback.encourage($('#tipoFeedback'), t('practice.is.' + type, { n: text }));
     paint();
   }
 

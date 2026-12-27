@@ -11,9 +11,8 @@
 (function () {
   'use strict';
 
-  var fill = App.utils.fill;
   var shuffled = App.utils.shuffle;
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* Every test has ten questions (diseno.md §14). */
   var ROUND = 10;
@@ -25,15 +24,15 @@
   function divisionText(n, k) {
     var q = Math.floor(n / k);
     var r = n % k;
-    if (r === 0) return fill(t('ui.divide'), { n: n, k: k, q: q });
-    return fill(t('ui.divideRest'), { n: n, k: k, q: q, r: r });
+    if (r === 0) return t('ui.divide', { n: n, k: k, q: q });
+    return t('ui.divideRest', { n: n, k: k, q: q, r: r });
   }
   /* One division as a line: the expression, and the tag that says whether it is whole. */
   function divisionLineHtml(n, k) {
     var r = n % k;
     var tag = r === 0
       ? '<span class="div-tag div-exact-tag">' + t('ui.exactTag') + '</span>'
-      : '<span class="div-tag div-rest-tag">' + fill(t('ui.restTag'), { r: r }) + '</span>';
+      : '<span class="div-tag div-rest-tag">' + t('ui.restTag', { r: r }) + '</span>';
     return '<div class="div-row"><span class="div-label">' + divisionText(n, k) + '</span>' + tag + '</div>';
   }
   /* The divisions of n by 1 to `count`, one per line, as text. */
@@ -75,13 +74,13 @@
   function makeQuestion(type, index) {
     var q = round[index];
     return {
-      prompt: fill(t('quiz.ask'), { a: q.a }),
-      hint: fill(t('quiz.hint'), { a: q.a }),
-      explanation: fill(t('quiz.right'), { a: q.a, b: q.right, q: q.a / q.right }),
+      prompt: t('quiz.ask', { a: q.a }),
+      hint: t('quiz.hint', { a: q.a }),
+      explanation: t('quiz.right', { a: q.a, b: q.right, q: q.a / q.right }),
       options: [q.right].concat(q.wrong).map(function (b) {
         return {
           html: String(b),
-          aria: fill(t('quiz.optionAria'), { a: q.a, b: b }),
+          aria: t('quiz.optionAria', { a: q.a, b: b }),
           correct: b === q.right
         };
       })

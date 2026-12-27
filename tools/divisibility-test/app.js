@@ -15,9 +15,8 @@
 (function () {
   'use strict';
 
-  var fill = App.utils.fill;
   var shuffled = App.utils.shuffle;
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* Every test has ten questions (diseno.md §14). */
   var ROUND = 10;
@@ -33,10 +32,10 @@
     var q = Math.floor(n / d);
     var r = n % d;
     var expr = r
-      ? fill(t('ui.lineRest'), { n: n, d: d, q: q, r: r })
-      : fill(t('ui.lineExact'), { n: n, d: d, q: q });
+      ? t('ui.lineRest', { n: n, d: d, q: q, r: r })
+      : t('ui.lineExact', { n: n, d: d, q: q });
     var tag = r
-      ? '<span class="div-tag div-rest-tag">' + fill(t('ui.restTag'), { r: r }) + '</span>'
+      ? '<span class="div-tag div-rest-tag">' + t('ui.restTag', { r: r }) + '</span>'
       : '<span class="div-tag div-exact-tag">' + t('ui.exactTag') + '</span>';
     return '<div class="div-row"><span class="div-label">' + expr + '</span>' + tag + '</div>';
   }
@@ -46,9 +45,9 @@
     var digits = String(f.n).split('');
     var s = digitSum(f.n);
     return '<div class="ops-div">' +
-      '<p class="ops-story">' + fill(t('ui.digitsInstruction'), { n: f.n }) + '</p>' +
+      '<p class="ops-story">' + t('ui.digitsInstruction', { n: f.n }) + '</p>' +
       '<div class="div-ladder">' +
-        '<div class="div-row"><span class="div-label">' + fill(t('ui.digitsResult'), { parts: digits.join(' + '), s: s }) + '</span></div>' +
+        '<div class="div-row"><span class="div-label">' + t('ui.digitsResult', { parts: digits.join(' + '), s: s }) + '</span></div>' +
         divisionLineHtml(s, 3) +
       '</div>' +
       '</div>';
@@ -76,10 +75,10 @@
     }
     var rest = r
       ? '<span class="ball-group is-rest">' + ballRowHtml(r, 'is-rest') +
-        '<span class="ball-group-tag">' + fill(t('ui.ballsLeft'), { r: r }) + '</span></span>'
+        '<span class="ball-group-tag">' + t('ui.ballsLeft', { r: r }) + '</span></span>'
       : '';
     return '<div class="ops-div ball-frame">' +
-      '<p class="ops-story">' + fill(t('ui.ballsInstruction'), { n: n, d: d }) + '</p>' +
+      '<p class="ops-story">' + t('ui.ballsInstruction', { n: n, d: d }) + '</p>' +
       '<div class="ball-groups">' + groups + rest + '</div>' +
       '<div class="div-ladder">' + divisionLineHtml(n, d) + '</div>' +
       '</div>';
@@ -95,7 +94,7 @@
       ? '<span class="div-tag div-exact-tag">' + t('ui.calcNoDecimals') + '</span>'
       : '<span class="div-tag div-rest-tag">' + t('ui.calcHasDecimals') + '</span>';
     return '<div class="calc-line">' +
-      '<span class="calc-expr">' + fill(t('ui.calcSum'), { n: n, d: d }) + '</span>' +
+      '<span class="calc-expr">' + t('ui.calcSum', { n: n, d: d }) + '</span>' +
       '<span class="calc-screen">' + shown + '</span>' + tag + '</div>';
   }
   function calcFrameHtml(f) {
@@ -136,14 +135,14 @@
     if (d === 3) {
       var s = digitSum(n);
       var sumValues = { n: n, a: Math.floor(n / 10), b: n % 10, s: s, q3: Math.floor(s / 3), r: s % 3 };
-      rule = fill(t('q.rule.sumExplain'), sumValues) + ' ' + fill(t(s % 3 ? 'q.rule.div3No' : 'q.rule.div3Yes'), sumValues);
+      rule = t('q.rule.sumExplain', sumValues) + ' ' + t(s % 3 ? 'q.rule.div3No' : 'q.rule.div3Yes', sumValues);
     } else {
       var c = n % 10;
       var ok = d === 2 ? c % 2 === 0 : (d === 5 ? c === 0 || c === 5 : c === 0);
-      rule = fill(t('q.rule.check.' + d + (ok ? '.yes' : '.no')), { c: c });
+      rule = t('q.rule.check.' + d + (ok ? '.yes' : '.no'), { c: c });
     }
     return '<p class="ops-story">' + rule + '</p>' +
-      '<p class="ops-expr ops-div-result">' + fill(t(r ? 'q.yesno.no' : 'q.yesno.yes'), { n: n, d: d, q: q, r: r }) + '</p>';
+      '<p class="ops-expr ops-div-result">' + t(r ? 'q.yesno.no' : 'q.yesno.yes', { n: n, d: d, q: q, r: r }) + '</p>';
   }
 
   /* One question: the divisor in the prompt, the four numbers as answers. The hint is the rule
@@ -151,13 +150,13 @@
   function makeQuestion(type, index) {
     var q = round[index];
     return {
-      prompt: fill(t('quiz.ask'), { d: q.d }),
+      prompt: t('quiz.ask', { d: q.d }),
       hint: t('ui.ruleCard' + q.d),
       explanationHtml: ruleHtml(q.right, q.d),
       options: [q.right].concat(q.wrong).map(function (n) {
         return {
           html: String(n),
-          aria: fill(t('quiz.optionAria'), { n: n }),
+          aria: t('quiz.optionAria', { n: n }),
           correct: n === q.right
         };
       })

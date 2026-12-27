@@ -138,11 +138,11 @@ function groupById(id) {
 
 function groupPhrase(count, groupId) {
   var base = 'group.' + groupId + (count === 1 ? 'Name' : 'Label');
-  return { count: count, text: t_(base).replace('{n}', count) };
+  return { count: count, text: t_(base, { n: count }) };
 }
 
-function t_(key) {
-  return (typeof App !== 'undefined' && App.i18n && App.i18n.t) ? App.i18n.t(key) : key;
+function t_(key, params) {
+  return (typeof App !== 'undefined' && App.i18n && App.i18n.t) ? App.i18n.t(key, params) : key;
 }
 
 /* ============================================================
