@@ -372,7 +372,6 @@
     title: '🔢 Los números',
     /* The subtitle on the menu: this page's card in the numbers hub. */
     hubSubtitle: 'Contar números',
-    instructionMenu: 'Elige cómo quieres contar',
 
     activity: {
       uno: { name: 'De uno en uno', detail: '1, 2, 3, 4…' },
@@ -413,13 +412,6 @@
     hintCruceUpUnidad: 'Justo después de la unidad, los decimales empiezan en {first}.',
     hintCruceDownNueve: 'Cuando la unidad baja, los decimales pasan a {nines}.',
     hintCruceDownUnidad: 'Si los decimales bajan a 0, la unidad se queda.',
-    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
-
-    correctExplanation: '✅ ¡Correcto! La respuesta es: ',
-    incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-
-    refuerzoTitulo: 'Refuerzo',
-    refuerzoIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
 
     /* Textos que lee el dibujo compartido de las cifras (assets/js/place-value.js). */
     grupoEtq: { 0: '', 1: 'miles', 2: 'millones', 3: 'mil millones', 4: 'billones' },

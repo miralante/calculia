@@ -165,16 +165,8 @@
       }
     },
     title: '💯 Porcentajes',
-    instructionMenu: 'Elige qué quieres practicar',
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
-    correctExplanation: '✅ ¡Correcto! La respuesta es: ',
-    incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
-    answer: {
-    },
     ingredient: {
       flourSugar: { a: 'harina', b: 'azúcar' },
       riceWater: { a: 'arroz', b: 'agua' },
@@ -208,8 +200,6 @@
       proporcion: { name: 'Por cada tanto', detail: 'Recetas que crecen.', instruction: 'En una receta, si doblas una cosa, doblas todo. Si sois más para el mismo trabajo, se tarda menos.' },
       limite: { name: 'Lo que me llega', detail: 'Cuántas puedo comprar.', instruction: 'Con un dinero y unos precios, compra mientras te alcance. Cuenta cuántas cosas compras.' },
       escala: { name: 'Planos', detail: 'Un cuadrado vale metros.', instruction: 'En un plano todo está más pequeño. Si cada cuadrado vale 2 metros, 3 cuadrados son 6 metros.' }
-    },
-    level: {
     },
     gen: {
       whatPercent: '¿Qué porcentaje está pintado?',
@@ -254,6 +244,5 @@
       socraticLeft: '🤔 {elegida} no es lo que sobra. Compara el precio de una con el dinero que tienes.',
       socraticScale: '🤔 {elegida} no es la medida real. Cuenta los cuadrados y lee lo que vale cada uno.'
     },
-    transfer: 'Te servirá para entender las rebajas de una tienda. También para leer un plano y ver si el dinero te llega.'
   }, 'es');
 })();

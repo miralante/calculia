@@ -10,7 +10,6 @@
   App.i18n.register({
     hubTitle: 'Divisors and multiples',
     title: '➗ Divisors',
-    btnMenu: 'Back to the start',
 
     ui: {
       visualAria: 'Drawing or divisions that show the divisors.',

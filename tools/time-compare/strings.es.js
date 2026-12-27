@@ -11,7 +11,6 @@
     hubTitle: 'Tiempo y reloj',
     title: '🏁 ¿Cuál dura más?',
     instructionIntro: 'Lee la explicación.',
-    btnMenu: 'Volver al inicio',
 
     /* Explicación en slides con dibujo. */
     intro: {

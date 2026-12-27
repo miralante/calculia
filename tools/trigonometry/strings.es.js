@@ -45,9 +45,6 @@
       gentle: 'Suave',
       steep: 'Empinada'
     },
-    correctExplanation: '✅ ¡Correcto! La respuesta es: ',
-    incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     answer: {
@@ -68,8 +65,6 @@
         lessonRule: 'La pared muestra cuánto sube la escalera. El suelo, cuánto avanza. Compara las dos medidas.',
         lessonRampRule: 'Mira cuánto sube cada rampa por cada paso que avanza. La que sube más por cada paso sube más rápido.'
       }
-    },
-    level: {
     },
     /* Qué parte de la escalera es cuál, para nombrar el lado inclinado
        con una palabra y no solo con un dibujo. */
@@ -133,6 +128,5 @@
       steeperRampExplanation: 'Por cada paso que avanza, sube más.',
       socraticSteeperRamp: '🤔 {elegida} no es la rampa más empinada. Compara cuánto sube cada una por cada paso.'
     },
-    transfer: 'Te sirve para saber hasta dónde llega una escalera. También si una rampa es muy empinada.'
   }, 'es');
 })();

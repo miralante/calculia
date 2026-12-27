@@ -9,7 +9,6 @@
 
   App.i18n.register({
     hubTitle: 'Time and clock',
-    btnMenu: 'Back to start',
     title: '🔁 Change the unit',
     instructionIntro: 'Read the explanation.',
     ui: {

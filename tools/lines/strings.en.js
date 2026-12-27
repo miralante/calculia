@@ -10,7 +10,6 @@
   'use strict';
 
   App.i18n.register({
-    btnMenu: 'Back to start',
     title: '🛤️ Lines',
     instructionIntro: 'Look at the lines.',
 
@@ -18,8 +17,7 @@
     ui: {
       seeReal: 'See them in real life',
       realLabel: 'Lines are all around us',
-      hint: '🤔 Try again. Look at the picture calmly.'
-    },
+      },
 
     concept: {
       line: {

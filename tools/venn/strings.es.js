@@ -10,8 +10,6 @@
 
   App.i18n.register({
     title: 'Diagramas de Venn',
-    btnMenu: 'Volver al inicio',
-    instructionIntro: 'Toca las cosas y mira dónde van.',
 
     /* La explicación: una idea por diapositiva. */
     concept: {

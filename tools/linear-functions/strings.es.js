@@ -38,8 +38,6 @@
     ui: {
       seeReal: 'Verlo en la vida real',
       realLabel: 'Las funciones están a tu alrededor',
-      menuTitle: 'Practica con una actividad',
-      menuText: 'Empiezas por el primer nivel. Cuando terminas una ronda, pasas al siguiente.',
       hintPrefix: '',
       wrongPrefix: '❌ Mira: la respuesta correcta es ',
       rightPrefix: '✅ ¡Correcto! La respuesta es: '
@@ -73,10 +71,6 @@
       lineal: 'Lineal: pasa por el cero',
       afin: 'Afín: empieza en otro número'
     },
-
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
-    btnMenu: 'Volver al inicio',
-    transfer: 'Sirve para saber cuánto pagas en un taxi o cuánto ahorras.',
 
     gen: {
       /* --- las casillas --- */

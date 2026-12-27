@@ -286,13 +286,6 @@
       }
     },
     hubTitle: 'Datos y gráficos',
-    title: '📊 Datos y gráficos',
-    instructionMenu: 'Elige qué quieres practicar',
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
-    correctExplanation: '✅ ¡Correcto! La respuesta es: ',
-    incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     chance: {
@@ -361,8 +354,6 @@
       tabla: { name: 'Tablas', detail: 'Solo números.', instruction: 'Una tabla dice lo mismo que el gráfico, pero solo con números. Se busca la fila y se lee su número.' },
       media: { name: 'Repartir igual', detail: 'Que todos tengan lo mismo.', instruction: 'Repartir a partes iguales es dar lo mismo a cada uno. A eso se le llama la media.' },
       probabilidad: { name: '¿Puede pasar?', detail: 'Seguro, puede ser o imposible.', instruction: 'Si todo lo que hay en la bolsa es de ese color, sacarlo es seguro. Si no hay ninguno, es imposible.' }
-    },
-    level: {
     },
     together: {
       up: 'Cuando una sube, la otra sube',
@@ -444,6 +435,5 @@
       socraticChanceNumber: '🤔 {elegida} no es el número de la bolsa. Cuenta primero las de ese color.',
       socraticMoreLikely: '🤔 {elegida} no es el grupo con más. Compara los dos grupos de la bolsa.'
     },
-    transfer: 'Te servirá para entender los gráficos de las noticias.'
   }, 'es');
 })();

@@ -67,7 +67,5 @@
     checkFirst: 'Escribe un número antes de comprobar.',
     inputLabel: 'Escribe el resultado',
     restLine: 'sobran',
-    roundSummary: 'Has resuelto {count} operaciones. Ahora tienes {stars} {starsWord}.',
-    "transfer": "Te servirá en la compra, al repartir o al contar el cambio."
   }, 'es');
 })();

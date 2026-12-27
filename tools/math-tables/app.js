@@ -448,15 +448,11 @@
      operation it is about: the title of the page and the line above the tables
      change with it. The keys are per mode (titleAdd, instructionMultiply, …),
      so switching the language keeps saying the right operation. */
-  function modeKey(prefix) {
-    return prefix + mode.charAt(0).toUpperCase() + mode.slice(1);
-  }
-
   function applyModeCopy() {
     var heading = document.querySelector('.suite-chrome-activity h1');
-    if (heading) heading.setAttribute('data-i18n', modeKey('title'));
-    document.documentElement.setAttribute('data-i18n-title', modeKey('title'));
-    $('#instruction').setAttribute('data-i18n', modeKey('instruction'));
+    if (heading) heading.setAttribute('data-i18n', 'title' + keySuffix());
+    document.documentElement.setAttribute('data-i18n-title', 'title' + keySuffix());
+    $('#instruction').setAttribute('data-i18n', 'instruction' + keySuffix());
     App.i18n.apply();
   }
 

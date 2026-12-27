@@ -67,7 +67,5 @@
     checkFirst: 'Type a number before checking.',
     inputLabel: 'Type the answer',
     restLine: 'left over',
-    roundSummary: 'You solved {count} operations. Now you have {stars} {starsWord}.',
-    "transfer": "It will help you when shopping, sharing things or counting change."
   }, 'en');
 })();

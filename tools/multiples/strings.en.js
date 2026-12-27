@@ -10,13 +10,8 @@
   App.i18n.register({
     hubTitle: 'Divisors and multiples',
     title: '🧮 Multiples',
-    btnMenu: 'Back to the start',
 
     ui: {
-      division: '{T} ÷ {d} = {q}',
-      remainder: '{r} left over',
-      yes: 'Yes',
-      no: 'No',
       visualAria: 'Drawing or multiplications that show the multiples.',
       multipleTag: 'multiple of {d}',
     },

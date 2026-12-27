@@ -11,7 +11,6 @@
     hubTitle: 'Time and clock',
     title: '🏁 Which lasts longer?',
     instructionIntro: 'Read the explanation.',
-    btnMenu: 'Back to start',
 
     /* Explanation in slides with a drawing. */
     intro: {

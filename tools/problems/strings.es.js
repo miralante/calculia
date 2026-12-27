@@ -106,12 +106,6 @@
       }
     },
     title: '🤔 Problemas',
-    instructionMenu: 'Elige qué quieres practicar',
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
-    correctExplanation: '✅ ¡Correcto! La respuesta es: ',
-    incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     op: {
@@ -122,8 +116,6 @@
       operacion: { name: '¿Qué hay que hacer?', detail: 'Sumar o restar.', instruction: 'Lee el problema y decide qué hay que hacer. Si se juntan, suma. Si se van o se quitan, resta.' },
       dosPasos: { name: 'Dos pasos', detail: 'Pasan dos cosas seguidas.', instruction: 'Aquí pasan dos cosas, una detrás de otra. Haz primero la primera y después la segunda.' },
       resultado: { name: '¿Cuánto es?', detail: 'Resuelve el problema.', instruction: 'Lee el problema y di cuántos quedan. Lo tachado es lo que ya se ha ido.' }
-    },
-    level: {
     },
     gen: {
       whatToDo: '¿Qué hay que hacer?',
@@ -197,6 +189,5 @@
       howManyMore: '¿Cuántos peces tiene Ana más que Luis?',
       missing: '¿Cuántas piezas te faltan por poner?'
     },
-    transfer: 'Te servirá para entender un problema antes de hacer la cuenta.'
   }, 'es');
 })();

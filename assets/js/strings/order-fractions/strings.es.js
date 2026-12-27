@@ -11,7 +11,6 @@
     hubTitle: 'Ordenar números',
     title: '🍰 Ordenar fracciones',
     instructionIntro: 'Pon las fracciones de menor a mayor.',
-    transfer: 'Sirve para saber qué parte es más grande. Por ejemplo, en una pizza o una tarta.',
 
     ui: {
       realLabel: 'Las fracciones están en la vida real.',

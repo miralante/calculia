@@ -45,9 +45,6 @@
       gentle: 'Gentle',
       steep: 'Steep'
     },
-    correctExplanation: '✅ Correct! The answer is: ',
-    incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Practice again',
     reinforceIntro: 'We are going to repeat the {n} questions you got wrong until you get them all right.',
     answer: {
@@ -66,8 +63,6 @@
         lessonRule: 'The wall shows how high the ladder goes. The floor, how far. Compare the two measures.',
         lessonRampRule: 'Look at how much each ramp climbs for each step along. More climb means a steeper ramp.'
       }
-    },
-    level: {
     },
     ladderPart: {
       ladder: { name: 'The ladder', gloss: 'the slanted one' },
@@ -129,6 +124,5 @@
       steeperRampExplanation: 'For every step it goes along, it climbs more.',
       socraticSteeperRamp: '🤔 {elegida} is not the steepest ramp. Compare how much each one rises per step.'
     },
-    transfer: 'It helps you know how far a ladder reaches. It also tells you if a ramp is very steep.'
   }, 'en');
 })();

@@ -9,13 +9,7 @@
   App.i18n.register({
     hubTitle: 'Fracciones y decimales',
     title: '🍕 Fracciones',
-    instructionMenu: 'Elige qué quieres practicar',
     btnBackToMenu: '← Otras actividades',
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
-    correctExplanation: '✅ ¡Correcto! La respuesta es: ',
-    incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     leyendaPartesPintadasTxt: 'partes pintadas',
@@ -25,16 +19,6 @@
       decimales: { name: 'Decimales', detail: 'Los números con coma.', instruction: 'La coma separa las unidades enteras de las partes. Si la tarta tiene 10 partes, cada una vale 0,1.' },
       coma: { name: 'Poner la coma decimal', detail: 'Coloca la coma entre la parte entera y los decimales.', instruction: 'Toca un hueco para poner la coma. Deja tantas cifras decimales como diga el número.' }
     },
-    level: {                
-      f1: 'Mitades y cuartos', f2: 'Tercios y sextos', f3: '¿Cuál es más grande?', f4: 'Valen lo mismo', f5: 'Sumar fracciones', f6: 'Restar fracciones', d1: 'De la tarta al número', d2: 'Del número a la tarta', d3: 'La mitad y los cuartos' ,       f7: 'Sumar trozos distintos',
-      f8: 'Restar trozos distintos',
-      f9: 'La parte de una cantidad',
-      d4: 'Sumar decimales',
-      d5: 'Restar decimales',
-      d6: 'Fracción más decimal',
-      d7: 'Fracción menos decimal',
-      d8: '¿Qué es más?',
-},
     part: {
       '2': 'la mitad',
       '3': 'un tercio',
@@ -47,10 +31,6 @@
       pencils: 'lápices'
     },
     gen: {
-      fractionsPrompt: '¿Qué parte está pintada?',
-      fractionVisualAria: 'Figura con {den} partes. {num} están pintadas.',
-      fractionAria: '{num} de {den} partes',
-      compareFractionPrompt: '¿Dónde está pintada la parte más grande?',
       mixFracAdd: '¿Cuánto sale al sumar? Los trozos no son del mismo tamaño.',
       mixFracSub: '¿Cuánto queda al restar? Los trozos no son del mismo tamaño.',
       mixFracHint: 'Parte los trozos grandes para que todos sean de {den}.',
@@ -170,6 +150,5 @@
       reinforceTitle: 'Refuerzo',
       reinforceIntro: 'Vamos a repetir los {n} ejercicios que has fallado hasta acertarlos todos.'
     },
-    transfer: 'Te servirá para repartir en partes iguales y leer precios con coma.'
   }, 'es');
 })();

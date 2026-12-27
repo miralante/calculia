@@ -13,14 +13,9 @@
   App.i18n.register({
     title: '🎲 Even and odd',
     instruction: 'Look at the dots: one left alone or all paired up?',
-    btnMenu: 'Back to the start',
     /* Reminder before the test, and the "open here" help on the
        number questions that show no balls. */
-    ruleOpen: 'Open here to see the rule',
-    ruleLastDigit: 'If it ends in 0, 2, 4, 6 or 8: even. If it ends in 1, 3, 5, 7 or 9: odd.',
     reminderTitle: 'Remember the rule',
-    reminderLastDigit: 'Look at the last digit:',
-    reminderExample: 'Example: 18 ends in 8, so it is even. 27 ends in 7, so it is odd.',
     reminderNext: 'Start practising →',
 
     /* Root-menu key: the "Pares e impares" / "Even and odd"
@@ -28,14 +23,9 @@
 
     /* ---------- Screen 1: what is even and what is odd ---------- */
     introTitle: 'What is even and what is odd?',
-    /* The rule in the card above the slides: EVEN and ODD, each with its condition. */
-    introRuleEven: 'none left over',
-    introRuleOdd: 'one left over',
     /* Zero has no balls: its label takes their place. */
     zeroLabel: '0 = even',
     /* Review slide, after the numbers 0 to 9: only the two lists. */
-    reviewEven: 'Even: {list}',
-    reviewOdd: 'Odd: {list}',
     introNext: 'See it in real life →',
 
     /* ---------- Screen 2: real life ---------- */
@@ -65,28 +55,7 @@
       }
     },
 
-    /* ---------- Screen 3: the test, in three parts ----------
-       Each part has its rule (rule, in the "Remember the rule" box)
-       and its hint (hint). The test shows no part label. */
-    blocks: {
-      dots: {
-        rule: 'EVEN: none left over\nODD: one left over',
-        hint: '{elegida} is not the answer. Pair the dots: is one left over?'
-      },
-      numbers: {
-        rule: 'It is even if it splits into pairs with none left over. If one is left, it is odd.',
-        hint: '{elegida} is not the answer. Does one get left over in pairs?'
-      },
-      big: {
-        rule: 'Look at the last digit: 0, 2, 4, 6 or 8 → even. 1, 3, 5, 7 or 9 → odd.',
-        hint: '{elegida} is not the answer: look only at the last digit.'
-      }
-    },
-
     /* ---------- Screen 3: question texts ---------- */
-    parityPrompt: 'Is {a} even or odd?',
-    evenLabel: 'Even',
-    oddLabel: 'Odd',
     wordEven: 'even',
     wordOdd: 'odd',
     pairCount: { one: 'pair', other: 'pairs' },
@@ -106,10 +75,6 @@
     explainSingleEven: '{a} is {p}: when you pair them up, none is left over.',
     explainSingleOdd: '{a} is {p}: when you pair them up, {k} is left over.',
     explainLast: '{a} is {p}: its last digit, {d}, is {p}.',
-
-    /* ---------- Closing ---------- */
-    parityFinalSummary: 'You finished {count} questions. You have {stars} {starsWord} now.',
-    parityTransfer: 'Knowing if a number is even or odd helps you share things out. It also helps you take turns.',
 
     /* Even and odd menu: its two activities. */
 

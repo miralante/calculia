@@ -41,16 +41,6 @@
       }
     },
     hubTitle: 'Restar y Cálculo Mental',
-    answerIs: 'La respuesta es {answer}.',
-    title: '🧠 Restar y Cálculo Mental',
-    instructionMenu: 'Elige qué quieres practicar',
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
-    explicacionCorrecta: '✅ ¡Correcto! La respuesta es: ',
-    explicacionIncorrectaA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
-    refuerzoTitulo: 'Refuerzo',
-    refuerzoIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     leyendaUnidadesTxt: 'unidades',
     leyendaDecenasTxt: 'decenas',
     leyendaCentenasTxt: 'centenas',
@@ -67,33 +57,6 @@
        romanos: carrusel, ejemplos de la vida real, recordatorio
        cromático, pasos encadenados.
        ============================================================ */
-
-    /* Pantalla 1: qué es contar en grupos. */
-    groupsIntroTitle: 'Contamos en grupos',
-    groupsIntroText: 'Contar de uno en uno es muy lento. Por eso la gente cuenta en grupos.',
-    groupsIntroNext: 'En la vida real →',
-    groupsPrev: '←',
-    groupsNext: '→',
-
-    /* Pantalla 2: los grupos en la vida real. */
-    groupsFamousTitle: 'Un grupo de la vida real',
-    groupsFamousSubtitle: 'Fíjate en este ejemplo:',
-    groupsBack: '← Anterior',
-    groupsBackToExamples: '← Volver a los ejemplos',
-    groupsContinue: 'Siguiente →',
-
-    /* Pantalla 3: recordatorio. */
-    groupsReminderTitle: 'Recuerda cuánto vale cada grupo',
-    groupsReminderText: 'Cada grupo vale siempre lo mismo.',
-    ruleMultiplyTitle: 'Para saber cuánto hay: cuenta los grupos y multiplica.',
-    ruleDozenTitle: 'Cuidado: una docena son doce, no diez.',
-    groupsStart: 'Empezar a practicar →',
-
-    /* Pantalla 4: los pasos. */
-    groupsChooseLevel: 'Elige un paso.',
-    groupsBackReminder: '← Volver al recordatorio',
-    groupsBackLevels: '← Volver a los pasos',
-    groupsChooseAnother: 'Elegir otro paso',
 
     /* ---------- Los grupos ----------
        Claves PLANAS dentro de 'group': app.js las construye como
@@ -137,62 +100,11 @@
       dozenCaption: 'Doce cosas. Ojo: una docena no son diez.'
     },
 
-    /* ---------- Ejemplos de la vida real ----------
-       Cada frase termina en ':' porque app.js añade detrás la
-       cuenta con color ("docena = 12"). Si la frase ya trajera su
-       punto final, las dos mitades pelearían por la puntuación. */
-    famous: {
-      huevos: 'En el mercado, los huevos se venden por docenas. Una caja pequeña trae una:',
-      medioHuevos: 'Media caja son seis huevos. Eso es una media docena:',
-      dedos: 'Las dos manos juntas tienen diez dedos. Eso es una decena:',
-      siglo: 'Un siglo dura cien años. Cien son una centena:',
-      concierto: 'Un concierto grande reúne a mil personas. Mil son un millar:'
-    },
-
-    /* ---------- Situaciones ----------
-       Se muestran como apoyo bajo el enunciado del juego, para que
-       la pregunta no sea abstracta: "2 docenas" es una caja de
-       huevos, no un ejercicio suelto. */
-    scene: {
-      huevos: 'Es una caja de huevos del mercado.',
-      cajaMedia: 'Es media caja de huevos.',
-      manos: 'Son los dedos de las dos manos.',
-      siglo: 'Es el número de años que dura un siglo.',
-      gradas: 'Es el número de personas en un concierto grande.'
-    },
-
-    /* ---------- Los pasos ----------
-       También planas: app.js pide 'level.' + id + 'Name' / 'Detail'. */
-    level: {
-      learnName: 'Aprender los grupos',
-      learnDetail: 'Mira un grupo y di cuántos hay.',
-      applyName: 'Usar los grupos',
-      applyDetail: 'Lee un número grande y cuenta en docenas.',
-      testName: 'Todos',
-      testDetail: 'Un poco de todo, sin orden fijo.'
-    },
-    levelDone: 'Hecho',
-    starsCount: 'Dificultad {n}',
-    stepLabel: 'Paso {n} de {total} · {name}',
-    chainNext: 'Siguiente paso: {name}',
-
     /* ---------- El juego ---------- */
     qHowMany: '¿Cuántas cosas hay?',
     qWhichGroup: '¿En qué grupo se cuenta?',
     qDigitValue: '¿Cuánto vale el {digit} de las {plural}?',
 
-    groupsCorrect: '✅ Así se cuenta.',
-    groupsFinal: 'Has acertado {n} de {total}. Ahora tienes {stars} {starsWord}.',
-    groupsHintPrefix: '💡 ',
-    groupsWrongPrefix: 'La respuesta es: ',
-
-    hintDigitValue: '{elegida} no es el valor de esa cifra. Mira su color: cada color es un grupo.',
-    hintWhichGroup: '{elegida} no es el grupo que buscas. Piensa cuántos grupos caben en el número.',
-    hintDozen: '{elegida} no es una docena: recuerda, una docena son doce.',
-    hintHowMany: '{elegida} no es el total. Cuenta los grupos y multiplica por lo que vale cada uno.',
-
-    groupsTransfer: 'Contar en grupos te sirve con huevos, cajas y dinero.',
-    level: { a1: 'Sumar 1', a2: 'Restar 1', a3: 'Sumar 10', a4: 'Restar 10', a5: 'Sumar 5', a6: 'Restar 5', a7: 'Juntar decenas y unidades', a8: 'Quitar las unidades', a9: 'Sumar formando una decena nueva', a10: 'Restar rompiendo una decena', r10: 'Restas hasta 10', r20: 'Restas hasta 20', k1: 'Dobles', k2: 'Sumar 10', k3: 'Sumar 100', k4: 'Sumar 1.000', k5: 'Restar 10', k6: 'Restar 100', k7: 'Restar 1.000', k8: 'Multiplicar x10', k9: 'Multiplicar x100' },
     gen: {
       anchorAddPrompt: '¿Cuánto es {a} + {step}?',
       anchorSubtractPrompt: '¿Cuánto es {a} − {step}?',
@@ -249,6 +161,5 @@
       socraticSubtractLarge: '🤔 {elegida} baja más cifras de las que toca. Solo baja la cifra morada.',
       socraticMultiplyLarge: '🤔 {elegida} cambia cifras de más. Al multiplicar solo cambia la morada y los ceros.'
     },
-    transfer: 'Te servirá para saber cuánto te queda o cuánto falta. También para calcular sin calculadora.'
   }, 'es');
 })();

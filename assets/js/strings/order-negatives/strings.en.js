@@ -9,7 +9,6 @@
     hubTitle: 'Order numbers',
     title: '➖ Order negatives',
     instructionIntro: 'Put the negative numbers from smallest to largest.',
-    transfer: 'You use this to read a thermometer or the floors of a car park.',
 
     ui: {
       realLabel: 'Negative numbers are in real life.',

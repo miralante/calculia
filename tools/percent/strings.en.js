@@ -165,16 +165,8 @@
       }
     },
     title: '💯 Percentages',
-    instructionMenu: 'Choose what you want to practise',
-    btnMenu: 'Back to start',
-    endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
-    correctExplanation: '✅ Correct! The answer is: ',
-    incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
-    answer: {
-    },
     ingredient: {
       flourSugar: { a: 'flour', b: 'sugar' },
       riceWater: { a: 'rice', b: 'water' },
@@ -208,8 +200,6 @@
       proporcion: { name: 'For every so much', detail: 'Recipes that grow.', instruction: 'In a recipe, if you double one thing, double everything. If more people share the same job, it takes less time.' },
       limite: { name: 'What my money reaches', detail: 'How many I can buy.', instruction: 'With some money and prices, buy until you run out. Count how many things you buy.' },
       escala: { name: 'Plans', detail: 'One square is worth metres.', instruction: 'On a map everything is smaller. If each square is 2 metres, 3 squares make 6 metres.' }
-    },
-    level: {
     },
     gen: {
       whatPercent: 'What percentage is coloured in?',
@@ -254,6 +244,5 @@
       socraticLeft: '🤔 {elegida} is not what is left over. Compare one price with the money you have.',
       socraticScale: '🤔 {elegida} is not the real measure. Count the squares and read what each one is worth.'
     },
-    transfer: 'It helps you understand shop discounts. It also helps you read a map and check whether your money is enough.'
   }, 'en');
 })();

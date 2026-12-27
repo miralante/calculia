@@ -9,7 +9,6 @@
 
   App.i18n.register({
     hubTitle: 'Tiempo y reloj',
-    btnMenu: 'Volver al inicio',
     title: '📅 Leer fechas',
     instructionIntro: 'Lee la explicación.',
 

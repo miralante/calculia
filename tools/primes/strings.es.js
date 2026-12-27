@@ -10,7 +10,6 @@
   'use strict';
 
   App.i18n.register({
-    btnMenu: 'Volver al inicio',
     title: '🔍 Primos y compuestos',
     instructionIntro: 'Toca los números y mira qué pasa.',
 
@@ -18,7 +17,6 @@
     ui: {
       seeReal: 'Verlos en la vida real',
       realLabel: 'Los primos y los compuestos están en la vida diaria',
-      hint: '🤔 Prueba otra vez. ¿Se puede repartir sin que sobre nada?',
       product: '{k} × {d} = {m}',
       wrongPrefix: '❌ Mira: ',
       rightPrefix: '✅ ¡Correcto! '

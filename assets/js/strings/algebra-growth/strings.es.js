@@ -47,16 +47,8 @@
     },
     hubTitle: 'Álgebra',
     title: '⚖️ La balanza',
-    instructionMenu: 'Elige qué quieres practicar',
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
-    correctExplanation: '✅ ¡Correcto! La respuesta es: ',
-    incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
-    answer: {
-    },
     trend: {
       up: 'Sube',
       down: 'Baja',
@@ -155,6 +147,5 @@
       socraticUpOrDown: '🤔 {elegida} no compara bien las alturas. Mira las dos barras señaladas.',
       socraticHighestPoint: '🤔 {elegida} no es la hora de la barra más alta. Busca esa barra y mira su hora.'
     },
-    transfer: 'Sirve para leer gráficas del periódico o del móvil. Una letra es un número que aún no conoces.'
   }, 'es');
 })();

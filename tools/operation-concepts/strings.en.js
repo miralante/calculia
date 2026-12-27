@@ -8,7 +8,6 @@
 
   App.i18n.register({
     title: 'Operations',
-    btnMenu: 'Back to start',
 
     ui: {
       hintPrefix: '',

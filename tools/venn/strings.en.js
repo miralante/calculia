@@ -10,8 +10,6 @@
 
   App.i18n.register({
     title: 'Venn diagrams',
-    btnMenu: 'Back to home',
-    instructionIntro: 'Tap the things and see where they go.',
 
     /* The explanation: one idea per slide. */
     concept: {

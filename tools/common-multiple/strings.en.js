@@ -10,7 +10,6 @@
   App.i18n.register({
     hubTitle: 'Divisors and multiples',
     title: '🔁 Least common multiple',
-    btnMenu: 'Back to the start',
 
     ui: {
       visualAria: 'Drawing of numbers or objects that shows the jumps when counting.',

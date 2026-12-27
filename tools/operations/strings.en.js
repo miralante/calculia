@@ -11,14 +11,7 @@
 
   App.i18n.register({
     title: '➗ Quick sums',
-    instructionMenu: 'Choose what you want to practise',
     expoInstruction: 'Before you play, read the explanation.',
-    realInstruction: 'This is used in real life.',
-    btnMenu: 'Back to start',
-    endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
-    correctExplanation: '✅ Correct! The answer is: ',
-    incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     activity: {
@@ -54,11 +47,6 @@
         ]
       }
     },
-    expoNext: 'See real-life examples →',
-    expoSlideNext: 'Next →',
-    expoBack: '← Previous',
-    expoProgress: '{n} / {total}',
-    realBack: '← Back to the explanation',
     realNext: 'Start practising →',
     /* Colour legend of the digits (ones, tens, hundreds) and the names of the
        thousand groups, for «Quick sums». */
@@ -66,8 +54,6 @@
     leyendaDecenasTxt: 'tens',
     leyendaCentenasTxt: 'hundreds',
     grupoEtq: { 0: '', 1: 'thousands', 2: 'millions', 3: 'billions', 4: 'trillions' },
-    level: {
-    },
     gen: {
       walkUp: 'You are at {from}. You go up {step}. Where do you land?',
       walkDown: 'You are at {from}. You go down {step}. Where do you land?',
@@ -119,6 +105,5 @@
       socraticTradeDown: '🤔 {elegida} is not the number of small blocks. Count how many small ones fit in each big block.',
       socraticLadder: '🤔 {elegida} has the wrong number of zeros. Count the zeros after the 1.'
     },
-    transfer: 'It helps you do big sums in your head. It also helps you share things among several people.'
   }, 'en');
 })();

@@ -46,16 +46,8 @@
     },
     hubTitle: 'Algebra',
     title: '⚖️ The balance',
-    instructionMenu: 'Choose what you want to practise',
-    btnMenu: 'Back to start',
-    endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
-    correctExplanation: '✅ Correct! The answer is: ',
-    incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
-    answer: {
-    },
     trend: {
       up: 'It goes up',
       down: 'It goes down',
@@ -155,6 +147,5 @@
       socraticUpOrDown: '🤔 {elegida} does not compare the heights well. Look at the two marked bars.',
       socraticHighestPoint: '🤔 {elegida} is not the time of the tallest bar. Find that bar and look at its time.'
     },
-    transfer: 'It helps you read graphs in the newspaper or on your phone. A letter is a number you do not know yet.'
   }, 'en');
 })();

@@ -44,13 +44,6 @@
       }
     },
     hubTitle: 'Medidas y escalas',
-    title: '📏 Medidas',
-    instructionMenu: 'Elige qué quieres practicar',
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
-    correctExplanation: '✅ ¡Correcto! La respuesta es: ',
-    incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     /* Nombre de cada escalón de la escalera. La clave es el símbolo,
@@ -107,14 +100,6 @@
       medidas: { name: 'Medidas', detail: 'Metros, kilos y litros.', instruction: 'Piensa cuánto mide, cuánto pesa o cuánto cabe. Toca la respuesta.' },
       escalera: { name: 'La escalera', detail: 'Cada escalón, por 10.', instruction: 'Las unidades forman una escalera. Cada escalón vale diez veces el de abajo.' }
     },
-    level: {
-      es3: 'Cambiar de unidad',
-      me1: 'Longitud: metros',
-      me2: 'Peso: kilos',
-      me3: 'Capacidad: litros',
-      es1: '¿Cuántos escalones?',
-      es2: '¿Por cuánto se multiplica?',
-    },
     gen: {
       timesTen: '×10',
       stepsApart: 'Del {big} al {small}, ¿cuántos escalones hay que bajar?',
@@ -133,6 +118,5 @@
       socraticConvert: '🤔 {elegida} no respeta el tamaño de los escalones. Cada uno vale diez veces el de abajo.',
       socraticMeasures: '🤔 {elegida} no es la unidad que piden. Lee la pregunta otra vez.'
     },
-    transfer: 'Te servirá para comprar por peso y entender recetas. También para pasar de una unidad a otra.'
   }, 'es');
 })();

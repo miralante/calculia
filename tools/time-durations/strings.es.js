@@ -11,7 +11,6 @@
     hubTitle: 'Tiempo y reloj',
     title: '⏱️ ¿Cuánto tarda?',
     instructionIntro: 'Lee la explicación.',
-    btnMenu: 'Volver al inicio',
 
     /* Explicación en slides con dibujo. */
     intro: {

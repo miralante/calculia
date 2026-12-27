@@ -3,19 +3,12 @@
 
   App.i18n.register({
     hubTitle: 'Mental Math',
-    title: '🧠 Mental Math',
-    btnMenu: 'Back to the start',
     instruction: 'Count in your head. Use 10 to help you.',
-    chooseOperation: 'Choose what you want to practise.',
     stepsName: 'Count in your head',
     stepsDetail: 'Add or subtract 1, 2, 3, 5 or 10 without fingers.',
     decomposeName: 'Break numbers apart',
-    decomposeDetail: 'First get to 10. So 7 + 5 is 7 + 3, and 2 more.',
     divideName: 'Divide by 10',
-    divideDetail: 'Split the dots into rows of 10 and count the rows.',
-    chooseLevel: 'Choose a step.',
     stepLevel: 'Add and subtract {n}',
-    progress: '{current} of {stars}',
     hintStepsAdd: '{elegida} is not the result. Start at {a} and count {b} more, one at a time.',
     hintStepsSubtract: '{elegida} is not the result. Start at {a} and count {b} back.',
     hintStepsAddRow: '{elegida} does not match the rows. Count in {b}s.',
@@ -34,12 +27,5 @@
     visualStepsSubtractRow: '{a} dots in rows of {b}, with the last row crossed out',
     visualDecompose: '{a} of one colour and {toTen} of another. They make 10. Then {rest} more.',
     visualDivide: '{a} dots split into rows of 10',
-    roundSummary: 'You solved {count} operations. Now you have {stars} stars.',
-    chooseAnotherLevel: 'Choose another step',
-    changeOperation: 'Change activity',
-    "contexto": "You are doing sums in your head. You will add, subtract or break numbers apart with visual help.",
-    "pista": "🤔 Count the dots slowly. How many are there in total?",
-    "explicacion": "✅ This is how to count in your head. Next time, try your fingers or dots.",
-    "transfer": "It will help you when shopping, sharing things or counting change."
   }, 'en');
 })();

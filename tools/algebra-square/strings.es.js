@@ -46,17 +46,8 @@
       }
     },
     hubTitle: 'Álgebra',
-    title: '⚖️ La balanza',
-    instructionMenu: 'Elige qué quieres practicar',
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
-    correctExplanation: '✅ ¡Correcto! La respuesta es: ',
-    incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
-    answer: {
-    },
     trend: {
       up: 'Sube',
       down: 'Baja',
@@ -76,8 +67,6 @@
       letras: { name: 'Las letras', detail: 'Un número que no sabes.', instruction: 'Un número que no sabes se escribe con una letra, casi siempre x. 3x quiere decir tres veces x.' },
       piezas: { name: 'Las piezas', detail: 'Escribir y montar.', instruction: 'Hay tres piezas: el cuadrado (x por x), la tira (x por 1) y el cuadradito (1 por 1).' },
       graficas: { name: 'Las gráficas', detail: 'Si sube o si baja.', instruction: 'Una gráfica muestra cómo cambia algo. Si sube, aumenta; si baja, disminuye.' }
-    },
-    level: {
     },
     grow: {
       same: 'Siempre lo mismo',
@@ -153,6 +142,5 @@
       socraticUpOrDown: '🤔 {elegida} no compara bien las alturas. Mira las dos barras señaladas.',
       socraticHighestPoint: '🤔 {elegida} no es la hora de la barra más alta. Busca esa barra y mira su hora.'
     },
-    transfer: 'Sirve para leer gráficas del periódico o del móvil. Una letra es un número que aún no conoces.'
   }, 'es');
 })();

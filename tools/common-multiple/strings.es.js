@@ -11,7 +11,6 @@
   App.i18n.register({
     hubTitle: 'Divisores y múltiplos',
     title: '🔁 Mínimo común múltiplo',
-    btnMenu: 'Volver al inicio',
 
     ui: {
       visualAria: 'Dibujo con números u objetos que muestra los saltos al contar.',

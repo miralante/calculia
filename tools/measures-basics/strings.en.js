@@ -44,13 +44,6 @@
       }
     },
     hubTitle: 'Measures and scales',
-    title: '📏 Measures',
-    instructionMenu: 'Choose what you want to practise',
-    btnMenu: 'Back to start',
-    endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
-    correctExplanation: '✅ Correct! The answer is: ',
-    incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     /* The name of each rung of the ladder. The key is the symbol,
@@ -107,14 +100,6 @@
       medidas: { name: 'Measures', detail: 'Metres, kilos and litres.', instruction: 'Think how long, how heavy or how much it holds. Tap the answer.' },
       escalera: { name: 'The ladder', detail: 'Each step, times 10.', instruction: 'Units are on a staircase. The top step is the biggest. Each step is worth ten times the one below.' }
     },
-    level: {
-      es3: 'Change the unit',
-      me1: 'Length: metres',
-      me2: 'Weight: kilos',
-      me3: 'Capacity: litres',
-      es1: 'How many rungs?',
-      es2: 'Times what?',
-    },
     gen: {
       timesTen: '×10',
       stepsApart: 'From the {big} down to the {small}, how many rungs is it?',
@@ -134,6 +119,5 @@
       socraticConvert: '🤔 {elegida} does not respect the size of the steps. Each one is worth ten times the one below.',
       socraticMeasures: '🤔 {elegida} is not the unit they ask for. Read the question again.'
     },
-    transfer: 'It helps you shop by weight and understand recipes. It also helps you change from one unit to another.'
   }, 'en');
 })();

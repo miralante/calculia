@@ -10,7 +10,6 @@
   App.i18n.register({
     hubTitle: 'Divisores y múltiplos',
     title: '➗ Divisores',
-    btnMenu: 'Volver al inicio',
 
     ui: {
       visualAria: 'Dibujo o divisiones que muestran los divisores.',

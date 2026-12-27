@@ -154,13 +154,6 @@
       }
     },
     hubTitle: 'The Calendar',
-    title: '📅 The Calendar',
-    instructionMenu: 'Choose what you want to practise',
-    btnMenu: 'Back to start',
-    endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
-    correctExplanation: '✅ Correct! The answer is: ',
-    incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     day: {
@@ -197,8 +190,6 @@
       semana: { name: 'The days of the week', detail: 'Monday to Sunday.', instruction: 'The week goes from Monday to Sunday. Saturday and Sunday are the weekend.' },
       meses: { name: 'The months of the year', detail: 'January to December.', instruction: 'The year has 12 months, from January to December. After December comes January again.' },
       estaciones: { name: 'The seasons', detail: 'Spring, summer, autumn and winter.', instruction: 'The year has 4 seasons: winter, spring, summer and autumn.' }
-    },
-    level: {
     },
     unit: {
       day: 'a day',
@@ -250,6 +241,5 @@
       socraticLongerUnit: '🤔 {elegida} is not the right measure. See which one fits inside the other.',
       socraticSeasonMonth: '🤔 {elegida} does not fall in that season. Look at which months make up the season in the picture.'
     },
-    transfer: 'It helps you know today\'s date and how long until an appointment.'
   }, 'en');
 })();

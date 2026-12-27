@@ -10,7 +10,6 @@
   App.i18n.register({
     hubTitle: 'Divisors and multiples',
     title: '✅ Divisibility',
-    btnMenu: 'Back to the start',
 
     ui: {
       visualAria: 'Divisions that show whether they come out exact.',

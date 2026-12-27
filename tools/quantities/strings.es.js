@@ -18,7 +18,6 @@
   App.i18n.register({
     title: '🧱 Leer y Escribir Números',
     choosePractice: 'Elige qué quieres practicar',
-    btnMenu: 'Volver al inicio',
 
     /* ---------- Menú de prácticas ----------
        Claves '<id>Name' / '<id>Detail': una entrada por práctica
@@ -68,14 +67,7 @@
 
     check: 'Comprobar',
     roundComplete: '¡Ronda terminada!',
-    roundSummary: 'Has resuelto {count} ejercicios. Ahora tienes {stars} {starsWord}.',
-    progress: '{current} de {stars}',
 
     answerInputAria: 'Escribe el número con letras',
-
-    /* Transferencia: para qué sirve esto fuera de la pantalla. */
-    contexto: 'Lees números en la tienda y en el ascensor. También en la prensa.',
-    explicacion: '✅ Leer y escribir números grandes se aprende con práctica. Cada cifra va en su sitio.',
-    transfer: 'Esto te servirá para leer precios, noticias o cualquier número grande del día a día.'
   }, 'es');
 })();

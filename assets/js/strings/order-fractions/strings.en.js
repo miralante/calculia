@@ -11,7 +11,6 @@
     hubTitle: 'Order numbers',
     title: '🍰 Order fractions',
     instructionIntro: 'Put the fractions from smallest to largest.',
-    transfer: 'It helps you know which part is bigger. For example, in a pizza or a cake.',
 
     ui: {
       realLabel: 'Fractions are in real life.',

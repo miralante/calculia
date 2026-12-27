@@ -14,17 +14,13 @@
     orderLabel: 'Tu orden',
     panelsLabel: 'Viñetas',
     vinetaAria: 'Viñeta',
-    finalTitulo: '¡Ronda completada!',
     endTitle: '¡Ronda completada!',
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has ordenado {n} historias. Ahora tienes {stars} {starsWord}.',
     /* ---- Pista socrática ----
        `pista` se queda como respaldo de showHint(): era la misma para
        todas las historias. Esta dice qué hacer con las viñetas de esta
        historia y nunca dice cuál va la primera. */
     pistaOrden: '🤔 {elegida} no puede ser el principio. Piensa qué viñeta va primero.',
     explanation: '❌ Ese no es el orden. Vuelve a mirar las viñetas.',
-    transfer: 'Te servirá para contar tu día en orden. También para seguir un cuento o una película.',
     historia: {
       'lavarse-manos': 'Lavarse las manos',
       'tostar-pan': 'Tostar el pan',

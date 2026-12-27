@@ -286,13 +286,6 @@
       }
     },
     hubTitle: 'Data and charts',
-    title: '📊 Data and charts',
-    instructionMenu: 'Choose what you want to practise',
-    btnMenu: 'Back to start',
-    endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
-    correctExplanation: '✅ Correct! The answer is: ',
-    incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     chance: {
@@ -361,8 +354,6 @@
       tabla: { name: 'Tables', detail: 'Numbers only.', instruction: 'A table says the same as the chart, but only with numbers. You find the row and read its number.' },
       media: { name: 'Share equally', detail: 'Everyone the same.', instruction: 'Sharing equally means giving everyone the same amount. That is called the average.' },
       probabilidad: { name: 'Can it happen?', detail: 'Certain, it might, impossible.', instruction: 'If everything in the bag is that colour, taking one out is certain. If none is, it is impossible.' }
-    },
-    level: {
     },
     together: {
       up: 'When one goes up, so does the other',
@@ -444,6 +435,5 @@
       socraticChanceNumber: '🤔 {elegida} is not the number in the bag. Count first the ones of that colour.',
       socraticMoreLikely: '🤔 {elegida} is not the group with more. Compare the two groups in the bag.'
     },
-    transfer: 'It will help you understand the charts in the news.'
   }, 'en');
 })();

@@ -61,17 +61,12 @@
     ui: {
       seeReal: 'Ver en la vida real',
       realLabel: 'Las formas están a nuestro alrededor',
-      hint: '🤔 Prueba otra vez. Mira el dibujo con calma.',
       menuInstruction: 'Elige qué quieres practicar.',
-      menuTitle: 'Formas y cuerpos',
-      menuText: 'La teoría, la prueba y dos actividades más.'
-    },
+      },
     /* La hoja de prueba muestra todas las preguntas a la vez. La persona
        va eligiendo una opción por pregunta y al final pulsa "Comprobar"
        para que se verifique todo. "Otra ronda" re-baraja y vuelve a
        empezar sin pasar por la pantalla de fin. */
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
     shape: {
       circle: 'círculo',
       square: 'cuadrado',
@@ -193,8 +188,6 @@
         square: 'La ventana grande y la ventana pequeña: las dos son cuadrados.'
       }
     },
-    level: {
-    },
     net: {
       cube: { name: 'cubo', gloss: '6 cuadrados' },
       prism: { name: 'prisma', gloss: '2 triángulos y 3 rectángulos' },
@@ -306,6 +299,5 @@
       explainFoldPick: 'Solo uno se dobla justo por la mitad. En el otro sobra un trozo.',
       explainMoved: 'La figura movida mira hacia el mismo lado. Solo ha cambiado de sitio.'
     },
-    transfer: 'Te servirá para entender señales y dibujos. También para describir cómo es algo.'
   }, 'es');
 })();

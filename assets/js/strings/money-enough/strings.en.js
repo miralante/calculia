@@ -42,16 +42,6 @@
     },
     hubTitle: 'Money',
     title: '💰 Money',
-    instructionMenu: 'Choose what you want to practise',
-    notaMonederoLink: 'The Wallet',
-    notaMonedero: '💶 To pay with real coins, go to {link}.',
-    btnMenu: 'Back to start',
-    endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
-    explicacionCorrecta: '✅ Correct! The answer is: ',
-    explicacionIncorrectaA: '❌ Look: the correct answer is ',
-    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
-    refuerzoTitulo: 'Reinforcement',
-    refuerzoIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     leyendaEurosTxt: 'euros',
     leyendaComaTxt: 'the comma and the cents',
     euroAmount: { one: '1 euro', other: '{e} euros' },
@@ -61,21 +51,9 @@
       cambio: { name: 'The Change', detail: 'How much change?', instruction: 'You pay with a banknote. You get back what is left. Calculate the change.' },
       decimales: { name: 'Prices', detail: 'Euros and the comma.', instruction: 'The comma separates euros and cents. Euros come first, cents after.' }
     },
-    level: {       },
       ll1: 'One item', ll2: 'Two items', ca1: 'Easy change', ca2: 'Change with cents', d1: 'Read prices', d2: 'Which costs more?',
     producto: { pan: 'bread', leche: 'milk', zumo: 'juice', manzanas: 'apples', queso: 'cheese', galletas: 'biscuits', lapiz: 'pencil', cuaderno: 'notebook' },
-    product: {         },
     gen: {
-      pricesPrompt: 'How do you say this price?',
-      comparePrompt: 'Which costs more?',
-      oneEnoughPrompt: 'Do you have enough money to buy this?',
-      twoEnoughPrompt: 'Do you have enough money to buy both?',
-      youHave: 'You have:',
-      optionYes: 'Yes, it is enough',
-      optionNo: 'No, not enough money',
-      changePrompt: 'How much change do you get?',
-      youPayWith: 'You pay with:',
-      itCosts: 'It costs:',
       preciosEnunciado: 'How do you say this price?',
       comparaPreciosEnunciado: 'Which costs more?',
       llegaUnoEnunciado: 'Do you have enough money to buy this?',
@@ -96,6 +74,5 @@
       socraticTwoEnough: '🤔 {elegida} does not add the two prices well. Add them and compare them with your money.',
       socraticChange: '🤔 {elegida} is not the change. Look at how much you pay and how much it costs.'
     },
-    transfer: 'It helps you know whether you have enough money. It also helps you count change.'
   }, 'en');
 })();

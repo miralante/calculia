@@ -13,8 +13,6 @@
     modesTitle: 'Elige una actividad',
     whatTime: '¿Qué hora es?',
     clockAria: 'Reloj: {text}',
-    endSummary: 'Has ganado {n} {nWord}. Ahora tienes {stars} {starsWord}.',
-    btnMenu: 'Volver al inicio',
     learnTitle: 'Cómo se lee el reloj',
     learnIntro: 'El reloj tiene dos agujas. Cada aguja dice una cosa.',
     learnHourHand: 'La aguja corta marca la hora.',
@@ -40,7 +38,6 @@
     setDecrement: 'Bajar',
     setConfirm: 'Comprobar',
     hubSubtitleElapsed: '¿Cuánto tiempo pasa?',
-    elapsedFrom: 'Antes',
     elapsedTo: 'Después',
     elapsedNow: 'Ahora',
     elapsedStep: 'Pasa media hora →',
@@ -79,6 +76,5 @@
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     levelDescription: { 1: 'Horas en punto', 2: 'Y media', 3: 'Y cuarto, menos cuarto' },
-    transfer: 'Te servirá para leer la hora sin preguntar.',
   }, 'es');
 })();

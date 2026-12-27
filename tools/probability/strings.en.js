@@ -10,7 +10,6 @@
 
   App.i18n.register({
     title: '🎯 Probability',
-    btnMenu: 'Back to start',
 
     /* The explanation: one idea per slide. */
     concept: {

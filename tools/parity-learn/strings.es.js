@@ -22,11 +22,8 @@
   App.i18n.register({
     title: '🎲 Pares e impares',
     instruction: 'Mira los puntos: ¿sobra uno o van todos en parejas?',
-    btnMenu: 'Volver al inicio',
     /* Recordatorio antes del test, y ayuda «abre aquí» en las preguntas
        de números sin bolas. */
-    ruleOpen: 'Abre aquí para ver la regla',
-    ruleLastDigit: 'Si termina en 0, 2, 4, 6 u 8: par. Si termina en 1, 3, 5, 7 o 9: impar.',
     reminderTitle: 'Recuerda la regla',
     reminderLastDigit: 'Mira la última cifra:',
     reminderEven: 'par',
@@ -112,20 +109,6 @@
       agrupaBig: { name: 'Agrupa los números mayores que 9', detail: 'Pares e impares con números de dos cifras o más.' }
     },
 
-    /* Agrupa los pares e impares: el juego de los conjuntos (en app.js). */
-    agrupa: {
-      universe: 'Números',
-      evenName: 'Pares',
-      oddName: 'Impares',
-      prompt: 'Arrastra cada número a su conjunto. O toca un número y luego un conjunto.',
-      selected: 'Número {a} elegido: toca Pares o Impares.',
-      wrong: '{a} no va en {g}. Mira su última cifra.',
-      wrongSingle: '{a} no va en {g}. Haz parejas con sus puntos y mira si sobra uno.',
-      done: 'Todos en su conjunto. ¡Muy bien!',
-      doneTitle: 'Todos los números están en su conjunto.',
-      next: 'Otra ronda →'
-    },
-
     /* Explicaciones: se publican al acertar. Las pistas de cada parte
        están en blocks.<id>.hint.
 
@@ -138,9 +121,5 @@
     explainSingleEven: '{a} es {p}: al hacer parejas no sobra ninguno.',
     explainSingleOdd: '{a} es {p}: al hacer parejas sobra {k}.',
     explainLast: '{a} es {p}: su última cifra, {d}, es {p}.',
-
-    /* ---------- Cierre ---------- */
-    parityFinalSummary: 'Has terminado {count} preguntas. Ya tienes {stars} {starsWord}.',
-    parityTransfer: 'Saber si un número es par o impar sirve para repartir. Sirve también para alternar turnos.'
   }, 'es');
 })();

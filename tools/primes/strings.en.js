@@ -10,7 +10,6 @@
   'use strict';
 
   App.i18n.register({
-    btnMenu: 'Back to start',
     title: '🔍 Primes and composites',
     instructionIntro: 'Tap the numbers and see what happens.',
 
@@ -18,7 +17,6 @@
     ui: {
       seeReal: 'See them in real life',
       realLabel: 'Primes and composites are in everyday life',
-      hint: '🤔 Try again. Can it be shared with nothing left over?',
       product: '{k} × {d} = {m}',
       wrongPrefix: '❌ Look: ',
       rightPrefix: '✅ Correct! '

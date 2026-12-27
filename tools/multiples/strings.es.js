@@ -10,13 +10,8 @@
   App.i18n.register({
     hubTitle: 'Divisores y múltiplos',
     title: '🧮 Múltiplos',
-    btnMenu: 'Volver al inicio',
 
     ui: {
-      division: '{T} ÷ {d} = {q}',
-      remainder: 'sobra {r}',
-      yes: 'Sí',
-      no: 'No',
       visualAria: 'Dibujo o multiplicaciones que muestran los múltiplos.',
       multipleTag: 'múltiplo de {d}',
     },

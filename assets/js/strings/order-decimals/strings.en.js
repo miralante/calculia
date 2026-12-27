@@ -9,7 +9,6 @@
     hubTitle: 'Order numbers',
     title: '🔹 Order decimals',
     instructionIntro: 'Put the decimals from smallest to largest.',
-    transfer: 'You use this to compare times, prices and weights with cents and tenths.',
 
     ui: {
       realLabel: 'Decimals are in real life.',

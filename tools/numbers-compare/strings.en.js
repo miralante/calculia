@@ -8,20 +8,8 @@
 
   App.i18n.register({
     title: '📶 Order numbers',
-    instructionMenu: 'Choose what you want to practise',
     expoInstruction: 'Before you play, read the explanation.',
-    realInstruction: 'This is used in real life.',
-    notaTablasLink: 'Math Tables',
-    notaTablas: '🔢 To count, add and multiply, go to {link}.',
-    btnMenu: 'Back to start',
-    endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
-    explicacionCorrecta: '✅ Correct! The answer is: ',
-    explicacionIncorrectaA: '❌ Look: the correct answer is ',
-    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
-    refuerzoTitulo: 'Reinforcement',
-    refuerzoIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     grupoEtq: { 0: '', 1: 'thousands', 2: 'millions', 3: 'billions', 4: 'trillions' },
-    groupLabel: { 0: '', 1: 'thousands', 2: 'millions', 3: 'billions', 4: 'trillions' },
     leyendaUnidadesTxt: 'ones',
     leyendaDecenasTxt: 'tens',
     leyendaCentenasTxt: 'hundreds',
@@ -143,37 +131,8 @@
         ]
       },
     },
-    expoNext: 'See real-life examples →',
-    expoSlideNext: 'Next →',
-    expoBack: '← Previous',
-    expoProgress: '{n} / {total}',
-    realBack: '← Back to the explanation',
     realNext: 'Start practising →',
-    level: {          
-      n1: 'Up to 10',
-      n2: 'Up to 20',
-      n3: 'Up to 100',
-      n4: 'Up to 100, fewer marks',
-      c1: 'Up to 9, with blocks',
-      c2: 'Up to 99, with blocks',
-      c3: 'Up to 99, no blocks',
-      c4: 'Up to 999',
-      c5: 'Up to 9,999',
-      o1: 'Queue of 3',
-      o2: 'Queue of 5',
-      o3: 'Find a place',
-      u99: 'Up to 99',
-      u999: 'Up to 999',
-      umiles: 'Thousands',
-      umillones: 'Millions and trillion',
-      udictado: 'Listen and choose',
-      counter: 'Free counter',
-
-           },
     gen: {
-      compareYou: 'You wrote',
-      compareRight: 'Correct',
-      compareEmpty: '(nothing)',
       compararEnunciado: 'Which sign is missing?',
       compararPista: 'The sign opens towards the bigger number.',
       compararAria: 'Compare {a} and {b}.',
@@ -182,18 +141,6 @@
       signEqual: 'is equal to',
       bloquesEnunciado: 'What number do the blocks make?',
       bloquesVisualAria: 'Blocks: {text}',
-      counterHint: 'Tap to add or subtract. Watch how the digits and the groups (ones, tens, hundreds, thousands…) change.',
-      counterAudioAria: 'Read the number aloud',
-      counterResetLabel: '🔄 Start at 0',
-      counterExitLabel: '✅ Exit',
-      counterSepOn: ',1,234',
-      counterSepOff: '1234',
-      counterGroupsOn: '🎨 Colour groups: on',
-      counterGroupsOff: '🎨 Colour groups: off',
-      counterGroupsAria: 'Colour every 3-digit group',
-      counterWordsOn: '✍️ Hide number in words',
-      counterWordsOff: '✍️ Show number in words',
-      counterWordsAria: 'Show the number written in words',
       /* The line that shows up when an answer is wrong. One per question
          type, and each one says what to look at in the picture or the
          number in front of you: the single old sentence ("Try again.
@@ -206,40 +153,15 @@
          replays it, "Comprobar" validates, "Ver resultado" reveals. */
       escribirInputPrompt: 'Listen to the number and write it down.',
       escribirInputGenerate: '🎲 Generate number',
-      escribirInputReplay: '🔊 Replay',
-      escribirInputCheck: '✅ Check',
-      escribirInputReveal: '👁 Show result',
-      escribirInputIdleHint: 'Press «Generate» to hear the number.',
-      escribirInputNoAudio: 'This browser has no audio. The number appears when you tap «See result».',
       /* Interactive "leer números" — typed-input practice. The number
          is generated on demand, shown in words; the user types the
          numeric form. "Comprobar" validates, "Ver resultado" reveals. */
       lecturaInputPrompt: 'Read the number and write it down.',
       lecturaInputGenerate: '🎲 Generate number',
-      lecturaInputCheck: '✅ Check',
-      lecturaInputReveal: '👁 Show result',
-      lecturaInputIdleHint: 'Press «Generate» to start.'
     },
-    transfer: 'It helps you read big numbers. It also helps you see which digit changes when you add 100.',
-
-    /* Feedback for the interactive "leer números" practice. The
-       success / reveal messages live at the root so app.js can
-       look them up the same way it does for explicacionCorrecta. */
-    lecturaInputCorrect: '✅ Correct! The number is {n}.',
-    lecturaInputRevealed: '👁 The answer is {n}. You can correct it in the box.',
-
-    /* Feedback for the interactive "escribir números" practice.
-       Same shape as lecturaInputCorrect / lecturaInputRevealed. */
-    escribirInputCorrect: '✅ Correct! The number is {n}.',
-    escribirInputRevealed: '👁 The answer is {n}. You can correct it in the box.',
 
     /* Solution shown on a wrong answer in "read" and "write numbers".
        A number is not solved with a hint: it shows how it is written
        and the person writes it again after pressing "Got it". */
-    /* Same message, with what the person wrote shown before the
-       solution so they can compare the two numbers. With nothing
-       written, typedSolution is used. */
-    typedSolutionMine: '👀 You wrote: {typed}. It is written {n}, and read: {words}. Write it yourself.',
-    typedSolution: '👀 This is how it is written: {n}. It is read: {words}. Write it yourself in the box.'
 }, 'en');
 })();

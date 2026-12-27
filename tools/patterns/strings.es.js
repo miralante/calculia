@@ -23,6 +23,5 @@
     pistaGrupos: '🤔 Ese no sigue lo que se repite. Mira qué se repite: el dibujo o el tamaño del círculo.',
     pistaNumeros: '🤔 Ese no sigue la cuenta. Mira cuánto suma o baja el número cada vez.',
     pistaCodigo: '🤔 Esa no es la letra que acompaña al símbolo. Mira qué letra va siempre con cada símbolo.',
-    transfer: 'Sirve para ver patrones en el día a día: en los días de la semana o en los azulejos.'
   }, 'es');
 })();

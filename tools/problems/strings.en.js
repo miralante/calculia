@@ -106,12 +106,6 @@
       }
     },
     title: '🤔 Problems',
-    instructionMenu: 'Choose what you want to practise',
-    btnMenu: 'Back to start',
-    endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
-    correctExplanation: '✅ Correct! The answer is: ',
-    incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     op: {
@@ -122,8 +116,6 @@
       operacion: { name: 'What needs doing?', detail: 'Add or take away.', instruction: 'Read the problem and decide what to do. If things join, add. If they go or are taken away, subtract.' },
       dosPasos: { name: 'Two steps', detail: 'Two things happen in a row.', instruction: 'Two things happen here, one after another. Do it in parts: first the start. Do not forget the second step.' },
       resultado: { name: 'How many?', detail: 'Solve the problem.', instruction: 'Read the problem and say how many are left. What is crossed out has already gone.' }
-    },
-    level: {
     },
     gen: {
       whatToDo: 'What needs doing?',
@@ -197,6 +189,5 @@
       howManyMore: 'How many more fish does Ana have than Luis?',
       missing: 'How many pieces do you still have to put in?'
     },
-    transfer: 'It helps you understand a problem before you do the sum.'
   }, 'en');
 })();

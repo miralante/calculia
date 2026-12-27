@@ -11,15 +11,13 @@
     hubTitle: 'Tiempo y reloj',
     title: '⌛ Unidades de tiempo',
     instructionIntro: 'Lee la explicación.',
-    btnMenu: 'Volver al inicio',
 
     ui: {
       hintPrefix: '',
       wrongPrefix: '❌ Mira: ',
       rightPrefix: '✅ ¡Correcto! ',
       backToPractice: 'Volver a la práctica →',
-      roundDone: 'Has terminado la ronda: {n} de {total} a la primera. Tienes {stars} ⭐.'
-    },
+      },
 
     unit: {
       century: { name: 'Siglo', text: 'Un siglo son 100 años.' },

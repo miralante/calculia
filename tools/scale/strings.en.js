@@ -39,8 +39,6 @@
     ui: {
       seeReal: 'See them in real life',
       realLabel: 'Scales are all around you',
-      menuTitle: 'Practise with one activity',
-      menuText: 'You start at the first level. When you finish a round, you move on to the next.',
       hintPrefix: '',
       wrongPrefix: '❌ Look: the correct answer is ',
       rightPrefix: '✅ Correct! The answer is: '
@@ -68,8 +66,6 @@
       plano: { name: 'The scale of a plan', detail: 'From the drawing to real life.' },
       test: { name: "Let's practice!", detail: 'A round with questions from everything.' }
     },
-    endSummary: 'You answered {n} questions in {activity}. You now have {stars} {starsWord}.',
-    btnMenu: 'Back to the start',
     hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
 
     gen: {
@@ -116,7 +112,5 @@
       socraticPlanToReal: '🤔 {elegida} is not the real distance. Look at the scale above and count the centimetres.',
       socraticRealToPlan: '🤔 {elegida} is not what it measures on the map. Think how many centimetres fit in that distance.'
     },
-
-    transfer: 'It helps you read a recipe, a map or the water meter.'
   }, 'en');
 })();

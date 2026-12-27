@@ -13,11 +13,8 @@
   App.i18n.register({
     title: '🎲 Even and odd',
     instruction: 'Look at the dots: one left alone or all paired up?',
-    btnMenu: 'Back to the start',
     /* Reminder before the test, and the "open here" help on the
        number questions that show no balls. */
-    ruleOpen: 'Open here to see the rule',
-    ruleLastDigit: 'If it ends in 0, 2, 4, 6 or 8: even. If it ends in 1, 3, 5, 7 or 9: odd.',
     reminderTitle: 'Remember the rule',
     reminderLastDigit: 'Look at the last digit:',
     reminderEven: 'even',
@@ -109,10 +106,6 @@
     explainSingleOdd: '{a} is {p}: when you pair them up, {k} is left over.',
     explainLast: '{a} is {p}: its last digit, {d}, is {p}.',
 
-    /* ---------- Closing ---------- */
-    parityFinalSummary: 'You finished {count} questions. You have {stars} {starsWord} now.',
-    parityTransfer: 'Knowing if a number is even or odd helps you share things out. It also helps you take turns.',
-
     /* Even and odd menu: its two activities. */
 
     group: {
@@ -120,19 +113,5 @@
       agrupaBasic: { name: 'Group the numbers from 0 to 9', detail: 'Even and odd with the basic numbers.' },
       agrupaBig: { name: 'Group the numbers greater than 9', detail: 'Even and odd with numbers of two digits or more.' }
     },
-
-    /* Group even and odd numbers: the sets game (in app.js). */
-    agrupa: {
-      universe: 'Numbers',
-      evenName: 'Even',
-      oddName: 'Odd',
-      prompt: 'Drag each number to its set. Or tap a number, then a set.',
-      selected: 'Number {a} picked: tap Even or Odd.',
-      wrong: '{a} does not go in {g}. Look at its last digit.',
-      wrongSingle: '{a} does not go in {g}. Make pairs with its dots and see if one is left over.',
-      done: 'All in their set. Well done!',
-      doneTitle: 'Every number is in its set.',
-      next: 'Another round →'
-    }
   }, 'en');
 })();

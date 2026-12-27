@@ -9,7 +9,6 @@
   App.i18n.register({
     "title": "💶 El Monedero",
     "instruction": "Elige qué quieres practicar",
-    "btnMenu": "Volver al inicio",
     "menuCount": "¿Cuánto hay?",
     "menuCountDetail": "Mira el dinero y elige el total.",
     "menuPay": "Paga justo",
@@ -77,7 +76,5 @@
     "removeHint1": "Mira tu total. ¿Has puesto más dinero que el precio?",
     "removeHint2": "Toca el botón marcado para quitar dinero.",
     "checkHint": "Tu total es igual al precio. ¡Toca Comprobar!",
-  "contexto": "Tienes dinero en la mesa. Cuéntalo, paga, comprueba el cambio y ahorra.",
-  "transfer": "Te servirá para manejarte con dinero de verdad. Sirve para contar, pagar y ahorrar.",
   }, 'es');
 })();

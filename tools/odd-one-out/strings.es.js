@@ -18,6 +18,5 @@
        tres dibujos de esta pregunta y nunca dice cuál es el
        intruso. */
     pistaIntruso: '🤔 Ese dibujo no es el intruso. Mira cuáles dos van juntos.',
-    transfer: 'Te servirá para ver parecidos y diferencias en la vida real.'
   }, 'es');
 })();

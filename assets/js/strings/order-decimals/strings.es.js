@@ -9,7 +9,6 @@
     hubTitle: 'Ordenar números',
     title: '🔹 Ordenar decimales',
     instructionIntro: 'Pon los decimales de menor a mayor.',
-    transfer: 'Lo usas para comparar tiempos, precios y pesos con céntimos y décimas.',
 
     ui: {
       realLabel: 'Los decimales están en la vida real.',

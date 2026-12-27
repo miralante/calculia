@@ -10,7 +10,6 @@
 
   App.i18n.register({
     title: '🎯 Probabilidad',
-    btnMenu: 'Volver al inicio',
 
     /* La explicación: una idea por diapositiva. */
     concept: {

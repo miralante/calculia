@@ -11,14 +11,7 @@
 
   App.i18n.register({
     title: '➗ Cuentas rápidas',
-    instructionMenu: 'Elige qué quieres practicar',
     expoInstruction: 'Antes de jugar, lee la explicación.',
-    realInstruction: 'Esto se usa en la vida real.',
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
-    correctExplanation: '✅ ¡Correcto! La respuesta es: ',
-    incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     activity: {
@@ -55,11 +48,6 @@
         ]
       }
     },
-    expoNext: 'Ver ejemplos de la vida real →',
-    expoSlideNext: 'Siguiente →',
-    expoBack: '← Anterior',
-    expoProgress: '{n} / {total}',
-    realBack: '← Volver a la explicación',
     realNext: 'Empezar a practicar →',
     /* Leyenda de colores de las cifras (unidades, decenas, centenas) y
        nombres de los grupos de miles, para «Cuentas rápidas». */
@@ -67,8 +55,6 @@
     leyendaDecenasTxt: 'decenas',
     leyendaCentenasTxt: 'centenas',
     grupoEtq: { 0: '', 1: 'miles', 2: 'millones', 3: 'mil millones', 4: 'billones' },
-    level: {
-    },
     gen: {
       walkUp: 'Estás en el {from}. Subes {step}. ¿A dónde llegas?',
       walkDown: 'Estás en el {from}. Bajas {step}. ¿A dónde llegas?',
@@ -120,6 +106,5 @@
       socraticTradeDown: '🤔 {elegida} no es el número de bloques pequeños. Cuenta cuántos pequeños caben en cada bloque grande.',
       socraticLadder: '🤔 {elegida} no tiene los ceros que toca. Mira el número: es un uno seguido de ceros, cuenta cuántos hay.'
     },
-    transfer: 'Te servirá para hacer cuentas grandes de cabeza. También para repartir cosas entre varias personas.'
   }, 'es');
 })();

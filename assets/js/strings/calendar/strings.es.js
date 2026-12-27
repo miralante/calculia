@@ -154,13 +154,6 @@
       }
     },
     hubTitle: 'El Calendario',
-    title: '📅 El Calendario',
-    instructionMenu: 'Elige qué quieres practicar',
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
-    correctExplanation: '✅ ¡Correcto! La respuesta es: ',
-    incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     day: {
@@ -197,8 +190,6 @@
       semana: { name: 'Los días de la semana', detail: 'De lunes a domingo.', instruction: 'La semana va de lunes a domingo. Sábado y domingo son el fin de semana.' },
       meses: { name: 'Los meses del año', detail: 'De enero a diciembre.', instruction: 'El año tiene 12 meses, de enero a diciembre. Después de diciembre vuelve enero.' },
       estaciones: { name: 'Las estaciones', detail: 'Primavera, verano, otoño e invierno.', instruction: 'El año tiene 4 estaciones: invierno, primavera, verano y otoño.' }
-    },
-    level: {
     },
     unit: {
       day: 'un día',
@@ -250,6 +241,5 @@
       socraticLongerUnit: '🤔 {elegida} no es la medida correcta. Mira cuál cabe dentro de la otra.',
       socraticSeasonMonth: '🤔 {elegida} no cae en esa estación. Mira qué meses forman la estación del dibujo.'
     },
-    transfer: 'Sirve para saber qué día es hoy y cuánto falta para una cita.'
   }, 'es');
 })();

@@ -8,20 +8,8 @@
 
   App.i18n.register({
     title: '📶 Ordenar números',
-    instructionMenu: 'Elige qué quieres practicar',
     expoInstruction: 'Antes de jugar, lee la explicación.',
-    realInstruction: 'Esto se usa en la vida real.',
-    notaTablas: '🔢 Para contar, sumar y multiplicar, ve a {link}.',
-    notaTablasLink: 'Tablas',
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
-    explicacionCorrecta: '✅ ¡Correcto! La respuesta es: ',
-    explicacionIncorrectaA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
-    refuerzoTitulo: 'Refuerzo',
-    refuerzoIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     grupoEtq: { 0: '', 1: 'miles', 2: 'millones', 3: 'mil millones', 4: 'billones' },
-    groupLabel: { 0: '', 1: 'miles', 2: 'millones', 3: 'mil millones', 4: 'billones' },
     leyendaUnidadesTxt: 'unidades',
     leyendaDecenasTxt: 'decenas',
     leyendaCentenasTxt: 'centenas',
@@ -142,37 +130,8 @@
         ]
       },
     },
-    expoNext: 'Ver ejemplos de la vida real →',
-    expoSlideNext: 'Siguiente →',
-    expoBack: '← Anterior',
-    expoProgress: '{n} / {total}',
-    realBack: '← Volver a la explicación',
     realNext: 'Empezar a practicar →',
-    level: {          
-      n1: 'Hasta 10',
-      n2: 'Hasta 20',
-      n3: 'Hasta 100',
-      n4: 'Hasta 100, con menos marcas',
-      c1: 'Hasta 9, con bloques',
-      c2: 'Hasta 99, con bloques',
-      c3: 'Hasta 99, sin bloques',
-      c4: 'Hasta 999',
-      c5: 'Hasta 9.999',
-      o1: 'Fila de 3',
-      o2: 'Fila de 5',
-      o3: 'Buscar un lugar',
-      u99: 'Hasta 99',
-      u999: 'Hasta 999',
-      umiles: 'Los miles',
-      umillones: 'Millones y billón',
-      udictado: 'Escucha y elige',
-      counter: 'Contador libre',
-
-           },
     gen: {
-      compareYou: 'Tú escribiste',
-      compareRight: 'Correcto',
-      compareEmpty: '(nada)',
       compararEnunciado: '¿Qué signo falta?',
       compararPista: 'El signo se abre hacia el número más grande.',
       compararAria: 'Compara {a} y {b}.',
@@ -181,18 +140,6 @@
       signEqual: 'es igual a',
       bloquesEnunciado: '¿Qué número forman los bloques?',
       bloquesVisualAria: 'Bloques: {text}',
-      counterHint: 'Pulsa para sumar o restar. Mira cómo cambian las cifras y los grupos (unidades, decenas, centenas, miles…).',
-      counterAudioAria: 'Leer el número en voz alta',
-      counterResetLabel: '🔄 Empezar en 0',
-      counterExitLabel: '✅ Salir',
-      counterSepOn: '·1.234',
-      counterSepOff: '1234',
-      counterGroupsOn: '🎨 Colorear grupos: sí',
-      counterGroupsOff: '🎨 Colorear grupos: no',
-      counterGroupsAria: 'Colorear cada grupo de 3 cifras',
-      counterWordsOn: '✍️ Ocultar cómo se escribe',
-      counterWordsOff: '✍️ Mostrar cómo se escribe',
-      counterWordsAria: 'Mostrar el número escrito con palabras',
       /* La pista que sale al fallar. Una por tipo de pregunta, y cada una
          dice qué mirar en el dibujo o en el número de delante: la frase
          única de antes («Prueba otra vez. Piensa con calma») era la misma
@@ -205,40 +152,15 @@
          resultado" lo muestra. */
       escribirInputPrompt: 'Escucha el número y escríbelo.',
       escribirInputGenerate: '🎲 Generar número',
-      escribirInputReplay: '🔊 Reproducir',
-      escribirInputCheck: '✅ Comprobar',
-      escribirInputReveal: '👁 Ver resultado',
-      escribirInputIdleHint: 'Pulsa «Generar» para escuchar el número.',
-      escribirInputNoAudio: 'Este navegador no tiene audio. El número aparece al pulsar «Ver resultado».',
       /* Práctica interactiva de "leer números" — el número se genera
          al pulsar un botón, se muestra en palabras; el usuario escribe
          la forma numérica. "Comprobar" valida, "Ver resultado" revela. */
       lecturaInputPrompt: 'Lee el número y escríbelo.',
       lecturaInputGenerate: '🎲 Generar número',
-      lecturaInputCheck: '✅ Comprobar',
-      lecturaInputReveal: '👁 Ver resultado',
-      lecturaInputIdleHint: 'Pulsa «Generar» para empezar.'
     },
-    transfer: 'Te servirá para leer números grandes. Y para ver qué cifra cambia al sumar 100.',
-
-    /* Mensajes para la práctica interactiva de "leer números". Los
-       textos de acierto / revelación viven en la raíz para que app.js
-       los busque igual que busca explicacionCorrecta. */
-    lecturaInputCorrect: '✅ ¡Correcto! El número es {n}.',
-    lecturaInputRevealed: '👁 La respuesta es {n}. Puedes corregirla en la casilla.',
-
-    /* Mensajes para la práctica interactiva de "escribir números".
-       Misma forma que lecturaInputCorrect / lecturaInputRevealed. */
-    escribirInputCorrect: '✅ ¡Correcto! El número es {n}.',
-    escribirInputRevealed: '👁 La respuesta es {n}. Puedes corregirla en la casilla.',
 
     /* Solución que se muestra al fallar en "leer" y "escribir números".
        Un número no se resuelve con una pista: se enseña cómo se escribe
        y la persona lo escribe otra vez tras pulsar «Entendido». */
-    /* Mismo mensaje, pero con lo que la persona escribió delante de la
-       solución, para que pueda comparar las dos cifras. Si no escribió
-       nada, se usa typedSolution. */
-    typedSolutionMine: '👀 Tú has escrito: {typed}. Así se escribe: {n}, y se lee: {words}. Escríbelo tú.',
-    typedSolution: '👀 Así se escribe: {n}. Se lee: {words}. Escríbelo tú en la casilla.'
 }, 'es');
 })();

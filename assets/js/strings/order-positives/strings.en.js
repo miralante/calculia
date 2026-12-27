@@ -9,7 +9,6 @@
     hubTitle: 'Order numbers',
     title: '➕ Order positives',
     instructionIntro: 'Put the numbers from smallest to largest.',
-    transfer: 'You use it to find the lowest price. You also use it to find the highest score.',
 
     ui: {
       realLabel: 'These numbers are in real life.',

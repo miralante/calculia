@@ -10,7 +10,6 @@
   'use strict';
 
   App.i18n.register({
-    btnMenu: 'Volver al inicio',
     title: '🛤️ Rectas',
     instructionIntro: 'Mira las rectas.',
 
@@ -18,8 +17,7 @@
     ui: {
       seeReal: 'Verlas en la vida real',
       realLabel: 'Las rectas están a nuestro alrededor',
-      hint: '🤔 Prueba otra vez. Mira el dibujo con calma.'
-    },
+      },
 
     concept: {
       line: {

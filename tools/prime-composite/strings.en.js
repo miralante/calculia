@@ -11,7 +11,6 @@
   App.i18n.register({
     hubTitle: 'Divisors and multiples',
     title: '🔎 Prime or composite',
-    btnMenu: 'Back to the start',
 
     ui: {
       product: '{k} × {d} = {m}'

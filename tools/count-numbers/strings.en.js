@@ -372,7 +372,6 @@
     title: '🔢 The numbers',
     /* The subtitle on the menu: this page's card in the numbers hub. */
     hubSubtitle: 'Counting numbers',
-    instructionMenu: 'Choose how you want to count',
 
     activity: {
       uno: { name: 'One by one', detail: '1, 2, 3, 4…' },
@@ -413,13 +412,6 @@
     hintCruceUpUnidad: 'Right after the unit, the decimals start at {first}.',
     hintCruceDownNueve: 'When the unit goes down, the decimals go to {nines}.',
     hintCruceDownUnidad: 'If the decimals go down to 0, the whole number stays.',
-    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
-
-    correctExplanation: '✅ Correct! The answer is: ',
-    incorrectExplanationA: '❌ Look: the correct answer is ',
-
-    refuerzoTitulo: 'Reinforcement',
-    refuerzoIntro: 'Let’s repeat the {n} questions you missed until you get them all right.',
 
     /* Texts read by the shared drawing of the digits (assets/js/place-value.js). */
     grupoEtq: { 0: '', 1: 'thousands', 2: 'millions', 3: 'billions', 4: 'trillions' },

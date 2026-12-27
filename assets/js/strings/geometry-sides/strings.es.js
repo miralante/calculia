@@ -46,12 +46,6 @@
     },
     hubTitle: 'Geometría',
     title: '📐 Geometría',
-    instructionMenu: 'Elige qué quieres practicar',
-    btnMenu: 'Volver al inicio',
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
-    correctExplanation: '✅ ¡Correcto! La respuesta es: ',
-    incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     /* El nombre de verdad, con su explicación en palabras de todos los
@@ -104,6 +98,5 @@
       socraticEqualSides: '🤔 {elegida} no cuenta bien los lados iguales. Cuenta los lados con la misma marca.',
       socraticFigureName: '🤔 {elegida} no es el nombre de la figura. Cuenta primero los lados iguales.'
     },
-    transfer: 'Te servirá para entender las esquinas de una puerta. También para ubicarte en un mapa.'
   }, 'es');
 })();

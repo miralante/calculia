@@ -13,8 +13,6 @@
     modesTitle: 'Choose an activity',
     whatTime: 'What time is it?',
     clockAria: 'Clock: {text}',
-    endSummary: 'You won {n} {nWord}. Now you have {stars} {starsWord}.',
-    btnMenu: 'Back to start',
     learnTitle: 'How to read the clock',
     learnIntro: 'The clock has two hands. Each hand tells you one thing.',
     learnHourHand: 'The short hand shows the hour.',
@@ -40,7 +38,6 @@
     setDecrement: 'Decrement',
     setConfirm: 'Check',
     hubSubtitleElapsed: 'How much time passes?',
-    elapsedFrom: 'Before',
     elapsedTo: 'After',
     elapsedNow: 'Now',
     elapsedStep: 'Let half an hour pass →',
@@ -79,6 +76,5 @@
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     levelDescription: { 1: "O'clock", 2: 'Half past', 3: 'Quarter past, quarter to' },
-    transfer: 'It will help you read the time without asking.',
   }, 'en');
 })();

@@ -11,15 +11,13 @@
     hubTitle: 'Time and clock',
     title: '⌛ Units of time',
     instructionIntro: 'Read the explanation.',
-    btnMenu: 'Back to start',
 
     ui: {
       hintPrefix: '',
       wrongPrefix: '❌ Look: ',
       rightPrefix: '✅ Correct! ',
       backToPractice: 'Back to practice →',
-      roundDone: 'Round finished: {n} of {total} right the first time. You have {stars} ⭐.'
-    },
+      },
 
     unit: {
       century: { name: 'Century', text: 'A century is 100 years.' },

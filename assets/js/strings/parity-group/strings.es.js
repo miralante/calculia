@@ -22,14 +22,9 @@
   App.i18n.register({
     title: '🎲 Pares e impares',
     instruction: 'Mira los puntos: ¿sobra uno o van todos en parejas?',
-    btnMenu: 'Volver al inicio',
     /* Recordatorio antes del test, y ayuda «abre aquí» en las preguntas
        de números sin bolas. */
-    ruleOpen: 'Abre aquí para ver la regla',
-    ruleLastDigit: 'Si termina en 0, 2, 4, 6 u 8: par. Si termina en 1, 3, 5, 7 o 9: impar.',
     reminderTitle: 'Recuerda la regla',
-    reminderLastDigit: 'Mira la última cifra:',
-    reminderExample: 'Ejemplo: 18 termina en 8, así que es par. 27 termina en 7, así que es impar.',
     reminderNext: 'Empezar a practicar →',
 
     /* Tecla del menú raíz: la palabra "Pares e impares" que sale
@@ -37,14 +32,9 @@
 
     /* ---------- Pantalla 1: qué es par y qué es impar ---------- */
     introTitle: '¿Qué es par y qué es impar?',
-    /* La regla de la tarjeta de arriba: PAR y IMPAR, cada uno con su condición. */
-    introRuleEven: 'no sobra ninguno',
-    introRuleOdd: 'sobra uno',
     /* El 0 no tiene bolas: su etiqueta ocupa su sitio. */
     zeroLabel: '0 = par',
     /* Diapositiva de repaso, al final de los números del 0 al 9: solo las dos listas. */
-    reviewEven: 'Pares: {list}',
-    reviewOdd: 'Impares: {list}',
     introNext: 'Ver en la vida real →',
 
     /* ---------- Pantalla 2: la vida real ---------- */
@@ -74,28 +64,7 @@
       }
     },
 
-    /* ---------- Pantalla 3: el test, en tres partes ----------
-       Cada parte tiene su regla (rule, en el recuadro «Recuerda la regla»)
-       y su pista (hint). El test no muestra ningún rótulo de parte. */
-    blocks: {
-      dots: {
-        rule: 'PAR: no sobra ninguno\nIMPAR: sobra uno',
-        hint: '{elegida} no es la respuesta. Empareja los puntos: ¿sobra uno?'
-      },
-      numbers: {
-        rule: 'Es par si se reparte en parejas sin que sobre nada. Si sobra uno, es impar.',
-        hint: '{elegida} no es la respuesta. ¿Sobra uno al hacer parejas?'
-      },
-      big: {
-        rule: 'Mira la última cifra: 0, 2, 4, 6 u 8 → par. 1, 3, 5, 7 o 9 → impar.',
-        hint: '{elegida} no es la respuesta: mira solo la última cifra.'
-      }
-    },
-
     /* ---------- Pantalla 3: textos de las preguntas ---------- */
-    parityPrompt: '¿{a} es par o impar?',
-    evenLabel: 'Par',
-    oddLabel: 'Impar',
     wordEven: 'par',
     wordOdd: 'impar',
     pairCount: { one: 'pareja', other: 'parejas' },
@@ -137,9 +106,5 @@
     explainSingleEven: '{a} es {p}: al hacer parejas no sobra ninguno.',
     explainSingleOdd: '{a} es {p}: al hacer parejas sobra {k}.',
     explainLast: '{a} es {p}: su última cifra, {d}, es {p}.',
-
-    /* ---------- Cierre ---------- */
-    parityFinalSummary: 'Has terminado {count} preguntas. Ya tienes {stars} {starsWord}.',
-    parityTransfer: 'Saber si un número es par o impar sirve para repartir. Sirve también para alternar turnos.'
   }, 'es');
 })();

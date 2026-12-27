@@ -7,21 +7,7 @@
   'use strict';
 
   App.i18n.register({
-    optionsAria: 'Options',
     hubTitle: 'Subtraction and Mental Math',
-    answerIs: 'The answer is {answer}.',
-    title: '🧠 Subtraction and Mental Math',
-    instructionMenu: 'Choose what you want to practise',
-    btnMenu: 'Back to start',
-    endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
-    explicacionCorrecta: '✅ Correct! The answer is: ',
-    explicacionIncorrectaA: '❌ Look: the correct answer is ',
-    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
-    refuerzoTitulo: 'Reinforcement',
-    refuerzoIntro: "Let's repeat the {n} questions you missed until you get them all right.",
-    leyendaUnidadesTxt: 'ones',
-    leyendaDecenasTxt: 'tens',
-    leyendaCentenasTxt: 'hundreds',
     activity: {
       anchors: { name: 'Add and take away 1, 5 and 10', detail: 'Start with the easy part: 1, 5 and 10 help a lot.', instruction: 'Look at the picture. A bar is 10. A loose dot is 1.' },
       restar: { name: 'Subtract', detail: 'Take away and count what is left.', instruction: 'Subtracting is taking away. Count the dots that do not have a cross.' },
@@ -38,15 +24,9 @@
     /* Screen 1: what counting in groups is. */
     groupsIntroTitle: 'We count in groups',
     groupsIntroText: 'Counting one by one is very slow. So people count in groups.',
-    groupsIntroNext: 'In real life →',
-    groupsPrev: '←',
-    groupsNext: '→',
 
     /* Screen 2: groups in real life. */
     groupsFamousTitle: 'A group from real life',
-    groupsFamousSubtitle: 'Look at this example:',
-    groupsBack: '← Back',
-    groupsBackToExamples: '← Back to the examples',
     groupsContinue: 'Next →',
 
     /* Screen 3: the reminder. */
@@ -55,12 +35,6 @@
     ruleMultiplyTitle: 'To know how many there are: count the groups and multiply.',
     ruleDozenTitle: 'Careful: a dozen is twelve, not ten.',
     groupsStart: 'Start practising →',
-
-    /* Screen 4: the steps. */
-    groupsChooseLevel: 'Choose a step.',
-    groupsBackReminder: '← Back to the reminder',
-    groupsBackLevels: '← Back to the steps',
-    groupsChooseAnother: 'Choose another step',
 
     /* ---------- The groups ----------
        FLAT keys inside 'group': app.js builds them as
@@ -140,80 +114,15 @@
     levelDone: 'Done',
     starsCount: 'Difficulty {n}',
     stepLabel: 'Step {n} of {total} · {name}',
-    chainNext: 'Next step: {name}',
 
     /* ---------- The game ---------- */
     qHowMany: 'How many things are there?',
     qWhichGroup: 'Which group is it counted in?',
     qDigitValue: 'What is the {digit} in the {plural} worth?',
 
-    groupsCorrect: '✅ That is how you count it.',
-    groupsFinal: 'You got {n} of {total} right. Now you have {stars} {starsWord}.',
-    groupsHintPrefix: '💡 ',
-    groupsWrongPrefix: 'The answer is: ',
-
     hintDigitValue: '{elegida} is not the value of that digit. Look at its colour: each colour is a group.',
     hintWhichGroup: '{elegida} is not the group you are looking for. Think how many groups fit in the number.',
     hintDozen: '{elegida} is not a dozen: remember, a dozen is twelve.',
     hintHowMany: '{elegida} is not the total. Count the groups and multiply by what each one is worth.',
-
-    groupsTransfer: 'Counting in groups helps with eggs, boxes and money.',
-    gen: {
-      anchorAddPrompt: 'How much is {a} + {step}?',
-      anchorSubtractPrompt: 'How much is {a} − {step}?',
-      anchorHintOne: 'Adding 1 is the next number. Taking away 1 is the one before.',
-      anchorHintFive: '5 is half a bar. Count the dots in fives.',
-      anchorHintTen: 'A whole bar is 10. Only the tens change.',
-      placeValueAddPrompt: 'How much is {a} + {b}?',
-      placeValueAddHint: 'Put the bars and the loose dots together. The tens do not change.',
-      placeValueSubtractPrompt: 'How much is {a} − {b}?',
-      placeValueSubtractHint: 'Take the loose dots away. Only the bars are left.',
-      carryAddPrompt: 'How much is {a} + {b}?',
-      carryAddHint: 'Count the loose dots. If they reach 10, they form a new bar.',
-      borrowSubtractPrompt: 'How much is {a} − {b}?',
-      borrowSubtractHint: "There aren't enough loose dots. Break a bar into 10 dots and take away {b}.",
-      restarEnunciado: 'How much is {a} − {b}?',
-      subtractPrompt: 'How much is {a} − {b}?',
-      restarPista: 'Take {b} away. Count the dots that are left.',
-      subtractHint: 'Take {b} away. Count the dots that are left.',
-      doblesEnunciado: 'How much is {a} + {a}?',
-      doublesPrompt: 'How much is {a} + {a}?',
-      doblesPista: 'The two numbers are the same. It is a double.',
-      doublesHint: 'The two numbers are the same. It is a double.',
-      pistaDecenas: 'Only the green digit changes: the tens.',
-      tensHint: 'Only the green digit changes: the tens.',
-      hintDecenas: 'Only the green digit changes: the tens.',
-      pistaCentenas: 'Only the purple digit changes: the hundreds.',
-      hundredsHint: 'Only the purple digit changes: the hundreds.',
-      hintCentenas: 'Only the purple digit changes: the hundreds.',
-      pistaMiles: 'Only the thousands digit changes.',
-      thousandsHint: 'Only the thousands digit changes.',
-      hintMiles: 'Only the thousands digit changes.',
-      sumaGrandeEnunciado: 'How much is {n} + {suma}?',
-      bigAddPrompt: 'How much is {n} + {suma}?',
-      restaGrandeEnunciado: 'How much is {n} − {resta}?',
-      bigSubtractPrompt: 'How much is {n} − {resta}?',
-      multiplicaGrandeEnunciado: 'How much is {n} × {factor}?',
-      bigMultiplyPrompt: 'How much is {n} × {factor}?',
-      multiplicaGrandePista: 'Add {ceros} at the end of {n}.',
-      bigMultiplyHint: 'Add {ceros} at the end of {n}.',
-      oneZero: 'one zero',
-      twoZeros: 'two zeros',
-      /* Socratic hint: one per question type. The generic line
-         ("Try again…") was the same for all of them, so it said nothing.
-         These say what to look at in the picture or the sum for this
-         question and never give the answer away. */
-      socraticAnchor: '🤔 {elegida} does not count what moves well. Look at the bar of ten and count.',
-      socraticPlaceAdd: '🤔 {elegida} does not place the tens well. The loose ones go at the end of the bar.',
-      socraticPlaceSub: '🤔 {elegida} is not what is left of the ten. Take away the loose units that go. What is left is the ten.',
-      socraticCarry: '🤔 {elegida} does not count the loose ones well. Ten loose ones make a new bar.',
-      socraticBorrow: '🤔 {elegida} does not come from the broken bar. Break the bar into ten loose ones and take from them.',
-      socraticRestar: '🤔 {elegida} is not what is left. What is not crossed out is the answer.',
-      socraticDoubles: '🤔 {elegida} does not add the two groups. They are equal: put them together and count.',
-      socraticSumLarge: '🤔 {elegida} changes more digits than it should. Only the purple digit changes.',
-      socraticSubtractLarge: '🤔 {elegida} takes down more digits than it should. Only the purple digit goes down.',
-      socraticMultiplyLarge: '🤔 {elegida} changes too many digits. When you multiply, only the purple one and the zeros change.'
-    },
-    transfer: 'It helps you know how much is left or missing. It also helps you work things out without a calculator.'
   }, 'en');
 })();

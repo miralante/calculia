@@ -9,7 +9,6 @@
     hubTitle: 'Ordenar números',
     title: '➕ Ordenar positivos',
     instructionIntro: 'Pon los números de menor a mayor.',
-    transfer: 'Lo usas al buscar el precio más bajo. También la puntuación más alta.',
 
     ui: {
       realLabel: 'Estos números están en la vida real.',

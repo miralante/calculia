@@ -11,7 +11,6 @@
   App.i18n.register({
     hubTitle: 'Divisores y múltiplos',
     title: '🔎 Primo o compuesto',
-    btnMenu: 'Volver al inicio',
 
     ui: {
       product: '{k} × {d} = {m}'

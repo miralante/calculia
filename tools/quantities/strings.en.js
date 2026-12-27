@@ -15,7 +15,6 @@
   App.i18n.register({
     title: '🧱 Read and Write Numbers',
     choosePractice: 'Choose what you want to practise',
-    btnMenu: 'Back to the start',
 
     /* ---------- Practice menu ----------
        Keys '<id>Name' / '<id>Detail': one entry per entry in
@@ -65,14 +64,7 @@
 
     check: 'Check',
     roundComplete: 'Round finished!',
-    roundSummary: 'You solved {count} exercises. Now you have {stars} {starsWord}.',
-    progress: '{current} of {stars}',
 
     answerInputAria: 'Write the number in words',
-
-    /* Transfer: what this is for outside the screen. */
-    contexto: 'You read numbers in shops and in lifts. You also see them in the newspaper.',
-    explicacion: '✅ Reading and writing big numbers takes practice. Each digit has its place.',
-    transfer: 'This will help you read prices, news or any big number in daily life.'
   }, 'en');
 })();

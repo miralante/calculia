@@ -18,6 +18,5 @@
        with the three drawings in front of you and never names the
        intruder. */
     pistaIntruso: '🤔 That picture is not the odd one out. See which two go together.',
-    transfer: 'It helps you spot likenesses and differences in real life.'
   }, 'en');
 })();

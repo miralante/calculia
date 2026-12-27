@@ -11,7 +11,6 @@
     hubTitle: 'Time and clock',
     title: '🌅 Moments of the day',
     instructionIntro: 'Read the explanation.',
-    btnMenu: 'Back to start',
 
     /* Explanation in slides with a drawing: one per part of the day. */
     intro: {

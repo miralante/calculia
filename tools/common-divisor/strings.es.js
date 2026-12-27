@@ -11,7 +11,6 @@
   App.i18n.register({
     hubTitle: 'Divisores y múltiplos',
     title: '🔗 Máximo común divisor',
-    btnMenu: 'Volver al inicio',
 
     ui: {
       visualAria: 'Dibujo con objetos que muestra el reparto.',

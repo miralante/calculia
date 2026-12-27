@@ -10,7 +10,6 @@
   App.i18n.register({
     hubTitle: 'Divisors and multiples',
     title: '🔗 Greatest common divisor',
-    btnMenu: 'Back to the start',
 
     ui: {
       visualAria: 'Drawing of objects that shows the sharing.',

@@ -39,8 +39,6 @@
     ui: {
       seeReal: 'Verlas en la vida real',
       realLabel: 'Las escalas están a tu alrededor',
-      menuTitle: 'Practica con una actividad',
-      menuText: 'Empiezas por el primer nivel. Cuando terminas una ronda, pasas al siguiente.',
       hintPrefix: '',
       wrongPrefix: '❌ Mira: la respuesta correcta es ',
       rightPrefix: '✅ ¡Correcto! La respuesta es: '
@@ -68,8 +66,6 @@
       plano: { name: 'La escala de un plano', detail: 'Del dibujo a la vida real.' },
       test: { name: '¡Vamos a practicar!', detail: 'Una ronda con preguntas de todo.' }
     },
-    endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
-    btnMenu: 'Volver al inicio',
     hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
 
     gen: {
@@ -116,7 +112,5 @@
       socraticPlanToReal: '🤔 {elegida} no es la distancia real. Mira la escala de arriba y cuenta los centímetros.',
       socraticRealToPlan: '🤔 {elegida} no es lo que mide en el plano. Piensa cuántos centímetros caben en esa distancia.'
     },
-
-    transfer: 'Te servirá para leer una receta, un plano o el contador del agua.'
   }, 'es');
 })();

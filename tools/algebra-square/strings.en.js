@@ -45,17 +45,8 @@
       }
     },
     hubTitle: 'Algebra',
-    title: '⚖️ The balance',
-    instructionMenu: 'Choose what you want to practise',
-    btnMenu: 'Back to start',
-    endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
-    correctExplanation: '✅ Correct! The answer is: ',
-    incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
-    answer: {
-    },
     trend: {
       up: 'It goes up',
       down: 'It goes down',
@@ -75,8 +66,6 @@
       letras: { name: 'Letters', detail: 'A number you do not know.', instruction: 'If you do not know a number, call it x. When you know x, work out the rest. 3x means three times x.' },
       piezas: { name: 'The pieces', detail: 'Writing and building.', instruction: 'There are three pieces: the square (x by x), the strip (x by 1) and the small square (1 by 1).' },
       graficas: { name: 'Graphs', detail: 'Whether it goes up or down.', instruction: 'A graph shows how something changes. Up means it goes up; down means it goes down.' }
-    },
-    level: {
     },
     grow: {
       same: 'The same each time',
@@ -152,6 +141,5 @@
       socraticUpOrDown: '🤔 {elegida} does not compare the heights well. Look at the two marked bars.',
       socraticHighestPoint: '🤔 {elegida} is not the time of the tallest bar. Find that bar and look at its time.'
     },
-    transfer: 'It helps you read graphs in the newspaper or on your phone. A letter is a number you do not know yet.'
   }, 'en');
 })();

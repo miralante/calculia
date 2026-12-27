@@ -23,6 +23,5 @@
     pistaGrupos: '🤔 That one does not follow what repeats. See what repeats: the picture or the size of the circle.',
     pistaNumeros: '🤔 That one does not follow the count. See how much the number goes up or down each time.',
     pistaCodigo: '🤔 That one is not the letter that goes with the symbol. See which letter always goes with each symbol.',
-    transfer: 'It helps you spot patterns in daily life. For example, in the days of the week or the tiles in the bathroom.'
   }, 'en');
 })();

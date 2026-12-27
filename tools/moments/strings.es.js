@@ -11,7 +11,6 @@
     hubTitle: 'Tiempo y reloj',
     title: '🌅 Momentos del día',
     instructionIntro: 'Lee la explicación.',
-    btnMenu: 'Volver al inicio',
 
     /* Explicación en slides con dibujo: una por parte del día. */
     intro: {

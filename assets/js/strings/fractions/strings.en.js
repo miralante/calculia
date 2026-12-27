@@ -9,13 +9,7 @@
   App.i18n.register({
     hubTitle: 'Fractions and decimals',
     title: '🍕 Fractions',
-    instructionMenu: 'Choose what you want to practise',
     btnBackToMenu: '← Other activities',
-    btnMenu: 'Back to start',
-    endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
-    correctExplanation: '✅ Correct! The answer is: ',
-    incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     leyendaPartesPintadasTxt: 'painted parts',
@@ -25,16 +19,6 @@
       decimales: { name: 'Decimals', detail: 'Numbers with a point.', instruction: 'A decimal has a comma. The whole units come first, then the parts. If a cake has 10 parts, each part is 0.1.' },
       coma: { name: 'Put the decimal point', detail: 'Place the decimal point between the whole part and the decimals.', instruction: 'Tap a gap to place the comma. Leave as many decimal digits as the number says.' }
     },
-    level: {                
-      f1: 'Halves and quarters', f2: 'Thirds and sixths', f3: 'Which is bigger?', f4: 'Worth the same', f5: 'Add fractions', f6: 'Subtract fractions', d1: 'From pie to number', d2: 'From number to pie', d3: 'Halves and quarters' ,       f7: 'Adding different slices',
-      f8: 'Taking away different slices',
-      f9: 'A part of an amount',
-      d4: 'Adding decimals',
-      d5: 'Taking away decimals',
-      d6: 'Fraction plus decimal',
-      d7: 'Fraction minus decimal',
-      d8: 'Which is more?',
-},
     part: {
       '2': 'half',
       '3': 'a third',
@@ -47,10 +31,6 @@
       pencils: 'pencils'
     },
     gen: {
-      fractionsPrompt: 'Which part is painted?',
-      fractionVisualAria: 'Figure with {den} parts. {num} are painted.',
-      fractionAria: '{num} of {den} parts',
-      compareFractionPrompt: 'Where is the bigger part painted?',
       mixFracAdd: 'How much do they come to? The slices are not the same size.',
       mixFracSub: 'How much is left? The slices are not the same size.',
       mixFracHint: 'Cut the big slices so they are all {den}ths.',
@@ -170,6 +150,5 @@
       reinforceTitle: 'Extra practice',
       reinforceIntro: 'Let us repeat the {n} exercises you got wrong until you get them all right.'
     },
-    transfer: 'It helps you share equally and read prices with a point.'
   }, 'en');
 })();

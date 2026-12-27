@@ -9,7 +9,6 @@
     hubTitle: 'Ordenar números',
     title: '➖ Ordenar negativos',
     instructionIntro: 'Pon los números negativos de menor a mayor.',
-    transfer: 'Lo usas para leer un termómetro o los pisos de un parking.',
 
     ui: {
       realLabel: 'Los números negativos están en la vida real.',

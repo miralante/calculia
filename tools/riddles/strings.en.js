@@ -12,6 +12,5 @@
     question: 'What is it?',
     pistaAdivinanza: '🤔 That answer does not fit the riddle. Read the clue again, slowly.',
     explicacionSolucion: '💡 The answer is: {r}.',
-    transfer: 'It helps you think creatively in daily life. Sometimes the solution is simpler than it looks.'
   }, 'en');
 })();

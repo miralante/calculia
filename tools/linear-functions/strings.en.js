@@ -37,8 +37,6 @@
     ui: {
       seeReal: 'See them in real life',
       realLabel: 'Functions are all around you',
-      menuTitle: 'Practise with one activity',
-      menuText: 'You start at the first level. When you finish a round, you move on to the next.',
       hintPrefix: '',
       wrongPrefix: '❌ Look: the right answer is ',
       rightPrefix: '✅ Correct! The answer is: '
@@ -72,10 +70,6 @@
       lineal: 'Linear: it goes through zero',
       afin: 'Affine: it starts at another number'
     },
-
-    endSummary: 'You have answered {n} questions of {activity}. Now you have {stars} {starsWord}.',
-    btnMenu: 'Back to the start',
-    transfer: 'It helps you know the cost of a taxi or your savings.',
 
     gen: {
       /* --- the squares --- */

@@ -9,7 +9,6 @@
   App.i18n.register({
     "title": "💶 The Wallet",
     "instruction": "Choose what you want to practise",
-    "btnMenu": "Back to start",
     "menuCount": "How much is there?",
     "menuCountDetail": "Look at the money and choose the total.",
     "menuPay": "Pay the exact price",
@@ -77,7 +76,5 @@
     "removeHint1": "Look at your total. Have you put in more money than the price?",
     "removeHint2": "Touch the marked button to remove money.",
     "checkHint": "Your total equals the price. Touch Check!",
-  "contexto": "You have money on the table. Count it, pay, check your change and save.",
-  "transfer": "It helps you handle real money. It is for counting, paying and saving.",
   }, 'en');
 })();

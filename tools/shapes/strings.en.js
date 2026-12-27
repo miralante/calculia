@@ -61,17 +61,12 @@
     ui: {
       seeReal: 'See it in real life',
       realLabel: 'Shapes are all around us',
-      hint: '🤔 Try again. Look at the picture calmly.',
       menuInstruction: 'Choose what you want to practise.',
-      menuTitle: 'Shapes and solids',
-      menuText: 'The theory, the test and two more activities.'
-    },
+      },
     /* The test sheet shows every question at once. The person picks an
        option for each one, then taps "Check" to verify them all.
        "New round" re-shuffles and starts again without going through
        the end screen. */
-    btnMenu: 'Back to start',
-    endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
     shape: {
       circle: 'circle',
       square: 'square',
@@ -193,8 +188,6 @@
         square: 'The big window and the small window: both of them are squares.'
       }
     },
-    level: {
-    },
     net: {
       cube: { name: 'cube', gloss: '6 squares' },
       prism: { name: 'prism', gloss: '2 triangles and 3 rectangles' },
@@ -306,6 +299,5 @@
       explainFoldPick: 'Only one folds exactly in half. In the other, a piece is left over.',
       explainMoved: 'The moved shape faces the same way. It has only changed place.'
     },
-    transfer: 'It helps you understand signs and pictures. It also helps you describe what something is like.'
   }, 'en');
 })();

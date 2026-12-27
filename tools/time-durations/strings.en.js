@@ -11,7 +11,6 @@
     hubTitle: 'Time and clock',
     title: '⏱️ How long does it take?',
     instructionIntro: 'Read the explanation.',
-    btnMenu: 'Back to start',
 
     /* Explanation in slides with a drawing. */
     intro: {
