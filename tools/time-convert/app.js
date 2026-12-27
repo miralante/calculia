@@ -2,7 +2,7 @@
    Calculia — Cambia de unidad
    Three stages: 1. the explanation (one card per step), 2. real life (one
    everyday example at a time), 3. the test, one question per slide. The
-   stages and the test are built by assets/js/activity-flow.js; this file has
+   stages and the test are built by assets/js/engine/activity-flow.js; this file has
    the questions. The data is in data.js and the texts in strings.<locale>.js.
    ============================================================ */
 (function () {

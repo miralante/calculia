@@ -4,7 +4,7 @@
    The order-* activities (positives, negatives, decimals, fractions) share here the kinds of
    number (KINDS, drawDistinct), the way two numbers are told apart (methodOf) and how a number is
    drawn (visualHtml, columnHtml). Their practice is the ordering game (number-sort-game.js); the
-   stages are the shared engine's (assets/js/activity-flow.js), set up by setup(config).
+   stages are the shared engine's (assets/js/engine/activity-flow.js), set up by setup(config).
 
    Each family brings its data (levels, slides, examples) in order-<family>-data.js
    and its texts in strings/order-<family>/; a page starts with startLevel. Numbers are whole units of a
@@ -267,7 +267,7 @@
 
   /* ---- Setup: the three stages of one activity ------------------------ */
   /* ---- The activity: the three stages and the test come from the shared
-     engine (assets/js/activity-flow.js). This file only says what is specific to
+     engine (assets/js/engine/activity-flow.js). This file only says what is specific to
      numbers: the levels, the concept slides, the examples and the game. ----
      config = {
        toolId, levels: [{ id, name, detail, pool | pools }],

@@ -1,6 +1,6 @@
 'use strict';
 /* Checks: the test of every activity page is built on the standard test (CLAUDE.md, "One
-   question per slide"): the engine's options mode, assets/js/activity-flow-options.js. A page
+   question per slide"): the engine's options mode, assets/js/engine/activity-flow-options.js. A page
    has a test when it loads that engine, a test of its own (a family module
    such as algebra-activity.js), or writes a #screenTest section by hand.
    A page is on the standard when it loads the engine and nothing of its own.
@@ -49,15 +49,15 @@ module.exports = function (ctx) {
 
   /* The standard's randomness is the engine's: it shuffles the questions of the round and the
      options of each question (tecnico.md §2.2.1). A page on the standard may not turn it off. */
-  var roundSrc = fs.readFileSync(path.join(ROOT, 'assets', 'js', 'activity-flow-round.js'), 'utf8');
-  var engineSrc = fs.readFileSync(path.join(ROOT, 'assets', 'js', 'activity-flow-options.js'), 'utf8');
+  var roundSrc = fs.readFileSync(path.join(ROOT, 'assets', 'js', 'engine', 'activity-flow-round.js'), 'utf8');
+  var engineSrc = fs.readFileSync(path.join(ROOT, 'assets', 'js', 'engine', 'activity-flow-options.js'), 'utf8');
   ctx.checks += 1;
   if (!/App\.shuffle\.round\(/.test(roundSrc)) {
-    failures.push('assets/js/activity-flow-round.js: el test ya no baraja la ronda (App.shuffle.round)');
+    failures.push('assets/js/engine/activity-flow-round.js: el test ya no baraja la ronda (App.shuffle.round)');
   }
   ctx.checks += 1;
   if (!/App\.shuffle\.options\(/.test(engineSrc)) {
-    failures.push('assets/js/activity-flow-options.js: el test ya no baraja las opciones (App.shuffle.options)');
+    failures.push('assets/js/engine/activity-flow-options.js: el test ya no baraja las opciones (App.shuffle.options)');
   }
   /* The numbers of a test come out at random (diseno.md §14): a page on the standard must draw
      its questions with a random source. The scripts of the page: its own and the shared ones it loads. */

@@ -2,7 +2,7 @@
    Calculia — Leer fechas
    Two stages, in the flow of the test sheet: 1. the explanation (one card per
    step), 2. the test sheet, where the whole round is on one screen. The stages
-   and the sheet are built by assets/js/activity-flow.js; this file has the
+   and the sheet are built by assets/js/engine/activity-flow.js; this file has the
    dates and the questions. The data is in data.js and the texts in
    strings.<locale>.js.
    ============================================================ */

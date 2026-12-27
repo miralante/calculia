@@ -1,7 +1,7 @@
 /* ============================================================
    Calculia — Stories (reasoning: order in time)
    Data in data.js (DATA.levels). The round (level, bar, stars, end) is the shared
-   one, assets/js/play-round.js; this file has the mechanic.
+   one, assets/js/engine/play-round.js; this file has the mechanic.
    Mechanic: tap the captions in the correct order. A tap out of
    order does not penalize: it just encourages trying again.
    ============================================================ */

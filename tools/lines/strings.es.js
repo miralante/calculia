@@ -13,7 +13,7 @@
     title: '🛤️ Rectas',
     instructionIntro: 'Mira las rectas.',
 
-    /* Textos de la pantalla (los comparte el motor assets/js/activity-flow.js). */
+    /* Textos de la pantalla (los comparte el motor assets/js/engine/activity-flow.js). */
     ui: {
       seeReal: 'Verlas en la vida real',
       realLabel: 'Las rectas están a nuestro alrededor',

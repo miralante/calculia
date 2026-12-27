@@ -359,7 +359,7 @@ button.locked {
 /* The instruction line is always left-aligned, and spans its row so the text starts at the left edge. */
 .instruction { text-align: left; width: 100%; max-width: none; }
 
-/* ---- Visual money (euros drawn with CSS; logic in assets/js/money.js) ---- */
+/* ---- Visual money (euros drawn with CSS; logic in assets/js/families/money/money.js) ---- */
 .money {
   display: inline-flex;
   align-items: center;
@@ -982,7 +982,7 @@ button.money:disabled { cursor: default; }
 .practice-stars { font-size: var(--text-small); letter-spacing: 2px; }
 .practice-done { font-size: var(--text-small); font-weight: 700; background: var(--color-success-soft); color: var(--color-success); border-radius: var(--radius); padding: 2px 12px; margin-top: 4px; }
 
-/* ---- Three-stage flow: the text and the drawing of a stage (assets/js/activity-flow.js) ----
+/* ---- Three-stage flow: the text and the drawing of a stage (assets/js/engine/activity-flow.js) ----
    Moved from activity-flow.css. Only the flow uses these classes (no other tool's markup has them). */
 /* The stage of the drawing of a slide. Its floor is short (72px): a small
    drawing (a formula, a number) must not leave a hole of empty paper between

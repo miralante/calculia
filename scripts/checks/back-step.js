@@ -26,7 +26,7 @@ module.exports = function (ctx) {
 
   /* The shared templates run activities too: a step-back defined there would reach every
      activity built on them. */
-  var sharedDir = path.join(ROOT, 'assets', 'js');
+  var sharedDir = path.join(ROOT, 'assets', 'js', 'engine');
   fs.readdirSync(sharedDir).forEach(function (name) {
     if (/^activity-.*\.js$/.test(name)) scan(path.join(sharedDir, name));
   });

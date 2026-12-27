@@ -1,6 +1,6 @@
 /* ============================================================
    Calculia — Restar: the page starts its activity.
-   The engine is assets/js/mental-math-activity.js; data.js names which activity this is.
+   The engine is assets/js/families/mental-math/mental-math-activity.js; data.js names which activity this is.
    ============================================================ */
 (function () {
   'use strict';

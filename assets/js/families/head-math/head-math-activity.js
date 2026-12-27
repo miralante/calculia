@@ -1,9 +1,9 @@
 /* ============================================================
    Calculia — Cálculo de cabeza: the questions of its three activity pages (head-math-steps,
    head-math-decompose and head-math-divide). Each page names its mode and calls
-   App.headMathActivity.start(mode). The data is in assets/js/head-math-data.js.
+   App.headMathActivity.start(mode). The data is in assets/js/families/head-math/head-math-data.js.
 
-   The test is the standard one of the flow (assets/js/activity-flow-options.js, socratic): this
+   The test is the standard one of the flow (assets/js/engine/activity-flow-options.js, socratic): this
    file makes the operations of a round, their dots and their options. None of the pages has slides:
    'steps' starts at the menu, where the person picks the size of the step, and the other two start
    at the first question.

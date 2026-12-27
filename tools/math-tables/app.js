@@ -31,7 +31,7 @@
   var channel = 'written';   // 'written' | 'audio': how the question reaches the user
   var order = 'random';      // 'sequential' | 'random': the order of the facts in a round
 
-  /* The round, its bar, its stars and its end are the shared ones (assets/js/play-round.js). */
+  /* The round, its bar, its stars and its end are the shared ones (assets/js/engine/play-round.js). */
   var round = App.playRound.create({ toolId: TOOL_ID, items: tablesRound, show: renderQuiz });
 
   function show(element) { element.classList.remove('hidden'); }

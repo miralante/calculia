@@ -18,7 +18,7 @@
   var thousandsSeparator = App.utils.thousandsSeparator;
 
 
-  /* The drawing of digits is shared with tools/operations/ (assets/js/place-value.js). */
+  /* The drawing of digits is shared with tools/operations/ (assets/js/families/numbers/place-value.js). */
   var digits = App.placeValue.digits;
   var paintNumber = App.placeValue.paintNumber;
   var paintSign = App.placeValue.paintSign;

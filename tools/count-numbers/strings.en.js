@@ -413,7 +413,7 @@
     hintCruceDownNueve: 'When the unit goes down, the decimals go to {nines}.',
     hintCruceDownUnidad: 'If the decimals go down to 0, the whole number stays.',
 
-    /* Texts read by the shared drawing of the digits (assets/js/place-value.js). */
+    /* Texts read by the shared drawing of the digits (assets/js/families/numbers/place-value.js). */
     grupoEtq: { 0: '', 1: 'thousands', 2: 'millions', 3: 'billions', 4: 'trillions' },
     leyendaUnidadesTxt: 'ones',
     leyendaDecenasTxt: 'tens',

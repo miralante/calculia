@@ -3,9 +3,9 @@
    Three stages, in the flow of the test: 1. the explanation (the numbers 0 to
    9 as balls in pairs, and the review), 2. the real-life examples, 3. the
    reminder of the rule, and the test, one question at a time, with a closing
-   screen. The stages are built by assets/js/activity-flow.js; this file has the
+   screen. The stages are built by assets/js/engine/activity-flow.js; this file has the
    drawings (real-life pictures) and the questions. The balls, the explanations
-   and the last-digit help are in assets/js/parity-shared.js; the data is in
+   and the last-digit help are in assets/js/families/parity/parity-shared.js; the data is in
    data.js and the texts in strings.<locale>.js.
    ============================================================ */
 (function () {

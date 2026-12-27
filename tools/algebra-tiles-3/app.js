@@ -1,6 +1,6 @@
 /* ============================================================
    Calculia — Las piezas: the page starts its activity.
-   The engine is assets/js/algebra-activity.js; data.js names which activity this is.
+   The engine is assets/js/families/algebra/algebra-activity.js; data.js names which activity this is.
    ============================================================ */
 (function () {
   'use strict';

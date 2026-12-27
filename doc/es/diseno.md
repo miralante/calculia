@@ -127,7 +127,7 @@ propias diapositivas, sus propios ejemplos de la vida real y su propia prueba
 —como *Doblar por la mitad* dentro de *Formas*—. Si comparte la explicación de
 la actividad madre, parece la misma actividad. El motor lo resuelve con
 `intro` y `real` por actividad, y con su propio encabezado (`introHeading`) y
-sus textos (`assets/js/activity-flow.js`); Operaciones y Formas lo hacen así.
+sus textos (`assets/js/engine/activity-flow.js`); Operaciones y Formas lo hacen así.
 
 **Una actividad puede ser solo la teoría o solo la prueba.** Una actividad del
 menú puede no tener ronda (`noTest`): entonces se cierra sola, con su estrella
@@ -141,7 +141,7 @@ los conceptos, la galería y los ejemplos de la vida real) y *Prueba de formas*
 **El botón de debajo de los ejemplos puede ser de la actividad.**
 `realContinue(i, src)` devuelve su texto: la teoría no tiene ninguna prueba que
 empezar, así que su botón dice lo que hace («Terminar →») en vez de «Empezar a
-practicar →» (`assets/js/activity-flow.js`).
+practicar →» (`assets/js/engine/activity-flow.js`).
 
 **El test pregunta a la manera socrática, en toda la suite.** Al fallar, la
 pista sale en el bloque de ayuda, las respuestas quedan ocultas mientras está
@@ -150,12 +150,12 @@ fallar por segunda vez se publica la explicación (`socratic: true` en el
 `app.js` de la actividad y `explanation` en cada pregunta). *Formas*, *Leer
 fechas*, *Rectas*, *¿Cuál dura más?* y *¿Cuánto tarda?* lo hacen así. Una
 pregunta sin explicación propia repite la pista, porque un «La respuesta es: »
-vacío no le dice nada a quien responde (`assets/js/activity-flow-options.js`).
+vacío no le dice nada a quien responde (`assets/js/engine/activity-flow-options.js`).
 
 **La diapositiva no repite el título de la cabecera.** Sobre las diapositivas,
 la línea que nombra la actividad (su icono y su nombre) se omite cuando esa
 actividad es la propia herramienta: la cabecera ya enseña ese título y su
-imagen, y repetirlos rompe la pantalla (`assets/js/activity-flow-options.js`).
+imagen, y repetirlos rompe la pantalla (`assets/js/engine/activity-flow-options.js`).
 
 **Los textos de una subactividad se nombran por su prefijo.** La actividad
 declara `texts` (`'fold'`, `'semejanza'`) y sus textos cuelgan de ese prefijo:
@@ -169,7 +169,7 @@ pregunta sobre una figura («¿qué forma es?», «¿cuántos vértices tiene?»
 es la semejante?») tiene que declarar `testVisuals: true`: sin eso, el flujo
 compartido no la dibuja y la pregunta queda sin figura, que es como si
 preguntara por algo que no está en la pantalla
-(`assets/js/activity-flow-options.js`).
+(`assets/js/engine/activity-flow-options.js`).
 
 **Un ejemplo de semejanza es el mismo objeto dos veces.** Los ejemplos de *Figuras
 semejantes* muestran el objeto grande y el pequeño juntos, porque dos figuras de
@@ -299,7 +299,7 @@ Reglas:
    `btn` primario, como `realContinue` (ver §3.8, *Stage navigation
    outranks transition*).
 
-El flujo lo marca `assets/js/activity-flow.js`: escribe `data-slide-kind`
+El flujo lo marca `assets/js/engine/activity-flow.js`: escribe `data-slide-kind`
 (`static`, `animated` o `game`) en la pantalla de explicación.
 
 > **Estado:** implementada en las 17 actividades que usan el flujo de
@@ -369,7 +369,7 @@ Usa la definición de §3.3 y no tiene una propia.
 
 > **Estado: en curso.** El primer paso está hecho: el registro (`App.actions`) y «Empezar otra vez» viven en `assets/js/actions.js`. El resto de la propuesta, la barra de flujo y el punto único de clic, todavía no existe; su situación actual está al final de esta sección.
 
-Hoy cada botón de flujo se define en un sitio, se muestra en otro y se conecta en un tercero. `assets/js/actions.js` y `assets/js/activity-flow.js` construyen el marcado como cadenas de texto; cada página conecta el clic por id; y `assets/js/suite-chrome.js` mueve los botones marcados con `data-suite-flow-button` a la barra de flujo, llevando la cuenta de su origen (`_suiteOrigin`) con un observador. El icono de la flecha está repetido en varios sitios, y casi todas las páginas cargan `actions.js` aunque solo algunas construyan un botón.
+Hoy cada botón de flujo se define en un sitio, se muestra en otro y se conecta en un tercero. `assets/js/actions.js` y `assets/js/engine/activity-flow.js` construyen el marcado como cadenas de texto; cada página conecta el clic por id; y `assets/js/suite-chrome.js` mueve los botones marcados con `data-suite-flow-button` a la barra de flujo, llevando la cuenta de su origen (`_suiteOrigin`) con un observador. El icono de la flecha está repetido en varios sitios, y casi todas las páginas cargan `actions.js` aunque solo algunas construyan un botón.
 
 La propuesta:
 

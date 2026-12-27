@@ -13,7 +13,7 @@
     title: '🔍 Primes and composites',
     instructionIntro: 'Tap the numbers and see what happens.',
 
-    /* Screen texts (shared by the flow engine, assets/js/activity-flow.js). */
+    /* Screen texts (shared by the flow engine, assets/js/engine/activity-flow.js). */
     ui: {
       seeReal: 'See them in real life',
       realLabel: 'Primes and composites are in everyday life',

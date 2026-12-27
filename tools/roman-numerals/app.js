@@ -2,7 +2,7 @@
    Calculia — Roman numerals (reasoning: read Roman numerals and apply
    them to recognise centuries and real kings and queens).
 
-   Uses the shared activity flow (assets/js/activity-flow.js, mode
+   Uses the shared activity flow (assets/js/engine/activity-flow.js, mode
    'options'), in four stages:
      1. explanation: the symbols I, V, X and the pairs IV, IX, VI, XI,
         one slide each, with ← →;

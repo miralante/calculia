@@ -3,7 +3,7 @@
    Archivo específico del idioma. Mismas claves que strings.en.js.
    Se carga desde index.html según App.i18n.locale().
    ============================================================
-   Flujo (assets/js/activity-flow.js, modo 'options'): explicación
+   Flujo (assets/js/engine/activity-flow.js, modo 'options'): explicación
    (introCard y los símbolos), ejemplos de la vida real (los
    números romanos famosos), recordatorio (la tabla I/V/X y las
    reglas) y test (una pregunta por pantalla). Las claves de

@@ -4,7 +4,7 @@
    drawing: the biggest number of equal groups, the divisors of two numbers,
    the common ones), 2. real life (one example at a time: bags, tiles,
    boxes), 3. test (one question at a time). The stages and the screens are
-   built by assets/js/activity-flow.js; this file has the numbers, the
+   built by assets/js/engine/activity-flow.js; this file has the numbers, the
    drawings and the questions. The texts are in strings.<locale>.js and the
    slides in data.js.
    ============================================================ */

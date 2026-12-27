@@ -413,7 +413,7 @@
     hintCruceDownNueve: 'Cuando la unidad baja, los decimales pasan a {nines}.',
     hintCruceDownUnidad: 'Si los decimales bajan a 0, la unidad se queda.',
 
-    /* Textos que lee el dibujo compartido de las cifras (assets/js/place-value.js). */
+    /* Textos que lee el dibujo compartido de las cifras (assets/js/families/numbers/place-value.js). */
     grupoEtq: { 0: '', 1: 'miles', 2: 'millones', 3: 'mil millones', 4: 'billones' },
     leyendaUnidadesTxt: 'unidades',
     leyendaDecenasTxt: 'decenas',

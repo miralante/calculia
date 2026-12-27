@@ -13,7 +13,7 @@
     title: '🛤️ Lines',
     instructionIntro: 'Look at the lines.',
 
-    /* Screen texts (shared by the flow engine, assets/js/activity-flow.js). */
+    /* Screen texts (shared by the flow engine, assets/js/engine/activity-flow.js). */
     ui: {
       seeReal: 'See them in real life',
       realLabel: 'Lines are all around us',

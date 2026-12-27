@@ -14,7 +14,7 @@
                   mirar la última cifra (100..9999).
 
    Dentro de cada parte los valores no se repiten. Los colores de las bolas
-   están en assets/js/parity-shared.js.
+   están en assets/js/families/parity/parity-shared.js.
    ============================================================ */
 
 var DATA = {

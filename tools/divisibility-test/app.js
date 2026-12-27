@@ -7,7 +7,7 @@
    all). Each question asks which of four two-digit numbers divides exactly by
    the divisor d of the question (2, 3, 5 or 10). The hint is the rule of d;
    the explanation shows the rule and the division of the right number.
-   The stages and the screens are built by assets/js/activity-flow.js (mode
+   The stages and the screens are built by assets/js/engine/activity-flow.js (mode
    'options', skipReal, pairedTest); this file has the drawings and the
    questions. Texts are in strings.<locale>.js, the slides and the divisors in
    data.js.

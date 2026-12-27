@@ -1,6 +1,6 @@
 /* ============================================================
    Calculia — Cuánto dura: the page starts its activity.
-   The engine is assets/js/calendar-activity.js; data.js names which activity this is.
+   The engine is assets/js/families/calendar/calendar-activity.js; data.js names which activity this is.
    ============================================================ */
 (function () {
   'use strict';

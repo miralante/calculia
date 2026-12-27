@@ -3,7 +3,7 @@
    Three stages, in the flow of the test sheet: 1. the concepts (slides
    with a drawing), 2. real life (one example at a time), 3. the test sheet,
    where the whole round is on one screen, as in Formas.
-   The stages and the sheet are built by assets/js/activity-flow.js; this
+   The stages and the sheet are built by assets/js/engine/activity-flow.js; this
    file has the drawings and the questions. The data is in data.js and the
    texts in strings.<locale>.js.
    ============================================================ */

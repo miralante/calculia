@@ -61,7 +61,7 @@
   var case_ = null;           /* current question */
   var attempts = 0;
   var waitingCheck = true;
-  /* The round, its reinforcement, its bar and its end are the shared ones (assets/js/play-round.js).
+  /* The round, its reinforcement, its bar and its end are the shared ones (assets/js/engine/play-round.js).
      The digits of each number come from DATA. They are not shuffled on purpose: the numbers get
      bigger as the round goes on. */
   var round = App.playRound.create({

@@ -10,7 +10,7 @@
 
    Data in data.js (DATA.modes, DATA.levels, DATA.moments).
    The round (level, bar, stars, reinforcement, end) is the shared one,
-   assets/js/play-round.js; this file has the mechanics. All UI text in
+   assets/js/engine/play-round.js; this file has the mechanics. All UI text in
    strings.<locale>.js.
    Mistakes are never punished: 2 attempts, Socratic hint, then
    the right answer is shown and the question is replayed at the

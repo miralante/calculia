@@ -1,7 +1,7 @@
 /* ============================================================
    Calculia — Problemas
    Data and levels in data.js. The questions are generated here from the levels.
-   The three-stage flow (assets/js/activity-flow.js) builds the explanation, the real-life
+   The three-stage flow (assets/js/engine/activity-flow.js) builds the explanation, the real-life
    examples, the menu and the test; the explanation texts are in each activity's strings
    (explain.<id>).
    ============================================================ */

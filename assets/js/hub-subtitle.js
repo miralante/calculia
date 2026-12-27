@@ -4,7 +4,7 @@
    A subactivity page (a page of a hub such as «Álgebra» or «Dinero») titles its header with
    the HUB (the h1 says data-i18n="hubTitle") and names its own activity in the SUBTITLE. The h1
    carries the key of that activity in data-hub-subtitle; this script sets the subtitle from it.
-   Pages whose activity flow names the activity itself (assets/js/activity-flow.js) need no
+   Pages whose activity flow names the activity itself (assets/js/engine/activity-flow.js) need no
    script: the flow reads the same attribute.
 
    App.hubSubtitle.apply() sets the subtitle again from the same attribute. It returns false when

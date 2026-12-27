@@ -2,7 +2,7 @@
    Calculia — Ordering numbers (positives): the data of its four pages (tools/order-positives-*).
 
    levels: from the simplest to any number. Each level says which
-   numbers it draws (`pool`, see assets/js/number-sort.js) and which
+   numbers it draws (`pool`, see assets/js/families/order/number-sort.js) and which
    question types it asks (`types`). A level opens when the one before
    it has a round finished, so the practice goes up one step at a time.
 

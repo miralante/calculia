@@ -13,7 +13,7 @@
     title: '🔍 Primos y compuestos',
     instructionIntro: 'Toca los números y mira qué pasa.',
 
-    /* Textos de la pantalla (los comparte el motor assets/js/activity-flow.js). */
+    /* Textos de la pantalla (los comparte el motor assets/js/engine/activity-flow.js). */
     ui: {
       seeReal: 'Verlos en la vida real',
       realLabel: 'Los primos y los compuestos están en la vida diaria',

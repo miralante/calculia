@@ -3,7 +3,7 @@
    Three stages: 1. the explanation (one card per unit, from the century to
    the second), 2. real life (one example per unit and per month case),
    3. the test, one question per slide ('options' mode). The stages and the
-   test are built by assets/js/activity-flow.js; this file has the drawings
+   test are built by assets/js/engine/activity-flow.js; this file has the drawings
    and the questions. The data is in data.js and the texts in
    strings.<locale>.js.
    ============================================================ */

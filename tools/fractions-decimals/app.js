@@ -1,6 +1,6 @@
 /* ============================================================
    Calculia — Decimales: the page starts its activity.
-   The engine is assets/js/fractions-activity.js; data.js names which activity this is.
+   The engine is assets/js/families/fractions/fractions-activity.js; data.js names which activity this is.
    ============================================================ */
 (function () {
   'use strict';

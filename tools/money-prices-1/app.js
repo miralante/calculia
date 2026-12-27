@@ -1,6 +1,6 @@
 /* ============================================================
    Calculia — Precios: the page starts its activity.
-   The engine is assets/js/money-activity.js; data.js names which activity this is.
+   The engine is assets/js/families/money/money-activity.js; data.js names which activity this is.
    ============================================================ */
 (function () {
   'use strict';

@@ -98,15 +98,15 @@ module.exports = function (ctx) {
   /* timer: it has no questions or options; the person picks a duration and
      the count goes up from zero, so there is nothing to shuffle. */
   var NO_SHUFFLE = ['temperature', 'los-numeros', 'quantities', 'algebra-balance', 'algebra-letters', 'algebra-graphs', 'algebra-two-scales', 'algebra-tiles', 'algebra-growth', 'geometry-angles', 'geometry-sides', 'money-enough', 'money-change', 'money-prices', 'order-numbers', 'order-decimals', 'order-fractions', 'order-negatives', 'order-positives', 'numbers-group', 'common-group', 'time-group', 'timer', 'parity', 'algebra', 'calendar', 'charts', 'fractions-measures', 'fractions-decimal-point', 'geometry', 'head-math', 'measures', 'mental-math', 'money'];
-  /* The family scripts a page loads (algebra-questions.js, parity-group.js) are read as its own code. The
-     scripts of every page (the core and the engines) are not: they say nothing about this one. */
-  var CORE_SCRIPT = /^(utils|i18n|storage|achievements.*|stars-engine|feedback|suite-chrome|tts|carousel|activity-(core|flow.*|family)|actions|shuffle-engine|hub.*|sw-register|locale-.*|prepaint|place-value|money)\.js$/;
+  /* The scripts of its family a page loads (assets/js/families/) are read as its own code, except the
+     drawings that other families borrow: they say nothing about this one. */
+  var BORROWED = /\/(place-value|money)\.js$/;
   function familyCode(slug) {
     var html = fs.readFileSync(path.join(toolsDir, slug, 'index.html'), 'utf8');
-    return (html.match(/src="\.\.\/\.\.\/assets\/js\/[^"\/]+\.js"/g) || []).map(function (src) {
-      return src.slice(src.lastIndexOf('/') + 1, -1);
-    }).filter(function (name) { return !CORE_SCRIPT.test(name); }).map(function (name) {
-      return fs.readFileSync(path.join(ctx.ROOT, 'assets', 'js', name), 'utf8');
+    return (html.match(/src="\.\.\/\.\.\/assets\/js\/families\/[^"]+\.js"/g) || []).map(function (src) {
+      return src.slice(src.indexOf('assets/'), -1);
+    }).filter(function (name) { return !BORROWED.test(name); }).map(function (name) {
+      return fs.readFileSync(path.join(ctx.ROOT, name), 'utf8');
     }).join('\n');
   }
   slugs.forEach(function (slug) {
@@ -116,7 +116,7 @@ module.exports = function (ctx) {
     /* An activity on the options engine (activityFlow.setup, or a family adapter over it) is shuffled by the engine itself
        (activity-flow-round.js), unless it sets keepOrder. */
     var viaEngine = /activityFlow\.setup|activityFamily\.(adapter|menu)\(/.test(appJs) && !/\bkeepOrder\b/.test(appJs) &&
-      /App\.shuffle\.(round|options)\(/.test(fs.readFileSync(path.join(ctx.ROOT, 'assets/js/activity-flow-round.js'), 'utf8'));
+      /App\.shuffle\.(round|options)\(/.test(fs.readFileSync(path.join(ctx.ROOT, 'assets/js/engine/activity-flow-round.js'), 'utf8'));
     if (appJs.indexOf('App.utils.shuffle') === -1 && !viaEngine) {
       failures.push('tools/' + slug + '/app.js: la ronda no llama a App.utils.shuffle ' +
         '(contrato §2.2.1: barajar preguntas u opciones)');

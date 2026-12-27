@@ -2,7 +2,7 @@
    Calculia — Números ordinales: datos.
 
    La actividad usa la plantilla compartida de Calculia
-   (assets/js/activity-flow.js, modo 'options'): explicación con
+   (assets/js/engine/activity-flow.js, modo 'options'): explicación con
    diapositivas, ejemplos de la vida real, recordatorio y un único
    test de una pregunta por pantalla. Este fichero solo guarda los
    datos; los dibujos están en screens.js, las preguntas en app.js y

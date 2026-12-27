@@ -1,5 +1,5 @@
 /* ============================================================
-   Calculia — Contar en grupos: the activity on the shared flow (assets/js/activity-flow.js, mode
+   Calculia — Contar en grupos: the activity on the shared flow (assets/js/engine/activity-flow.js, mode
    'options'): the groups one by one, the groups in real life, the reminder and the menu of the
    three steps, each with its test. The questions and the drawings are in model.js.
    ============================================================ */

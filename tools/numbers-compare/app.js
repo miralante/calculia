@@ -1,6 +1,6 @@
 /* ============================================================
    Calculia — Mayor, menor o igual: the page's activity, on the three-stage flow.
-   Three stages (assets/js/activity-flow.js): the explanation (one card with its rules), the
+   Three stages (assets/js/engine/activity-flow.js): the explanation (one card with its rules), the
    real-life examples (one at a time) and the test ('options': one question per slide, with the
    achievement screen). The questions come from the comparison generator in numbers-model.js;
    the levels in numbers-data.js; the texts in strings.<locale>.js.

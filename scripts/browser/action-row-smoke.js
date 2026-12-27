@@ -1,7 +1,7 @@
 'use strict';
 
 /* Smoke for the action row of the tests (App.activityFlow.actionRowHtml, in
-   assets/js/activity-flow.js). Every activity page with a test that has actions (the options
+   assets/js/engine/activity-flow.js). Every activity page with a test that has actions (the options
    test, or the ordering game) puts each action inside its .round-actions row, and the row
    comes after the question card of its screen: nothing sits above the card.
    Run with: npm run test:action-row

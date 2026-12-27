@@ -2,7 +2,7 @@
    Calculia — Momentos del día
    Three stages: 1. the explanation (one slide per part of the day), 2. real
    life (one everyday moment at a time), 3. the test, one question per slide.
-   The stages and the test are built by assets/js/activity-flow.js; this file
+   The stages and the test are built by assets/js/engine/activity-flow.js; this file
    has the questions. The data is in data.js and the texts in strings.<locale>.js.
    ============================================================ */
 (function () {

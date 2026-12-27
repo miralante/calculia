@@ -1,6 +1,6 @@
 /* ============================================================
    Calculia — Escala
-   The flow is the shared one (assets/js/activity-flow.js, test 'options'):
+   The flow is the shared one (assets/js/engine/activity-flow.js, test 'options'):
    the four ideas, the real-life examples, a menu of activities with levels,
    and a socratic test with a reinforcement at the end of each round. What is
    specific here is the ruler, the gauge and the plan drawings, and the question

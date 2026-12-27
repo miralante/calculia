@@ -1,6 +1,6 @@
 ﻿/* ============================================================
    Calculia — Los Números
-   Three-stage activity flow (assets/js/activity-flow.js), test 'gallery':
+   Three-stage activity flow (assets/js/engine/activity-flow.js), test 'gallery':
    the explanation only, one card at a time with ← and →. On the last
    card the button «Empezar a practicar» opens the practice: the two
    games of practice.js (the names and the sets). The practice gives

@@ -57,7 +57,7 @@
     introCountTriangleText: 'The small squares cut by the diagonal are halves. Two halves make one whole.',
     introSolidTitle: 'Solid',
     introSolidText: 'It is not flat. You can hold it, like a ball.',
-    /* Screen texts (shared by the flow engine, assets/js/activity-flow.js). */
+    /* Screen texts (shared by the flow engine, assets/js/engine/activity-flow.js). */
     ui: {
       seeReal: 'See it in real life',
       realLabel: 'Shapes are all around us',

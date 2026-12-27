@@ -32,9 +32,11 @@ calculia/
 │   ├── js/tts.js          #   window.App.tts
 │   ├── js/storage.js      #   window.App.storage
 │   ├── js/feedback.js     #   window.App.feedback
-│   ├── js/money.js       #   window.App.dinero (usado por El Monedero)
 │   ├── js/actions.js      #   window.App.actions (registro de los botones de acción: «Empezar otra vez»)
-│   ├── js/number-sort.js  #   window.App.numberSort (las actividades de ordenar)
+│   ├── js/                #   (en su raíz: lo que puede cargar cualquier página y las copias comunes de la suite)
+│   ├── js/engine/         #   los motores de las actividades: activity-flow*, activity-family, activity-core, play-round
+│   ├── js/families/<f>/   #   los datos, el modelo y el adaptador que comparten las páginas de una familia (algebra, money, order…)
+│   ├── js/strings/<g>/    #   los textos que comparten varias páginas
 │   ├── fonts/              #   woff2 autoalojadas (Atkinson Hyperlegible, Nunito)
 │   └── img/logo.svg       #   icono de la app (también icono PWA)
 ├── tools/<slug>/          # Nivel 2: una carpeta por ACTIVIDAD (28 en total)
@@ -101,7 +103,7 @@ estás mirando.
 Cada test pone sus botones de acción («Otra ronda →», «← Volver al menú»,
 «Repasar…») en una fila **debajo de la tarjeta de la pregunta**, nunca encima.
 La fila se construye en un único sitio, `actionRowHtml(actions)` en
-`assets/js/activity-flow.js`:
+`assets/js/engine/activity-flow.js`:
 
 ```js
 App.activityFlow.actionRowHtml([
@@ -118,10 +120,10 @@ principal de la pregunta (`#btnNext`, `#orderCheck`) queda fuera de ella.
 
 Quién la usa:
 
-- el test de opciones (`assets/js/activity-flow-options.js`, `testOptionsHtml`):
+- el test de opciones (`assets/js/engine/activity-flow-options.js`, `testOptionsHtml`):
   «Otra ronda» y «← Volver al menú» cuando el menú va primero; si no, el botón
   de repasar; el «Repasar la regla» de la regla va el último;
-- el juego de ordenar (`assets/js/number-sort-game.js`, `MARKUP`): «Otra ronda»
+- el juego de ordenar (`assets/js/families/order/number-sort-game.js`, `MARKUP`): «Otra ronda»
   y «← Repasar la explicación». Ese archivo construye su marcado al cargarse, por
   eso las cuatro páginas de ordenar cargan `activity-flow.js` antes que él.
 
@@ -129,7 +131,7 @@ Orden: «Otra ronda» primero (el paso siguiente), «← Volver al menú» segun
 de repasar el último (la salida secundaria hacia la explicación).
 
 Fuera de la fila, a propósito: el juego de agrupar de Pares e impares (`tools/parity-group-basic` y
-`tools/parity-group-big`, código compartido en `assets/js/parity-group.js`) tiene
+`tools/parity-group-big`, código compartido en `assets/js/families/parity/parity-group.js`) tiene
 un único botón principal, ya debajo de su respuesta; y los botones de las
 diapositivas de explicación (`introBack`) pertenecen a la explicación, no a un test.
 
@@ -160,14 +162,14 @@ compartido bajo `assets/js/`, no en la carpeta de una actividad. Pares e impares
 es la primera división: `tools/parity/` es el hub (3 tarjetas desde `data.js`),
 `tools/parity-learn/` es «Conoce» (una actividad con su explicación y su test), y
 `tools/parity-group-basic/` y `tools/parity-group-big/` son el juego de agrupar,
-ambos sobre `assets/js/parity-group.js`. Sus piezas compartidas son
-`assets/js/parity-shared.js` (colores, palabras, puntos, el texto de la
+ambos sobre `assets/js/families/parity/parity-group.js`. Sus piezas compartidas son
+`assets/js/families/parity/parity-shared.js` (colores, palabras, puntos, el texto de la
 explicación) y `assets/css/parity.css`. Lo comprueban `npm run test:parity-split`
 (`scripts/browser/parity-split-test.js`) y `npm run test:parity-ui`.
 
-Álgebra sigue el mismo esquema con siete actividades. El hub es tools/algebra/ y cada actividad tiene su página (tools/algebra-balance/ y las otras seis). El motor, los datos y los dibujos compartidos están en assets/js/algebra-*.js y assets/css/algebra.css; la clave de progreso sigue siendo algebra. El Calendario sigue el mismo esquema con cuatro actividades: el hub es tools/calendar/ y las páginas son tools/calendar-*/, con assets/js/calendar-*.js y assets/css/calendar.css compartidos. Datos y gráficos sigue el mismo esquema con nueve actividades: el hub es tools/charts/ y las páginas son tools/charts-*/, con assets/js/charts-*.js y assets/css/charts.css compartidos. Fracciones sigue el mismo esquema con tres actividades: el hub es tools/fractions-measures/ y las páginas son tools/fractions-parts/, fractions-decimals/ y fractions-decimal-point/, con assets/js/fractions-*.js y assets/css/fractions.css compartidos. Geometría sigue el mismo esquema con dos actividades: el hub es tools/geometry/ y las páginas son tools/geometry-angles/ y tools/geometry-sides/, con assets/js/geometry-activity.js y assets/js/geometry-data.js compartidos. Cálculo de cabeza sigue el mismo esquema con tres modos: el hub es tools/head-math/ y las páginas son tools/head-math-steps/, head-math-decompose/ y head-math-divide/, con assets/js/head-math-activity.js y assets/js/head-math-data.js compartidos. Medidas sigue el mismo esquema con dos actividades: el hub es tools/measures/ y las páginas son tools/measures-basics/ y tools/measures-ladder/, con assets/js/measures-activity.js y assets/js/measures-data.js compartidos. Cálculo mental (mental-math) sigue el mismo esquema con cuatro actividades: el hub es tools/mental-math/ y las páginas son tools/mental-math-anchors/, tools/mental-math-subtract/, tools/mental-math-head/ y tools/mental-math-groups/. Las tres páginas planas comparten assets/js/mental-math-activity.js y assets/js/mental-math-model.js, y comparten assets/js/mental-math-data.js y assets/css/mental-math.css. Dinero (money) sigue el mismo esquema con tres actividades: el hub es tools/money/ y las páginas son tools/money-enough/, tools/money-change/ y tools/money-prices/. Comparten assets/js/money-activity.js, assets/js/money-data.js y assets/css/money.css. Números (numbers) tiene dos actividades y no tiene hub: sus páginas son tools/numbers-units/ y tools/numbers-compare/, que enlazan directamente los hubs de grupo tools/numbers-group/ y tools/order-numbers/. Comparten assets/js/numbers-model.js, assets/js/numbers-typing.js, assets/js/numbers-counter.js, assets/js/numbers-data.js y assets/css/numbers.css.
+Álgebra sigue el mismo esquema con siete actividades. El hub es tools/algebra/ y cada actividad tiene su página (tools/algebra-balance/ y las otras seis). El motor, los datos y los dibujos compartidos están en assets/js/families/algebra/ y assets/css/algebra.css; la clave de progreso sigue siendo algebra. El Calendario sigue el mismo esquema con cuatro actividades: el hub es tools/calendar/ y las páginas son tools/calendar-*/, con assets/js/families/calendar/ y assets/css/calendar.css compartidos. Datos y gráficos sigue el mismo esquema con nueve actividades: el hub es tools/charts/ y las páginas son tools/charts-*/, con assets/js/families/charts/ y assets/css/charts.css compartidos. Fracciones sigue el mismo esquema con tres actividades: el hub es tools/fractions-measures/ y las páginas son tools/fractions-parts/, fractions-decimals/ y fractions-decimal-point/, con assets/js/families/fractions/ y assets/css/fractions.css compartidos. Geometría sigue el mismo esquema con dos actividades: el hub es tools/geometry/ y las páginas son tools/geometry-angles/ y tools/geometry-sides/, con assets/js/families/geometry/geometry-activity.js y assets/js/families/geometry/geometry-data.js compartidos. Cálculo de cabeza sigue el mismo esquema con tres modos: el hub es tools/head-math/ y las páginas son tools/head-math-steps/, head-math-decompose/ y head-math-divide/, con assets/js/families/head-math/head-math-activity.js y assets/js/families/head-math/head-math-data.js compartidos. Medidas sigue el mismo esquema con dos actividades: el hub es tools/measures/ y las páginas son tools/measures-basics/ y tools/measures-ladder/, con assets/js/families/measures/measures-activity.js y assets/js/families/measures/measures-data.js compartidos. Cálculo mental (mental-math) sigue el mismo esquema con cuatro actividades: el hub es tools/mental-math/ y las páginas son tools/mental-math-anchors/, tools/mental-math-subtract/, tools/mental-math-head/ y tools/mental-math-groups/. Las tres páginas planas comparten assets/js/families/mental-math/mental-math-activity.js y assets/js/families/mental-math/mental-math-model.js, y comparten assets/js/families/mental-math/mental-math-data.js y assets/css/mental-math.css. Dinero (money) sigue el mismo esquema con tres actividades: el hub es tools/money/ y las páginas son tools/money-enough/, tools/money-change/ y tools/money-prices/. Comparten assets/js/families/money/money-activity.js, assets/js/families/money/money-data.js y assets/css/money.css. Números (numbers) tiene dos actividades y no tiene hub: sus páginas son tools/numbers-units/ y tools/numbers-compare/, que enlazan directamente los hubs de grupo tools/numbers-group/ y tools/order-numbers/. Comparten assets/js/families/numbers/numbers-model.js, assets/js/families/numbers/numbers-typing.js, assets/js/families/numbers/numbers-counter.js, assets/js/families/numbers/numbers-data.js y assets/css/numbers.css.
 
-**Lo que comparten las páginas de una familia.** El `data.js` de una página solo dice qué actividad y qué nivel es; los datos están en `assets/js/<familia>-data.js`. Los textos están en `assets/js/strings/<grupo>/strings.<idioma>.js`, y la página carga de ahí los dos idiomas en lugar de tener su propio par. `scripts/checks/structure.js` falla si dos páginas tienen el mismo fichero de textos, si un grupo tiene menos de dos páginas o si una página tiene las dos cosas. Un fichero nuevo se añade a `sw.js` con `node scripts/dev/sync-sw-files.js`.
+**Lo que comparten las páginas de una familia.** El `data.js` de una página solo dice qué actividad y qué nivel es; los datos están en `assets/js/families/<familia>/<familia>-data.js`. Los textos están en `assets/js/strings/<grupo>/strings.<idioma>.js`, y la página carga de ahí los dos idiomas en lugar de tener su propio par. `scripts/checks/structure.js` falla si dos páginas tienen el mismo fichero de textos, si un grupo tiene menos de dos páginas o si una página tiene las dos cosas. Un fichero nuevo se añade a `sw.js` con `node scripts/dev/sync-sw-files.js`.
 
 #### Módulos propios de Calculia
 
@@ -302,7 +304,7 @@ Su cableado es `App.utils.bindCarousel` y `App.utils.wrapIndex` en `utils.js`.
 La comprobación 18 (`scripts/checks/design.js`) rechaza una copia de esas reglas
 en el `styles.css` de una actividad. Ver [diseno.md](diseno.md) §3.3.
 
-#### 2.2.3 Flujo de tres etapas (`assets/js/activity-flow.js`)
+#### 2.2.3 Flujo de tres etapas (`assets/js/engine/activity-flow.js`)
 
 Las actividades con explicación en diapositivas, vida real y test
 (`App.activityFlow`) no repiten el flujo: `app.js` aporta sus datos,
@@ -329,7 +331,7 @@ respuestas quedan ocultas y «Entendido» las devuelve para poder volver a
 intentar; al fallar por segunda vez se publica la explicación. Por eso cada
 pregunta necesita su `explanation`: una pregunta sin ella repetiría la pista,
 porque un «La respuesta es: » vacío no le dice nada a quien responde
-(`assets/js/activity-flow-judge.js`).
+(`assets/js/engine/activity-flow-judge.js`).
 
 Las actividades de orden (`order-*`) usan las etapas del motor a través de
 `App.numberSort.startLevel`; su práctica es el juego de ordenar
@@ -367,7 +369,7 @@ Una actividad sin etapa de vida real usa el mismo modo:
 
 #### 2.2.3.2 Una pregunta por diapositiva, y la pantalla de logro
 
-Cada prueba muestra **una pregunta por diapositiva** (el modo `'options'` de `assets/js/activity-flow-options.js`). La explicación, los ejemplos de vida real y la prueba son las mismas tres etapas en toda actividad. La prueba es una diapositiva por pregunta, cada una con su propia comprobación, y la ronda termina en la pantalla de logro. El antiguo modo `sheet`, que mostraba la ronda entera en una página, fue sustituido por `'options'`. Desde entonces, `date-format`, `lines`, `primes`, `time-convert`, `shapes`, `time-compare` y `time-durations` también usan `'options'`, y ninguna actividad usa `test: 'sheet'`.
+Cada prueba muestra **una pregunta por diapositiva** (el modo `'options'` de `assets/js/engine/activity-flow-options.js`). La explicación, los ejemplos de vida real y la prueba son las mismas tres etapas en toda actividad. La prueba es una diapositiva por pregunta, cada una con su propia comprobación, y la ronda termina en la pantalla de logro. El antiguo modo `sheet`, que mostraba la ronda entera en una página, fue sustituido por `'options'`. Desde entonces, `date-format`, `lines`, `primes`, `time-convert`, `shapes`, `time-compare` y `time-durations` también usan `'options'`, y ninguna actividad usa `test: 'sheet'`.
 
 La pantalla de logro es la única pantalla de cierre de una ronda. Cada ronda termina en la pantalla de logro (`App.feedback.celebrate`; el bloque de la suite está en `assets/js/feedback.js`, y el canónico en `apptonomia/scripts/suite/celebrate.js`): una felicitación, la línea de progreso (`App.feedback.starsGoal`) y el botón **«A por más»**, que empieza otra ronda. No hay temporizador ni pantalla final aparte (`screenEnd`, `screenFinish`, `endNextStep`, `#endSummary`): no volver a introducirlos. La cabecera «← Volver» sigue siendo la única salida. Los flujos dan esta pantalla gratis: `activity-flow-round.js` y `activity-flow-gallery.js` cierran con ella. Una actividad escrita a mano cierra su ronda con `App.activityCore.celebrate(progress, toolId, clave, again)`; `again` empieza la ronda siguiente con «A por más».
 
@@ -527,7 +529,7 @@ el del flujo.
 
 `puzzle`, `stories`, `clock`, `quantities` (escribir números, colocar los puntos) y
 `math-tables` (escribir el resultado) tienen una mecánica propia. Su ronda es la compartida,
-`assets/js/play-round.js`: `App.playRound.create({ toolId, levels?, items, show, reinforce? })`.
+`assets/js/engine/play-round.js`: `App.playRound.create({ toolId, levels?, items, show, reinforce? })`.
 
 - **El módulo** tiene el progreso guardado, el nivel (uno más por cada ronda
   terminada, o el que la página nombra en `round.start({ id })` cuando lo elige la persona), la barra, las estrellas, «Siguiente», el refuerzo y la pantalla de

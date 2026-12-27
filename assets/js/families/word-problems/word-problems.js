@@ -1,7 +1,7 @@
 /* ============================================================
    Calculia — Word problems: the questions of «Resuelve problemas» (adding, subtracting,
    multiplying, dividing) and of «Factorización». The page does not run its own test: the
-   three-stage flow (assets/js/activity-flow.js) builds it, in the options mode of the
+   three-stage flow (assets/js/engine/activity-flow.js) builds it, in the options mode of the
    standard test. This file gives the flow what these pages share: the statement (from
    strings.<locale>.js, problems.<id>, filled with the numbers of data.js), the hint, the
    explanation and the answer, typed or chosen.

@@ -2,9 +2,9 @@
    Calculia — El Calendario: the shared activity engine.
    Used by the four activity pages (the folders tools/calendar-week, calendar-months,
    calendar-seasons and calendar-units). Each page names its activity and calls
-   App.calendarActivity.start(id). The data is in assets/js/calendar-data.js.
+   App.calendarActivity.start(id). The data is in assets/js/families/calendar/calendar-data.js.
 
-   The three-stage flow (assets/js/activity-flow.js) builds the explanation, the real-life
+   The three-stage flow (assets/js/engine/activity-flow.js) builds the explanation, the real-life
    examples and the test ('options': one question per slide, with the achievement screen).
    The explanation texts are in each page's strings (explain.<id>).
    ============================================================ */

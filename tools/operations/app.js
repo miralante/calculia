@@ -2,7 +2,7 @@
    Calculia — Cuentas grandes
    Data and levels in data.js. Shared modules in assets/js/.
    Questions are generated on the fly based on the level type.
-   The six activities run on the three-stage flow (assets/js/activity-flow.js):
+   The six activities run on the three-stage flow (assets/js/engine/activity-flow.js):
    five are test only; Cuentas rápidas (placevalue) also has its explanation and
    its real-life examples.
    ============================================================ */
@@ -117,7 +117,7 @@
   }
 
   /* ---- Digits by place (for «Cuentas rápidas de los números») ----
-     The drawing of the digits is shared with tools/numbers/ (assets/js/place-value.js). */
+     The drawing of the digits is shared with tools/numbers/ (assets/js/families/numbers/place-value.js). */
   var paintNumber = App.placeValue.paintNumber;
   var paintSign = App.placeValue.paintSign;
   var repeatHtml = App.placeValue.repeat;

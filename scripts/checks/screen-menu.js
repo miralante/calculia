@@ -33,7 +33,7 @@ module.exports = function (ctx) {
      constant it names). Each entry has one picto; the bracket is matched so that the pictos of
      other lists in the file are not counted. */
   function activityEntries(src) {
-    /* A page with a menu built from its data (assets/js/activity-family.js). */
+    /* A page with a menu built from its data (assets/js/engine/activity-family.js). */
     if (/App\.activityFamily\.menu\(/.test(src)) return 2;
     var m = src.match(/\bactivities\s*:\s*(\[|[A-Za-z_]\w*)/);
     if (!m) return 0;

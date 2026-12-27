@@ -1,7 +1,7 @@
 /* ============================================================
    Calculia — Puzzle (reasoning: spatial orientation)
    Data in data.js (DATA.levels). The round (level, bar, stars, end) is the shared
-   one, assets/js/play-round.js; this file has the mechanic.
+   one, assets/js/engine/play-round.js; this file has the mechanic.
    Mechanic: tap a piece and then its correct spot on the board,
    looking at the model. If the spot is wrong, the piece returns
    to the tray: it is never lost or punished.

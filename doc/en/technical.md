@@ -32,9 +32,11 @@ calculia/
 │   ├── js/tts.js          #   window.App.tts
 │   ├── js/storage.js      #   window.App.storage
 │   ├── js/feedback.js     #   window.App.feedback
-│   ├── js/money.js       #   window.App.dinero (used by The Wallet)
 │   ├── js/actions.js      #   window.App.actions (registry of the action buttons: "Start over")
-│   ├── js/number-sort.js  #   window.App.numberSort (the ordering activities)
+│   ├── js/                #   (its root: what every page may load, and the copies shared with the suite)
+│   ├── js/engine/         #   the engines of the activities: activity-flow*, activity-family, activity-core, play-round
+│   ├── js/families/<f>/   #   the data, model and adapter that the pages of one family share (algebra, money, order…)
+│   ├── js/strings/<g>/    #   the texts that several pages share
 │   ├── fonts/              #   self-hosted woff2 (Atkinson Hyperlegible, Nunito)
 │   └── img/logo.svg       #   app icon (also the PWA icon)
 ├── tools/<slug>/          # Level 2: one folder per ACTIVITY (30 total)
@@ -99,7 +101,7 @@ obviously used by one activity you're looking at.
 Every test puts its action buttons (**Otra ronda →**, **← Volver al menú**,
 **Repasar…**) in one row **below the question card**, never above it. The
 row is built in one place, `actionRowHtml(actions)` in
-`assets/js/activity-flow.js`:
+`assets/js/engine/activity-flow.js`:
 
 ```js
 App.activityFlow.actionRowHtml([
@@ -116,10 +118,10 @@ primary button of the question (`#btnNext`, `#orderCheck`) stays outside it.
 
 Who uses it:
 
-- the options test (`assets/js/activity-flow-options.js`, `testOptionsHtml`):
+- the options test (`assets/js/engine/activity-flow-options.js`, `testOptionsHtml`):
   «Otra ronda» and «← Volver al menú» when the menu comes first, otherwise the
   review button; the rule's review («Repasar la regla») comes last;
-- the ordering game (`assets/js/number-sort-game.js`, `MARKUP`): «Otra ronda»
+- the ordering game (`assets/js/families/order/number-sort-game.js`, `MARKUP`): «Otra ronda»
   and «← Repasar la explicación». That file builds its markup when it loads, so
   the four ordering pages load `activity-flow.js` before it.
 
@@ -127,7 +129,7 @@ Order: «Otra ronda» first (the next step), «← Volver al menú» second, and
 review last (the secondary way out to the explanation).
 
 Not on the row, on purpose: the sets game of Pares e impares (`tools/parity-group-basic` and `tools/parity-group-big`,
-shared code in `assets/js/parity-group.js`) has one primary button, already below
+shared code in `assets/js/families/parity/parity-group.js`) has one primary button, already below
 its response; and the buttons of the explanation slides (`introBack`) belong to the
 explanation, not to a test.
 
@@ -156,15 +158,15 @@ that share code keep it in a shared module under `assets/js/`, not in one
 activity's folder. Pares e impares is the first split: `tools/parity/` is the hub
 (3 cards from `data.js`), `tools/parity-learn/` is «Conoce» (a single activity
 with its explanation and test), and `tools/parity-group-basic/` and
-`tools/parity-group-big/` are the sets game, both on `assets/js/parity-group.js`.
-Its shared pieces are `assets/js/parity-shared.js` (colours, words, dots, the
+`tools/parity-group-big/` are the sets game, both on `assets/js/families/parity/parity-group.js`.
+Its shared pieces are `assets/js/families/parity/parity-shared.js` (colours, words, dots, the
 explanation text) and `assets/css/parity.css`. Checked by
 `npm run test:parity-split` (`scripts/browser/parity-split-test.js`) and
 `npm run test:parity-ui`.
 
-Álgebra follows the same scheme with seven activities. The hub is tools/algebra/ and each activity has its own page (tools/algebra-balance/ and the other six). The shared engine, data and drawings are in assets/js/algebra-*.js and assets/css/algebra.css; the progress key stays algebra. El Calendario follows the same scheme with four activities: the hub is tools/calendar/ and the pages are tools/calendar-*/, sharing assets/js/calendar-*.js and assets/css/calendar.css. Datos y gráficos follows the same scheme with nine activities: the hub is tools/charts/ and the pages are tools/charts-*/, sharing assets/js/charts-*.js and assets/css/charts.css. Fracciones follows the same scheme with three activities: the hub is tools/fractions-measures/ and the pages are tools/fractions-parts/, fractions-decimals/ and fractions-decimal-point/, sharing assets/js/fractions-*.js and assets/css/fractions.css. Geometry follows the same scheme with two activities: the hub is tools/geometry/ and the pages are tools/geometry-angles/ and tools/geometry-sides/, sharing assets/js/geometry-activity.js and assets/js/geometry-data.js. Cálculo de cabeza follows the same scheme with three modes: the hub is tools/head-math/ and the pages are tools/head-math-steps/, head-math-decompose/ and head-math-divide/, sharing assets/js/head-math-activity.js and assets/js/head-math-data.js. Medidas follows the same scheme with two activities: the hub is tools/measures/ and the pages are tools/measures-basics/ and tools/measures-ladder/, sharing assets/js/measures-activity.js and assets/js/measures-data.js. Mental math (mental-math) follows the same scheme with four activities: the hub is tools/mental-math/ and the pages are tools/mental-math-anchors/, tools/mental-math-subtract/, tools/mental-math-head/ and tools/mental-math-groups/. The three flat pages share assets/js/mental-math-activity.js and assets/js/mental-math-model.js, and they share assets/js/mental-math-data.js and assets/css/mental-math.css. Money (money) follows the same scheme with three activities: the hub is tools/money/ and the pages are tools/money-enough/, tools/money-change/ and tools/money-prices/. They share assets/js/money-activity.js, assets/js/money-data.js and assets/css/money.css. Numbers (numbers) has two activities and no hub: its pages are tools/numbers-units/ and tools/numbers-compare/, listed directly by the group hubs tools/numbers-group/ and tools/order-numbers/. They share assets/js/numbers-model.js, assets/js/numbers-typing.js, assets/js/numbers-counter.js, assets/js/numbers-data.js and assets/css/numbers.css.
+Álgebra follows the same scheme with seven activities. The hub is tools/algebra/ and each activity has its own page (tools/algebra-balance/ and the other six). The shared engine, data and drawings are in assets/js/families/algebra/ and assets/css/algebra.css; the progress key stays algebra. El Calendario follows the same scheme with four activities: the hub is tools/calendar/ and the pages are tools/calendar-*/, sharing assets/js/families/calendar/ and assets/css/calendar.css. Datos y gráficos follows the same scheme with nine activities: the hub is tools/charts/ and the pages are tools/charts-*/, sharing assets/js/families/charts/ and assets/css/charts.css. Fracciones follows the same scheme with three activities: the hub is tools/fractions-measures/ and the pages are tools/fractions-parts/, fractions-decimals/ and fractions-decimal-point/, sharing assets/js/families/fractions/ and assets/css/fractions.css. Geometry follows the same scheme with two activities: the hub is tools/geometry/ and the pages are tools/geometry-angles/ and tools/geometry-sides/, sharing assets/js/families/geometry/geometry-activity.js and assets/js/families/geometry/geometry-data.js. Cálculo de cabeza follows the same scheme with three modes: the hub is tools/head-math/ and the pages are tools/head-math-steps/, head-math-decompose/ and head-math-divide/, sharing assets/js/families/head-math/head-math-activity.js and assets/js/families/head-math/head-math-data.js. Medidas follows the same scheme with two activities: the hub is tools/measures/ and the pages are tools/measures-basics/ and tools/measures-ladder/, sharing assets/js/families/measures/measures-activity.js and assets/js/families/measures/measures-data.js. Mental math (mental-math) follows the same scheme with four activities: the hub is tools/mental-math/ and the pages are tools/mental-math-anchors/, tools/mental-math-subtract/, tools/mental-math-head/ and tools/mental-math-groups/. The three flat pages share assets/js/families/mental-math/mental-math-activity.js and assets/js/families/mental-math/mental-math-model.js, and they share assets/js/families/mental-math/mental-math-data.js and assets/css/mental-math.css. Money (money) follows the same scheme with three activities: the hub is tools/money/ and the pages are tools/money-enough/, tools/money-change/ and tools/money-prices/. They share assets/js/families/money/money-activity.js, assets/js/families/money/money-data.js and assets/css/money.css. Numbers (numbers) has two activities and no hub: its pages are tools/numbers-units/ and tools/numbers-compare/, listed directly by the group hubs tools/numbers-group/ and tools/order-numbers/. They share assets/js/families/numbers/numbers-model.js, assets/js/families/numbers/numbers-typing.js, assets/js/families/numbers/numbers-counter.js, assets/js/families/numbers/numbers-data.js and assets/css/numbers.css.
 
-**What the pages of a family share.** A page's `data.js` only says which activity and level it is; the data is in `assets/js/<family>-data.js`. The texts are in `assets/js/strings/<group>/strings.<locale>.js`, and the page loads both locales from there instead of having its own pair. `scripts/checks/structure.js` fails when two pages hold the same strings file, when a group has fewer than two pages, or when a page has both. A new file goes into `sw.js` with `node scripts/dev/sync-sw-files.js`.
+**What the pages of a family share.** A page's `data.js` only says which activity and level it is; the data is in `assets/js/families/<family>/<family>-data.js`. The texts are in `assets/js/strings/<group>/strings.<locale>.js`, and the page loads both locales from there instead of having its own pair. `scripts/checks/structure.js` fails when two pages hold the same strings file, when a group has fewer than two pages, or when a page has both. A new file goes into `sw.js` with `node scripts/dev/sync-sw-files.js`.
 
 #### Calculia's own modules
 
@@ -295,7 +297,7 @@ once, in the suite template's `assets/css/suite-base.css` (`.carousel-*`, `.intr
 (`scripts/checks/design.js`) rejects a copy of those rules in an activity's
 `styles.css`. See [design.md](design.md) §3.3.
 
-#### 2.2.3 Three-stage flow (`assets/js/activity-flow.js`)
+#### 2.2.3 Three-stage flow (`assets/js/engine/activity-flow.js`)
 
 Activities with explanation slides, real life and a test
 (`App.activityFlow`) do not repeat the flow: `app.js` supplies its data,
@@ -321,7 +323,7 @@ block, the answers hide and «Understood» brings them back to try again; on the
 second wrong try the explanation is published. That is why every question needs
 its `explanation`: a question without one would repeat the hint, because an
 empty «the answer is: » says nothing to the person answering
-(`assets/js/activity-flow-judge.js`).
+(`assets/js/engine/activity-flow-judge.js`).
 
 The order activities (`order-*`) use the stages of the engine through
 `App.numberSort.startLevel`; their practice is the ordering game
@@ -356,7 +358,7 @@ An activity without a real-life stage uses the same mode:
 
 #### 2.2.3.2 One question per slide, and the achievement screen
 
-Every test shows **one question per slide** (the `'options'` mode of `assets/js/activity-flow-options.js`). The explanation, the real-life examples and the test are the same three stages in every activity. The test is a slide per question, each with its own check, and the round ends on the achievement screen. The former `sheet` mode, which showed the whole round on one page, was replaced by `'options'`. Since then, `date-format`, `lines`, `primes`, `time-convert`, `shapes`, `time-compare` and `time-durations` also use `'options'`, and no activity uses `test: 'sheet'`.
+Every test shows **one question per slide** (the `'options'` mode of `assets/js/engine/activity-flow-options.js`). The explanation, the real-life examples and the test are the same three stages in every activity. The test is a slide per question, each with its own check, and the round ends on the achievement screen. The former `sheet` mode, which showed the whole round on one page, was replaced by `'options'`. Since then, `date-format`, `lines`, `primes`, `time-convert`, `shapes`, `time-compare` and `time-durations` also use `'options'`, and no activity uses `test: 'sheet'`.
 
 The achievement screen is the only closing screen of a round. Each round ends with the achievement screen (`App.feedback.celebrate`; the suite block is in `assets/js/feedback.js`, canonical in `apptonomia/scripts/suite/celebrate.js`): a congratulation, the progress line (`App.feedback.starsGoal`), and the button **«A por más»**, which starts another round. There is no timer and no separate end screen (`screenEnd`, `screenFinish`, `endNextStep`, `#endSummary`): do not reintroduce them. The header «← Volver» stays as the only exit. The flows give this screen for free: `activity-flow-round.js` and `activity-flow-gallery.js` close with it. A hand-written activity closes its round with `App.activityCore.celebrate(progress, toolId, key, again)`; `again` starts the next round on «A por más».
 
@@ -500,7 +502,7 @@ reinforcement is the flow's.
 
 `puzzle`, `stories`, `clock`, `quantities` (writing numbers, placing the points) and
 `math-tables` (typing the result) have a mechanic of their own. Their round is the shared
-one, `assets/js/play-round.js`: `App.playRound.create({ toolId, levels?, items, show, reinforce? })`.
+one, `assets/js/engine/play-round.js`: `App.playRound.create({ toolId, levels?, items, show, reinforce? })`.
 
 - **The module** has the saved progress, the level (one more for each finished
   round, or the one the page names in `round.start({ id })` when the person picks it), the bar, the stars, «Siguiente», the reinforcement and the achievement

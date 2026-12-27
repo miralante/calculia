@@ -3,8 +3,8 @@
 
    The round draws its numbers from range.min to range.max: the basic
    ones, from 0 to 9 (one digit, so no last-digit help). The balls and
-   the explanations are in assets/js/parity-shared.js; the game is in
-   assets/js/parity-group.js.
+   the explanations are in assets/js/families/parity/parity-shared.js; the game is in
+   assets/js/families/parity/parity-group.js.
    ============================================================ */
 
 var DATA = {

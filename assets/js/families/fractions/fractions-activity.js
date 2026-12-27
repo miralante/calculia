@@ -4,13 +4,13 @@
    fractions-decimal-point). Each page names its activity and calls
    App.fractionsActivity.start(id).
 
-   The three-stage flow (assets/js/activity-flow.js) builds the explanation, the real-life
+   The three-stage flow (assets/js/engine/activity-flow.js) builds the explanation, the real-life
    examples and the test ('options': one question per slide, with the achievement screen).
    The comma exercise (activity 'coma') has no explanation: it is the page's own practice,
    shown on its own screen through the flow's ownTest.
 
-   The data is in assets/js/fractions-data.js; the generators, the introductions, the drawings
-   and the comma exercise are the other assets/js/fractions-*.js modules.
+   The data is in assets/js/families/fractions/fractions-data.js; the generators, the introductions, the drawings
+   and the comma exercise are the other assets/js/families/fractions/ modules.
    ============================================================ */
 (function () {
   'use strict';

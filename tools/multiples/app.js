@@ -4,7 +4,7 @@
    per screen, ten in all). Each question gives four numbers: one of them is a
    multiple of the number d of the question, the other three are not. The
    first right answer is a star. The stages and the screens are built by
-   assets/js/activity-flow.js; this file has the drawing of the explanation
+   assets/js/engine/activity-flow.js; this file has the drawing of the explanation
    and the questions. The texts are in strings.<locale>.js and the slides and
    the numbers in data.js.
    ============================================================ */

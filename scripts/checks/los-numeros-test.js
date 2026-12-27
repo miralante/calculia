@@ -173,7 +173,7 @@ const TESTS = [
   }],
 
   ['the gallery mode opens the practice of the activity', () => {
-    const mode = read(path.join(ROOT, 'assets', 'js', 'activity-flow-gallery.js'));
+    const mode = read(path.join(ROOT, 'assets', 'js', 'engine', 'activity-flow-gallery.js'));
     assert.ok(mode.includes('config.practice'), 'the gallery mode does not call the practice of the activity');
     assert.ok(mode.includes('config.practiceKey'), 'the gallery mode does not use the key of the button of the practice');
   }],

@@ -3,7 +3,7 @@
    Locale-specific file. Same keys as strings.es.js.
    Loaded from index.html according to App.i18n.locale().
    ============================================================
-   Flow (assets/js/activity-flow.js, 'options' mode): the explanation
+   Flow (assets/js/engine/activity-flow.js, 'options' mode): the explanation
    (introCard and the symbols), the real-life examples (the famous
    Roman numerals), the reminder (the I/V/X table and the rules) and the
    test (one question per slide). The keys ui.hintPrefix, ui.wrongPrefix

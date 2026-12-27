@@ -4,7 +4,7 @@
    drawing: the multiples of two numbers, the first one they share, the same
    total in packs), 2. real life (one example at a time: buses, eggs, lights),
    3. test (one question at a time). The stages and the screens are built by
-   assets/js/activity-flow.js; this file has the numbers, the drawings and the
+   assets/js/engine/activity-flow.js; this file has the numbers, the drawings and the
    questions. The texts are in strings.<locale>.js and the slides in data.js.
    ============================================================ */
 (function () {

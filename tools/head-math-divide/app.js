@@ -1,6 +1,6 @@
 /* ============================================================
    Calculia — Dividir entre 10: the page starts its mode.
-   The questions are in assets/js/head-math-activity.js; data.js names which mode this is.
+   The questions are in assets/js/families/head-math/head-math-activity.js; data.js names which mode this is.
    ============================================================ */
 (function () {
   'use strict';

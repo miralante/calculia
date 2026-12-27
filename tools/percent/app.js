@@ -2,7 +2,7 @@
    Calculia — Porcentajes y proporción
    Data and levels in data.js. Shared modules in assets/js/.
    Questions are generated on the fly based on the level type. The three-stage flow
-   (assets/js/activity-flow.js) builds the explanation, the real-life examples, the menu and
+   (assets/js/engine/activity-flow.js) builds the explanation, the real-life examples, the menu and
    the test; the explanation texts are in each activity's strings (explain.<id>).
    ============================================================ */
 (function () {

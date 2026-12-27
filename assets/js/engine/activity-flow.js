@@ -7,9 +7,9 @@
      1. explanation: slides with a drawing, one idea each, with ← →;
      2. real life: one everyday example at a time, with ← →;
      3. test, in one of two modes, each in its own file:
-        • 'options' (assets/js/activity-flow-options.js): one question at a
+        • 'options' (assets/js/engine/activity-flow-options.js): one question at a
           time, with the achievement screen.
-        • 'gallery' (assets/js/activity-flow-gallery.js): slides only, no test.
+        • 'gallery' (assets/js/engine/activity-flow-gallery.js): slides only, no test.
 
    This file has what both modes share: the stages, the slides, the saved
    progress and the screens. It builds one context object (ctx) with that

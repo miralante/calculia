@@ -1,7 +1,7 @@
 /* ============================================================
    Calculia — Números ordinales: los dibujos.
 
-   Solo HTML. La plantilla compartida (assets/js/activity-flow.js) pinta
+   Solo HTML. La plantilla compartida (assets/js/engine/activity-flow.js) pinta
    las pantallas; este fichero dice qué se dibuja en cada una:
      - la explicación: la carrera de llegada y la serie (intro),
      - los ejemplos de la vida real: el podio, la clasificación, la cola

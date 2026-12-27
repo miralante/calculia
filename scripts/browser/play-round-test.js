@@ -1,6 +1,6 @@
 'use strict';
 
-/* Browser test of the activities on the shared round (assets/js/play-round.js). Each one is played for a
+/* Browser test of the activities on the shared round (assets/js/engine/play-round.js). Each one is played for a
    whole round, missing the first try of every item, and it must:
      - reach the achievement screen, with no script error on the way;
      - start every item clean: nothing of the item before is left on the screen;

@@ -1,7 +1,7 @@
 /* ============================================================
    Calculia — word-divide.
    The ten problems are in data.js and their texts in strings.<locale>.js. The
-   three-stage flow (assets/js/activity-flow.js) builds the test; word-problems.js
+   three-stage flow (assets/js/engine/activity-flow.js) builds the test; word-problems.js
    gives it the questions.
    ============================================================ */
 (function () {

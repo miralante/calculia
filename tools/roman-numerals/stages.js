@@ -1,6 +1,6 @@
 /* ============================================================
    Calculia — Roman numerals: the three stages of the explanation, as
-   HTML for the activity flow (assets/js/activity-flow.js).
+   HTML for the activity flow (assets/js/engine/activity-flow.js).
 
      intro     one slide per symbol of the carousel (I, V, X, IV, IX, VI,
                XI), with its caption in the letters' colours

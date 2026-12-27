@@ -21,7 +21,7 @@
    with the rounds completed (levelOf in activity-flow.js), like in the rest
    of the suite.
 
-   The engine (assets/js/activity-flow-options.js) runs this practice as
+   The engine (assets/js/engine/activity-flow-options.js) runs this practice as
    config.ownTest, in place of the rounds of questions. number-sort.js
    wires it up; this file has the markup, the round and the rules.
 

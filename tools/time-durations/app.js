@@ -2,7 +2,7 @@
    Calculia — ¿Cuánto tarda?
    Three stages: 1. the explanation (slides with a drawing), 2. real life (one
    example at a time), 3. the test, one question per slide. The stages and
-   the test are built by assets/js/activity-flow.js; this file has the
+   the test are built by assets/js/engine/activity-flow.js; this file has the
    questions. The data is in data.js and the texts in strings.<locale>.js.
    ============================================================ */
 (function () {

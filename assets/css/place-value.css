@@ -1,7 +1,7 @@
 /* ============================================================
    Calculia — Place value: the shared drawing of digits and blocks.
    Digits are coloured by place: blue units, green tens, purple
-   hundreds. The drawing is made by assets/js/place-value.js (and by
+   hundreds. The drawing is made by assets/js/families/numbers/place-value.js (and by
    the activities' own generators, which use the same classes): the
    ten-blocks that can be traded for a big one, the empty box of a
    ×10 ladder, and the colour legend under a question.

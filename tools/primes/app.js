@@ -1,6 +1,6 @@
 /* ============================================================
    Calculia — Primos y compuestos
-   Three stages (assets/js/activity-flow.js, test 'options'):
+   Three stages (assets/js/engine/activity-flow.js, test 'options'):
    1. the explanation: composites first, then primes. The slides are
       interactive: the user arranges dots in rows, and taps the numbers
       that are composite (or prime) on a grid of 1 to 20;

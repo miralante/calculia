@@ -1,7 +1,7 @@
 /* ============================================================
    Calculia — Números ordinales.
 
-   Usa la plantilla compartida (assets/js/activity-flow.js, modo
+   Usa la plantilla compartida (assets/js/engine/activity-flow.js, modo
    'options'), igual que Pares e impares:
      1. explicación: la carrera de llegada y la serie, con ← →;
      2. ejemplos de la vida real: el podio, la clasificación, la cola y

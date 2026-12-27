@@ -33,7 +33,7 @@ function keepConfig() {
 function documentedKeys() {
   const keys = new Set();
   for (const name of ['activity-flow.js', 'activity-flow-options.js', 'activity-flow-gallery.js']) {
-    const text = fs.readFileSync(path.join(ROOT, 'assets', 'js', name), 'utf8');
+    const text = fs.readFileSync(path.join(ROOT, 'assets', 'js', 'engine', name), 'utf8');
     for (const m of text.slice(0, text.indexOf('*/')).matchAll(/^ {5}(\w+) {1,}\S/gm)) keys.add(m[1]);
   }
   return [...keys];

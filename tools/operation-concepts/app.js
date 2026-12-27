@@ -1,7 +1,7 @@
 /* ============================================================
    Calculia — Operaciones
    Four operations (+ − × ÷), one activity per operation in the menu. Each
-   one follows the three stages of the shared flow (assets/js/activity-flow.js):
+   one follows the three stages of the shared flow (assets/js/engine/activity-flow.js):
    1. slides with a drawing, 2. real-life examples, 3. the test, one question at
    a time. The menu, the stages and the closing screen are the engine's; this
    file has the drawings, the questions and the operation-specific parts.

@@ -129,7 +129,7 @@ own slides, its own real-life examples and its own test — like *Fold in half*
 inside *Shapes*. If it shares the explanation of the parent activity, it
 looks like the same activity. The engine does it with `intro` and `real` per
 activity, plus its own heading (`introHeading`) and its own texts
-(`assets/js/activity-flow.js`); Operations and Shapes do it this way.
+(`assets/js/engine/activity-flow.js`); Operations and Shapes do it this way.
 
 **An activity can be only the theory or only the test.** An activity of the
 menu may have no round (`noTest`): it then closes by itself, with its star and
@@ -143,7 +143,7 @@ engine's «gallery» mode does with the activities that only have slides
 **The button under the examples can belong to the activity.**
 `realContinue(i, src)` returns its text: the theory has no test to start, so
 its button says what it does («Finish →») instead of the usual
-«Start practising →» (`assets/js/activity-flow.js`).
+«Start practising →» (`assets/js/engine/activity-flow.js`).
 
 **The test asks the socratic way, across the suite.** On a wrong answer the hint
 goes to the help block, the answers are hidden while it is on screen and
@@ -153,13 +153,13 @@ wrong try the explanation is published (`socratic: true` in the activity's
 *Which lasts longer?* and *How long does it take?* do it that way. A question
 without an explanation of its own repeats the hint, because an empty «the
 answer is: » says nothing to the person answering
-(`assets/js/activity-flow-options.js`).
+(`assets/js/engine/activity-flow-options.js`).
 
 **A slide never repeats the title of the header.** The line above the slides
 that names the activity (its icon and its name) is left out when that
 activity is the tool itself: the header already shows that title and its
 icon, and repeating it breaks the screen
-(`assets/js/activity-flow-options.js`).
+(`assets/js/engine/activity-flow-options.js`).
 
 **The texts of a sub-activity are named by their prefix.** The activity
 declares `texts` (`'fold'`, `'semejanza'`) and its texts hang from that
@@ -174,7 +174,7 @@ asks about a figure («What shape is it?», «How many corners has it?», «Whic
 one is similar?») has to declare `testVisuals: true`: without it, the shared
 flow does not draw the figure and the question is left without one, which is
 like asking about something that is not on the screen
-(`assets/js/activity-flow-options.js`).
+(`assets/js/engine/activity-flow-options.js`).
 
 **A similarity example is the same object twice.** The examples of *Similar
 figures* show the big object and the small one together, because two figures
@@ -300,7 +300,7 @@ Rules:
    the carousel. The button that starts a practice stays a primary `btn`, like
    `realContinue` (see §3.8 below).
 
-`assets/js/activity-flow.js` sets `data-slide-kind` (`static`, `animated` or
+`assets/js/engine/activity-flow.js` sets `data-slide-kind` (`static`, `animated` or
 `game`) on the explanation screen.
 
 > **Status:** implemented in the 17 activities that use the explanation and
@@ -368,7 +368,7 @@ uses the definition of §3.3 and has no definition of its own.
 
 > **Status: in progress.** The first step is done: the registry (`App.actions`) and "Start over" live in `assets/js/actions.js`. The rest of the proposal, the flow bar and the single click point, does not exist yet; its present situation is at the end of this section.
 
-Today each flow button is defined in one place, shown in another and wired in a third. `assets/js/actions.js` and `assets/js/activity-flow.js` build the markup as text strings; each page wires the click by id; and `assets/js/suite-chrome.js` moves the buttons marked `data-suite-flow-button` into the flow bar, keeping track of their origin (`_suiteOrigin`) with an observer. The arrow icon is repeated in several places, and nearly every page loads `actions.js` even when it builds no button.
+Today each flow button is defined in one place, shown in another and wired in a third. `assets/js/actions.js` and `assets/js/engine/activity-flow.js` build the markup as text strings; each page wires the click by id; and `assets/js/suite-chrome.js` moves the buttons marked `data-suite-flow-button` into the flow bar, keeping track of their origin (`_suiteOrigin`) with an observer. The arrow icon is repeated in several places, and nearly every page loads `actions.js` even when it builds no button.
 
 The proposal:
 

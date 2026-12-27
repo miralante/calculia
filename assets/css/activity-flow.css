@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Calculia — Three-stage activity flow: styles (assets/js/activity-flow.js)
+   Calculia — Three-stage activity flow: styles (assets/js/engine/activity-flow.js)
    The rules that every activity of the flow shares: the drawing container,
    the arrows under a slide, the text of a slide or example, and the test
    (the answers, the prompt and the feedback). An activity adds its own

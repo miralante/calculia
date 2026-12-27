@@ -14,7 +14,7 @@
 
    It is used by tools/parity-group-basic and tools/parity-group-big, which start it
    with App.parityGroup.start(ctx, range). The balls and the explanations come from
-   assets/js/parity-shared.js. Exposes window.App.parityGroup = { MARKUP, start }.
+   assets/js/families/parity/parity-shared.js. Exposes window.App.parityGroup = { MARKUP, start }.
    ============================================================ */
 (function () {
   'use strict';

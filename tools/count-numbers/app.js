@@ -4,7 +4,7 @@
    hacia atrás. Cada nivel es una serie de cuatro números a la que le
    falta el último.
    Los datos y los niveles están en data.js. The three-stage flow
-   (assets/js/activity-flow.js) builds the explanation, the real-life examples, the menu
+   (assets/js/engine/activity-flow.js) builds the explanation, the real-life examples, the menu
    and the test. The explanation texts are in each activity's strings (explain.<id>).
    ============================================================ */
 (function () {

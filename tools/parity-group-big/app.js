@@ -1,6 +1,6 @@
 /* ============================================================
    Calculia — Pares e impares: Agrupa los números mayores que 9.
-   The page is the sets game alone (assets/js/parity-group.js): the round starts
+   The page is the sets game alone (assets/js/families/parity/parity-group.js): the round starts
    at once, with no explanation before it. The engine (activity-flow.js) builds
    the page's own stages; this file names the activity and its range.
    ============================================================ */

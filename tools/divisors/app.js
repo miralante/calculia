@@ -4,7 +4,7 @@
    per screen, ten in all). Each question gives a starting number from
    DATA.starts and four numbers from 1 to 9: one divides it exactly, the other
    three do not. The first right answer is a star. The stages and the screens
-   are built by assets/js/activity-flow.js; this file has the drawing of the
+   are built by assets/js/engine/activity-flow.js; this file has the drawing of the
    explanation and the questions. The texts are in strings.<locale>.js and the
    slides and the numbers in data.js.
    ============================================================ */

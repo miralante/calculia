@@ -3,7 +3,7 @@
 
    Proper fractions, from the simplest (halves and quarters) to any
    denominator up to twelfths. A level opens when the one before it has a
-   round finished. The values themselves are drawn in assets/js/number-sort.js
+   round finished. The values themselves are drawn in assets/js/families/order/number-sort.js
    (kinds fracHalvesQuarters … fracAny).
    Names and texts are in strings.<locale>.js.
    ============================================================ */

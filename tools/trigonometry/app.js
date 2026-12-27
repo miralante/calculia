@@ -1,6 +1,6 @@
 /* ============================================================
    Calculia — Trigonometría
-   Three-stage activity flow (assets/js/activity-flow.js), test 'options':
+   Three-stage activity flow (assets/js/engine/activity-flow.js), test 'options':
    1. the explanation: the ladders and the ramps, one idea per slide;
    2. real life: a ladder, a roof and two ramps, one at a time;
    3. the test: one question per slide, with a hint and then the explanation.

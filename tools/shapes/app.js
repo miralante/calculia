@@ -2,7 +2,7 @@
    Calculia — Formas
    Two sheets with levels (Formas, and Doblar por la mitad, data in data.js).
    The stages (explanation, real life, the menu and the test sheet) are built
-   by assets/js/activity-flow.js. This file has the drawings, the generators of
+   by assets/js/engine/activity-flow.js. This file has the drawings, the generators of
    the questions, and the adapters that give the engine its slides, examples
    and sheets. The texts are in strings.<locale>.js.
    ============================================================ */

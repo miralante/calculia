@@ -1,7 +1,7 @@
 /* ============================================================
    Calculia — Tipos de Número: la práctica (dos juegos)
 
-   La galería (assets/js/activity-flow.js, modo 'gallery') enseña los
+   La galería (assets/js/engine/activity-flow.js, modo 'gallery') enseña los
    cuatro tipos de número en sus diez diapositivas. Al terminar, el
    botón «Empezar a practicar» de la última diapositiva abre esta
    práctica: dos juegos, uno detrás de otro.

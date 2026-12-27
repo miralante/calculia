@@ -4,7 +4,7 @@
 
    The shared chrome (assets/js/suite-chrome.js) moves every [data-suite-progress]
    into its own row under the header and shows that row with the screen it sat in
-   (the nearest <section>). The three-stage flow (assets/js/activity-flow.js) keeps
+   (the nearest <section>). The three-stage flow (assets/js/engine/activity-flow.js) keeps
    its three stages — the explanation, the real-life examples and the reminder —
    as blocks of ONE section (#screenLearn), so a bar per stage means two bars in the
    same section: the chrome shows both at once, one on top of the other, and no
@@ -55,7 +55,7 @@ function startServer() {
 }
 
 /* The tools that run the three-stage flow: the ones whose page loads
-   assets/js/activity-flow.js, and so have a learning screen with its stages. */
+   assets/js/engine/activity-flow.js, and so have a learning screen with its stages. */
 function flowTools() {
   return fs.readdirSync(TOOLS).filter(name => {
     const page = path.join(TOOLS, name, 'index.html');
