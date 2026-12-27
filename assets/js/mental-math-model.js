@@ -361,7 +361,7 @@
     multiplyLarge: function (nv) {
       var n = rint(2, 99);
       var correct = n * nv.factor;
-      var zeros = App.i18n.t(nv.factor === 10 ? 'gen.cerosUno' : 'gen.cerosDos');
+      var zeros = App.i18n.t(nv.factor === 10 ? 'gen.oneZero' : 'gen.twoZeros');
       var distractors = nv.factor === 10 ?
         [n, n * 100, correct + 1] :
         [n, n * 10, correct + 10];

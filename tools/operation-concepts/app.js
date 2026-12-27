@@ -1164,10 +1164,10 @@
 
   /* A question of the round: def is the operation being practised (its entry of ACTIVITIES). */
   function makeQuestion(type, index, def) {
-    var q = function (params) { return t('q.' + type + '.act-prompt', params); };
-    var hint = t('q.' + type + '.act-hint');
+    var q = function (params) { return t('q.' + type + '.prompt', params); };
     var icon = pickIcon(), pair = pickTwoIcons();
     if (type === 'pick') return makePick(def);
+    var hint = t('q.' + type + '.hint');
     /* integer and decimal: the packs with a leftover; the calculator's answer names the whole part, or the decimal part. */
     if (type === 'integer' || type === 'decimal') {
       var isz = rint(2, 5), ifull = rint(2, 4), ileft = rint(1, isz - 1), iT = ifull * isz + ileft;
@@ -1293,7 +1293,7 @@
     var gl = rint(2, 5), el = rint(2, 6), Tl = gl * el;
     var division = Tl + ' ÷ ' + el + ' = ' + gl;
     return {
-      prompt: q({ T: Tl, e: el }), visual: groupsHtml(gl, el, icon), hint: t('q.' + type + '.act-hint', { e: el }),
+      prompt: q({ T: Tl, e: el }), visual: groupsHtml(gl, el, icon), hint: t('q.' + type + '.hint', { e: el }),
       options: textOptions(division, [
         Tl + ' ÷ ' + el + ' = ' + (gl + 1),
         Tl + ' ÷ ' + gl + ' = ' + (el + 1),

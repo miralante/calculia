@@ -170,8 +170,7 @@
   }
 
   function realContext(key) {
-    var text = t(key);
-    return text !== key ? text : '';
+    return App.i18n.has(key) ? t(key) : '';
   }
 
   function pickHint(roman, chosen) {

@@ -6,6 +6,7 @@
      - a question with options has at least two, exactly one of them correct, and no two alike;
      - every option has a name for a screen reader: its aria, or a text in its html;
      - no text of the question says «undefined», «null» or «NaN»;
+     - every text it asks for exists: a missing one shows its key («q.join.prompt»);
      - every option of the config is documented in the header of activity-flow.js or of its mode: a key
        that is not there does nothing (a typing mistake, or an option that was removed).
    Then the first question is painted, and no label on the page may say so either.
@@ -143,12 +144,18 @@ async function checkPage(browser, base, slug, locale) {
     await context.addInitScript((value) => localStorage.setItem('calculia:locale', value), locale);
     await context.addInitScript(keepConfig);
     const page = await context.newPage();
+    const missing = new Set();
+    page.on('console', (message) => {
+      const found = /\[i18n\] missing key: (\S+)/.exec(message.text());
+      if (found) missing.add(found[1]);
+    });
     await page.goto(base + '/tools/' + slug + '/', { waitUntil: 'domcontentloaded' });
     const result = await page.evaluate(inspect, { rounds: ROUNDS, documented: DOCUMENTED });
     await openFirstQuestion(page);
     const labels = await page.evaluate(() => [...document.querySelectorAll('[aria-label]')]
       .map((el) => el.getAttribute('aria-label')).filter((label) => /\b(undefined|null|NaN)\b/.test(label)));
     if (labels.length) result.problems.push('the page shows ' + labels.length + ' label(s) «' + labels[0] + '»');
+    if (missing.size) result.problems.push('missing texts: ' + [...missing].join(', '));
     return result;
   } finally {
     await context.close();

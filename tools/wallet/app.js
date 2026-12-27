@@ -185,8 +185,6 @@
   function endRound(correct) {
     var cfg = currentConfig();
     lastCorrect = correct;
-    $('#contexto').textContent = '';
-    $('#explanation').textContent = '';
     progress.completedRounds = (progress.completedRounds || 0) + 1;
     App.activityCore.celebrate(progress, TOOL_ID, null, null);
   }
