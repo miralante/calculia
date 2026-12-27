@@ -175,6 +175,7 @@ What each module offers and who uses it:
 | `feedback.js` (feedback) | `App.feedback.{success, encourage, celebrate}` | the round of every activity | `celebrate` is the only closing screen |
 | `feedback.js` (reinforcement) | `App.reinforce`: `start, add, consume, clear, banner`; `App.reinforce.session`: `begin, active, position, total, nextItem, miss, finish` | the options test (on by default), the hand-written rounds (`clock`, `quantities`, `puzzle`, `stories`) and the typed practice of `numbers-units` | the mini-round replays the misses; one session per round |
 | `activity-flow.js`, `activity-flow-round.js`, `activity-flow-judge.js`, `activity-flow-options.js`, `activity-flow-gallery.js` (three-stage flow) | `App.activityFlow.setup(config)`; modes `options` (test question by question) and `gallery` (slides only) | the activities of the flow and the family adapters below | `options`: reinforcement, socratic feedback, review. `gallery`: no test, no reinforcement. Every stage is optional |
+| `play-round.js` | `App.playRound.create({ toolId, levels, items, show, reinforce? })` | `puzzle`, `stories`, `clock` | The round of the activities with a mechanic of their own (§2.2.4.3) |
 | `activity-family.js` | `App.activityFamily`: `adapter({ toolId, data, generators, slideVisual?, visualHtml? })` for a family with a page per activity, `menu({ toolId, data, generate, onRound? })` for one page with a menu, `openFromLink(ids)` for `?sub=<id>`, and the pieces `levelRound`, `explained`, `realIcon` | the family adapters below, `count-numbers`, `operations`, `percent`, `problems` | the one place that turns written slides (`explain.<id>`), levels and generators into a flow config |
 | family adapters: `money-activity.js`, `geometry-activity.js`, `algebra-activity.js` (with `algebra-questions.js`), `calendar-activity.js`, `charts-activity.js`, `measures-activity.js`, `mental-math-activity.js`, `fractions-activity.js` (with `fractions-generators.js`) | `App.<family>Activity.start(id, levelIndex?)`: builds the flow config of a family from its data | the level pages of each family and its hub | one level per page; without `levelIndex` every level of the activity plays |
 | `hub.js` | `App.hub.paint(activities, demoLabel?)`: the cards of a hub page | every hub (checked by `scripts/checks/screen-menu.js`) | an activity may carry `sub`, `hash`, `tile` and `demo` |
@@ -381,8 +382,8 @@ before anything else:
 - **A. Teach → real life → test**: explanation slides, real-life examples and
   a test. Built by the shared engine (`App.activityFlow`).
 - **B. Play**: rounds of items with immediate feedback and no explanation stage
-  (puzzles, pickers, sequences, riddles). Shared through `App.reinforce` and
-  `App.activityCore`; the common loop is the target described below.
+  (puzzles, pickers, sequences, riddles). Shared through `App.playRound`
+  (2.2.4.3), `App.reinforce` and `App.activityCore`.
   A hand-written test (the typed practice of `numbers-units`) runs its mini-round
   with `App.reinforce.session`: `miss(key, payload)` records a missed item, and
   `finish(done)` starts the mini-round when the round is over (or calls `done` at once).
@@ -492,29 +493,27 @@ captions in time order), `odd-one-out` (tap the intruder), `patterns` (complete 
 series), `riddles` (choose the answer). The learning comes from the feedback
 after each try, and a missed item is replayed in a mini-round (`App.reinforce`).
 
-Current state: `odd-one-out`, `patterns` and `riddles` are multiple-choice
-questions: they run on `App.activityFlow` (test `options`, socratic), without
-slides, and their reinforcement is the flow's. `puzzle` and `stories` are still
-written by hand in their own `app.js`, with `App.reinforce` and the helpers of
-`App.activityCore`; there is no shared loop, so each one repeats the round, the
-selection and the closing.
+`odd-one-out`, `patterns` and `riddles` are multiple-choice questions: they run on
+`App.activityFlow` (test `options`, socratic), without slides, and their
+reinforcement is the flow's.
 
-Target contract (to be built as the engine's «solo prueba» mode, menu → round,
-without slides):
+`puzzle`, `stories` and `clock` have a mechanic of their own. Their round is the shared
+one, `assets/js/play-round.js`: `App.playRound.create({ toolId, levels, items, show, reinforce? })`.
 
-- **Entry**: a menu of mechanics or levels. The level comes from progress
-  (`levelOf`), as in family A.
-- **Round**: `buildRound(def, level)` returns N items; the mechanic makes each
-  item one action (tap, drag, choose).
-- **Check**: `check(item, action)` returns `{ correct, hint, explanation }`.
-  Right: a star and a short praise. Wrong: the hint, and a retry.
-- **Reinforce**: `reinforce: true` replays the misses until all are right.
-- **Close**: the achievement screen with «A por más», as in family A.
+- **The module** has the saved progress, the level (one more for each finished
+  round), the bar, the stars, «Siguiente», the reinforcement and the achievement
+  screen that closes the round.
+- **The page** has `items(level)`, the items of a round, as many as the level has; and
+  `show(item, level)`, which paints one item clean. It calls `round.solved()` when the
+  item is done and `round.miss()` when it has to come back in the reinforcement.
+- **Feedback**: right, a short praise; wrong, the hint, and a retry.
 - **Not allowed**: timers, lives, negative score, «game over».
 
-One activity needs more than this contract, and stays outside it until the
-engine has the pieces: `head-math` has levels that the person picks. It is a
-menu-led flow, not a round of items.
+`scripts/browser/play-round-test.js` plays a whole round of each page and fails when it
+does not reach the achievement screen, or when an item starts with something of the one before.
+
+Outside this contract: `head-math`, whose levels the person picks (a menu-led flow, not a
+round of items), `math-tables` and `quantities`.
 
 ##### 2.2.4.4 Choosing a skeleton and adding an activity
 

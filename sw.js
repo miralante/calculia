@@ -938,6 +938,8 @@ var FILES = [
   // shared shell files added by scripts/dev/sync-sw-files.js
   './assets/js/activity-flow-round.js',
   './assets/js/activity-flow-judge.js',
+  // shared shell files added by scripts/dev/sync-sw-files.js
+  './assets/js/play-round.js',
 ];
 
 /* Cloudflare answers EVERY "/x.html" URL with a 307 to its extensionless form

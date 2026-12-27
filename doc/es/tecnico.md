@@ -178,6 +178,7 @@ Qué ofrece cada módulo y quién lo usa:
 | `feedback.js` (retroalimentación) | `App.feedback.{success, encourage, celebrate}` | la ronda de cada actividad | `celebrate` es la única pantalla de cierre |
 | `feedback.js` (refuerzo) | `App.reinforce`: `start, add, consume, clear, banner`; `App.reinforce.session`: `begin, active, position, total, nextItem, miss, finish` | el test de opciones (activo por defecto), las rondas escritas a mano (`clock`, `quantities`, `puzzle`, `stories`) y la práctica escrita de `numbers-units` | la mini-ronda repite los fallos; una sesión por ronda |
 | `activity-flow.js`, `activity-flow-round.js`, `activity-flow-judge.js`, `activity-flow-options.js`, `activity-flow-gallery.js` (flujo de tres etapas) | `App.activityFlow.setup(config)`; modos `options` (test pregunta a pregunta) y `gallery` (solo diapositivas) | las actividades del flujo y los adaptadores de familia de abajo | `options`: refuerzo, retroalimentación socrática, repaso. `gallery`: sin test ni refuerzo. Cada etapa es opcional |
+| `play-round.js` | `App.playRound.create({ toolId, levels, items, show, reinforce? })` | `puzzle`, `stories`, `clock` | La ronda de las actividades con mecánica propia (§2.2.4.3) |
 | `activity-family.js` | `App.activityFamily`: `adapter({ toolId, data, generators, slideVisual?, visualHtml? })` para una familia con una página por actividad, `menu({ toolId, data, generate, onRound? })` para una página con menú, `openFromLink(ids)` para `?sub=<id>`, y las piezas `levelRound`, `explained`, `realIcon` | los adaptadores de familia de abajo, `count-numbers`, `operations`, `percent`, `problems` | el único sitio que convierte los textos (`explain.<id>`), los niveles y los generadores en la configuración del flujo |
 | adaptadores de familia: `money-activity.js`, `geometry-activity.js`, `algebra-activity.js` (con `algebra-questions.js`), `calendar-activity.js`, `charts-activity.js`, `measures-activity.js`, `mental-math-activity.js`, `fractions-activity.js` (con `fractions-generators.js`) | `App.<familia>Activity.start(id, levelIndex?)`: construye la configuración del flujo de una familia desde sus datos | las páginas de nivel de cada familia y su hub | un nivel por página; sin `levelIndex` se juegan todos los niveles de la actividad |
 | `hub.js` | `App.hub.paint(activities, demoLabel?)`: las tarjetas de una página hub | todos los hubs (lo comprueba `scripts/checks/screen-menu.js`) | una actividad puede llevar `sub`, `hash`, `tile` y `demo` |
@@ -393,8 +394,8 @@ elige antes que nada:
   vida real y un test. Lo construye el motor compartido (`App.activityFlow`).
 - **B. Juego**: rondas de elementos con retroalimentación inmediata y sin
   etapa de explicación (puzzles, selectores, secuencias, adivinanzas).
-  Se comparte mediante `App.reinforce` y `App.activityCore`; el bucle común es
-  el objetivo que se describe más abajo.
+  Se comparte mediante `App.playRound` (2.2.4.3), `App.reinforce` y
+  `App.activityCore`.
   Un test escrito a mano (la práctica de escritura y lectura de `numbers-units`)
   hace su mini-ronda con `App.reinforce.session`: `miss(clave, dato)` anota un
   elemento fallado, y `finish(done)` arranca la mini-ronda al acabar la ronda (o
@@ -518,28 +519,27 @@ serie), `riddles` (elegir la respuesta). El aprendizaje viene de la
 retroalimentación tras cada intento, y un elemento fallado se repite en una
 mini-ronda (`App.reinforce`).
 
-Estado actual: `odd-one-out`, `patterns` y `riddles` son preguntas de opción:
-corren en `App.activityFlow` (test `options`, socrático), sin diapositivas, y el
-refuerzo es el del flujo. `puzzle` y `stories` siguen escritas a mano en su propio
-`app.js`, con `App.reinforce` y las ayudas de `App.activityCore`; no tienen
-bucle compartido, así que cada una repite la ronda, la selección y el cierre.
+`odd-one-out`, `patterns` y `riddles` son preguntas de opción: corren en
+`App.activityFlow` (test `options`, socrático), sin diapositivas, y el refuerzo es
+el del flujo.
 
-Contrato objetivo (que se construirá como el modo «solo prueba» del motor:
-menú → ronda, sin diapositivas):
+`puzzle`, `stories` y `clock` tienen una mecánica propia. Su ronda es la compartida,
+`assets/js/play-round.js`: `App.playRound.create({ toolId, levels, items, show, reinforce? })`.
 
-- **Entrada**: un menú de mecánicas o niveles. El nivel sale del progreso
-  (`levelOf`), como en la familia A.
-- **Ronda**: `buildRound(def, level)` devuelve N elementos; la mecánica hace de
-  cada elemento una sola acción (tocar, arrastrar, elegir).
-- **Comprobación**: `check(elemento, acción)` devuelve `{ correct, hint, explanation }`.
-  Acierto: una estrella y una frase breve de ánimo. Fallo: la pista y otro intento.
-- **Refuerzo**: `reinforce: true` repite los fallos hasta acertarlos todos.
-- **Cierre**: la pantalla de logros con su botón «A por más», como en la familia A.
+- **El módulo** tiene el progreso guardado, el nivel (uno más por cada ronda
+  terminada), la barra, las estrellas, «Siguiente», el refuerzo y la pantalla de
+  logros que cierra la ronda.
+- **La página** tiene `items(nivel)`, los elementos de una ronda, tantos como tenga el
+  nivel; y `show(elemento, nivel)`, que pinta un elemento en limpio. Llama a `round.solved()`
+  cuando el elemento está hecho y a `round.miss()` cuando debe volver en el refuerzo.
+- **Respuesta**: acierto, una frase breve de ánimo; fallo, la pista y otro intento.
 - **No permitido**: temporizadores, vidas, puntuación negativa, «fin del juego».
 
-Una actividad necesita más que este contrato, y queda fuera hasta que el
-motor tenga las piezas: `head-math` tiene niveles que elige la persona. Es un
-flujo guiado por menú, no una ronda de elementos.
+`scripts/browser/play-round-test.js` juega una ronda entera de cada página y falla si no
+llega a la pantalla de logros, o si un elemento empieza con algo del anterior.
+
+Fuera de este contrato: `head-math`, donde la persona elige el nivel (un flujo guiado por
+menú, no una ronda de elementos), `math-tables` y `quantities`.
 
 ##### 2.2.4.4 Elegir el esqueleto y añadir una actividad
 

@@ -1,6 +1,7 @@
 /* ============================================================
    Calculia — Puzzle (reasoning: spatial orientation)
-   Data in data.js (DATA.levels). Shared modules in assets/js/.
+   Data in data.js (DATA.levels). The round (level, bar, stars, end) is the shared
+   one, assets/js/play-round.js; this file has the mechanic.
    Mechanic: tap a piece and then its correct spot on the board,
    looking at the model. If the spot is wrong, the piece returns
    to the tray: it is never lost or punished.
@@ -8,67 +9,30 @@
 (function () {
   'use strict';
 
-  var TOOL_ID = 'puzzle';
   var $ = App.utils.$;
-
-  var screenStart = $('#screenStart');
-  var screenTest = $('#screenTest');
 
   var titleImageEl = $('#titleImage');
   var modelEl = $('#model');
   var boardEl = $('#board');
   var piecesEl = $('#pieces');
   var feedbackEl = $('#feedback');
-  var btnNext = $('#btnNext');
-  var progressFill = $('#progressFill');
-  var progressText = $('#progressText');
-  var starsEl = $('#stars');
-  /* Persistent progress */
-  var progress = App.storage.progressWith(TOOL_ID, { stars: 0, completedRounds: 0 });
-
-  /* Round state */
-  var level = null;
-  var images = [];
-  var index = 0;
-  var roundCorrect = 0;
+  /* The image on screen */
   var placed = 0;
   var selectedPiece = null;
   var slotsEl = [];
 
-  function save() { App.activityCore.save(TOOL_ID, progress); }
-  function paintStars() { App.activityCore.paintStars(progress, starsEl); }
-
-
   function bank() { return DATA[App.i18n.locale()] || DATA.es; }
 
-  /* Determina el nivel según el progress: cada ronda completada, sube un nivel. */
-  function levelFromProgress() {
-    var idxN = Math.min(progress.completedRounds || 0, bank().levels.length - 1);
-    return bank().levels[idxN];
-  }
+  var round = App.playRound.create({
+    toolId: 'puzzle',
+    levels: function () { return bank().levels; },
+    items: function (level) { return App.utils.shuffle(level.images); },
+    show: render
+  });
 
-  function startRound(n) {
-    level = n;
-    images = App.utils.shuffle(level.images);
-    index = 0;
-    roundCorrect = 0;
-    screenStart.classList.add('hidden');
-    screenTest.classList.remove('hidden');
-    render();
-  }
-
-  function paintProgress() {
-    progressFill.style.width = ((index / images.length) * 100) + '%';
-    progressText.textContent = '';
-  }
-
-  function render() {
-    var image = images[index];
+  function render(image, level) {
     selectedPiece = null;
     placed = 0;
-    feedbackEl.textContent = '';
-    feedbackEl.className = 'feedback';
-    btnNext.classList.add('hidden');
     titleImageEl.textContent = image.name;
 
     var gridStyle = 'repeat(' + level.cols + ', 1fr)';
@@ -106,9 +70,6 @@
       btn.addEventListener('click', function () { select(btn, p.correctIndex); });
       piecesEl.appendChild(btn);
     });
-
-    paintProgress();
-    paintStars();
   }
 
   function select(btn, correctIndex) {
@@ -128,7 +89,7 @@
       placed += 1;
       App.feedback.success(feedbackEl);
       if (placed >= slotsEl.length) {
-        endImage();
+        round.solved();
       }
     } else {
       App.utils.$$('.act-piece').forEach(function (b) { b.classList.remove('selected'); });
@@ -138,41 +99,5 @@
     }
   }
 
-  function endImage() {
-    progress.stars += 1;
-    roundCorrect += 1;
-    save();
-    paintStars();
-    btnNext.classList.remove('hidden');
-    btnNext.focus();
-  }
-
-  function next() {
-    index += 1;
-    if (index >= images.length) {
-      endRound();
-    } else {
-      render();
-    }
-  }
-
-  function endRound() {
-    screenTest.classList.add('hidden');
-    progress.completedRounds = (progress.completedRounds || 0) + 1;
-    App.activityCore.celebrate(progress, TOOL_ID, null, null);
-  }
-
-  /* Events */
-  btnNext.addEventListener('click', next);
-  $('#btnStart').addEventListener('click', function () { startRound(levelFromProgress()); });
-  
-
-
-  paintStars();
-  /* End screen: the only button is "Volver al inicio", which goes back
-     to the Calculia landing. The end screen is a closing card, not a
-     second menu: picking another activity is a tap away on the home
-     page, so it does not need its own button here. */
-
+  $('#btnStart').addEventListener('click', round.start);
 })();
-

@@ -1,17 +1,14 @@
 /* ============================================================
    Calculia — Stories (reasoning: order in time)
-   Data in data.js (DATA.levels). Shared modules in assets/js/.
+   Data in data.js (DATA.levels). The round (level, bar, stars, end) is the shared
+   one, assets/js/play-round.js; this file has the mechanic.
    Mechanic: tap the captions in the correct order. A tap out of
    order does not penalize: it just encourages trying again.
    ============================================================ */
 (function () {
   'use strict';
 
-  var TOOL_ID = 'stories';
   var $ = App.utils.$;
-
-  var screenStart = $('#screenStart');
-  var screenTest = $('#screenTest');
 
   var storyTitleEl = $('#storyTitle');
   var sequenceEl = $('#sequence');
@@ -19,72 +16,24 @@
   var feedbackEl = $('#feedback');
   var explanationWrap = $('#explanationWrap');
   var explanationEl = $('#explanation');
-  var btnNext = $('#btnNext');
-  var progressFill = $('#progressFill');
-  var progressText = $('#progressText');
-  var starsEl = $('#stars');
 
-  /* Persistent progress */
-  var progress = App.storage.progressWith(TOOL_ID, { stars: 0, completedRounds: 0 });
-
-  /* Round state */
-  var level = null;
-  var stories = [];
-  var index = 0;
-  var roundCorrect = 0;
+  /* The story on screen */
+  var story = null;
   var nextExpected = 0;
   var slots = [];
   var attempts = 0;   /* Socratic counter per story (rule 12) */
-  /* La pista de la historia que está en pantalla. Las historias vienen
-     de data.js y no se construyen aquí, así que no hay un objeto
-     pregunta al que añadirle un campo: se guarda solo la pista que le
-     toca a esta pregunta. */
-  var currentHint = null;
 
-  function save() { App.activityCore.save(TOOL_ID, progress); }
-  function paintStars() { App.activityCore.paintStars(progress, starsEl); }
+  var round = App.playRound.create({
+    toolId: 'stories',
+    levels: function () { return DATA.levels; },
+    items: function (level) { return App.utils.shuffle(level.stories).slice(0, DATA.perRound); },
+    show: render
+  });
 
-
-  /* Determina el nivel según el progress: cada ronda completada, sube un nivel. */
-  function levelFromProgress() {
-    var idxN = Math.min(progress.completedRounds || 0, DATA.levels.length - 1);
-    return DATA.levels[idxN];
-  }
-
-  function startRound(n) {
-    level = n;
-    stories = App.utils.shuffle(level.stories).slice(0, DATA.perRound);
-    index = 0;
-    roundCorrect = 0;
-    screenStart.classList.add('hidden');
-    screenTest.classList.remove('hidden');
-    render();
-  }
-
-  function paintProgress() {
-    progressFill.style.width = ((index / DATA.perRound) * 100) + '%';
-    progressText.textContent = '';
-  }
-
-  /* One question shape in this activity: order the panels of a story in
-     time. The levels only add a panel, so one good hint covers all of
-     them and it says what to do with THIS story —find the panel that
-     can come first and go on from there— without naming it. */
-  function hintFor() {
-    return App.i18n.t('pistaOrden');
-  }
-
-  function render() {
-    var story = stories[index];
-    currentHint = hintFor();
+  function render(item) {
+    story = item;
     nextExpected = 0;
     attempts = 0;
-    feedbackEl.textContent = '';
-    feedbackEl.className = 'feedback';
-    explanationWrap.classList.add('hidden');
-    explanationEl.textContent = '';
-    feedbackEl.className = 'feedback';
-    btnNext.classList.add('hidden');
     storyTitleEl.textContent = App.i18n.t('historia.' + story.id);
 
     paintSlots();
@@ -101,9 +50,6 @@
       btn.addEventListener('click', function () { tap(v.order, btn); });
       availableEl.appendChild(btn);
     });
-
-    paintProgress();
-    paintStars();
   }
 
   function paintSlots() {
@@ -117,7 +63,6 @@
   }
 
   function tap(order, btn) {
-    var story = stories[index];
     if (order === nextExpected) {
       slots[order] = story.panels[order];
       paintSlots();
@@ -126,7 +71,7 @@
       App.feedback.success(feedbackEl);
       nextExpected += 1;
       if (nextExpected >= story.panels.length) {
-        endStory();
+        round.solved();
       }
     } else {
       attempts += 1;
@@ -145,13 +90,11 @@
 
   /* Socratic method (rule 12). First mistake → hint (no answer);
      second mistake → explanation with the correct beginning.
-     The invitation is the one written for THIS story —what to do with
-     the panels in front of you— and not the same sentence for every
-     story. The generic line is only the fallback, for a question that
-     forgot to bring its own. */
+     One hint covers every story: the levels only add a panel, and it says
+     what to do with the panels in front of you, without naming the answer. */
   function showHint(btn) {
     explanationEl.textContent = App.feedback.hintText(
-      currentHint || App.i18n.t('pista'),
+      App.i18n.t('pistaOrden'),
       btn ? (btn.getAttribute('aria-label') || btn.textContent) : '');
     explanationWrap.classList.remove('hidden');
   }
@@ -161,46 +104,5 @@
     explanationWrap.classList.remove('hidden');
   }
 
-  function endStory() {
-    progress.stars += 1;
-    roundCorrect += 1;
-    save();
-    paintStars();
-    btnNext.classList.remove('hidden');
-    btnNext.focus();
-  }
-
-  function next() {
-    index += 1;
-    if (index >= DATA.perRound) {
-      endRound();
-    } else {
-      render();
-    }
-  }
-
-  function endRound() {
-    screenTest.classList.add('hidden');
-    progress.completedRounds = (progress.completedRounds || 0) + 1;
-    App.activityCore.celebrate(progress, TOOL_ID, null, null);
-  }
-
-  /* Events */
-  btnNext.addEventListener('click', next);
-  /* La pantalla de inicio llegó a producción con una lista de niveles
-     vacía: el <div id="levels"> nunca se llenó, así que se veía "Elige
-     una actividad" sin nada debajo y no había forma de empezar. Ahora es
-     un botón que arranca en el nivel que toque por el progreso, como en
-     el Reloj. */
-  $('#btnStart').addEventListener('click', function () { startRound(levelFromProgress()); });
-  
-
-
-  paintStars();
-  /* End screen: the only button is "Volver al inicio", which goes back
-     to the Calculia landing. The end screen is a closing card, not a
-     second menu: picking another activity is a tap away on the home
-     page, so it does not need its own button here. */
-
+  $('#btnStart').addEventListener('click', round.start);
 })();
-

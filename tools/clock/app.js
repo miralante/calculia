@@ -9,7 +9,9 @@
    Moments of the day are a separate activity (tools/moments).
 
    Data in data.js (DATA.modes, DATA.levels, DATA.moments).
-   Shared modules in assets/js/. All UI text in strings.<locale>.js.
+   The round (level, bar, stars, reinforcement, end) is the shared one,
+   assets/js/play-round.js; this file has the mechanics. All UI text in
+   strings.<locale>.js.
    Mistakes are never punished: 2 attempts, Socratic hint, then
    the right answer is shown and the question is replayed at the
    end (App.reinforce). Stars are only ever added.
@@ -22,7 +24,6 @@
       referenceClockSvg = F.referenceClockSvg, stopLiveDigital = F.stopLiveDigital;
 
 
-  var TOOL_ID = 'clock';
   var $ = App.utils.$;
 
   var testStart = $('#testStart');
@@ -36,42 +37,27 @@
   var feedbackEl = $('#feedback');
   var explanationWrap = $('#explanationWrap');
   var explanationEl = $('#explanation');
-  var btnNext = $('#btnNext');
-  var progressFill = $('#progressFill');
-  var progressText = $('#progressText');
-  var starsEl = $('#stars');
-  var dificultadEl = $('#difficulty');
   var listenBtn = $('#btnListen');
 
-  /* Persistent progress */
-  var progress = App.storage.progressWith(TOOL_ID, { stars: 0, completedRounds: 0 });
 
-  /* Round state */
-  var mode = null;     // { id, stars }   chosen mechanic
-  var level = null;    // { id, stars, minutes[] } chosen difficulty
-  var questions = [];
-  var roundIndex = 0;
-  var roundCorrect = 0;
-  /* Reinforcement: missed questions replay at the end of the round.
-     reinforcement.active() tells a mini-round from a normal one.
-     currentQ is what render() paints. */
-  var reinforcement = App.reinforce.session({
-    titleKey: 'reinforceTitle',
-    introKey: 'reinforceIntro',
-    show: function (q) { currentQ = q; paintReinforceProgress(); render(); }
-  });
-  var currentQ = null;
+  var mode = null;     // { id }   chosen mechanic
+  var level = null;    // { id, minutes[] } of the round
   var answered = false;
   var attempts = 0;
+  /* Missed questions replay at the end of the round. */
+  var round = App.playRound.create({
+    toolId: 'clock',
+    levels: function () { return DATA.levels; },
+    items: roundQuestions,
+    show: render,
+    reinforce: { titleKey: 'reinforceTitle', introKey: 'reinforceIntro' }
+  });
   /* set-mode scratch state (built per question by render()). */
   var setDraftHour = null;
   var setDraftMinute = null;
 
   /* true when the reference screen was opened from inside a round. */
   var learnFromGame = false;
-
-  function save() { App.activityCore.save(TOOL_ID, progress); }
-  function paintStars() { App.activityCore.paintStars(progress, starsEl); }
 
   function randomHour() { return 1 + Math.floor(Math.random() * 12); }
 
@@ -183,20 +169,15 @@
       App.i18n.t('learnExample', { t: timeText(3, 0) });
   }
 
-  /* Determina el nivel según el progress: cada ronda completada, sube un nivel. */
-  function levelFromProgress() {
-    var idxN = Math.min(progress.completedRounds || 0, DATA.levels.length - 1);
-    return DATA.levels[idxN];
-  }
-
-  function startRound(n) {
+  /* The questions of a round of the mechanic chosen, at the level of the progress. */
+  function roundQuestions(n) {
     level = n;
     var builderByMode = {
       set: makeSetQuestion,
       convert: makeConvertQuestion,
       elapsed: makeElapsedQuestion
     };
-    questions = [];
+    var questions = [];
     for (var i = 0; i < DATA.perRound; i++) {
       var q = builderByMode[mode.id]();
       if (mode.id === 'convert') {
@@ -211,44 +192,20 @@
        "todas" y el usuario aprende la posición del botón más que la
        hora. El barajado se hace aquí, no por pregunta, porque el orden
        de la ronda no forma parte de lo que se enseña. */
-    questions = App.utils.shuffle(questions);
-    roundIndex = 0;
-    roundCorrect = 0;
-    currentQ = null;
-    reinforcement.begin();
+    return App.utils.shuffle(questions);
+  }
+
+  function startRound() {
     testStart.classList.add('hidden');
     screenLearn.classList.add('hidden');
-    screenTest.classList.remove('hidden');
     testRound.classList.remove('hidden');
-    render();
-  }
-
-  /* Launches the mini-round with the missed questions. The bar shows
-     the progress inside the reinforcement. Stars are already added
-     on each correct item (see answer); roundCorrect is not incremented
-     here (it is the normal round counter). */
-  function paintReinforceProgress() {
-    App.reinforce.paintBar(progressFill, reinforcement);
-    progressText.textContent = '';
-  }
-
-  function paintProgress() {
-    progressFill.style.width = ((roundIndex / DATA.perRound) * 100) + '%';
-    progressText.textContent = '';
+    round.start();
   }
 
   /* ---- Render dispatcher ---- */
-  function render() {
-    /* currentQ is set while a reinforcement mini-round runs; the normal
-       round paints questions[roundIndex]. */
-    var p = currentQ || questions[roundIndex];
+  function render(p) {
     answered = false;
     attempts = 0;
-    feedbackEl.textContent = '';
-    feedbackEl.className = 'feedback';
-    explanationWrap.classList.add('hidden');
-    explanationEl.textContent = '';
-    btnNext.classList.add('hidden');
     optionsEl.innerHTML = '';
     optionsEl.className = 'stack';
     /* Stop any tick left from a previous question. */
@@ -260,13 +217,9 @@
     questionTextEl.textContent = '';
     if (listenBtn) listenBtn.classList.add('hidden');
 
-    if (!p) return;
-    else if (p.type === 'set')        renderSet(p);
+    if (p.type === 'set')             renderSet(p);
     else if (p.type === 'convert')    renderConvert(p);
     else if (p.type === 'elapsed')    renderElapsed(p);
-
-    paintProgress();
-    paintStars();
   }
 
 
@@ -467,7 +420,7 @@
   }
 
   function showExplanation(isCorrect, p) {
-    if (isCorrect && reinforcement.active()) {
+    if (isCorrect && round.replaying()) {
       explanationEl.textContent = '';
       explanationWrap.classList.add('hidden');
       return;
@@ -507,15 +460,10 @@
       App.utils.$$('#btnConfirmSet').forEach(function (b) { b.disabled = true; });
       btn.classList.add('correct');
       App.feedback.success(feedbackEl);
-      progress.stars += 1;
-      roundCorrect += 1;
-      save();
-      paintStars();
-      btnNext.classList.remove('hidden');
-      btnNext.focus();
+      round.solved();
     } else {
       attempts += 1;
-      if (attempts === 1) App.reinforce.add(level.id + ':' + roundIndex, p);
+      if (attempts === 1) round.miss();
       var responseAfterHint = attempts > 1;
       showHint(p, btn);
       /* Reveal the explanation only after the hint is acknowledged. */
@@ -528,38 +476,9 @@
     }
   }
 
-  function goNext() {
-    if (reinforcement.active()) {
-      optionsEl.className = 'stack';
-      if (!reinforcement.nextItem()) {
-        currentQ = null;
-        endRound();
-      }
-      return;
-    }
-    roundIndex += 1;
-    optionsEl.className = 'stack';
-    if (roundIndex >= DATA.perRound) {
-      var consume = App.reinforce.consume();
-      if (consume.length === 0) endRound();
-      return;
-    }
-    currentQ = null;
-    render();
-  }
-
-  function endRound() {
-    screenTest.classList.add('hidden');
-    progress.completedRounds = (progress.completedRounds || 0) + 1;
-    App.activityCore.celebrate(progress, TOOL_ID, null, null);
-  }
-
   /* ---- Events ---- */
-  $('#btnNext').addEventListener('click', goNext);
-
   $('#learnStart').addEventListener('click', function () {
-    screenLearn.classList.add('hidden');
-    startRound(levelFromProgress());
+    startRound();
   });
   if (listenBtn) {
     listenBtn.addEventListener('click', function () {
@@ -569,7 +488,6 @@
   }
 
   paintModes();
-  paintStars();
 
   /* A link from the Tiempo y reloj group can open one mechanic straight
      away: clock/#situations or clock/#elapsed. The hash is not sent to the
@@ -578,9 +496,4 @@
     return m.id === location.hash.replace('#', '');
   })[0];
   if (presetMode) chooseMode(presetMode);
-  /* End screen: the only button is "Volver al inicio", which goes back
-     to the Calculia landing. The end screen is a closing card, not a
-     second menu: picking another activity is a tap away on the home
-     page, so it does not need its own button here. */
-
 })();
