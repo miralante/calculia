@@ -55,7 +55,6 @@
      buildRound      function() -> the question types of one round, shuffled
                      (the activity calls App.utils.shuffle here).
      makeQuestion    function(type, index) -> question (see the modes)
-     backHref        where «Volver al inicio» goes (optional)
      activities      list of activities that share one test, each
                      { id, picto, name(), detail(), … }. With more than one, a
                      menu offers them (both modes). The mode says what a pick
@@ -67,7 +66,16 @@
      testVisuals     true: the test shows the picture of each question
                      (question.visual) in 'options' (optional)
      testVisualClass class of the test's picture (optional; default fac-visual)
-   plus the options of each mode, documented in its file.
+     reminder        the rule, read once more between the examples and the test (optional; see REMINDER)
+     gameHtml        function(slide) -> the game under the card of that slide, or '' (optional)
+     pairedTest      true: the test goes under the explanation, in the same column (.flow-stack; optional)
+     subtitleName    function() -> the name of the activity in the header, for a page whose
+                     entry has no name (optional)
+     extraMarkup     HTML of the activity's own screens, after the ones of the flow (optional)
+     extraScreens    selectors of those screens, so ctx.show can switch to them (optional)
+     prepareProgress function(progress): converts a saved progress of an older shape (optional)
+   plus the options of each mode, documented in its file. An option missing from these headers does
+   nothing: scripts/browser/question-data-test.js fails when a page passes one.
 
    The texts come from the activity's strings.<locale>.js. The keys every
    activity can rely on (ui.prev, ui.next, ui.count, ui.seeReal, ui.startTest,
@@ -525,9 +533,9 @@
       : '';
     $('#activity').innerHTML = learnHtml + ctx.mode.markup(ctx) + (config.extraMarkup ? '\n' + config.extraMarkup : '');
     /* One column, top to bottom (design.md §3.5): the explanation, its game under the card when the slide has one
-       (gameHtml, placed above the explanation's buttons), then the activity's own practice (pairedPractice) or test (pairedTest). Each game shows alone
+       (gameHtml, placed above the explanation's buttons), then the activity's own test (pairedTest). Each game shows alone
        once it starts; the explanation never sits beside it. See .flow-stack in components.css. */
-    if ((config.pairedTest || config.pairedPractice || config.gameHtml) && $('#screenLearn')) {
+    if ((config.pairedTest || config.gameHtml) && $('#screenLearn')) {
       var stack = document.createElement('div');
       stack.className = 'flow-stack';
       $('#activity').insertBefore(stack, $('#screenLearn'));
@@ -540,7 +548,6 @@
            «Empezar a practicar») close the screen, under the game, as in the rest of the activities. */
         $('#introRestart').parentNode.insertBefore(introGame, $('#introRestart'));
       }
-      if (config.pairedPractice && $('#screenGame')) stack.appendChild($('#screenGame'));
       if (config.pairedTest && $('#screenTest')) stack.appendChild($('#screenTest'));
     }
     /* The explanation's wiring exists only when the page has an explanation (see hasExplanation). */

@@ -476,7 +476,6 @@
     },
     realText: function (i) { return t('real.' + DATA.real[i].id + '.text'); },
     buildRound: buildRound,
-    makeQuestion: makeQuestion,
-    backHref: '../../'
+    makeQuestion: makeQuestion
   });
 })();

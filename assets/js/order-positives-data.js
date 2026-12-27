@@ -12,24 +12,18 @@
    Names and texts are in strings.<locale>.js.
    ============================================================ */
 var ORDER_DATA = {
-  perRound: 10,
-
   levels: [
     { id: 'simple', name: 'level.simple.name', detail: 'level.simple.detail',
-      pool: { kind: 'single', sign: 1 },
-      types: ['compare'] },
+      pool: { kind: 'single', sign: 1 } },
     { id: 'round', name: 'level.round.name', detail: 'level.round.detail',
       pool: { kind: 'round', sign: 1 },
-      pools: [{ kind: 'single', sign: 1 }, { kind: 'round', sign: 1 }],
-      types: ['compare'] },
+      pools: [{ kind: 'single', sign: 1 }, { kind: 'round', sign: 1 }] },
     { id: 'lessRound', name: 'level.lessRound.name', detail: 'level.lessRound.detail',
       pool: { kind: 'lessRound', sign: 1 },
-      pools: [{ kind: 'round', sign: 1 }, { kind: 'lessRound', sign: 1 }],
-      types: ['compare'] },
+      pools: [{ kind: 'round', sign: 1 }, { kind: 'lessRound', sign: 1 }] },
     { id: 'all', name: 'level.all.name', detail: 'level.all.detail',
       pool: { kind: 'any', sign: 1 },
-      pools: [{ kind: 'lessRound', sign: 1 }, { kind: 'any', sign: 1 }],
-      types: ['compare'] }
+      pools: [{ kind: 'lessRound', sign: 1 }, { kind: 'any', sign: 1 }] }
   ],
 
   concepts: [

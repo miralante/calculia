@@ -110,7 +110,7 @@
   /* ---- The round ------------------------------------------------------- */
 
   /* Up to COUNT different numbers, each drawn from one of the level's pools, so a
-     round mixes small and large numbers (as makeRound does for the test). A small
+     round mixes small and large numbers. A small
      level (the first fractions have only three values) gives a shorter round, never
      fewer than two, so it can still be put in order. */
   function drawItems(level) {

@@ -2,13 +2,12 @@
    Calculia — Three-stage activity flow: the 'gallery' mode.
 
    A set of slides only, with no test: one card at a time, with ← and →. On the
-   last slide the button of the activity (config.finishKey) ends it. Ending gives
+   last slide the button «Terminar» ends it. Ending gives
    one star the first time in the page (as a round gives one), and then the
    achievement screen (App.feedback.celebrate) with «A por más», which goes back
    to the start of the activity. There is no closing screen.
 
    Options of the activity, besides the core ones (see activity-flow.js):
-     finishKey       i18n key of the button of the last slide (optional; default ui.finish)
      practice        function(ctx): the activity's own practice, started by the button of
                      the last slide instead of ending the activity. The activity shows its
                      practice in its own screens (extraScreens, extraMarkup) and closes it
@@ -59,7 +58,7 @@
       var button = $('#introContinue');
       var key = ctx.config.practice
         ? (ctx.config.practiceKey || 'ui.startTest')
-        : (ctx.config.finishKey || 'ui.finish');
+        : 'ui.finish';
       var label = button.querySelector('span');
       if (label) {
         /* The key goes with the text: a change of language must not put back the label

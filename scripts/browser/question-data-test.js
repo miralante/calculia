@@ -5,7 +5,9 @@
      - a round has ten questions;
      - a question with options has at least two, exactly one of them correct, and no two alike;
      - every option has a name for a screen reader: its aria, or a text in its html;
-     - no text of the question says «undefined», «null» or «NaN».
+     - no text of the question says «undefined», «null» or «NaN»;
+     - every option of the config is documented in the header of activity-flow.js or of its mode: a key
+       that is not there does nothing (a typing mistake, or an option that was removed).
    Then the first question is painted, and no label on the page may say so either.
    Run with: node scripts/browser/question-data-test.js   (SLUGS=a,b runs only those pages) */
 
@@ -26,6 +28,17 @@ function keepConfig() {
   }, true);
 }
 
+/* The options the engine documents: the first word of the lines of the headers with a name and its meaning. */
+function documentedKeys() {
+  const keys = new Set();
+  for (const name of ['activity-flow.js', 'activity-flow-options.js', 'activity-flow-gallery.js']) {
+    const text = fs.readFileSync(path.join(ROOT, 'assets', 'js', name), 'utf8');
+    for (const m of text.slice(0, text.indexOf('*/')).matchAll(/^ {5}(\w+) {1,}\S/gm)) keys.add(m[1]);
+  }
+  return [...keys];
+}
+const DOCUMENTED = documentedKeys();
+
 function slugs() {
   const only = process.env.SLUGS ? process.env.SLUGS.split(',') : null;
   return fs.readdirSync(path.join(ROOT, 'tools')).sort().filter((slug) => {
@@ -36,11 +49,13 @@ function slugs() {
 }
 
 /* Runs in the page. */
-function inspect(rounds) {
+function inspect({ rounds, documented }) {
   const config = window.flowConfig;
   const problems = new Set();
   let questions = 0;
-  if (!config || config.test === 'gallery') return { questions, problems: [] };
+  if (!config) return { questions, problems: [] };
+  Object.keys(config).filter((key) => !documented.includes(key)).forEach((key) => problems.add('unknown option of setup: ' + key));
+  if (config.test === 'gallery') return { questions, problems: [...problems] };
   const bad = /\b(undefined|null|NaN)\b/;
   /* The name a screen reader gives: the text that is not hidden from it. */
   const nameOf = (option) => {
@@ -79,7 +94,7 @@ function inspect(rounds) {
   const entries = [];
   (config.activities && config.activities.length ? config.activities : [null]).forEach((entry) => {
     if (entry && entry.open) return;
-    (entry && entry.steps ? entry.steps : [entry]).forEach((step) => entries.push(step));
+    entries.push(entry);
   });
   entries.forEach((entry) => {
     /* An entry with its own practice has no round (unless its practice can decline the level). */
@@ -96,7 +111,7 @@ function inspect(rounds) {
           types.forEach((type, i) => {
             const question = config.makeQuestion(type, i, entry || config);
             questions += 1;
-            (question.steps || [question]).forEach((view) => inspectView(where, view));
+            inspectView(where, question);
           });
         } catch (error) { problems.add(where + ': ' + error.message); return; }
       }
@@ -129,7 +144,7 @@ async function checkPage(browser, base, slug, locale) {
     await context.addInitScript(keepConfig);
     const page = await context.newPage();
     await page.goto(base + '/tools/' + slug + '/', { waitUntil: 'domcontentloaded' });
-    const result = await page.evaluate(inspect, ROUNDS);
+    const result = await page.evaluate(inspect, { rounds: ROUNDS, documented: DOCUMENTED });
     await openFirstQuestion(page);
     const labels = await page.evaluate(() => [...document.querySelectorAll('[aria-label]')]
       .map((el) => el.getAttribute('aria-label')).filter((label) => /\b(undefined|null|NaN)\b/.test(label)));

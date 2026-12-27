@@ -9,24 +9,18 @@
    Names and texts are in strings.<locale>.js.
    ============================================================ */
 var ORDER_DATA = {
-  perRound: 10,
-
   levels: [
     { id: 'halves', name: 'level.halves.name', detail: 'level.halves.detail',
-      pool: { kind: 'halves', sign: 1 },
-      types: ['compare'] },
+      pool: { kind: 'halves', sign: 1 } },
     { id: 'tenths', name: 'level.tenths.name', detail: 'level.tenths.detail',
       pool: { kind: 'tenths', sign: 1 },
-      pools: [{ kind: 'halves', sign: 1 }, { kind: 'tenths', sign: 1 }],
-      types: ['compare'] },
+      pools: [{ kind: 'halves', sign: 1 }, { kind: 'tenths', sign: 1 }] },
     { id: 'roundHundredths', name: 'level.roundHundredths.name', detail: 'level.roundHundredths.detail',
       pool: { kind: 'roundHundredths', sign: 1 },
-      pools: [{ kind: 'tenths', sign: 1 }, { kind: 'roundHundredths', sign: 1 }],
-      types: ['compare'] },
+      pools: [{ kind: 'tenths', sign: 1 }, { kind: 'roundHundredths', sign: 1 }] },
     { id: 'all', name: 'level.all.name', detail: 'level.all.detail',
       pool: { kind: 'hundredths', sign: 1 },
-      pools: [{ kind: 'roundHundredths', sign: 1 }, { kind: 'hundredths', sign: 1 }],
-      types: ['compare'] }
+      pools: [{ kind: 'roundHundredths', sign: 1 }, { kind: 'hundredths', sign: 1 }] }
   ],
 
   concepts: [

@@ -285,7 +285,7 @@ Rules:
 1. **One width, one column.** At every screen size the explanation comes on top
    and the slide's game underneath. There are never two columns and never
    horizontal scrolling (the responsive contract in [`CLAUDE.md`](../../CLAUDE.md)).
-2. **A game shows alone.** The practice (`pairedPractice`) and the test
+2. **A game shows alone.** The practice (`ownTest`) and the test
    (`pairedTest`) take the screen: when they start, the explanation leaves the
    view. Inside a slide, the game sits under its explanation card and above the
    slide's buttons (`Start over`, `Start practising`), so the buttons close the screen.

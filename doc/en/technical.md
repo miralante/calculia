@@ -173,8 +173,8 @@ What each module offers and who uses it:
 | Module | Surface | Used by | Compatibility |
 |---|---|---|---|
 | `feedback.js` (feedback) | `App.feedback.{success, encourage, celebrate}` | the round of every activity | `celebrate` is the only closing screen |
-| `feedback.js` (reinforcement) | `App.reinforce`: `start, add, consume, clear, banner`; `App.reinforce.session`: `begin, active, position, total, nextItem, miss, finish` | the options test (on by default), the hand-written rounds (`clock`, `quantities`, `riddles`, `patterns`, `odd-one-out`) and the typed practice of `numbers-units` | the mini-round replays the misses; one session per round |
-| `activity-flow.js`, `activity-flow-options.js`, `activity-flow-gallery.js` (three-stage flow) | `App.activityFlow.setup(config)`; modes `options` (test question by question) and `gallery` (slides only) | the activities of the flow and the family adapters below | `options`: reinforcement, socratic feedback, review. `gallery`: no test, no reinforcement. Every stage is optional |
+| `feedback.js` (reinforcement) | `App.reinforce`: `start, add, consume, clear, banner`; `App.reinforce.session`: `begin, active, position, total, nextItem, miss, finish` | the options test (on by default), the hand-written rounds (`clock`, `quantities`, `puzzle`, `stories`) and the typed practice of `numbers-units` | the mini-round replays the misses; one session per round |
+| `activity-flow.js`, `activity-flow-round.js`, `activity-flow-judge.js`, `activity-flow-options.js`, `activity-flow-gallery.js` (three-stage flow) | `App.activityFlow.setup(config)`; modes `options` (test question by question) and `gallery` (slides only) | the activities of the flow and the family adapters below | `options`: reinforcement, socratic feedback, review. `gallery`: no test, no reinforcement. Every stage is optional |
 | `activity-family.js` | `App.activityFamily`: `adapter({ toolId, data, generators, slideVisual?, visualHtml? })` for a family with a page per activity, `menu({ toolId, data, generate, onRound? })` for one page with a menu, `openFromLink(ids)` for `?sub=<id>`, and the pieces `levelRound`, `explained`, `realIcon` | the family adapters below, `count-numbers`, `operations`, `percent`, `problems` | the one place that turns written slides (`explain.<id>`), levels and generators into a flow config |
 | family adapters: `money-activity.js`, `geometry-activity.js`, `algebra-activity.js` (with `algebra-questions.js`), `calendar-activity.js`, `charts-activity.js`, `measures-activity.js`, `mental-math-activity.js`, `fractions-activity.js` (with `fractions-generators.js`) | `App.<family>Activity.start(id, levelIndex?)`: builds the flow config of a family from its data | the level pages of each family and its hub | one level per page; without `levelIndex` every level of the activity plays |
 | `hub.js` | `App.hub.paint(activities, demoLabel?)`: the cards of a hub page | every hub (checked by `scripts/checks/screen-menu.js`) | an activity may carry `sub`, `hash`, `tile` and `demo` |
@@ -199,9 +199,9 @@ is biased and produces non-uniform lists.
 
 There is **one shuffle engine** for the whole suite: `assets/js/shuffle-engine.js`
 (`App.shuffle`), a copy of the canonical `apptonomia/scripts/suite/shuffle-engine.js`
-(carried by `sync-whole-files.js`). The test engine uses it (`activity-flow-options.js`
-shuffles the round when it starts and the options of each question when it is
-painted), and so do activities with another mechanic: `App.shuffle.list`,
+(carried by `sync-whole-files.js`). The test engine uses it (`activity-flow-round.js`
+shuffles the round when it starts, and `activity-flow-options.js` the options of each
+question when it is painted), and so do activities with another mechanic: `App.shuffle.list`,
 `App.shuffle.options` and `App.shuffle.draw(battery, n)` (n different types of the
 battery, in random order). No app writes its own shuffle. The `keepOrder` key (on the
 activity or on one question) turns that shuffle off, and it is used only for the
@@ -320,16 +320,27 @@ block, the answers hide and «Understood» brings them back to try again; on the
 second wrong try the explanation is published. That is why every question needs
 its `explanation`: a question without one would repeat the hint, because an
 empty «the answer is: » says nothing to the person answering
-(`assets/js/activity-flow-options.js`).
+(`assets/js/activity-flow-judge.js`).
 
-The four order activities (`order-*`) use the `options` mode through
-`App.numberSort.setup`, which delegates to the engine: the level is shown as
-a badge (`levelName`), and the level rises with the rounds done. `operation-concepts` follows the closing-screen rule:
+The order activities (`order-*`) use the stages of the engine through
+`App.numberSort.startLevel`; their practice is the ordering game
+(`number-sort-game.js`, as `ownTest`), not a round of questions. `operation-concepts` follows the closing-screen rule:
 no exit button; «New round» lives inside the test, and the exit is the header «← Back».
 
-#### 2.2.3.1 Options of the 'options' mode: no real-life stage, several steps
+#### 2.2.3.1 The files of the test, and the test without a real-life stage
 
-Two options let an activity use the 'options' mode without copying its flow:
+The `options` mode is in three files, loaded in this order after `activity-flow.js`:
+
+| File | What it decides |
+|---|---|
+| `activity-flow-round.js` (`App.activityFlow.round`) | The ten questions of a round, their order, the reinforcement of the misses and the end of the round |
+| `activity-flow-judge.js` (`App.activityFlow.judge`) | What a right and a wrong answer do: the star, the hint, the explanation and the pause. One path for a choice and for a typed number; `socratic` is the policy, and the table in the file's header says what changes |
+| `activity-flow-options.js` (`App.activityFlow.modes.options`) | The screen of the test, how a question is painted, and the way between the test, the slides and the menu |
+
+The options that `setup` accepts are documented in the headers of `activity-flow.js` and of each
+mode. `scripts/browser/question-data-test.js` fails when a page passes one that is not there.
+
+An activity without a real-life stage uses the same mode:
 
 - `skipReal: true` makes the explanation slides lead straight to the test. The
   button under the slides reads «Start practising», and the real-life stage is
@@ -337,10 +348,6 @@ Two options let an activity use the 'options' mode without copying its flow:
   an entry can carry its own `skipReal: true` (Powers in Operations, whose menu
   entries each have their own slides); its slides then lead to the entry's own
   practice (`ownTest` on the entry, not a test of rounds).
-- A question may carry `steps: [ {prompt, hint, options, explanation}, … ]`
-  instead of its own prompt and options. The steps are answered one at a time,
-  under «Step 1 of 3»; the question scores once, at its last step, and only if no
-  step was missed. Divisibility uses it for the rules (last digit, then the check).
 - The own practice of Powers ends with its own screen of results. The achievement
   screen (`celebrate`) takes over `<main>` while it is on screen, so it hides the
   practice; «A por más» is its `after` hook (`celebrate(message, after, line)`), and
@@ -350,7 +357,7 @@ Two options let an activity use the 'options' mode without copying its flow:
 
 Every test shows **one question per slide** (the `'options'` mode of `assets/js/activity-flow-options.js`). The explanation, the real-life examples and the test are the same three stages in every activity. The test is a slide per question, each with its own check, and the round ends on the achievement screen. The former `sheet` mode, which showed the whole round on one page, was replaced by `'options'`. Since then, `date-format`, `lines`, `primes`, `time-convert`, `shapes`, `time-compare` and `time-durations` also use `'options'`, and no activity uses `test: 'sheet'`.
 
-The achievement screen is the only closing screen of a round. Each round ends with the achievement screen (`App.feedback.celebrate`; the suite block is in `assets/js/feedback.js`, canonical in `apptonomia/scripts/suite/celebrate.js`): a congratulation, the progress line (`App.feedback.starsGoal`), and the button **«A por más»**, which starts another round or the next step of a chain. There is no timer and no separate end screen (`screenEnd`, `screenFinish`, `endNextStep`, `#endSummary`): do not reintroduce them. The header «← Volver» stays as the only exit. The flows give this screen for free: `activity-flow-options.js`, `activity-flow-gallery.js` and `word-problems.js` call it. Hand-written activities call `glue.endRound()` from `App.activityGlue` and pass `again` in the host object (the round to start on «A por más»).
+The achievement screen is the only closing screen of a round. Each round ends with the achievement screen (`App.feedback.celebrate`; the suite block is in `assets/js/feedback.js`, canonical in `apptonomia/scripts/suite/celebrate.js`): a congratulation, the progress line (`App.feedback.starsGoal`), and the button **«A por más»**, which starts another round. There is no timer and no separate end screen (`screenEnd`, `screenFinish`, `endNextStep`, `#endSummary`): do not reintroduce them. The header «← Volver» stays as the only exit. The flows give this screen for free: `activity-flow-round.js` and `activity-flow-gallery.js` close with it. A hand-written activity closes its round with `App.activityCore.celebrate(progress, toolId, key, again)`; `again` starts the next round on «A por más».
 
 The achievement carries only the short congratulation (the star, and at most `feedback.success`, «¡Muy bien!») plus the progress line. The explanation and its list stay on the page, never in the achievement message. `scripts/checks/check-achievement.js` (a copy of the suite's `apptonomia/scripts/suite/check-achievement.js`) fails when a `celebrate(...)` call carries the explanation.
 
@@ -407,7 +414,7 @@ The engine has three stages, each optional in the ways listed:
 
 1. **Explanation**: `intro` is a list of slides `{ visual }`. The title and
    text come from `intro.<n>.title` and `intro.<n>.text` (or `introCopy`).
-   Slides wrap around, and a progress bar shows the position.
+   The arrows stop at the first and the last slide, and a progress bar shows the position.
 2. **Real life** (optional): `real` is a list of examples `{ visual }`,
    with `realVisualHtml` or `visualHtml` and the text from `realText` or
    `real.<n>`. Skipped with `skipReal: true`.
@@ -435,12 +442,10 @@ The configuration keys the engine reads:
 | `skipReal` | The slides lead straight to the test (button «Start practising») |
 | `reminder` | `{ title(), html(), next() }`: a card with the rule, read once more between the real-life examples and the test. The button under it starts the test (the mode's `startTest`) |
 | `explanationVisual` (in a question) | HTML painted under the explanation text (the socratic feedback and the right answer). The text stays in `explanation`; this is for a picture or a formula |
-| `steps` (in a menu entry) | The entry is a chain: its steps follow each other, one round each, without going back to the menu. The achievement screen's «A por más» goes on to the next step until the last one, and a banner says «Paso n de m». Each step is a menu-entry-like object with its own `buildRound` and `makeQuestion` |
-| `steps` (in a question) | A question made of several steps, answered one at a time (`Step 1 of 3`); it scores once, at its last step, and only if no step was missed |
 | `testVisuals`, `testVisualClass` | A picture in each test question |
-| `prepareProgress`, `slideProgress`, `backHref`, `menuBackKey` | Progress conversion, progress bars, back link, menu label |
-| `typedAnswers`, `audio`, `introContinueKey` | Options of the test: a typed number instead of choices (`question.input = { answer }`), a question read aloud with a button to hear it again (`question.speak`), and the key of the button after the slides when there are no real-life examples (`skipReal`) |
-| `test: 'gallery'` | Slides only, with no test: the last slide carries the button that ends the activity, and the achievement screen gives one star per page. A mode can paint a slide further (`paintIntro`), and an activity can send the slides to its own screen once they are read (`mode_state.afterIntro`, read by the options mode) |
+| `prepareProgress`, `slideProgress`, `menuBackKey` | Progress conversion, progress bars, menu label |
+| `typedAnswers`, `audio` | Options of the test: a typed number instead of choices (`question.input = { answer }`), and a question read aloud with a button to hear it again (`question.speak`) |
+| `test: 'gallery'` | Slides only, with no test: the last slide carries the button that ends the activity, and the achievement screen gives one star per page. A mode can paint a slide further (`paintIntro`) |
 | `practice`, `practiceKey` (gallery mode) | The activity has a practice of its own: the button of the last slide says «Start practising» (`practiceKey`, `ui.startTest` by default) and opens it instead of ending the activity. The practice lives in the activity's own screens (`extraScreens`, `extraMarkup`) and closes itself: the star and the achievement screen are its own |
 | `extraMarkup`, `extraScreens`, entry `open(ctx)` | An activity’s own screens: markup appended to the page, screens the engine hides and shows, and a menu entry that starts its own flow |
 
@@ -452,17 +457,14 @@ Which family-A variant fits which activity:
 - **Menu of activities**: the four `order-*` (through `App.numberSort`, which
   delegates to the engine) and `operation-concepts`.
 - **Options, with a reminder**: `parity` (slides of the numbers, real life, the rule again, then one question at a time).
-- **Options, with a menu of chained steps**: `ordinals` (three groups of steps, with the reminder and the real-life scenes; the building's arrows are a delegated listener in the page) and `roman-numerals` (one activity with six levels and no menu: the levels follow each other, one per round; socratic, with the breakdown of the numeral in each question and its total in the explanation; its stages are in `stages.js`).
-- **Options, with a menu of tables and a practice screen**: `math-tables` (the tables of one operation are the menu entries: ten, from 1 to 10, and eleven in addition, multiplication and subtraction, which also have the table of zero (0 + n = n, 0 × n = 0, n − 0 = n) — there is no table of zero to divide, so divide keeps its ten; each opens its own practice screen through `open(ctx)`, where the person picks the channel, written or with audio, and the order, in order or at random; before the test the ten operations are shown one by one, counted with dots). Divide asks for a typed number (`typedAnswers`); the audio channel reads the operation (`audio`).
+- **Options, one question at a time after the slides**: `ordinals` (with the reminder and the real-life scenes; the building's arrows are a delegated listener in the page) and `roman-numerals` (one activity with six levels and no menu: the levels follow each other, one per round; socratic, with the breakdown of the numeral in each question and its total in the explanation).
 - **Gallery** (`test: 'gallery'`): `los-numeros`, ten slides and a practice at the end: the types of number, each with its picture and its real-life examples; the «Start practising» button of the last slide opens the two games of `tools/los-numeros/practice.js` (the names, in the style of the Powers, and the sets, in the style of the Primes grid).
 - **Options, one mixed round after the slides**: `trigonometry` (two slides, one with the ladders and one with the ramps; three real-life examples; seven question types in one round, shuffled).
 - **Options, with a menu of activities**: `fractions-measures` (fractions and decimals, each with its own slides, examples and levels; the comma game is a third entry that opens its own screen through `open(ctx)`).
-- **Options, with a menu of levels and chained steps** (menu first): `mental-math`. Three flat entries (anchors, restar, cabeza) whose levels rise with the rounds and that have no slides of their own, so they start at once; and «Count in groups» in three entries (learn and use, chains of steps; all, one round), each with its own slides. A menu entry without `intro` starts its round at once.
 - **Teach → test, no real life**: `multiples`, `prime-composite`.
-- **Teach → games, no real life**: `divisibility-test`. The slides explain, and the practice is the games of each rule (`pairedPractice` + `ownTest`); there is no test.
+- **Teach with games → test, no real life**: `divisibility-test`. The slides explain, with the game of each rule (`gameHtml`, on its slide). The test comes after (`pairedTest`, socratic).
 
-Rules of thumb: leave out real life when no real example adds a new case; use
-`steps` when a question is a chain of checks, each one needed for the next;
+Rules of thumb: leave out real life when no real example adds a new case;
 use the sheet only if a future activity must have the person compare or order everything at once; every current activity uses one question per slide.
 
 ##### 2.2.4.2b Activities outside the flow
@@ -481,8 +483,6 @@ mental-maths pages `mental-math-anchors`, `mental-math-head` and
 `mental-math-subtract`; and the fraction pages `fractions-parts` and
 `fractions-decimals`. The hubs `fractions-measures` and `mental-math` have no
 engine of their own: they only list their activities.
-
-These changes are in the working tree and are not committed yet.
 
 ##### 2.2.4.3 Family B: play (games)
 
@@ -514,19 +514,17 @@ without slides):
 
 One activity needs more than this contract, and stays outside it until the
 engine has the pieces: `head-math` has levels that the person picks. It is a
-menu-led flow, not a round of items. (`math-tables` now runs on the options
-mode, with the typed answer and the audio of the engine.)
+menu-led flow, not a round of items.
 
 ##### 2.2.4.4 Choosing a skeleton and adding an activity
 
 1. Does the activity teach a rule before it asks? Yes: family A. No: family B.
 2. Does a real-life example add a case? Yes: keep `real`. No: `skipReal: true`.
-3. Does a question chain several checks? Use `steps`.
-4. Must the person see the whole round at once? Only then, the `sheet` mode; no activity uses it now.
-5. Create the six canonical files in `tools/<slug>/`, plus `model.js` when the
+3. Must the person see the whole round at once? Only then, the `sheet` mode; no activity uses it now.
+4. Create the six canonical files in `tools/<slug>/`, plus `model.js` when the
    logic is large (2.2.2.1). Register the card in `index.html` and its files in `sw.js` (`FILES`), then bump
    `VERSION`.
-6. Run `node scripts/checks/check.js`, `node scripts/checks/smoke-sw.js` and the UI test,
+5. Run `node scripts/checks/check.js`, `node scripts/checks/smoke-sw.js` and the UI test,
    and bump `VERSION` in `sw.js` if a cached file changed.
 
 Families and their users are listed in the doc at the time of each change;

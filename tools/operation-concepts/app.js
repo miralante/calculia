@@ -1717,7 +1717,6 @@
     },
     realText: function (i, def) { return t('ops.' + def.id + '.real.' + (i + 1)); },
     buildRound: buildRound,
-    makeQuestion: makeQuestion,
-    backHref: '../../'
+    makeQuestion: makeQuestion
   });
 })();

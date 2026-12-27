@@ -176,8 +176,8 @@ Qué ofrece cada módulo y quién lo usa:
 | Módulo | Superficie | Lo usan | Compatibilidad |
 |---|---|---|---|
 | `feedback.js` (retroalimentación) | `App.feedback.{success, encourage, celebrate}` | la ronda de cada actividad | `celebrate` es la única pantalla de cierre |
-| `feedback.js` (refuerzo) | `App.reinforce`: `start, add, consume, clear, banner`; `App.reinforce.session`: `begin, active, position, total, nextItem, miss, finish` | el test de opciones (activo por defecto), las rondas escritas a mano (`clock`, `quantities`, `riddles`, `patterns`, `odd-one-out`) y la práctica escrita de `numbers-units` | la mini-ronda repite los fallos; una sesión por ronda |
-| `activity-flow.js`, `activity-flow-options.js`, `activity-flow-gallery.js` (flujo de tres etapas) | `App.activityFlow.setup(config)`; modos `options` (test pregunta a pregunta) y `gallery` (solo diapositivas) | las actividades del flujo y los adaptadores de familia de abajo | `options`: refuerzo, retroalimentación socrática, repaso. `gallery`: sin test ni refuerzo. Cada etapa es opcional |
+| `feedback.js` (refuerzo) | `App.reinforce`: `start, add, consume, clear, banner`; `App.reinforce.session`: `begin, active, position, total, nextItem, miss, finish` | el test de opciones (activo por defecto), las rondas escritas a mano (`clock`, `quantities`, `puzzle`, `stories`) y la práctica escrita de `numbers-units` | la mini-ronda repite los fallos; una sesión por ronda |
+| `activity-flow.js`, `activity-flow-round.js`, `activity-flow-judge.js`, `activity-flow-options.js`, `activity-flow-gallery.js` (flujo de tres etapas) | `App.activityFlow.setup(config)`; modos `options` (test pregunta a pregunta) y `gallery` (solo diapositivas) | las actividades del flujo y los adaptadores de familia de abajo | `options`: refuerzo, retroalimentación socrática, repaso. `gallery`: sin test ni refuerzo. Cada etapa es opcional |
 | `activity-family.js` | `App.activityFamily`: `adapter({ toolId, data, generators, slideVisual?, visualHtml? })` para una familia con una página por actividad, `menu({ toolId, data, generate, onRound? })` para una página con menú, `openFromLink(ids)` para `?sub=<id>`, y las piezas `levelRound`, `explained`, `realIcon` | los adaptadores de familia de abajo, `count-numbers`, `operations`, `percent`, `problems` | el único sitio que convierte los textos (`explain.<id>`), los niveles y los generadores en la configuración del flujo |
 | adaptadores de familia: `money-activity.js`, `geometry-activity.js`, `algebra-activity.js` (con `algebra-questions.js`), `calendar-activity.js`, `charts-activity.js`, `measures-activity.js`, `mental-math-activity.js`, `fractions-activity.js` (con `fractions-generators.js`) | `App.<familia>Activity.start(id, levelIndex?)`: construye la configuración del flujo de una familia desde sus datos | las páginas de nivel de cada familia y su hub | un nivel por página; sin `levelIndex` se juegan todos los niveles de la actividad |
 | `hub.js` | `App.hub.paint(activities, demoLabel?)`: las tarjetas de una página hub | todos los hubs (lo comprueba `scripts/checks/screen-menu.js`) | una actividad puede llevar `sub`, `hash`, `tile` y `demo` |
@@ -203,8 +203,8 @@ que está sesgado y produce listas no uniformes.
 
 Hay **un único motor de barajado** para toda la suite: `assets/js/shuffle-engine.js`
 (`App.shuffle`), copia del canónico `apptonomia/scripts/suite/shuffle-engine.js`
-(lo lleva `sync-whole-files.js`). Lo usan el motor de test (`activity-flow-options.js`,
-que baraja la ronda al empezar y las opciones de cada pregunta al pintarla) y las
+(lo lleva `sync-whole-files.js`). Lo usan el motor de test (`activity-flow-round.js`
+baraja la ronda al empezar, y `activity-flow-options.js` las opciones de cada pregunta al pintarla) y las
 actividades con otra mecánica: `App.shuffle.list`, `App.shuffle.options` y
 `App.shuffle.draw(batería, n)` (n tipos distintos de la batería, en orden al azar).
 Ninguna app escribe su propio barajado. La clave `keepOrder` (en la actividad o en una
@@ -328,17 +328,27 @@ respuestas quedan ocultas y «Entendido» las devuelve para poder volver a
 intentar; al fallar por segunda vez se publica la explicación. Por eso cada
 pregunta necesita su `explanation`: una pregunta sin ella repetiría la pista,
 porque un «La respuesta es: » vacío no le dice nada a quien responde
-(`assets/js/activity-flow-options.js`).
+(`assets/js/activity-flow-judge.js`).
 
-Las cuatro actividades de orden (`order-*`) usan el modo `options` a través
-de `App.numberSort.setup`, que delega en el motor: el nivel se muestra como
-etiqueta (`levelName`), la frase de transferencia aparece en la pantalla
-final (`transferKey`), y el nivel sube con las rondas hechas. `operation-concepts` cumple la regla de la pantalla
+Las actividades de orden (`order-*`) usan las etapas del motor a través de
+`App.numberSort.startLevel`; su práctica es el juego de ordenar
+(`number-sort-game.js`, como `ownTest`), no una ronda de preguntas. `operation-concepts` cumple la regla de la pantalla
 final: sin botón de salida (la salida es el «← Volver» de la cabecera); «Otra ronda» vive dentro del test.
 
-#### 2.2.3.1 Opciones del modo 'options': sin etapa de vida real, varios pasos
+#### 2.2.3.1 Los ficheros del test, y el test sin etapa de vida real
 
-Dos opciones permiten usar el modo 'options' sin copiar su flujo:
+El modo `options` está en tres ficheros, que se cargan en este orden después de `activity-flow.js`:
+
+| Fichero | Qué decide |
+|---|---|
+| `activity-flow-round.js` (`App.activityFlow.round`) | Las diez preguntas de una ronda, su orden, el refuerzo de los fallos y el final de la ronda |
+| `activity-flow-judge.js` (`App.activityFlow.judge`) | Qué hacen un acierto y un fallo: la estrella, la pista, la explicación y la pausa. Un solo camino para una opción y para un número escrito; `socratic` es la política, y la tabla de la cabecera del fichero dice qué cambia |
+| `activity-flow-options.js` (`App.activityFlow.modes.options`) | La pantalla del test, cómo se pinta una pregunta y el paso entre el test, las diapositivas y el menú |
+
+Las opciones que acepta `setup` están documentadas en las cabeceras de `activity-flow.js` y de cada
+modo. `scripts/browser/question-data-test.js` falla si una página pasa una que no está ahí.
+
+Una actividad sin etapa de vida real usa el mismo modo:
 
 - En un menú, una entrada puede llevar su propio `skipReal: true` (Potencias en
   Operaciones, cuyas entradas tienen cada una sus diapositivas); sus diapositivas
@@ -348,11 +358,6 @@ Dos opciones permiten usar el modo 'options' sin copiar su flujo:
   al test. El botón bajo las diapositivas dice «Empezar a practicar», y la etapa
   de vida real no se muestra. Usan esta opción Múltiplos, Primo o compuesto y
   Divisibilidad.
-- Una pregunta puede llevar `steps: [ {prompt, hint, options, explanation}, … ]`
-  en lugar de su propio enunciado y sus opciones. Los pasos se responden uno a
-  uno, bajo «Paso 1 de 3»; la pregunta puntúa una vez, en su último paso, y solo
-  si no se falló ningún paso. Divisibilidad lo usa para las reglas (última cifra,
-  y después la comprobación).
 - La práctica propia de Potencias cierra con su propia pantalla de resultados: la
   pantalla de logros (`celebrate`) toma `<main>` mientras está, así que tapa la
   práctica; el botón «A por más» es su enganche `after`
@@ -363,7 +368,7 @@ Dos opciones permiten usar el modo 'options' sin copiar su flujo:
 
 Cada prueba muestra **una pregunta por diapositiva** (el modo `'options'` de `assets/js/activity-flow-options.js`). La explicación, los ejemplos de vida real y la prueba son las mismas tres etapas en toda actividad. La prueba es una diapositiva por pregunta, cada una con su propia comprobación, y la ronda termina en la pantalla de logro. El antiguo modo `sheet`, que mostraba la ronda entera en una página, fue sustituido por `'options'`. Desde entonces, `date-format`, `lines`, `primes`, `time-convert`, `shapes`, `time-compare` y `time-durations` también usan `'options'`, y ninguna actividad usa `test: 'sheet'`.
 
-La pantalla de logro es la única pantalla de cierre de una ronda. Cada ronda termina en la pantalla de logro (`App.feedback.celebrate`; el bloque de la suite está en `assets/js/feedback.js`, y el canónico en `apptonomia/scripts/suite/celebrate.js`): una felicitación, la línea de progreso (`App.feedback.starsGoal`) y el botón **«A por más»**, que empieza otra ronda o el siguiente paso de una cadena. No hay temporizador ni pantalla final aparte (`screenEnd`, `screenFinish`, `endNextStep`, `#endSummary`): no volver a introducirlos. La cabecera «← Volver» sigue siendo la única salida. Los flujos dan esta pantalla gratis: `activity-flow-options.js`, `activity-flow-gallery.js` y `word-problems.js` la llaman. Las actividades escritas a mano llaman a `glue.endRound()` desde `App.activityGlue` y pasan `again` en el objeto host (la ronda con la que empezar al pulsar «A por más»).
+La pantalla de logro es la única pantalla de cierre de una ronda. Cada ronda termina en la pantalla de logro (`App.feedback.celebrate`; el bloque de la suite está en `assets/js/feedback.js`, y el canónico en `apptonomia/scripts/suite/celebrate.js`): una felicitación, la línea de progreso (`App.feedback.starsGoal`) y el botón **«A por más»**, que empieza otra ronda. No hay temporizador ni pantalla final aparte (`screenEnd`, `screenFinish`, `endNextStep`, `#endSummary`): no volver a introducirlos. La cabecera «← Volver» sigue siendo la única salida. Los flujos dan esta pantalla gratis: `activity-flow-round.js` y `activity-flow-gallery.js` cierran con ella. Una actividad escrita a mano cierra su ronda con `App.activityCore.celebrate(progress, toolId, clave, again)`; `again` empieza la ronda siguiente con «A por más».
 
 La pantalla de logro lleva solo la felicitación corta (la estrella y, como mucho, `feedback.success`, «¡Muy bien!») más la línea de progreso. La explicación y su lista se quedan en la página, nunca en el mensaje de logro. `scripts/checks/check-achievement.js` (una copia de `apptonomia/scripts/suite/check-achievement.js` de la suite) falla cuando una llamada a `celebrate(...)` incluye la explicación.
 
@@ -422,7 +427,7 @@ El motor tiene tres etapas, cada una opcional en las formas que se indican:
 
 1. **Explicación**: `intro` es una lista de diapositivas `{ visual }`. El título
    y el texto salen de `intro.<n>.title` e `intro.<n>.text` (o de `introCopy`).
-   Las diapositivas dan la vuelta, y una barra de progreso muestra la posición.
+   Las flechas se paran en la primera y en la última diapositiva, y una barra de progreso muestra la posición.
 2. **Vida real** (opcional): `real` es una lista de ejemplos `{ visual }`, con
    `realVisualHtml` o `visualHtml` y el texto de `realText` o `real.<n>`.
    Se omite con `skipReal: true`.
@@ -460,12 +465,10 @@ Las claves de configuración que lee el motor:
 | `skipReal` | Las diapositivas llevan directamente al test (botón «Empezar a practicar») |
 | `reminder` | `{ title(), html(), next() }`: una tarjeta con la regla, leída otra vez entre los ejemplos de la vida real y el test. El botón de después inicia el test (`startTest` del modo) |
 | `explanationVisual` (en una pregunta) | HTML que se pinta bajo el texto de la explicación (la retroalimentación socrática y la respuesta acertada). El texto sigue en `explanation`; esto es para un dibujo o una fórmula |
-| `steps` (en una entrada del menú) | La entrada es una cadena: sus pasos se suceden, una ronda cada uno, sin volver al menú. La pantalla de logros ofrece «A por más», que pasa al siguiente paso hasta el último, y un aviso dice «Paso n de m». Cada paso es un objeto como una entrada del menú, con su propio `buildRound` y `makeQuestion` |
-| `steps` (en una pregunta) | Una pregunta de varios pasos, respondidos uno a uno («Paso 1 de 3»); puntúa una vez, en su último paso, y solo si no se falló ningún paso |
 | `testVisuals`, `testVisualClass` | Un dibujo en cada pregunta del test |
-| `prepareProgress`, `slideProgress`, `backHref`, `menuBackKey` | Conversión del progreso, barras de progreso, enlace de volver, etiqueta del menú |
-| `typedAnswers`, `audio`, `introContinueKey` | Opciones del test: un número escrito en vez de opciones (`question.input = { answer }`), una pregunta leída en voz alta con un botón para oírla otra vez (`question.speak`), y la clave del botón tras las diapositivas cuando no hay ejemplos de la vida real (`skipReal`) |
-| `test: 'gallery'` | Solo diapositivas, sin test: la última diapositiva lleva el botón que termina la actividad, y la pantalla de logros da una estrella por página. Un modo puede pintar más una diapositiva (`paintIntro`), y una actividad puede mandar las diapositivas a su propia pantalla al leerlas (`mode_state.afterIntro`, que lee el modo de opciones) |
+| `prepareProgress`, `slideProgress`, `menuBackKey` | Conversión del progreso, barras de progreso, etiqueta del menú |
+| `typedAnswers`, `audio` | Opciones del test: un número escrito en vez de opciones (`question.input = { answer }`) y una pregunta leída en voz alta con un botón para oírla otra vez (`question.speak`) |
+| `test: 'gallery'` | Solo diapositivas, sin test: la última diapositiva lleva el botón que termina la actividad, y la pantalla de logros da una estrella por página. Un modo puede pintar más una diapositiva (`paintIntro`) |
 | `practice`, `practiceKey` (modo galería) | La actividad tiene su propia práctica: el botón de la última diapositiva dice «Empezar a practicar» (`practiceKey`, por defecto `ui.startTest`) y la abre en vez de terminar la actividad. La práctica vive en las pantallas propias de la actividad (`extraScreens`, `extraMarkup`) y la cierra ella misma: la estrella y la pantalla de logros son suyas |
 | `extraMarkup`, `extraScreens`, `open(ctx)` de la entrada | Pantallas propias de una actividad: marcado añadido a la página, pantallas que el motor oculta y muestra, y una entrada del menú que inicia su propio flujo |
 
@@ -477,18 +480,15 @@ Qué variante de la familia A encaja con cada actividad:
 - **Menú de actividades**: las cuatro `order-*` (mediante `App.numberSort`, que
   delega en el motor) y `operation-concepts`.
 - **Opciones, con recordatorio**: `parity` (diapositivas de los números, vida real, la regla otra vez, luego una pregunta cada vez).
-- **Opciones, con menú de pasos encadenados**: `ordinals` (tres grupos de pasos, con el recordatorio y las escenas de la vida real; las flechas del edificio son un listener delegado en la página) y `roman-numerals` (una actividad con seis niveles y sin menú: los niveles se suceden, uno por ronda; socrática, con la descomposición del número en cada pregunta y su total en la explicación; sus etapas están en `stages.js`).
-- **Opciones, con menú de niveles y pasos encadenados** (menú primero): `mental-math`. Tres entradas planas (anchors, restar, cabeza) cuyos niveles suben con las rondas y que no tienen diapositivas propias, así que empiezan al momento; y «Contar en grupos» en tres entradas (aprender y usar, cadenas de pasos; todos, una ronda), cada una con sus diapositivas. Una entrada del menú sin `intro` empieza su ronda al momento.
-- **Opciones, con menú de tablas y pantalla de práctica**: `math-tables` (las tablas de una operación son las entradas del menú: diez, del 1 al 10, y once en sumar, multiplicar y restar, que tienen además la del cero (0 + n = n, 0 × n = 0, n − 0 = n) — dividir por cero no existe, así que dividir sigue con diez; cada una abre su propia pantalla de práctica con `open(ctx)`, donde la persona elige el canal, escrita o con audio, y el orden, en orden o al azar; antes del test se ven las diez operaciones una a una, contadas con puntos). La división pide un número escrito (`typedAnswers`); el canal con audio lee la operación (`audio`).
+- **Opciones, una pregunta cada vez tras las diapositivas**: `ordinals` (con el recordatorio y las escenas de la vida real; las flechas del edificio son un listener delegado en la página) y `roman-numerals` (una actividad con seis niveles y sin menú: los niveles se suceden, uno por ronda; socrática, con la descomposición del número en cada pregunta y su total en la explicación).
 - **Galería** (`test: 'gallery'`): `los-numeros`, diez diapositivas y una práctica al final: los tipos de número, cada uno con su dibujo y sus ejemplos de la vida real; el botón «Empezar a practicar» de la última diapositiva abre los dos juegos de `tools/los-numeros/practice.js` (los nombres, al estilo de las Potencias, y los conjuntos, al estilo de la rejilla de Primos).
 - **Opciones, una ronda mixta tras las diapositivas**: `trigonometry` (dos diapositivas, una con las escaleras y otra con las rampas; tres ejemplos de la vida real; siete tipos de pregunta en una ronda, mezclados).
 - **Opciones, con menú de actividades**: `fractions-measures` (fracciones y decimales, cada una con sus diapositivas, ejemplos y niveles; el juego de la coma es una tercera entrada que abre sus propias pantallas con `open(ctx)`).
 - **Enseñar → test, sin vida real**: `multiples`, `prime-composite`.
-- **Enseñar → juegos, sin vida real**: `divisibility-test`. Las diapositivas explican y la práctica son los juegos de cada regla (`pairedPractice` + `ownTest`); no hay test.
+- **Enseñar con juegos → test, sin vida real**: `divisibility-test`. Las diapositivas explican, con el juego de cada regla (`gameHtml`, en su diapositiva). El test va después (`pairedTest`, socrático).
 
 Reglas prácticas: quitar la vida real cuando ningún ejemplo real añade un caso
-nuevo; usar `steps` cuando una pregunta encadena comprobaciones y cada una hace
-falta para la siguiente; si una actividad futura necesitara que la persona
+nuevo; si una actividad futura necesitara que la persona
 compare u ordene todo a la vez, usar el modo `sheet`; hoy todas usan una
 pregunta por diapositiva.
 
@@ -508,8 +508,6 @@ diapositivas); las páginas de cálculo mental `mental-math-anchors`,
 `mental-math-head` y `mental-math-subtract`; y las páginas de fracciones
 `fractions-parts` y `fractions-decimals`. Los hubs `fractions-measures` y
 `mental-math` no tienen motor propio: solo listan sus actividades.
-
-Estos cambios están en el árbol de trabajo y todavía no tienen commit.
 
 ##### 2.2.4.3 Familia B: juego
 
@@ -541,19 +539,17 @@ menú → ronda, sin diapositivas):
 
 Una actividad necesita más que este contrato, y queda fuera hasta que el
 motor tenga las piezas: `head-math` tiene niveles que elige la persona. Es un
-flujo guiado por menú, no una ronda de elementos. (`math-tables` ya corre en el
-modo de opciones, con la respuesta escrita y el audio del motor.)
+flujo guiado por menú, no una ronda de elementos.
 
 ##### 2.2.4.4 Elegir el esqueleto y añadir una actividad
 
 1. ¿La actividad enseña una regla antes de preguntar? Sí: familia A. No: familia B.
 2. ¿Un ejemplo de vida real añade un caso? Sí: mantener `real`. No: `skipReal: true`.
-3. ¿Una pregunta encadena varias comprobaciones? Usar `steps`.
-4. ¿La persona debe ver la ronda entera a la vez? Solo entonces, el modo `sheet`; hoy ninguna actividad lo usa.
-5. Crear los seis ficheros canónicos en `tools/<slug>/`, más `model.js` cuando la
+3. ¿La persona debe ver la ronda entera a la vez? Solo entonces, el modo `sheet`; hoy ninguna actividad lo usa.
+4. Crear los seis ficheros canónicos en `tools/<slug>/`, más `model.js` cuando la
    lógica es grande (2.2.2.1). Registrar la tarjeta en `index.html` y sus ficheros en `sw.js` (`FILES`), y subir
    `VERSION`.
-6. Ejecutar `node scripts/checks/check.js`, `node scripts/checks/smoke-sw.js` y la prueba de
+5. Ejecutar `node scripts/checks/check.js`, `node scripts/checks/smoke-sw.js` y la prueba de
    interfaz, y subir `VERSION` en `sw.js` si cambió un fichero en caché.
 
 Las familias y sus usuarios se anotan en la documentación en el momento de cada

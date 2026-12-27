@@ -17,29 +17,6 @@
 
     /* Questions. {a}, {b}, {v}, {list}, {row} are filled in by the engine. */
     q: {
-      promptSmallest: 'Which is the smallest number?',
-      promptLargest: 'Which is the largest number?',
-      promptOrder: 'Which row goes from smallest to largest?',
-      promptBetween: 'Which of these numbers is between {a} and {b}?',
-      promptMissing: 'Which number is missing from the row?',
-      promptCompare: 'Which sign goes between the two numbers?',
-      relLess: 'less than',
-      relGreater: 'greater than',
-      relEqual: 'equal to',
-      compareAria: 'Two numbers: {a} and {b}. Which sign goes between them?',
-      explainCompare: '{a} is {rel} {b}.',
-      hintCompare: '🤔 Look at which one is furthest right on the line. With negatives, the one closest to zero is the biggest.',
-      rowAria: 'Row of numbers: {row}. The gap needs a number.',
-      hintSmallest: 'Count the digits of each number. The one with fewer is usually the smallest.',
-      hintLargest: 'Count the digits of each number. The one with more is usually the largest.',
-      hintOrder: 'Find the smallest number in the list first. Which row puts it at the start?',
-      hintBetween: 'Find a number bigger than {a} and smaller than {b}.',
-      hintMissing: 'Look at the number on the left and the one on the right. Which fits between them?',
-      explainSmallest: '{v} is the smallest.',
-      explainLargest: '{v} is the largest.',
-      explainOrder: 'From smallest to largest: {list}.',
-      explainBetween: '{v} is between {a} and {b}.',
-      explainMissing: 'It goes {v}. The row, from smallest to largest: {list}.',
       /* The Socratic hint of the practice: one per way of telling two numbers apart (number-sort.js, methodOf). */
       socratic: {
         digits: 'Count the digits in each number. Which has more digits? For example: 9 is less than 10.',

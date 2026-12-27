@@ -20,13 +20,6 @@
     /* Questions. {a}, {b}, {rel} are filled in by the engine. The
        comparison is the only question type of this activity. */
     q: {
-      promptCompare: '¿Qué signo va entre las dos fracciones?',
-      relLess: 'más pequeño que',
-      relGreater: 'más grande que',
-      relEqual: 'igual a',
-      compareAria: 'Dos fracciones: {a} y {b}. ¿Qué signo va entre ellas?',
-      explainCompare: '{a} es {rel} {b}.',
-      hintCompare: '🤔 Mira qué fracción tiene una parte más grande del entero. Con el mismo denominador, gana la que tiene más partes.',
       /* The Socratic hint of the practice: one per way of telling two fractions apart (number-sort.js, methodOf). */
       socratic: {
         sameDen: 'Las dos tienen el mismo número de abajo. ¿Cuál tiene menos partes? Por ejemplo: 1/4 es más pequeño que 3/4.',

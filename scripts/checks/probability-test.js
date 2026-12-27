@@ -41,8 +41,8 @@ const { es, en } = loadStrings();
 const app = read(path.join(TOOL, 'app.js'));
 const data = read(path.join(TOOL, 'data.js'));
 const css = read(path.join(TOOL, 'styles.css'));
-/* The test (its markCorrect, its feedback) is the shared options mode: the activity only passes its questions. */
-const sharedTest = read(path.join(ROOT, 'assets', 'js', 'activity-flow-options.js'));
+/* The test (its markCorrect, its feedback) is the shared judge of the options mode: the activity only passes its questions. */
+const sharedTest = read(path.join(ROOT, 'assets', 'js', 'activity-flow-judge.js'));
 const landing = read(path.join(ROOT, 'index.html'));
 const sw = read(path.join(ROOT, 'sw.js'));
 

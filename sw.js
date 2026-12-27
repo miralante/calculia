@@ -935,6 +935,9 @@ var FILES = [
   './assets/js/order-negatives-data.js',
   './assets/js/order-fractions-data.js',
   './assets/js/order-decimals-data.js',
+  // shared shell files added by scripts/dev/sync-sw-files.js
+  './assets/js/activity-flow-round.js',
+  './assets/js/activity-flow-judge.js',
 ];
 
 /* Cloudflare answers EVERY "/x.html" URL with a 307 to its extensionless form

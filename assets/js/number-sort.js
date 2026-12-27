@@ -1,11 +1,10 @@
 /* ============================================================
    Calculia — Ordering numbers: shared generators.
 
-   The order-* activities (positives, negatives, decimals, fractions) share
-   their questions and drawings here: the question kinds (KINDS), how a
-   question is made (makeQuestion, makeRound) and how a number is drawn
-   (visualHtml, columnHtml). The three stages and the test are the
-   shared engine's (assets/js/activity-flow.js), set up by setup(config).
+   The order-* activities (positives, negatives, decimals, fractions) share here the kinds of
+   number (KINDS, drawDistinct), the way two numbers are told apart (methodOf) and how a number is
+   drawn (visualHtml, columnHtml). Their practice is the ordering game (number-sort-game.js); the
+   stages are the shared engine's (assets/js/activity-flow.js), set up by setup(config).
 
    Each family brings its data (levels, slides, examples) in order-<family>-data.js
    and its texts in strings/order-<family>/; a page starts with startLevel. Numbers are whole units of a
@@ -124,190 +123,7 @@
     return out;
   }
 
-  function ascending(list) { return list.slice().sort(function (a, b) { return a - b; }); }
-  function sameList(a, b) {
-    return a.length === b.length && a.every(function (v, i) { return v === b[i]; });
-  }
-  function allNegative(values) { return values.every(function (v) { return v < 0; }); }
-
-  /* ---- Question kinds -------------------------------------------------
-     Every question has: prompt, optional visual, options (the first
-     correct one is found by `correct`), a socratic hint that never gives
-     the answer, and the explanation shown after a right answer. */
-  function optionsFrom(values, kind, answer) {
-    return App.utils.shuffle(values.map(function (v) {
-      return { html: show(v, kind), aria: show(v, kind), correct: v === answer };
-    }));
-  }
-
-  function makeExtreme(pool, type) {
-    var values = drawDistinct(pool, 4);
-    var sorted = ascending(values);
-    var answer = type === 'smallest' ? sorted[0] : sorted[sorted.length - 1];
-    var neg = allNegative(values);
-    var suffix = neg ? 'Neg' : '';
-    return {
-      type: type,
-      prompt: t(type === 'smallest' ? 'q.promptSmallest' : 'q.promptLargest'),
-      visual: null,
-      inline: true,
-      options: optionsFrom(values, pool.kind, answer),
-      hint: t('q.hint' + (type === 'smallest' ? 'Smallest' : 'Largest') + suffix),
-      explanation: t('q.explain' + (type === 'smallest' ? 'Smallest' : 'Largest') + suffix, { v: show(answer, pool.kind) })
-    };
-  }
-
-  function makeOrder(pool) {
-    var values = drawDistinct(pool, 3);
-    var sorted = ascending(values);
-    var rows = [{ list: sorted, correct: true }];
-    var guard = 0;
-    while (rows.length < 3 && guard < 200) {
-      guard += 1;
-      var candidate = App.utils.shuffle(values);
-      var seen = rows.some(function (r) { return sameList(r.list, candidate); });
-      if (!seen) rows.push({ list: candidate, correct: false });
-    }
-    var rowText = function (list) { return list.map(function (v) { return show(v, pool.kind); }).join(' · '); };
-    var neg = allNegative(values);
-    return {
-      type: 'order',
-      prompt: t('q.promptOrder'),
-      visual: null,
-      options: App.utils.shuffle(rows).map(function (r) {
-        return { html: rowText(r.list), aria: rowText(r.list), correct: r.correct };
-      }),
-      hint: t(neg ? 'q.hintOrderNeg' : 'q.hintOrder'),
-      explanation: t('q.explainOrder', { list: rowText(sorted) })
-    };
-  }
-
-  function makeBetween(pool) {
-    /* Six values in order. The one in the middle of three is the answer;
-       its two neighbours are the limits. The other three sit outside the
-       limits, so exactly one option fits. */
-    var six = ascending(drawDistinct(pool, 6));
-    var i = rint(1, 4);
-    var a = six[i - 1];
-    var answer = six[i];
-    var b = six[i + 1];
-    var outside = six.filter(function (v, k) { return k < i - 1 || k > i + 1; });
-    var options = [answer].concat(outside);
-    var values = { a: show(a, pool.kind), b: show(b, pool.kind) };
-    return {
-      type: 'between',
-      prompt: t('q.promptBetween', values),
-      visual: null,
-      options: App.utils.shuffle(options.map(function (v) {
-        return { html: show(v, pool.kind), aria: show(v, pool.kind), correct: v === answer };
-      })),
-      hint: t('q.hintBetween', values),
-      explanation: t('q.explainBetween', {
-        v: show(answer, pool.kind), a: values.a, b: values.b
-      })
-    };
-  }
-
-  function makeMissing(pool) {
-    for (var attempt = 0; attempt < 200; attempt += 1) {
-      var four = ascending(drawDistinct(pool, 4));
-      var gap = rint(1, 2);
-      var answer = four[gap];
-      var left = four[gap - 1];
-      var right = four[gap + 1];
-      var shown = four.filter(function (v, k) { return k !== gap; });
-      /* Distractors: values outside the gap, so only the answer fits. */
-      var extra = [];
-      var guard = 0;
-      while (extra.length < 3 && guard < 300) {
-        guard += 1;
-        var cand = drawDistinct(pool, 1)[0];
-        if (cand > left && cand < right) continue;
-        if (shown.indexOf(cand) !== -1 || extra.indexOf(cand) !== -1) continue;
-        extra.push(cand);
-      }
-      if (extra.length < 3) continue;
-      var cells = four.map(function (v, k) {
-        return k === gap
-          ? '<span class="ns-chip ns-gap">?</span>'
-          : '<span class="ns-chip">' + show(v, pool.kind) + '</span>';
-      });
-      var row = cells.join('<span class="ns-sep" aria-hidden="true">·</span>');
-      var rowLabel = four.map(function (v, k) { return k === gap ? '?' : show(v, pool.kind); }).join(', ');
-      return {
-        type: 'missing',
-        prompt: t('q.promptMissing'),
-        visual: '<div class="ns-row">' + row + '</div>',
-        visualAria: t('q.rowAria', { row: rowLabel }),
-        options: optionsFrom([answer].concat(extra), pool.kind, answer),
-        hint: t('q.hintMissing'),
-        explanation: t('q.explainMissing', {
-          v: show(answer, pool.kind), list: ascending(four).map(function (v) { return show(v, pool.kind); }).join(' · ')
-        })
-      };
-    }
-    throw new Error('number-sort: no missing-number question for pool "' + pool.kind + '"');
-  }
-
-  /* Two numbers and the sign between them: <, > or =. One question in five
-     has two equal numbers, so "=" is a real answer and not a decoy. The
-     two numbers are drawn at the level's size, so the sign is always about
-     the numbers on screen, never about their order on the page. */
   var SIGN_HTML = { less: '&lt;', eq: '=', greater: '&gt;' };
-  function makeCompare(pool) {
-    var pair = drawDistinct(pool, 2);
-    var a = pair[0];
-    var b = rint(1, 5) === 1 ? a : pair[1];
-    var rel = a === b ? 'eq' : (a < b ? 'less' : 'greater');
-    var words = { less: t('q.relLess'), eq: t('q.relEqual'), greater: t('q.relGreater') };
-    var values = { a: show(a, pool.kind), b: show(b, pool.kind), rel: words[rel] };
-    return {
-      type: 'compare',
-      prompt: t('q.promptCompare'),
-      visual: '<div class="ns-row"><span class="ns-chip">' + values.a + '</span>' +
-        '<span class="ns-sep" aria-hidden="true">?</span>' +
-        '<span class="ns-chip">' + values.b + '</span></div>',
-      visualAria: t('q.compareAria', values),
-      inline: true,
-      options: App.utils.shuffle(['less', 'eq', 'greater'].map(function (r) {
-        return {
-          html: '<span class="cmp-sign">' + SIGN_HTML[r] + '</span>',
-          aria: words[r],
-          correct: r === rel
-        };
-      })),
-      hint: t('q.hintCompare'),
-      explanation: t('q.explainCompare', values)
-    };
-  }
-
-  var TYPES = ['smallest', 'largest', 'order', 'between', 'missing', 'compare'];
-
-  /* One question of the given type from a pool. */
-  function makeQuestion(pool, type) {
-    if (type === 'smallest' || type === 'largest') return makeExtreme(pool, type);
-    if (type === 'order') return makeOrder(pool);
-    if (type === 'between') return makeBetween(pool);
-    if (type === 'compare') return makeCompare(pool);
-    return makeMissing(pool);
-  }
-
-  /* A round: `count` questions cycling through the level's types. The
-     caller shuffles the order, so the types are never grouped. */
-  function makeRound(level, count) {
-    var types = level.types || TYPES;
-    var pools = level.pools || [level.pool];
-    /* Each question draws from one of the level's sizes, spread evenly and in a
-       random order, so one round mixes small and large numbers. */
-    var sizes = [];
-    for (var k = 0; k < count; k += 1) sizes.push(k % pools.length);
-    sizes = App.utils.shuffle(sizes);
-    var out = [];
-    for (var i = 0; i < count; i += 1) {
-      out.push(makeQuestion(pools[sizes[i]], types[i % types.length]));
-    }
-    return out;
-  }
 
   /* ---- Ways of telling two numbers apart (the Socratic hints) ----------
      methodOf(a, b, kind): a and b are two different stored values of one
@@ -450,22 +266,14 @@
   }
 
   /* ---- Setup: the three stages of one activity ------------------------ */
-  /* config = {
-       toolId, perRound, levels: [{ id, name, detail, pool, types }],
-       concepts: [{ title, text, visual }], examples: [{ emoji, caption }],
-       buildRound(level) -> questions (the activity shuffles them)
-     } */
-
   /* ---- The activity: the three stages and the test come from the shared
      engine (assets/js/activity-flow.js). This file only says what is specific to
-     numbers: the levels, the concept slides, the examples and the questions. ----
+     numbers: the levels, the concept slides, the examples and the game. ----
      config = {
-       toolId, legacyToolId (optional), perRound,
-       levels: [{ id, name, detail, pool, types }],
-       concepts: [{ title, text, visual }], examples: [{ emoji | column, caption }],
-       buildRound(level) -> questions of the round, already shuffled
+       toolId, levels: [{ id, name, detail, pool | pools }],
+       concepts: [{ title, text, visual }], examples: [{ emoji | column, caption }]
      }
-     The test is one question per slide. The level rises with the rounds done. */
+     The level rises with the rounds done. */
   function setup(config) {
     App.activityFlow.setup({
       toolId: config.toolId,
@@ -499,19 +307,9 @@
       extraMarkup: App.numberSortGame.MARKUP,
       extraScreens: ['#screenGame'],
       ownTest: App.numberSortGame.start,
-      buildRound: function (def, level) { return config.buildRound(level); },
-      makeQuestion: function (question) { return question; },
       levelName: function (level) { return t(level.name); },
-      transferKey: 'transfer',
-      /* The stars of the older slug of this activity carry over, and its rounds
-         per level become the rounds of the activity, which is how the level is found. */
+      /* The rounds saved per level become the rounds of the activity, which is how the level is found. */
       prepareProgress: function (progress) {
-        if (config.legacyToolId && progress.stars === 0 && progress.completedRounds === 0) {
-          var legacy = App.storage.get(config.legacyToolId);
-          if (typeof legacy.stars === 'number') {
-            Object.keys(legacy).forEach(function (key) { progress[key] = legacy[key]; });
-          }
-        }
         if (progress.roundsByActivity[config.toolId] === undefined && progress.roundsByLevel) {
           var n = 0;
           while (n < config.levels.length && (progress.roundsByLevel[config.levels[n].id] || 0) >= 1) n += 1;
@@ -527,15 +325,12 @@
       toolId: toolId,
       levels: data.levels.filter(function (level) { return level.id === levelId; }),
       concepts: data.concepts,
-      examples: data.examples,
-      buildRound: function (level) { return App.utils.shuffle(makeRound(level, data.perRound)); }
+      examples: data.examples
     });
   }
 
   window.App.numberSort = {
     KINDS: KINDS,
-    makeQuestion: makeQuestion,
-    makeRound: makeRound,
     drawDistinct: drawDistinct,
     show: show,
     methodOf: methodOf,

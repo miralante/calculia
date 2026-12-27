@@ -282,7 +282,7 @@ Reglas:
 1. **Un ancho, una columna.** En cualquier tamaño de pantalla la explicación
    va arriba y el juego de la diapositiva debajo. Nunca hay dos columnas ni
    desplazamiento horizontal (contrato responsive de [`CLAUDE.md`](../../CLAUDE.md)).
-2. **Un juego se muestra solo.** La práctica (`pairedPractice`) y la prueba
+2. **Un juego se muestra solo.** La práctica (`ownTest`) y la prueba
    (`pairedTest`) ocupan la pantalla: al empezar, la explicación sale de la
    vista. Dentro de una diapositiva, el juego va debajo de la tarjeta de su
    explicación y encima de los botones de la diapositiva («Empezar otra vez»,

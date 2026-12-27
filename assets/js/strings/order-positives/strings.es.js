@@ -17,29 +17,6 @@
 
     /* Questions. {a}, {b}, {v}, {list}, {row} are filled in by the engine. */
     q: {
-      promptSmallest: '¿Cuál es el número más pequeño?',
-      promptLargest: '¿Cuál es el número más grande?',
-      promptOrder: '¿Qué fila va de menor a mayor?',
-      promptBetween: '¿Cuál de estos números va entre {a} y {b}?',
-      promptMissing: '¿Qué número falta en la fila?',
-      promptCompare: '¿Qué signo va entre los dos números?',
-      relLess: 'más pequeño que',
-      relGreater: 'más grande que',
-      relEqual: 'igual a',
-      compareAria: 'Dos números: {a} y {b}. ¿Qué signo va entre ellos?',
-      explainCompare: '{a} es {rel} {b}.',
-      hintCompare: '🤔 Mira cuál está más a la derecha en la recta. Con negativos, el más cerca del cero es el mayor.',
-      rowAria: 'Fila de números: {row}. Falta el número del hueco.',
-      hintSmallest: 'Mira cuántas cifras tiene cada número. El que tiene menos suele ser el más pequeño.',
-      hintLargest: 'Mira cuántas cifras tiene cada número. El que tiene más suele ser el más grande.',
-      hintOrder: 'Busca primero el número más pequeño de la lista. ¿Qué fila lo pone al principio?',
-      hintBetween: 'Busca un número más grande que {a} y más pequeño que {b}.',
-      hintMissing: 'Mira el número de la izquierda y el de la derecha. ¿Cuál cabe entre los dos?',
-      explainSmallest: '{v} es el más pequeño.',
-      explainLargest: '{v} es el más grande.',
-      explainOrder: 'De menor a mayor: {list}.',
-      explainBetween: '{v} está entre {a} y {b}.',
-      explainMissing: 'Va {v}. La fila, de menor a mayor: {list}.',
       /* The Socratic hint of the practice: one per way of telling two numbers apart (number-sort.js, methodOf). */
       socratic: {
         digits: 'Mira cuántas cifras tiene cada número. ¿Cuál tiene más cifras? Por ejemplo: 9 es más pequeño que 10.',

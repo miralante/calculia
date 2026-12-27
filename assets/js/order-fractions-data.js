@@ -8,24 +8,18 @@
    Names and texts are in strings.<locale>.js.
    ============================================================ */
 var ORDER_DATA = {
-  perRound: 10,
-
   levels: [
     { id: 'halves', name: 'level.halves.name', detail: 'level.halves.detail',
-      pool: { kind: 'fracHalvesQuarters', sign: 1 },
-      types: ['compare'] },
+      pool: { kind: 'fracHalvesQuarters', sign: 1 } },
     { id: 'thirds', name: 'level.thirds.name', detail: 'level.thirds.detail',
       pool: { kind: 'fracThirdsSixths', sign: 1 },
-      pools: [{ kind: 'fracHalvesQuarters', sign: 1 }, { kind: 'fracThirdsSixths', sign: 1 }],
-      types: ['compare'] },
+      pools: [{ kind: 'fracHalvesQuarters', sign: 1 }, { kind: 'fracThirdsSixths', sign: 1 }] },
     { id: 'eighths', name: 'level.eighths.name', detail: 'level.eighths.detail',
       pool: { kind: 'fracEighthsTenths', sign: 1 },
-      pools: [{ kind: 'fracThirdsSixths', sign: 1 }, { kind: 'fracEighthsTenths', sign: 1 }],
-      types: ['compare'] },
+      pools: [{ kind: 'fracThirdsSixths', sign: 1 }, { kind: 'fracEighthsTenths', sign: 1 }] },
     { id: 'all', name: 'level.all.name', detail: 'level.all.detail',
       pool: { kind: 'fracAny', sign: 1 },
-      pools: [{ kind: 'fracEighthsTenths', sign: 1 }, { kind: 'fracAny', sign: 1 }],
-      types: ['compare'] }
+      pools: [{ kind: 'fracEighthsTenths', sign: 1 }, { kind: 'fracAny', sign: 1 }] }
   ],
 
   /* The values are in 120ths of a whole: 1/2 is 60, 1/4 is 30, 1/8 is 15. */

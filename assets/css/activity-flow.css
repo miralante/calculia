@@ -27,7 +27,6 @@
    components.css): this sheet is loaded after it, so an override here would
    win and the flow would show the praise in black, unlike every other page. */
 .feedback.error { color: var(--color-text-soft); }
-/* «Paso 1 de 3» (.step-label) is in components.css. */
 
 /* A question whose options sit in one row (inline: true). Without this
    rule the class is inert and the answers stack in a column. */

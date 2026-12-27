@@ -53,10 +53,11 @@ module.exports = function (ctx) {
 
   /* The standard's randomness is the engine's: it shuffles the questions of the round and the
      options of each question (tecnico.md §2.2.1). A page on the standard may not turn it off. */
+  var roundSrc = fs.readFileSync(path.join(ROOT, 'assets', 'js', 'activity-flow-round.js'), 'utf8');
   var engineSrc = fs.readFileSync(path.join(ROOT, 'assets', 'js', 'activity-flow-options.js'), 'utf8');
   ctx.checks += 1;
-  if (!/App\.shuffle\.round\(/.test(engineSrc)) {
-    failures.push('assets/js/activity-flow-options.js: el test ya no baraja la ronda (App.shuffle.round)');
+  if (!/App\.shuffle\.round\(/.test(roundSrc)) {
+    failures.push('assets/js/activity-flow-round.js: el test ya no baraja la ronda (App.shuffle.round)');
   }
   ctx.checks += 1;
   if (!/App\.shuffle\.options\(/.test(engineSrc)) {
