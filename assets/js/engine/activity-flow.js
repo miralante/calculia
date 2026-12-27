@@ -206,8 +206,9 @@
   function paintActivityTitle(ctx) {
     if (!App.suiteChrome) return;
     /* A page of a group hub with one activity (no menu) shows the name and the logo of its card in
-       the hub, not the name of its entry, which can be the name of the group. */
-    if (!hasMenu(ctx.config) && App.hubSubtitle && App.hubSubtitle.apply()) return;
+       the hub, not the name of its entry, which can be the name of the group. So does a page whose
+       menu comes later, until one of its entries is picked. */
+    if ((!hasMenu(ctx.config) || !ctx.current) && App.hubSubtitle && App.hubSubtitle.apply()) return;
     var label = activityLabel(ctx);
     if (label) App.suiteChrome.setSubtitle(label.name, label.icon);
     else App.suiteChrome.setSubtitle('');
