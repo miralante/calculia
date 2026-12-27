@@ -575,6 +575,11 @@ El contrato (`FILES`, `VERSION` y la estrategia de red primero) está en [`CI-CD
 node scripts/checks/check.js
 ```
 
+`npm run test:activities` ejecuta también `scripts/browser/question-data-test.js`: cada página del test
+estándar genera rondas de cada nivel, en los dos idiomas, y cada pregunta debe tener una sola respuesta
+correcta, opciones sin repetir y un nombre en cada opción. Una opción solo necesita `aria` cuando su
+`html` no se lee bien; sin él, su nombre es el texto que muestra.
+
 No hace falta `npm install`. Para una pasada manual: abre
 `index.html`, recorre varias actividades de cada bloque, en `es` y
 en `en`, y revisa la tabla de progreso y el

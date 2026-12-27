@@ -41,7 +41,7 @@
    A question is { prompt, hint, options, explanation } and may carry visual
    (the HTML of a picture, shown when socratic or testVisuals; no picture hides
    its box), visualAria, legend (a line under the picture). options is
-   [{ html, aria, correct }]. Instead of options: input { answer } (typedAnswers),
+   [{ html, aria, correct }]; aria is only needed when the html does not read well. Instead of options: input { answer } (typedAnswers),
    and speak (the text read aloud, audio). explanationVisual is the picture of
    the explanation after a right answer (socratic).
    Above the slides, the line that names the activity (its icon and its name).
@@ -376,7 +376,8 @@
     options.forEach(function (option) {
       var button = App.buttons.create('btn option-btn');
       button.innerHTML = option.html;
-      button.setAttribute('aria-label', option.aria);
+      /* Without a label of its own the option is named by its content. */
+      if (option.aria) button.setAttribute('aria-label', option.aria);
       button.addEventListener('click', function () {
         if (socratic) answerSocratic(ctx, option, button); else answer(ctx, option, button);
       });
@@ -384,6 +385,9 @@
     });
     $('#btnNext').classList.add('hidden');
   }
+
+  /* The option in words: its label, or the text it shows. */
+  function optionName(option) { return option.aria || App.utils.plainText(option.html); }
 
   function answer(ctx, option, button) {
     var s = ctx.mode_state;
@@ -426,7 +430,7 @@
      the second shows the explanation; a right answer shows the explanation at
      once. Every right answer is a star; only the first try counts for the round. */
   function answerSocratic(ctx, option, button) {
-    judgeSocratic(ctx, option.correct, option.aria || '', button, optionButtons(), null);
+    judgeSocratic(ctx, option.correct, optionName(option), button, optionButtons(), null);
   }
 
   /* The typed number: checked like a choice. An empty box asks for a number first. */

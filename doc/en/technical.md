@@ -548,6 +548,11 @@ The contract (`FILES`, `VERSION` and the network-first strategy) is in [`CI-CD.m
 node scripts/checks/check.js
 ```
 
+`npm run test:activities` also runs `scripts/browser/question-data-test.js`: every page on the standard
+test builds rounds for each level, in both languages, and each question must have one right answer, no
+repeated options and a name for every option. An option needs `aria` only when its `html` does not read
+well; without it, the text it shows is its name.
+
 No `npm install` needed. For a manual pass: open `index.html`,
 go through a few activities in both sections, in both `es` and `en`,
 and check that the gear drawer deletes the progress.
