@@ -66,6 +66,11 @@ module.exports = function (ctx) {
   slugs.forEach(function (slug) {
     userTargets = userTargets.concat(listDir(path.join(toolsDir, slug)));
   });
+  /* The strings that the pages of a family share (assets/js/strings/<group>/). */
+  var sharedStrings = path.join(ROOT, 'assets', 'js', 'strings');
+  fs.readdirSync(sharedStrings).forEach(function (group) {
+    userTargets = userTargets.concat(listDir(path.join(sharedStrings, group)));
+  });
   userTargets.forEach(function (archivo) {
     var content = fs.readFileSync(archivo, 'utf8').toLowerCase();
     FORBIDDEN_TERMS.forEach(function (entry) {

@@ -13,6 +13,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { stringsDir } = require('./page-strings');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const TOOLS = path.join(ROOT, 'tools');
@@ -35,7 +36,7 @@ function stringsOf(dir, locale) {
 }
 
 function readStrings(dir, locale) {
-  const file = path.join(dir, 'strings.' + locale + '.js');
+  const file = path.join(stringsDir(dir), 'strings.' + locale + '.js');
   if (!fs.existsSync(file)) return null;
   let captured = null;
   const App = { i18n: { register(obj) { captured = obj; }, t() { return ''; } } };

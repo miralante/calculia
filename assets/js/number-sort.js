@@ -7,8 +7,8 @@
    (visualHtml, columnHtml). The three stages and the test are the
    shared engine's (assets/js/activity-flow.js), set up by setup(config).
 
-   Each activity brings its data (levels, slides, examples) in data.js
-   and its texts in strings.<locale>.js. Numbers are whole units of a
+   Each family brings its data (levels, slides, examples) in order-<family>-data.js
+   and its texts in strings/order-<family>/; a page starts with startLevel. Numbers are whole units of a
    scale (hundredths for decimals), so every comparison is exact and
    never depends on floating-point rounding.
 
@@ -521,6 +521,17 @@
     });
   }
 
+  /* A page that practises one level of its family (tools/order-<family>-<level>/). */
+  function startLevel(toolId, levelId, data) {
+    setup({
+      toolId: toolId,
+      levels: data.levels.filter(function (level) { return level.id === levelId; }),
+      concepts: data.concepts,
+      examples: data.examples,
+      buildRound: function (level) { return App.utils.shuffle(makeRound(level, data.perRound)); }
+    });
+  }
+
   window.App.numberSort = {
     KINDS: KINDS,
     makeQuestion: makeQuestion,
@@ -530,6 +541,7 @@
     methodOf: methodOf,
     visualHtml: visualHtml,
     columnHtml: columnHtml,
-    setup: setup
+    setup: setup,
+    startLevel: startLevel
   };
 })();

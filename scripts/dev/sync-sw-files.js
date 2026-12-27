@@ -24,6 +24,8 @@ const vm = require('vm');
 const ROOT = path.join(__dirname, '..', '..');
 const SW = path.join(ROOT, 'sw.js');
 const SHELL_DIRS = ['assets/css', 'assets/js', 'assets/img', 'assets/fonts'];
+/* One folder per group of pages that share their strings. */
+const SHARED_STRINGS = 'assets/js/strings';
 const ENTRY = /^(\s*)'([^']+)'\s*,?\s*$/;
 
 function filesFromSw(sw) {
@@ -52,7 +54,9 @@ function toolEntriesOnDisk() {
 function missingShellFiles(sw) {
   const listed = filesFromSw(sw);
   const missing = [];
-  for (const dir of SHELL_DIRS) {
+  const strings = path.join(ROOT, SHARED_STRINGS);
+  const dirs = SHELL_DIRS.concat(fs.existsSync(strings) ? fs.readdirSync(strings).sort().map(group => SHARED_STRINGS + '/' + group) : []);
+  for (const dir of dirs) {
     const abs = path.join(ROOT, dir);
     if (!fs.existsSync(abs)) continue;
     for (const name of fs.readdirSync(abs).sort()) {

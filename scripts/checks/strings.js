@@ -1,5 +1,7 @@
 'use strict';
 /* Checks: es/en key parity and usage vs registration of the strings. Runs with the shared context of scripts/checks/check.js. */
+var stringsDir = require('./page-strings.js').stringsDir;
+
 module.exports = function (ctx) {
   var fs = ctx.fs, path = ctx.path, vm = ctx.vm, ROOT = ctx.ROOT;
   var failures = ctx.failures, largeFileWarnings = ctx.largeFileWarnings;
@@ -25,8 +27,8 @@ module.exports = function (ctx) {
   }
 
   function compareEsEnPair(dir, label) {
-    var esFile = path.join(dir, 'strings.es.js');
-    var enFile = path.join(dir, 'strings.en.js');
+    var esFile = path.join(stringsDir(dir), 'strings.es.js');
+    var enFile = path.join(stringsDir(dir), 'strings.en.js');
     if (!fs.existsSync(esFile) || !fs.existsSync(enFile)) return;
     ctx.checks += 1;
     var dictEs = extractDictFromStrings(esFile);
@@ -78,8 +80,8 @@ module.exports = function (ctx) {
   }
 
   function compareEsEn(dir, label) {
-    var esFile = path.join(dir, 'strings.es.js');
-    var enFile = path.join(dir, 'strings.en.js');
+    var esFile = path.join(stringsDir(dir), 'strings.es.js');
+    var enFile = path.join(stringsDir(dir), 'strings.en.js');
     if (!fs.existsSync(esFile) || !fs.existsSync(enFile)) return;
     ctx.checks += 1;
     var dictEs = extractDictFromStrings(esFile);
@@ -185,8 +187,8 @@ module.exports = function (ctx) {
   }
 
   function checkUsageVsRegistration(dir, label) {
-    var esFile = path.join(dir, 'strings.es.js');
-    var enFile = path.join(dir, 'strings.en.js');
+    var esFile = path.join(stringsDir(dir), 'strings.es.js');
+    var enFile = path.join(stringsDir(dir), 'strings.en.js');
     if (!fs.existsSync(esFile) || !fs.existsSync(enFile)) return;
     ctx.checks += 1;
     var dictEs = extractDictFromStrings(esFile);

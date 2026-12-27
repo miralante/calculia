@@ -1,18 +1,5 @@
 /* ============================================================
-   Calculia — Ordering decimals.
-   Levels, slides and examples are in data.js; the three stages and
-   the questions are shared in assets/js/number-sort.js.
+   Calculia — order-fractions-eighths.
+   One level of the family: the stages and the questions are in assets/js/number-sort.js.
    ============================================================ */
-(function () {
-  'use strict';
-
-  App.numberSort.setup({
-    toolId: 'order-fractions-eighths',
-    levels: DATA.levels.slice(2, 3),
-    concepts: DATA.concepts,
-    examples: DATA.examples,
-    buildRound: function (level) {
-      return App.utils.shuffle(App.numberSort.makeRound(level, DATA.perRound));
-    }
-  });
-})();
+App.numberSort.startLevel(ORDER_ACTIVITY.id, ORDER_ACTIVITY.level, ORDER_DATA);

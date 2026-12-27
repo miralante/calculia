@@ -1,18 +1,5 @@
 /* ============================================================
-   Calculia — Ordering negatives.
-   Levels, slides and examples are in data.js; the three stages and
-   the questions are shared in assets/js/number-sort.js.
+   Calculia — order-negatives-less-round.
+   One level of the family: the stages and the questions are in assets/js/number-sort.js.
    ============================================================ */
-(function () {
-  'use strict';
-
-  App.numberSort.setup({
-    toolId: 'order-negatives-less-round',
-    levels: DATA.levels.slice(2, 3),
-    concepts: DATA.concepts,
-    examples: DATA.examples,
-    buildRound: function (level) {
-      return App.utils.shuffle(App.numberSort.makeRound(level, DATA.perRound));
-    }
-  });
-})();
+App.numberSort.startLevel(ORDER_ACTIVITY.id, ORDER_ACTIVITY.level, ORDER_DATA);

@@ -13,6 +13,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { TOOLS, cases } = require('../checks/header-model');
+const { stringsDir } = require('../checks/page-strings');
 
 const ALL = cases();
 
@@ -61,7 +62,7 @@ for (const [slug, c] of pickCases()) {
     for (const modeCase of ALL.filter(item => item.locale === 'es' && item.slug === slug && item.route.includes('#'))) {
       const hash = modeCase.route.split('#')[1];
       const key = 'hubSubtitle' + hash.charAt(0).toUpperCase() + hash.slice(1);
-      const strings = fs.readFileSync(path.join(TOOLS, slug, 'strings.es.js'), 'utf8');
+      const strings = fs.readFileSync(path.join(stringsDir(path.join(TOOLS, slug)), 'strings.es.js'), 'utf8');
       if (!strings.includes(key + ':')) console.warn(`header-icons: ${slug} needs the string ${key} (es and en) for #${hash}`);
       html = setAttribute(html, 'h1[^>]*data-hub-subtitle', 'data-hub-subtitle-alt', hash);
       html = setAttribute(html, 'h1[^>]*data-hub-subtitle', 'data-hub-subtitle-alt-key', key);

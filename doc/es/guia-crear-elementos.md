@@ -69,7 +69,8 @@ ningún código.**
 - [ ] Actividad registrada en el fichero de catálogo (visible en la
       cuadrícula de inicio).
 - [ ] Cadenas añadidas en AMBOS `tools/<slug>/strings.es.js` **y**
-      `tools/<slug>/strings.en.js` con las mismas claves.
+      `tools/<slug>/strings.en.js` con las mismas claves, o en el par que
+      comparte su familia en `assets/js/strings/<grupo>/`.
 - [ ] Texto corto: como máximo 3 frases por diapositiva de explicación
       y 2 por mensaje de respuesta, cada frase de como mucho 12 palabras
       (ver [`accesibilidad.md`](accesibilidad.md) §2). Las personas usuarias tienen

@@ -17,6 +17,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { stringsDir } = require('./page-strings');
 
 const ROOT = path.join(__dirname, '..', '..');
 const APPLY = process.argv.includes('--apply');
@@ -69,14 +70,20 @@ function usedMatcher(text) {
 
 const report = [];
 let totalDead = 0;
+/* One entry per strings folder, with every page that loads it: a shared text is dead when no page uses it. */
+const pagesOf = new Map();
 for (const slug of fs.readdirSync(path.join(ROOT, 'tools'))) {
-  const dir = path.join(ROOT, 'tools', slug);
-  const es = path.join(dir, 'strings.es.js');
-  const en = path.join(dir, 'strings.en.js');
+  const folder = stringsDir(path.join(ROOT, 'tools', slug));
+  pagesOf.set(folder, (pagesOf.get(folder) || []).concat(slug));
+}
+for (const [folder, slugs] of pagesOf) {
+  const slug = path.basename(folder);
+  const es = path.join(folder, 'strings.es.js');
+  const en = path.join(folder, 'strings.en.js');
   if (!fs.existsSync(es) || !fs.existsSync(en)) continue;
   const dictEs = loadDict(es), dictEn = loadDict(en);
   if (!dictEs || !dictEn) continue;
-  const used = usedMatcher(sourceText(dir));
+  const used = usedMatcher(slugs.map((name) => sourceText(path.join(ROOT, 'tools', name))).join('\n'));
   const keys = [...new Set(flatKeys(dictEs, '').concat(flatKeys(dictEn, '')))];
   const dead = keys.filter(k => !used(k));
   if (!dead.length) continue;

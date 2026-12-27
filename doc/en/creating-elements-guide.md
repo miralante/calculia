@@ -65,7 +65,8 @@ writing any code.**
 - [ ] Activity registered in the catalog data file (visible in the
       home grid).
 - [ ] Strings added to BOTH `tools/<slug>/strings.es.js` **and**
-      `tools/<slug>/strings.en.js` with the same keys.
+      `tools/<slug>/strings.en.js` with the same keys, or to the pair its
+      family shares in `assets/js/strings/<group>/`.
 - [ ] Copy is short: at most 3 sentences per explanation slide and 2
       per answer message, each sentence at most 12 words (see
       [`accessibility.md`](accessibility.md) §2). Users have intellectual disability.

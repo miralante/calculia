@@ -1,5 +1,7 @@
 'use strict';
 /* Checks: every .js file parses, the tools/<slug>/ anatomy and the sw.js FILES parity. Exports the shared list (slugs, toolsDir, ...). Runs with the shared context of scripts/checks/check.js. */
+var pageStrings = require('./page-strings.js');
+
 module.exports = function (ctx) {
   var fs = ctx.fs, path = ctx.path, vm = ctx.vm, ROOT = ctx.ROOT;
   var failures = ctx.failures, largeFileWarnings = ctx.largeFileWarnings;
@@ -78,14 +80,19 @@ module.exports = function (ctx) {
     .map(function (e) { return e.name; })
     .sort();
 
+  var sharedUsers = {};
   slugs.forEach(function (slug) {
     ctx.checks += 1;
     var dir = path.join(toolsDir, slug);
     var files = fs.readdirSync(dir);
     var missingBase = CANONICAL_BASE.filter(function (c) { return files.indexOf(c) === -1; });
-    var missingStrings = STRING_LOCALES
-      .map(function (loc) { return 'strings.' + loc + '.js'; })
-      .filter(function (f) { return files.indexOf(f) === -1; });
+    /* The strings are the page's own, or the ones its family shares: the same folder in every locale. */
+    var shared = pageStrings.sharedFolders(dir);
+    var missingStrings = STRING_LOCALES.filter(function (loc) {
+      if (files.indexOf('strings.' + loc + '.js') !== -1) return Object.keys(shared).length > 0;
+      return !shared[loc] || shared[loc] !== shared.es || !fs.existsSync(path.join(shared[loc], 'strings.' + loc + '.js'));
+    }).map(function (loc) { return 'strings.' + loc + '.js'; });
+    if (Object.keys(shared).length) (sharedUsers[shared.es] = sharedUsers[shared.es] || []).push(slug);
     var expected = CANONICAL_BASE.concat(STRING_LOCALES.map(function (loc) { return 'strings.' + loc + '.js'; }));
     /* the split modules of an activity (see EXTRA_MODULES below) are allowed next to app.js */
     var extras = files.filter(function (a) { return expected.indexOf(a) === -1 && EXTRA_MODULES.indexOf(a) === -1; });
@@ -96,6 +103,23 @@ module.exports = function (ctx) {
       if (extras.length) detail.push('sobran: ' + extras.join(', '));
       failures.push('tools/' + slug + '/: ' + detail.join('; '));
     }
+  });
+
+  /* --- 2b. Shared strings: assets/js/strings/<group>/ is for two pages or more, and two pages never
+     hold the same strings file each: that copy is what the shared folder replaces. --- */
+  ctx.checks += 1;
+  var sharedRoot = path.join(ROOT, 'assets', 'js', 'strings');
+  fs.readdirSync(sharedRoot).forEach(function (group) {
+    var users = sharedUsers[path.join(sharedRoot, group)] || [];
+    if (users.length < 2) failures.push('assets/js/strings/' + group + '/: la usan ' + users.length + ' páginas; los textos de una sola van en su carpeta');
+  });
+  var ownStrings = {};
+  slugs.forEach(function (slug) {
+    var file = path.join(toolsDir, slug, 'strings.es.js');
+    if (!fs.existsSync(file)) return;
+    var text = fs.readFileSync(file, 'utf8');
+    if (ownStrings[text]) failures.push('tools/' + slug + '/strings.es.js: es igual que el de ' + ownStrings[text] + '; llévalos a assets/js/strings/<grupo>/');
+    else ownStrings[text] = slug;
   });
 
   /* --- 3. sw.js <-> disk parity --- */
@@ -145,7 +169,9 @@ module.exports = function (ctx) {
   });
 
   slugs.forEach(function (slug) {
-    CANONICAL_BASE.concat(STRING_LOCALES.map(function (loc) { return 'strings.' + loc + '.js'; }))
+    CANONICAL_BASE.concat(STRING_LOCALES.map(function (loc) { return 'strings.' + loc + '.js'; }).filter(function (name) {
+      return fs.existsSync(path.join(toolsDir, slug, name));
+    }))
       .forEach(function (archivo) {
         /* index.html is precached under its canonical directory URL: the
            "./tools/<slug>/index.html" form is answered by Cloudflare with a

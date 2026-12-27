@@ -98,69 +98,21 @@ module.exports = function (ctx) {
   /* timer: it has no questions or options; the person picks a duration and
      the count goes up from zero, so there is nothing to shuffle. */
   var NO_SHUFFLE = ['temperature', 'los-numeros', 'quantities', 'algebra-balance', 'algebra-letters', 'algebra-graphs', 'algebra-two-scales', 'algebra-tiles', 'algebra-growth', 'geometry-angles', 'geometry-sides', 'money-enough', 'money-change', 'money-prices', 'order-numbers', 'order-decimals', 'order-fractions', 'order-negatives', 'order-positives', 'numbers-group', 'common-group', 'time-group', 'timer', 'parity', 'algebra', 'calendar', 'charts', 'fractions-measures', 'fractions-decimal-point', 'geometry', 'head-math', 'measures', 'mental-math', 'money'];
-  /* The sets game (parity-group-*) has no questions: its numbers are drawn and shuffled in the shared
-     game module assets/js/parity-group.js, so that file is read as the activity's own code. */
-  var SHARED_CODE = { 'parity-group-basic': 'assets/js/parity-group.js', 'parity-group-big': 'assets/js/parity-group.js',
-    'algebra-balance': 'assets/js/algebra-questions.js', 'algebra-letters': 'assets/js/algebra-questions.js', 'algebra-graphs': 'assets/js/algebra-questions.js', 'algebra-two-scales': 'assets/js/algebra-questions.js', 'algebra-square': 'assets/js/algebra-questions.js', 'algebra-tiles': 'assets/js/algebra-questions.js', 'algebra-growth': 'assets/js/algebra-questions.js',
-    'calendar-week': 'assets/js/calendar-activity.js', 'calendar-months': 'assets/js/calendar-activity.js', 'calendar-seasons': 'assets/js/calendar-activity.js', 'calendar-units': 'assets/js/calendar-activity.js',
-    'charts-pictogram': 'assets/js/charts-questions.js',
-    'charts-bars': 'assets/js/charts-questions.js',
-    'charts-tables': 'assets/js/charts-questions.js',
-    'charts-share': 'assets/js/charts-questions.js',
-    'charts-chance': 'assets/js/charts-questions.js',
-    'charts-outfits': 'assets/js/charts-questions.js',
-    'charts-spread': 'assets/js/charts-questions.js',
-    'charts-scatter': 'assets/js/charts-questions.js',
-    'charts-after-draw': 'assets/js/charts-questions.js',
-    'fractions-parts': 'assets/js/fractions-generators.js', 'fractions-decimals': 'assets/js/fractions-generators.js',
-    'geometry-angles': 'assets/js/geometry-activity.js', 'geometry-sides': 'assets/js/geometry-activity.js',
-    'head-math-steps': 'assets/js/head-math-activity.js',
-    'head-math-decompose': 'assets/js/head-math-activity.js',
-    'head-math-divide': 'assets/js/head-math-activity.js',
-    'measures-basics': 'assets/js/measures-activity.js',
-    'measures-ladder': 'assets/js/measures-activity.js',
-    'mental-math-anchors': 'assets/js/mental-math-model.js',
-    'mental-math-subtract': 'assets/js/mental-math-model.js',
-    'mental-math-head': 'assets/js/mental-math-model.js',
-    'mental-math-groups': 'assets/js/mental-math-groups.js',
-    'money-enough': 'assets/js/money-activity.js',
-    'money-change': 'assets/js/money-activity.js',
-    'money-prices': 'assets/js/money-activity.js',
-    'money-enough-1': 'assets/js/money-activity.js',
-    'money-enough-2': 'assets/js/money-activity.js',
-    'money-change-1': 'assets/js/money-activity.js',
-    'money-change-2': 'assets/js/money-activity.js',
-    'money-prices-1': 'assets/js/money-activity.js',
-    'money-prices-2': 'assets/js/money-activity.js',
-    'algebra-balance-1': 'assets/js/algebra-activity.js',
-    'algebra-balance-2': 'assets/js/algebra-activity.js',
-    'algebra-balance-3': 'assets/js/algebra-activity.js',
-    'algebra-letters-1': 'assets/js/algebra-activity.js',
-    'algebra-letters-2': 'assets/js/algebra-activity.js',
-    'algebra-graphs-1': 'assets/js/algebra-activity.js',
-    'algebra-graphs-2': 'assets/js/algebra-activity.js',
-    'algebra-two-scales-1': 'assets/js/algebra-activity.js',
-    'algebra-two-scales-2': 'assets/js/algebra-activity.js',
-    'algebra-tiles-1': 'assets/js/algebra-activity.js',
-    'algebra-tiles-2': 'assets/js/algebra-activity.js',
-    'algebra-tiles-3': 'assets/js/algebra-activity.js',
-    'algebra-growth-1': 'assets/js/algebra-activity.js',
-    'algebra-growth-2': 'assets/js/algebra-activity.js',
-    'geometry-angles-1': 'assets/js/geometry-activity.js',
-    'geometry-angles-2': 'assets/js/geometry-activity.js',
-    'geometry-angles-3': 'assets/js/geometry-activity.js',
-    'geometry-angles-4': 'assets/js/geometry-activity.js',
-    'geometry-angles-5': 'assets/js/geometry-activity.js',
-    'geometry-sides-1': 'assets/js/geometry-activity.js',
-    'geometry-sides-2': 'assets/js/geometry-activity.js',
-    'geometry-sides-3': 'assets/js/geometry-activity.js',
-    'numbers-units': 'assets/js/numbers-model.js',
-    'numbers-compare': 'assets/js/numbers-model.js' };
+  /* The family scripts a page loads (algebra-questions.js, parity-group.js) are read as its own code. The
+     scripts of every page (the core and the engines) are not: they say nothing about this one. */
+  var CORE_SCRIPT = /^(utils|i18n|storage|achievements.*|stars-engine|feedback|suite-chrome|tts|carousel|activity-(core|flow.*|family)|actions|shuffle-engine|hub.*|sw-register|locale-.*|prepaint|place-value|money)\.js$/;
+  function familyCode(slug) {
+    var html = fs.readFileSync(path.join(toolsDir, slug, 'index.html'), 'utf8');
+    return (html.match(/src="\.\.\/\.\.\/assets\/js\/[^"\/]+\.js"/g) || []).map(function (src) {
+      return src.slice(src.lastIndexOf('/') + 1, -1);
+    }).filter(function (name) { return !CORE_SCRIPT.test(name); }).map(function (name) {
+      return fs.readFileSync(path.join(ctx.ROOT, 'assets', 'js', name), 'utf8');
+    }).join('\n');
+  }
   slugs.forEach(function (slug) {
     if (NO_SHUFFLE.indexOf(slug) !== -1) return;
     ctx.checks += 1;
-    var appJs = slugCode(path.join(toolsDir, slug));
-    if (SHARED_CODE[slug]) appJs += fs.readFileSync(path.join(ctx.ROOT, SHARED_CODE[slug]), 'utf8');
+    var appJs = slugCode(path.join(toolsDir, slug)) + '\n' + familyCode(slug);
     /* An activity on the options engine (activityFlow.setup, or a family adapter over it) is shuffled by the engine itself
        (activity-flow-options.js), unless it sets keepOrder. */
     var viaEngine = /activityFlow\.setup|activityFamily\.(adapter|menu)\(/.test(appJs) && !/\bkeepOrder\b/.test(appJs) &&
