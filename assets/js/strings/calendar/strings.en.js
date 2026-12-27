@@ -160,7 +160,7 @@
     endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
     correctExplanation: '✅ Correct! The answer is: ',
     incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
+    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     day: {
@@ -241,14 +241,14 @@
          same for every question, so it said nothing. These never give the
          answer away — they give the strategy, which is what separates a
          Socratic hint from a spoiler. */
-      socraticDaySeq: '🤔 «{elegida}» is not the right day. Count from the day marked.',
-      socraticDayGap: '🤔 «{elegida}» is not the missing day. Find the gap between the days on the strip.',
-      socraticMonthSeq: '🤔 «{elegida}» is not the month that comes next. Count from the month marked on the strip.',
-      socraticMonthGap: '🤔 «{elegida}» is not the missing month. Find the gap between the months on the strip.',
-      socraticSeason: '🤔 «{elegida}» is not the season on that card. Look at the month on the card.',
-      socraticHowManyIn: '🤔 «{elegida}» is not the count on the strip. Count the pictures one by one.',
-      socraticLongerUnit: '🤔 «{elegida}» is not the right measure. See which one fits inside the other.',
-      socraticSeasonMonth: '🤔 «{elegida}» does not fall in that season. Look at which months make up the season in the picture.'
+      socraticDaySeq: '🤔 {elegida} is not the right day. Count from the day marked.',
+      socraticDayGap: '🤔 {elegida} is not the missing day. Find the gap between the days on the strip.',
+      socraticMonthSeq: '🤔 {elegida} is not the month that comes next. Count from the month marked on the strip.',
+      socraticMonthGap: '🤔 {elegida} is not the missing month. Find the gap between the months on the strip.',
+      socraticSeason: '🤔 {elegida} is not the season on that card. Look at the month on the card.',
+      socraticHowManyIn: '🤔 {elegida} is not the count on the strip. Count the pictures one by one.',
+      socraticLongerUnit: '🤔 {elegida} is not the right measure. See which one fits inside the other.',
+      socraticSeasonMonth: '🤔 {elegida} does not fall in that season. Look at which months make up the season in the picture.'
     },
     transfer: 'It helps you know today\'s date and how long until an appointment.'
   }, 'en');

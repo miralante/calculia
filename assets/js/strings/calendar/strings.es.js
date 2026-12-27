@@ -160,7 +160,7 @@
     endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
     correctExplanation: '✅ ¡Correcto! La respuesta es: ',
     incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
+    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     day: {
@@ -241,14 +241,14 @@
          todas las preguntas, así que no decía nada. Estas no dan la
          respuesta —dan la estrategia—, que es lo que distingue una
          pista socrática de un spoiler. */
-      socraticDaySeq: '🤔 «{elegida}» no es el día que toca. Cuenta desde el día señalado.',
-      socraticDayGap: '🤔 «{elegida}» no es el día que falta. Busca el hueco entre los días de la tira.',
-      socraticMonthSeq: '🤔 «{elegida}» no es el mes que toca. Cuenta desde el mes señalado en la tira.',
-      socraticMonthGap: '🤔 «{elegida}» no es el mes que falta. Busca el hueco entre los meses de la tira.',
-      socraticSeason: '🤔 «{elegida}» no es la estación de esa tarjeta. Mira el mes de la tarjeta.',
-      socraticHowManyIn: '🤔 «{elegida}» no es la cuenta de la tira. Cuenta los dibujos uno a uno.',
-      socraticLongerUnit: '🤔 «{elegida}» no es la medida correcta. Mira cuál cabe dentro de la otra.',
-      socraticSeasonMonth: '🤔 «{elegida}» no cae en esa estación. Mira qué meses forman la estación del dibujo.'
+      socraticDaySeq: '🤔 {elegida} no es el día que toca. Cuenta desde el día señalado.',
+      socraticDayGap: '🤔 {elegida} no es el día que falta. Busca el hueco entre los días de la tira.',
+      socraticMonthSeq: '🤔 {elegida} no es el mes que toca. Cuenta desde el mes señalado en la tira.',
+      socraticMonthGap: '🤔 {elegida} no es el mes que falta. Busca el hueco entre los meses de la tira.',
+      socraticSeason: '🤔 {elegida} no es la estación de esa tarjeta. Mira el mes de la tarjeta.',
+      socraticHowManyIn: '🤔 {elegida} no es la cuenta de la tira. Cuenta los dibujos uno a uno.',
+      socraticLongerUnit: '🤔 {elegida} no es la medida correcta. Mira cuál cabe dentro de la otra.',
+      socraticSeasonMonth: '🤔 {elegida} no cae en esa estación. Mira qué meses forman la estación del dibujo.'
     },
     transfer: 'Sirve para saber qué día es hoy y cuánto falta para una cita.'
   }, 'es');

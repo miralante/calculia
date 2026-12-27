@@ -292,7 +292,7 @@
     endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
     correctExplanation: '✅ ¡Correcto! La respuesta es: ',
     incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
+    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     chance: {
@@ -426,23 +426,23 @@
          todas las preguntas, así que no decía nada. Estas no dan la
          respuesta —dan la estrategia—, que es lo que distingue una
          pista socrática de un spoiler. */
-      socraticScatter: '🤔 «{elegida}» no describe bien la nube. Compara el primer punto con el último.',
-      socraticAfterDraw: '🤔 «{elegida}» no cuenta lo que queda. Mira la segunda bolsa: ya falta una pieza.',
-      socraticOutfits: '🤔 «{elegida}» no cuadra con la rejilla. Cuenta las parejas fila a fila.',
-      socraticSpread: '🤔 «{elegida}» no es la línea más dispersa. Mira cuál tiene las marcas más separadas.',
-      socraticTwoDraws: '🤔 «{elegida}» no cuenta todas las parejas. Cuéntalas una a una en la rejilla.',
-      socraticReadRow: '🤔 «{elegida}» no es la cuenta de esa fila. Cuenta sus dibujos de uno en uno.',
-      socraticExtremeRow: '🤔 «{elegida}» no es la fila que buscas. Compara todas las filas, sin saltarte ninguna.',
-      socraticReadBar: '🤔 «{elegida}» no coincide con la barra. Compárala con la escala de al lado.',
-      socraticExtremeBar: '🤔 «{elegida}» no es la barra que buscas. Compara todas las barras por su altura.',
-      socraticReadTable: '🤔 «{elegida}» no es el número de esa fila. Busca la fila y lee el número de su derecha.',
-      socraticMode: '🤔 «{elegida}» no es la que más se repite. Mira qué fila aparece más veces.',
-      socraticShare: '🤔 «{elegida}» no reparte bien el total. Junta lo de cada fila y reparte entre todas.',
-      socraticChance: '🤔 «{elegida}» no describe bien la bolsa. Mira si esa pieza está dentro.',
-      socraticTwoSeries: '🤔 «{elegida}» no compara bien las barras. Compara las dos del mismo grupo.',
-      socraticRange: '🤔 «{elegida}» no es la diferencia. Busca la marca más alta y la más baja.',
-      socraticChanceNumber: '🤔 «{elegida}» no es el número de la bolsa. Cuenta primero las de ese color.',
-      socraticMoreLikely: '🤔 «{elegida}» no es el grupo con más. Compara los dos grupos de la bolsa.'
+      socraticScatter: '🤔 {elegida} no describe bien la nube. Compara el primer punto con el último.',
+      socraticAfterDraw: '🤔 {elegida} no cuenta lo que queda. Mira la segunda bolsa: ya falta una pieza.',
+      socraticOutfits: '🤔 {elegida} no cuadra con la rejilla. Cuenta las parejas fila a fila.',
+      socraticSpread: '🤔 {elegida} no es la línea más dispersa. Mira cuál tiene las marcas más separadas.',
+      socraticTwoDraws: '🤔 {elegida} no cuenta todas las parejas. Cuéntalas una a una en la rejilla.',
+      socraticReadRow: '🤔 {elegida} no es la cuenta de esa fila. Cuenta sus dibujos de uno en uno.',
+      socraticExtremeRow: '🤔 {elegida} no es la fila que buscas. Compara todas las filas, sin saltarte ninguna.',
+      socraticReadBar: '🤔 {elegida} no coincide con la barra. Compárala con la escala de al lado.',
+      socraticExtremeBar: '🤔 {elegida} no es la barra que buscas. Compara todas las barras por su altura.',
+      socraticReadTable: '🤔 {elegida} no es el número de esa fila. Busca la fila y lee el número de su derecha.',
+      socraticMode: '🤔 {elegida} no es la que más se repite. Mira qué fila aparece más veces.',
+      socraticShare: '🤔 {elegida} no reparte bien el total. Junta lo de cada fila y reparte entre todas.',
+      socraticChance: '🤔 {elegida} no describe bien la bolsa. Mira si esa pieza está dentro.',
+      socraticTwoSeries: '🤔 {elegida} no compara bien las barras. Compara las dos del mismo grupo.',
+      socraticRange: '🤔 {elegida} no es la diferencia. Busca la marca más alta y la más baja.',
+      socraticChanceNumber: '🤔 {elegida} no es el número de la bolsa. Cuenta primero las de ese color.',
+      socraticMoreLikely: '🤔 {elegida} no es el grupo con más. Compara los dos grupos de la bolsa.'
     },
     transfer: 'Te servirá para entender los gráficos de las noticias.'
   }, 'es');

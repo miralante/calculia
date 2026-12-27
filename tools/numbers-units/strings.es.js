@@ -19,7 +19,7 @@
     endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
     explicacionCorrecta: '✅ ¡Correcto! La respuesta es: ',
     explicacionIncorrectaA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
+    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     refuerzoTitulo: 'Refuerzo',
     refuerzoIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     grupoEtq: { 0: '', 1: 'miles', 2: 'millones', 3: 'mil millones', 4: 'billones' },
@@ -229,8 +229,8 @@
          dice qué mirar en el dibujo o en el número de delante: la frase
          única de antes («Prueba otra vez. Piensa con calma») era la misma
          para todas. No dan la respuesta, dan la estrategia. */
-      socraticCompare: '🤔 «{elegida}» no es el signo. Compara primero las cifras de más valor. Ellas dicen hacia dónde abre el signo.',
-      socraticBlocks: '🤔 «{elegida}» no cuadra con los bloques. Cuenta los bloques de cada grupo y después junta los resultados.',
+      socraticCompare: '🤔 {elegida} no es el signo. Compara primero las cifras de más valor. Ellas dicen hacia dónde abre el signo.',
+      socraticBlocks: '🤔 {elegida} no cuadra con los bloques. Cuenta los bloques de cada grupo y después junta los resultados.',
       /* Práctica interactiva de "escribir números" — el número se
          genera y se reproduce en audio. "Generar" lo dice en voz
          alta, "Reproducir" lo repite, "Comprobar" valida, "Ver

@@ -82,7 +82,7 @@
         visual: '<div class="measure-picto" aria-hidden="true">' + prod.picto + '</div>' +
           '<div class="visual-number">' + priceHTML(cent) + '</div>',
         legend: legendPrice(),
-        hint: App.i18n.t('gen.socraticPrice'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticPrice', { elegida: chosen }); },
         options: App.utils.shuffle([
           { html: wordsPrice(cent), correct: true },
           { html: mal1, correct: false },
@@ -107,7 +107,7 @@
         prompt: App.i18n.t('gen.comparaPreciosEnunciado'),
         visual: '',
         legend: legendPrice(),
-        hint: App.i18n.t('gen.socraticComparePrices'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticComparePrices', { elegida: chosen }); },
         options: prods.map(function (p, i) {
           return {
             html: '<span class="price-tag"><span class="option-picto">' + p.picto + '</span>' +
@@ -127,7 +127,7 @@
       var llega = caso.precio <= caso.tiene;
       return {
         prompt: App.i18n.t('gen.llegaUnoEnunciado'),
-        hint: App.i18n.t('gen.socraticOneEnough'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticOneEnough', { elegida: chosen }); },
         visual:
           '<div class="llega-caja"><p class="llega-etq">' + App.i18n.t('gen.etqTienes') + '</p>' + priceHTML(caso.tiene) + '</div>' +
           '<div class="llega-caja"><p class="llega-etq">' + prod.picto + ' ' + productName + ':</p>' +
@@ -149,7 +149,7 @@
       var llega = total <= caso.tiene;
       return {
         prompt: App.i18n.t('gen.llegaDosEnunciado'),
-        hint: App.i18n.t('gen.socraticTwoEnough'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticTwoEnough', { elegida: chosen }); },
         visual:
           '<div class="llega-caja"><p class="llega-etq">' + App.i18n.t('gen.etqTienes') + '</p>' + priceHTML(caso.tiene) + '</div>' +
           '<div class="llega-row">' +
@@ -172,7 +172,7 @@
       var vuelta = caso.billete - caso.precio;
       return {
         prompt: App.i18n.t('gen.cambioEnunciado'),
-        hint: App.i18n.t('gen.socraticChange'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticChange', { elegida: chosen }); },
         visual:
           '<div class="llega-caja"><p class="llega-etq">' + App.i18n.t('gen.etqPagas') + '</p>' + priceHTML(caso.billete) + '</div>' +
           '<div class="llega-caja"><p class="llega-etq">' + App.i18n.t('gen.etqCuesta') + '</p>' + priceHTML(caso.precio) + '</div>',

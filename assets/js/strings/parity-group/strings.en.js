@@ -71,15 +71,15 @@
     blocks: {
       dots: {
         rule: 'EVEN: none left over\nODD: one left over',
-        hint: '«{elegida}» is not the answer. Pair the dots: is one left over?'
+        hint: '{elegida} is not the answer. Pair the dots: is one left over?'
       },
       numbers: {
         rule: 'It is even if it splits into pairs with none left over. If one is left, it is odd.',
-        hint: '«{elegida}» is not the answer. Does one get left over in pairs?'
+        hint: '{elegida} is not the answer. Does one get left over in pairs?'
       },
       big: {
         rule: 'Look at the last digit: 0, 2, 4, 6 or 8 → even. 1, 3, 5, 7 or 9 → odd.',
-        hint: '«{elegida}» is not the answer: look only at the last digit.'
+        hint: '{elegida} is not the answer: look only at the last digit.'
       }
     },
 

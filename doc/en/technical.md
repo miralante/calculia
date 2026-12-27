@@ -80,10 +80,10 @@ nearly every corner of the API:
   `lockUntilAck` in `assets/js/feedback.js`, outside the block shared with the
   suite template: the shared block moves the pause up to where the answers
   were, and the wrapper keeps the message of the try above it.
-- `App.feedback.hintText(template, chosen)`: fills the `«{elegida}»`
-  placeholder of a socratic hint with the answer just tried, so the hint
-  says why that one does not fit. Without a text label, "this option" is
-  used.
+- `App.feedback.hintText(hint, chosen)`: the text of a socratic hint. A hint
+  that names the answer just tried is a function that gets it and gives it to
+  `t()`: `hint: function (chosen) { return t('key', { elegida: chosen }); }`.
+  Without a text label, it gets "this option".
 - During a reinforcement repeat, a correct answer keeps the positive feedback
   but hides the answer explanation to reduce visual load.
 - `App.storage.estrellasTotales()` / `.listaToolIds()`: used by

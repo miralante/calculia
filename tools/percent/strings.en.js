@@ -170,7 +170,7 @@
     endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
     correctExplanation: '✅ Correct! The answer is: ',
     incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
+    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     answer: {
@@ -243,16 +243,16 @@
          coins in front of you: the single old sentence ("Try again.
          Count calmly what is coloured in.") was the same for all of them.
          They give the strategy, never the answer. */
-      socraticReadPercent: '🤔 «{elegida}» is not the grid\'s percentage. Count the coloured rows and columns.',
-      socraticPickPercent: '🤔 «{elegida}» is not the grid you need. Compare all three and count the coloured squares in each.',
-      socraticMoneyPart: '🤔 «{elegida}» is not the percentage part. Only the marked coins are the part.',
-      socraticMoneyLess: '🤔 «{elegida}» is not the discounted price. Take the marked coins off the price.',
-      socraticMoneyMore: '🤔 «{elegida}» is not the price after the rise. Add the marked coins to the price.',
-      socraticRatio: '🤔 «{elegida}» does not match the portions. Compare the first one with the ones next to it.',
-      socraticInverse: '🤔 «{elegida}» is not the time asked for. Count how many rows of work there are and how long each takes.',
-      socraticFit: '🤔 «{elegida}» is not how many fit. Check how many times one price fits into the money you have.',
-      socraticLeft: '🤔 «{elegida}» is not what is left over. Compare one price with the money you have.',
-      socraticScale: '🤔 «{elegida}» is not the real measure. Count the squares and read what each one is worth.'
+      socraticReadPercent: '🤔 {elegida} is not the grid\'s percentage. Count the coloured rows and columns.',
+      socraticPickPercent: '🤔 {elegida} is not the grid you need. Compare all three and count the coloured squares in each.',
+      socraticMoneyPart: '🤔 {elegida} is not the percentage part. Only the marked coins are the part.',
+      socraticMoneyLess: '🤔 {elegida} is not the discounted price. Take the marked coins off the price.',
+      socraticMoneyMore: '🤔 {elegida} is not the price after the rise. Add the marked coins to the price.',
+      socraticRatio: '🤔 {elegida} does not match the portions. Compare the first one with the ones next to it.',
+      socraticInverse: '🤔 {elegida} is not the time asked for. Count how many rows of work there are and how long each takes.',
+      socraticFit: '🤔 {elegida} is not how many fit. Check how many times one price fits into the money you have.',
+      socraticLeft: '🤔 {elegida} is not what is left over. Compare one price with the money you have.',
+      socraticScale: '🤔 {elegida} is not the real measure. Count the squares and read what each one is worth.'
     },
     transfer: 'It helps you understand shop discounts. It also helps you read a map and check whether your money is enough.'
   }, 'en');

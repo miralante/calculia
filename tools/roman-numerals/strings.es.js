@@ -52,13 +52,13 @@
     },
 
     /* Pistas Socráticas por letra: guían la mecánica en vez de repetir el número. */
-    "pistaI":  "«{elegida}» no es la cantidad: ¿cuántas I ves? ¿Cuánto vale cada I?",
-    "pistaV":  "«{elegida}» no cuadra: ¿hay una V? ¿Cuánto vale?",
-    "pistaX":  "«{elegida}» no cuadra: ¿hay una X? ¿Cuánto vale?",
-    "pistaIV": "«{elegida}» no es la lectura: una I va DELANTE de una V. ¿Suma o resta?",
-    "pistaIX": "«{elegida}» no es la lectura: una I va DELANTE de una X. ¿Suma o resta?",
-    "pistaXI": "«{elegida}» no suma bien: hay una X y una I detrás. ¿Cuánto suman 10 + 1?",
-    "pistaGeneral": "«{elegida}» no es la lectura: cuenta letra a letra. ¿Cuáles suman y cuáles restan?",
+    "pistaI":  "{elegida} no es la cantidad: ¿cuántas I ves? ¿Cuánto vale cada I?",
+    "pistaV":  "{elegida} no cuadra: ¿hay una V? ¿Cuánto vale?",
+    "pistaX":  "{elegida} no cuadra: ¿hay una X? ¿Cuánto vale?",
+    "pistaIV": "{elegida} no es la lectura: una I va DELANTE de una V. ¿Suma o resta?",
+    "pistaIX": "{elegida} no es la lectura: una I va DELANTE de una X. ¿Suma o resta?",
+    "pistaXI": "{elegida} no suma bien: hay una X y una I detrás. ¿Cuánto suman 10 + 1?",
+    "pistaGeneral": "{elegida} no es la lectura: cuenta letra a letra. ¿Cuáles suman y cuáles restan?",
 
     /* Símbolos de la explicación: cada letra con su rol y un ejemplo de uso.
        Las menciones de letras usan los marcadores {I}, {V}, {X}; app.js los

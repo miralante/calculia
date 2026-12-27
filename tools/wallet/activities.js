@@ -59,7 +59,7 @@
           return { text: format(cent), correct: cent === c.total };
         });
       },
-      hint: function () { return App.i18n.t('countHint'); },
+      hint: function (chosen) { return App.i18n.t('countHint', { elegida: chosen }); },
       explanation: function (c, right) {
         return App.i18n.t(right ? 'correctExplanation' : 'almostExplanation', {
           d: breakdownText(c.pieces), total: format(c.total)
@@ -97,7 +97,7 @@
       },
       table: function () { return null; },
       options: function (c) { return c.list; },
-      hint: function () { return App.i18n.t('payWithHint'); },
+      hint: function (chosen) { return App.i18n.t('payWithHint', { elegida: chosen }); },
       explanation: function (c, right) {
         return App.i18n.t(right ? 'payCorrectExplanation' : 'payAlmostExplanation', {
           pagado: spoken(c.paid), cambio: format(c.change)
@@ -139,7 +139,7 @@
           { text: App.i18n.t('answerNo'), correct: !c.isRight }
         ];
       },
-      hint: function () { return App.i18n.t('changeHint'); },
+      hint: function (chosen) { return App.i18n.t('changeHint', { elegida: chosen }); },
       explanation: function (c) {
         var key = c.isRight ? 'changeCorrectExplanation' :
           (c.shown < c.right ? 'changeShortExplanation' : 'changeOverExplanation');
@@ -181,7 +181,7 @@
           return { text: format(cent), correct: cent === c.missing };
         });
       },
-      hint: function () { return App.i18n.t('piggyBankHint'); },
+      hint: function (chosen) { return App.i18n.t('piggyBankHint', { elegida: chosen }); },
       explanation: function (c, right) {
         return App.i18n.t(right ? 'piggyBankCorrectExplanation' : 'piggyBankAlmostExplanation', {
           precio: format(c.price), tienes: format(c.have), falta: format(c.missing)
@@ -226,7 +226,7 @@
           return { text: App.i18n.t('aboutEuros', { n: n }), correct: n === c.target };
         });
       },
-      hint: function () { return App.i18n.t('roundingHint'); },
+      hint: function (chosen) { return App.i18n.t('roundingHint', { elegida: chosen }); },
       explanation: function (c, right) {
         var key = c.isHalf ?
           (right ? 'roundingHalfCorrectExplanation' : 'roundingHalfAlmostExplanation') :

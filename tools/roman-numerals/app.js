@@ -162,7 +162,7 @@
         (quiz.context ? '<p class="context-text">' + quiz.context + '</p>' : '') +
         D.decompositionHtml(quiz.decoRoman, false) +
         '</div>',
-      hint: pickHint(quiz.hintRoman),
+      hint: function (chosen) { return pickHint(quiz.hintRoman, chosen); },
       options: quiz.options.map(function (opt) {
         return { html: String(opt.value), aria: String(opt.value), correct: opt.kind === 'correct' };
       }),

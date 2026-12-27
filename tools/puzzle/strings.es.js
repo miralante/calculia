@@ -14,7 +14,7 @@
     boardLabel: 'Tu tablero',
     piecesLabel: 'Piezas',
     pieceAria: 'Pieza',
-    hint: '«{elegida}» no encaja en ese hueco. Compara el dibujo con el modelo y mira su posición.',
+    hint: '{elegida} no encaja en ese hueco. Compara el dibujo con el modelo y mira su posición.',
     endSummary: 'Has completado {n} puzles. Ahora tienes {stars} {starsWord}.',
     btnMenu: 'Volver al inicio',
     contexto: 'Cuando ordenas una habitación o montas un mueble, miras la imagen completa. Así decides dónde va cada cosa.',

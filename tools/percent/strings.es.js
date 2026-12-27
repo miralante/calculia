@@ -170,7 +170,7 @@
     endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
     correctExplanation: '✅ ¡Correcto! La respuesta es: ',
     incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
+    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     answer: {
@@ -243,16 +243,16 @@
          única de antes («Prueba otra vez. Cuenta con calma lo que está
          pintado») era la misma para todas. No dan la respuesta, dan la
          estrategia. */
-      socraticReadPercent: '🤔 «{elegida}» no es el porcentaje de la cuadrícula. Cuenta las filas y las columnas pintadas.',
-      socraticPickPercent: '🤔 «{elegida}» no es la cuadrícula que buscas. Compara las tres y cuenta los pintados de cada una.',
-      socraticMoneyPart: '🤔 «{elegida}» no es la parte del porcentaje. Solo las monedas marcadas son la parte.',
-      socraticMoneyLess: '🤔 «{elegida}» no es el precio con descuento. Quita al precio las monedas marcadas.',
-      socraticMoneyMore: '🤔 «{elegida}» no es el precio con subida. Añade al precio las monedas marcadas.',
-      socraticRatio: '🤔 «{elegida}» no cuadra con las raciones. Compara la primera con las de al lado.',
-      socraticInverse: '🤔 «{elegida}» no es el tiempo que pide. Cuenta cuántas filas de trabajo hay y cuánto dura cada una.',
-      socraticFit: '🤔 «{elegida}» no es cuántas caben. Mira el precio de una bajo el dinero y cuenta cuántas veces cabe.',
-      socraticLeft: '🤔 «{elegida}» no es lo que sobra. Compara el precio de una con el dinero que tienes.',
-      socraticScale: '🤔 «{elegida}» no es la medida real. Cuenta los cuadrados y lee lo que vale cada uno.'
+      socraticReadPercent: '🤔 {elegida} no es el porcentaje de la cuadrícula. Cuenta las filas y las columnas pintadas.',
+      socraticPickPercent: '🤔 {elegida} no es la cuadrícula que buscas. Compara las tres y cuenta los pintados de cada una.',
+      socraticMoneyPart: '🤔 {elegida} no es la parte del porcentaje. Solo las monedas marcadas son la parte.',
+      socraticMoneyLess: '🤔 {elegida} no es el precio con descuento. Quita al precio las monedas marcadas.',
+      socraticMoneyMore: '🤔 {elegida} no es el precio con subida. Añade al precio las monedas marcadas.',
+      socraticRatio: '🤔 {elegida} no cuadra con las raciones. Compara la primera con las de al lado.',
+      socraticInverse: '🤔 {elegida} no es el tiempo que pide. Cuenta cuántas filas de trabajo hay y cuánto dura cada una.',
+      socraticFit: '🤔 {elegida} no es cuántas caben. Mira el precio de una bajo el dinero y cuenta cuántas veces cabe.',
+      socraticLeft: '🤔 {elegida} no es lo que sobra. Compara el precio de una con el dinero que tienes.',
+      socraticScale: '🤔 {elegida} no es la medida real. Cuenta los cuadrados y lee lo que vale cada uno.'
     },
     transfer: 'Te servirá para entender las rebajas de una tienda. También para leer un plano y ver si el dinero te llega.'
   }, 'es');

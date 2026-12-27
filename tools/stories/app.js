@@ -95,7 +95,7 @@
      what to do with the panels in front of you, without naming the answer. */
   function showHint(btn) {
     explanationEl.textContent = App.feedback.hintText(
-      App.i18n.t('pistaOrden'),
+      function (chosen) { return App.i18n.t('pistaOrden', { elegida: chosen }); },
       btn ? (btn.getAttribute('aria-label') || btn.textContent) : '');
     explanationWrap.classList.remove('hidden');
   }

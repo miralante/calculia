@@ -299,9 +299,10 @@
       attempts += 1;
       if (button) button.disabled = true;
       App.feedback.encourage(feedback);
-      showHelp(App.feedback.hintText(
-        App.i18n.t(isAudio() ? 'hintAudio' : ('hint' + keySuffix()), itemValues(item)),
-        button ? button.textContent : String(value)), item);
+      showHelp(App.feedback.hintText(function (chosen) {
+        return App.i18n.t(isAudio() ? 'hintAudio' : ('hint' + keySuffix()),
+          Object.assign({ elegida: chosen }, itemValues(item)));
+      }, button ? button.textContent : String(value)), item);
       App.feedback.lockUntilAck([$('#divideInput'), $('#checkDivide')], $('#explanation'), null, feedback);
       /* The answer box is locked until «Entendido», but the person can always
          move on: «Siguiente» is offered after a wrong try too, so an answer

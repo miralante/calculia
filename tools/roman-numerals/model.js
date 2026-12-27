@@ -174,15 +174,15 @@
     return text !== key ? text : '';
   }
 
-  function pickHint(roman) {
-    if (!roman) return t('pistaGeneral');
-    if (roman.indexOf('IX') !== -1) return t('pistaIX');
-    if (roman.indexOf('IV') !== -1) return t('pistaIV');
-    if (roman.indexOf('XI') !== -1) return t('pistaXI');
-    if (roman.indexOf('X') !== -1) return t('pistaX');
-    if (roman.indexOf('V') !== -1) return t('pistaV');
-    if (roman.indexOf('I') !== -1) return t('pistaI');
-    return t('pistaGeneral');
+  function pickHint(roman, chosen) {
+    if (!roman) return t('pistaGeneral', { elegida: chosen });
+    if (roman.indexOf('IX') !== -1) return t('pistaIX', { elegida: chosen });
+    if (roman.indexOf('IV') !== -1) return t('pistaIV', { elegida: chosen });
+    if (roman.indexOf('XI') !== -1) return t('pistaXI', { elegida: chosen });
+    if (roman.indexOf('X') !== -1) return t('pistaX', { elegida: chosen });
+    if (roman.indexOf('V') !== -1) return t('pistaV', { elegida: chosen });
+    if (roman.indexOf('I') !== -1) return t('pistaI', { elegida: chosen });
+    return t('pistaGeneral', { elegida: chosen });
   }
 
   /* The value of a chunk in a breakdown, coloured by its primary letter (the subtract

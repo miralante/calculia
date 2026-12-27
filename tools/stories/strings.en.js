@@ -22,7 +22,7 @@
        `pista` stays as showHint()'s fallback: it was the same sentence
        for every story. This one says what to do with the panels of
        THIS story and never says which one comes first. */
-    pistaOrden: '🤔 «{elegida}» cannot be the start. Think which panel goes first.',
+    pistaOrden: '🤔 {elegida} cannot be the start. Think which panel goes first.',
     explanation: "❌ That is not the right order. Look at the panels again.",
     transfer: 'It helps you tell your day in order. It also helps you follow a story or a film.',
     historia: {

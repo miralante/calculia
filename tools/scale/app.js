@@ -45,7 +45,7 @@
     var correct = q.options.filter(function (o) { return o.correct; })[0];
     return {
       prompt: q.prompt,
-      hint: q.hint || t('hint'),
+      hint: q.hint || function (chosen) { return t('hint', { elegida: chosen }); },
       visual: q.visual,
       visualAria: q.visualAria,
       legend: q.legend,

@@ -15,7 +15,7 @@
     endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
     correctExplanation: '✅ Correct! The answer is: ',
     incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
+    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     leyendaPartesPintadasTxt: 'painted parts',
@@ -89,17 +89,17 @@
          same for every question, so it said nothing. These never give the
          answer away — they give the strategy, which is what separates a
          Socratic hint from a spoiler. */
-      socraticMixFrac: '🤔 «{elegida}» does not add pieces of the same size. Keep only the pieces that are equal.',
-      socraticFracOf: '🤔 «{elegida}» does not count the marked group. Count only the pictures inside it.',
-      socraticMixedOp: '🤔 «{elegida}» does not work the sum out right. Both numbers are tenths: look at the cakes.',
-      socraticFracVsDecimal: '🤔 «{elegida}» is not what the cake shows. Count the coloured pieces, not the numbers.',
-      socraticDecimalOp: '🤔 «{elegida}» does not add the parts well. Count the parts of each cake and add them.',
-      socraticFracciones: '🤔 «{elegida}» is not the fraction of the cake. The top is the coloured part; the bottom is the total.',
-      socraticComparaFrac: '🤔 «{elegida}» is not the cake with more coloured. Compare the two cakes.',
-      socraticEquivalentes: '🤔 «{elegida}» is not equivalent. Compare how much is coloured in each shape.',
-      socraticSumaFrac: '🤔 «{elegida}» does not add the pieces well. Both cakes have the same number of pieces.',
-      socraticDecimalToPicture: '🤔 «{elegida}» does not have that amount coloured. Find the cake with that same amount.',
-      socraticDecimalToNumber: '🤔 «{elegida}» is not the coloured part. See how much cake is coloured and give it a number.'
+      socraticMixFrac: '🤔 {elegida} does not add pieces of the same size. Keep only the pieces that are equal.',
+      socraticFracOf: '🤔 {elegida} does not count the marked group. Count only the pictures inside it.',
+      socraticMixedOp: '🤔 {elegida} does not work the sum out right. Both numbers are tenths: look at the cakes.',
+      socraticFracVsDecimal: '🤔 {elegida} is not what the cake shows. Count the coloured pieces, not the numbers.',
+      socraticDecimalOp: '🤔 {elegida} does not add the parts well. Count the parts of each cake and add them.',
+      socraticFracciones: '🤔 {elegida} is not the fraction of the cake. The top is the coloured part; the bottom is the total.',
+      socraticComparaFrac: '🤔 {elegida} is not the cake with more coloured. Compare the two cakes.',
+      socraticEquivalentes: '🤔 {elegida} is not equivalent. Compare how much is coloured in each shape.',
+      socraticSumaFrac: '🤔 {elegida} does not add the pieces well. Both cakes have the same number of pieces.',
+      socraticDecimalToPicture: '🤔 {elegida} does not have that amount coloured. Find the cake with that same amount.',
+      socraticDecimalToNumber: '🤔 {elegida} is not the coloured part. See how much cake is coloured and give it a number.'
     },
     intro: {
       fracciones: {

@@ -70,7 +70,7 @@
     },
     endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
     btnMenu: 'Volver al inicio',
-    hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
+    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
 
     gen: {
       /* --- leer y los instrumentos: la misma lectura, tres recipientes --- */
@@ -110,11 +110,11 @@
          preguntas. Estas dicen qué mirar en el instrumento o en el
          plano de esta pregunta, y nunca dan la medida: dan el modo de
          llegar a ella. */
-      socraticRead: '🤔 «{elegida}» no es la lectura. Cuenta las rayitas hasta la marca que señala.',
-      socraticStep: '🤔 «{elegida}» no reparte bien el espacio. Divide el espacio entre todas las rayitas.',
-      socraticSteps: '🤔 «{elegida}» no es el número de pasos. Cuenta las rayitas que pasa el lápiz, una a una.',
-      socraticPlanToReal: '🤔 «{elegida}» no es la distancia real. Mira la escala de arriba y cuenta los centímetros.',
-      socraticRealToPlan: '🤔 «{elegida}» no es lo que mide en el plano. Piensa cuántos centímetros caben en esa distancia.'
+      socraticRead: '🤔 {elegida} no es la lectura. Cuenta las rayitas hasta la marca que señala.',
+      socraticStep: '🤔 {elegida} no reparte bien el espacio. Divide el espacio entre todas las rayitas.',
+      socraticSteps: '🤔 {elegida} no es el número de pasos. Cuenta las rayitas que pasa el lápiz, una a una.',
+      socraticPlanToReal: '🤔 {elegida} no es la distancia real. Mira la escala de arriba y cuenta los centímetros.',
+      socraticRealToPlan: '🤔 {elegida} no es lo que mide en el plano. Piensa cuántos centímetros caben en esa distancia.'
     },
 
     transfer: 'Te servirá para leer una receta, un plano o el contador del agua.'

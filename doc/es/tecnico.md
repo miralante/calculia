@@ -81,10 +81,10 @@ distintas, y entre todas usan casi cada rincón de la API:
   bloque compartido con la plantilla de la suite: el bloque compartido mueve
   la pausa hasta donde estaban las respuestas, y el envoltorio deja el
   mensaje del intento encima de ella.
-- `App.feedback.hintText(plantilla, elegida)`: rellena el marcador
-  `«{elegida}»` de una pista socrática con la respuesta que se acaba de
-  probar, para que la pista diga por qué no encaja. Sin texto, usa
-  «esta opción».
+- `App.feedback.hintText(pista, elegida)`: el texto de una pista socrática.
+  Si la pista nombra la respuesta que se acaba de probar, es una función que
+  la recibe y la pasa a `t()`: `hint: function (chosen) { return t('clave',
+  { elegida: chosen }); }`. Sin texto, recibe «esta opción».
 - En la repetición de refuerzo, al acertar se mantiene el mensaje positivo,
   pero se oculta la explicación con la respuesta para reducir la carga visual.
 - `App.storage.estrellasTotales()` / `.listaToolIds()`: usado por

@@ -51,7 +51,7 @@
     endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
     correctExplanation: '✅ Correct! The answer is: ',
     incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
+    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     answer: {
@@ -139,21 +139,21 @@
          ("Try again. Look at the picture calmly") was the same for all of
          them, so it said nothing. These say what to look at in this
          question's picture and never give the answer away. */
-      socraticReadTiles: '🤔 «{elegida}» does not add up. Count the big pieces, the strips and the small ones separately.',
-      socraticSquareSide: '🤔 «{elegida}» is not the whole side. Go along one whole side and count the pieces.',
-      socraticOtherSide: '🤔 «{elegida}» does not come from that edge. Look at the side without x and count its pieces.',
-      socraticSystem: '🤔 «{elegida}» does not work on both balances. Try each pair on both.',
-      socraticTilted: '🤔 «{elegida}» is not the heavier side. Look at which way the balance goes down.',
-      socraticSquareEquation: '🤔 «{elegida}» is not what x measures. Count the sides of the square.',
-      socraticHowItGrows: '🤔 «{elegida}» does not follow the pattern. Check whether all the jumps are equal.',
-      socraticPickStraight: '🤔 «{elegida}» does not go up by the same amount. Compare the three and find the constant jump.',
-      socraticOnePlusWeights: '🤔 «{elegida}» does not balance. Take the same weights off both sides.',
-      socraticManyBags: '🤔 «{elegida}» does not share the weight well. Count the bags and share the weight among all of them.',
-      socraticBothSides: '🤔 «{elegida}» leaves extra things. Take the same weight off both sides.',
-      socraticSubstitute: '🤔 «{elegida}» is not the result. Look at the value of x and multiply it by the number.',
-      socraticWriteIt: '🤔 «{elegida}» is not the number for x. Count the bags in the picture.',
-      socraticUpOrDown: '🤔 «{elegida}» does not compare the heights well. Look at the two marked bars.',
-      socraticHighestPoint: '🤔 «{elegida}» is not the time of the tallest bar. Find that bar and look at its time.'
+      socraticReadTiles: '🤔 {elegida} does not add up. Count the big pieces, the strips and the small ones separately.',
+      socraticSquareSide: '🤔 {elegida} is not the whole side. Go along one whole side and count the pieces.',
+      socraticOtherSide: '🤔 {elegida} does not come from that edge. Look at the side without x and count its pieces.',
+      socraticSystem: '🤔 {elegida} does not work on both balances. Try each pair on both.',
+      socraticTilted: '🤔 {elegida} is not the heavier side. Look at which way the balance goes down.',
+      socraticSquareEquation: '🤔 {elegida} is not what x measures. Count the sides of the square.',
+      socraticHowItGrows: '🤔 {elegida} does not follow the pattern. Check whether all the jumps are equal.',
+      socraticPickStraight: '🤔 {elegida} does not go up by the same amount. Compare the three and find the constant jump.',
+      socraticOnePlusWeights: '🤔 {elegida} does not balance. Take the same weights off both sides.',
+      socraticManyBags: '🤔 {elegida} does not share the weight well. Count the bags and share the weight among all of them.',
+      socraticBothSides: '🤔 {elegida} leaves extra things. Take the same weight off both sides.',
+      socraticSubstitute: '🤔 {elegida} is not the result. Look at the value of x and multiply it by the number.',
+      socraticWriteIt: '🤔 {elegida} is not the number for x. Count the bags in the picture.',
+      socraticUpOrDown: '🤔 {elegida} does not compare the heights well. Look at the two marked bars.',
+      socraticHighestPoint: '🤔 {elegida} is not the time of the tallest bar. Find that bar and look at its time.'
     },
     transfer: 'It helps you read graphs in the newspaper or on your phone. A letter is a number you do not know yet.'
   }, 'en');

@@ -99,7 +99,7 @@
       attempt.button.disabled = true;
     }
     if (!socratic) {
-      App.feedback.encourage($('#feedback'), s.question.hint);
+      App.feedback.encourage($('#feedback'), App.feedback.hintText(s.question.hint, attempt.chosen));
       return;
     }
     App.feedback.encourage($('#feedback'));

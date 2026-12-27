@@ -292,7 +292,7 @@
     endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
     correctExplanation: '✅ Correct! The answer is: ',
     incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
+    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     chance: {
@@ -426,23 +426,23 @@
          same for every question, so it said nothing. These never give the
          answer away — they give the strategy, which is what separates a
          Socratic hint from a spoiler. */
-      socraticScatter: '🤔 «{elegida}» does not describe the cloud well. Compare the first dot with the last one.',
-      socraticAfterDraw: '🤔 «{elegida}» does not count what is left. Look at the second bag: one piece is already missing.',
-      socraticOutfits: '🤔 «{elegida}» does not match the grid. Count the pairs row by row.',
-      socraticSpread: '🤔 «{elegida}» is not the most spread-out line. See which one has its marks farther apart.',
-      socraticTwoDraws: '🤔 «{elegida}» does not count all the pairs. Count them one by one on the grid.',
-      socraticReadRow: '🤔 «{elegida}» is not the count for that row. Count its pictures one by one.',
-      socraticExtremeRow: '🤔 «{elegida}» is not the row you are looking for. Compare all the rows, without skipping any.',
-      socraticReadBar: '🤔 «{elegida}» does not match the bar. Compare it with the scale beside it.',
-      socraticExtremeBar: '🤔 «{elegida}» is not the bar you are looking for. Compare all the bars by their height.',
-      socraticReadTable: '🤔 «{elegida}» is not the number for that row. Find the row and read the number on its right.',
-      socraticMode: '🤔 «{elegida}» is not the one that repeats most. See which row appears most often.',
-      socraticShare: '🤔 «{elegida}» does not share the total well. Gather what each row has and share it among all.',
-      socraticChance: '🤔 «{elegida}» does not describe the bag well. Check whether that piece is inside.',
-      socraticTwoSeries: '🤔 «{elegida}» does not compare the bars well. Compare the two in the same group.',
-      socraticRange: '🤔 «{elegida}» is not the difference. Find the highest mark and the lowest mark.',
-      socraticChanceNumber: '🤔 «{elegida}» is not the number in the bag. Count first the ones of that colour.',
-      socraticMoreLikely: '🤔 «{elegida}» is not the group with more. Compare the two groups in the bag.'
+      socraticScatter: '🤔 {elegida} does not describe the cloud well. Compare the first dot with the last one.',
+      socraticAfterDraw: '🤔 {elegida} does not count what is left. Look at the second bag: one piece is already missing.',
+      socraticOutfits: '🤔 {elegida} does not match the grid. Count the pairs row by row.',
+      socraticSpread: '🤔 {elegida} is not the most spread-out line. See which one has its marks farther apart.',
+      socraticTwoDraws: '🤔 {elegida} does not count all the pairs. Count them one by one on the grid.',
+      socraticReadRow: '🤔 {elegida} is not the count for that row. Count its pictures one by one.',
+      socraticExtremeRow: '🤔 {elegida} is not the row you are looking for. Compare all the rows, without skipping any.',
+      socraticReadBar: '🤔 {elegida} does not match the bar. Compare it with the scale beside it.',
+      socraticExtremeBar: '🤔 {elegida} is not the bar you are looking for. Compare all the bars by their height.',
+      socraticReadTable: '🤔 {elegida} is not the number for that row. Find the row and read the number on its right.',
+      socraticMode: '🤔 {elegida} is not the one that repeats most. See which row appears most often.',
+      socraticShare: '🤔 {elegida} does not share the total well. Gather what each row has and share it among all.',
+      socraticChance: '🤔 {elegida} does not describe the bag well. Check whether that piece is inside.',
+      socraticTwoSeries: '🤔 {elegida} does not compare the bars well. Compare the two in the same group.',
+      socraticRange: '🤔 {elegida} is not the difference. Find the highest mark and the lowest mark.',
+      socraticChanceNumber: '🤔 {elegida} is not the number in the bag. Count first the ones of that colour.',
+      socraticMoreLikely: '🤔 {elegida} is not the group with more. Compare the two groups in the bag.'
     },
     transfer: 'It will help you understand the charts in the news.'
   }, 'en');

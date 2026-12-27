@@ -72,22 +72,18 @@
   var sessionRounds = 0;
 
   /**
-   * Socratic hint text after a wrong answer. A template may hold
-   * «{elegida}»: it is replaced by the answer the person just tried, so the
-   * hint can say why that one does not fit. Without a text label (a picture
-   * option) the phrase "esta opción" / "this option" is used instead.
-   * @param {string} template - hint text, from the question or the locale
+   * Socratic hint text after a wrong answer. A hint that names the answer the
+   * person just tried, to say why that one does not fit, is a function: it gets
+   * that answer and gives it to t() as {elegida}. Without a text label (a picture
+   * option) it gets the phrase "esta opción" / "this option" instead.
+   * @param {string|function(string): string} hint - the text, or the function that reads it
    * @param {string} [chosen] - plain text of the answer just tried
    * @returns {string} the hint to show
    */
-  function hintText(template, chosen) {
-    var text = template || '';
-    if (text.indexOf('{elegida}') === -1) return text;
+  function hintText(hint, chosen) {
+    if (typeof hint !== 'function') return hint || '';
     var label = (chosen || '').trim();
-    var fallback = window.App.i18n ? App.i18n.t('core.thisOption') : 'this option';
-    return text
-      .replace('«{elegida}»', label ? '«' + label + '»' : fallback)
-      .replace('{elegida}', label || fallback);
+    return hint(label ? '«' + label + '»' : App.i18n.t('core.thisOption'));
   }
 
   /* Failure reinforcement at the end of the round. Shared pattern

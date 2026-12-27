@@ -171,7 +171,7 @@
             (adding ? paintSign('+') + addedPieces(step) : '') +
           '</div>' +
           '<p class="act-hint">' + App.i18n.t('gen.' + hintKey) + '</p>',
-        hint: App.i18n.t('gen.socraticAnchor'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticAnchor', { elegida: chosen }); },
         options: buildOptions(correct,
           /* Near misses that a real mistake would produce: moving by one
              instead of by the anchor, or by the anchor twice. */
@@ -197,7 +197,7 @@
             paintSign('+') + '<span class="unit-group">' + unitDots(units, 'pb') + '</span></div>' +
             '<p class="act-hint">' + App.i18n.t('gen.placeValueAddHint') + '</p>',
           legend: legendPos(),
-          hint: App.i18n.t('gen.socraticPlaceAdd'),
+          hint: function (chosen) { return App.i18n.t('gen.socraticPlaceAdd', { elegida: chosen }); },
           /* tens + units is the classic slip: adding the digits instead
              of joining tens and units. */
           options: buildOptions(sum, [tens + units, sum + 1, whole],
@@ -212,7 +212,7 @@
           '<div class="dot-array" aria-hidden="true">' + baseTen(start, units) + '</div>' +
           '<p class="act-hint">' + App.i18n.t('gen.placeValueSubtractHint') + '</p>',
         legend: legendPos(),
-        hint: App.i18n.t('gen.socraticPlaceSub'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticPlaceSub', { elegida: chosen }); },
         options: buildOptions(whole, [start, whole - units, whole + units],
           function (v) { return paintNumber(v); })
       };
@@ -236,7 +236,7 @@
           '<div class="dot-array" aria-hidden="true">' + baseTen(a) +
           paintSign('+') + '<span class="unit-group">' + unitDots(b, 'pb') + '</span></div>' +
           '<p class="act-hint">' + App.i18n.t('gen.carryAddHint') + '</p>',
-        hint: App.i18n.t('gen.socraticCarry'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticCarry', { elegida: chosen }); },
         options: buildOptions(correct, [forgotCarry, correct + 10, a],
           function (v) { return paintNumber(v); })
       };
@@ -259,7 +259,7 @@
           paintNumber(b) + paintSign('=') + '<span class="pv-box pv-box--empty">?</span></div>' +
           '<div class="dot-array" aria-hidden="true">' + baseTenBorrow(a, b) + '</div>' +
           '<p class="act-hint">' + App.i18n.t('gen.borrowSubtractHint', { b: b }) + '</p>',
-        hint: App.i18n.t('gen.socraticBorrow'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticBorrow', { elegida: chosen }); },
         options: buildOptions(correct, [flipped, correct - 10, a],
           function (v) { return paintNumber(v); })
       };
@@ -275,7 +275,7 @@
           paintSign('=') + '<span class="pv-box pv-box--empty">?</span></div>' +
           '<div class="dot-array" aria-hidden="true">' + dotsGroupSubtract(a, b) + '</div>' +
           '<p class="act-hint">' + App.i18n.t('gen.restarPista', { b: b }) + '</p>',
-        hint: App.i18n.t('gen.socraticRestar'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticRestar', { elegida: chosen }); },
         options: buildOptions(correct, [correct - 1, correct + 1, a],
           function (v) { return paintNumber(v); })
       };
@@ -290,7 +290,7 @@
           '<div class="dot-array" aria-hidden="true">' + dotsGroup(a, 'pa') +
           paintSign('+') + dotsGroup(a, 'pb') + '</div>' +
           '<p class="act-hint">' + App.i18n.t('gen.doblesPista') + '</p>',
-        hint: App.i18n.t('gen.socraticDoubles'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticDoubles', { elegida: chosen }); },
         options: buildOptions(2 * a, [2 * a - 1, 2 * a + 2, 2 * a + 1],
           function (v) { return paintNumber(v); })
       };
@@ -320,7 +320,7 @@
           '<span class="pv-box pv-box--empty">?</span></div>' +
           '<p class="act-hint">' + hint + '</p>',
         legend: legendPos(),
-        hint: App.i18n.t('gen.socraticSumLarge'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSumLarge', { elegida: chosen }); },
         options: buildOptions(correct,
           App.utils.shuffle([n + 1, n + nv.suma * 2, correct + nv.suma / 10]),
           function (v) { return paintNumber(v); })
@@ -351,7 +351,7 @@
           '<span class="pv-box pv-box--empty">?</span></div>' +
           '<p class="act-hint">' + hint + '</p>',
         legend: legendPos(),
-        hint: App.i18n.t('gen.socraticSubtractLarge'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSubtractLarge', { elegida: chosen }); },
         options: buildOptions(correct,
           App.utils.shuffle([n - 1, correct - nv.resta, n + nv.resta]),
           function (v) { return paintNumber(v); })
@@ -370,7 +370,7 @@
         visual: '<div class="expression">' + paintNumber(n) + paintSign('×') + paintNumber(nv.factor) +
           paintSign('=') + '<span class="pv-box pv-box--empty">?</span></div>' +
           '<p class="act-hint">' + App.i18n.t('gen.multiplicaGrandePista', { ceros: zeros, n: n }) + '</p>',
-        hint: App.i18n.t('gen.socraticMultiplyLarge'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticMultiplyLarge', { elegida: chosen }); },
         options: buildOptions(correct, App.utils.shuffle(distractors),
           function (v) { return paintNumber(v); })
       };
@@ -463,17 +463,17 @@
     return roundData.shown;
   }
 
-  function groupsPickHint(entry) {
+  function groupsPickHint(entry, chosen) {
     if (entry.mode === 'digitValue') {
-      return groupsT('hintDigitValue');
+      return groupsT('hintDigitValue', { elegida: chosen });
     }
     if (entry.mode === 'numberToGroup' || entry.mode === 'numberToDozen') {
-      return groupsT('hintWhichGroup');
+      return groupsT('hintWhichGroup', { elegida: chosen });
     }
     if (entry.groupId === 'dozen' || entry.groupId === 'halfDozen') {
-      return groupsT('hintDozen');
+      return groupsT('hintDozen', { elegida: chosen });
     }
-    return groupsT('hintHowMany');
+    return groupsT('hintHowMany', { elegida: chosen });
   }
 
 

@@ -30,7 +30,7 @@
     spokenSubtract: 'minus',
     spokenMultiply: 'times',
     spokenDivide: 'divided by',
-    hintAudio: '«{elegida}» is not what you heard: listen again and count slowly.',
+    hintAudio: '{elegida} is not what you heard: listen again and count slowly.',
     explainSpoken: '{a} {op} {b} = {result}.',
     explainSpokenRest: '{a} {op} {b} = {result}, with {rest} left over.',
     hintAdd: '🤔 Think: are the dots of the two groups put together? Then add.',

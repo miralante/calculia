@@ -268,8 +268,9 @@
     if (value !== correct) {
       attempts += 1;
       button.disabled = true;
-      App.feedback.encourage(feedback, App.feedback.hintText(
-        App.i18n.t('hint' + keySuffix(item), itemValues(item)), button ? button.textContent : ''));
+      App.feedback.encourage(feedback, App.feedback.hintText(function (chosen) {
+        return App.i18n.t('hint' + keySuffix(item), Object.assign({ elegida: chosen }, itemValues(item)));
+      }, button ? button.textContent : ''));
       App.feedback.lockUntilAck($('#options').querySelectorAll('button'), feedback, null, feedback);
       return;
     }

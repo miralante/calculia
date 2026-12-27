@@ -18,7 +18,7 @@
     endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
     correctExplanation: '✅ Correct! The answer is: ',
     incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
+    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     activity: {
@@ -93,14 +93,14 @@
          ("Try again. Look at the picture and count calmly") was the same
          for all of them, so it said nothing. These give the strategy
          —what to look at in this question's picture— and never the answer. */
-      socraticWalk: '🤔 «{elegida}» is not right. Start at the pin, not at zero, and count the steps.',
-      socraticCommute: '🤔 «{elegida}» is not the same total. Count the dots in the blank rectangle: they are the same.',
-      socraticSplit: '🤔 «{elegida}» does not join the two parts well. Look at their numbers and join them.',
-      socraticSplitTens: '🤔 «{elegida}» does not respect how the number was split. Look at the tens and the units.',
-      socraticShare: '🤔 «{elegida}» is not what each pile holds. Count the dots in one pile.',
-      socraticGroups: '🤔 «{elegida}» counts dots, not piles. Count the piles.',
-      socraticWhatFirst: '🤔 «{elegida}» does not start in the right place. First check for brackets: they come first.',
-      socraticOrderResult: '🤔 «{elegida}» works out in another order. Do the bracket or the multiplication first.',
+      socraticWalk: '🤔 {elegida} is not right. Start at the pin, not at zero, and count the steps.',
+      socraticCommute: '🤔 {elegida} is not the same total. Count the dots in the blank rectangle: they are the same.',
+      socraticSplit: '🤔 {elegida} does not join the two parts well. Look at their numbers and join them.',
+      socraticSplitTens: '🤔 {elegida} does not respect how the number was split. Look at the tens and the units.',
+      socraticShare: '🤔 {elegida} is not what each pile holds. Count the dots in one pile.',
+      socraticGroups: '🤔 {elegida} counts dots, not piles. Count the piles.',
+      socraticWhatFirst: '🤔 {elegida} does not start in the right place. First check for brackets: they come first.',
+      socraticOrderResult: '🤔 {elegida} works out in another order. Do the bracket or the multiplication first.',
       /* «Quick sums» of the numbers: trading and the ×10 ladder texts. */
       canjeDirecto0: 'With {n} ones, how many tens do you make?',
       canjeDirecto1: 'With {n} tens, how many hundreds do you make?',
@@ -115,9 +115,9 @@
       canjeAriaInverso: '{k} big blocks',
       escaleraEnunciado: 'How much is 10 × this number?',
       escaleraPista: 'Times 10: each digit moves one place left. Add a zero.',
-      socraticTradeUp: '🤔 «{elegida}» is not the number of groups. Look at the blocks and group them in tens: count the groups.',
-      socraticTradeDown: '🤔 «{elegida}» is not the number of small blocks. Count how many small ones fit in each big block.',
-      socraticLadder: '🤔 «{elegida}» has the wrong number of zeros. Count the zeros after the 1.'
+      socraticTradeUp: '🤔 {elegida} is not the number of groups. Look at the blocks and group them in tens: count the groups.',
+      socraticTradeDown: '🤔 {elegida} is not the number of small blocks. Count how many small ones fit in each big block.',
+      socraticLadder: '🤔 {elegida} has the wrong number of zeros. Count the zeros after the 1.'
     },
     transfer: 'It helps you do big sums in your head. It also helps you share things among several people.'
   }, 'en');

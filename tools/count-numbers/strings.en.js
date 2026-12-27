@@ -413,7 +413,7 @@
     hintCruceUpUnidad: 'Right after the unit, the decimals start at {first}.',
     hintCruceDownNueve: 'When the unit goes down, the decimals go to {nines}.',
     hintCruceDownUnidad: 'If the decimals go down to 0, the whole number stays.',
-    hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
+    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
 
     correctExplanation: '✅ Correct! The answer is: ',
     incorrectExplanationA: '❌ Look: the correct answer is ',

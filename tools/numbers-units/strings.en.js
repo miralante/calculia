@@ -19,7 +19,7 @@
     endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
     explicacionCorrecta: '✅ Correct! The answer is: ',
     explicacionIncorrectaA: '❌ Look: the correct answer is ',
-    hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
+    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     refuerzoTitulo: 'Reinforcement',
     refuerzoIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     grupoEtq: { 0: '', 1: 'thousands', 2: 'millions', 3: 'billions', 4: 'trillions' },
@@ -231,8 +231,8 @@
          number in front of you: the single old sentence ("Try again.
          Think calmly.") was the same for all of them. They give the
          strategy, never the answer. */
-      socraticCompare: '🤔 «{elegida}» is not the sign. First compare the digits with the most value. They show which way the sign opens.',
-      socraticBlocks: '🤔 «{elegida}» does not match the blocks. Count the blocks in each group, then put the totals together.',
+      socraticCompare: '🤔 {elegida} is not the sign. First compare the digits with the most value. They show which way the sign opens.',
+      socraticBlocks: '🤔 {elegida} does not match the blocks. Count the blocks in each group, then put the totals together.',
       /* Interactive "escribir números" — typed-input practice with
          audio. "Generar" plays the number aloud, "Reproducir"
          replays it, "Comprobar" validates, "Ver resultado" reveals. */

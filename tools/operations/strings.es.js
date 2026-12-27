@@ -18,7 +18,7 @@
     endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
     correctExplanation: '✅ ¡Correcto! La respuesta es: ',
     incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
+    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     activity: {
@@ -94,14 +94,14 @@
          («Prueba otra vez. Mira el dibujo y cuenta con calma») era la
          misma para todas, así que no decía nada. Estas dan la estrategia
          —qué mirar en el dibujo de esta pregunta— y nunca la respuesta. */
-      socraticWalk: '🤔 «{elegida}» no sale bien. Empieza en la chincheta, no en el cero, y cuenta los pasos.',
-      socraticCommute: '🤔 «{elegida}» no es el mismo total. Cuenta los puntos del rectángulo en blanco: son los mismos.',
-      socraticSplit: '🤔 «{elegida}» no junta bien los dos trozos. Mira sus números y júntalos.',
-      socraticSplitTens: '🤔 «{elegida}» no respeta cómo se ha partido el número. Mira las decenas y las unidades.',
-      socraticShare: '🤔 «{elegida}» no es lo que hay en cada montón. Cuenta los puntos de un solo montón.',
-      socraticGroups: '🤔 «{elegida}» cuenta puntos y no montones. Cuenta los montones.',
-      socraticWhatFirst: '🤔 «{elegida}» no empieza por donde toca. Mira primero si hay paréntesis: mandan ellos.',
-      socraticOrderResult: '🤔 «{elegida}» hace las cuentas en otro orden. Haz primero lo del paréntesis o la multiplicación.',
+      socraticWalk: '🤔 {elegida} no sale bien. Empieza en la chincheta, no en el cero, y cuenta los pasos.',
+      socraticCommute: '🤔 {elegida} no es el mismo total. Cuenta los puntos del rectángulo en blanco: son los mismos.',
+      socraticSplit: '🤔 {elegida} no junta bien los dos trozos. Mira sus números y júntalos.',
+      socraticSplitTens: '🤔 {elegida} no respeta cómo se ha partido el número. Mira las decenas y las unidades.',
+      socraticShare: '🤔 {elegida} no es lo que hay en cada montón. Cuenta los puntos de un solo montón.',
+      socraticGroups: '🤔 {elegida} cuenta puntos y no montones. Cuenta los montones.',
+      socraticWhatFirst: '🤔 {elegida} no empieza por donde toca. Mira primero si hay paréntesis: mandan ellos.',
+      socraticOrderResult: '🤔 {elegida} hace las cuentas en otro orden. Haz primero lo del paréntesis o la multiplicación.',
       /* «Cuentas rápidas» de los números: textos de canje y de la escalera del ×10. */
       canjeDirecto0: 'Con {n} unidades, ¿cuántas decenas formas?',
       canjeDirecto1: 'Con {n} decenas, ¿cuántas centenas formas?',
@@ -116,9 +116,9 @@
       canjeAriaInverso: '{k} bloques grandes',
       escaleraEnunciado: '¿Cuánto es 10 × este número?',
       escaleraPista: 'Por 10: cada cifra se mueve un sitio a la izquierda. Se añade un cero.',
-      socraticTradeUp: '🤔 «{elegida}» no es el número de grupos. Mira los bloques y agrúpalos de diez en diez: cuenta los grupos.',
-      socraticTradeDown: '🤔 «{elegida}» no es el número de bloques pequeños. Cuenta cuántos pequeños caben en cada bloque grande.',
-      socraticLadder: '🤔 «{elegida}» no tiene los ceros que toca. Mira el número: es un uno seguido de ceros, cuenta cuántos hay.'
+      socraticTradeUp: '🤔 {elegida} no es el número de grupos. Mira los bloques y agrúpalos de diez en diez: cuenta los grupos.',
+      socraticTradeDown: '🤔 {elegida} no es el número de bloques pequeños. Cuenta cuántos pequeños caben en cada bloque grande.',
+      socraticLadder: '🤔 {elegida} no tiene los ceros que toca. Mira el número: es un uno seguido de ceros, cuenta cuántos hay.'
     },
     transfer: 'Te servirá para hacer cuentas grandes de cabeza. También para repartir cosas entre varias personas.'
   }, 'es');

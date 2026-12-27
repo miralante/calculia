@@ -47,7 +47,7 @@
     },
     correctExplanation: '✅ ¡Correcto! La respuesta es: ',
     incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
+    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     answer: {
@@ -117,21 +117,21 @@
          todas las preguntas, así que no decía nada. Estas no dan la
          respuesta —dan la estrategia—, que es lo que distingue una
          pista socrática de un spoiler. */
-      socraticHypotenuse: '🤔 «{elegida}» no es la hipotenusa. Busca el lado más largo.',
-      socraticSideByAngle: '🤔 «{elegida}» no es el lado que buscas. ¿Está enfrente del ángulo o junto a él?',
-      socraticReason: '🤔 «{elegida}» no es la razón. Cuenta los cuadritos de un lado y luego los del otro.',
-      socraticSameReason: '🤔 «{elegida}» no tiene la misma razón. Compara los números de cada triángulo.',
-      socraticWhichSameReason: '🤔 «{elegida}» no sube y avanza igual. Busca el triángulo con la misma proporción.',
-      socraticLadderSide: '🤔 «{elegida}» no es el lado inclinado. Mira cuál de los tres está inclinado.',
-      socraticLadderCompare: '🤔 «{elegida}» no compara bien. Mira cuánto sube cada escalera por la pared.',
-      socraticLadderTaller: '🤔 «{elegida}» no es hasta dónde llega. Mira la altura de cada escalera en la pared.',
+      socraticHypotenuse: '🤔 {elegida} no es la hipotenusa. Busca el lado más largo.',
+      socraticSideByAngle: '🤔 {elegida} no es el lado que buscas. ¿Está enfrente del ángulo o junto a él?',
+      socraticReason: '🤔 {elegida} no es la razón. Cuenta los cuadritos de un lado y luego los del otro.',
+      socraticSameReason: '🤔 {elegida} no tiene la misma razón. Compara los números de cada triángulo.',
+      socraticWhichSameReason: '🤔 {elegida} no sube y avanza igual. Busca el triángulo con la misma proporción.',
+      socraticLadderSide: '🤔 {elegida} no es el lado inclinado. Mira cuál de los tres está inclinado.',
+      socraticLadderCompare: '🤔 {elegida} no compara bien. Mira cuánto sube cada escalera por la pared.',
+      socraticLadderTaller: '🤔 {elegida} no es hasta dónde llega. Mira la altura de cada escalera en la pared.',
       steeperRamp: '¿Cuál de las dos rampas sube más rápido?',
       steeperRampHint: 'Mira cuánto sube cada una por cada paso que avanza.',
       steeperRampAria: 'Dos rampas. La {x} sube {a} y avanza {b}. La {y} sube {c} y avanza {d}.',
       steeperRampKey: 'sube {up}, avanza {along}',
       steeperRampOption: 'La rampa {x}',
       steeperRampExplanation: 'Por cada paso que avanza, sube más.',
-      socraticSteeperRamp: '🤔 «{elegida}» no es la rampa más empinada. Compara cuánto sube cada una por cada paso.'
+      socraticSteeperRamp: '🤔 {elegida} no es la rampa más empinada. Compara cuánto sube cada una por cada paso.'
     },
     transfer: 'Te sirve para saber hasta dónde llega una escalera. También si una rampa es muy empinada.'
   }, 'es');

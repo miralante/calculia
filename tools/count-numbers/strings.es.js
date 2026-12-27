@@ -413,7 +413,7 @@
     hintCruceUpUnidad: 'Justo después de la unidad, los decimales empiezan en {first}.',
     hintCruceDownNueve: 'Cuando la unidad baja, los decimales pasan a {nines}.',
     hintCruceDownUnidad: 'Si los decimales bajan a 0, la unidad se queda.',
-    hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
+    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
 
     correctExplanation: '✅ ¡Correcto! La respuesta es: ',
     incorrectExplanationA: '❌ Mira: la respuesta correcta es ',

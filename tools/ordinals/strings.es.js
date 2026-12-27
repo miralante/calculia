@@ -102,9 +102,9 @@
     explainDigitToOrdinal: 'El número {n} se dice {ord}.',
 
     /* Pistas socráticas: dicen dónde mirar, nunca cuál era la respuesta. */
-    hintPosition: '«{elegida}» no es el puesto: cuenta desde la meta. El primero va justo al lado de ella.',
-    hintMember: '«{elegida}» no es ese puesto: cuenta desde la meta hasta ese puesto.',
-    hintOrdinalToDigit: '«{elegida}» no es el número. Mira qué número va escrito junto a la palabra.',
-    hintDigitToOrdinal: '«{elegida}» no es la palabra de ese puesto. Piensa qué puesto ocupa ese número en la fila.'
+    hintPosition: '{elegida} no es el puesto: cuenta desde la meta. El primero va justo al lado de ella.',
+    hintMember: '{elegida} no es ese puesto: cuenta desde la meta hasta ese puesto.',
+    hintOrdinalToDigit: '{elegida} no es el número. Mira qué número va escrito junto a la palabra.',
+    hintDigitToOrdinal: '{elegida} no es la palabra de ese puesto. Piensa qué puesto ocupa ese número en la fila.'
   }, 'es');
 })();

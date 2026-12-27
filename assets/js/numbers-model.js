@@ -103,7 +103,7 @@
           '</div>' + blocksHtml +
           '<p class="act-hint">' + App.i18n.t('gen.compararPista') + '</p>',
         visualAria: App.i18n.t('gen.compararAria', { a: a, b: b }),
-        hint: App.i18n.t('gen.socraticCompare'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticCompare', { elegida: chosen }); },
         /* The whole inequality, so the answer is read as a sentence and not
            as a lonely sign: "4 < 9". The app shows it when it says which
            sign was right. */
@@ -139,7 +139,7 @@
         visual: html,
         visualAria: App.i18n.t('gen.bloquesVisualAria', { text: text }),
         legend: legendPos(),
-        hint: App.i18n.t('gen.socraticBlocks'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticBlocks', { elegida: chosen }); },
         options: buildOptions(n,
           App.utils.shuffle([swapped !== n ? swapped : n + 1, n + 10, n - 10, n + 1]),
           function (v) { return paintNumber(v); })

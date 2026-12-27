@@ -30,7 +30,7 @@
         visual: '<div class="tile-stage">' + tilePile(t) + '</div>',
         visualAria: tileAria(t),
         legend: App.i18n.t('gen.tilesHint'),
-        hint: App.i18n.t('gen.socraticReadTiles'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticReadTiles', { elegida: chosen }); },
         options: threeWritten(right, wrong),
         inline: true
       };
@@ -48,7 +48,7 @@
         /* What the picture is made of, so it is not the answer read out. */
         visualAria: tileAria({ sq: 1, str: 2 * a, one: a * a }),
         legend: App.i18n.t('gen.squareSideHint'),
-        hint: App.i18n.t('gen.socraticSquareSide'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSquareSide', { elegida: chosen }); },
         options: threeWritten(right, [
           { html: '2x', aria: App.i18n.t('gen.ariaTwoX') },
           sidePlus(a + 1),
@@ -70,7 +70,7 @@
           '<span class="side-label">x</span>' + tileRect(a, 0) + '</div>',
         visualAria: tileAria({ sq: 1, str: a, one: 0 }),
         legend: App.i18n.t('gen.otherSideHint'),
-        hint: App.i18n.t('gen.socraticOtherSide'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticOtherSide', { elegida: chosen }); },
         /* Reading the strips as a multiplier is the mistake: `a` of them
            along the side means x plus a, not a times x. */
         options: threeWritten(right, [
@@ -109,7 +109,7 @@
           '</div>',
         visualAria: App.i18n.t('gen.systemAria', { total: item.total, diff: item.diff }),
         legend: App.i18n.t('gen.systemHint'),
-        hint: App.i18n.t('gen.socraticSystem'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSystem', { elegida: chosen }); },
         options: App.utils.shuffle(
           [{ html: '<span class="pair-name">' + label(bag, box) + '</span>',
              aria: label(bag, box), correct: true }].concat(
@@ -140,7 +140,7 @@
           '</div>',
         visualAria: App.i18n.t('gen.tiltAria', { left: item.left, right: item.right }),
         legend: App.i18n.t('gen.tiltHint'),
-        hint: App.i18n.t('gen.socraticTilted'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticTilted', { elegida: chosen }); },
         options: App.utils.shuffle([
           { html: '<span class="answer-name">' + first + '</span>', aria: first,
             correct: leftHeavier },
@@ -168,7 +168,7 @@
           '</span></div>',
         visualAria: App.i18n.t('gen.squareEqAria', { n: total, side: side }),
         legend: App.i18n.t('gen.squareEqHint'),
-        hint: App.i18n.t('gen.socraticSquareEquation'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSquareEquation', { elegida: chosen }); },
         /* Answering with the total, or with half of it, are the two real
            confusions. */
         options: threeOf(side, [total, Math.round(total / 2)])
@@ -187,7 +187,7 @@
         visual: growthGraph(g.values),
         visualAria: App.i18n.t('gen.growthAria', { n: g.values.length }),
         legend: App.i18n.t('gen.growthHint'),
-        hint: App.i18n.t('gen.socraticHowItGrows'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticHowItGrows', { elegida: chosen }); },
         options: App.utils.shuffle([true, false].map(function (v) {
           return {
             html: '<span class="trend-name">' +
@@ -212,7 +212,7 @@
       return {
         prompt: App.i18n.t('gen.pickStraight'),
         legend: App.i18n.t('gen.growthHint'),
-        hint: App.i18n.t('gen.socraticPickStraight'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticPickStraight', { elegida: chosen }); },
         options: App.utils.shuffle([good].concat(bad).map(function (g) {
           return {
             html: growthGraph(g.values, true),
@@ -234,7 +234,7 @@
         visual: balance(bags(1) + weights(item.add), weights(item.total)),
         visualAria: App.i18n.t('gen.balanceAria', { left: item.add, right: item.total }),
         legend: App.i18n.t('gen.simpleHint'),
-        hint: App.i18n.t('gen.socraticOnePlusWeights'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticOnePlusWeights', { elegida: chosen }); },
         /* Answering with the whole side, or with the weights that are
            already there, are the two real confusions. */
         options: threeOf(answer, [item.total, item.add], App.i18n.t('gen.kilo'))
@@ -251,7 +251,7 @@
         visual: balance(bags(item.bags), weights(item.total)),
         visualAria: App.i18n.t('gen.manyAria', { bags: item.bags, total: item.total }),
         legend: App.i18n.t('gen.manyHint', { bags: item.bags }),
-        hint: App.i18n.t('gen.socraticManyBags'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticManyBags', { elegida: chosen }); },
         options: threeOf(answer, [item.total, item.bags], App.i18n.t('gen.kilo'))
       };
     },
@@ -266,7 +266,7 @@
         visual: balance(bags(1) + weights(item.left), weights(item.right)),
         visualAria: App.i18n.t('gen.balanceAria', { left: item.left, right: item.right }),
         legend: App.i18n.t('gen.bothHint'),
-        hint: App.i18n.t('gen.socraticBothSides'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticBothSides', { elegida: chosen }); },
         options: threeOf(answer, [item.right, item.left], App.i18n.t('gen.kilo'))
       };
     },
@@ -283,7 +283,7 @@
           '<span class="letter-expr">' + item.times + 'x</span></div>',
         visualAria: App.i18n.t('gen.substituteAria', { times: item.times, x: item.x }),
         legend: App.i18n.t('gen.substituteHint', { times: item.times }),
-        hint: App.i18n.t('gen.socraticSubstitute'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSubstitute', { elegida: chosen }); },
         /* Adding instead of multiplying, and answering with the letter's
            own value, are the two real confusions. */
         options: threeOf(answer, [item.x + item.times, item.x])
@@ -306,7 +306,7 @@
           bags(times) + '</span></div>',
         visualAria: App.i18n.t('gen.writeItAria', { times: times }),
         legend: App.i18n.t('gen.writeItHint'),
-        hint: App.i18n.t('gen.socraticWriteIt'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticWriteIt', { elegida: chosen }); },
         options: App.utils.shuffle([right].concat(wrong).map(function (s) {
           return {
             html: '<span class="letter-expr">' + s + '</span>',
@@ -337,7 +337,7 @@
         visual: graph(series, series.from + i - 1, series.from + i),
         visualAria: App.i18n.t('gen.graphAria', { what: App.i18n.t('series.' + series.id) }),
         legend: App.i18n.t('gen.trendHint'),
-        hint: App.i18n.t('gen.socraticUpOrDown'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticUpOrDown', { elegida: chosen }); },
         options: App.utils.shuffle(['up', 'down', 'same'].map(function (k) {
           return {
             html: '<span class="trend-name">' + App.i18n.t('trend.' + k) + '</span>',
@@ -362,7 +362,7 @@
         visual: graph(series, null, null),
         visualAria: App.i18n.t('gen.graphAria', { what: App.i18n.t('series.' + series.id) }),
         legend: App.i18n.t('gen.highestHint'),
-        hint: App.i18n.t('gen.socraticHighestPoint'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticHighestPoint', { elegida: chosen }); },
         options: App.utils.shuffle([at].concat(others).map(function (h) {
           return {
             html: App.i18n.t('gen.hour', { h: h }),

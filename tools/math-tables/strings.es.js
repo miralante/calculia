@@ -35,7 +35,7 @@
     spokenSubtract: 'menos',
     spokenMultiply: 'por',
     spokenDivide: 'entre',
-    hintAudio: '«{elegida}» no es lo que escuchaste: escúchala otra vez y cuenta despacio.',
+    hintAudio: '{elegida} no es lo que escuchaste: escúchala otra vez y cuenta despacio.',
     explainSpoken: '{a} {op} {b} = {result}.',
     explainSpokenRest: '{a} {op} {b} = {result}, y sobran {rest}.',
     hintAdd: '🤔 Piensa: ¿se juntan los puntos de los dos grupos? Entonces se suma.',

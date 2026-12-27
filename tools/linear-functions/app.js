@@ -237,7 +237,7 @@
       ], Y_MAX, 3);
       return {
         prompt: App.i18n.t('gen.readCoord'),
-        hint: App.i18n.t('gen.socraticCoord'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticCoord', { elegida: chosen }); },
         visual: '<div class="grid-stage">' + gridSvg(Y_MAX, dotSvg(p[0], p[1], Y_MAX, 'fn-dot-here')) + '</div>',
         visualAria: App.i18n.t('gen.gridAria'),
         legend: App.i18n.t('gen.coordHint'),
@@ -257,7 +257,7 @@
       ], PICK_MAX, 1)[0];
       return {
         prompt: App.i18n.t('gen.findPoint', { where: coordText(p[0], p[1]) }),
-        hint: App.i18n.t('gen.socraticFindPoint'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticFindPoint', { elegida: chosen }); },
         legend: App.i18n.t('gen.coordHint'),
         options: App.utils.shuffle([
           { html: gridSvg(PICK_MAX, dotSvg(p[0], p[1], PICK_MAX, 'fn-dot-here')), aria: coordAria(p[0], p[1]), correct: true },
@@ -284,7 +284,7 @@
       var explainKey = nv.affine ? 'gen.explainAffine' : 'gen.explainLinear';
       return {
         prompt: App.i18n.t('gen.tablePrompt', { x: x }),
-        hint: App.i18n.t('gen.socraticTable'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticTable', { elegida: chosen }); },
         visual: '<div class="grid-stage"><table class="fn-table"><thead><tr>' +
           '<th scope="col">x</th><th scope="col">y</th></tr></thead><tbody>' + rows +
           '</tbody></table></div>',
@@ -320,7 +320,7 @@
       }).join('');
       return {
         prompt: App.i18n.t('gen.offTheLine'),
-        hint: App.i18n.t('gen.socraticOffLine'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticOffLine', { elegida: chosen }); },
         visual: '<div class="grid-stage">' + gridSvg(Y_MAX, body) + '</div>',
         visualAria: App.i18n.t('gen.pointsAria', { n: points.length }),
         legend: App.i18n.t('gen.lineUpHint'),
@@ -343,7 +343,7 @@
       var kind = rule.n === 0 ? 'lineal' : 'afin';
       return {
         prompt: App.i18n.t('gen.kindPrompt'),
-        hint: App.i18n.t('gen.socraticKind'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticKind', { elegida: chosen }); },
         visual: '<div class="grid-stage">' + gridSvg(Y_MAX, lineSvg(rule) + pointsSvg(rule)) + '</div>',
         visualAria: App.i18n.t('gen.gridAria'),
         legend: App.i18n.t('gen.kindHint'),
@@ -365,7 +365,7 @@
       var wrongs = numberWrongs(rule.m, [rule.m + 1, rule.m - 1, rule.m + 2, 0, 3], 3);
       return {
         prompt: App.i18n.t('gen.slopePrompt'),
-        hint: App.i18n.t('gen.socraticSlope'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSlope', { elegida: chosen }); },
         visual: '<div class="grid-stage">' + gridSvg(Y_MAX, lineSvg(rule) + pointsSvg(rule) +
           stepSvg(rule, 0)) + '</div>',
         visualAria: App.i18n.t('gen.gridAria'),
@@ -387,7 +387,7 @@
       ], 3);
       return {
         prompt: App.i18n.t('gen.startPrompt'),
-        hint: App.i18n.t('gen.socraticStart'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticStart', { elegida: chosen }); },
         visual: '<div class="grid-stage">' + gridSvg(Y_MAX, lineSvg(rule) + pointsSvg(rule) +
           dotSvg(0, rule.n, Y_MAX, 'fn-dot-here')) + '</div>',
         visualAria: App.i18n.t('gen.gridAria'),
@@ -401,7 +401,7 @@
     }
   };
 
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* A round for the test activity mixes the levels of the others, one per question, at random. */
   function buildMixedRound() {

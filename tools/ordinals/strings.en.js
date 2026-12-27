@@ -95,9 +95,9 @@
     explainDigitToOrdinal: 'The number {n} is read as {ord}.',
 
     /* Socratic hints: they say where to look, never what the answer was. */
-    hintPosition: '«{elegida}» is not the place: count from the goal. The first one is right next to it.',
-    hintMember: '«{elegida}» is not that place: count from the goal up to that place.',
-    hintOrdinalToDigit: '«{elegida}» is not the number. Look at which number is written next to the word.',
-    hintDigitToOrdinal: '«{elegida}» is not the word for that place. Think which place that number holds in the row.'
+    hintPosition: '{elegida} is not the place: count from the goal. The first one is right next to it.',
+    hintMember: '{elegida} is not that place: count from the goal up to that place.',
+    hintOrdinalToDigit: '{elegida} is not the number. Look at which number is written next to the word.',
+    hintDigitToOrdinal: '{elegida} is not the word for that place. Think which place that number holds in the row.'
   }, 'en');
 })();

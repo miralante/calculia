@@ -159,7 +159,7 @@
         visual: hundredGrid(value),
         visualAria: App.i18n.t('gen.gridAria', { n: value }),
         legend: App.i18n.t('gen.percentHint'),
-        hint: App.i18n.t('gen.socraticReadPercent'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticReadPercent', { elegida: chosen }); },
         options: pickOptions(value, [value + nv.step, value - nv.step, 100 - value], '%')
       };
     },
@@ -173,7 +173,7 @@
       return {
         prompt: App.i18n.t('gen.whichGrid', { n: value }),
         legend: App.i18n.t('gen.percentHint'),
-        hint: App.i18n.t('gen.socraticPickPercent'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticPickPercent', { elegida: chosen }); },
         options: App.utils.shuffle([value].concat(others).map(function (v) {
           return {
             html: hundredGrid(v),
@@ -201,8 +201,8 @@
         legend: App.i18n.t('gen.moneyHint'),
         /* How much the percentage takes, and how much is left after it,
            are not the same question, so they do not get the same hint. */
-        hint: App.i18n.t(nv.dir === 'part' ? 'gen.socraticMoneyPart'
-          : (nv.dir === 'less' ? 'gen.socraticMoneyLess' : 'gen.socraticMoneyMore')),
+        hint: function (chosen) { return App.i18n.t(nv.dir === 'part' ? 'gen.socraticMoneyPart'
+          : (nv.dir === 'less' ? 'gen.socraticMoneyLess' : 'gen.socraticMoneyMore'), { elegida: chosen }); },
         /* Answering with the part when the whole price was asked, or the
            other way round, is the real mistake here. */
         options: pickOptions(answer, [part, item.price, item.price - part, answer + 1],
@@ -222,7 +222,7 @@
         visual: servings(recipe, nv.times),
         visualAria: App.i18n.t('gen.servingsAria', { times: nv.times, a: recipe.a, b: recipe.b }),
         legend: App.i18n.t('gen.ratioHint'),
-        hint: App.i18n.t('gen.socraticRatio'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticRatio', { elegida: chosen }); },
         /* Forgetting to grow the second thing too is the mistake. */
         options: pickOptions(answer, [recipe.b, answer + 1, answer - 1])
       };
@@ -240,7 +240,7 @@
         visual: workRows(job.from, job.hours, job.picto),
         visualAria: App.i18n.t('gen.workAria', { people: job.from, hours: job.hours }),
         legend: App.i18n.t('gen.inverseHint', { to: job.to }),
-        hint: App.i18n.t('gen.socraticInverse'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticInverse', { elegida: chosen }); },
         /* Answering with the same hours as before is the whole mistake
            this level exists for; the total work is the other one. */
         options: pickOptions(answer, [job.hours, job.from * job.hours, answer + 1])
@@ -256,7 +256,7 @@
         visual: budgetStage(b),
         visualAria: App.i18n.t('gen.budgetAria', { budget: b.budget, price: b.price }),
         legend: App.i18n.t('gen.fitHint'),
-        hint: App.i18n.t('gen.socraticFit'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticFit', { elegida: chosen }); },
         /* Counting the leftover as one more is the mistake here. */
         options: pickOptions(answer, [answer + 1, b.price, answer - 1])
       };
@@ -271,7 +271,7 @@
         visual: budgetStage(b),
         visualAria: App.i18n.t('gen.budgetAria', { budget: b.budget, price: b.price }),
         legend: App.i18n.t('gen.leftHint'),
-        hint: App.i18n.t('gen.socraticLeft'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticLeft', { elegida: chosen }); },
         /* Giving the number bought, or the price, instead of what is
            left is what actually happens. */
         options: pickOptions(answer, [howMany(b.budget, b.price), b.price, answer + 1],
@@ -288,7 +288,7 @@
         visual: plan(s.squares, s.unit),
         visualAria: App.i18n.t('gen.planAria', { n: s.squares, unit: s.unit }),
         legend: App.i18n.t('gen.scaleHint'),
-        hint: App.i18n.t('gen.socraticScale'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticScale', { elegida: chosen }); },
         /* Adding the two numbers instead of multiplying is the mistake a
            plan actually produces. */
         options: pickOptions(answer, [s.squares + s.unit, answer + s.unit, answer - s.unit],

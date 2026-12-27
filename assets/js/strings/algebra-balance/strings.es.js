@@ -52,7 +52,7 @@
     endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
     correctExplanation: '✅ ¡Correcto! La respuesta es: ',
     incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
+    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     answer: {
@@ -140,21 +140,21 @@
          («Prueba otra vez. Mira el dibujo con calma») era la misma para
          todas, así que no decía nada. Estas dicen qué mirar en el dibujo
          de esta pregunta y nunca dan la respuesta. */
-      socraticReadTiles: '🤔 «{elegida}» no cuadra. Cuenta por separado las grandes, las tiras y las pequeñas.',
-      socraticSquareSide: '🤔 «{elegida}» no es el lado completo. Recorre un lado entero y cuenta las piezas.',
-      socraticOtherSide: '🤔 «{elegida}» no sale de ese borde. Mira el lado sin x y cuenta sus piezas.',
-      socraticSystem: '🤔 «{elegida}» no vale para las dos balanzas. Prueba cada pareja en ambas.',
-      socraticTilted: '🤔 «{elegida}» no es el lado que pesa más. Mira hacia dónde baja la balanza.',
-      socraticSquareEquation: '🤔 «{elegida}» no es lo que mide la x. Cuenta los lados del cuadrado.',
-      socraticHowItGrows: '🤔 «{elegida}» no sigue el patrón. Mira si todos los saltos son iguales.',
-      socraticPickStraight: '🤔 «{elegida}» no sube siempre igual. Compara las tres y busca la de salto constante.',
-      socraticOnePlusWeights: '🤔 «{elegida}» no queda bien. Quita las pesas iguales de los dos lados.',
-      socraticManyBags: '🤔 «{elegida}» no reparte bien el peso. Cuenta las bolsas y reparte el peso entre todas.',
-      socraticBothSides: '🤔 «{elegida}» deja cosas de más. Quita el mismo peso de los dos lados.',
-      socraticSubstitute: '🤔 «{elegida}» no es el resultado. Mira el valor de x y multiplícalo por el número.',
-      socraticWriteIt: '🤔 «{elegida}» no es el número de la x. Cuenta las bolsas del dibujo.',
-      socraticUpOrDown: '🤔 «{elegida}» no compara bien las alturas. Mira las dos barras señaladas.',
-      socraticHighestPoint: '🤔 «{elegida}» no es la hora de la barra más alta. Busca esa barra y mira su hora.'
+      socraticReadTiles: '🤔 {elegida} no cuadra. Cuenta por separado las grandes, las tiras y las pequeñas.',
+      socraticSquareSide: '🤔 {elegida} no es el lado completo. Recorre un lado entero y cuenta las piezas.',
+      socraticOtherSide: '🤔 {elegida} no sale de ese borde. Mira el lado sin x y cuenta sus piezas.',
+      socraticSystem: '🤔 {elegida} no vale para las dos balanzas. Prueba cada pareja en ambas.',
+      socraticTilted: '🤔 {elegida} no es el lado que pesa más. Mira hacia dónde baja la balanza.',
+      socraticSquareEquation: '🤔 {elegida} no es lo que mide la x. Cuenta los lados del cuadrado.',
+      socraticHowItGrows: '🤔 {elegida} no sigue el patrón. Mira si todos los saltos son iguales.',
+      socraticPickStraight: '🤔 {elegida} no sube siempre igual. Compara las tres y busca la de salto constante.',
+      socraticOnePlusWeights: '🤔 {elegida} no queda bien. Quita las pesas iguales de los dos lados.',
+      socraticManyBags: '🤔 {elegida} no reparte bien el peso. Cuenta las bolsas y reparte el peso entre todas.',
+      socraticBothSides: '🤔 {elegida} deja cosas de más. Quita el mismo peso de los dos lados.',
+      socraticSubstitute: '🤔 {elegida} no es el resultado. Mira el valor de x y multiplícalo por el número.',
+      socraticWriteIt: '🤔 {elegida} no es el número de la x. Cuenta las bolsas del dibujo.',
+      socraticUpOrDown: '🤔 {elegida} no compara bien las alturas. Mira las dos barras señaladas.',
+      socraticHighestPoint: '🤔 {elegida} no es la hora de la barra más alta. Busca esa barra y mira su hora.'
     },
     transfer: 'Sirve para leer gráficas del periódico o del móvil. Una letra es un número que aún no conoces.'
   }, 'es');

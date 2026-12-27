@@ -51,13 +51,13 @@
     },
 
     /* Socratic hints by letter: they guide the mechanics instead of repeating the number. */
-    "pistaI":  "«{elegida}» is not the amount: how many I letters do you see? How much is each I worth?",
-    "pistaV":  "«{elegida}» does not match: is there a V? How much is it worth?",
-    "pistaX":  "«{elegida}» does not match: is there an X? How much is it worth?",
-    "pistaIV": "«{elegida}» is not the reading: an I sits BEFORE a V. Does it add or subtract?",
-    "pistaIX": "«{elegida}» is not the reading: an I sits BEFORE an X. Does it add or subtract?",
-    "pistaXI": "«{elegida}» does not add up: an X with an I after it. How much is 10 + 1?",
-    "pistaGeneral": "«{elegida}» is not the reading: count letter by letter. Which add and which subtract?",
+    "pistaI":  "{elegida} is not the amount: how many I letters do you see? How much is each I worth?",
+    "pistaV":  "{elegida} does not match: is there a V? How much is it worth?",
+    "pistaX":  "{elegida} does not match: is there an X? How much is it worth?",
+    "pistaIV": "{elegida} is not the reading: an I sits BEFORE a V. Does it add or subtract?",
+    "pistaIX": "{elegida} is not the reading: an I sits BEFORE an X. Does it add or subtract?",
+    "pistaXI": "{elegida} does not add up: an X with an I after it. How much is 10 + 1?",
+    "pistaGeneral": "{elegida} is not the reading: count letter by letter. Which add and which subtract?",
 
     /* Symbols of the explanation: each letter with its role and an example.
        Letter mentions use the {I}, {V}, {X} markers; app.js replaces them with

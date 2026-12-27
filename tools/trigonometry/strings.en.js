@@ -47,7 +47,7 @@
     },
     correctExplanation: '✅ Correct! The answer is: ',
     incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
+    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Practice again',
     reinforceIntro: 'We are going to repeat the {n} questions you got wrong until you get them all right.',
     answer: {
@@ -113,21 +113,21 @@
          same for every question, so it said nothing. These never give the
          answer away — they give the strategy, which is what separates a
          Socratic hint from a spoiler. */
-      socraticHypotenuse: '🤔 «{elegida}» is not the hypotenuse. Find the longest side.',
-      socraticSideByAngle: '🤔 «{elegida}» is not the side you need. Is it opposite the angle, or next to it?',
-      socraticReason: '🤔 «{elegida}» is not the ratio. Count the squares on one side, then on the other.',
-      socraticSameReason: '🤔 «{elegida}» does not have the same ratio. Compare the numbers in each triangle.',
-      socraticWhichSameReason: '🤔 «{elegida}» does not rise and run in the same proportion. Find the triangle with the same proportion.',
-      socraticLadderSide: '🤔 «{elegida}» is not the sloping side. See which of the three is sloping.',
-      socraticLadderCompare: '🤔 «{elegida}» does not compare well. See how high each ladder reaches up the wall.',
-      socraticLadderTaller: '🤔 «{elegida}» is not how far it reaches. Look at the height of each ladder on the wall.',
+      socraticHypotenuse: '🤔 {elegida} is not the hypotenuse. Find the longest side.',
+      socraticSideByAngle: '🤔 {elegida} is not the side you need. Is it opposite the angle, or next to it?',
+      socraticReason: '🤔 {elegida} is not the ratio. Count the squares on one side, then on the other.',
+      socraticSameReason: '🤔 {elegida} does not have the same ratio. Compare the numbers in each triangle.',
+      socraticWhichSameReason: '🤔 {elegida} does not rise and run in the same proportion. Find the triangle with the same proportion.',
+      socraticLadderSide: '🤔 {elegida} is not the sloping side. See which of the three is sloping.',
+      socraticLadderCompare: '🤔 {elegida} does not compare well. See how high each ladder reaches up the wall.',
+      socraticLadderTaller: '🤔 {elegida} is not how far it reaches. Look at the height of each ladder on the wall.',
       steeperRamp: 'Which of the two ramps climbs faster?',
       steeperRampHint: 'Look at how much each one climbs for every step it goes along.',
       steeperRampAria: 'Two ramps. {x} climbs {a} and goes {b}. {y} climbs {c} and goes {d}.',
       steeperRampKey: 'climbs {up}, goes {along}',
       steeperRampOption: 'Ramp {x}',
       steeperRampExplanation: 'For every step it goes along, it climbs more.',
-      socraticSteeperRamp: '🤔 «{elegida}» is not the steepest ramp. Compare how much each one rises per step.'
+      socraticSteeperRamp: '🤔 {elegida} is not the steepest ramp. Compare how much each one rises per step.'
     },
     transfer: 'It helps you know how far a ladder reaches. It also tells you if a ramp is very steep.'
   }, 'en');

@@ -118,7 +118,7 @@
         prompt: sentence(p) + ' ' + App.i18n.t('gen.whatToDo'),
         visual: picture(p),
         visualAria: pictureAria(p),
-        hint: App.i18n.t('gen.socraticChooseOp'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticChooseOp', { elegida: chosen }); },
         options: App.utils.shuffle([
           { html: label(p.op), aria: App.i18n.t('op.' + p.op), correct: true },
           { html: label(p.op === 'add' ? 'sub' : 'add'),
@@ -140,7 +140,7 @@
         visual: picture(p),
         visualAria: pictureAria(p),
         legend: App.i18n.t('gen.countHint'),
-        hint: App.i18n.t(p.op === 'add' ? 'gen.socraticSolveAdd' : 'gen.socraticSolveSub'),
+        hint: function (chosen) { return App.i18n.t(p.op === 'add' ? 'gen.socraticSolveAdd' : 'gen.socraticSolveSub', { elegida: chosen }); },
         options: numberOptions(result(p))
       };
     },
@@ -164,7 +164,7 @@
           '</span></div>',
         visualAria: App.i18n.t('gen.ariaTwoStep', { total: end.total, gone: end.gone }),
         legend: App.i18n.t('gen.twoStepHint'),
-        hint: App.i18n.t('gen.socraticTwoStep'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticTwoStep', { elegida: chosen }); },
         options: pickOptions(end.left, [afterFirst, end.left + 1, end.left - 1])
       };
     }

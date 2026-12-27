@@ -236,7 +236,7 @@
       }));
       return {
         prompt: App.i18n.t('gen.measureAngle'),
-        hint: App.i18n.t('gen.socraticProtractor'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticProtractor', { elegida: chosen }); },
         visual: '<div class="angle-stage">' + protractorSvg(angle.deg) + '</div>',
         visualAria: App.i18n.t('gen.protractorAria', { n: angle.deg }),
         legend: App.i18n.t('gen.protractorHint', { step: DEG_STEP }),
@@ -259,7 +259,7 @@
       var answer = marks * degreesPerMark();
       return {
         prompt: App.i18n.t('gen.clockAngle', { a: pair.from, b: pair.to }),
-        hint: App.i18n.t('gen.socraticClock'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticClock', { elegida: chosen }); },
         visual: '<div class="angle-stage">' + clockSvg(pair.from, pair.to) + '</div>',
         visualAria: App.i18n.t('gen.clockAria', { a: pair.from, b: pair.to }),
         legend: App.i18n.t('gen.clockHint', { turn: GEOMETRY_DATA.fullTurn, each: degreesPerMark() }),
@@ -284,7 +284,7 @@
       var kind = angleKind(angle.deg);
       return {
         prompt: App.i18n.t('gen.whichAngle'),
-        hint: App.i18n.t('gen.socraticAngleKind'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticAngleKind', { elegida: chosen }); },
         visual: '<div class="angle-stage">' + angleSvg(angle.deg) + '</div>',
         visualAria: kindName(kind),
         legend: App.i18n.t('gen.angleHint'),
@@ -319,7 +319,7 @@
       });
       return {
         prompt: App.i18n.t('gen.howManyEqual'),
-        hint: App.i18n.t('gen.socraticEqualSides'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticEqualSides', { elegida: chosen }); },
         visual: '<div class="grid-stage">' + figureSvgByPoints(fig.points, true) + '</div>',
         visualAria: App.i18n.t('gen.equalAria', { n: n }),
         legend: App.i18n.t('gen.equalHint'),
@@ -336,7 +336,7 @@
       var fig = App.utils.drawRound(nv.id, pool);
       return {
         prompt: App.i18n.t('gen.whichFigure'),
-        hint: App.i18n.t('gen.socraticFigureName'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticFigureName', { elegida: chosen }); },
         visual: '<div class="grid-stage">' + figureSvgByPoints(fig.points, true) + '</div>',
         visualAria: figureName(fig.id),
         legend: App.i18n.t('gen.equalHint'),

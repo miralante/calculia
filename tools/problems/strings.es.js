@@ -111,7 +111,7 @@
     endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
     correctExplanation: '✅ ¡Correcto! La respuesta es: ',
     incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
+    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     op: {
@@ -136,10 +136,10 @@
          («Prueba otra vez…») era la misma para todas, así que no decía
          nada. Estas dicen qué mirar en el dibujo de esta pregunta y
          nunca dan la respuesta. */
-      socraticChooseOp: '🤔 «{elegida}» no es la operación que toca. ¿Se juntan los grupos o se va alguna ficha?',
-      socraticSolveAdd: '🤔 «{elegida}» no es el total. Junta los dos grupos de fichas y cuéntalos.',
-      socraticSolveSub: '🤔 «{elegida}» cuenta fichas que ya no están. Cuenta solo las que no están tachadas.',
-      socraticTwoStep: '🤔 «{elegida}» no es lo que queda al final. Cuenta después de los dos cambios del enunciado.'
+      socraticChooseOp: '🤔 {elegida} no es la operación que toca. ¿Se juntan los grupos o se va alguna ficha?',
+      socraticSolveAdd: '🤔 {elegida} no es el total. Junta los dos grupos de fichas y cuéntalos.',
+      socraticSolveSub: '🤔 {elegida} cuenta fichas que ya no están. Cuenta solo las que no están tachadas.',
+      socraticTwoStep: '🤔 {elegida} no es lo que queda al final. Cuenta después de los dos cambios del enunciado.'
     },
     problem: {
       garden: 'En el jardín hay {a} flores. Plantas {b} flores más. Luego plantas {c} flores más.',

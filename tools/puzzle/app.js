@@ -94,7 +94,9 @@
     } else {
       App.utils.$$('.act-piece').forEach(function (b) { b.classList.remove('selected'); });
       selectedPiece = null;
-      App.feedback.encourage(feedbackEl, App.feedback.hintText(App.i18n.t('hint'), ''));
+      App.feedback.encourage(feedbackEl, App.feedback.hintText(function (chosen) {
+        return App.i18n.t('hint', { elegida: chosen });
+      }, ''));
       App.feedback.lockUntilAck(App.utils.$$('.act-piece'), feedbackEl, null, feedbackEl);
     }
   }

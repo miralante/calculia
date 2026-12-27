@@ -49,7 +49,7 @@
     endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
     explicacionCorrecta: '✅ ¡Correcto! La respuesta es: ',
     explicacionIncorrectaA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
+    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     refuerzoTitulo: 'Refuerzo',
     refuerzoIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     leyendaEurosTxt: 'euros',
@@ -90,11 +90,11 @@
          dice qué mirar en el dinero que hay en pantalla: la frase única de
          antes («Prueba otra vez. Piensa con calma») era la misma para
          todas. No dan la respuesta, dan la estrategia. */
-      socraticPrice: '🤔 «{elegida}» no es el precio escrito. Léelo con euros y céntimos.',
-      socraticComparePrices: '🤔 «{elegida}» no compara los dos precios. Mira los dos precios y compáralos.',
-      socraticOneEnough: '🤔 «{elegida}» no compara bien el dinero. Mira cuánto tienes y cuánto cuesta.',
-      socraticTwoEnough: '🤔 «{elegida}» no suma bien los dos precios. Súmalos y compáralos con tu dinero.',
-      socraticChange: '🤔 «{elegida}» no es el cambio. Mira cuánto pagas y cuánto cuesta.'
+      socraticPrice: '🤔 {elegida} no es el precio escrito. Léelo con euros y céntimos.',
+      socraticComparePrices: '🤔 {elegida} no compara los dos precios. Mira los dos precios y compáralos.',
+      socraticOneEnough: '🤔 {elegida} no compara bien el dinero. Mira cuánto tienes y cuánto cuesta.',
+      socraticTwoEnough: '🤔 {elegida} no suma bien los dos precios. Súmalos y compáralos con tu dinero.',
+      socraticChange: '🤔 {elegida} no es el cambio. Mira cuánto pagas y cuánto cuesta.'
     },
     transfer: 'Te servirá para saber si te llega el dinero. También para contar el cambio.'
   }, 'es');

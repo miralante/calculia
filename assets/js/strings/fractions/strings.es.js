@@ -15,7 +15,7 @@
     endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
     correctExplanation: '✅ ¡Correcto! La respuesta es: ',
     incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
+    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     leyendaPartesPintadasTxt: 'partes pintadas',
@@ -89,17 +89,17 @@
          todas las preguntas, así que no decía nada. Estas no dan la
          respuesta —dan la estrategia—, que es lo que distingue una
          pista socrática de un spoiler. */
-      socraticMixFrac: '🤔 «{elegida}» no suma trozos del mismo tamaño. Quédate solo con los trozos iguales.',
-      socraticFracOf: '🤔 «{elegida}» no cuenta el grupo marcado. Cuenta solo los dibujos de dentro.',
-      socraticMixedOp: '🤔 «{elegida}» no hace bien la cuenta. Los dos números son décimas: mira las tartas.',
-      socraticFracVsDecimal: '🤔 «{elegida}» no es lo que pinta la tarta. Cuenta los trozos pintados, no los números.',
-      socraticDecimalOp: '🤔 «{elegida}» no suma bien las partes. Cuenta las de cada tarta y suma.',
-      socraticFracciones: '🤔 «{elegida}» no es la fracción de la tarta. Arriba va lo pintado; abajo, el total.',
-      socraticComparaFrac: '🤔 «{elegida}» no es la tarta con más pintado. Compara las dos tartas.',
-      socraticEquivalentes: '🤔 «{elegida}» no es equivalente. Compara cuánto se pinta en cada figura.',
-      socraticSumaFrac: '🤔 «{elegida}» no suma bien los trozos. Las dos tartas tienen el mismo número de trozos.',
-      socraticDecimalToPicture: '🤔 «{elegida}» no tiene esa cantidad pintada. Busca la tarta con esa misma cantidad.',
-      socraticDecimalToNumber: '🤔 «{elegida}» no es la parte pintada. Mira cuánta tarta está pintada y ponle su número.'
+      socraticMixFrac: '🤔 {elegida} no suma trozos del mismo tamaño. Quédate solo con los trozos iguales.',
+      socraticFracOf: '🤔 {elegida} no cuenta el grupo marcado. Cuenta solo los dibujos de dentro.',
+      socraticMixedOp: '🤔 {elegida} no hace bien la cuenta. Los dos números son décimas: mira las tartas.',
+      socraticFracVsDecimal: '🤔 {elegida} no es lo que pinta la tarta. Cuenta los trozos pintados, no los números.',
+      socraticDecimalOp: '🤔 {elegida} no suma bien las partes. Cuenta las de cada tarta y suma.',
+      socraticFracciones: '🤔 {elegida} no es la fracción de la tarta. Arriba va lo pintado; abajo, el total.',
+      socraticComparaFrac: '🤔 {elegida} no es la tarta con más pintado. Compara las dos tartas.',
+      socraticEquivalentes: '🤔 {elegida} no es equivalente. Compara cuánto se pinta en cada figura.',
+      socraticSumaFrac: '🤔 {elegida} no suma bien los trozos. Las dos tartas tienen el mismo número de trozos.',
+      socraticDecimalToPicture: '🤔 {elegida} no tiene esa cantidad pintada. Busca la tarta con esa misma cantidad.',
+      socraticDecimalToNumber: '🤔 {elegida} no es la parte pintada. Mira cuánta tarta está pintada y ponle su número.'
     },
     intro: {
       fracciones: {

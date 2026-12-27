@@ -11,7 +11,7 @@
 
   var TOOL_ID = 'operations';
 
-  function t(key) { return App.i18n.t(key); }
+  function t(key, params) { return App.i18n.t(key, params); }
 
   /* Persistent progress. Cuentas rápidas used to be a sub-activity of tools/numbers/,
      where its rounds were counted. Carry that count over once, so a person who
@@ -153,7 +153,7 @@
         visual: html + '</span></div>',
         visualAria: App.i18n.t('gen.lineAria', { from: w.from, step: w.step }),
         legend: App.i18n.t('gen.walkHint'),
-        hint: App.i18n.t('gen.socraticWalk'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticWalk', { elegida: chosen }); },
         /* Forgetting the sign and answering as if you had started at zero
            is the mistake this actually produces. */
         options: pickOptions(answer, [w.step, w.from, answer + 1])
@@ -175,7 +175,7 @@
           '</div>',
         visualAria: App.i18n.t('gen.commuteAria', { a: p.a, b: p.b }),
         legend: App.i18n.t('gen.commuteHint'),
-        hint: App.i18n.t('gen.socraticCommute'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticCommute', { elegida: chosen }); },
         /* The two real mistakes: adding instead of multiplying, and
            counting one row too many. */
         options: pickOptions(total, [p.a + p.b, total + p.a, total - p.a])
@@ -197,7 +197,7 @@
           '</div>',
         visualAria: App.i18n.t('gen.splitAria', { a: s.a, b: s.b, cut: s.cut, rest: rest }),
         legend: App.i18n.t('gen.splitHint', { left: left, right: right }),
-        hint: App.i18n.t('gen.socraticSplit'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSplit', { elegida: chosen }); },
         options: pickOptions(left + right, [left + right - s.a, left + right + s.a, left])
       };
     },
@@ -219,7 +219,7 @@
           '</div>',
         visualAria: App.i18n.t('gen.splitTensAria', { a: m.a, tens: tens, units: units }),
         legend: App.i18n.t('gen.splitHint', { left: left, right: right }),
-        hint: App.i18n.t('gen.socraticSplitTens'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSplitTens', { elegida: chosen }); },
         options: pickOptions(left + right, [left + right - m.b, left + right + m.b, left])
       };
     },
@@ -233,7 +233,7 @@
         visual: '<div class="calc-stage">' + groupsHtml(s.groups, each, 1) + '</div>',
         visualAria: App.i18n.t('gen.shareAria', { groups: s.groups, each: each }),
         legend: App.i18n.t('gen.shareHint'),
-        hint: App.i18n.t('gen.socraticShare'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticShare', { elegida: chosen }); },
         options: numberOptions(each)
       };
     },
@@ -249,7 +249,7 @@
         visual: '<div class="calc-stage stage-stack">' + groupsHtml(count, g.size, 2) + '</div>',
         visualAria: App.i18n.t('gen.groupsAria', { count: count, size: g.size }),
         legend: App.i18n.t('gen.groupsHint'),
-        hint: App.i18n.t('gen.socraticGroups'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticGroups', { elegida: chosen }); },
         options: numberOptions(count)
       };
     },
@@ -267,7 +267,7 @@
           expression(o, parens) + '</span></div>',
         visualAria: expression(o, parens),
         legend: App.i18n.t(parens ? 'gen.parensHint' : 'gen.timesFirstHint'),
-        hint: App.i18n.t('gen.socraticWhatFirst'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticWhatFirst', { elegida: chosen }); },
         options: App.utils.shuffle([
           { html: '<span class="act-part">' + mul + '</span>', aria: mul, correct: !parens },
           { html: '<span class="act-part">' + add + '</span>', aria: add, correct: parens }
@@ -289,7 +289,7 @@
           expression(o, parens) + '</span></div>',
         visualAria: expression(o, parens),
         legend: App.i18n.t(parens ? 'gen.parensHint' : 'gen.timesFirstHint'),
-        hint: App.i18n.t('gen.socraticOrderResult'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticOrderResult', { elegida: chosen }); },
         options: pickOptions(right, [other, right + 1, right - 1])
       };
     },
@@ -317,7 +317,7 @@
             '</div><p class="act-hint">' + hint + '</p>',
           visualAria: App.i18n.t('gen.canjeAriaDirecto', { k: k }),
           legend: legendPlace(),
-          hint: App.i18n.t('gen.socraticTradeUp'),
+          hint: function (chosen) { return App.i18n.t('gen.socraticTradeUp', { elegida: chosen }); },
           options: pickPlaceOptions(k, [n, k + 1, k - 1])
         };
       }
@@ -329,7 +329,7 @@
           '</span></div><p class="act-hint">' + hint + '</p>',
         visualAria: App.i18n.t('gen.canjeAriaInverso', { k: kInv }),
         legend: legendPlace(),
-        hint: App.i18n.t('gen.socraticTradeDown'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticTradeDown', { elegida: chosen }); },
         options: pickPlaceOptions(kInv * 10, [kInv, kInv * 10 + 10, (kInv - 1) * 10])
       };
     },
@@ -345,7 +345,7 @@
       var correct = n * 10;
       return {
         prompt: App.i18n.t('gen.escaleraEnunciado'),
-        hint: App.i18n.t('gen.socraticLadder'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticLadder', { elegida: chosen }); },
         visual: '<div class="place-expression">' + paintNumber(10) + paintSign('—') +
           paintNumber(n, { labels: true }) + paintSign('=') +
           '<span class="pv-box pv-box--empty">?</span></div>' +

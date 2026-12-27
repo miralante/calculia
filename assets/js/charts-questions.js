@@ -28,7 +28,7 @@
         prompt: App.i18n.t('gen.scatterPrompt', {
           a: App.i18n.t('cloud.' + cloud.id + '.a'), b: App.i18n.t('cloud.' + cloud.id + '.b')
         }),
-        hint: App.i18n.t('gen.socraticScatter'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticScatter', { elegida: chosen }); },
         visual: html + '</div>',
         visualAria: App.i18n.t('gen.scatterAria', { n: cloud.points.length }),
         legend: App.i18n.t('gen.scatterHint'),
@@ -69,7 +69,7 @@
       var left = after.filter(function (i) { return i.id === taken; })[0].n;
       return {
         prompt: App.i18n.t('gen.afterDraw', { thing: catName(taken) }),
-        hint: App.i18n.t('gen.socraticAfterDraw'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticAfterDraw', { elegida: chosen }); },
         visual: '<div class="before-after">' +
           '<span class="ba-one"><span class="ba-label">' + App.i18n.t('gen.before') +
           '</span>' + drawBag(before, 'is-before') + '</span>' +
@@ -98,7 +98,7 @@
       });
       return {
         prompt: App.i18n.t('gen.howManyOutfits', { tops: set.tops.length, bottoms: set.bottoms.length }),
-        hint: App.i18n.t('gen.socraticOutfits'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticOutfits', { elegida: chosen }); },
         visual: html + '</div>',
         visualAria: App.i18n.t('gen.outfitsAria', { n: total }),
         legend: App.i18n.t('gen.outfitsHint'),
@@ -124,7 +124,7 @@
       var answer = askWide ? wideLabel : tightLabel;
       return {
         prompt: App.i18n.t(askWide ? 'gen.whichSpread' : 'gen.whichTight'),
-        hint: App.i18n.t('gen.socraticSpread'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSpread', { elegida: chosen }); },
         visual: '<div class="spread-stage">' +
           spreadLine(wideOnTop ? pair.wide : pair.tight, first) +
           spreadLine(wideOnTop ? pair.tight : pair.wide, second) + '</div>',
@@ -160,7 +160,7 @@
       var total = kinds.length * kinds.length;
       return {
         prompt: App.i18n.t('gen.twoDraws', { n: kinds.length }),
-        hint: App.i18n.t('gen.socraticTwoDraws'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticTwoDraws', { elegida: chosen }); },
         visual: html + '</div>',
         visualAria: App.i18n.t('gen.coinsResultAria', { n: total }),
         legend: App.i18n.t('gen.twoDrawsHint'),
@@ -178,7 +178,7 @@
         prompt: setTitle(set.id) + ' ' +
           App.i18n.t('gen.howMany', { thing: catName(cat.id) }),
         visual: pictogram(set, cat.id),
-        hint: App.i18n.t('gen.socraticReadRow'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticReadRow', { elegida: chosen }); },
         visualAria: setAria(set),
         legend: App.i18n.t('gen.countRow'),
         options: numberOptions(cat.n)
@@ -194,7 +194,7 @@
         prompt: setTitle(set.id) + ' ' +
           App.i18n.t(nv.which === 'max' ? 'gen.whichMost' : 'gen.whichLeast'),
         visual: pictogram(set, null),
-        hint: App.i18n.t('gen.socraticExtremeRow'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticExtremeRow', { elegida: chosen }); },
         visualAria: setAria(set),
         options: catOptions(set, cat.id),
         inline: true
@@ -209,7 +209,7 @@
         prompt: setTitle(set.id) + ' ' +
           App.i18n.t('gen.howMany', { thing: catName(cat.id) }),
         visual: barChart(set, cat.id),
-        hint: App.i18n.t('gen.socraticReadBar'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticReadBar', { elegida: chosen }); },
         visualAria: setAria(set),
         legend: App.i18n.t('gen.readScale'),
         options: numberOptions(cat.n, CHARTS_DATA.barStep)
@@ -223,7 +223,7 @@
         prompt: setTitle(set.id) + ' ' +
           App.i18n.t(nv.which === 'max' ? 'gen.whichMost' : 'gen.whichLeast'),
         visual: barChart(set, null),
-        hint: App.i18n.t('gen.socraticExtremeBar'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticExtremeBar', { elegida: chosen }); },
         visualAria: setAria(set),
         options: catOptions(set, cat.id),
         inline: true
@@ -240,7 +240,7 @@
         visual: frequencyTable(set, null),
         visualAria: setAria(set),
         legend: App.i18n.t('gen.readTable'),
-        hint: App.i18n.t('gen.socraticReadTable'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticReadTable', { elegida: chosen }); },
         options: numberOptions(cat.n)
       };
     },
@@ -251,7 +251,7 @@
       var cat = extremeCat(set, 'max');
       return {
         prompt: setTitle(set.id) + ' ' + App.i18n.t('gen.mostRepeated'),
-        hint: App.i18n.t('gen.socraticMode'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticMode', { elegida: chosen }); },
         visual: frequencyTable(set, null),
         visualAria: setAria(set),
         options: catOptions(set, cat.id),
@@ -266,7 +266,7 @@
       var total = set.cats.reduce(function (sum, c) { return sum + c.n; }, 0);
       return {
         prompt: setTitle(set.id) + ' ' + App.i18n.t('gen.shareEqually'),
-        hint: App.i18n.t('gen.socraticShare'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticShare', { elegida: chosen }); },
         visual: shareRows(set),
         visualAria: setAria(set),
         legend: App.i18n.t('gen.shareHint'),
@@ -297,7 +297,7 @@
       };
       return {
         prompt: App.i18n.t('gen.chanceOf', { thing: catName(token.id) }) + ' ' + token.picto,
-        hint: App.i18n.t('gen.socraticChance'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticChance', { elegida: chosen }); },
         visual: bagHtml(bag),
         visualAria: App.i18n.t('gen.bagAria', { n: bag.items.reduce(function (s, it) { return s + it.n; }, 0) }),
         options: App.utils.shuffle(['certain', 'possible', 'impossible'].map(function (k) {
@@ -323,7 +323,7 @@
         prompt: App.i18n.t(promptKey, {
           a: catName(which === 'b' ? set.b : set.a), b: catName(which === 'b' ? set.a : set.b)
         }),
-        hint: App.i18n.t('gen.socraticTwoSeries'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticTwoSeries', { elegida: chosen }); },
         visual: pairChart(set),
         visualAria: App.i18n.t('gen.pairAria', { a: catName(set.a), b: catName(set.b) }) + ' ' +
           set.cats.map(function (c) {
@@ -351,7 +351,7 @@
       var answer = high - low;
       return {
         prompt: App.i18n.t('gen.rangePrompt'),
-        hint: App.i18n.t('gen.socraticRange'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticRange', { elegida: chosen }); },
         visual: '<div class="spread-stage">' +
           spreadLine(values, App.i18n.t('gen.groupA')) + '</div>',
         visualAria: App.i18n.t('gen.rangeAria', { low: low, high: high }),
@@ -395,7 +395,7 @@
       }
       return {
         prompt: App.i18n.t('gen.chanceNumber', { thing: catName(item) }) + ' ' + tokenById(item).picto,
-        hint: App.i18n.t('gen.socraticChanceNumber'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticChanceNumber', { elegida: chosen }); },
         visual: bagHtml(bag),
         visualAria: App.i18n.t('gen.bagAria', { n: total }),
         legend: App.i18n.t('gen.chanceNumberHint'),
@@ -417,7 +417,7 @@
       var sorted = bag.items.slice().sort(function (a, b) { return b.n - a.n; });
       return {
         prompt: App.i18n.t('gen.moreLikely'),
-        hint: App.i18n.t('gen.socraticMoreLikely'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticMoreLikely', { elegida: chosen }); },
         visual: bagHtml(bag),
         visualAria: App.i18n.t('gen.bagAria', { n: bag.items.reduce(function (s, it) { return s + it.n; }, 0) }),
         legend: App.i18n.t('gen.moreLikelyHint'),

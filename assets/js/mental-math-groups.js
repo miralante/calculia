@@ -584,7 +584,7 @@
         gAttempts += 1;
         if (gAttempts === 1) {
           $('#groupsExplanation').textContent = groupsT('groupsHintPrefix') +
-            App.feedback.hintText(groupsPickHint(roundData.entry), btn.textContent);
+            App.feedback.hintText(function (chosen) { return groupsPickHint(roundData.entry, chosen); }, btn.textContent);
         } else {
           $('#groupsExplanation').textContent = groupsT('groupsWrongPrefix') + roundData.correctValue;
         }

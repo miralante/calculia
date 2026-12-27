@@ -169,7 +169,7 @@
       visual: q.html,
       visualAria: visualAria,
       legend: t('queueHint'),
-      hint: asking ? t('hintPosition') : t('hintMember'),
+      hint: function (chosen) { return asking ? t('hintPosition', { elegida: chosen }) : t('hintMember', { elegida: chosen }); },
       explanation: explanation,
       options: App.utils.shuffle(list)
     };
@@ -187,7 +187,7 @@
       visual: '<span class="big-word ' + ordinalByN(entry.n).cls + '">' + word + '</span>',
       visualAria: word,
       legend: '',
-      hint: t('hintOrdinalToDigit'),
+      hint: function (chosen) { return t('hintOrdinalToDigit', { elegida: chosen }); },
       explanation: t('explainOrdinalToDigit', { ord: word, n: entry.n }),
       options: App.utils.shuffle(list)
     };
@@ -206,7 +206,7 @@
       visual: '<span class="big-digit">' + abbrev(entry.n) + '</span>',
       visualAria: abbrev(entry.n),
       legend: '',
-      hint: t('hintDigitToOrdinal'),
+      hint: function (chosen) { return t('hintDigitToOrdinal', { elegida: chosen }); },
       explanation: t('explainDigitToOrdinal', { n: entry.n, ord: word }),
       options: App.utils.shuffle(list)
     };

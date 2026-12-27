@@ -50,7 +50,7 @@
     endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
     correctExplanation: '✅ Correct! The answer is: ',
     incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
+    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     /* The name of each rung of the ladder. The key is the symbol,
@@ -129,10 +129,10 @@
          picture in front of you: the single old sentence ("Try again.
          Think calmly.") was the same for all of them. They give the
          strategy, never the answer. */
-      socraticSteps: '🤔 «{elegida}» is not the number of gaps. Count the ones between the two steps marked.',
-      socraticFactor: '🤔 «{elegida}» is not how many times you go down. Look at the two steps marked.',
-      socraticConvert: '🤔 «{elegida}» does not respect the size of the steps. Each one is worth ten times the one below.',
-      socraticMeasures: '🤔 «{elegida}» is not the unit they ask for. Read the question again.'
+      socraticSteps: '🤔 {elegida} is not the number of gaps. Count the ones between the two steps marked.',
+      socraticFactor: '🤔 {elegida} is not how many times you go down. Look at the two steps marked.',
+      socraticConvert: '🤔 {elegida} does not respect the size of the steps. Each one is worth ten times the one below.',
+      socraticMeasures: '🤔 {elegida} is not the unit they ask for. Read the question again.'
     },
     transfer: 'It helps you shop by weight and understand recipes. It also helps you change from one unit to another.'
   }, 'en');

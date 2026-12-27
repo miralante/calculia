@@ -82,15 +82,15 @@
     blocks: {
       dots: {
         rule: 'PAR: no sobra ninguno\nIMPAR: sobra uno',
-        hint: '«{elegida}» no es la respuesta. Empareja los puntos: ¿sobra uno?'
+        hint: '{elegida} no es la respuesta. Empareja los puntos: ¿sobra uno?'
       },
       numbers: {
         rule: 'Es par si se reparte en parejas sin que sobre nada. Si sobra uno, es impar.',
-        hint: '«{elegida}» no es la respuesta. ¿Sobra uno al hacer parejas?'
+        hint: '{elegida} no es la respuesta. ¿Sobra uno al hacer parejas?'
       },
       big: {
         rule: 'Mira la última cifra: 0, 2, 4, 6 u 8 → par. 1, 3, 5, 7 o 9 → impar.',
-        hint: '«{elegida}» no es la respuesta: mira solo la última cifra.'
+        hint: '{elegida} no es la respuesta: mira solo la última cifra.'
       }
     },
 

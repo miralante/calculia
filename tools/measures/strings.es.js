@@ -16,7 +16,7 @@
     endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
     correctExplanation: '✅ ¡Correcto! La respuesta es: ',
     incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
+    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     /* Nombre de cada escalón de la escalera. La clave es el símbolo,
@@ -94,10 +94,10 @@
          dice qué mirar en la escalera o en el dibujo de delante: la frase
          única de antes («Prueba otra vez. Piensa con calma») era igual para
          todas. No dan la respuesta, dan la estrategia. */
-      socraticSteps: '🤔 «{elegida}» no es el número de huecos. Cuenta los que hay entre los dos escalones.',
-      socraticFactor: '🤔 «{elegida}» no es cuántas veces bajas. Mira los dos escalones señalados.',
-      socraticConvert: '🤔 «{elegida}» no respeta el tamaño de los escalones. Cada uno vale diez veces el de abajo.',
-      socraticMeasures: '🤔 «{elegida}» no es la unidad que piden. Lee la pregunta otra vez.'
+      socraticSteps: '🤔 {elegida} no es el número de huecos. Cuenta los que hay entre los dos escalones.',
+      socraticFactor: '🤔 {elegida} no es cuántas veces bajas. Mira los dos escalones señalados.',
+      socraticConvert: '🤔 {elegida} no respeta el tamaño de los escalones. Cada uno vale diez veces el de abajo.',
+      socraticMeasures: '🤔 {elegida} no es la unidad que piden. Lee la pregunta otra vez.'
     },
     transfer: 'Te servirá para comprar por peso y entender recetas. También para pasar de una unidad a otra.'
   }, 'es');

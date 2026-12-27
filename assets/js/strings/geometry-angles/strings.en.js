@@ -51,7 +51,7 @@
     endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
     correctExplanation: '✅ Correct! The answer is: ',
     incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
+    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     /* The real name, with its everyday-words gloss beside it: the word is
@@ -100,11 +100,11 @@
          same for every question, so it said nothing. These never give the
          answer away - they give the strategy, which is what separates a
          Socratic hint from a spoiler. */
-      socraticProtractor: '🤔 «{elegida}» is not the arm\'s measure. See which number the moving arm lands on.',
-      socraticClock: '🤔 «{elegida}» is not the short way. Count the marks one by one.',
-      socraticAngleKind: '🤔 «{elegida}» is not the type of angle. Compare it with the right-angle corner.',
-      socraticEqualSides: '🤔 «{elegida}» does not count the equal sides well. Count the sides with the same mark.',
-      socraticFigureName: '🤔 «{elegida}» is not the name of the shape. First count the equal sides.'
+      socraticProtractor: '🤔 {elegida} is not the arm\'s measure. See which number the moving arm lands on.',
+      socraticClock: '🤔 {elegida} is not the short way. Count the marks one by one.',
+      socraticAngleKind: '🤔 {elegida} is not the type of angle. Compare it with the right-angle corner.',
+      socraticEqualSides: '🤔 {elegida} does not count the equal sides well. Count the sides with the same mark.',
+      socraticFigureName: '🤔 {elegida} is not the name of the shape. First count the equal sides.'
     },
     transfer: 'It helps you understand the corners of a door. It also helps you find your way on a map.'
   }, 'en');

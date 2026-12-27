@@ -48,7 +48,7 @@
         visual: visual,
         visualAria: aria,
         legend: App.i18n.t('gen.readHint'),
-        hint: App.i18n.t('gen.socraticRead'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticRead', { elegida: chosen }); },
         options: optionsFor(value, wrongs, nv.unit)
       };
     },
@@ -66,7 +66,7 @@
         visual: spanSvg(span, nv.unit),
         visualAria: App.i18n.t('gen.stepAria', { gaps: span.gaps, from: span.from, to: span.to }),
         legend: App.i18n.t('gen.stepHint'),
-        hint: App.i18n.t('gen.socraticStep'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticStep', { elegida: chosen }); },
         /* The total between the two numbers is the mistake here: it is
            on the picture, it is plausible, and it is not what a mark is
            worth. */
@@ -86,7 +86,7 @@
         visual: objectSpanSvg(rec, nv.unit),
         visualAria: App.i18n.t('gen.stepsAria', { from: rec.from, to: rec.to }),
         legend: App.i18n.t('gen.stepsHint'),
-        hint: App.i18n.t('gen.socraticSteps'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSteps', { elegida: chosen }); },
         options: optionsFor(answer, [answer - 1, answer + 1, rec.to], nv.unit)
       };
     },
@@ -112,7 +112,7 @@
            centimetre is 10 m" twice on one screen is two readings of
            the same line. */
         legend: App.i18n.t('gen.planKey', { key: plano.key, unit: plano.unit }) + ' ' + App.i18n.t('gen.planHint'),
-        hint: App.i18n.t('gen.socraticPlanToReal'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticPlanToReal', { elegida: chosen }); },
         /* Adding instead of multiplying is the mistake a plan really
            produces: two numbers are written and the eye adds them. */
         options: optionsFor(answer, [answer - plano.key, answer + plano.key, cm + plano.key], plano.unit)
@@ -133,7 +133,7 @@
         visualAria: App.i18n.t('gen.planBackAria', { key: plano.key, unit: plano.unit, real: real }),
         legend: App.i18n.t('gen.planKey', { key: plano.key, unit: plano.unit }) + ' ' +
           App.i18n.t('gen.planBackHint', { real: real, unit: plano.unit, key: plano.key }),
-        hint: App.i18n.t('gen.socraticRealToPlan'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticRealToPlan', { elegida: chosen }); },
         options: optionsFor(answer, [answer - 1, answer + 1, answer * 2], 'cm')
       };
     }

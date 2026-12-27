@@ -84,15 +84,15 @@
       gridAria: 'Una cuadrícula con números en los bordes.',
       coordAria: 'x {x}, y {y}',
       coordHint: 'Primero x, el número de abajo. Después y, el de la izquierda.',
-      socraticCoord: '🤔 «{elegida}» no es la coordenada. Baja al número de abajo y luego mira el de la izquierda.',
+      socraticCoord: '🤔 {elegida} no es la coordenada. Baja al número de abajo y luego mira el de la izquierda.',
       findPoint: '¿En qué dibujo está el punto en la casilla {where}?',
-      socraticFindPoint: '🤔 «{elegida}» no es el punto. Busca el número de abajo y el de la izquierda. El punto está donde se cruzan.',
+      socraticFindPoint: '🤔 {elegida} no es el punto. Busca el número de abajo y el de la izquierda. El punto está donde se cruzan.',
 
       /* --- la regla y la tabla --- */
       tablePrompt: 'Cuando x vale {x}, ¿cuánto vale y?',
       tableAria: 'Una tabla de x e y. Falta el valor de y cuando x vale {x}.',
       tableHint: 'Mira cuánto sube y de una fila a la siguiente.',
-      socraticTable: '🤔 «{elegida}» no encaja con la tabla. Mira cuánto cambia de una fila a otra.',
+      socraticTable: '🤔 {elegida} no encaja con la tabla. Mira cuánto cambia de una fila a otra.',
       explainLinear: 'Cada vez que x sube 1, y sube {m}. Con x = {x}: {m} · {x} = {y}.',
       explainAffine: 'Empieza en {n}. Cada vez que x sube 1, y sube {m}. Con x = {x}: {m} · {x} + {n} = {y}.',
 
@@ -101,20 +101,20 @@
       pointsAria: '{n} puntos en una cuadrícula.',
       dotLetters: 'ABCD',
       lineUpHint: 'Imagina una regla apoyada en los puntos: uno se queda fuera.',
-      socraticOffLine: '🤔 «{elegida}» no es el punto que se sale. Mira cuál no sigue la recta de los otros.',
+      socraticOffLine: '🤔 {elegida} no es el punto que se sale. Mira cuál no sigue la recta de los otros.',
       explainOffLine: 'Los otros tres sí están en la misma recta.',
       kindPrompt: 'Mira la recta. ¿Es lineal o afín?',
       kindHint: 'Lineal: pasa por el cero. Afín: no pasa por el cero.',
-      socraticKind: '🤔 «{elegida}» no describe la recta. Mira si la recta pasa por el origen.',
+      socraticKind: '🤔 {elegida} no describe la recta. Mira si la recta pasa por el origen.',
 
       /* --- cuánto sube y dónde empieza --- */
       slopePrompt: 'Si avanzas una casilla a la derecha, ¿cuánto sube?',
       slopeHint: 'Mira dos puntos seguidos. ¿Cuánto sube de uno al otro?',
-      socraticSlope: '🤔 «{elegida}» no es lo que sube la recta. Cuenta cuántas casillas sube al avanzar una.',
+      socraticSlope: '🤔 {elegida} no es lo que sube la recta. Cuenta cuántas casillas sube al avanzar una.',
       explainSlope: 'Entre dos puntos seguidos, la recta sube {m}.',
       startPrompt: '¿En qué número empieza la recta?',
       startHint: 'Mira dónde toca la recta la línea de la izquierda.',
-      socraticStart: '🤔 «{elegida}» no es el punto de salida. Busca dónde corta la recta el eje de la izquierda.',
+      socraticStart: '🤔 {elegida} no es el punto de salida. Busca dónde corta la recta el eje de la izquierda.',
       explainStart: 'La recta empieza en {n}: ahí toca la línea de la izquierda.',
 
       machineIn: 'entra',

@@ -39,7 +39,7 @@
 
       return {
         prompt: App.i18n.t(adding ? 'gen.mixFracAdd' : 'gen.mixFracSub'),
-        hint: App.i18n.t('gen.socraticMixFrac'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticMixFrac', { elegida: chosen }); },
         visual: '<div class="frac-expression">' +
             htmlFraccion(a) +
             '<span class="frac-sign">' + (adding ? '+' : '−') + '</span>' +
@@ -88,7 +88,7 @@
         prompt: App.i18n.t('gen.fracOfPrompt', {
           total: total, thing: App.i18n.t('thing.' + thing.id), part: App.i18n.t('part.' + den)
         }),
-        hint: App.i18n.t('gen.socraticFracOf'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticFracOf', { elegida: chosen }); },
         visual: '<div class="frac-groups">' + groups + '</div>' +
           '<p class="act-hint">' + App.i18n.t('gen.fracOfHint', { den: den }) + '</p>',
         visualAria: App.i18n.t('gen.fracOfAria', { den: den, each: each }),
@@ -124,7 +124,7 @@
         prompt: App.i18n.t(adding ? 'gen.mixedAdd' : 'gen.mixedSub', {
           a: frac[0] + '/' + frac[1], b: decimalText([tenths, 10])
         }),
-        hint: App.i18n.t('gen.socraticMixedOp'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticMixedOp', { elegida: chosen }); },
         visual: '<div class="frac-visual-row">' +
             svgFraccion(frac[0], frac[1], 110) +
             '<span class="frac-sign">' + (adding ? '+' : '−') + '</span>' +
@@ -150,7 +150,7 @@
       var fracWins = fracTenths > tenths;
       return {
         prompt: App.i18n.t('gen.whichIsMore'),
-        hint: App.i18n.t('gen.socraticFracVsDecimal'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticFracVsDecimal', { elegida: chosen }); },
         visual: '<p class="act-hint">' + App.i18n.t('gen.mixedCompareHint') + '</p>',
         legend: '',
         options: App.utils.shuffle([
@@ -188,7 +188,7 @@
         prompt: App.i18n.t(adding ? 'gen.decimalAdd' : 'gen.decimalSub', {
           a: decimalText([x, 10]), b: decimalText([y, 10])
         }),
-        hint: App.i18n.t('gen.socraticDecimalOp'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticDecimalOp', { elegida: chosen }); },
         visual: '<div class="frac-visual-row">' +
             svgFraccion(x, 10, 110) +
             '<span class="frac-sign">' + (adding ? '+' : '−') + '</span>' +
@@ -209,7 +209,7 @@
       })).slice(0, 2);
       return {
         prompt: App.i18n.t('gen.fraccionesEnunciado'),
-        hint: App.i18n.t('gen.socraticFracciones'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticFracciones', { elegida: chosen }); },
         visual: svgFraccion(f[0], f[1], 170),
         visualAria: App.i18n.t('gen.fraccionesVisualAria', { den: f[1], num: f[0] }),
         legend: leyendaFrac(),
@@ -232,7 +232,7 @@
       var greater = (par[0][0] / par[0][1] > par[1][0] / par[1][1]) ? par[0] : par[1];
       return {
         prompt: App.i18n.t('gen.comparaFracEnunciado'),
-        hint: App.i18n.t('gen.socraticComparaFrac'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticComparaFrac', { elegida: chosen }); },
         visual: '',
         options: par.map(function (f) {
           return { html: fracOption(f), aria: fracAria(f), correct: f === greater };
@@ -255,7 +255,7 @@
       })).slice(0, 2);
       return {
         prompt: App.i18n.t('gen.equivalentesEnunciado'),
-        hint: App.i18n.t('gen.socraticEquivalentes'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticEquivalentes', { elegida: chosen }); },
         visual: '<div class="frac-ref">' + svgFraccion(base[0], base[1], 150) +
           htmlFraccion(base) + '</div>' +
           '<p class="act-hint">' + App.i18n.t('gen.equivalentesPista') + '</p>',
@@ -294,7 +294,7 @@
 
       return {
         prompt: App.i18n.t(adding ? 'gen.sumaFracEnunciado' : 'gen.restaFracEnunciado'),
-        hint: App.i18n.t('gen.socraticSumaFrac'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSumaFrac', { elegida: chosen }); },
         visual: '<div class="frac-expression">' +
             htmlFraccion([x, den]) +
             '<span class="frac-sign">' + (adding ? '+' : '−') + '</span>' +
@@ -340,7 +340,7 @@
       if (nv.dir === 'toPicture') {
         return {
           prompt: App.i18n.t('gen.decimalToPicturePrompt'),
-        hint: App.i18n.t('gen.socraticDecimalToPicture'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticDecimalToPicture', { elegida: chosen }); },
           visual: '<div class="frac-ref"><span class="decimal-value">' +
             decimalText(f) + '</span></div>' +
             '<p class="act-hint">' + hint + '</p>',
@@ -356,7 +356,7 @@
       }
       return {
         prompt: App.i18n.t('gen.decimalToNumberPrompt'),
-        hint: App.i18n.t('gen.socraticDecimalToNumber'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticDecimalToNumber', { elegida: chosen }); },
         visual: '<div class="frac-ref">' + svgFraccion(f[0], f[1], 150) + '</div>' +
           '<p class="act-hint">' + hint + '</p>',
         visualAria: fracAria(f),

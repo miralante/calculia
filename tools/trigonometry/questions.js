@@ -103,7 +103,7 @@
       }
       return {
         prompt: App.i18n.t('gen.whichHypotenuse'),
-        hint: App.i18n.t('gen.socraticHypotenuse'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticHypotenuse', { elegida: chosen }); },
         visual: '<div class="tri-stage">' + triangleSvg(t, {}) + '</div>',
         visualAria: triAria(t),
         legend: App.i18n.t('gen.hypHint'),
@@ -139,7 +139,7 @@
         prompt: App.i18n.t(role === 'opposite' ? 'gen.whichOpposite' : 'gen.whichAdjacent', {
           where: App.i18n.t('gen.corner' + corner)
         }),
-        hint: App.i18n.t('gen.socraticSideByAngle'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSideByAngle', { elegida: chosen }); },
         visual: '<div class="tri-stage">' + triangleSvg(t, { angleAt: corner }) + '</div>',
         visualAria: triAria(t),
         legend: App.i18n.t(role === 'opposite' ? 'gen.oppositeHint' : 'gen.adjacentHint'),
@@ -160,7 +160,7 @@
       var t = App.utils.drawRound(nv.id, DATA.triangles);
       return {
         prompt: App.i18n.t('gen.countReason'),
-        hint: App.i18n.t('gen.socraticReason'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticReason', { elegida: chosen }); },
         visual: '<div class="tri-stage">' + triangleSvg(t, {}) + '</div>',
         visualAria: triAria(t),
         legend: App.i18n.t('gen.reasonHint'),
@@ -187,7 +187,7 @@
       var target = candidates.filter(function (candidate) { return candidate.same === asked; })[0];
       return {
         prompt: App.i18n.t('gen.sameReason', { x: target.letter }),
-        hint: App.i18n.t('gen.socraticSameReason'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSameReason', { elegida: chosen }); },
         visual: '<div class="reason-compare-stage">' +
           '<div class="reason-example reason-reference"><span class="reason-example-label">' +
           App.i18n.t('gen.sameInclinationExample') + '</span>' + triangleSvg(pair, {}) + '</div>' +
@@ -239,7 +239,7 @@
       }
       return {
         prompt: App.i18n.t('gen.whichSameReason', { up: pair.up, along: pair.along }),
-        hint: App.i18n.t('gen.socraticWhichSameReason'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticWhichSameReason', { elegida: chosen }); },
         visual: '<div class="tri-stage">' + triangleSvg(pair, {}) + '</div>',
         visualAria: App.i18n.t('gen.triAria', { up: pair.up, along: pair.along }),
         legend: App.i18n.t('gen.whichSameReasonHint'),
@@ -268,7 +268,7 @@
       var text = App.i18n.t('gen.ladderOption', { x: right.letter });
       return {
         prompt: App.i18n.t('gen.compareLadders'),
-        hint: App.i18n.t('gen.socraticLadderCompare'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticLadderCompare', { elegida: chosen }); },
         explanation: App.i18n.t('gen.ladderCompareExplanation'),
         visual: '<div class="tri-stage">' + laddersSvg(named.map(function (item) { return item.ladder; }), {
           labels: named.map(function (item) { return item.letter; })
@@ -300,7 +300,7 @@
         ? named[0] : named[1];
       return {
         prompt: App.i18n.t('gen.steeperRamp'),
-        hint: App.i18n.t('gen.socraticSteeperRamp'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSteeperRamp', { elegida: chosen }); },
         explanation: App.i18n.t('gen.steeperRampExplanation'),
         visual: rampPairHtml(named),
         visualAria: rampPairAria(named),
@@ -319,7 +319,7 @@
       var l = App.utils.drawRound(nv.id, DATA.ladders.filter(function (x) { return x.run > 0; }));
       return {
         prompt: App.i18n.t('gen.ladderSide'),
-        hint: App.i18n.t('gen.socraticLadderSide'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticLadderSide', { elegida: chosen }); },
         visual: '<div class="tri-stage">' + laddersSvg([l], {}) + '</div>',
         visualAria: App.i18n.t('gen.ladderAria'),
         legend: App.i18n.t('gen.ladderSideHint'),
@@ -358,7 +358,7 @@
       }
       return {
         prompt: App.i18n.t('gen.ladderTaller'),
-        hint: App.i18n.t('gen.socraticLadderTaller'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticLadderTaller', { elegida: chosen }); },
         visual: '<div class="tri-stage">' + laddersSvg(byRun, {
           labels: named.map(function (n) { return n.letter; }),
           guide: true

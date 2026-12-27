@@ -96,7 +96,7 @@
         visual: ladderHtml(ladder, pair[0], pair[1]),
         visualAria: App.i18n.t('gen.ladderAria', { big: unitName(pair[0]), small: unitName(pair[1]) }),
         legend: App.i18n.t('gen.stepsHint'),
-        hint: App.i18n.t('gen.socraticSteps'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticSteps', { elegida: chosen }); },
         /* Counting the rungs instead of the gaps between them gives one
            too many, which is the mistake a ladder actually produces. */
         options: threeNumbers(steps, [steps + 1, steps - 1])
@@ -114,7 +114,7 @@
         visual: ladderHtml(ladder, pair[0], pair[1]),
         visualAria: App.i18n.t('gen.ladderAria', { big: unitName(pair[0]), small: unitName(pair[1]) }),
         legend: App.i18n.t('gen.factorHint'),
-        hint: App.i18n.t('gen.socraticFactor'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticFactor', { elegida: chosen }); },
         /* Multiplying by ten times the number of steps, instead of by ten
            once per step, is the real confusion here. */
         options: threeNumbers(answer, [10 * steps, factorFor(steps + 1)],
@@ -136,7 +136,7 @@
         visual: ladderHtml(ladder, pair[0], pair[1]),
         visualAria: App.i18n.t('gen.ladderAria', { big: unitName(pair[0]), small: unitName(pair[1]) }),
         legend: App.i18n.t('gen.convertHint'),
-        hint: App.i18n.t('gen.socraticConvert'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticConvert', { elegida: chosen }); },
         /* One step too many or too few is what actually goes wrong. */
         options: threeNumbers(answer,
           [n * factorFor(steps + 1), n * factorFor(steps - 1)], unitPlural(pair[1]))
@@ -151,7 +151,7 @@
         prompt: item.question,
         visual: '<div class="measure-picto" aria-hidden="true">' + group.picto + '</div>' +
           '<p class="measure-text">' + item.q + '</p>' + ej,
-        hint: App.i18n.t('gen.socraticMeasures'),
+        hint: function (chosen) { return App.i18n.t('gen.socraticMeasures', { elegida: chosen }); },
         options: App.utils.shuffle([{ html: item.r, correct: true }].concat(
           item.falsas.map(function (f) { return { html: f, correct: false }; })
         ))

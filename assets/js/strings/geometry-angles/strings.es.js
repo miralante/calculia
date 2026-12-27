@@ -51,7 +51,7 @@
     endSummary: 'Has resuelto {n} preguntas de {activity}. Ahora tienes {stars} {starsWord}.',
     correctExplanation: '✅ ¡Correcto! La respuesta es: ',
     incorrectExplanationA: '❌ Mira: la respuesta correcta es ',
-    hint: '🤔 «{elegida}» no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
+    hint: '🤔 {elegida} no es la respuesta. Piensa con calma y mira otra vez la pregunta.',
     reinforceTitle: 'Refuerzo',
     reinforceIntro: 'Vamos a repetir las {n} preguntas que has fallado hasta acertarlas todas.',
     /* El nombre de verdad, con su explicación en palabras de todos los
@@ -100,11 +100,11 @@
          todas las preguntas, así que no decía nada. Estas no dan la
          respuesta —dan la estrategia—, que es lo que distingue una
          pista socrática de un spoiler. */
-      socraticProtractor: '🤔 «{elegida}» no es la medida del brazo. Mira en qué número cae el brazo.',
-      socraticClock: '🤔 «{elegida}» no es el camino corto. Cuenta las marcas, de una en una.',
-      socraticAngleKind: '🤔 «{elegida}» no es el tipo de ángulo. Compáralo con la esquina recta.',
-      socraticEqualSides: '🤔 «{elegida}» no cuenta bien los lados iguales. Cuenta los lados con la misma marca.',
-      socraticFigureName: '🤔 «{elegida}» no es el nombre de la figura. Cuenta primero los lados iguales.'
+      socraticProtractor: '🤔 {elegida} no es la medida del brazo. Mira en qué número cae el brazo.',
+      socraticClock: '🤔 {elegida} no es el camino corto. Cuenta las marcas, de una en una.',
+      socraticAngleKind: '🤔 {elegida} no es el tipo de ángulo. Compáralo con la esquina recta.',
+      socraticEqualSides: '🤔 {elegida} no cuenta bien los lados iguales. Cuenta los lados con la misma marca.',
+      socraticFigureName: '🤔 {elegida} no es el nombre de la figura. Cuenta primero los lados iguales.'
     },
     transfer: 'Te servirá para entender las esquinas de una puerta. También para ubicarte en un mapa.'
   }, 'es');

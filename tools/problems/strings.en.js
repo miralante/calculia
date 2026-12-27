@@ -111,7 +111,7 @@
     endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
     correctExplanation: '✅ Correct! The answer is: ',
     incorrectExplanationA: '❌ Look: the correct answer is ',
-    hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
+    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     reinforceTitle: 'Reinforcement',
     reinforceIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     op: {
@@ -136,10 +136,10 @@
          ("Try again…") was the same for all of them, so it said nothing.
          These say what to look at in this question's picture and never
          give the answer away. */
-      socraticChooseOp: '🤔 «{elegida}» is not the right operation. Do the groups join, or does some piece leave?',
-      socraticSolveAdd: '🤔 «{elegida}» is not the total. Join the two groups of pieces and count them all.',
-      socraticSolveSub: '🤔 «{elegida}» counts pieces that are gone. Count only the ones that are not crossed out.',
-      socraticTwoStep: '🤔 «{elegida}» is not what is left at the end. Count after both changes in the problem.'
+      socraticChooseOp: '🤔 {elegida} is not the right operation. Do the groups join, or does some piece leave?',
+      socraticSolveAdd: '🤔 {elegida} is not the total. Join the two groups of pieces and count them all.',
+      socraticSolveSub: '🤔 {elegida} counts pieces that are gone. Count only the ones that are not crossed out.',
+      socraticTwoStep: '🤔 {elegida} is not what is left at the end. Count after both changes in the problem.'
     },
     problem: {
       garden: 'There are {a} flowers in the garden. You plant {b} more flowers. Then you plant {c} more.',

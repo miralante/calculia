@@ -48,7 +48,7 @@
     endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
     explicacionCorrecta: '✅ Correct! The answer is: ',
     explicacionIncorrectaA: '❌ Look: the correct answer is ',
-    hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
+    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     refuerzoTitulo: 'Reinforcement',
     refuerzoIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     leyendaUnidadesTxt: 'ones',
@@ -184,10 +184,10 @@
     groupsHintPrefix: '💡 ',
     groupsWrongPrefix: 'The answer is: ',
 
-    hintDigitValue: '«{elegida}» is not the value of that digit. Look at its colour: each colour is a group.',
-    hintWhichGroup: '«{elegida}» is not the group you are looking for. Think how many groups fit in the number.',
-    hintDozen: '«{elegida}» is not a dozen: remember, a dozen is twelve.',
-    hintHowMany: '«{elegida}» is not the total. Count the groups and multiply by what each one is worth.',
+    hintDigitValue: '{elegida} is not the value of that digit. Look at its colour: each colour is a group.',
+    hintWhichGroup: '{elegida} is not the group you are looking for. Think how many groups fit in the number.',
+    hintDozen: '{elegida} is not a dozen: remember, a dozen is twelve.',
+    hintHowMany: '{elegida} is not the total. Count the groups and multiply by what each one is worth.',
 
     groupsTransfer: 'Counting in groups helps with eggs, boxes and money.',
     level: { a1: 'Add 1', a2: 'Take away 1', a3: 'Add 10', a4: 'Take away 10', a5: 'Add 5', a6: 'Take away 5', a7: 'Join tens and units', a8: 'Take the units off', a9: 'Add and make a new ten', a10: 'Subtract by breaking a ten', r10: 'Subtract up to 10', r20: 'Subtract up to 20', k1: 'Doubles', k2: 'Add 10', k3: 'Add 100', k4: 'Add 1,000', k5: 'Subtract 10', k6: 'Subtract 100', k7: 'Subtract 1,000', k8: 'Multiply by 10', k9: 'Multiply by 100' },
@@ -215,13 +215,13 @@
       doublesHint: 'The two numbers are the same. It is a double.',
       pistaDecenas: 'Only the green digit changes: the tens.',
       tensHint: 'Only the green digit changes: the tens.',
-      hintDecenas: '«{elegida}» changes more than it should. Only the green digit changes: the tens.',
+      hintDecenas: 'Only the green digit changes: the tens.',
       pistaCentenas: 'Only the purple digit changes: the hundreds.',
       hundredsHint: 'Only the purple digit changes: the hundreds.',
-      hintCentenas: '«{elegida}» changes more than it should. Only the purple digit changes: the hundreds.',
+      hintCentenas: 'Only the purple digit changes: the hundreds.',
       pistaMiles: 'Only the thousands digit changes.',
       thousandsHint: 'Only the thousands digit changes.',
-      hintMiles: '«{elegida}» changes more than it should. Only the thousands digit changes.',
+      hintMiles: 'Only the thousands digit changes.',
       sumaGrandeEnunciado: 'How much is {n} + {suma}?',
       bigAddPrompt: 'How much is {n} + {suma}?',
       restaGrandeEnunciado: 'How much is {n} − {resta}?',
@@ -236,16 +236,16 @@
          ("Try again…") was the same for all of them, so it said nothing.
          These say what to look at in the picture or the sum for this
          question and never give the answer away. */
-      socraticAnchor: '🤔 «{elegida}» does not count what moves well. Look at the bar of ten and count.',
-      socraticPlaceAdd: '🤔 «{elegida}» does not place the tens well. The loose ones go at the end of the bar.',
-      socraticPlaceSub: '🤔 «{elegida}» is not what is left of the ten. Take away the loose units that go. What is left is the ten.',
-      socraticCarry: '🤔 «{elegida}» does not count the loose ones well. Ten loose ones make a new bar.',
-      socraticBorrow: '🤔 «{elegida}» does not come from the broken bar. Break the bar into ten loose ones and take from them.',
-      socraticRestar: '🤔 «{elegida}» is not what is left. What is not crossed out is the answer.',
-      socraticDoubles: '🤔 «{elegida}» does not add the two groups. They are equal: put them together and count.',
-      socraticSumLarge: '🤔 «{elegida}» changes more digits than it should. Only the purple digit changes.',
-      socraticSubtractLarge: '🤔 «{elegida}» takes down more digits than it should. Only the purple digit goes down.',
-      socraticMultiplyLarge: '🤔 «{elegida}» changes too many digits. When you multiply, only the purple one and the zeros change.'
+      socraticAnchor: '🤔 {elegida} does not count what moves well. Look at the bar of ten and count.',
+      socraticPlaceAdd: '🤔 {elegida} does not place the tens well. The loose ones go at the end of the bar.',
+      socraticPlaceSub: '🤔 {elegida} is not what is left of the ten. Take away the loose units that go. What is left is the ten.',
+      socraticCarry: '🤔 {elegida} does not count the loose ones well. Ten loose ones make a new bar.',
+      socraticBorrow: '🤔 {elegida} does not come from the broken bar. Break the bar into ten loose ones and take from them.',
+      socraticRestar: '🤔 {elegida} is not what is left. What is not crossed out is the answer.',
+      socraticDoubles: '🤔 {elegida} does not add the two groups. They are equal: put them together and count.',
+      socraticSumLarge: '🤔 {elegida} changes more digits than it should. Only the purple digit changes.',
+      socraticSubtractLarge: '🤔 {elegida} takes down more digits than it should. Only the purple digit goes down.',
+      socraticMultiplyLarge: '🤔 {elegida} changes too many digits. When you multiply, only the purple one and the zeros change.'
     },
     transfer: 'It helps you know how much is left or missing. It also helps you work things out without a calculator.'
   }, 'en');

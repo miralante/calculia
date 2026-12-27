@@ -445,9 +445,11 @@
     if (p.type === 'set') key = 'setHint';
     else if (p.type === 'elapsed') key = 'elapsedHint';
     else key = 'convertHint';
-    /* Only a picked option names «{elegida}»; a clock set by hand has no label. */
+    /* Only a picked option is named in the hint ({elegida}); a clock set by hand has no label. */
     var picked = btn && btn.classList.contains('option-btn') ? btn.textContent : '';
-    explanationEl.textContent = App.feedback.hintText(App.i18n.t(key), picked);
+    explanationEl.textContent = App.feedback.hintText(function (chosen) {
+      return App.i18n.t(key, { elegida: chosen });
+    }, picked);
     explanationWrap.classList.remove('hidden');
   }
 

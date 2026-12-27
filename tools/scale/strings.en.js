@@ -70,7 +70,7 @@
     },
     endSummary: 'You answered {n} questions in {activity}. You now have {stars} {starsWord}.',
     btnMenu: 'Back to the start',
-    hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
+    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
 
     gen: {
       /* --- reading and the tools: the same reading, three vessels --- */
@@ -110,11 +110,11 @@
          five questions. These say what to look at in THIS instrument or
          plan, and never give the measure: they give the way of getting
          to it. */
-      socraticRead: '🤔 «{elegida}» is not the reading. Count the little marks up to the one it points to.',
-      socraticStep: '🤔 «{elegida}» does not share the space well. Divide the space between all the little marks.',
-      socraticSteps: '🤔 «{elegida}» is not the number of steps. Count the marks the pencil passes, one by one.',
-      socraticPlanToReal: '🤔 «{elegida}» is not the real distance. Look at the scale above and count the centimetres.',
-      socraticRealToPlan: '🤔 «{elegida}» is not what it measures on the map. Think how many centimetres fit in that distance.'
+      socraticRead: '🤔 {elegida} is not the reading. Count the little marks up to the one it points to.',
+      socraticStep: '🤔 {elegida} does not share the space well. Divide the space between all the little marks.',
+      socraticSteps: '🤔 {elegida} is not the number of steps. Count the marks the pencil passes, one by one.',
+      socraticPlanToReal: '🤔 {elegida} is not the real distance. Look at the scale above and count the centimetres.',
+      socraticRealToPlan: '🤔 {elegida} is not what it measures on the map. Think how many centimetres fit in that distance.'
     },
 
     transfer: 'It helps you read a recipe, a map or the water meter.'

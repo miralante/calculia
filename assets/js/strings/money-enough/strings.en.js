@@ -49,7 +49,7 @@
     endSummary: 'You solved {n} questions of {activity}. You now have {stars} {starsWord}.',
     explicacionCorrecta: '✅ Correct! The answer is: ',
     explicacionIncorrectaA: '❌ Look: the correct answer is ',
-    hint: '🤔 «{elegida}» is not the answer. Think calmly and look at the question again.',
+    hint: '🤔 {elegida} is not the answer. Think calmly and look at the question again.',
     refuerzoTitulo: 'Reinforcement',
     refuerzoIntro: "Let's repeat the {n} questions you missed until you get them all right.",
     leyendaEurosTxt: 'euros',
@@ -90,11 +90,11 @@
          type, and each one says what to look at in the money on screen:
          the single old sentence ("Try again. Think calmly.") was the same
          for all of them. They give the strategy, never the answer. */
-      socraticPrice: '🤔 «{elegida}» is not the price written. Read it in euros and cents.',
-      socraticComparePrices: '🤔 «{elegida}» does not compare the two prices. Look at both prices and compare them.',
-      socraticOneEnough: '🤔 «{elegida}» does not compare the money well. See how much you have and how much it costs.',
-      socraticTwoEnough: '🤔 «{elegida}» does not add the two prices well. Add them and compare them with your money.',
-      socraticChange: '🤔 «{elegida}» is not the change. Look at how much you pay and how much it costs.'
+      socraticPrice: '🤔 {elegida} is not the price written. Read it in euros and cents.',
+      socraticComparePrices: '🤔 {elegida} does not compare the two prices. Look at both prices and compare them.',
+      socraticOneEnough: '🤔 {elegida} does not compare the money well. See how much you have and how much it costs.',
+      socraticTwoEnough: '🤔 {elegida} does not add the two prices well. Add them and compare them with your money.',
+      socraticChange: '🤔 {elegida} is not the change. Look at how much you pay and how much it costs.'
     },
     transfer: 'It helps you know whether you have enough money. It also helps you count change.'
   }, 'en');
