@@ -9,6 +9,10 @@ const { test, expect } = require('./playwright.js');
 
 const PAGES = ['tools/parity-group-basic/', 'tools/parity-group-big/'];
 
+/* The next round comes by itself 1.6 s after the last number. The limit is far above that because a
+   loaded computer delays the page's timers; a round that never comes still fails. */
+const ROUND_TIMEOUT = 20000;
+
 /* Fails the test on any console error or uncaught exception of the page. */
 function watchErrors(page) {
   const errors = [];
@@ -46,22 +50,22 @@ test.describe('parity: the sets game runs ten rounds with a progress bar', () =>
       await expect(page.locator('#progressText')).toHaveText('1 / 10');
       await expect(page.locator('#agrupaTray .order-tile')).toHaveCount(8);
       await placeRound(page);
-      await expect(page.locator('#progressText')).toHaveText('2 / 10', { timeout: 6000 });
+      await expect(page.locator('#progressText')).toHaveText('2 / 10', { timeout: ROUND_TIMEOUT });
       await expect(page.locator('#agrupaTray .order-tile')).toHaveCount(8);
       expect(errors).toEqual([]);
     });
 
     test(`${url}: the tenth round ends on the achievement screen`, async ({ page }) => {
-      test.setTimeout(180000);
+      test.setTimeout(240000);
       const errors = watchErrors(page);
       await page.goto(url);
       for (let round = 1; round <= 9; round++) {
-        await expect(page.locator('#progressText')).toHaveText(`${round} / 10`);
+        await expect(page.locator('#progressText')).toHaveText(`${round} / 10`, { timeout: ROUND_TIMEOUT });
         await placeRound(page);
       }
-      await expect(page.locator('#progressText')).toHaveText('10 / 10', { timeout: 6000 });
+      await expect(page.locator('#progressText')).toHaveText('10 / 10', { timeout: ROUND_TIMEOUT });
       await placeRound(page);
-      await expect(page.getByRole('button', { name: 'A por más' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'A por más' })).toBeVisible({ timeout: ROUND_TIMEOUT });
       expect(errors).toEqual([]);
     });
   }
