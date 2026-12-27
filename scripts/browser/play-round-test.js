@@ -1,0 +1,99 @@
+'use strict';
+
+/* Browser test of the activities on the shared round (assets/js/play-round.js). Each one is played for a
+   whole round, missing the first try of every item, and it must:
+     - reach the achievement screen, with no script error on the way;
+     - start every item clean: nothing of the item before is left on the screen;
+     - give one star for each item done;
+     - save one finished round.
+   Run with: node scripts/browser/play-round-test.js */
+
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
+const { startServer } = require('../dev/serve.js');
+
+/* Runs in the page: plays from the start screen to the achievement screen. The mechanic of each page
+   says how to do a wrong try, how to finish the item and what must be empty when an item starts. */
+async function playRound(slug) {
+  const $ = (selector) => document.querySelector(selector);
+  const all = (selector) => [...document.querySelectorAll(selector)];
+  const visible = (el) => !!el && el.offsetParent !== null;
+  const pause = () => new Promise((done) => setTimeout(done, 0));
+  /* «Entendido»: the one button of the pause, wherever the help is. */
+  const acknowledge = async () => {
+    const button = all('.btn-got-it').find(visible);
+    if (button) button.click();
+    await pause();
+  };
+  const tryEach = async (selector) => {
+    for (let guard = 0; guard < 60 && !visible($('#btnNext')); guard += 1) {
+      const buttons = all(selector).filter((button) => visible(button) && !button.disabled);
+      if (!buttons.length) return;
+      buttons[guard % buttons.length].click();
+      await acknowledge();
+    }
+  };
+  const mechanics = {
+    puzzle: {
+      dirty: () => all('.puzzle-slot.filled').length,
+      finish: async () => {
+        for (let guard = 0; guard < 400 && !visible($('#btnNext')); guard += 1) {
+          const slot = all('.puzzle-slot:not(.filled)')[0];
+          const pieces = all('.act-piece');
+          pieces[guard % pieces.length].click();
+          slot.click();
+          await acknowledge();
+        }
+      }
+    },
+    stories: {
+      dirty: () => all('#sequence .act-slot').filter((slot) => slot.textContent).length,
+      finish: () => tryEach('#available .vineta:not(.colocada)')
+    },
+    clock: {
+      open: () => { all('#modes button')[1].click(); $('#learnStart').click(); },
+      dirty: () => all('#options .correct, #options .encourage').length,
+      finish: () => tryEach('#options .option-btn')
+    }
+  };
+  const mechanic = mechanics[slug];
+  const problems = [];
+  const stars = () => (JSON.parse(localStorage.getItem('calculia:' + slug) || '{}').stars || 0);
+  if (mechanic.open) mechanic.open(); else $('#btnStart').click();
+  let items = 0;
+  while (visible($('#screenTest')) && items < 40) {
+    await pause();
+    if (mechanic.dirty()) problems.push('item ' + (items + 1) + ' starts with something of the one before');
+    await mechanic.finish();
+    items += 1;
+    if (!visible($('#btnNext'))) { problems.push('item ' + items + ' cannot be finished'); break; }
+    if (stars() !== items) problems.push('item ' + items + ' leaves ' + stars() + ' stars');
+    $('#btnNext').click();
+  }
+  const saved = JSON.parse(localStorage.getItem('calculia:' + slug) || '{}');
+  if (saved.completedRounds !== 1) problems.push('the round does not end: ' + (saved.completedRounds || 0) + ' finished rounds');
+  return { items, problems };
+}
+
+async function main() {
+  const server = await startServer(0);
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const browser = await chromium.launch({ args: ['--mute-audio'] });
+  let failures = 0;
+  for (const slug of ['puzzle', 'stories', 'clock']) {
+    const context = await browser.newContext({ serviceWorkers: 'block' });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (error) => errors.push('script error: ' + error.message));
+    await page.goto(base + '/tools/' + slug + '/', { waitUntil: 'load' });
+    const { items, problems } = await page.evaluate(playRound, slug);
+    const found = errors.concat(problems);
+    if (found.length) failures += 1;
+    console.log((found.length ? 'fail ' : 'ok ') + slug + ': ' + items + ' items' + found.slice(0, 5).map((text) => '\n  ' + text).join(''));
+    await context.close();
+  }
+  await browser.close();
+  server.close();
+  if (failures) process.exitCode = 1;
+}
+
+main().catch((error) => { console.error(error); process.exit(1); });

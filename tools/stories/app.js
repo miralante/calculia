@@ -33,6 +33,7 @@
   function render(item) {
     story = item;
     nextExpected = 0;
+    slots = [];
     attempts = 0;
     storyTitleEl.textContent = App.i18n.t('historia.' + story.id);
 
