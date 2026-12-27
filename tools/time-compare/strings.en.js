@@ -13,10 +13,6 @@
     instructionIntro: 'Read the explanation.',
     btnMenu: 'Back to start',
 
-    ui: {
-      realLabel: 'Real-life examples'
-    },
-
     /* Explanation in slides with a drawing. */
     intro: {
       1: { title: 'Which lasts longer?', text: 'Change everything to the same unit. For example: 2 hours are 120 minutes, more than 90 minutes.' },

@@ -558,14 +558,15 @@
     } else {
       removeNode('#introCard');
     }
+    }
+    /* Also without an explanation: the buttons of the test carry data-i18n. */
     App.i18n.apply();
     /* The button under the examples can name its own text (realContinueKey). When it names one it
        leads to a sub-stage (the reminder), so it is secondary: CLAUDE.md, carousel rule. */
-    if (config.realContinueKey) {
+    if (ctx.explains && config.realContinueKey) {
       var realContinue = $('#realContinue');
       realContinue.textContent = t(config.realContinueKey);
       realContinue.className = 'btn btn-secondary';
-    }
     }
     ctx.paintStars();
 

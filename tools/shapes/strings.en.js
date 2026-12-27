@@ -61,7 +61,6 @@
     ui: {
       seeReal: 'See it in real life',
       realLabel: 'Shapes are all around us',
-      newRound: 'New round →',
       hint: '🤔 Try again. Look at the picture calmly.',
       menuInstruction: 'Choose what you want to practise.',
       menuTitle: 'Shapes and solids',

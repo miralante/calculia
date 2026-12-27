@@ -7,6 +7,7 @@
   'use strict';
 
   App.i18n.register({
+    "indexAria": "Contents of this page",
     "footerActivities": "Go to the activities",
     "pageTitle": "Data protection",
     "tagline": "No registration. No cookies. No analytics.",

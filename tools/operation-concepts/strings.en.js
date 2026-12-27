@@ -11,7 +11,6 @@
     btnMenu: 'Back to start',
 
     ui: {
-      menuInstruction: 'Choose what you want to practise',
       hintPrefix: '',
       wrongPrefix: '❌ Look: ',
       rightPrefix: '✅ Correct! ',
@@ -73,11 +72,9 @@
       pack: 'Package {n}',
       shelf: 'Shelf {n}',
       box: 'Box {n}',
-      roundDone: 'You finished the round: {n} of {total} right the first time. You now have {stars} {starsWord}.',
       otherOps: '← Other operations',
       realTitle: 'It is used in real life:',
       introTitle: 'This is how it works',
-      realLabel: 'Real-life examples',
       visualAria: 'A drawing with dots or shapes that shows the operation.',
       groupsOf: '{g} groups of {e}',
       remainder: 'remainder {r}'

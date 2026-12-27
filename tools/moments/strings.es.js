@@ -13,8 +13,6 @@
     instructionIntro: 'Lee la explicación.',
     btnMenu: 'Volver al inicio',
 
-    ui: { realLabel: 'Ejemplos de la vida real' },
-
     /* Explicación en slides con dibujo: una por parte del día. */
     intro: {
       1: { title: 'Por la mañana', text: 'Es desde que te levantas hasta la comida. El desayuno y el colegio son por la mañana.' },

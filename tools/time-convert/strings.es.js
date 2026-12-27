@@ -13,7 +13,6 @@
     title: '🔁 Cambia de unidad',
     instructionIntro: 'Lee la explicación.',
     ui: {
-      realLabel: 'Ejemplos de la vida real',
       hintPrefix: '',
       wrongPrefix: '❌ Mira: ',
       rightPrefix: '✅ ¡Correcto! ',

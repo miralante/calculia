@@ -15,7 +15,6 @@
 
     ui: {
       visualAria: 'Dibujo con números u objetos que muestra los saltos al contar.',
-      realLabel: 'Ejemplos de la vida real',
       multiplesOf: 'Al contar de {n} en {n}:',
       hintPrefix: '',
       wrongPrefix: '❌ Mira: ',

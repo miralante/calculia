@@ -13,10 +13,6 @@
     instructionIntro: 'Read the explanation.',
     btnMenu: 'Back to start',
 
-    ui: {
-      realLabel: 'Real-life examples'
-    },
-
     /* Explanation in slides with a drawing. */
     intro: {
       1: { title: 'How long does it take?', text: 'Some things last seconds, others minutes, hours or days.' },

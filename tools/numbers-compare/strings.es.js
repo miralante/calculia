@@ -180,7 +180,7 @@
       signGreater: 'es más grande que',
       signEqual: 'es igual a',
       bloquesEnunciado: '¿Qué número forman los bloques?',
-      bloquesVisualAria: 'Bloques: {texto}',
+      bloquesVisualAria: 'Bloques: {text}',
       counterHint: 'Pulsa para sumar o restar. Mira cómo cambian las cifras y los grupos (unidades, decenas, centenas, miles…).',
       counterAudioAria: 'Leer el número en voz alta',
       counterResetLabel: '🔄 Empezar en 0',

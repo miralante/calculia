@@ -7,6 +7,8 @@
   'use strict';
 
   App.i18n.register({
+    docTitle: 'Cálculo y razonamiento lógico a tu ritmo',
+    partsNavAria: 'Ir a un bloque',
     suiteBy: 'Una app de',
     "title": "Calculia",
     "saludo": "Hola. ¿Qué quieres hacer hoy?",

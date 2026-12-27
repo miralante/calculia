@@ -7,6 +7,8 @@
   'use strict';
 
   App.i18n.register({
+    numberInputAria: 'Type the number',
+    heardInputAria: 'Type the number you heard',
     title: '🔢 The numbers',
     instructionMenu: 'Choose what you want to practise',
     expoInstruction: 'Before you play, read the explanation.',
@@ -211,7 +213,7 @@
       signGreater: 'is bigger than',
       signEqual: 'is equal to',
       bloquesEnunciado: 'What number do the blocks make?',
-      bloquesVisualAria: 'Blocks: {texto}',
+      bloquesVisualAria: 'Blocks: {text}',
       counterHint: 'Tap to add or subtract. Watch how the digits and the groups (ones, tens, hundreds, thousands…) change.',
       counterAudioAria: 'Read the number aloud',
       counterResetLabel: '🔄 Start at 0',

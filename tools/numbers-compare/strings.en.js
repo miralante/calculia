@@ -181,7 +181,7 @@
       signGreater: 'is bigger than',
       signEqual: 'is equal to',
       bloquesEnunciado: 'What number do the blocks make?',
-      bloquesVisualAria: 'Blocks: {texto}',
+      bloquesVisualAria: 'Blocks: {text}',
       counterHint: 'Tap to add or subtract. Watch how the digits and the groups (ones, tens, hundreds, thousands…) change.',
       counterAudioAria: 'Read the number aloud',
       counterResetLabel: '🔄 Start at 0',

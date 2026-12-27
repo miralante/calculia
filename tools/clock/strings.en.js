@@ -12,7 +12,7 @@
     instruction: 'Look at the clock. Choose the right time.',
     modesTitle: 'Choose an activity',
     whatTime: 'What time is it?',
-    clockAria: 'Clock: {texto}',
+    clockAria: 'Clock: {text}',
     endSummary: 'You won {n} {nWord}. Now you have {stars} {starsWord}.',
     btnMenu: 'Back to start',
     learnTitle: 'How to read the clock',

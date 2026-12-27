@@ -14,7 +14,6 @@
 
     ui: {
       visualAria: 'Drawing of numbers or objects that shows the jumps when counting.',
-      realLabel: 'Real-life examples',
       multiplesOf: 'Counting up by {n}:',
       hintPrefix: '',
       wrongPrefix: '❌ Look: ',

@@ -275,11 +275,9 @@
   function refreshWrong(lastGap) {
     wrongGaps = placed.filter(function (p) { return case_.gaps.indexOf(p) === -1; });
     var wrongNow = lastGap !== null && wrongGaps.indexOf(lastGap) !== -1;
-    /* Socratic hint: how many digits are to the right of the gap, and
-       where the right gaps are. It does not name the gap itself. */
-    var digitsToRight = String(case_.n).length - 1 - lastGap;
+    /* Socratic hint: where the right gaps are. It does not name the gap itself. */
     $('#feedback').textContent = wrongNow
-      ? t('pointsWrongPlace') + ' ' + t('pointsWrongHint').replace('{k}', digitsToRight)
+      ? t('pointsWrongPlace') + ' ' + t('pointsWrongHint')
       : '';
   }
 

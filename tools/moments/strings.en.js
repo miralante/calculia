@@ -13,8 +13,6 @@
     instructionIntro: 'Read the explanation.',
     btnMenu: 'Back to start',
 
-    ui: { realLabel: 'Real-life examples' },
-
     /* Explanation in slides with a drawing: one per part of the day. */
     intro: {
       1: { title: 'In the morning', text: 'It is from when you get up until lunch. Breakfast and school are in the morning.' },

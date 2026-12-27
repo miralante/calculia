@@ -20,7 +20,6 @@
       realLabel: 'Los primos y los compuestos están en la vida diaria',
       hint: '🤔 Prueba otra vez. ¿Se puede repartir sin que sobre nada?',
       product: '{k} × {d} = {m}',
-      hintPrefix: '💡 ',
       wrongPrefix: '❌ Mira: ',
       rightPrefix: '✅ ¡Correcto! '
     },

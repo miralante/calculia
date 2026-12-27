@@ -103,10 +103,6 @@
     oneLeftWord: 'uno que sobra',
 
     /* Menú de Pares e impares: sus dos actividades. */
-    /* The line under the header of the menu. */
-    ui: {
-      menuInstruction: 'Elige qué quieres practicar'
-    },
 
     group: {
       /* The activity's own name: the title of its page (the subactivity goes to the subtitle). */

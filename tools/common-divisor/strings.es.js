@@ -15,7 +15,6 @@
 
     ui: {
       visualAria: 'Dibujo con objetos que muestra el reparto.',
-      realLabel: 'Ejemplos de la vida real',
       share: 'Caben {g} grupos iguales. En cada grupo hay {x} y {y}.',
       tiles: 'Suelo de {a} × {b} cm. Baldosas de {g} × {g} cm.',
       divisorsOf: 'Números que caben exacto en {n}:',

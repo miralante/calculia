@@ -14,7 +14,6 @@
 
     ui: {
       visualAria: 'Drawing of objects that shows the sharing.',
-      realLabel: 'Real-life examples',
       share: 'There are {g} equal groups. In each group there are {x} and {y}.',
       tiles: 'Floor of {a} × {b} cm. Tiles of {g} × {g} cm.',
       divisorsOf: 'Numbers that fit exactly into {n}:',

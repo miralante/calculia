@@ -13,10 +13,6 @@
     instructionIntro: 'Lee la explicación.',
     btnMenu: 'Volver al inicio',
 
-    ui: {
-      realLabel: 'Ejemplos de la vida real'
-    },
-
     /* Explicación en slides con dibujo. */
     intro: {
       1: { title: '¿Cuál dura más?', text: 'Para comparar, pasa todo a la misma unidad. Por ejemplo: 2 horas son 120 minutos. Eso es más que 90 minutos.' },

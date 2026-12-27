@@ -14,11 +14,9 @@
     btnMenu: 'Volver al inicio',
 
     ui: {
-      realLabel: 'Ejemplos de la vida real',
       hintPrefix: '',
       wrongPrefix: '❌ Mira: ',
       rightPrefix: '✅ ¡Correcto! ',
-      reviewRule: 'Repasar la regla',
       backToPractice: 'Volver a la práctica →',
       roundDone: 'Has terminado la ronda: {n} de {total} a la primera. Tienes {stars} ⭐.'
     },

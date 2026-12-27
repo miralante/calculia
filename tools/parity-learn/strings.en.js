@@ -114,10 +114,6 @@
     parityTransfer: 'Knowing if a number is even or odd helps you share things out. It also helps you take turns.',
 
     /* Even and odd menu: its two activities. */
-    /* The line under the header of the menu. */
-    ui: {
-      menuInstruction: 'Choose what to practise'
-    },
 
     group: {
       conoce: { name: 'Learn about even and odd numbers', detail: 'Look at the dots: one left alone or all paired up?' },

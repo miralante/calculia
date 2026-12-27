@@ -14,11 +14,9 @@
     btnMenu: 'Back to start',
 
     ui: {
-      realLabel: 'Real-life examples',
       hintPrefix: '',
       wrongPrefix: '❌ Look: ',
       rightPrefix: '✅ Correct! ',
-      reviewRule: 'Review the rule',
       backToPractice: 'Back to practice →',
       roundDone: 'Round finished: {n} of {total} right the first time. You have {stars} ⭐.'
     },

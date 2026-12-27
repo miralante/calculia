@@ -13,10 +13,6 @@
     instructionIntro: 'Lee la explicación.',
     btnMenu: 'Volver al inicio',
 
-    ui: {
-      realLabel: 'Ejemplos de la vida real'
-    },
-
     /* Explicación en slides con dibujo. */
     intro: {
       1: { title: '¿Cuánto tarda?', text: 'Hay cosas que duran segundos, otras minutos, otras horas y otras días.' },

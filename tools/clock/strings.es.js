@@ -12,7 +12,7 @@
     instruction: 'Mira el reloj. Elige la hora correcta.',
     modesTitle: 'Elige una actividad',
     whatTime: '¿Qué hora es?',
-    clockAria: 'Reloj: {texto}',
+    clockAria: 'Reloj: {text}',
     endSummary: 'Has ganado {n} {nWord}. Ahora tienes {stars} {starsWord}.',
     btnMenu: 'Volver al inicio',
     learnTitle: 'Cómo se lee el reloj',

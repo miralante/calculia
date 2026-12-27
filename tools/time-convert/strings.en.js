@@ -13,7 +13,6 @@
     title: '🔁 Change the unit',
     instructionIntro: 'Read the explanation.',
     ui: {
-      realLabel: 'Real-life examples',
       hintPrefix: '',
       wrongPrefix: '❌ Look: ',
       rightPrefix: '✅ Correct! ',

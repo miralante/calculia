@@ -12,7 +12,6 @@
     btnMenu: 'Volver al inicio',
 
     ui: {
-      menuInstruction: 'Elige qué quieres practicar',
       hintPrefix: '',
       wrongPrefix: '❌ Mira: ',
       rightPrefix: '✅ ¡Correcto! ',
@@ -77,7 +76,6 @@
       otherOps: '← Otras operaciones',
       realTitle: 'Se usa en la vida real:',
       introTitle: 'Así funciona',
-      realLabel: 'Ejemplos de la vida real',
       visualAria: 'Dibujo con puntos o figuras que cuentan la operación.',
       groupsOf: '{g} grupos de {e}',
       remainder: 'resto {r}'

@@ -105,10 +105,6 @@
     oneLeftWord: 'uno que sobra',
 
     /* Menú de Pares e impares: sus dos actividades. */
-    /* The line under the header of the menu. */
-    ui: {
-      menuInstruction: 'Elige qué quieres practicar'
-    },
 
     group: {
       conoce: { name: 'Conoce los pares e impares', detail: 'Mira los puntos: ¿sobra uno o van todos en parejas?' },

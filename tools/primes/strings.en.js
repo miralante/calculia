@@ -20,7 +20,6 @@
       realLabel: 'Primes and composites are in everyday life',
       hint: '🤔 Try again. Can it be shared with nothing left over?',
       product: '{k} × {d} = {m}',
-      hintPrefix: '💡 ',
       wrongPrefix: '❌ Look: ',
       rightPrefix: '✅ Correct! '
     },

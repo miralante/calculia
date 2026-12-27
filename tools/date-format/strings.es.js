@@ -9,7 +9,6 @@
 
   App.i18n.register({
     hubTitle: 'Tiempo y reloj',
-    ui: { realLabel: 'Ejemplos de la vida real' },
     btnMenu: 'Volver al inicio',
     title: '📅 Leer fechas',
     instructionIntro: 'Lee la explicación.',
