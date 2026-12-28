@@ -10,7 +10,7 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const OWN_STEP = ['picker-smoke.js', 'ui-smoke.js', 'progress-bars-test.js'];
+const OWN_STEP = ['ui-smoke.js', 'progress-bars-test.js'];
 const WORKERS = Number(process.env.TEST_WORKERS || 2);
 
 function testsIn(folder, pattern) {
