@@ -461,7 +461,6 @@
   color: var(--color-text-soft);
 }
 
-
 .act-question {
   margin: 0;
   font-size: var(--text-large);
@@ -524,7 +523,6 @@
 /* ============================================================
    Final screen
    ============================================================ */
-.act-transfer { color: var(--color-text-soft); max-width: 480px; }
 
 /* ============================================================
    Responsive: 320 / 375 / 768 / desktop
@@ -536,7 +534,6 @@
   .quiz-shown { font-size: 48px; min-height: 72px; }
   .big-digit { font-size: 64px; }
   .big-word { font-size: var(--text-large); }
-  .big-emoji { font-size: 64px; }
   .queue-member, .queue-pointer { width: 40px; font-size: 1.7rem; }
   .queue-start-spacer, .queue-start.queue-goal { width: 56px; min-width: 56px; }
 }

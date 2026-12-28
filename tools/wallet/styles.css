@@ -3,11 +3,6 @@
    Money is drawn with CSS (no images): round coins in the real euro
    colours and rectangular banknotes. */
 
-.act-difficulty {
-  font-size: var(--text-small);
-  color: var(--color-text-soft, #666);
-}
-
 /* Money marked by the 💡 hint (2nd tap) */
 .sugerida {
   outline: 4px solid var(--mod-razonamiento);

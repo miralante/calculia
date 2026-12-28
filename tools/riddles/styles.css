@@ -13,16 +13,3 @@ main { margin-top: var(--espacio-grande); }
 .card { border-color: var(--mod-razonamiento-suave); }
 
 .act-question { color: var(--color-text-soft); }
-
-.emoji-large { font-size: 96px; }
-
-#screenEnd { padding-top: 48px; }
-
-#screenEnd .btn { align-self: center; min-width: 280px; 
-#screenEnd .act-transfer {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
-}

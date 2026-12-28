@@ -2,11 +2,6 @@
    Colors by place value: blue units, green tens, purple hundreds
    (the cycle repeats every group of 3 digits). Signs are shown in orange. */
 
-.act-difficulty {
-  font-size: var(--text-small);
-  color: var(--color-text-soft, #666);
-}
-
 /* Color-coded digits by place value */
 .pv-number { font-weight: 800; letter-spacing: 2px; }
 .pv-digit--u { color: var(--mod-coordinacion); }   /* blue — units */
@@ -54,16 +49,6 @@
 
 /* Answer options */
 .options .option-btn { text-align: center; font-size: 26px; }
-
-.emoji-large { font-size: 96px; }
-#screenEnd { padding-top: 48px; }
-#screenEnd .btn { align-self: center; min-width: 280px; }
-#screenEnd .act-transfer {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
 
 /* ---- Base-ten pictures: one bar is ten, a loose dot is one ----
    The bar is boxed and laid out 5 + 5 so ten reads as two hands
@@ -139,7 +124,6 @@
 .famoso-equals { color: var(--color-text-soft); font-size: var(--text-large); }
 .famoso-number { font-size: var(--text-large); color: var(--color-text); font-variant-numeric: tabular-nums; }
 
-
 /* --- El menú de pasos --- */
 .detail-card .practice-stars { display: block; margin-top: 4px; }
 .detail-card .practice-done { display: inline-block; }
@@ -205,7 +189,6 @@
    no cabe en 320px de ancho. Este es el único caso en que se
    necesita el texto más pequeño. */
 .quiz-shown--phrase { font-size: var(--texto-titulo); letter-spacing: 1px; }
-
 
 /* ============================================================
    Responsive — 320 / 375 / 768 / desktop

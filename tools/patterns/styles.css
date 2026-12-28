@@ -1,10 +1,5 @@
 /* Patterns — tool-specific styles. Shared styles live in assets/css/. */
 
-.act-difficulty {
-  font-size: var(--text-small);
-  color: var(--color-text-soft, #666);
-}
-
 .card { border-color: var(--mod-razonamiento-suave); margin-top: var(--espacio-grande); }
 
 .serie {
@@ -35,17 +30,4 @@
 .option-symbol {
   text-align: center;
   font-size: 32px;
-}
-
-.emoji-large { font-size: 96px; }
-
-#screenEnd { padding-top: 48px; }
-
-#screenEnd .btn { align-self: center; min-width: 280px; 
-#screenEnd .act-transfer {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
 }

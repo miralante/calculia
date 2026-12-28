@@ -334,6 +334,3 @@
   );
 }
 /* The answer name sits under its figure, not beside it. */
-
-.emoji-large { font-size: 96px; }
-.act-transfer { margin: 8px auto 24px; font-size: 1.1rem; color: var(--color-text-soft, #555); max-width: 480px; }

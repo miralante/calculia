@@ -235,7 +235,6 @@
   transform: translateY(-4px);
 }
 
-
 .act-answer-input {
   font-size: 32px;
   font-weight: 800;
@@ -325,7 +324,6 @@
 
 /* --- Pantalla final de las prácticas de escritura --- */
 
-.act-transfer { color: var(--color-text-soft); max-width: 480px; }
 .contexto, .explanation { color: var(--color-text-soft); }
 
 /* ============================================================
@@ -335,6 +333,5 @@
   .act-card--task { padding: var(--espacio); }
   .number-shown { min-width: 0; width: 100%; font-size: 40px; }
   .act-answer-input { min-width: 0; width: 100%; }
-  .big-emoji { font-size: 64px; }
   .points-tray { flex-direction: row; flex-wrap: wrap; justify-content: center; }
 }

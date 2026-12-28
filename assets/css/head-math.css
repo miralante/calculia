@@ -11,8 +11,6 @@
 .equation { margin: 0; color: var(--mod-razonamiento); font-size: var(--text-large); font-variant-numeric: tabular-nums; }
 .explanation { color: var(--color-text-soft) }
 
-.emoji-large { font-size: 96px; }
-
 /* Option and feedback rules of this activity (kept per page; see scripts/checks/css-drift.js). */
 .option-btn { min-width: 96px; font-size: var(--text-large); font-variant-numeric: tabular-nums; }
 .option-btn:disabled { opacity: 0.45; }

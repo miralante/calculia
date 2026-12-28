@@ -1,11 +1,5 @@
 /* Measures — tool-specific styles. Shared styles live in assets/css/. */
 
-.act-difficulty {
-  font-size: var(--text-small);
-  color: var(--color-text-soft, #666);
-}
-
-#screenLevels h2 { text-align: center; color: var(--mod-razonamiento); }
 #btnBackToMenu { align-self: center; }
 
 /* Color-coded legend text (parts painted / parts total) */
@@ -24,16 +18,6 @@
 
 /* Answer options */
 .options .option-btn { text-align: center; font-size: 26px; }
-
-.emoji-large { font-size: 96px; }
-#screenEnd { padding-top: 48px; }
-#screenEnd .btn { align-self: center; min-width: 280px; }
-#screenEnd .act-transfer {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
 
 /* ---- The ladder of units ----
    Drawn as real steps, each one indented a little more than the one above,

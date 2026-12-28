@@ -622,3 +622,6 @@ button.money:disabled { cursor: default; }
 .card-menu[data-level="4"] > .card-menu-title,
 .card-menu[data-level="5"] > .card-menu-title { font-size: var(--text-small, 1rem); font-weight: 700; }
 /* suite:screen-menu:end */
+
+/* The level of the round, under the progress bar. */
+.act-difficulty { font-size: var(--text-small); color: var(--color-text-soft); }

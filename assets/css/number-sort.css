@@ -12,9 +12,6 @@
   border-color: var(--mod-razonamiento-suave);
 }
 
-
-
-
 /* The title of a slide takes its size from the shared flow
    (assets/css/components.css): it leads the slide and is bigger than its
    text. The min-height that reserved empty lines is gone: it left a hole of
@@ -52,8 +49,6 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
-
-
 
 /* ---- Number chips and the number line (concept slides and questions) ---- */
 .ns-row {
@@ -165,11 +160,7 @@
 :root[data-theme="dark"] .ns-mark-label.ns-neg { fill: #F28B82; }
 :root[data-theme="dark"] .ns-mark.ns-neg { fill: #F28B82; }
 
-
 /* ---- Test sheet: one card per question, checked all at once ---- */
-
-
-
 
 .options.options-row {
   flex-direction: row;
@@ -193,26 +184,10 @@
   font-weight: 800;
 }
 
-
-
-
-
-
-
-
-
-.act-transfer {
-  max-width: 480px;
-  margin: 0 auto;
-  color: var(--color-text-soft);
-  text-align: center;
-}
 .act-difficulty {
   color: var(--mod-razonamiento);
   font-weight: 700;
 }
-
-
 
 /* Fractions as circles (visual kind "pies"): the shaded slices are the
    numerator, the slices are the denominator. */

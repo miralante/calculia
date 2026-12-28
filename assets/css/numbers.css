@@ -2,13 +2,6 @@
    Colors by place value: blue units, green tens, purple hundreds.
    The comma, cents, and signs are shown in orange. */
 
-.act-difficulty {
-  font-size: var(--text-small);
-  color: var(--color-text-soft, #666);
-}
-
-#screenLevels h2 { text-align: center; color: var(--mod-razonamiento); }
-
 /* The colours by place (blue, green, purple), the legend, the signs, the
    empty boxes and the blocks are shared: assets/css/place-value.css. What
    stays here is what only numbers shows: the negative scale and the words. */
@@ -47,16 +40,6 @@
 .option-floor { background: var(--mod-coordinacion-suave); font-weight: 800; }
 .floor-icon { font-size: 18px; }
 .hint-arrow { font-size: 28px; font-weight: 800; text-align: center; }
-
-.emoji-large { font-size: 96px; }
-#screenEnd { padding-top: 48px; }
-#screenEnd .btn { align-self: center; min-width: 280px; }
-#screenEnd .act-transfer {
-  margin: 8px auto 24px;
-  font-size: 1.1rem;
-  color: var(--color-text-soft, #555);
-  max-width: 480px;
-}
 
 /* ============================================================
    Free-exploration counter (numbers/unidades/counter level)
@@ -180,7 +163,6 @@
   font-size: 2.2rem;
   font-weight: 700;
 }
-
 
 /* ============================================================
    Interactive "leer números" (data.js: 'lecturaInput')
