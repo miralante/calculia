@@ -11,8 +11,6 @@
    regla. La hint óptico-simbólica sustituye al audio (este
    módulo no usa TTS). */
 
-.instruction { --suite-instruction-size: var(--text-small); }
-
 .act-difficulty {
   font-size: var(--text-small);
   color: var(--color-text-soft, #666);
