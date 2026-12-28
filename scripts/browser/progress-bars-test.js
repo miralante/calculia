@@ -29,6 +29,7 @@ const TOOLS = path.join(ROOT, 'tools');
 const NAV_TIMEOUT = 15000;
 const SETTLE = 200;
 const MAX_STEPS = 12;
+const WORKERS = 4;
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
@@ -155,17 +156,20 @@ async function main() {
   let failed = 0;
   let withBar = 0;
   try {
-    for (const tool of tools) {
-      try {
-        const states = await checkTool(browser, base, tool);
-        const seen = states.map(state => state.bars.filter(bar => bar.visible).length);
-        if (seen.some(count => count === 1)) withBar += 1;
-        console.log(`ok   ${tool} (barras a la vez: ${seen.join(',') || 'ninguna pantalla alcanzada'})`);
-      } catch (error) {
-        failed += 1;
-        console.log(`FAIL ${tool}\n     ${error.message.split('\n').join('\n     ')}`);
+    const queue = tools.slice();
+    await Promise.all(Array.from({ length: WORKERS }, async () => {
+      for (let tool = queue.shift(); tool; tool = queue.shift()) {
+        try {
+          const states = await checkTool(browser, base, tool);
+          const seen = states.map(state => state.bars.filter(bar => bar.visible).length);
+          if (seen.some(count => count === 1)) withBar += 1;
+          console.log(`ok   ${tool} (barras a la vez: ${seen.join(',') || 'ninguna pantalla alcanzada'})`);
+        } catch (error) {
+          failed += 1;
+          console.log(`FAIL ${tool}\n     ${error.message.split('\n').join('\n     ')}`);
+        }
       }
-    }
+    }));
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
