@@ -36,7 +36,7 @@ var DATA = {
     max: 5,
     keys: [0],
     steps: [-1, 1],
-    marker: '🛗',
+    marker: '🚪',
     zones: [
       { from: -3, to: 0, cls: 'zone-basement' }
     ]

@@ -24,7 +24,7 @@
           "title": "Contar de uno en uno en tu vida",
           "items": [
             {
-              "icon": "🪜",
+              "icon": "👣",
               "text": "Cada escalón de la escalera suma uno al número de escalones."
             },
             {

@@ -71,7 +71,7 @@ var DATA = {
 
     /* Cuánto sube (la m, la pendiente) y dónde empieza (la n). */
     pendiente: {
-      picto: '🪜',
+      picto: '⛰️',
       levels: [
         { id: 'p1', tipo: 'slope' },
         { id: 'p2', tipo: 'start' }

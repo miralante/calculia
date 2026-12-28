@@ -144,7 +144,7 @@
 
   function realObjectSvg(id) {
     if (id === 'square' || id === 'window') {
-      /* A window with four panes. It used to be left to the 🪟 emoji, and
+      /* A window with four panes. It used to be left to the window emoji, and
          that emoji is a tall narrow strip: on the carousel it read as a
          scratch on the card rather than as a window, which is a poor way to
          introduce the square when the very next slide says "the door is a

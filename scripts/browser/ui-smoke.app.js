@@ -328,7 +328,7 @@ async function exerciseShapesOnce(page, baseUrl) {
        the shield emoji is not a pentagon, the stop sign emoji loses the
        word inside it, a parcel is not a cereal box, a rounded warning sign
        does not show the three straight sides a triangle is made of, and
-       an ice cream emoji hides the cone it is named after. The 🪟 emoji is
+       an ice cream emoji hides the cone it is named after. The window emoji is
        a tall narrow strip that reads as a scratch on the card, so the
        window is drawn too. The polygon count is what keeps each drawing
        honest about its own shape. */

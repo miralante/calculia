@@ -12,7 +12,7 @@ var DATA = {
   perRound: 10,
 
   /* The explanation slides and the real-life examples: one picture each. */
-  intro: [{ picto: '⏱️' }, { picto: '🪥' }],
+  intro: [{ picto: '⏱️' }, { picto: '🦷' }],
   real: [{ picto: '🔢' }, { picto: '🎬' }],
 
   tasks: [

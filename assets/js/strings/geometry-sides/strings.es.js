@@ -29,7 +29,7 @@
           "title": "Figuras en tu vida",
           "items": [
             {
-              "icon": "🪟",
+              "icon": "🖼️",
               "text": "Una ventana cuadrada tiene cuatro lados iguales."
             },
             {

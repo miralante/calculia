@@ -24,7 +24,7 @@
           "title": "Counting one by one in your life",
           "items": [
             {
-              "icon": "🪜",
+              "icon": "👣",
               "text": "Each step of a staircase adds one to the count of steps."
             },
             {

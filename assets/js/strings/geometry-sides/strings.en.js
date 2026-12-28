@@ -29,7 +29,7 @@
           "title": "Shapes in your life",
           "items": [
             {
-              "icon": "🪟",
+              "icon": "🖼️",
               "text": "A square window has four equal sides."
             },
             {

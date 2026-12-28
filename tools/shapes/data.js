@@ -182,7 +182,7 @@ var DATA = {
         { visual: { fold: 'moved' }, aria: 'gen.movedAria' }
       ],
       real: [
-        { visual: { id: 'window', object: '🪟' } },
+        { visual: { id: 'window', object: '🖼️' } },
         { visual: { id: 'butterfly', object: '🦋' } },
         { visual: { id: 'glove', object: '🧤' } }
       ],
