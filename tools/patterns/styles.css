@@ -26,8 +26,3 @@
 }
 
 .act-question { color: var(--color-text-soft); }
-
-.option-symbol {
-  text-align: center;
-  font-size: 32px;
-}

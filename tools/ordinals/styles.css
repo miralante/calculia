@@ -24,16 +24,15 @@
    Shared card titles
    ============================================================ */
 .ref-card,
-.stops-card,
-.famosos-card,
-.ordinals-card,
 .rule-card,
 .quiz-card { border-color: var(--mod-razonamiento-suave); }
 
 .ref-title { margin: 0; font-size: var(--text-large); color: var(--mod-razonamiento); }
 .ref-text { margin: 0; color: var(--color-text); }
 
-.act-intro-card, .famosos-card, .ordinals-card, .rule-card, .quiz-card {
+.act-intro-card,
+.rule-card,
+.quiz-card {
   align-items: center;
   gap: var(--espacio);
 }
@@ -455,12 +454,6 @@
 .queue-pointers { min-height: 2.2rem; }
 .queue-pointer { font-size: 1.5rem; }
 
-.queue-hint {
-  margin: var(--espacio) 0 0;
-  font-size: var(--text-small);
-  color: var(--color-text-soft);
-}
-
 .act-question {
   margin: 0;
   font-size: var(--text-large);
@@ -469,20 +462,8 @@
   color: var(--color-text);
 }
 
-.progress-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espacio);
-  flex-wrap: wrap;
-}
-
 /* Options: one column on a phone (words read better on a line of their own),
    a grid of several on a wide screen. */
-.options-grid { grid-template-columns: 1fr; gap: 10px; }
-@media (min-width: 480px) {
-  .options-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--espacio); }
-}
 
 /* Options: the question that asks for a place carries the ordinal in its
    two forms, the figure and the word. The button lays them out in a row and

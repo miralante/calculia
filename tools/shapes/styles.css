@@ -55,10 +55,6 @@
   border-color: var(--mod-razonamiento-suave);
 }
 
-.gallery-visual {
-  width: 100%;
-}
-
 .gallery-intro {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -83,14 +79,6 @@
 .shape-compare-item h2,
 .shape-compare-item p { margin: 0.25rem 0; }
 .shape-compare-item h2 { font-size: 1.2rem; }
-.shape-compare-item .intro-part {
-  width: 100%;
-  padding-top: 0.25rem;
-  border-top: 1px solid var(--mod-razonamiento-suave);
-  text-align: left;
-}
-.shape-compare-item .intro-part-side { border-top-color: var(--mod-memoria); }
-.shape-compare-item .intro-part-corner { border-top-color: var(--mod-razonamiento); }
 .gallery-part-intro { align-items: stretch; }
 .shape-part-item {
   display: flex;
@@ -328,7 +316,6 @@
     column-gap: 0.75rem;
     text-align: left;
   }
-  .shape-compare-item .intro-part { grid-column: 1 / -1; }
   .shape-compare-visual {
     grid-row: span 2;
     display: flex;
@@ -340,4 +327,3 @@
 /* The soft line under the figure. Same rule as money/numbers/measures. */
 /* Centred instead of left-hugging the screen edge. A lone button
    lands centred; back/next stay side by side. Same as scale. */
-

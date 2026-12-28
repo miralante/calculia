@@ -2,17 +2,13 @@
    Colors by place value: blue units, green tens, purple hundreds.
    The comma, cents, and signs are shown in orange. */
 
-/* The colours by place (blue, green, purple), the legend, the signs, the
-   empty boxes and the blocks are shared: assets/css/place-value.css. What
-   stays here is what only numbers shows: the negative scale and the words. */
-.digit-pos { color: var(--mod-secuencia); }    /* green — positive scale (above 0) */
+    /* green — positive scale (above 0) */
 .digit-comma, .digit-dec { color: var(--mod-memoria); } /* orange — negative scale (below 0) */
 
 .card { border-color: var(--mod-razonamiento-suave); }
 .act-prompt { font-weight: 700 }
 .visual { flex-direction: column; gap: var(--espacio); width: 100%; }
 .visual-number { font-size: 52px; }
-.words-number { font-size: var(--text-large); font-weight: 800; }
 
 /* Expressions (×10 ladder) */
 .expression {
@@ -20,26 +16,8 @@
   gap: 12px; font-size: 40px; font-weight: 800; flex-wrap: wrap;
 }
 
-/* Number dictation */
-.dictation-pending { font-size: 80px; }
-
 /* Answer options */
 .options .option-btn { text-align: center; font-size: 26px; }
-
-.floor-row {
-  height: 32px; display: flex; align-items: center; justify-content: center;
-  border-top: 1px solid var(--color-border); font-size: 18px;
-}
-.floor-row:first-child { border-top: none; }
-.ground-floor {
-  background: var(--mod-razonamiento-suave);
-  border-top: 3px solid var(--mod-razonamiento); border-bottom: 3px solid var(--mod-razonamiento);
-}
-.current-floor { background: var(--mod-memoria-suave); font-weight: 800; }
-.target-floor { background: var(--mod-secuencia-suave); font-weight: 800; }
-.option-floor { background: var(--mod-coordinacion-suave); font-weight: 800; }
-.floor-icon { font-size: 18px; }
-.hint-arrow { font-size: 28px; font-weight: 800; text-align: center; }
 
 /* ============================================================
    Free-exploration counter (numbers/unidades/counter level)

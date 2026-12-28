@@ -249,7 +249,7 @@
   /* A row of fractions, each one a circle with its label underneath, in the
      order given. Signs between them work as for chips (spec.signs). */
   function piesHtml(spec) {
-    return '<div class="ns-row ns-pies">' + spec.fractions.map(function (f, k) {
+    return '<div class="ns-row">' + spec.fractions.map(function (f, k) {
       var cell = '<span class="ns-pie-cell">' + pieSvg(f[0], f[1]) +
         '<span class="ns-chip">' + spec.labels[k] + '</span></span>';
       if (k === 0) return cell;

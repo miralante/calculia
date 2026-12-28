@@ -11,23 +11,6 @@
    regla. La hint óptico-simbólica sustituye al audio (este
    módulo no usa TTS). */
 
-/* Cabecera de la mini-ronda de refuerzo de fallos. Solo se muestra
-   cuando enRefuerzo=true (app.js). Borde y fondo suaves con el
-   color del módulo para que sea visible pero sin parecer una
-   "alerta": reforzar no es un castigo, es un repaso. */
-.round-header {
-  background: var(--mod-razonamiento-suave);
-  color: var(--mod-razonamiento);
-  border: 2px solid var(--mod-razonamiento);
-  border-radius: var(--radius);
-  padding: 8px 14px;
-  font-weight: 700;
-  font-size: var(--text-small);
-  text-align: center;
-  margin: 0 auto;
-  max-width: 480px;
-}
-
 /* ---- Ficha de referencia (I, V, X) ---- */
 .ref-card {
   border-color: var(--mod-razonamiento-suave);
@@ -40,38 +23,11 @@
   margin: 0;
 }
 
-.symbol-chip {
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 18px;
-  border: 2px solid var(--mod-razonamiento-suave);
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  font-size: var(--texto-base);
-  font-weight: 700;
-}
-
 .ref-text {
   font-size: var(--text-small);
   color: var(--color-text-soft);
   text-align: center;
   margin: 0;
-}
-
-/* Cabecera de la mini-ronda de refuerzo. Se muestra solo cuando la
-   ronda actual es de repaso, con tono amable (acento del módulo)
-   y sin icono de advertencia para no transmitir presión (regla 5:
-   los errores nunca se castigan). */
-.round-header {
-  margin: var(--espacio) auto 0;
-  padding: 10px 16px;
-  border-radius: var(--radius);
-  background: var(--mod-razonamiento-suave);
-  color: var(--mod-razonamiento);
-  font-weight: 700;
-  text-align: center;
-  max-width: 560px;
 }
 
 /* ---- Pantalla de juego ---- */
@@ -109,16 +65,14 @@
 
 /* Cada letra grande con borde + fondo coloreado, útil para la
    row de referencia y para la descomposición. */
-.symbol-chip.letter-i, .deco-token.letter-i { background: var(--roman-i-bg); border-color: var(--roman-i); color: var(--roman-i); }
-.symbol-chip.letter-v, .deco-token.letter-v { background: var(--roman-v-bg); border-color: var(--roman-v); color: var(--roman-v); }
-.symbol-chip.letter-x, .deco-token.letter-x { background: var(--roman-x-bg); border-color: var(--roman-x); color: var(--roman-x); }
-.symbol-chip.letter-subtract, .deco-token.letter-subtract { background: var(--roman-resta-bg); border-color: var(--roman-resta); color: var(--roman-resta); }
+.deco-token.letter-i { background: var(--roman-i-bg); border-color: var(--roman-i); color: var(--roman-i); }
+.deco-token.letter-v { background: var(--roman-v-bg); border-color: var(--roman-v); color: var(--roman-v); }
+.deco-token.letter-x { background: var(--roman-x-bg); border-color: var(--roman-x); color: var(--roman-x); }
+.deco-token.letter-subtract { background: var(--roman-resta-bg); border-color: var(--roman-resta); color: var(--roman-resta); }
 
 /* ============================================================
    Pantalla 1: introducción
    ============================================================ */
-
-.famosos-card { align-items: center; }
 
 /* El símbolo grande del carrusel. Su tamaño lo pone la clase
    compartida del dibujo del carrusel; aquí solo la disposición de las
@@ -132,47 +86,6 @@
 .roman-symbol { display: inline-flex; gap: 4px; }
 
 .famoso-ejemplo { font-size: 64px; letter-spacing: 4px; }
-
-/* Fila que contiene el ejemplo famoso + botón de audio. El flex
-   permite que el botón quede a la derecha del romano en pantallas
-   anchas y, en pantallas estrechas, que se coloque debajo sin
-   romper el centered. */
-.famoso-ejemplo-row { max-width: 560px; }
-
-.famoso-ejemplo-row .famoso-ejemplo {
-  flex: 1 1 240px;
-  min-width: 200px;
-  max-width: 460px;
-}
-
-/* Misma idea para el prompt del quiz: romano/texto + botón
-   de audio en una row, con el botón a la derecha. */
-.quiz-shown-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--espacio);
-  width: 100%;
-  max-width: 560px;
-  flex-wrap: wrap;
-}
-
-.quiz-shown-row .quiz-shown {
-  flex: 1 1 240px;
-  min-width: 200px;
-  max-width: 460px;
-}
-
-/* Botones de audio compactos para el prompt (solo emoji, sin
-   texto). Mantienen el tamaño mínimo accesible. */
-.btn-quiz-audio,
-.btn-famoso-audio {
-  min-width: 56px;
-  min-height: 56px;
-  padding: 0 16px;
-  font-size: 24px;
-  flex: 0 0 auto;
-}
 
 .famous-text { font-size: var(--texto-base); max-width: 480px; min-height: 1.5em; }
 
@@ -416,13 +329,7 @@
   color: var(--color-text);
 }
 
-.deco-equals {
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--color-text);
-}
-
-.deco-total, .deco-formula-text {
+.deco-formula-text {
   font-size: 28px;
   font-weight: 800;
   color: var(--color-text);

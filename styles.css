@@ -8,8 +8,6 @@
   padding: 8px var(--espacio);
 }
 
-
-
 /* Anclas de bloque: acceso directo a cada sección. Enlaces normales
    (funcionan con teclado y sin JS); el scroll suave global de
    assets/css/base.css ya respeta prefers-reduced-motion. */
@@ -42,39 +40,7 @@
   color: var(--color-on-accent);
 }
 
-/* Shortcuts a las apps hermanas (servicios independientes, mismo equipo) */
-.anclas-hermanas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--espacio);
-  justify-content: center;
-  padding: 0 0 var(--espacio);
-}
-
-.ancla-hermana {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: var(--button-min);
-  padding: 8px var(--espacio);
-  font-family: var(--font-text);
-  font-size: var(--text-small);
-  font-weight: 700;
-  text-decoration: none;
-  color: var(--color-text);
-  background: var(--color-surface);
-  border: 3px dashed var(--color-border);
-  border-radius: var(--radius);
-}
-
-.ancla-hermana:hover,
-.ancla-hermana:focus-visible {
-  border-color: var(--mod-razonamiento);
-}
-
 .logo { margin: 0; }
-
-.centrado-fila { justify-content: center; }
 
 .modulos {
   gap: 8px;

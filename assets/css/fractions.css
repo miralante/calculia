@@ -84,14 +84,6 @@
 }
 .ref-title { text-align: center; color: var(--mod-razonamiento); }
 .ref-text { text-align: center; font-size: var(--texto-base); }
-.intro-visual {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 200px;
-}
 .intro-notation {
   display: flex;
   flex-direction: column;

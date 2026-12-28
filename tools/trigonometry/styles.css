@@ -1,10 +1,4 @@
 
-
-.lesson-card { border-color: var(--mod-secuencia); }
-.lesson-card h2 { margin: 0; }
-.lesson-visual { display: flex; flex-direction: column; align-items: center; width: 100%; }
-.lesson-rule { margin: 0; font-weight: 700; }
-.btn-reference { align-self: center; }
 .act-card--real { align-items: center; border-color: var(--mod-razonamiento-suave); }
 .act-visual--real { display: flex; min-height: 170px; align-items: center; justify-content: center; width: 100%; }
 .real-caption { max-width: 560px; margin: 0; padding-inline-start: 1.6rem; text-align: left; }
@@ -33,7 +27,6 @@
 .real-guide { fill: none; stroke: var(--color-border); stroke-width: 3; stroke-dasharray: 6 5; }
 .real-angle-mark { fill: none; stroke: var(--mod-razonamiento, var(--color-text)); stroke-width: 4; stroke-linecap: round; }
 
-
 /* ---- The stage ----
    Both drawings (the triangle and the ladder) sit on the same centred
    stage, so a question that changes activity keeps its place on the
@@ -49,7 +42,6 @@
 /* Two triangles side by side for the "same ratio?" question. They must
    read as two separate drawings, not as one broken one, so the gap is
    generous and each keeps its own box. */
-.pair-stage { gap: 1.5rem; }
 .reason-compare-stage {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -162,6 +154,5 @@
    At 320px the two triangles of the "same ratio?" question no longer fit
    side by side, so they stack instead of being scaled down to nothing. */
 @media (max-width: 420px) {
-  .pair-stage { flex-direction: column; gap: 0.5rem; }
   .options.options-row .option-btn { min-width: 0; width: 100%; }
 }

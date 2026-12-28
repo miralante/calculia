@@ -91,18 +91,14 @@
 .grp-halfdozen { color: var(--mod-lenguaje); }
 .grp-dozen     { color: var(--mod-memoria); }
 
-.grp-bg-unit      { background: var(--mod-cuerpo-suave); border-color: var(--mod-cuerpo); }
-.grp-bg-ten       { background: var(--mod-coordinacion-suave); border-color: var(--mod-coordinacion); }
-.grp-bg-hundred   { background: var(--mod-secuencia-suave); border-color: var(--mod-secuencia); }
-.grp-bg-thousand  { background: var(--mod-emocional-suave); border-color: var(--mod-emocional); }
-.grp-bg-halfdozen { background: var(--mod-lenguaje-suave); border-color: var(--mod-lenguaje); }
-.grp-bg-dozen     { background: var(--mod-memoria-suave); border-color: var(--mod-memoria); }
-
 .ref-card { border-color: var(--mod-razonamiento-suave); }
 .ref-title { margin: 0; font-size: var(--text-large); color: var(--mod-razonamiento); }
 .ref-text { margin: 0; color: var(--color-text); }
 
-.act-intro-card, .famosos-card, .act-symbols-card, .rule-card, .quiz-card {
+.act-intro-card,
+.act-symbols-card,
+.rule-card,
+.quiz-card {
   align-items: center;
   gap: var(--espacio);
 }
@@ -207,6 +203,3 @@
 @media (max-width: 360px) {
   .quiz-shown { font-size: 44px; letter-spacing: 2px; }
 }
-
-/* The word of a chosen option (the rule words of mental maths). */
-.option-word { font-weight: 700; }

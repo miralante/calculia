@@ -23,7 +23,6 @@
   border-radius: var(--radius); padding: var(--espacio); text-align: center;
 }
 .llega-etq { font-weight: 700; margin-bottom: 8px; color: var(--color-text-soft); }
-.llega-fila { display: flex; gap: var(--espacio); flex-wrap: wrap; justify-content: center; }
 .llega-row { display: flex; gap: var(--espacio); flex-wrap: wrap; justify-content: center; }
 
 /* Reading and comparing prices */

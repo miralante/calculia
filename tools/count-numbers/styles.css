@@ -12,19 +12,6 @@
 /* Las cifras que cambian al dar el salto, subrayadas. */
 .count-changed { text-decoration: underline; text-underline-offset: 6px; }
 
-/* El número de antes, encima del grande: el salto se lee de un vistazo. */
-.count-before {
-  margin: 0;
-  font-size: var(--text-large);
-  font-weight: 700;
-  color: var(--color-text-soft);
-  text-align: center;
-}
-.count-before-label { font-size: var(--text-small); margin-right: 8px; }
-
-/* El botón del salto: el número del salto, bien grande. */
-.count-jump { min-width: 140px; font-size: var(--text-large); }
-
 /* La recta numerada: la línea con los números de su ventana, y un arco
    por cada salto que pasa por encima del número intermedio. La ventana
    cabe entera en el body: no hay números recortados en los bordes. */

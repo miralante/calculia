@@ -42,8 +42,6 @@
 .places-cell--c .places-digit { color: var(--mod-emocional); }
 
 /* ---- El juego: las etiquetas y los sitios donde van ---- */
-.expo-visual { width: 100%; }
-.expo-game { width: 100%; }
 
 .places-game {
   display: flex;

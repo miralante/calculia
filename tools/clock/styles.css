@@ -2,8 +2,6 @@
 
 .card { border-color: var(--mod-razonamiento-suave); margin-top: var(--espacio-grande); }
 
-.moment-picto { font-size: 72px; }
-
 .act-question { color: var(--color-text-soft); }
 
 .options-clock {
@@ -246,24 +244,7 @@
 }
 
 /* Two clocks side by side: the gap is read off both, not remembered. */
-.elapsed-pair {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-}
-.elapsed-one {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-}
 .elapsed-label {
   font-weight: 700;
   font-size: 0.95rem;
-}
-.elapsed-arrow {
-  font-size: 1.8rem;
-  font-weight: 700;
 }

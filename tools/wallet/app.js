@@ -375,8 +375,6 @@
   App.utils.$$('#screenMenu .btn-activity').forEach(function (btn) {
     btn.addEventListener('click', function () { openActivity(btn.getAttribute('data-activity')); });
   });
-  var elBtnBackToMenuLevels = $('#btnBackToMenuLevels');
-  if (elBtnBackToMenuLevels) elBtnBackToMenuLevels.addEventListener('click', function () { show('screenMenu'); });
 
   btnNextQuiz.addEventListener('click', nextQuiz);
   btnCheck.addEventListener('click', check);

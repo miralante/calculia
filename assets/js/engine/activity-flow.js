@@ -249,7 +249,7 @@
        drawing, one idea each. */
     '<div id="learnExplain" class="stack">',
     '  <div class="row center-row" id="introHeadingRow"><p data-suite-instruction class="instruction" id="introHeading"></p></div>',
-    '  <div class="card ref-card stack act-intro-card" id="introCard"><h2 class="ref-title" id="introCardTitle"></h2><p class="ref-text" id="introCardText"></p><div class="intro-card-html" id="introCardHtml"></div></div>',
+    '  <div class="card ref-card stack act-intro-card" id="introCard"><h2 class="ref-title" id="introCardTitle"></h2><p class="ref-text" id="introCardText"></p><div id="introCardHtml"></div></div>',
     '  <article class="card stack gallery-card">',
     '    <div class="ops-visual" id="introVisual"></div>',
     '    <h2 class="act-title" id="introTitle"></h2>',
@@ -289,7 +289,7 @@
     '<div id="learnReminder" class="hidden stack">',
     '  <div class="card ref-card stack">',
     '    <h2 class="ref-title" id="reminderTitle"></h2>',
-    '    <div class="reminder-body" id="reminderBody"></div>',
+    '    <div id="reminderBody"></div>',
     '  </div>',
     '  <button type="button" class="btn" data-suite-flow-button id="reminderNext"></button>',
     '</div>'

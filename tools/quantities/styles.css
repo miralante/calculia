@@ -324,7 +324,7 @@
 
 /* --- Pantalla final de las prácticas de escritura --- */
 
-.contexto, .explanation { color: var(--color-text-soft); }
+.explanation { color: var(--color-text-soft); }
 
 /* ============================================================
    Responsive — 320 / 375 / 768 / desktop

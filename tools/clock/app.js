@@ -37,7 +37,6 @@
   var feedbackEl = $('#feedback');
   var explanationWrap = $('#explanationWrap');
   var explanationEl = $('#explanation');
-  var listenBtn = $('#btnListen');
 
 
   var mode = null;     // { id }   chosen mechanic
@@ -215,7 +214,6 @@
     setDraftHour = null;
     setDraftMinute = null;
     questionTextEl.textContent = '';
-    if (listenBtn) listenBtn.classList.add('hidden');
 
     if (p.type === 'set')             renderSet(p);
     else if (p.type === 'convert')    renderConvert(p);
@@ -482,13 +480,6 @@
   $('#learnStart').addEventListener('click', function () {
     startRound();
   });
-  if (listenBtn) {
-    listenBtn.addEventListener('click', function () {
-      var t = questionTextEl.textContent || '';
-      if (t) if (false && App.tts && App.tts.speak) App.tts.speak(t);
-    });
-  }
-
   paintModes();
 
   /* A link from the Tiempo y reloj group can open one mechanic straight
