@@ -96,7 +96,7 @@
     if (visual) html.push('    <div class="' + (config.testVisualClass || 'fac-visual') + '" id="testVisual"></div>');
     html.push('    <p class="act-legend hidden" id="testLegend"></p>');
     if (config.audio) html.push('    <button type="button" class="btn btn-secondary hidden" id="testReplay" data-i18n="ui.replay"></button>');
-    html.push('    <div class="options-row" id="testOptions"></div>');
+    html.push('    <div class="options options-row" id="testOptions"></div>');
     if (config.typedAnswers) {
       html.push(
         '    <div class="input-row hidden" id="testInputRow">',
