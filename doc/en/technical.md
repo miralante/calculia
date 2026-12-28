@@ -556,6 +556,10 @@ test builds rounds for each level, in both languages, and each question must hav
 repeated options and a name for every option. An option needs `aria` only when its `html` does not read
 well; without it, the text it shows is its name.
 
+The tests that play whole activities wait with `scripts/browser/page-clock.js`: it moves the clock of the
+page forward, so its timers run at once and in order, with no real wait. One page per context: the clock
+belongs to the context. `settle` also waits for the layout; `advance` only runs the timers.
+
 No `npm install` needed. For a manual pass: open `index.html`,
 go through a few activities in both sections, in both `es` and `en`,
 and check that the gear drawer deletes the progress.

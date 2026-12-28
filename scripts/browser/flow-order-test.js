@@ -26,6 +26,7 @@ const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
+const { CACHE_CONTROL, installClock, settle } = require('./page-clock.js');
 
 const ROOT = path.resolve(process.env.APP_ROOT || path.join(__dirname, '..', '..'));
 const MAX_DEPTH = Number(process.env.FLOW_DEPTH || 3);
@@ -70,7 +71,9 @@ function startServer() {
       response.end();
       return;
     }
-    response.writeHead(200, { 'Content-Type': MIME_TYPES[path.extname(file)] || 'application/octet-stream' });
+    response.writeHead(200, {
+      'Content-Type': MIME_TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': CACHE_CONTROL,
+    });
     fs.createReadStream(file).pipe(response);
   });
   return new Promise((resolve, reject) => {
@@ -127,7 +130,7 @@ async function openPage(page, url) {
   } catch (error) {
     return false;
   }
-  await page.waitForTimeout(SETTLE_MS);
+  await settle(page, SETTLE_MS);
   return true;
 }
 
@@ -155,10 +158,12 @@ function orderProblem(rowState) {
   let pagesWithFlow = 0;
   let unreached = 0;
   try {
-    const context = await browser.newContext({ locale: 'es-ES' });
-    /* Several pages at a time (FLOW_WORKERS, 4 by default), each worker in its own tab. */
+    /* Several pages at a time (FLOW_WORKERS, 4 by default), each worker in its own context: a jump of
+       the clock reaches every page of a context. */
     const pending = [...pages];
     await Promise.all(Array.from({ length: Number(process.env.FLOW_WORKERS || 4) }, async () => {
+    const context = await browser.newContext({ locale: 'es-ES' });
+    await installClock(context);
     const page = await context.newPage();
     for (let rel = pending.shift(); rel; rel = pending.shift()) {
       const url = base + '/' + rel + (PAGE_QUERY[rel] || '');
@@ -177,7 +182,7 @@ function orderProblem(rowState) {
           let reached = true;
           for (const index of node.path) {
             if (!(await pressAt(page, index))) { reached = false; break; }
-            await page.waitForTimeout(SETTLE_MS);
+            await settle(page, SETTLE_MS);
           }
           if (!reached) { unreached += 1; continue; }
           const state = await page.evaluate((src) => new Function('return (' + src + ')();')(), rowInPage.toString());

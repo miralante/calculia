@@ -24,6 +24,7 @@ const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
+const { CACHE_CONTROL, installClock, settle } = require('./page-clock.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const MIME_TYPES = {
@@ -51,7 +52,9 @@ function startServer() {
       response.end();
       return;
     }
-    response.writeHead(200, { 'Content-Type': MIME_TYPES[path.extname(file)] || 'application/octet-stream' });
+    response.writeHead(200, {
+      'Content-Type': MIME_TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': CACHE_CONTROL,
+    });
     fs.createReadStream(file).pipe(response);
   });
   return new Promise((resolve, reject) => {
@@ -86,6 +89,7 @@ async function newPage(browser) {
   await context.addInitScript(() => {
     try { localStorage.setItem('calculia:locale', 'es'); } catch (e) { /* private window */ }
   });
+  await installClock(context);
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -202,7 +206,7 @@ function measure() {
 
 async function setWidth(page, width) {
   await page.setViewportSize({ width, height: 800 });
-  await page.waitForTimeout(60);
+  await settle(page, 60);
 }
 
 /* Measures the state the page is in, at every width. Returns each problem with the widths it shows at.
@@ -224,7 +228,7 @@ async function measureAllWidths(page) {
 
 async function pressCandidate(page, index) {
   await page.locator(`[data-body-check="${index}"]`).first().click({ timeout: 2000 }).catch(() => null);
-  await page.waitForTimeout(120);
+  await settle(page, 120);
 }
 
 /* Walks one page and returns its findings: a list of { route, state, problem, widths }. */

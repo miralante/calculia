@@ -583,6 +583,11 @@ estándar genera rondas de cada nivel, en los dos idiomas, y cada pregunta debe 
 correcta, opciones sin repetir y un nombre en cada opción. Una opción solo necesita `aria` cuando su
 `html` no se lee bien; sin él, su nombre es el texto que muestra.
 
+Las pruebas que recorren actividades enteras esperan con `scripts/browser/page-clock.js`: adelanta el reloj
+de la página, y sus temporizadores se ejecutan al momento y en orden, sin espera real. Una sola página por
+contexto: el reloj es del contexto. `settle` espera además a la maquetación; `advance` solo ejecuta los
+temporizadores.
+
 No hace falta `npm install`. Para una pasada manual: abre
 `index.html`, recorre varias actividades de cada bloque, en `es` y
 en `en`, y revisa la tabla de progreso y el

@@ -16,6 +16,7 @@ const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
+const { CACHE_CONTROL, installClock, advance } = require('./page-clock.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const PER_ROUND = 10;
@@ -51,7 +52,9 @@ function startServer() {
       response.end();
       return;
     }
-    response.writeHead(200, { 'Content-Type': MIME_TYPES[path.extname(file)] || 'application/octet-stream' });
+    response.writeHead(200, {
+      'Content-Type': MIME_TYPES[path.extname(file)] || 'application/octet-stream', 'Cache-Control': CACHE_CONTROL,
+    });
     fs.createReadStream(file).pipe(response);
   });
   return new Promise((resolve, reject) => {
@@ -84,12 +87,12 @@ async function reachTest(page, entry = 0) {
       const picks = page.locator('#screenMenu .btn-activity');
       if (!await picks.nth(entry).isVisible().catch(() => false)) return 'stuck';
       await picks.nth(entry).click();
-      await page.waitForTimeout(150);
+      await advance(page, 150);
       continue;
     }
     const moved = await clickFirst(page, ['#introContinue', '#realContinue', '#reminderNext', '#realNext', '#introNext']);
     if (!moved) return 'stuck';
-    await page.waitForTimeout(150);
+    await advance(page, 150);
   }
   return 'stuck';
 }
@@ -157,7 +160,7 @@ async function playRound(page) {
       const got = page.locator('.btn-got-it').first();
       if (await got.isVisible().catch(() => false)) {
         await got.click();
-        await page.waitForTimeout(100);
+        await advance(page, 100);
         continue;
       }
       if (await page.locator('#btnNext').isVisible().catch(() => false)) {
@@ -172,7 +175,7 @@ async function playRound(page) {
       }
       /* The bar moves at once or after the feedback: poll for it before deciding. */
       for (let poll = 0; poll < 15 && !advanced; poll++) {
-        await page.waitForTimeout(100);
+        await advance(page, 100);
         const now = await position();
         /* The last question ends the round on the achievement, and the bar keeps its text. */
         advanced = now !== before || await page.getByRole('button', { name: /A por m[áa]s/i }).first().isVisible().catch(() => false);
@@ -190,7 +193,7 @@ async function nextRound(page) {
   /* The achievement comes a moment after the last answer. */
   if (!await more.waitFor({ state: 'visible', timeout: 4000 }).then(() => true, () => false)) return false;
   await more.click();
-  await page.waitForTimeout(200);
+  await advance(page, 200);
   return true;
 }
 
@@ -203,6 +206,7 @@ async function checkPage(browser, base, slug) {
       localStorage.setItem('calculia:test-driver', '1');
     } catch (e) { /* private window */ }
   });
+  await installClock(context);
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -282,7 +286,7 @@ async function main() {
           return { slug, status: 'fail', note: error.message };
         });
         if (!crashed) break;
-        console.log('retry ' + slug + ': the test browser crashed');
+        console.log('retry ' + slug + ': the test browser crashed (' + result.note.split('\n')[0] + ')');
         await close(browser);
         browser = await launch();
       }
