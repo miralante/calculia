@@ -16,8 +16,6 @@
    orphan dot reads as the singular thing in the picture.
    Switching to dark mode or high contrast keeps the signal. */
 
-.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
-
 .parity-card { border-color: var(--mod-razonamiento-suave); }
 .parity-dots {
   display: flex; flex-wrap: wrap; gap: 6px;

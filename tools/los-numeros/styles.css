@@ -13,8 +13,6 @@
 /* Texto de un nombre de tipo (título de comparación). */
 .tipo-txt { color: var(--tipo, var(--color-text)); }
 
-.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
-
 /* ---- Galería de 10 slides (activity-flow.js, test 'gallery') ----
    Una card visible a la vez. El contenido de cada slide (título, visual,
    rasgos o ejemplos) va dentro de .slide-body, que el flujo pinta en su

@@ -2,16 +2,10 @@
    Colors by place value: blue units, green tens, purple hundreds.
    The comma, cents, and signs are shown in orange. */
 
-.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
-.instruction { font-size: var(--texto-base); }
-
 .act-difficulty {
   font-size: var(--text-small);
   color: var(--color-text-soft, #666);
 }
-
-
-
 
 #screenLevels h2 { text-align: center; color: var(--mod-razonamiento); }
 

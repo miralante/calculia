@@ -7,8 +7,6 @@
    a tick, a wrong one a dashed border with a cross.
    ========================================================================== */
 
-.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
-
 /* ---- Captions of the slides ---- */
 .gallery-card,
 .act-card--real {

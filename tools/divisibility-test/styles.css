@@ -4,8 +4,6 @@
    whether each one comes out exact. No pictures. Texts come from app.js.
    ========================================================================== */
 
-.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
-
 /* The explanation has no drawing of its own: the frame on the right does the showing. */
 #introVisual:empty { display: none; }
 

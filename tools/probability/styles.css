@@ -6,8 +6,6 @@
    never the only signal for the answer (WCAG 1.4.1).
    ========================================================================== */
 
-.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
-
 /* ---- Captions of the slides and of the practice ---- */
 .gallery-card,
 .act-card--real {

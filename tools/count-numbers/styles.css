@@ -6,8 +6,6 @@
    cambian al dar el salto.
    ============================================================ */
 
-.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
-
 /* La cifra de las décimas: naranja, el color de lo decimal en la suite. */
 .pv-digit--dec { color: var(--mod-memoria); }
 

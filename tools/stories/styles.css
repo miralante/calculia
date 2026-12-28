@@ -1,17 +1,9 @@
 /* Stories — tool-specific styles. Shared styles live in assets/css/. */
 
-.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
-
-
-.instruction { font-size: var(--texto-base); }
-
-
 .act-difficulty {
   font-size: var(--text-small);
   color: var(--color-text-soft, #666);
 }
-
-.progress-bar { margin-top: var(--espacio); }
 
 .story-title {
   font-size: var(--text-large);

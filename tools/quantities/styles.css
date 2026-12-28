@@ -7,7 +7,6 @@
    Contract "actividad aislada": no styles are imported from other
    tools/, so every class used here is defined here. Only .btn,
    .option-btn and .explanation come from components.css. */
-.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
 
 /* ============================================================
    Menú de prácticas

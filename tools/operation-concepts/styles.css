@@ -4,8 +4,6 @@
    places must read at a glance, so they have their own marks.
    ========================================================================== */
 
-.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
-
 /* Two arrangements of the same total side by side; they wrap to one column on a narrow screen. */
 /* The number on an item, in a small pill over its lower edge. */
 /* An empty group to be filled in: a dashed frame with room for the items. */

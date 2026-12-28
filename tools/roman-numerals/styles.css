@@ -11,11 +11,7 @@
    regla. La hint óptico-simbólica sustituye al audio (este
    módulo no usa TTS). */
 
-.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
-
-
-.instruction { font-size: var(--text-small); }
-
+.instruction { --suite-instruction-size: var(--text-small); }
 
 .act-difficulty {
   font-size: var(--text-small);
@@ -70,7 +66,6 @@
   margin: 0;
 }
 
-.progress-bar { margin-top: var(--espacio); }
 
 /* Cabecera de la mini-ronda de refuerzo. Se muestra solo cuando la
    ronda actual es de repaso, con tono amable (acento del módulo)

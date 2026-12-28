@@ -130,7 +130,7 @@
 /about/strings.*
   Cache-Control: no-cache, must-revalidate
 
-/legal/styles.css
+/about/styles.css
   Cache-Control: no-cache, must-revalidate
 /legal/strings.*
   Cache-Control: no-cache, must-revalidate

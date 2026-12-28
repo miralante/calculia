@@ -5,8 +5,6 @@
    dashed border with a cross, so colour is never the only signal (WCAG 1.4.1).
    ========================================================================== */
 
-.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
-
 /* ---- Captions of the slides and of the test ---- */
 .gallery-card,
 .act-card--real {

@@ -14,7 +14,7 @@
    the load with net::ERR_FAILED ("No se puede acceder a este sitio")
    on every activity link. Reproduced against production with a one-off probe (removed; see git history).
    ============================================================ */
-var VERSION = 'calculia-v1066';
+var VERSION = 'calculia-v1067';
 
 var FILES = [
   './',
@@ -30,7 +30,6 @@ var FILES = [
   './strings.es.js',
   './strings.en.js',
   './legal/',
-  './legal/styles.css',
   './legal/strings.es.js',
   './legal/strings.en.js',
   './assets/css/tokens.css',

@@ -5,9 +5,6 @@
    (the scale) and the readout. Layout checked at 320, 375, 768
    and desktop widths. */
 
-.suite-chrome-activity h1 { color: var(--mod-razonamiento); }
-.instruction { font-size: var(--texto-base); }
-
 /* ---- Menu ----
    The menu cards are the shared .menu-grid / .btn-activity
    (assets/css/components.css): this page shows the standard of the suite,
