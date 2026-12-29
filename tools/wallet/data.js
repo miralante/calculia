@@ -3,7 +3,7 @@
    Five activities from a menu (rule 10), in the same "shop" pattern:
 
    - "How much is there?" (count): NO hard-coded cases — each case
-     is generated at runtime in app.js from the level's denominations
+     is generated at runtime in activities.js from the level's denominations
      (infinite variety, nothing to memorise). Rule 13: the only
      per-level variable is THE MONEY TYPES (euro coins → + banknotes →
      + cent coins). See COUNT_BASE.
@@ -22,15 +22,14 @@
 
    - "What do I pay with?" (payWith), "Is the change correct?" (change)
      and "The Piggy Bank" (piggyBank): cases GENERATED at runtime in
-     app.js. The three share the SAME level ladder (AMOUNT_LEVELS):
+     activities.js. The three share the SAME level ladder (AMOUNT_LEVELS):
      rule 13, only variable = amount fineness (whole → with ,50 →
      with tenths). The Piggy Bank also reuses PRODUCTS as savings
      targets — adding a product feeds both "Pay exactly" and "The
      Piggy Bank".
 
-   Quiz-type activities run on a generic runner in
-   app.js (buildQuiz below): adding a new money activity is just
-   ONE configuration object.
+   The quizzes are activities of the flow (activities.js): adding a
+   new money activity is just ONE object there.
 
    The visual money catalogue and helpers live in the shared module
    assets/js/families/money/money.js (App.dinero). Amounts are kept in cents

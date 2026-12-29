@@ -6,7 +6,7 @@
      - not repeat the same question sequence in the second round: the numbers and the questions
        come out at random, so two rounds of ten differ.
    Options are shuffled by the engine at each paint (App.shuffle.options), so they are not
-   measured here; keepOrder is not used by any page (checked statically in scripts/checks/test-standard.js).
+   measured here; keepOrder is only for the documented exceptions (scripts/checks/test-standard.js).
    Pages that are only a practice (ownTest, the game in #screenGame) have no test and are skipped.
    Run with: node scripts/browser/test-standard-test.js
    It serves the static files itself, like parity-split-test.js. */

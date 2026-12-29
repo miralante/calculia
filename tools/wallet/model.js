@@ -1,21 +1,12 @@
 /* ============================================================
-   Calculia — Wallet: the product bank, the pairs of amounts and the distractors.
+   Calculia — Wallet: the product bank, the pairs of amounts, the distractors and the
+   drawings of the money, as the HTML the flow's test takes.
    ============================================================ */
 (function () {
   'use strict';
 
-  var $ = App.utils.$;
-
   function localeData() { return DATA[App.i18n.locale()] || DATA.es; }
   var pick = App.utils.pick;
-
-  /* ---- Screens ---- */
-  var SCREENS = ['screenMenu', 'screenQuizGame',
-    'screenPayGame'];
-  function show(id) {
-    SCREENS.forEach(function (p) { $('#' + p).classList.add('hidden'); });
-    $('#' + id).classList.remove('hidden');
-  }
 
   /* ============================================================
      Money: shared module App.dinero (assets/js/families/money/money.js)
@@ -27,11 +18,22 @@
   var breakdown = App.dinero.breakdown;
   var breakdownText = App.dinero.breakdownText;
 
-  /* Paints decorative tokens on the table (hidden if empty). */
-  function paintTable(pieces) {
-    var tableEl = $('#moneyTable');
-    App.dinero.paintTokens(tableEl, pieces);
-    tableEl.classList.toggle('hidden', !pieces || !pieces.length);
+  /* The money on the table: the picture of a question. Each token names itself. */
+  function tableHtml(pieces) {
+    var box = document.createElement('div');
+    box.className = 'money-table';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', App.i18n.t('tableAria'));
+    App.dinero.paintTokens(box, pieces);
+    return box.outerHTML;
+  }
+
+  /* One token as the content of an option: the button is named by it («billete de 5 euros»). */
+  function tokenHtml(cent) {
+    var token = createToken(cent, false);
+    token.setAttribute('role', 'img');
+    token.setAttribute('aria-label', ariaMoney(cent));
+    return token.outerHTML;
   }
 
   /* ============================================================
@@ -89,12 +91,12 @@
 
   App.WalletModel = {
     localeData: localeData,
-    show: show,
     format: format,
     spoken: spoken,
     ariaMoney: ariaMoney,
     createToken: createToken,
-    paintTable: paintTable,
+    tableHtml: tableHtml,
+    tokenHtml: tokenHtml,
     pick: pick,
     breakdownText: breakdownText,
     generatePair: generatePair,

@@ -1,30 +1,38 @@
 /* ============================================================
-   Calculia — Wallet: the activities: their steps, levels and texts.
+   Calculia — Wallet: the five quizzes, as activities of the flow (assets/js/engine/activity-flow.js).
+   Each one has its levels and makes one question of the test from a level.
+   ▶ TO ADD A NEW MONEY ACTIVITY: one object here (picto, menuKey, levels, question) and its
+     texts in strings.<locale>.js. Its explanation comes from the case itself (rule 11) and its
+     hint does not give the answer away (rule 12).
    ============================================================ */
 (function () {
   'use strict';
 
   var M = App.WalletModel;
   var localeData = M.localeData, pick = M.pick, format = M.format, breakdownText = M.breakdownText,
-      generatePair = M.generatePair, allProducts = M.allProducts, spoken = M.spoken, paintTable = M.paintTable,
-      breakdown = M.breakdown, amountDistractors = M.amountDistractors;
+      generatePair = M.generatePair, allProducts = M.allProducts, spoken = M.spoken, tableHtml = M.tableHtml,
+      tokenHtml = M.tokenHtml, breakdown = M.breakdown, amountDistractors = M.amountDistractors;
+
+  function hintFrom(key) {
+    return function (chosen) { return App.i18n.t(key, { elegida: chosen }); };
+  }
+
+  /* One option per amount, written as a price. */
+  function amountOptions(amounts, right) {
+    return amounts.map(function (cent) { return { html: format(cent), correct: cent === right }; });
+  }
 
   /* ============================================================
      Activity configuration (▶ add new ones here)
      ============================================================ */
-  var ACTIVITIES = {
+  var QUIZZES = {
 
-    /* --- How much is there? — count the money on the table ---
-       Half the rounds are visual (table shown); the other half are
-       audio-only (no table, the breakdown is read aloud). On the
-       first failure of an audio round, the table is shown as a
-       hint so the user is never left without a way to count. */
+    /* --- How much is there? — count the money on the table --- */
     count: {
-      isQuiz: true,
-      instruction: 'instructionCount',
-      summary: 'countSummary',
+      picto: '💰',
+      menuKey: 'menuCount',
       levels: function () { return localeData().count.levels; },
-      generate: function (level) {
+      question: function (level) {
         var n = 2 + Math.floor(Math.random() * 3);
         var pieces = [];
         var total = 0;
@@ -46,75 +54,48 @@
           distractors.push(total + (distractors.length + 1) * level.cents[0]);
         }
         return {
-          pieces: pieces,
-          total: total,
-          amounts: App.utils.shuffle([total].concat(distractors)),
-          noTable: false
+          prompt: App.i18n.t('countPrompt'),
+          visual: tableHtml(pieces),
+          options: amountOptions([total].concat(distractors), total),
+          hint: hintFrom('countHint'),
+          explanation: App.i18n.t('countExplanation', { d: breakdownText(pieces), total: format(total) })
         };
-      },
-      prompt: function () { return App.i18n.t('countPrompt'); },
-      table: function (c) { return c.pieces; },
-      options: function (c) {
-        return c.amounts.map(function (cent) {
-          return { text: format(cent), correct: cent === c.total };
-        });
-      },
-      hint: function (chosen) { return App.i18n.t('countHint', { elegida: chosen }); },
-      explanation: function (c, right) {
-        return App.i18n.t(right ? 'correctExplanation' : 'almostExplanation', {
-          d: breakdownText(c.pieces), total: format(c.total)
-        });
       }
     },
 
     /* --- What do I pay with? — choose the money that's enough --- */
     payWith: {
-      isQuiz: true,
-      optionKind: 'token',
-      instruction: 'instructionPayWith',
-      summary: 'payWithSummary',
+      picto: '💵',
+      menuKey: 'menuPayWith',
       levels: function () { return localeData().amount.levels; },
-      generate: function (level) {
+      question: function (level) {
         var pair = generatePair(level.step);
         var product = pick(allProducts());
         var lowers = [500, 200, 100, 50].filter(function (c) { return c < pair.lower; });
-        var options = App.utils.shuffle([
-          { cent: pair.paid, correct: true },
-          { cent: pair.lower, correct: false },
-          { cent: pick(lowers), correct: false }
-        ]);
         return {
-          picto: product.picto,
-          name: product.name,
-          price: pair.price,
-          paid: pair.paid,
-          change: pair.paid - pair.price,
-          list: options
+          prompt: product.picto + ' ' + App.i18n.t('payWithPrompt', { name: product.name, precio: format(pair.price) }),
+          options: [
+            { html: tokenHtml(pair.paid), correct: true },
+            { html: tokenHtml(pair.lower), correct: false },
+            { html: tokenHtml(pick(lowers)), correct: false }
+          ],
+          hint: hintFrom('payWithHint'),
+          explanation: App.i18n.t('payWithExplanation', {
+            pagado: spoken(pair.paid), cambio: format(pair.paid - pair.price)
+          }),
+          /* Once it is solved, the change appears as tokens on the table: connects paying
+             with the physical change. */
+          solvedVisual: tableHtml(breakdown(pair.paid - pair.price))
         };
-      },
-      prompt: function (c) {
-        return c.picto + ' ' + App.i18n.t('payWithPrompt', { name: c.name, precio: format(c.price) });
-      },
-      table: function () { return null; },
-      options: function (c) { return c.list; },
-      hint: function (chosen) { return App.i18n.t('payWithHint', { elegida: chosen }); },
-      explanation: function (c, right) {
-        return App.i18n.t(right ? 'payCorrectExplanation' : 'payAlmostExplanation', {
-          pagado: spoken(c.paid), cambio: format(c.change)
-        });
-      },
-      /* When resolved, the change appears as tokens on the table:
-         connects paying with the physical change. */
-      onResolve: function (c) { paintTable(breakdown(c.change)); }
+      }
     },
 
     /* --- Is the change correct? — verify what's given back --- */
     change: {
-      isQuiz: true,
-      instruction: 'instructionCheckChange',
-      summary: 'changeSummary',
+      picto: '🔍',
+      menuKey: 'menuCheckChange',
       levels: function () { return localeData().amount.levels; },
-      generate: function (level) {
+      question: function (level) {
         var pair = generatePair(level.step);
         var right = pair.paid - pair.price;
         var isRight = Math.random() < 0.5;
@@ -126,34 +107,29 @@
             if (m > 0 && m !== right) { shown = m; break; }
           }
         }
-        return { price: pair.price, paid: pair.paid, right: right, shown: shown, isRight: shown === right };
-      },
-      prompt: function (c) {
-        return App.i18n.t('changePrompt', { precio: format(c.price), pagado: spoken(c.paid) });
-      },
-      table: function (c) { return breakdown(c.shown); },
-      /* Yes/No in fixed (natural) order, not shuffled. */
-      options: function (c) {
-        return [
-          { text: App.i18n.t('answerYes'), correct: c.isRight },
-          { text: App.i18n.t('answerNo'), correct: !c.isRight }
-        ];
-      },
-      hint: function (chosen) { return App.i18n.t('changeHint', { elegida: chosen }); },
-      explanation: function (c) {
-        var key = c.isRight ? 'changeCorrectExplanation' :
-          (c.shown < c.right ? 'changeShortExplanation' : 'changeOverExplanation');
-        return App.i18n.t(key, { bueno: format(c.right), mostrado: format(c.shown) });
+        var key = shown === right ? 'changeCorrectExplanation' :
+          (shown < right ? 'changeShortExplanation' : 'changeOverExplanation');
+        return {
+          prompt: App.i18n.t('changePrompt', { precio: format(pair.price), pagado: spoken(pair.paid) }),
+          visual: tableHtml(breakdown(shown)),
+          /* Yes/No in its natural order (tecnico.md §2.2.1). */
+          keepOrder: true,
+          options: [
+            { html: App.i18n.t('answerYes'), correct: shown === right },
+            { html: App.i18n.t('answerNo'), correct: shown !== right }
+          ],
+          hint: hintFrom('changeHint'),
+          explanation: App.i18n.t(key, { bueno: format(right), mostrado: format(shown) })
+        };
       }
     },
 
     /* --- The Piggy Bank — how much is left to buy it? --- */
     piggyBank: {
-      isQuiz: true,
-      instruction: 'instructionPiggyBank',
-      summary: 'piggyBankSummary',
+      picto: '🐷',
+      menuKey: 'menuPiggyBank',
       levels: function () { return localeData().amount.levels; },
-      generate: function (level) {
+      question: function (level) {
         /* Targets: the PRODUCTS bank for the level's bucket. */
         var bank = localeData().pay.levels.filter(function (n) { return n.id === level.id; })[0];
         var candidates = bank.products.filter(function (p) { return p.priceCent >= 2 * level.step; });
@@ -161,41 +137,25 @@
         var steps = product.priceCent / level.step;
         var have = level.step * (1 + Math.floor(Math.random() * (steps - 1)));
         var missing = product.priceCent - have;
-        var options = App.utils.shuffle([missing].concat(amountDistractors(missing, level.step)));
+        var name = product.name.charAt(0).toLowerCase() + product.name.slice(1);
         return {
-          picto: product.picto,
-          name: product.name,
-          price: product.priceCent,
-          have: have,
-          missing: missing,
-          amounts: options
+          prompt: product.picto + ' ' + App.i18n.t('piggyBankPrompt', { name: name, precio: format(product.priceCent) }),
+          visual: tableHtml(breakdown(have)),
+          options: amountOptions([missing].concat(amountDistractors(missing, level.step)), missing),
+          hint: hintFrom('piggyBankHint'),
+          explanation: App.i18n.t('piggyBankExplanation', {
+            precio: format(product.priceCent), tienes: format(have), falta: format(missing)
+          })
         };
-      },
-      prompt: function (c) {
-        var name = c.name.charAt(0).toLowerCase() + c.name.slice(1);
-        return c.picto + ' ' + App.i18n.t('piggyBankPrompt', { name: name, precio: format(c.price) });
-      },
-      table: function (c) { return breakdown(c.have); },
-      options: function (c) {
-        return c.amounts.map(function (cent) {
-          return { text: format(cent), correct: cent === c.missing };
-        });
-      },
-      hint: function (chosen) { return App.i18n.t('piggyBankHint', { elegida: chosen }); },
-      explanation: function (c, right) {
-        return App.i18n.t(right ? 'piggyBankCorrectExplanation' : 'piggyBankAlmostExplanation', {
-          precio: format(c.price), tienes: format(c.have), falta: format(c.missing)
-        });
       }
     },
 
     /* --- More or less — mental rounding ("costs about 3 €") --- */
     rounding: {
-      isQuiz: true,
-      instruction: 'instructionRounding',
-      summary: 'roundingSummary',
+      picto: '🎯',
+      menuKey: 'menuRounding',
       levels: function () { return localeData().rounding.levels; },
-      generate: function (level) {
+      question: function (level) {
         var target = 2 + Math.floor(Math.random() * 8);   /* 2-9 € */
         var delta = pick(level.deltas);
         /* The ,50 always below the target: x,50 rounds UP to x+1. */
@@ -207,44 +167,22 @@
         });
         var product = pick(close.length ? close : allProducts());
         return {
-          picto: product.picto,
-          name: product.name,
-          shown: shown,
-          target: target,
-          isHalf: delta === 50,
-          candidates: [target - 1, target, target + 1]
+          prompt: product.picto + ' ' + App.i18n.t('roundingPrompt', { name: product.name, precio: format(shown) }),
+          /* Three consecutive euros, in order: this is a number line (tecnico.md §2.2.1). */
+          keepOrder: true,
+          options: [target - 1, target, target + 1].map(function (n) {
+            return { html: App.i18n.t('aboutEuros', { n: n }), correct: n === target };
+          }),
+          hint: hintFrom('roundingHint'),
+          explanation: App.i18n.t(delta === 50 ? 'roundingHalfExplanation' : 'roundingExplanation', {
+            precio: format(shown), n: target
+          })
         };
-      },
-      prompt: function (c) {
-        return c.picto + ' ' + App.i18n.t('roundingPrompt', { name: c.name, precio: format(c.shown) });
-      },
-      table: function () { return null; },
-      /* Three consecutive euros, in order (no shuffle: this is a
-         number line, not a distraction quiz). */
-      options: function (c) {
-        return c.candidates.map(function (n) {
-          return { text: App.i18n.t('aboutEuros', { n: n }), correct: n === c.target };
-        });
-      },
-      hint: function (chosen) { return App.i18n.t('roundingHint', { elegida: chosen }); },
-      explanation: function (c, right) {
-        var key = c.isHalf ?
-          (right ? 'roundingHalfCorrectExplanation' : 'roundingHalfAlmostExplanation') :
-          (right ? 'roundingCorrectExplanation' : 'roundingAlmostExplanation');
-        return App.i18n.t(key, { precio: format(c.shown), n: c.target });
       }
-    },
-
-    /* --- Pay exactly — interactive, outside the runner --- */
-    pay: {
-      isQuiz: false,
-      instruction: 'payInstruction',
-      summary: 'paySummary',
-      levels: function () { return localeData().pay.levels; }
     }
   };
 
   App.WalletActivities = {
-    ACTIVITIES: ACTIVITIES
+    QUIZZES: QUIZZES
   };
 })();

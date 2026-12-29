@@ -1,193 +1,30 @@
 /* ============================================================
    Calculia — The Wallet (reasoning: functional money handling).
    Data in data.js. Shared modules in assets/js/.
-   Five activities from a menu (the "shop" pattern):
-   - How much is there? · What do I pay with? · Is the change correct? ·
-     The Piggy Bank: money quiz with cases GENERATED at runtime.
-     They run on a generic quiz runner (buildQuiz below):
-     ▶ TO ADD A NEW MONEY ACTIVITY: one configuration object in
-       ACTIVITIES (generate, prompt, table, options, hint, explanation)
-       + its card in index.html + its texts in strings.<locale>.js.
-     Every activity respects rules 11 and 12: the explanation is
-     generated from the resolved case; the first failure triggers a
-     Socratic hint (no answer given).
-   - Pay exactly: interactive (touch money up to the exact price),
-     with Check in two steps and a 💡 greedy-strategy hint button.
-   Amounts are stored in cents (integers) to avoid floating-point
-   errors. Mistakes are never punished (rule 5).
+   Six activities from the menu of the flow (assets/js/engine/activity-flow.js):
+   - How much is there? · What do I pay with? · Is the change correct? · The Piggy Bank ·
+     More or less: the flow's test of ten questions, with cases GENERATED at runtime
+     (activities.js).
+   - Pay exactly: its own practice (ownTest), touching money up to the exact price, with
+     Check in two steps and a 💡 greedy-strategy hint button.
+   Amounts are stored in cents (integers) to avoid floating-point errors. Mistakes are never
+   punished (rule 5).
    ============================================================ */
 (function () {
   'use strict';
 
   var M = App.WalletModel;
-  var localeData = M.localeData, show = M.show, format = M.format, spoken = M.spoken, ariaMoney = M.ariaMoney,
-      createToken = M.createToken, paintTable = M.paintTable;
-  var A = App.WalletActivities;
-  var ACTIVITIES = A.ACTIVITIES;
-
+  var localeData = M.localeData, format = M.format, spoken = M.spoken, ariaMoney = M.ariaMoney,
+      createToken = M.createToken;
+  var QUIZZES = App.WalletActivities.QUIZZES;
 
   var TOOL_ID = 'wallet';
   var $ = App.utils.$;
 
-  var starsEl = $('#stars');
-  var dificultadEl = $('#difficulty');
+  /* The activities in the order of the menu. */
+  var IDS = ['count', 'pay', 'payWith', 'change', 'piggyBank', 'rounding'];
 
-  var progress = App.storage.progressWith(TOOL_ID, { stars: 0 });
-
-  /* Correct answers in the round that just ended, for the summary. */
-  var lastCorrect = 0;
-  function save() { App.activityCore.save(TOOL_ID, progress); }
-  function paintStars() { App.activityCore.paintStars(progress, starsEl); }
-  /* ============================================================
-     Generic money quiz runner
-     ============================================================ */
-  var quizPromptEl = $('#quizPrompt');
-  var quizOptionsEl = $('#quizOptions');
-  var quizFeedbackEl = $('#quizFeedback');
-  var quizExplanationWrap = $('#quizExplanationWrap');
-  var quizExplanationEl = $('#quizExplanation');
-  var btnNextQuiz = $('#btnNextQuiz');
-
-  var currentActivity = 'count';
-  var levelQ = null;
-  var caseQ = null;
-  var idxQ = 0;
-  var correctQ = 0;
-  var attemptsQ = 0;
-  var solvedQ = false;
-  var optionButtons = [];
-
-  function currentConfig() { return ACTIVITIES[currentActivity]; }
-
-  function showQuizText(text) {
-    quizExplanationEl.textContent = text;
-    quizExplanationWrap.classList.remove('hidden');
-  }
-
-  function paintQuizProgress() {
-    var total = localeData().perRound;
-    $('#progressFill').style.width = (idxQ / total * 100) + '%';
-    $('#progressText').textContent = '';
-  }
-
-  function startQuizRound(level) {
-    levelQ = level;
-    idxQ = 0;
-    correctQ = 0;
-    show('screenQuizGame');
-    renderQuiz();
-  }
-
-  function renderQuiz() {
-    var cfg = currentConfig();
-    caseQ = cfg.generate(levelQ);
-    attemptsQ = 0;
-    solvedQ = false;
-    quizFeedbackEl.textContent = '';
-    quizFeedbackEl.className = 'feedback';
-    quizExplanationWrap.classList.add('hidden');
-    quizExplanationEl.textContent = '';
-    btnNextQuiz.classList.add('hidden');
-
-    quizPromptEl.textContent = cfg.prompt(caseQ);
-    /* Show the table: the person needs to see the money to count it.
-       Earlier some rounds were audio-only (no table), but the
-       activity no longer has audio. */
-    paintTable(cfg.table ? cfg.table(caseQ) : null);
-
-    quizOptionsEl.innerHTML = '';
-    optionButtons = [];
-    cfg.options(caseQ).forEach(function (op) {
-      var btn;
-      if (cfg.optionKind === 'token') {
-        btn = createToken(op.cent, true);
-        btn.setAttribute('aria-label', ariaMoney(op.cent));
-      } else {
-        btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'option-btn';
-        btn.textContent = op.text;
-      }
-      btn.addEventListener('click', function () { answerQuiz(btn, op); });
-      quizOptionsEl.appendChild(btn);
-      optionButtons.push({ btn: btn, op: op });
-    });
-
-    paintQuizProgress();
-    paintStars();
-  }
-
-  function resolveQuiz(right) {
-    var cfg = currentConfig();
-    solvedQ = true;
-    optionButtons.forEach(function (pair) {
-      pair.btn.disabled = true;
-      if (pair.op.correct) pair.btn.classList.add('correct');
-    });
-    showQuizText(cfg.explanation(caseQ, right));
-    if (cfg.onResolve) cfg.onResolve(caseQ);
-    btnNextQuiz.classList.remove('hidden');
-    btnNextQuiz.focus();
-  }
-
-  function answerQuiz(btn, op) {
-    if (solvedQ) return;
-    if (op.correct) {
-      if (attemptsQ === 0) {
-        correctQ += 1;
-        progress.stars += 1;
-        save();
-        paintStars();
-      }
-      App.feedback.success(quizFeedbackEl);
-      resolveQuiz(true);
-      return;
-    }
-    attemptsQ += 1;
-    btn.classList.add('encourage');
-    btn.disabled = true;
-    App.feedback.encourage(quizFeedbackEl);
-    if (attemptsQ === 1) {
-      /* First failure: Socratic hint, without giving the answer (rule 12). */
-      showQuizText(App.feedback.hintText(currentConfig().hint, btn.textContent));
-      App.feedback.lockUntilAck(optionButtons.map(function (p) { return p.btn; }), quizExplanationWrap, null, quizFeedbackEl);
-    } else {
-      /* Second failure: the correct answer is marked and explained
-         (rule 11: no one is left without a resolution). */
-      resolveQuiz(false);
-    }
-  }
-
-  function nextQuiz() {
-    idxQ += 1;
-    if (idxQ >= localeData().perRound) endRound(correctQ);
-    else renderQuiz();
-  }
-
-  /* ============================================================
-     Menu and levels (shared)
-     ============================================================ */
-  /* Determina el nivel según el progress: cada ronda completada, sube un nivel. */
-  function levelFromProgress() {
-    var cfg = currentConfig();
-    var rounds = progress.completedRounds || 0;
-    var idxN = Math.min(rounds, cfg.levels().length - 1);
-    return cfg.levels()[idxN];
-  }
-
-  function openActivity(id) {
-    currentActivity = id;
-    var cfg = currentConfig();
-    if (cfg.isQuiz) startQuizRound(levelFromProgress());
-    else startPayRound(levelFromProgress());
-  }
-
-  function endRound(correct) {
-    var cfg = currentConfig();
-    lastCorrect = correct;
-    progress.completedRounds = (progress.completedRounds || 0) + 1;
-    App.activityCore.celebrate(progress, TOOL_ID, null, null);
-  }
+  var ctx = null;   // the flow's context, while «Pay exactly» is on screen
 
   /* ============================================================
      Activity — Pay exactly (interactive)
@@ -206,20 +43,22 @@
   var levelP = null;
   var roundProducts = [];
   var idxP = 0;
-  var correctP = 0;
   var placedPieces = [];      /* cents of each piece placed, in order */
   var failuresP = 0;          /* failed checks of this product */
   var solvedP = false;
   var hintStepP = 0;
   var moneyButtons = {};      /* cent -> button, to mark the hint */
 
-  function startPayRound(n) {
-    levelP = n;
-    roundProducts = App.utils.shuffle(n.products).slice(0, localeData().perRound);
+  function startPay(flow) {
+    ctx = flow;
+    var id = App.activityFlow.levelOf(ctx, ctx.current).id;
+    /* The level in the language on screen: its products carry their names. */
+    levelP = localeData().pay.levels.filter(function (n) { return n.id === id; })[0];
+    roundProducts = App.utils.shuffle(levelP.products).slice(0, localeData().perRound);
     idxP = 0;
-    correctP = 0;
     paintPayMoney();
-    show('screenPayGame');
+    App.activityFlow.paintActivityTitle(ctx);
+    ctx.show('#screenPayGame');
     renderPay();
   }
 
@@ -245,10 +84,11 @@
     totalPlacedEl.textContent = App.i18n.t('placed', { total: format(placedTotal()) });
   }
 
+  /* The bar and its text, as in the test: the product on screen out of those of the round. */
   function paintPayProgress() {
-    var total = localeData().perRound;
-    $('#progressFill').style.width = (idxP / total * 100) + '%';
-    $('#progressText').textContent = '';
+    var total = roundProducts.length;
+    $('#progressFill').style.width = ((idxP + 1) / total * 100) + '%';
+    $('#progressText').textContent = (idxP + 1) + ' / ' + total;
   }
 
   function renderPay() {
@@ -265,7 +105,7 @@
     clearPayHint();
     paintTotal();
     paintPayProgress();
-    paintStars();
+    ctx.paintStars();
   }
 
   function addMoney(cent) {
@@ -300,10 +140,9 @@
     if (placed === target) {
       solvedP = true;
       if (failuresP === 0) {
-        correctP += 1;
-        progress.stars += 1;
-        save();
-        paintStars();
+        ctx.progress.stars += 1;
+        ctx.save();
+        ctx.paintStars();
       }
       App.feedback.success(payFeedbackEl);
       btnCheck.disabled = true;
@@ -367,26 +206,55 @@
 
   function nextPay() {
     idxP += 1;
-    if (idxP >= localeData().perRound) endRound(correctP);
+    if (idxP >= roundProducts.length) ctx.closeRound();
     else renderPay();
   }
 
   /* ---- Events ---- */
-  App.utils.$$('#screenMenu .btn-activity').forEach(function (btn) {
-    btn.addEventListener('click', function () { openActivity(btn.getAttribute('data-activity')); });
-  });
-
-  btnNextQuiz.addEventListener('click', nextQuiz);
   btnCheck.addEventListener('click', check);
   btnRemoveLast.addEventListener('click', removeLastPiece);
   $('#btnClear').addEventListener('click', clearAll);
   btnNextPay.addEventListener('click', nextPay);
   $('#btnPayHint').addEventListener('click', requestPayHint);
 
-  paintStars();
-  /* End screen: the only button is "Volver al inicio", which goes back
-     to the Calculia landing. The end screen is a closing card, not a
-     second menu: picking another activity is a tap away on the home
-     page, so it does not need its own button here. */
+  /* ---- The menu and the test: the flow ---- */
+
+  /* Progress saved before the flow: the level came from completedRounds, shared by the six
+     activities. Each one starts at that level, so nobody drops back. */
+  function carryLevels(progress) {
+    if (Object.keys(progress.roundsByActivity).length || !progress.completedRounds) return;
+    IDS.forEach(function (id) { progress.roundsByActivity[id] = progress.completedRounds; });
+  }
+
+  function entry(id) {
+    var quiz = QUIZZES[id];
+    var menuKey = quiz ? quiz.menuKey : 'menuPay';
+    return {
+      id: id,
+      picto: quiz ? quiz.picto : '🛒',
+      name: function () { return App.i18n.t(menuKey); },
+      detail: function () { return App.i18n.t(menuKey + 'Detail'); },
+      levels: quiz ? quiz.levels() : localeData().pay.levels,
+      ownTest: quiz ? null : startPay
+    };
+  }
+
+  var entries = IDS.map(entry);
+
+  App.activityFlow.setup({
+    toolId: TOOL_ID,
+    test: 'options',
+    socratic: true,
+    testVisualClass: 'wallet-visual',
+    prepareProgress: carryLevels,
+    extraScreens: ['#screenPayGame'],
+    activities: entries,
+    buildRound: function (def, level) {
+      var round = [];
+      for (var i = 0; i < localeData().perRound; i += 1) round.push({ id: def.id, level: level });
+      return round;
+    },
+    makeQuestion: function (type) { return QUIZZES[type.id].question(type.level); }
+  });
 
 })();

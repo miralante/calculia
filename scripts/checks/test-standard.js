@@ -13,6 +13,10 @@
 
 var PENDING = ['clock', 'math-tables', 'puzzle', 'quantities', 'stories'];
 
+/* The pages with a documented exception to the shuffle (doc/es/tecnico.md §2.2.1): the order is
+   part of the content. wallet: the Yes/No pair and the number line of «More or less». */
+var KEEP_ORDER = ['wallet'];
+
 var ENGINE = /activity-flow-options\.js/;
 
 module.exports = function (ctx) {
@@ -87,7 +91,7 @@ module.exports = function (ctx) {
     var keeps = js.some(function (f) {
       return /keepOrder/.test(fs.readFileSync(path.join(toolsDir, slug, f), 'utf8'));
     });
-    if (keeps && !pending[slug]) {
+    if (keeps && !pending[slug] && KEEP_ORDER.indexOf(slug) === -1) {
       ctx.checks += 1;
       failures.push('tools/' + slug + ': usa keepOrder, y en el estándar el orden se baraja (solo excepciones documentadas en tecnico.md §2.2.1)');
     }

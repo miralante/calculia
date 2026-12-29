@@ -8,6 +8,7 @@
     <script src="../../assets/js/prepaint.js" data-storage-key="calculia:locale" data-locales="es,en" data-default="en"></script>
     <link rel="stylesheet" href="../../assets/css/suite-base.css">
     <link rel="stylesheet" href="../../assets/css/brand.css">
+    <link rel="stylesheet" href="../../assets/css/activity-flow.css">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
@@ -25,76 +26,14 @@
     </header>
     <main id="content" class="suite-main">
 
-    <!-- Screen: 5-activity menu -->
-    <section id="screenMenu" class="stack screen-body">
-      <div class="row center-row">
-        <p data-suite-instruction class="suite-chrome-instruction" id="instruction" data-i18n="instruction">Here you practise real money: counting it, paying, checking the change and saving.</p>
-      </div>
-      <div class="menu-grid">
-        <button type="button" class="btn-activity" data-activity="count">
-          <span class="picto" aria-hidden="true">💰</span>
-          <span data-i18n="menuCount">How much is there?</span>
-          <span class="detail-card" data-i18n="menuCountDetail">Look at the money and choose the total.</span>
-        </button>
-        <button type="button" class="btn-activity" data-activity="pay">
-          <span class="picto" aria-hidden="true">🛒</span>
-          <span data-i18n="menuPay">Pay the exact price</span>
-          <span class="detail-card" data-i18n="menuPayDetail">Touch the money up to the exact price.</span>
-        </button>
-        <button type="button" class="btn-activity" data-activity="payWith">
-          <span class="picto" aria-hidden="true">💵</span>
-          <span data-i18n="menuPayWith">What do I pay with?</span>
-          <span class="detail-card" data-i18n="menuPayWithDetail">Choose the money that is enough.</span>
-        </button>
-        <button type="button" class="btn-activity" data-activity="change">
-          <span class="picto" aria-hidden="true">🔍</span>
-          <span data-i18n="menuCheckChange">Is the change right?</span>
-          <span class="detail-card" data-i18n="menuCheckChangeDetail">Count the change and decide.</span>
-        </button>
-        <button type="button" class="btn-activity" data-activity="piggyBank">
-          <span class="picto" aria-hidden="true">🐷</span>
-          <span data-i18n="menuPiggyBank">The Piggy Bank</span>
-          <span class="detail-card" data-i18n="menuPiggyBankDetail">How much is missing to buy it?</span>
-        </button>
-        <button type="button" class="btn-activity" data-activity="rounding">
-          <span class="picto" aria-hidden="true">🎯</span>
-          <span data-i18n="menuRounding">More or less</span>
-          <span class="detail-card" data-i18n="menuRoundingDetail">How much is it, without counting cents?</span>
-        </button>
-      </div>
-    </section>
+    <!-- The page's one bar: the test and «Pay exactly» paint it, and the chrome moves its row
+         under the header, to the screen that is on (data-suite-bar). -->
+    <div class="progress-bar" id="progressBar" data-suite-progress><div class="progress-fill" id="progressFill"></div><span class="progress-text" id="progressText"></span></div>
 
-    <!-- Levels screen (shared by every activity) -->
-    
-
-    <!-- Quiz game screen (shared: count, payWith, change, piggyBank) -->
-    <section id="screenQuizGame" data-body="screenTest" data-suite-bar class="hidden stack screen-body">
-      <div class="progress-bar" id="progressBar" data-suite-progress>
-        <div class="progress-fill" id="progressFill"></div>
-        <span class="progress-text" id="progressText">0 / 6</span>
-        <span class="act-difficulty" id="difficulty"></span>
-      </div>
-
-      <div class="situation-block">
-        <div class="row center-row">
-          <p class="act-prompt" id="quizPrompt"></p>
-        </div>
-  
-        <div class="money-table hidden" id="moneyTable" role="group" data-i18n-aria="tableAria" aria-label="Money on the table"></div>
-  
-        <div class="options stack" id="quizOptions"></div>
-  
-        <div class="response-block"><div class="feedback" id="quizFeedback" aria-live="polite"></div></div>
-        <div class="row explanation hidden help-block" id="quizExplanationWrap">
-          <p id="quizExplanation" aria-live="polite"></p>
-        </div>
-      </div>
-      <button type="button" class="btn hidden" id="btnNextQuiz" data-i18n="core.next">Next →</button>
-    </section>
+    <!-- The menu and the test are built by assets/js/engine/activity-flow.js into this element. -->
+    <div id="activity"></div>
 
     <!-- Pay-exactly game screen (interactive, its own) -->
-    <!-- The bar is the page's one (#progressBar, in the quiz screen): the chrome moves
-         the row under the header to the screen that is on (data-suite-bar). -->
     <section id="screenPayGame" data-body="screenGame" data-suite-bar class="hidden stack screen-body">
       <div class="situation-block">
         <div class="card centered stack">
@@ -122,8 +61,6 @@
       </div>
       <button type="button" class="btn hidden" id="btnNextPay" data-i18n="core.next">Next →</button>
     </section>
-
-    <!-- End screen (shared by every activity) -->
     </main>
     <div data-suite-flow-block data-suite-up="../../"></div>
     <footer data-suite-footer data-suite-base="../../" data-suite-contact="hello@apptonomia.uk"></footer>
@@ -142,6 +79,12 @@
   <script src="strings.en.js"></script>
   <script src="data.js"></script>
   <script src="../../assets/js/engine/activity-core.js"></script>
+  <script src="../../assets/js/actions.js"></script>
+  <script src="../../assets/js/engine/activity-flow.js"></script>
+  <script src="../../assets/js/shuffle-engine.js"></script>
+  <script src="../../assets/js/engine/activity-flow-round.js"></script>
+  <script src="../../assets/js/engine/activity-flow-judge.js"></script>
+  <script src="../../assets/js/engine/activity-flow-options.js"></script>
   <script src="model.js"></script>
   <script src="activities.js"></script>
   <script src="app.js"></script>
