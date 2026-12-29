@@ -17,7 +17,7 @@
   <div class="container">
     <header>
       <div data-suite-header data-suite-logo="../../assets/img/logo.svg" data-suite-byline data-suite-portal="https://apptonomia.uk/"></div>
-      <div class="suite-chrome-activity" data-suite-activity data-suite-icon="➕">
+      <div class="suite-chrome-title" data-suite-activity data-suite-icon="➕">
         <h1 data-i18n="title">🔢 Las Tablas</h1>
       </div>
       <p class="stars" data-suite-stars id="stars">0 ⭐</p>
@@ -49,7 +49,7 @@
            multiply, subtract or divide), so there is no operation menu here. -->
       <div id="testTables" class="stack hidden" aria-labelledby="tablesTitle">
         <div class="row center-row">
-          <p data-suite-instruction class="instruction" id="instruction" data-i18n="instruction">Suma, multiplica, resta y divide con puntos de colores.</p>
+          <p data-suite-instruction class="suite-chrome-instruction" id="instruction" data-i18n="instruction">Suma, multiplica, resta y divide con puntos de colores.</p>
         </div>
         <h2 id="tablesTitle" data-i18n="chooseTable">Elige una tabla.</h2>
         <div class="table-grid" id="tableGrid"></div>
@@ -57,7 +57,7 @@
 
       <!-- Entry of a table: see it, or practise it -->
       <div id="testEntry" class="stack hidden" aria-labelledby="entryTitle">
-        <p data-suite-instruction class="instruction" data-i18n="entryInstruction">¿Qué quieres hacer?</p>
+        <p data-suite-instruction class="suite-chrome-instruction" data-i18n="entryInstruction">¿Qué quieres hacer?</p>
         <h2 id="entryTitle"></h2>
         <div class="entry-choices">
           <button type="button" class="entry-choice" id="entryView">
@@ -77,7 +77,7 @@
       <!-- Practice modes: written or audio. Each card holds its two orders
            (in order, random). The module is chosen by data-channel and data-order (app.js). -->
       <div id="testModes" class="stack hidden" aria-labelledby="modesTitle">
-        <p data-suite-instruction class="instruction" data-i18n="modesInstruction">¿Cómo quieres practicar?</p>
+        <p data-suite-instruction class="suite-chrome-instruction" data-i18n="modesInstruction">¿Cómo quieres practicar?</p>
         <h2 id="modesTitle"></h2>
         <div class="practice-modes" id="practiceModes">
           <section class="card practice-channel practice-channel-written" role="group" aria-labelledby="channelWrittenName">

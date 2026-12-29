@@ -43,7 +43,7 @@
   var MARKUP = [
     '<section id="screenGame" data-body="screenGame" data-suite-bar class="hidden stack screen-body">',
     '  <div class="progress-bar" id="tipoProgressBar" data-suite-progress role="progressbar" aria-valuemin="0"><div class="progress-fill" id="tipoProgressFill"></div><span class="progress-text" id="tipoProgressText"></span></div>',
-    '  <div class="row center-row"><p data-suite-instruction class="instruction" id="tipoPrompt"></p></div>',
+    '  <div class="row center-row"><p data-suite-instruction class="suite-chrome-instruction" id="tipoPrompt"></p></div>',
     '  <article class="card centered stack tipo-card">',
     '    <div id="tipoGame"></div>',
     '    <div class="response-block"><p class="feedback" id="tipoFeedback" aria-live="polite"></p></div>',

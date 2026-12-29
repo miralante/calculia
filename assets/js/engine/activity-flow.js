@@ -110,7 +110,7 @@
   /* The menu of activities, shown only when there is more than one. Both modes use it. */
   var MENU_HTML = [
     '<section id="screenMenu" class="hidden stack screen-body">',
-    '  <div class="row center-row"><p data-suite-instruction class="instruction" data-i18n="ui.menuInstruction">Elige qué quieres practicar</p></div>',
+    '  <div class="row center-row"><p data-suite-instruction class="suite-chrome-instruction" data-i18n="ui.menuInstruction">Elige qué quieres practicar</p></div>',
     '  <div id="activitiesMenu"></div>',
     '</section>'
   ].join('\n');
@@ -255,7 +255,7 @@
     /* 1. Explanation: a line of text, an optional card, then slides with a
        drawing, one idea each. */
     '<div id="learnExplain" class="stack">',
-    '  <div class="row center-row" id="introHeadingRow"><p data-suite-instruction class="instruction" id="introHeading"></p></div>',
+    '  <div class="row center-row" id="introHeadingRow"><p data-suite-instruction class="suite-chrome-instruction" id="introHeading"></p></div>',
     '  <div class="card ref-card stack act-intro-card" id="introCard"><h2 class="ref-title" id="introCardTitle"></h2><p class="ref-text" id="introCardText"></p><div id="introCardHtml"></div></div>',
     '  <article class="card stack gallery-card">',
     '    <div class="ops-visual" id="introVisual"></div>',
@@ -274,7 +274,7 @@
     /* 2. Real life: one everyday example at a time. */
     '<div id="learnReal" class="hidden stack">',
     '  <div class="row center-row">',
-    '    <p data-suite-instruction class="instruction" data-i18n="ui.realLabel">Ejemplos de la vida real</p>',
+    '    <p data-suite-instruction class="suite-chrome-instruction" data-i18n="ui.realLabel">Ejemplos de la vida real</p>',
     '  </div>',
     '  <article class="card centered stack act-card--real">',
     '    <h2 class="act-title hidden" id="realTitle"></h2>',

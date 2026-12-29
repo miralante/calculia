@@ -35,7 +35,7 @@
   var MARKUP = [
     '<section id="screenGame" data-body="screenGame" data-suite-bar class="hidden stack screen-body">',
     '  <div class="progress-bar" id="progressBar" data-suite-progress role="progressbar" aria-valuemin="0"><div class="progress-fill" id="progressFill"></div><span class="progress-text" id="progressText"></span></div>',
-    '  <div class="row center-row"><p data-suite-instruction class="instruction" id="agrupaPrompt"></p></div>',
+    '  <div class="row center-row"><p data-suite-instruction class="suite-chrome-instruction" id="agrupaPrompt"></p></div>',
       '  <article class="card centered stack act-card--order">',
     '    <div class="parity-universe">',
     '      <span class="parity-universe-label" id="agrupaUniverseLabel"></span>',

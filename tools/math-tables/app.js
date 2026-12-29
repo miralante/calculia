@@ -449,7 +449,7 @@
      change with it. The keys are per mode (titleAdd, instructionMultiply, …),
      so switching the language keeps saying the right operation. */
   function applyModeCopy() {
-    var heading = document.querySelector('.suite-chrome-activity h1');
+    var heading = document.querySelector('.suite-chrome-title h1');
     if (heading) heading.setAttribute('data-i18n', 'title' + keySuffix());
     document.documentElement.setAttribute('data-i18n-title', 'title' + keySuffix());
     $('#instruction').setAttribute('data-i18n', 'instruction' + keySuffix());

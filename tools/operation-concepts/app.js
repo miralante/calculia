@@ -694,7 +694,7 @@
   var POWER_HTML = [
     '<section id="screenPower" data-suite-bar class="hidden stack" data-body="screenGame">',
     '  <div class="row center-row">',
-    '    <p class="instruction" id="powPracticeTitle"></p>',
+    '    <p class="suite-chrome-instruction" id="powPracticeTitle"></p>',
     '  </div>',
     '  <article class="card centered stack power-card" data-power-slide="0">',
     '    <h3 class="ref-title" id="powExpTitle"></h3>',
@@ -755,7 +755,7 @@
     '     de la celebración («A por más») la destapa. -->',
     '<section id="screenPowerEnd" class="hidden stack" data-body="screenGame">',
     '  <div class="row center-row">',
-    '    <p class="instruction" id="powEndTitle"></p>',
+    '    <p class="suite-chrome-instruction" id="powEndTitle"></p>',
     '  </div>',
     '  <article class="card centered stack">',
     '    <div class="stack" id="powEndList"></div>',

@@ -1,6 +1,6 @@
 /* Riddles — tool-specific styles. Shared styles live in assets/css/. */
 
-.instruction { flex: 1; min-width: 200px; }
+.suite-chrome-instruction { flex: 1; min-width: 200px; }
 
 main { margin-top: var(--espacio-grande); }
 

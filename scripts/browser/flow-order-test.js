@@ -85,8 +85,8 @@ function startServer() {
 /* The row as the person sees it: its visible buttons in order, and which one is the exit. */
 function rowInPage() {
   const row = document.querySelector('[data-suite-flow-block]');
-  if (!row || !row.classList.contains('suite-chrome-flow')) return null;
-  const shownHere = (el) => el.getBoundingClientRect().width > 0 && !el.classList.contains('suite-chrome-flow-away') && getComputedStyle(el).visibility !== 'hidden';
+  if (!row || !row.classList.contains('suite-chrome-actions')) return null;
+  const shownHere = (el) => el.getBoundingClientRect().width > 0 && !el.classList.contains('suite-chrome-actions-away') && getComputedStyle(el).visibility !== 'hidden';
   const shown = [...row.children].filter(shownHere);
   return shown.map((el) => ({ label: el.textContent.replace(/\s+/g, ' ').trim().slice(0, 40), exit: el.classList.contains('suite-chrome-menu') }));
 }
@@ -94,7 +94,7 @@ function rowInPage() {
 /* The buttons a person can press on this screen (the screen's own, not the header or the footer, not links). */
 function pressablesInPage() {
   const list = [...document.querySelectorAll('main button, [data-suite-flow-block] > button, [data-suite-flow-block] > .btn')];
-  const shownHere = (el) => el.getBoundingClientRect().width > 0 && !el.classList.contains('suite-chrome-flow-away') && getComputedStyle(el).visibility !== 'hidden';
+  const shownHere = (el) => el.getBoundingClientRect().width > 0 && !el.classList.contains('suite-chrome-actions-away') && getComputedStyle(el).visibility !== 'hidden';
   return list.filter((el) => shownHere(el) && !el.disabled && !el.classList.contains('suite-chrome-menu') &&
     !el.closest('.suite-chrome-header, .suite-chrome-footer, [hidden]'));
 }
@@ -126,7 +126,7 @@ async function openPage(page, url) {
   /* A page that sends the visitor somewhere else (a redirect to the landing) has no screen of its own. */
   if (new URL(page.url()).pathname !== new URL(url).pathname) return false;
   try {
-    await page.waitForSelector('[data-suite-flow-block].suite-chrome-flow', { state: 'attached', timeout: 8000 });
+    await page.waitForSelector('[data-suite-flow-block].suite-chrome-actions', { state: 'attached', timeout: 8000 });
   } catch (error) {
     return false;
   }
