@@ -88,7 +88,7 @@ nearly every corner of the API:
   Without a text label, it gets "this option".
 - During a reinforcement repeat, a correct answer keeps the positive feedback
   but hides the answer explanation to reduce visual load.
-- `App.storage.estrellasTotales()` / `.listaToolIds()`: used by
+- `App.storage.totalStars()` / `.toolIds()`: used by
   `index.html` (total stars) and the gear drawer (deleting the
   progress).
 

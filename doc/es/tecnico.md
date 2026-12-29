@@ -89,7 +89,7 @@ distintas, y entre todas usan casi cada rincón de la API:
   { elegida: chosen }); }`. Sin texto, recibe «esta opción».
 - En la repetición de refuerzo, al acertar se mantiene el mensaje positivo,
   pero se oculta la explicación con la respuesta para reducir la carga visual.
-- `App.storage.estrellasTotales()` / `.listaToolIds()`: usado por
+- `App.storage.totalStars()` / `.toolIds()`: usado por
   `index.html` (estrellas totales) y el cajón del engranaje (borrar el
   progreso).
 

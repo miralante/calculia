@@ -42,14 +42,7 @@
     try {
       var raw = localStorage.getItem(PREFIX + toolId);
       var data = raw ? JSON.parse(raw) : {};
-      /* Migrate 'estrellas' → 'stars' (Apr 2025 rename). Read both keys so
-         existing users keep their progress; prefer 'stars' if both are present. */
-      if ('estrellas' in data && !('stars' in data)) {
-        data.stars = data.estrellas;
-        delete data.estrellas;
-        try { localStorage.setItem(PREFIX + toolId, JSON.stringify(data)); } catch (e2) { /* tolerated */ }
-      }
-      return data;
+      return data && typeof data === 'object' ? data : {};
     } catch (e) {
       return {};
     }
@@ -119,11 +112,7 @@
         if (NON_TOOL_KEYS.indexOf(id) !== -1) continue;
         if (skipLegacyPosneg && id === 'posneg') continue;
         var data = JSON.parse(localStorage.getItem(key) || '{}');
-        if (data && typeof data.stars === 'number') {
-          total += data.stars;
-        } else if (data && typeof data.estrellas === 'number') {
-          total += data.estrellas;
-        }
+        if (data && typeof data.stars === 'number') total += data.stars;
       } catch (e) { /* individual key corrupt or non-JSON: keep going with the rest */ }
     }
     return total;
