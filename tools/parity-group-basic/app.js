@@ -36,6 +36,5 @@
     introCopy: function () { return { title: '', text: '' }; },
     real: [],
     visualHtml: function () { return ''; },
-    review: 'none'
   });
 })();

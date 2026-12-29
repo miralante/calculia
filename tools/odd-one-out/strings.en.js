@@ -13,10 +13,8 @@
     dibujoAria: 'Picture',
     explicacionIncorrectaA: '❌ That one does go with the others. The odd one out is: ',
     /* ---- The Socratic hint ----
-       `pista` stays as showHint()'s fallback: it was the same sentence
-       for every question and said nothing. This one says what to do
-       with the three drawings in front of you and never names the
-       intruder. */
+       It says what to do with the three drawings in front of you and
+       never names the intruder. */
     pistaIntruso: '🤔 That picture is not the odd one out. See which two go together.',
   }, 'en');
 })();

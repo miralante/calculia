@@ -136,6 +136,13 @@
 
   function realOf(src) { return !!src && !!src.real && src.real.length > 0; }
 
+  /* Whether there are slides or a rule card to come back to from the test, in the config or in a menu
+     entry. Without them the test has no «Repasar la explicación»: it would open an empty screen. */
+  function hasReview(config) {
+    var has = function (src) { return slidesOf(config, src) || !!src.introCard; };
+    return has(config) || (!!config.activities && config.activities.some(has));
+  }
+
   function hasExplanation(config) {
     var stages = function (src) { return slidesOf(config, src) || realOf(src) || !!src.introCard; };
     if (config.reminder || stages(config)) return true;
@@ -467,6 +474,7 @@
         current: (config.activities && config.activities.length === 1) ? config.activities[0] : null,
         slideBars: config.slideProgress !== false,
         explains: hasExplanation(config),
+        hasReview: hasReview(config),
         screens: mode.screens(config).concat(config.extraScreens || []).filter(function (id) {
           return hasExplanation(config) || id !== '#screenLearn';
         }),

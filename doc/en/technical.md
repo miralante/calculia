@@ -439,7 +439,7 @@ The configuration keys the engine reads:
 | `levelName` | Level label in the test (the order activities) |
 | `socratic` | First miss: hint. Second miss: explanation. Other options lock until «Understood» |
 | `keepOrder` | `true`: neither the round nor the options are shuffled (§2.2.1). Only for the declared exceptions; a question can carry it for its options |
-| `review` | `'back'` (default), `'rule'` (review the rule under the question) or `'none'` |
+| `review` | `'back'` (default), `'rule'` (review the rule under the question) or `'none'`. With no slides and no `introCard` there is no `'back'` button, so those pages do not set it |
 | `reinforce` | Missed questions are replayed in a mini-round until all are right (`App.reinforce`). On by default in every options test; `reinforce: false` opts out |
 | `activities`, `menuPlacement` | A menu of activities, first (default) or after the examples; each activity can have its own slides and examples |
 | `skipReal` | The slides lead straight to the test (button «Start practising») |

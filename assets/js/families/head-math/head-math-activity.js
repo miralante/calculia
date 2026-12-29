@@ -253,7 +253,6 @@
       toolId: 'head-math',
       test: 'options',
       socratic: true,
-      review: 'none',
       testVisualClass: 'visual-card',
       activities: mode === 'steps' ? stepEntries() : undefined,
       buildRound: function (def) {

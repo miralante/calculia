@@ -13,10 +13,8 @@
     dibujoAria: 'Dibujo',
     explicacionIncorrectaA: '❌ Ese sí encaja con los demás. El que no encaja es: ',
     /* ---- Pista socrática ----
-       `pista` se queda como respaldo de showHint(): era la misma para
-       todas las preguntas y no decía nada. Esta dice qué hacer con los
-       tres dibujos de esta pregunta y nunca dice cuál es el
-       intruso. */
+       Dice qué hacer con los tres dibujos de esta pregunta y nunca
+       dice cuál es el intruso. */
     pistaIntruso: '🤔 Ese dibujo no es el intruso. Mira cuáles dos van juntos.',
   }, 'es');
 })();

@@ -45,8 +45,6 @@
         test: 'options',
         socratic: true,
         typedAnswers: typed,
-        /* No slides here: the explanation comes after each answer, so the test has no review button. */
-        review: 'none',
         /* One activity, no menu: its name is the page's title. */
         activities: [{ id: 'problems', picto: opts.icon, name: t('title'), detail: t('instruction') }],
         buildRound: function () { return App.utils.shuffle(DATA.problems.slice()); },

@@ -462,7 +462,7 @@ Las claves de configuración que lee el motor:
 | `levelName` | Etiqueta del nivel en el test (las actividades de orden) |
 | `socratic` | Primer fallo: pista. Segundo fallo: explicación. Las demás opciones se bloquean hasta «Entendido» |
 | `keepOrder` | `true`: no se baraja ni la ronda ni las opciones (§2.2.1). Solo para las excepciones declaradas; una pregunta puede llevarla para sus opciones |
-| `review` | `'back'` (por defecto), `'rule'` (repasar la regla bajo la pregunta) o `'none'` |
+| `review` | `'back'` (por defecto), `'rule'` (repasar la regla bajo la pregunta) o `'none'`. Sin diapositivas ni `introCard` no hay botón `'back'`, así que esas páginas no lo indican |
 | `reinforce` | Las preguntas falladas se repiten en una mini-ronda hasta acertarlas todas (`App.reinforce`). Activo por defecto en todo test de opciones; `reinforce: false` lo desactiva |
 | `activities`, `menuPlacement` | Un menú de actividades, primero (por defecto) o después de los ejemplos; cada actividad puede tener sus propias diapositivas y ejemplos |
 | `skipReal` | Las diapositivas llevan directamente al test (botón «Empezar a practicar») |

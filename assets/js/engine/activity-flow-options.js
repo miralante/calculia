@@ -13,7 +13,9 @@
      socratic        true for the socratic feedback (activity-flow-judge.js)
      review          'back' (default) puts «← Repasar la explicación» in the
                      test; 'rule' puts «Repasar la regla» under the question and
-                     reopens the slides from it; 'none' puts no review button
+                     reopens the slides from it; 'none' puts no review button.
+                     A page with no slides and no introCard never has the «back»
+                     button: it needs no 'none'
      reinforce       true (the default of an options test; false opts out): the questions
                      missed in the round are replayed, in a mini-round, until they are all
                      right (needs feedback.js)
@@ -76,7 +78,7 @@
 
   /* The test stage of this mode, built from the config: the activities differ in
      their review button, in the picture of the question and in the closing screen. */
-  function testOptionsHtml(config) {
+  function testOptionsHtml(config, hasReview) {
     var rule = isRule(config);
     var visual = config.socratic || config.testVisuals;
     var html = [
@@ -125,7 +127,7 @@
     if (menuFirst(config)) {
       actions.push({ id: 'newRound', key: 'ui.newRound', text: 'Otra ronda →' });
       actions.push({ id: 'testBack', key: config.menuBackKey || 'ui.menuBack', text: '← Volver al menú' });
-    } else if (!rule && config.review !== 'none') {
+    } else if (!rule && hasReview && config.review !== 'none') {
       actions.push({ id: 'testBack', key: 'ui.review', text: '← Repasar la explicación' });
     }
     if (rule) actions.push({ id: 'reviewRule', key: 'ui.reviewRule', text: 'Repasar la regla' });
@@ -330,7 +332,7 @@
 
     markup: function (ctx) {
       var menu = hasMenu(ctx.config);
-      var test = testMarkup(ctx.config) ? testOptionsHtml(ctx.config) : '';
+      var test = testMarkup(ctx.config) ? testOptionsHtml(ctx.config, ctx.hasReview) : '';
       return (menu ? App.activityFlow.menuHtml + '\n' : '') + test;
     },
 
@@ -356,7 +358,7 @@
         }
       } else if (isRule(config)) {
         $('#reviewRule').addEventListener('click', function () { openRule(ctx); });
-      } else if (config.review !== 'none') {
+      } else if ($('#testBack')) {
         $('#testBack').addEventListener('click', function () { reviewIntro(ctx); });
       }
       if (config.typedAnswers) {
