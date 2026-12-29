@@ -124,7 +124,7 @@
     "assets/css/suite-base.css": {
       "type": "copy",
       "from": "doc/templates/assets/css/suite-base.css",
-      "id": "521e62116c445d71b1334cfaeabafdeb85bb0f8b"
+      "id": "113fed1fde67cb893acc4e76a85ecda5fe555cf2"
     },
     "assets/js/achievements-engine.js": {
       "type": "copy",
@@ -212,7 +212,7 @@
     },
     "doc/en/i18n.md": {
       "type": "reviewed",
-      "id": "096b7e7e0d98669d4dc5bc3d9ff470d1d82055b6"
+      "id": "c1b5bb2ad36f8b732c885b0c553c64e21affa9ce"
     },
     "doc/en/roles.md": {
       "type": "copy",
@@ -241,7 +241,7 @@
     },
     "doc/es/i18n.md": {
       "type": "reviewed",
-      "id": "ae2fd36dfd92dfd74674855277116da4f360ac14"
+      "id": "67938043b3c33e709ae663ff15f2a37803215b98"
     },
     "doc/es/roles.md": {
       "type": "copy",
