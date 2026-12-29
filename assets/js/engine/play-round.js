@@ -50,6 +50,15 @@
     function replaying() { return !!session && session.active(); }
     function paintStars() { App.activityCore.paintStars(progress, $('#stars')); }
 
+    /* The bar and its text say the same, as in the flow: the item on screen out of the items of the
+       round (or of the «repaso»), so the last one fills the bar. */
+    function paintBar() {
+      var n = (replaying() ? session.position() : index) + 1;
+      var total = replaying() ? session.total() : items.length;
+      fill.style.width = ((n / total) * 100) + '%';
+      $('#progressText').textContent = n + ' / ' + total;
+    }
+
     function play(item) {
       current = item;
       $('#feedback').textContent = '';
@@ -59,9 +68,7 @@
         $('#explanation').textContent = '';
       }
       btnNext.classList.add('hidden');
-      if (replaying()) App.reinforce.paintBar(fill, session);
-      else fill.style.width = ((index / items.length) * 100) + '%';
-      $('#progressText').textContent = '';
+      paintBar();
       config.show(item, level);
       paintStars();
     }
@@ -110,7 +117,7 @@
 
     function end() {
       $('#screenTest').classList.add('hidden');
-      progress.completedRounds = (progress.completedRounds || 0) + 1;
+      App.activityCore.countRound(progress);
       App.activityCore.celebrate(progress, config.toolId, null, null);
     }
 

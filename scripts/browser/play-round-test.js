@@ -4,6 +4,8 @@
    whole round, missing the first try of every item, and it must:
      - reach the achievement screen, with no script error on the way;
      - start every item clean: nothing of the item before is left on the screen;
+     - say which item is on screen («n / total», the bar in step), from 1 to the last, in the round
+       and in the «repaso» of the missed items;
      - give one star for each item done;
      - save one finished round.
    Run with: node scripts/browser/play-round-test.js */
@@ -87,9 +89,24 @@ async function playRound(slug) {
   const stars = () => (JSON.parse(localStorage.getItem('calculia:' + slug) || '{}').stars || 0);
   if (mechanic.open) mechanic.open(); else $('#btnStart').click();
   let items = 0;
+  let place = { n: 0, total: 0 };
+  /* The counter and the bar: one item after another, up to the total; the «repaso» starts again at 1. */
+  const counted = () => {
+    const read = $('#progressText').textContent.match(/^(\d+) \/ (\d+)$/);
+    if (!read) return 'the counter reads «' + $('#progressText').textContent + '»';
+    const now = { n: Number(read[1]), total: Number(read[2]) };
+    const next = place.n < place.total ? { n: place.n + 1, total: place.total } : { n: 1, total: now.total };
+    place = now;
+    if (now.n !== next.n || now.total !== next.total) return 'the counter reads ' + read[0] + ', not ' + next.n + ' / ' + next.total;
+    const width = parseFloat($('#progressFill').style.width);
+    if (Math.abs(width - (now.n / now.total) * 100) > 0.01) return 'the bar is at ' + width + '% on ' + read[0];
+    return '';
+  };
   while (visible($('#screenTest')) && items < 40) {
     await pause();
     if (mechanic.dirty()) problems.push('item ' + (items + 1) + ' starts with something of the one before');
+    const wrong = counted();
+    if (wrong) problems.push('item ' + (items + 1) + ': ' + wrong);
     await mechanic.finish();
     items += 1;
     if (!visible($('#btnNext'))) { problems.push('item ' + items + ' cannot be finished'); break; }

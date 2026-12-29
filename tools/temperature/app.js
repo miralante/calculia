@@ -581,7 +581,8 @@
 
   /* A full round: then the achievement screen. */
   function finishRound() {
-    App.feedback.celebrate(t('core.roundComplete'), null, App.feedback.starsGoal(progress.stars));
+    App.activityCore.countRound(progress);
+    App.activityCore.celebrate(progress, TOOL_ID, null, null);
   }
 
   /* ============================================================

@@ -108,14 +108,9 @@
   }
 
   /* No end screen: the achievement screen (celebrate.js) closes the round, and «A por más» goes back
-     to the entry point of the activity. The save and the screen are the core's. */
+     to the entry point of the activity. The count, the save and the screen are ctx.closeRound. */
   function end(ctx) {
-    var progress = ctx.progress;
-    progress.completedRounds = (progress.completedRounds || 0) + 1;
-    if (ctx.current) {
-      progress.roundsByActivity[ctx.current.id] = (progress.roundsByActivity[ctx.current.id] || 0) + 1;
-    }
-    App.activityCore.celebrate(progress, ctx.config.toolId, ctx.config.celebrateKey, null);
+    ctx.closeRound({ celebrateKey: ctx.config.celebrateKey });
   }
 
   App.activityFlow.round = { start: start, position: position, miss: miss, next: next };

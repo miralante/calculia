@@ -8,6 +8,9 @@
    - screenSwitch(screens)(screen): the same, as a function of the screen list (App.screenSwitch).
    - menuBack(menuId), menuSubtitle(), backStep(): the header's «← Volver» from a sub-activity.
    - save(toolId, progress), paintStars(progress, el): the progress and the stars.
+   - countRound(progress, { activityId, star }): counts a finished round, without saving. It is
+     the one place that writes completedRounds and roundsByActivity; a page on the flow calls
+     ctx.closeRound (activity-flow.js), which calls this.
    - celebrate(progress, toolId, celebrateKey, onAgain): closes a round whose progress is already
      counted: saves it and shows the achievement screen (feedback.js). onAgain is «A por más»
      when it goes to the next step of a chain; without it, the button returns to the entry point.
@@ -64,6 +67,18 @@
 
     paintStars: function (progress, starsEl) {
       App.chrome.paintStars(progress.stars, starsEl);
+    },
+
+    /* One more round of the tool (the achievements read completedRounds) and of its activity, when
+       it names one (the level rises with roundsByActivity). `star`: the round itself gives a star. */
+    countRound: function (progress, options) {
+      var o = options || {};
+      if (o.star) progress.stars += 1;
+      progress.completedRounds = (progress.completedRounds || 0) + 1;
+      if (o.activityId) {
+        progress.roundsByActivity = progress.roundsByActivity || {};
+        progress.roundsByActivity[o.activityId] = (progress.roundsByActivity[o.activityId] || 0) + 1;
+      }
     },
 
     celebrate: function (progress, toolId, celebrateKey, onAgain) {

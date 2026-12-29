@@ -359,20 +359,11 @@
     var progress = ctx.progress;
     var list = st.sorted.map(function (item) { return item.text; }).join(' · ');
     st.done = true;
-    progress.stars += 1;
-    progress.completedRounds = (progress.completedRounds || 0) + 1;
-    progress.roundsByActivity[ctx.current.id] = (progress.roundsByActivity[ctx.current.id] || 0) + 1;
-    ctx.save();
-    ctx.paintStars();
     /* The page shows the congratulation and the explanation with the list. */
     say(t('order.done', { total: st.count }) + ' ' + t('q.explainOrder', { list: list }));
-    if (App.feedback && App.feedback.celebrate) {
-      /* The achievement screen carries only the short congratulation ("¡Has ganado una
-         estrella! ¡Muy bien!") and the progress line ("Ya tienes X estrellas · A por las Y
-         estrellas"), as in every other activity: no explanation there. */
-      var goal = (App.feedback.starsGoal) ? App.feedback.starsGoal(progress.stars) : '';
-      App.feedback.celebrate(t('feedback.success'), null, goal);
-    }
+    /* The achievement screen carries only the short congratulation and the progress line, as in
+       every other activity: no explanation there. */
+    ctx.closeRound({ star: true, celebrateKey: 'feedback.success' });
   }
 
   /* ---- Painting -------------------------------------------------------- */

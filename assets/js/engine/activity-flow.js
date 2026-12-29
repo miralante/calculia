@@ -480,6 +480,25 @@
         }),
         save: function () { App.activityCore.save(TOOL_ID, progress); },
         paintStars: function () { App.activityCore.paintStars(progress, $('#stars')); },
+        /* Closes a round, of the test or of a practice of its own (ownTest): counts it, saves it and
+           shows the achievement screen. Options, all optional:
+             star          the round gives one star (a test gives its stars question by question)
+             activityId    the activity the round counts for (default: the menu entry on screen)
+             counted       true: already counted, only the achievement screen is shown again
+             celebrate     false: count only, the practice goes on to its next round
+             celebrateKey  i18n key of the achievement screen's text
+             onAgain       what «A por más» does (default: back to the entry point) */
+        closeRound: function (options) {
+          var o = options || {};
+          if (!o.counted) {
+            App.activityCore.countRound(progress, {
+              activityId: o.activityId || (ctx.current && ctx.current.id), star: o.star
+            });
+            ctx.save();
+          }
+          ctx.paintStars();
+          if (o.celebrate !== false) App.activityCore.celebrate(progress, TOOL_ID, o.celebrateKey, o.onAgain);
+        },
         show: function (screen) {
           /* One screen at a time: a game (the practice, the test) shows alone, and the explanation leaves. */
           App.activityCore.showOnly(ctx.screens.map(function (id) { return $(id); }), $(screen));

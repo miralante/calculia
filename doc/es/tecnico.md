@@ -224,7 +224,7 @@ fuerza a leer el contenido y a comprobar antes de pulsar.
 Excepciones documentadas (no se baraja porque el orden es intrínseco al
 contenido, no una distracción):
 
-- **Pares Sí/No** (por ejemplo `wallet` → "¿has pagado lo justo?"): el
+- **Pares Sí/No** (por ejemplo `wallet` → «¿Está bien el cambio?»): el
   orden natural Sí/No es la convención y barajarlo confunde sin añadir
   ningún reto.
 - **Líneas numéricas** (por ejemplo `wallet` → "aproximadamente,
@@ -371,7 +371,7 @@ Una actividad sin etapa de vida real usa el mismo modo:
 
 Cada prueba muestra **una pregunta por diapositiva** (el modo `'options'` de `assets/js/engine/activity-flow-options.js`). La explicación, los ejemplos de vida real y la prueba son las mismas tres etapas en toda actividad. La prueba es una diapositiva por pregunta, cada una con su propia comprobación, y la ronda termina en la pantalla de logro. El antiguo modo `sheet`, que mostraba la ronda entera en una página, fue sustituido por `'options'`. Desde entonces, `date-format`, `lines`, `primes`, `time-convert`, `shapes`, `time-compare` y `time-durations` también usan `'options'`, y ninguna actividad usa `test: 'sheet'`.
 
-La pantalla de logro es la única pantalla de cierre de una ronda. Cada ronda termina en la pantalla de logro (`App.feedback.celebrate`; el bloque de la suite está en `assets/js/feedback.js`, y el canónico en `apptonomia/scripts/suite/celebrate.js`): una felicitación, la línea de progreso (`App.feedback.starsGoal`) y el botón **«A por más»**, que empieza otra ronda. No hay temporizador ni pantalla final aparte (`screenEnd`, `screenFinish`, `endNextStep`, `#endSummary`): no volver a introducirlos. La cabecera «← Volver» sigue siendo la única salida. Los flujos dan esta pantalla gratis: `activity-flow-round.js` y `activity-flow-gallery.js` cierran con ella. Una actividad escrita a mano cierra su ronda con `App.activityCore.celebrate(progress, toolId, clave, again)`; `again` empieza la ronda siguiente con «A por más».
+La pantalla de logro es la única pantalla de cierre de una ronda. Cada ronda termina en la pantalla de logro (`App.feedback.celebrate`; el bloque de la suite está en `assets/js/feedback.js`, y el canónico en `apptonomia/scripts/suite/celebrate.js`): una felicitación, la línea de progreso (`App.feedback.starsGoal`) y el botón **«A por más»**, que empieza otra ronda. No hay temporizador ni pantalla final aparte (`screenEnd`, `screenFinish`, `endNextStep`, `#endSummary`): no volver a introducirlos. La cabecera «← Volver» sigue siendo la única salida. Los flujos dan esta pantalla gratis: `activity-flow-round.js` y `activity-flow-gallery.js` cierran con ella. Una práctica propia dentro del flujo (`ownTest`) cierra su ronda con `ctx.closeRound({ star, onAgain, … })` (`activity-flow.js`), que la cuenta en `completedRounds` y en `roundsByActivity`, la guarda y muestra esta pantalla; las opciones están documentadas en el propio motor. Una página sin el flujo cuenta la ronda con `App.activityCore.countRound(progress)` y la cierra con `App.activityCore.celebrate(progress, toolId, clave, again)`; `again` empieza la ronda siguiente con «A por más». Ninguna actividad suma `completedRounds` a mano.
 
 La pantalla de logro lleva solo la felicitación corta (la estrella y, como mucho, `feedback.success`, «¡Muy bien!») más la línea de progreso. La explicación y su lista se quedan en la página, nunca en el mensaje de logro. `scripts/checks/check-achievement.js` (una copia de `apptonomia/scripts/suite/check-achievement.js` de la suite) falla cuando una llamada a `celebrate(...)` incluye la explicación.
 
@@ -503,7 +503,7 @@ Dos páginas conservan pantallas propias, con sus módulos y sus textos:
 | Actividad | Motor | Módulos propios de la página |
 |---|---|---|
 | Tablas (`math-tables`) | Pantallas propias (la tabla, su entrada, las cuatro formas de practicar), con los dibujos en `App.MathTablesVisuals`; su ronda es `App.playRound` (2.2.4.3) | `visuals.js` |
-| Ejercicio de la coma (`fractions-decimal-point`) | El flujo solo para el inicio (`ownTest`); el ejercicio es `App.fractionsMeasuresComma`, y cada ronda se cierra con `App.activityCore` | `fractions-comma.js`, `fractions-intro.js` |
+| Ejercicio de la coma (`fractions-decimal-point`) | El flujo solo para el inicio (`ownTest`); el ejercicio es `App.fractionsMeasuresComma`, y cada ronda se cierra con `ctx.closeRound` | `fractions-comma.js`, `fractions-intro.js` |
 
 En el flujo están: `trigonometry`; `los-numeros` (modo galería: solo
 diapositivas); las páginas de cálculo mental `mental-math-anchors`,
@@ -538,6 +538,7 @@ el del flujo.
   nivel; y `show(elemento, nivel)`, que pinta un elemento en limpio. Llama a `round.solved()`
   cuando el elemento está hecho y a `round.miss()` cuando debe volver en el refuerzo. `round.offerNext()` muestra
   «Siguiente» sin dar estrella, para una página que deja avanzar tras un fallo.
+- **La barra** marca el elemento que está en pantalla sobre los de la ronda (o los del repaso), como en el flujo: el último la llena.
 - **Respuesta**: acierto, una frase breve de ánimo; fallo, la pista y otro intento.
 - **No permitido**: temporizadores, vidas, puntuación negativa, «fin del juego».
 

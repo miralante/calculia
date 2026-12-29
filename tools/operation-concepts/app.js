@@ -831,19 +831,11 @@
   function finishPower() {
     if (powerAwarded || !powerCtx) return;
     powerAwarded = true;
-    var progress = powerCtx.progress;
-    progress.stars += 1;
-    progress.completedRounds = (progress.completedRounds || 0) + 1;
-    if (powerCtx.current) {
-      progress.roundsByActivity[powerCtx.current.id] = (progress.roundsByActivity[powerCtx.current.id] || 0) + 1;
-    }
-    powerCtx.save();
-    powerCtx.paintStars();
     /* The achievement screen takes over <main> while it is on screen (the shared CSS hides
        everything that is not the celebration), so the answers of the practice stay under it.
        «A por más» is its `after` hook: it closes the celebration and the screen of the
        results comes out, with the three powers of the round written out. */
-    App.feedback.celebrate(t('core.roundComplete'), showPowerEnd, App.feedback.starsGoal(progress.stars));
+    powerCtx.closeRound({ star: true, onAgain: showPowerEnd });
   }
   /* The screen of the results: the three powers of the round, each one with its
      multiplication. It comes out when the learner closes the achievement screen. */
@@ -1092,15 +1084,7 @@
   function finishFactorial() {
     if (facAwarded || !facCtx) return;
     facAwarded = true;
-    var progress = facCtx.progress;
-    progress.stars += 1;
-    progress.completedRounds = (progress.completedRounds || 0) + 1;
-    if (facCtx.current) {
-      progress.roundsByActivity[facCtx.current.id] = (progress.roundsByActivity[facCtx.current.id] || 0) + 1;
-    }
-    facCtx.save();
-    facCtx.paintStars();
-    App.feedback.celebrate(t('core.roundComplete'), newFactorial, App.feedback.starsGoal(progress.stars));
+    facCtx.closeRound({ star: true, onAgain: newFactorial });
   }
 
   /* The button or Enter: the typed number starts its working. A wrong number says why and stops the working. */

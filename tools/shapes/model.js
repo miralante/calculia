@@ -1003,15 +1003,11 @@
      own, so the round is this ending. */
   function endTheory(ctx) {
     var s = ctx.mode_state;
-    if (!s.awarded) {
-      ctx.progress.stars += 1;
-      ctx.progress.completedRounds = (ctx.progress.completedRounds || 0) + 1;
-      s.awarded = true;
-      ctx.save();
-    }
-    ctx.paintStars();
-    App.feedback.celebrate(t('teoria.done'), function () { ctx.openMenu(); },
-      App.feedback.starsGoal(ctx.progress.stars));
+    ctx.closeRound({
+      star: true, counted: s.awarded, celebrateKey: 'teoria.done',
+      onAgain: function () { ctx.openMenu(); }
+    });
+    s.awarded = true;
   }
 
   /* Each sheet has its own explanation and examples (the shared slides), so a

@@ -90,7 +90,7 @@ check('the elevator and the thermometer have a name and a detail in both locales
 check('the praise of a finished order is the shared one, not a copy of its own', () => {
   const app = read(path.join(TOOL, 'app.js'));
   assert.match(app, /App\.feedback\.success\(/);
-  assert.match(app, /App\.feedback\.celebrate\(/);
+  assert.match(app, /App\.activityCore\.celebrate\(/);   // the shared achievement screen, round counted
 });
 
 let failed = 0;

@@ -152,12 +152,7 @@
       steps: function () { return activity.steps; },
       countCorrect: function () { comma.roundCorrect += 1; },
       resetCorrect: function () { comma.roundCorrect = 0; },
-      endRound: function () {
-        ctx.progress.rounds = ctx.progress.rounds || {};
-        ctx.progress.rounds[activity.id] = (ctx.progress.rounds[activity.id] || 0) + 1;
-        ctx.progress.completedRounds = (ctx.progress.completedRounds || 0) + 1;
-        App.activityCore.celebrate(ctx.progress, TOOL_ID, null, null);
-      },
+      endRound: function () { ctx.closeRound({ activityId: activity.id }); },
       showComma: function () { ctx.show('#screenGame'); },
       showMenu: function () { window.location.href = '../fractions-measures/'; }
     });

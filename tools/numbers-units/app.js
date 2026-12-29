@@ -126,13 +126,7 @@
      screen; «A por más» starts the next round of the activity. */
   function finishOwn() {
     var ctx = practice.ctx;
-    var progress = ctx.progress;
-    progress.roundsByActivity[ID] = (progress.roundsByActivity[ID] || 0) + 1;
-    /* completedRounds counts every round of the tool: the achievements read it (as the flow's rounds do). */
-    progress.completedRounds = (progress.completedRounds || 0) + 1;
-    ctx.save();
-    ctx.paintStars();
-    App.activityCore.celebrate(progress, TOOL_ID, null, function () { ctx.mode.startTest(ctx); });
+    ctx.closeRound({ activityId: ID, onAgain: function () { ctx.mode.startTest(ctx); } });
   }
 
   /* An ownTest that declines a level (returns false) lets the flow play the rounds of that level. */

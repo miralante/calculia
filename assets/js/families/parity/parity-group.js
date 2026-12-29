@@ -186,26 +186,18 @@
   /* A round with every number in its set: a star, and «Otra ronda». */
   function finish() {
     var ctx = st.ctx;
-    var progress = ctx.progress;
+    var more = st.round < ROUNDS;
     st.done = true;
-    progress.stars += 1;
-    progress.completedRounds = (progress.completedRounds || 0) + 1;
-    progress.roundsByActivity[ctx.current.id] = (progress.roundsByActivity[ctx.current.id] || 0) + 1;
-    ctx.save();
-    ctx.paintStars();
-    var text = t('agrupa.done');
-    say(text);
+    say(t('agrupa.done'));
     paint();
-    if (st.round < ROUNDS) {
-      /* The next round starts by itself: the words of this one stay a moment on screen. */
-      st.timer = setTimeout(function () { st.round += 1; newRound(); }, NEXT_ROUND_MS);
-      return;
-    }
-    /* The tenth round ends the session: the achievement screen, and «A por más» starts a new one. */
-    if (App.feedback && App.feedback.celebrate) {
-      var goal = App.feedback.starsGoal ? App.feedback.starsGoal(progress.stars) : '';
-      App.feedback.celebrate(text, function () { st.round = 1; newRound(); }, goal);
-    }
+    /* Every round counts; the tenth one ends the session: the achievement screen, and «A por más»
+       starts a new one. */
+    ctx.closeRound({
+      star: true, celebrate: !more, celebrateKey: 'agrupa.done',
+      onAgain: function () { st.round = 1; newRound(); }
+    });
+    /* The next round starts by itself: the words of this one stay a moment on screen. */
+    if (more) st.timer = setTimeout(function () { st.round += 1; newRound(); }, NEXT_ROUND_MS);
   }
 
   /* ---- Painting -------------------------------------------------------- */

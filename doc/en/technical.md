@@ -220,7 +220,7 @@ content and checking before tapping.
 Documented exceptions (no shuffle because the order is intrinsic to
 the content, not a distractor):
 
-- **Yes/No pairs** (e.g. `wallet` → "did you pay the right amount?"):
+- **Yes/No pairs** (e.g. `wallet` → "Is the change right?"):
   the natural Yes/No order is the convention, and shuffling it confuses
   without adding any challenge.
 - **Number lines** (e.g. `wallet` → "roughly, how much does it cost?"
@@ -360,7 +360,7 @@ An activity without a real-life stage uses the same mode:
 
 Every test shows **one question per slide** (the `'options'` mode of `assets/js/engine/activity-flow-options.js`). The explanation, the real-life examples and the test are the same three stages in every activity. The test is a slide per question, each with its own check, and the round ends on the achievement screen. The former `sheet` mode, which showed the whole round on one page, was replaced by `'options'`. Since then, `date-format`, `lines`, `primes`, `time-convert`, `shapes`, `time-compare` and `time-durations` also use `'options'`, and no activity uses `test: 'sheet'`.
 
-The achievement screen is the only closing screen of a round. Each round ends with the achievement screen (`App.feedback.celebrate`; the suite block is in `assets/js/feedback.js`, canonical in `apptonomia/scripts/suite/celebrate.js`): a congratulation, the progress line (`App.feedback.starsGoal`), and the button **«A por más»**, which starts another round. There is no timer and no separate end screen (`screenEnd`, `screenFinish`, `endNextStep`, `#endSummary`): do not reintroduce them. The header «← Volver» stays as the only exit. The flows give this screen for free: `activity-flow-round.js` and `activity-flow-gallery.js` close with it. A hand-written activity closes its round with `App.activityCore.celebrate(progress, toolId, key, again)`; `again` starts the next round on «A por más».
+The achievement screen is the only closing screen of a round. Each round ends with the achievement screen (`App.feedback.celebrate`; the suite block is in `assets/js/feedback.js`, canonical in `apptonomia/scripts/suite/celebrate.js`): a congratulation, the progress line (`App.feedback.starsGoal`), and the button **«A por más»**, which starts another round. There is no timer and no separate end screen (`screenEnd`, `screenFinish`, `endNextStep`, `#endSummary`): do not reintroduce them. The header «← Volver» stays as the only exit. The flows give this screen for free: `activity-flow-round.js` and `activity-flow-gallery.js` close with it. A practice of its own inside the flow (`ownTest`) closes its round with `ctx.closeRound({ star, onAgain, … })` (`activity-flow.js`), which counts it in `completedRounds` and in `roundsByActivity`, saves it and shows this screen; the options are documented in the engine. A page without the flow counts the round with `App.activityCore.countRound(progress)` and closes it with `App.activityCore.celebrate(progress, toolId, key, again)`; `again` starts the next round on «A por más». No activity adds to `completedRounds` by hand.
 
 The achievement carries only the short congratulation (the star, and at most `feedback.success`, «¡Muy bien!») plus the progress line. The explanation and its list stay on the page, never in the achievement message. `scripts/checks/check-achievement.js` (a copy of the suite's `apptonomia/scripts/suite/check-achievement.js`) fails when a `celebrate(...)` call carries the explanation.
 
@@ -478,7 +478,7 @@ screens of their own, with their own modules and texts:
 | Activity | Engine | Page modules |
 |---|---|---|
 | Tables (`math-tables`) | Its own screens (the table, its entry, the four ways to practise), with the pictures in `App.MathTablesVisuals`; its round is `App.playRound` (2.2.4.3) | `visuals.js` |
-| Comma exercise (`fractions-decimal-point`) | The flow only for the start (`ownTest`); the exercise is `App.fractionsMeasuresComma`, and each round closes with `App.activityCore` | `fractions-comma.js`, `fractions-intro.js` |
+| Comma exercise (`fractions-decimal-point`) | The flow only for the start (`ownTest`); the exercise is `App.fractionsMeasuresComma`, and each round closes with `ctx.closeRound` | `fractions-comma.js`, `fractions-intro.js` |
 
 On the flow: `trigonometry`; `los-numeros` (gallery mode: slides only); the
 mental-maths pages `mental-math-anchors`, `mental-math-head`,
@@ -511,6 +511,7 @@ one, `assets/js/engine/play-round.js`: `App.playRound.create({ toolId, levels?, 
   `show(item, level)`, which paints one item clean. It calls `round.solved()` when the
   item is done and `round.miss()` when it has to come back in the reinforcement. `round.offerNext()`
   shows «Siguiente» without a star, for a page that lets the person move on from a miss.
+- **The bar** marks the item on screen out of those of the round (or of the review), as in the flow: the last one fills it.
 - **Feedback**: right, a short praise; wrong, the hint, and a retry.
 - **Not allowed**: timers, lives, negative score, «game over».
 

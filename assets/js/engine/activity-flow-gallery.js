@@ -26,19 +26,12 @@
 
   function t(key) { return App.i18n.t(key); }
 
-  /* The activity is over: one star for the page (not for every return to the closing screen). */
+  /* The activity is over: one star for the page (not for every return to the closing screen).
+     No end screen: the achievement screen (celebrate.js) closes the activity on its last slide. */
   function finish(ctx) {
     var s = ctx.mode_state;
-    var progress = ctx.progress;
-    if (!s.awarded) {
-      progress.stars += 1;
-      progress.completedRounds = (progress.completedRounds || 0) + 1;
-      s.awarded = true;
-      ctx.save();
-    }
-    ctx.paintStars();
-    /* No end screen: the achievement screen (celebrate.js) closes the activity on its last slide. */
-    App.feedback.celebrate(t('core.roundComplete'), null, App.feedback.starsGoal(progress.stars));
+    ctx.closeRound({ star: true, counted: s.awarded });
+    s.awarded = true;
   }
 
   App.activityFlow.modes.gallery = {

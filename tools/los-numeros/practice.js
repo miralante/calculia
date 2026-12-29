@@ -323,19 +323,9 @@
   /* La práctica entera está hecha: una estrella y la pantalla de logro. */
   function finish() {
     var ctx = st.ctx;
-    var progress = ctx.progress;
-    if (!st.awarded) {
-      progress.stars += 1;
-      progress.completedRounds = (progress.completedRounds || 0) + 1;
-      st.awarded = true;
-      ctx.save();
-    }
-    ctx.paintStars();
-    if (App.feedback && App.feedback.celebrate) {
-      /* La pantalla de logro tapa la práctica: «A por más» la vuelve a abrir. */
-      App.feedback.celebrate(t('core.roundComplete'), function () { start(ctx); },
-        App.feedback.starsGoal(progress.stars));
-    }
+    /* La pantalla de logro tapa la práctica: «A por más» la vuelve a abrir. */
+    ctx.closeRound({ star: true, counted: st.awarded, onAgain: function () { start(ctx); } });
+    st.awarded = true;
   }
 
   /* Volver a la explicación (las diapositivas de la galería). */
