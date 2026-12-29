@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Calculia — achievements catalogue ("logros").
+   Calculia — achievements catalogue.
 
    The policy is the suite's (apptonomia/doc/es/spec.md §2.6): milestones
    computed from saved progress, no streaks, no timers, no losses. Shown once

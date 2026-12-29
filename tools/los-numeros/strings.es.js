@@ -73,6 +73,6 @@
       }
     },
 
-    /* El cierre lo da la pantalla de logro (App.feedback.celebrate): no hay textos de cierre aquí. */
+    /* The end is the achievement screen (App.feedback.celebrate): no end texts here. */
   }, 'es');
 })();

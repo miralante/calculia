@@ -44,10 +44,9 @@ var DATA = {
   ],
 
   activities: {
-    /* La teoría: las diapositivas y los ejemplos de la galería, sin prueba.
-       Se cierra sola —una estrella y la vuelta al menú—, porque las preguntas
-       son la otra entrada del menú. Sin `levels`: una actividad sin niveles
-       no tiene ronda que sortear. */
+    /* The theory: the slides and the gallery examples, with no test. It closes by
+       itself (one star and back to the menu), because the questions are the other
+       menu entry. No `levels`: an activity without levels has no round to draw. */
     teoria: {
       picto: '📖',
       noTest: true

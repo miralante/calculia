@@ -38,13 +38,12 @@
   --color-success-soft: #E6F2E6;
   --color-animo: #C05621;        /* never an aggressive red for mistakes */
   --color-animo-suave: #F9EBE2;
-  /* El dorado de estrella necesita ser legible como TEXTO sobre crema:
-     #B8860B original daba 2.84:1. Este dorado oscuro da 4.6:1 y sigue
-     leyendose como estrella. */
+  /* The star gold has to read as TEXT on cream: the original #B8860B gave
+     2.84:1. This darker gold gives 4.6:1 and still reads as a star. */
   --color-star: #8A6208;
-  /* Fondo de la píldora de estrellas. Tiene que existir en TODOS los
-     temas: si falta en dark, la píldora cae al valor del tema claro
-     (crema) y el dorado claro encima queda ilegible. */
+  /* Background of the star pill. It has to exist in EVERY theme: if it is
+     missing in dark, the pill falls back to the light value (cream) and the
+     light gold on it is unreadable. */
   --accent-2-soft: #F7EFDD;
 
   /* Typography. --text-scale is applied by assets/js/storage.js based
@@ -113,9 +112,9 @@
   --color-animo: #F2B07A;
   --color-animo-suave: #3A2C1E;
   --color-star: #E0B85C;
-  /* Fondo de la píldora de estrellas: sin esto caía al crema claro del
-     tema claro (--accent-2-soft no existe en dark) y el dorado claro
-     encima quedaba ilegible. */
+  /* Background of the star pill: without it, it fell back to the light cream
+     of the light theme (no --accent-2-soft in dark) and the light gold on it
+     was unreadable. */
   --accent-2-soft: #3A2C1E;
 
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);

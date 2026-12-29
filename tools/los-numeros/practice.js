@@ -320,10 +320,10 @@
     finish();
   }
 
-  /* La práctica entera está hecha: una estrella y la pantalla de logro. */
+  /* The whole practice is done: one star and the achievement screen. */
   function finish() {
     var ctx = st.ctx;
-    /* La pantalla de logro tapa la práctica: «A por más» la vuelve a abrir. */
+    /* The achievement screen covers the practice: "Go for more" opens it again. */
     ctx.closeRound({ star: true, counted: st.awarded, onAgain: function () { start(ctx); } });
     st.awarded = true;
   }
