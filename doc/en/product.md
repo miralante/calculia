@@ -90,8 +90,9 @@ with the same pedagogical function.
    shows a hint that **does not reveal the answer**. This hint is
    the Socratic voice: it guides one idea, one rule, or one step
    the learner can try before retrying. The hint is rendered in
-   the explanation slot (replacing the explanation) and the full
-   explanation is unlocked only from the second failure onwards
+   the explanation slot (replacing the explanation). The explanation
+   comes only with the right answer: every miss, the first and the
+   following ones, gets the hint and another try
    (rule 12 of [`accessibility.md`](accessibility.md) §4). The hint is never built as a hidden answer:
    it does not say "it is 7", it says "count again, slowly".
    **Exception: numbers typed by hand** (Numbers: "read and write"
@@ -101,13 +102,11 @@ with the same pedagogical function.
    buttons until "Got it" is pressed. When it is pressed, the
    solution is hidden and the box opens again so the learner writes
    the number once more.
-3. **Explanation** — when the learner answers correctly, or when
-   they fail the second time, the activity publishes the
-   explanation of *why* the correct answer is what it is: the
-   rule, the operation, the analogy, or the detail that makes it
-   understandable. The explanation is rendered in the hint slot
-   after a correct answer or a second failure, and stays visible
-   until the next question.
+3. **Explanation** — when the learner answers correctly, the activity
+   publishes the explanation of *why* the correct answer is what it is:
+   the rule, the operation, the analogy, or the detail that makes it
+   understandable. The explanation is rendered in the hint slot and stays
+   visible until the next question.
 4. **Transfer** — when the round ends (the achievement screen), the activity includes a **transfer** sentence
    that connects what was practised with real life: where the
    learned skill will be used outside the app ("this will help

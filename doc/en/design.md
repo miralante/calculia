@@ -148,12 +148,10 @@ its button says what it does («Finish →») instead of the usual
 **The test asks the socratic way, across the suite.** On a wrong answer the hint
 goes to the help block, the answers are hidden while it is on screen and
 «Entendido» brings them back so the question can be tried again; on the second
-wrong try the explanation is published (`socratic: true` in the activity's
-`app.js` and `explanation` on every question). *Shapes*, *Read dates*, *Lines*,
-*Which lasts longer?* and *How long does it take?* do it that way. A question
-without an explanation of its own repeats the hint, because an empty «the
-answer is: » says nothing to the person answering
-(`assets/js/engine/activity-flow-options.js`).
+wrong try the hint comes out again: the explanation arrives only with the
+right answer (`socratic: true` in the activity's `app.js` and `explanation`
+on every question). *Shapes*, *Read dates*, *Lines*, *Which lasts longer?* and
+*How long does it take?* do it that way (`assets/js/engine/activity-flow-judge.js`).
 
 **A slide never repeats the title of the header.** The line above the slides
 that names the activity (its icon and its name) is left out when that

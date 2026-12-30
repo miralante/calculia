@@ -7,7 +7,7 @@
    (introCard y los símbolos), ejemplos de la vida real (los
    números romanos famosos), recordatorio (la tabla I/V/X y las
    reglas) y test (una pregunta por pantalla). Las claves de
-   ui.hintPrefix, ui.wrongPrefix y ui.rightPrefix sobrescriben los
+   ui.hintPrefix y ui.rightPrefix sobrescriben los
    textos por defecto del motor para las pistas y la explicación.
    ============================================================ */
 (function () {
@@ -47,7 +47,6 @@
        de la correcta. */
     "ui": {
       "hintPrefix": "🤔 Pista: ",
-      "wrongPrefix": "❌ No es ese. Fíjate en los colores: ",
       "rightPrefix": "✅ ¡Correcto! "
     },
 

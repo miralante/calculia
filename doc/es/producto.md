@@ -89,7 +89,8 @@ pasos, en este orden, y con la misma función pedagógica.
    socrática: guía una idea, una pauta o un paso que la persona
    puede probar antes de volver a intentarlo. La pista se publica
    en el lugar de la explicación (sustituyéndola) y se desbloquea
-   la explicación completa solo a partir del segundo fallo
+   la explicación solo cuando se acierta: cada fallo, el primero y los
+   siguientes, da la pista y otro intento
    (regla 12 de [`accesibilidad.md`](accesibilidad.md) §4). La pista nunca se construye como respuesta
    escondida: no dice "es 7", dice "cuenta otra vez despacio".
    **Excepción: números escritos a mano** (Números: «leer y
@@ -99,12 +100,11 @@ pasos, en este orden, y con la misma función pedagógica.
    botones de respuesta hasta que se pulsa «Entendido». Al pulsarlo,
    la solución desaparece y la casilla vuelve a abrirse para que la
    persona escriba el número de nuevo.
-3. **Explicación** — cuando se acierta, o cuando se falla la
-   segunda vez, la actividad publica la explicación de por qué la
-   respuesta correcta es esa: la regla, la operación, la analogía
-   o el detalle que permite entenderla. La explicación se publica
-   en el lugar de la pista tras acierto o segundo fallo, y se
-   mantiene visible hasta la siguiente pregunta.
+3. **Explicación** — cuando se acierta, la actividad publica la
+   explicación de por qué la respuesta correcta es esa: la regla, la
+   operación, la analogía o el detalle que permite entenderla. La
+   explicación se publica en el lugar de la pista y se mantiene visible
+   hasta la siguiente pregunta.
 4. **Transferencia** — al cerrar la ronda (la pantalla de logros), la actividad incluye una frase de
    **transferencia** que conecta lo practicado con la vida real:
    dónde se usará lo aprendido más allá de la app ("esto te

@@ -15,7 +15,6 @@
       visualAria: 'Drawing of numbers or objects that shows the jumps when counting.',
       multiplesOf: 'Counting up by {n}:',
       hintPrefix: '',
-      wrongPrefix: '❌ Look: ',
       rightPrefix: '✅ Correct! ',
       packs: '{c} packs of {s} = {m}',
     },

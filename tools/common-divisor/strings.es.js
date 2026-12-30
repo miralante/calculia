@@ -18,7 +18,6 @@
       tiles: 'Suelo de {a} × {b} cm. Baldosas de {g} × {g} cm.',
       divisorsOf: 'Números que caben exacto en {n}:',
       hintPrefix: '',
-      wrongPrefix: '❌ Mira: ',
       rightPrefix: '✅ ¡Correcto! ',
     },
 

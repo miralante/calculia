@@ -18,7 +18,6 @@
       seeReal: 'Verlos en la vida real',
       realLabel: 'Los primos y los compuestos están en la vida diaria',
       product: '{k} × {d} = {m}',
-      wrongPrefix: '❌ Mira: ',
       rightPrefix: '✅ ¡Correcto! '
     },
 

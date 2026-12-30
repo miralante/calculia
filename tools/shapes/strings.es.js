@@ -269,8 +269,7 @@
       ariaTurned: 'La figura girada.',
       ariaFlipped: 'La figura del revés, como en un espejo.',
       socraticMoved: '🤔 Busca el dibujo que mira hacia el mismo lado que el primero.',
-      /* La explicación: la que se lee al acertar y la que sale al fallar por
-         segunda vez. Una por tipo de pregunta, con los números de la propia
+      /* La explicación: la que se lee al acertar. Una por tipo de pregunta, con los números de la propia
          pregunta dentro, para que el dibujo, la pista y la explicación no
          puedan discrepar. */
       explainFaces: 'El {name} tiene {n} caras: son las {n} piezas del dibujo.',

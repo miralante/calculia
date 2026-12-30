@@ -8,12 +8,12 @@
 
                      socratic: true                         without it
      explanation     in the help block                      after the praise, in the same line
-     wrong answer    the hint first, the explanation from   the hint, at every try
-                     the second try; the controls stay
+     the hint        in the help block; the controls stay   in the message line
                      locked until «Entendido»
 
-   A socratic question without an explanation of its own repeats the hint on the second try, and
-   its help block stays closed on a right answer: an empty block reads as a mistake.
+   A wrong answer gets the hint at every try, never the explanation: that one comes with the right
+   answer. A socratic question without an explanation keeps its help block closed on a right
+   answer: an empty block reads as a mistake.
 
    judge(ctx, attempt), with attempt = {
      correct   whether the try is right
@@ -101,11 +101,7 @@
       return;
     }
     App.feedback.encourage($('#feedback'));
-    if (s.attempts === 1 || !hasExplanation(s.question)) {
-      $('#explanation').textContent = t('ui.hintPrefix') + App.feedback.hintText(s.question.hint, attempt.chosen);
-    } else {
-      setExplanation(t('ui.wrongPrefix'), s.question);
-    }
+    $('#explanation').textContent = t('ui.hintPrefix') + App.feedback.hintText(s.question.hint, attempt.chosen);
     openHelp(s.question);
     /* The hint is read before the next try. */
     App.feedback.lockUntilAck(attempt.controls, $('#explanationWrap'), function () {

@@ -39,7 +39,6 @@
       seeReal: 'Verlo en la vida real',
       realLabel: 'Las funciones están a tu alrededor',
       hintPrefix: '',
-      wrongPrefix: '❌ Mira: la respuesta correcta es ',
       rightPrefix: '✅ ¡Correcto! La respuesta es: '
     },
 

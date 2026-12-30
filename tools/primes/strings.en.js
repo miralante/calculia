@@ -18,7 +18,6 @@
       seeReal: 'See them in real life',
       realLabel: 'Primes and composites are in everyday life',
       product: '{k} × {d} = {m}',
-      wrongPrefix: '❌ Look: ',
       rightPrefix: '✅ Correct! '
     },
 

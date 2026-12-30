@@ -417,27 +417,23 @@
     return App.i18n.t('explainElapsed', { gap: App.i18n.t('gap.' + p.gap) });
   }
 
-  function showExplanation(isCorrect, p) {
-    if (isCorrect && round.replaying()) {
+  /* Why the answer just given is right. A wrong one only gets the hint (showHint). */
+  function showExplanation(p) {
+    if (round.replaying()) {
       explanationEl.textContent = '';
       explanationWrap.classList.add('hidden');
       return;
     }
     if (p.type === 'elapsed') {
-      var lead = isCorrect ? App.i18n.t('correctLead') : App.i18n.t('incorrectLead');
-      explanationEl.textContent = lead + explanationBody(p);
+      explanationEl.textContent = App.i18n.t('correctLead') + explanationBody(p);
       explanationWrap.classList.remove('hidden');
       return;
     }
-    var prefix = isCorrect ? App.i18n.t('correctExplanation')
-                           : App.i18n.t('incorrectExplanationA');
-    explanationEl.textContent = prefix + correctAnswerText(p) + '.';
+    explanationEl.textContent = App.i18n.t('correctExplanation') + correctAnswerText(p) + '.';
     explanationWrap.classList.remove('hidden');
   }
 
-  /* Socratic method: on the first mistake the answer is not given —
-     the person is encouraged to look again. Only on the second
-     mistake is the correct time explained (showExplanation). */
+  /* Socratic method: a mistake never gives the answer. Each one gets the hint and another try. */
   function showHint(p, btn) {
     var key;
     if (p.type === 'set') key = 'setHint';
@@ -454,7 +450,7 @@
   function answer(btn, isCorrect, p) {
     if (answered) return;
     if (isCorrect) {
-      showExplanation(isCorrect, p);
+      showExplanation(p);
       answered = true;
       App.feedback.markCorrect(btn, App.utils.$$('#options .option-btn, #options .btn-step'));
       App.utils.$$('#btnConfirmSet').forEach(function (b) { b.disabled = true; });
@@ -464,15 +460,13 @@
     } else {
       attempts += 1;
       if (attempts === 1) round.miss();
-      var responseAfterHint = attempts > 1;
       showHint(p, btn);
-      /* Reveal the explanation only after the hint is acknowledged. */
       btn.classList.add('encourage');
       btn.disabled = true;
       App.feedback.encourage(feedbackEl);
       App.feedback.lockUntilAck(
         App.utils.$$('#options .option-btn, #options .btn-step, #btnConfirmSet'),
-        explanationWrap, function () { if (responseAfterHint) showExplanation(isCorrect, p); }, feedbackEl);
+        explanationWrap, null, feedbackEl);
     }
   }
 

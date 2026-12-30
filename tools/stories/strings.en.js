@@ -20,7 +20,6 @@
        for every story. This one says what to do with the panels of
        THIS story and never says which one comes first. */
     pistaOrden: '🤔 {elegida} cannot be the start. Think which panel goes first.',
-    explanation: "❌ That is not the right order. Look at the panels again.",
     historia: {
       'lavarse-manos': 'Washing hands',
       'tostar-pan': 'Toasting bread',

@@ -53,7 +53,7 @@
 
    Texts: btnMenu, core.roundComplete, ui.review
    (review 'back'), ui.reviewRule and ui.backToPractice (review 'rule'),
-   ui.hintPrefix, ui.wrongPrefix and ui.rightPrefix (socratic), ui.reinforceTitle
+   ui.hintPrefix and ui.rightPrefix (socratic), ui.reinforceTitle
    and ui.reinforceIntro (reinforce), ui.newRound and the menu back key.
    The praise of a right answer is not a text of the activity: it comes from
    App.feedback.success (feedback.js), like in the socratic branch.

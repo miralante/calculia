@@ -14,7 +14,6 @@
 
     ui: {
       hintPrefix: '',
-      wrongPrefix: '❌ Look: ',
       rightPrefix: '✅ Correct! ',
       backToPractice: 'Back to practice →',
       },
@@ -112,7 +111,7 @@
       minute: 'One full turn of the second hand is a minute. Count the marks of one turn.'
     },
 
-    /* The explanation after the right answer or the second miss: the rule or the operation that gives it. */
+    /* The explanation after the right answer: the rule or the operation that gives it. */
     why: {
       century: 'A century is 10 decades. Each decade is 10 years: 10 × 10 = 100 years.',
       decade: 'A decade is 2 five-year periods. Each one is 5 years: 5 + 5 = 10.',

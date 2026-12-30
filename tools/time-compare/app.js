@@ -95,7 +95,7 @@
     test: 'options',
     /* The socratic rhythm of the suite (product.md §4): on a wrong answer
        the hint shows, the answers hide and «Entendido» brings them back to try
-       again; the second wrong try shows the explanation. */
+       again, with the hint at every miss. */
     socratic: true,
     intro: DATA.intro.map(function (step) { return { visual: step }; }),
     real: DATA.real.map(function (example) { return { visual: example }; }),

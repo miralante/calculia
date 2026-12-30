@@ -26,7 +26,6 @@
     halfPast: 'half past {h}',
     quarterTo: 'quarter to {h}',
     correctExplanation: "✅ Correct! It's ",
-    incorrectExplanationA: "❌ That is not the time. It's ",
     setHint: '🤔 {elegida} is not the time asked for. Set the time with the buttons.',
     convertHint: '🤔 {elegida} does not match the clock. Compare the face with the numbers.',
     convertAnalogToDigital: 'What time does this clock show?',
@@ -47,7 +46,6 @@
     elapsedHint: "🤔 {elegida} is not the time that has passed. Count how many half hours have gone by.",
     explainElapsed: 'Time passed: {gap}.',
     correctLead: "✅ Correct! ",
-    incorrectLead: "❌ That is not the answer. ",
     gap: {
       '30': 'half an hour',
       '60': '1 hour',

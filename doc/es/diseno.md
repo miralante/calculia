@@ -146,11 +146,10 @@ practicar →» (`assets/js/engine/activity-flow.js`).
 **El test pregunta a la manera socrática, en toda la suite.** Al fallar, la
 pista sale en el bloque de ayuda, las respuestas quedan ocultas mientras está
 en pantalla y «Entendido» las devuelve para poder volver a intentarlo; al
-fallar por segunda vez se publica la explicación (`socratic: true` en el
-`app.js` de la actividad y `explanation` en cada pregunta). *Formas*, *Leer
-fechas*, *Rectas*, *¿Cuál dura más?* y *¿Cuánto tarda?* lo hacen así. Una
-pregunta sin explicación propia repite la pista, porque un «La respuesta es: »
-vacío no le dice nada a quien responde (`assets/js/engine/activity-flow-options.js`).
+volver a fallar sale otra vez la pista: la explicación llega solo con el
+acierto (`socratic: true` en el `app.js` de la actividad y `explanation` en
+cada pregunta). *Formas*, *Leer fechas*, *Rectas*, *¿Cuál dura más?* y
+*¿Cuánto tarda?* lo hacen así (`assets/js/engine/activity-flow-judge.js`).
 
 **La diapositiva no repite el título de la cabecera.** Sobre las diapositivas,
 la línea que nombra la actividad (su icono y su nombre) se omite cuando esa

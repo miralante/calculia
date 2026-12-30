@@ -320,7 +320,7 @@ pregunta cada vez, y la pantalla de logros cierra la ronda. El modo `test: 'shee
 usa.
 
 En el modo `options`, `socratic: true` da la retroalimentación socrática
-de `scale` (primer fallo, pista; segundo, explicación; las demás
+de `scale` (cada fallo, la pista; la explicación, al acertar; las demás
 opciones se bloquean hasta «Entendido»), `review: 'rule'` pone «Repasar
 la regla» bajo la pregunta, `introCard` añade una tarjeta sobre las
 diapositivas .
@@ -328,9 +328,8 @@ diapositivas .
 **Todas las actividades del modo `options` son socráticas.** El ritmo es el de
 la suite (producto.md §4): al fallar sale la pista en el bloque de ayuda, las
 respuestas quedan ocultas y «Entendido» las devuelve para poder volver a
-intentar; al fallar por segunda vez se publica la explicación. Por eso cada
-pregunta necesita su `explanation`: una pregunta sin ella repetiría la pista,
-porque un «La respuesta es: » vacío no le dice nada a quien responde
+intentar. Cada fallo da la pista, también el segundo y los siguientes: la
+explicación llega solo con el acierto
 (`assets/js/engine/activity-flow-judge.js`).
 
 Las actividades de orden (`order-*`) usan las etapas del motor a través de
@@ -460,7 +459,7 @@ Las claves de configuración que lee el motor:
 | `buildRound(def, level)`, `makeQuestion(tipo, índice, def)` | La ronda y sus preguntas |
 | `test` | `'options'` (por defecto, una pregunta cada vez), o `'gallery'` (solo diapositivas) |
 | `levelName` | Etiqueta del nivel en el test (las actividades de orden) |
-| `socratic` | Primer fallo: pista. Segundo fallo: explicación. Las demás opciones se bloquean hasta «Entendido» |
+| `socratic` | Cada fallo: pista. Acierto: explicación. Las demás opciones se bloquean hasta «Entendido» |
 | `keepOrder` | `true`: no se baraja ni la ronda ni las opciones (§2.2.1). Solo para las excepciones declaradas; una pregunta puede llevarla para sus opciones |
 | `review` | `'back'` (por defecto), `'rule'` (repasar la regla bajo la pregunta) o `'none'`. Sin diapositivas ni `introCard` no hay botón `'back'`, así que esas páginas no lo indican |
 | `reinforce` | Las preguntas falladas se repiten en una mini-ronda hasta acertarlas todas (`App.reinforce`). Activo por defecto en todo test de opciones; `reinforce: false` lo desactiva |

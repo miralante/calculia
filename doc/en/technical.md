@@ -312,7 +312,7 @@ made in one place. Every test uses `test: 'options'`: one question at a
 time, with the achievement screen. The `test: 'sheet'` mode was removed: no activity used it.
 
 In the `options` mode, `socratic: true` gives the socratic feedback of
-`scale` (first miss, a hint; second miss, the explanation; the other
+`scale` (every miss, a hint; the explanation with the right answer; the other
 options lock until «Understood»), `review: 'rule'` puts «Review the rule»
 under the question, `introCard` adds a card above the slides, and
 the achievement screen closes the round.
@@ -320,9 +320,8 @@ the achievement screen closes the round.
 **Every activity of the `options` mode is socratic.** The rhythm is the one of
 the suite (product.md §4): on a wrong answer the hint goes to the help
 block, the answers hide and «Understood» brings them back to try again; on the
-second wrong try the explanation is published. That is why every question needs
-its `explanation`: a question without one would repeat the hint, because an
-empty «the answer is: » says nothing to the person answering
+Every wrong try gets the hint, the second and the following ones too: the
+explanation comes only with the right answer
 (`assets/js/engine/activity-flow-judge.js`).
 
 The order activities (`order-*`) use the stages of the engine through
@@ -437,7 +436,7 @@ The configuration keys the engine reads:
 | `buildRound(def, level)`, `makeQuestion(type, index, def)` | The round and its questions |
 | `test` | `'options'` (default, one question at a time), or `'gallery'` (slides only) |
 | `levelName` | Level label in the test (the order activities) |
-| `socratic` | First miss: hint. Second miss: explanation. Other options lock until «Understood» |
+| `socratic` | Every miss: hint. Right answer: explanation. Other options lock until «Understood» |
 | `keepOrder` | `true`: neither the round nor the options are shuffled (§2.2.1). Only for the declared exceptions; a question can carry it for its options |
 | `review` | `'back'` (default), `'rule'` (review the rule under the question) or `'none'`. With no slides and no `introCard` there is no `'back'` button, so those pages do not set it |
 | `reinforce` | Missed questions are replayed in a mini-round until all are right (`App.reinforce`). On by default in every options test; `reinforce: false` opts out |

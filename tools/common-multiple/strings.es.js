@@ -16,7 +16,6 @@
       visualAria: 'Dibujo con números u objetos que muestra los saltos al contar.',
       multiplesOf: 'Al contar de {n} en {n}:',
       hintPrefix: '',
-      wrongPrefix: '❌ Mira: ',
       rightPrefix: '✅ ¡Correcto! ',
       packs: '{c} paquetes de {s} = {m}',
     },

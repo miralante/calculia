@@ -14,7 +14,6 @@
 
     ui: {
       hintPrefix: '',
-      wrongPrefix: '❌ Mira: ',
       rightPrefix: '✅ ¡Correcto! ',
       backToPractice: 'Volver a la práctica →',
       },
@@ -112,7 +111,7 @@
       minute: 'Una vuelta completa de la aguja de segundos es un minuto. Cuenta las marcas de una vuelta.'
     },
 
-    /* The explanation after the right answer or the second miss: the rule or the operation that gives it. */
+    /* The explanation after the right answer: the rule or the operation that gives it. */
     why: {
       century: 'Un siglo son 10 décadas. Cada década son 10 años: 10 × 10 = 100 años.',
       decade: 'Una década son 2 lustros. Cada lustro son 5 años: 5 + 5 = 10.',

@@ -13,7 +13,6 @@
     instructionIntro: 'Read the explanation.',
     ui: {
       hintPrefix: '',
-      wrongPrefix: '❌ Look: ',
       rightPrefix: '✅ Correct! ',
     },
     explain: {

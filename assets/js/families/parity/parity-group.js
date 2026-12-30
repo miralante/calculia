@@ -6,8 +6,7 @@
    a Venn-like diagram: a rectangle with two circles that do not overlap, «Pares»
    and «Impares». A tile is dragged into its circle, or tapped and then the circle.
    A wrong answer is the shared pause (App.feedback.lockUntilAck): the try message,
-   the hint balls and «Entendido». A second wrong answer on the same number publishes
-   its explanation, and the number goes to its set after «Entendido». A right answer
+   the hint balls and «Entendido», at every wrong try: the number stays in the tray. A right answer
    is App.feedback.success with the rule. A round with every number in its set is a star.
    A session is ten rounds (ROUNDS), counted by the progress bar of the page. When a
    round is done the next one starts by itself; after the tenth, the achievement screen.
@@ -98,12 +97,6 @@
     $('#agrupaHelp').innerHTML = helpFor(v);
   }
 
-  /* The explanation of the number (the same text as the test's, marked), with its balls. */
-  function showExplanation(v) {
-    var text = P.explanationOf({ a: v, block: { kind: 'text' } }, true);
-    $('#agrupaHelp').innerHTML = '<p>' + text + '</p>' + helpFor(v);
-  }
-
   function resetHelp() {
     st.waiting = false;
     $('#agrupaHelp').innerHTML = '';
@@ -120,7 +113,6 @@
   function newRound() {
     st.items = drawNumbers();
     st.placed = {};
-    st.misses = {};
     st.sel = null;
     st.done = false;
     st.drag = null;
@@ -159,18 +151,13 @@
        numbers of two digits or more. */
     var wrongKey = v < 10 ? 'agrupa.wrongSingle' : 'agrupa.wrong';
     App.feedback.encourage($('#agrupaFeedback'), t(wrongKey, { a: String(v), g: groupName(group) }));
-    /* Socratic, as in the test: the first wrong answer gives the hint; the second one publishes the
-       explanation, and the number goes to its set once the pause is over. */
-    st.misses[v] = (st.misses[v] || 0) + 1;
-    var explained = st.misses[v] >= 2;
-    if (explained) showExplanation(v); else showHelp(v);
+    /* Socratic, as in the test: every wrong answer gives the hint and another try. */
+    showHelp(v);
     st.waiting = true;
     flash(group, 'parity-venn-no');
     App.feedback.lockUntilAck(trayTiles(), $('#agrupaWrap'), function () {
       st.waiting = false;
       st.sel = null;
-      if (explained) st.placed[v] = groupOf(v);
-      if (Object.keys(st.placed).length === st.items.length) { finish(); return; }
       paint();
     }, $('#agrupaFeedback'));
   }

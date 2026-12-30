@@ -49,7 +49,7 @@ async function openTest(page) {
 
 /* Answers the question on screen: tries the regions in turn until the right one. A wrong try is
    acknowledged («Entendido») before the next try, as the socratic test asks. Returns the text of
-   each wrong try (its hint, or its explanation on the second try) and the explanation of the right
+   each wrong try (its hint) and the explanation of the right
    answer. */
 async function answerQuestion(page) {
   const feedback = page.locator('#feedback');

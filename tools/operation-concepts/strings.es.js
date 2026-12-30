@@ -12,7 +12,6 @@
 
     ui: {
       hintPrefix: '',
-      wrongPrefix: '❌ Mira: ',
       rightPrefix: '✅ ¡Correcto! ',
       menuTitle: '¿Qué quieres practicar?',
       menuText: 'Aquí se entiende qué significa cada una, sin hacer cuentas largas.',

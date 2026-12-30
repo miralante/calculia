@@ -10,7 +10,6 @@
     "title": "💶 The Wallet",
     "ui": {
       "rightPrefix": "That is it! ",
-      "wrongPrefix": "Look. "
     },
     "menuCount": "How much is there?",
     "menuCountDetail": "Look at the money and choose the total.",

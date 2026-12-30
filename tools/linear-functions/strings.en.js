@@ -38,7 +38,6 @@
       seeReal: 'See them in real life',
       realLabel: 'Functions are all around you',
       hintPrefix: '',
-      wrongPrefix: '❌ Look: the right answer is ',
       rightPrefix: '✅ Correct! The answer is: '
     },
 

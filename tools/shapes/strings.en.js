@@ -269,8 +269,7 @@
       ariaTurned: 'The figure turned.',
       ariaFlipped: 'The figure the wrong way round, as in a mirror.',
       socraticMoved: '🤔 Look for the drawing that faces the same way as the first one.',
-      /* The explanation: the one read on a right answer and the one shown on
-         the second wrong try. One per kind of question, with the numbers of
+      /* The explanation: the one read on a right answer. One per kind of question, with the numbers of
          the question itself inside, so the drawing, the hint and the
          explanation cannot disagree. */
       explainFaces: 'The {name} has {n} faces: they are the {n} pieces in the drawing.',

@@ -6,7 +6,7 @@
    Flow (assets/js/engine/activity-flow.js, 'options' mode): the explanation
    (introCard and the symbols), the real-life examples (the famous
    Roman numerals), the reminder (the I/V/X table and the rules) and the
-   test (one question per slide). The keys ui.hintPrefix, ui.wrongPrefix
+   test (one question per slide). The keys ui.hintPrefix
    and ui.rightPrefix replace the engine's default texts for hints and
    explanations.
    ============================================================ */
@@ -46,7 +46,6 @@
        the explanation after the second, and the confirmation of a right one. */
     "ui": {
       "hintPrefix": "🤔 Hint: ",
-      "wrongPrefix": "❌ That's not it. Look at the colors: ",
       "rightPrefix": "✅ Correct! "
     },
 

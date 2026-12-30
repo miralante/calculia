@@ -143,7 +143,7 @@
     test: 'options',
     /* The socratic rhythm of the suite (product.md §4): on a wrong answer
        the hint shows, the answers hide and «Entendido» brings them back to try
-       again; the second wrong try shows the explanation. */
+       again, with the hint at every miss. */
     socratic: true,
     skipReal: true,
     real: [],

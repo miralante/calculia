@@ -26,7 +26,6 @@
     halfPast: '{h} y media',
     quarterTo: '{h} menos cuarto',
     correctExplanation: '✅ ¡Correcto! Son las ',
-    incorrectExplanationA: '❌ No es esa hora. Son las ',
     setHint: '🤔 {elegida} no es la hora que pide. Ajusta la hora con los botones.',
     convertHint: '🤔 {elegida} no coincide con el reloj. Compara la esfera con los números.',
     convertAnalogToDigital: '¿Qué hora marca este reloj?',
@@ -47,7 +46,6 @@
     elapsedHint: '🤔 {elegida} no es el tiempo que ha pasado. Cuenta cuántas medias horas han pasado.',
     explainElapsed: 'Han pasado {gap}.',
     correctLead: '✅ ¡Correcto! ',
-    incorrectLead: '❌ Esa no es la respuesta. ',
     gap: {
       '30': 'media hora',
       '60': '1 hora',

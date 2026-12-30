@@ -40,7 +40,6 @@
       seeReal: 'See them in real life',
       realLabel: 'Scales are all around you',
       hintPrefix: '',
-      wrongPrefix: '❌ Look: the correct answer is ',
       rightPrefix: '✅ Correct! The answer is: '
     },
 

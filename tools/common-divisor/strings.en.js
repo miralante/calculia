@@ -17,7 +17,6 @@
       tiles: 'Floor of {a} × {b} cm. Tiles of {g} × {g} cm.',
       divisorsOf: 'Numbers that fit exactly into {n}:',
       hintPrefix: '',
-      wrongPrefix: '❌ Look: ',
       rightPrefix: '✅ Correct! ',
     },
 

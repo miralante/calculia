@@ -20,7 +20,6 @@
        todas las historias. Esta dice qué hacer con las viñetas de esta
        historia y nunca dice cuál va la primera. */
     pistaOrden: '🤔 {elegida} no puede ser el principio. Piensa qué viñeta va primero.',
-    explanation: '❌ Ese no es el orden. Vuelve a mirar las viñetas.',
     historia: {
       'lavarse-manos': 'Lavarse las manos',
       'tostar-pan': 'Tostar el pan',

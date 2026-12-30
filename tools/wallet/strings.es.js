@@ -10,7 +10,6 @@
     "title": "💶 El Monedero",
     "ui": {
       "rightPrefix": "¡Eso es! ",
-      "wrongPrefix": "Mira. "
     },
     "menuCount": "¿Cuánto hay?",
     "menuCountDetail": "Mira el dinero y elige el total.",

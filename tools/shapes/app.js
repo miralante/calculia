@@ -419,8 +419,8 @@
     test: 'options',
     /* El ritmo socrático de la suite (product.md §4): al fallar se muestra
        la pista, las respuestas quedan ocultas y «Entendido» las devuelve para
-       poder volver a intentarlo. Al fallar por segunda vez se publica la
-       explicación, y al acertar también. Cada pregunta lleva la suya
+       poder volver a intentarlo. Cada fallo da la pista; la explicación se
+       publica al acertar. Cada pregunta lleva la suya
        (`explanation` en model.js), con los números de la pregunta dentro. */
     socratic: true,
     /* The picture of the question: the figure to look at is the question

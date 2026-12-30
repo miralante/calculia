@@ -82,7 +82,6 @@
         /* Texts of the shared flow (activity-flow.js, activity-flow-options.js). */
         realLabel: 'Ejemplos de la vida real',
         hintPrefix: '💡 ',
-        wrongPrefix: 'La respuesta es: ',
         reviewRule: 'Repasar la regla',
         backToPractice: 'Volver al test →',
       }
@@ -144,7 +143,6 @@
         /* Texts of the shared flow (activity-flow.js, activity-flow-options.js). */
         realLabel: 'Real-life examples',
         hintPrefix: '💡 ',
-        wrongPrefix: 'The answer is: ',
         reviewRule: 'Review the rule',
         backToPractice: 'Back to the test →',
       }
