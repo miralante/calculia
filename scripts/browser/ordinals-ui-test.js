@@ -172,9 +172,9 @@ async function finishReplay(page) {
   throw new Error('the replay of the missed questions does not end');
 }
 
-/* A full round: every question is answered, one star per right answer, and the
+/* A full round: every question is answered, one star at the end, and the
    round ends with the celebration. */
-async function testFullRoundGivesAStarPerAnswer(browser, base) {
+async function testFullRoundGivesOneStar(browser, base) {
   const { context, page, errors } = await openActivity(browser, base, 'es');
   try {
     await page.locator('#introContinue').click();
@@ -187,8 +187,8 @@ async function testFullRoundGivesAStarPerAnswer(browser, base) {
       await solveQuestion(page);
       await page.locator('#btnNext').click();
     }
-    assert.equal(await page.textContent('#stars'), `${QUESTIONS} ⭐`, 'one star per right answer');
     await finishReplay(page);
+    assert.equal(await page.textContent('#stars'), '1 ⭐', 'the finished round gives one star');
     const stars = await page.textContent('#stars');
     /* The star count is kept after a reload. */
     await page.reload();
@@ -200,7 +200,7 @@ async function testFullRoundGivesAStarPerAnswer(browser, base) {
   }
 }
 
-/* A wrong answer is not punished: it gives no star and shows the hint. */
+/* A wrong answer is not punished: it shows the hint. No single answer gives a star. */
 async function testWrongAnswerIsNotPunished(browser, base) {
   const { context, page, errors } = await openActivity(browser, base, 'en');
   try {
@@ -213,10 +213,8 @@ async function testWrongAnswerIsNotPunished(browser, base) {
     await page.locator('#testOptions button:not([disabled])').first().click();
     const right = await page.locator('#testOptions button.correct').count();
     const stars = await page.textContent('#stars');
-    if (right) {
-      assert.equal(stars, '1 ⭐', 'a right first answer gives one star');
-    } else {
-      assert.equal(stars, '0 ⭐', 'a wrong answer gives no star');
+    assert.equal(stars, '0 ⭐', 'an answer gives no star: the star comes with the finished round');
+    if (!right) {
       assert.equal(await page.locator('#explanationWrap').isVisible(), true, 'the hint is shown');
     }
     assert.deepEqual(errors, [], 'no page errors on a first answer');
@@ -297,7 +295,7 @@ const TESTS = [
   ['explanation shows the race and the ordinal cards in English', testExplanationCarouselInEnglish],
   ['real-life examples: four cards, each titled and drawn', testRealLifeExamples],
   ['the reminder lists the series, then the test starts', testReminderThenTest],
-  ['a full round gives one star per right answer, kept after a reload', testFullRoundGivesAStarPerAnswer],
+  ['a full round gives one star, kept after a reload', testFullRoundGivesOneStar],
   ['a wrong answer gives no star and shows the hint', testWrongAnswerIsNotPunished],
   ['no sideways scroll at 320, 375, 768 or 1280 px', testNoHorizontalScrollOnAnyWidth],
   ['the options of the place show the figure and the word, in Spanish and English', testPositionOptionsShowFigureAndWord],

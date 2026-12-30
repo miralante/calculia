@@ -337,7 +337,7 @@ The `options` mode is in three files, loaded in this order after `activity-flow.
 | File | What it decides |
 |---|---|
 | `activity-flow-round.js` (`App.activityFlow.round`) | The ten questions of a round, their order, the reinforcement of the misses and the end of the round |
-| `activity-flow-judge.js` (`App.activityFlow.judge`) | What a right and a wrong answer do: the star, the hint, the explanation and the pause. One path for a choice and for a typed number; `socratic` is the policy, and the table in the file's header says what changes |
+| `activity-flow-judge.js` (`App.activityFlow.judge`) | What a right and a wrong answer do: the hint, the explanation and the pause. One path for a choice and for a typed number; `socratic` is the policy, and the table in the file's header says what changes |
 | `activity-flow-options.js` (`App.activityFlow.modes.options`) | The screen of the test, how a question is painted, and the way between the test, the slides and the menu |
 
 The options that `setup` accepts are documented in the headers of `activity-flow.js` and of each
@@ -370,7 +370,7 @@ The sheet mode (`'sheet'`, with `assets/js/activity-flow-sheet.js` and `assets/j
 
 - `checkAnswers` refuses to verify while at least one question is unanswered. The sheet scrolls to the first unanswered card, shakes it and returns without updating progress. The **Comprobar** button verifies every answer in place: right answers lock with ✅, and a missed question shows its socratic hint, never the correct answer, and stays open for another try (product.md §4). **Otra ronda** starts again without going through a `screenEnd`. Stars and round counters are scored on the first **Comprobar** only; retries add no stars.
 - `startRound` pre-generates all the questions for the level via `GENERATORS` and shuffles them once. The order of the options inside each question is already randomised by the generators, so the sheet had two layers of randomness: question order (per round) and option order (fixed at generation time). The same key goes to `App.utils.drawRoundReset()` at the start of each round.
-- `progress.stars` increases by `roundCorrect` (the number of correct answers, not of answered questions) once `checkAnswers` succeeds. `progress.completedRounds` increases by 1 on the same event. `#screenEnd` is no longer reached between rounds.
+- Once `checkAnswers` succeeds, the round gives one star and counts once (`App.activityCore.countRound`). `#screenEnd` is no longer reached between rounds.
 - `children` is a banned word in this repo (see the `children` term in `scripts/checks/check.js`), so DOM access uses `querySelectorAll('.test-sheet-card')`, not `.children`.
 - The Shapes round dropped the two questions that asked the learner to fold an open net in their head: `fromNet` and `solidParts` with `net: 'pyramid'`. They were too hard for the target user. Their generators and strings are kept in place; see the comment block in `tools/shapes/data.js`.
 
@@ -404,7 +404,7 @@ not yet shared by an engine, the section says so.
 | Logic | `app.js`: round generation, question makers, drawings. Large files split into `model.js` (and extra modules), see 2.2.2.1 | Activity |
 | Progress | `App.storage` under the activity's key: `stars`, `completedRounds`, and `roundsByActivity` for menus | Skeleton (helpers in `App.activityCore`) |
 | Round | `buildRound` returns the question types of a round, shuffled. `makeQuestion(type)` returns `{ prompt, hint, options, explanation }`, with options `[{ html, aria, correct }]` (contract in 2.2.1) | Activity |
-| Feedback | Right answer: a star and the explanation. Wrong answer: the hint, and the option stays off. Nothing is punished. `App.feedback` for the tone and the locks | Skeleton |
+| Feedback | Right answer: the explanation (the star comes when the round ends, not per answer). Wrong answer: the hint, and the option stays off. Nothing is punished. `App.feedback` for the tone and the locks | Skeleton |
 | Achievement screen | No end screen: the achievement screen closes the round, with «A por más» (another round). The header «← Back» leaves the activity. | Skeleton (see the achievement-screen rule in `CLAUDE.md`) |
 | Shared helpers | `App.utils` (`fill`, `rint`, `pick`, `shuffle`, `numericOptions(correct, wrongs, options?)`, …). Local copies are forbidden for the names listed in `scripts/checks/check.js` | Core |
 
@@ -422,7 +422,7 @@ The engine has three stages, each optional in the ways listed:
    with `realVisualHtml` or `visualHtml` and the text from `realText` or
    `real.<n>`. Skipped with `skipReal: true`.
 3. **Test**: one question at a time (`options`, the default and the only mode
-   the activities use), a star for each right answer, and the achievement screen.
+   the activities use), and the achievement screen, with the one star of the round.
    The `sheet` mode (the whole round on one sheet) was removed: no activity used it.
 
 The configuration keys the engine reads:
@@ -510,7 +510,7 @@ one, `assets/js/engine/play-round.js`: `App.playRound.create({ toolId, levels?, 
 - **The page** has `items(level)`, the items of a round, as many as the level has; and
   `show(item, level)`, which paints one item clean. It calls `round.solved()` when the
   item is done and `round.miss()` when it has to come back in the reinforcement. `round.offerNext()`
-  shows «Siguiente» without a star, for a page that lets the person move on from a miss.
+  shows «Siguiente» without counting the item as done, for a page that lets the person move on from a miss.
 - **The bar** marks the item on screen out of those of the round (or of the review), as in the flow: the last one fills it.
 - **Feedback**: right, a short praise; wrong, the hint, and a retry.
 - **Not allowed**: timers, lives, negative score, «game over».

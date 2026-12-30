@@ -1004,7 +1004,7 @@
   function endTheory(ctx) {
     var s = ctx.mode_state;
     ctx.closeRound({
-      star: true, counted: s.awarded, celebrateKey: 'teoria.done',
+      counted: s.awarded, celebrateKey: 'teoria.done',
       onAgain: function () { ctx.openMenu(); }
     });
     s.awarded = true;

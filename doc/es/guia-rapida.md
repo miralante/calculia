@@ -66,13 +66,14 @@ usuario.
 
 ## 6. Mensajes de respuesta
 
-Acierto → mensaje de ánimo y una estrella; error → mensaje de
+Acierto → mensaje de ánimo; error → mensaje de
 ánimo y reintento ilimitado. **No hay puntuación negativa** en
 ningún sitio — ver [`spec.md`](spec.md) §2.1.
 
 ## 7. Ganar estrellas
 
-Cada nivel completado = 1 estrella. Hasta 3 estrellas por actividad.
+Cada actividad o ronda terminada da 1 estrella. Las respuestas sueltas no
+dan estrella, y las ganadas nunca se quitan.
 
 ## 8. Cambiar idioma
 
@@ -114,6 +115,6 @@ Calculia.
 1. Abre Calculia (4 métodos; el más fácil es **A**).
 2. Elige una actividad en la cuadrícula de inicio.
 3. Juega a tu ritmo, sin presión, sin cronómetros.
-4. Gana hasta 3 estrellas por actividad al completar los 3 niveles.
+4. Gana una estrella cada vez que terminas una actividad o una ronda.
 5. Cambia idioma con el menú 🌐; instala como PWA para uso sin
    conexión.

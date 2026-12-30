@@ -96,12 +96,8 @@ Si el nivel 1 sigue siendo demasiado difícil, puedes:
 
 ### Estrellas
 
-Cada actividad guarda **estrellas** al completarse (un nivel
-terminado):
-
-- ⭐ = 1 estrella
-- ⭐⭐ = 2 estrellas
-- ⭐⭐⭐ = 3 estrellas (todos los niveles)
+Cada actividad o ronda terminada da **una estrella**. Las respuestas sueltas
+no dan estrella, y las ganadas nunca se quitan.
 
 Para ver el progreso:
 

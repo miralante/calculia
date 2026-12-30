@@ -7,7 +7,6 @@
    What changes is the policy of the activity (config.socratic):
 
                      socratic: true                         without it
-     star            every right answer                     only at the first try
      explanation     in the help block                      after the praise, in the same line
      wrong answer    the hint first, the explanation from   the hint, at every try
                      the second try; the controls stay
@@ -70,11 +69,6 @@
       attempt.controls.forEach(function (el) { el.disabled = true; });
     }
     App.feedback.success($('#feedback'), socratic ? undefined : s.question.explanation);
-    if (socratic || s.attempts === 0) {
-      ctx.progress.stars += 1;
-      ctx.save();
-      ctx.paintStars();
-    }
     if (s.question.solvedVisual) {
       $('#testVisual').innerHTML = s.question.solvedVisual;
       $('#testVisual').classList.remove('hidden');

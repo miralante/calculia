@@ -142,13 +142,10 @@
     };
   }
 
-  /* The comma module is given the flow's progress and screens. A round of the exercise is
+  /* The comma module is given the flow's screens. A round of the exercise is
      celebrated by the shared core (activity-core.js). */
   function startComma(ctx, activity) {
     var comma = App.fractionsMeasuresComma({
-      progress: ctx.progress,
-      save: function () { ctx.save(); },
-      paintStars: function () { ctx.paintStars(); },
       steps: function () { return activity.steps; },
       countCorrect: function () { comma.roundCorrect += 1; },
       resetCorrect: function () { comma.roundCorrect = 0; },

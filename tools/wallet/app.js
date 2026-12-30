@@ -139,11 +139,6 @@
 
     if (placed === target) {
       solvedP = true;
-      if (failuresP === 0) {
-        ctx.progress.stars += 1;
-        ctx.save();
-        ctx.paintStars();
-      }
       App.feedback.success(payFeedbackEl);
       btnCheck.disabled = true;
       btnNextPay.classList.remove('hidden');

@@ -61,13 +61,14 @@ out" reading the word). Tap the 🔊 button to replay. Audio respects
 
 ## 6. Response messages
 
-Correct → encouraging message and a star; incorrect → an
+Correct → encouraging message; incorrect → an
 "encourage" message and an unlimited retry. There is **no negative
 score** anywhere — see [`spec.md`](spec.md) §2.1.
 
 ## 7. Earning stars
 
-Each level completed = 1 star. Up to 3 stars per activity.
+Each finished activity or round gives 1 star. Single answers give no star,
+and stars already earned are never taken away.
 
 ## 8. Changing language
 
@@ -108,5 +109,5 @@ version, etc.) apply identically to Calculia.
 1. Open Calculia (4 methods, easiest is **A**).
 2. Pick an activity on the home grid.
 3. Play at your own pace, no pressure, no timers.
-4. Earn up to 3 stars per activity by completing the 3 levels.
+4. Earn a star each time you finish an activity or a round.
 5. Switch language with the 🌐 menu; install as PWA for offline use.

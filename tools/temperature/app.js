@@ -8,8 +8,8 @@
    the marker meets the arrow. There are no levels.
 
    A round is six orders. Each order starts where the previous one
-   ended. Reaching the target gives one star and the shared praise
-   («¡Muy bien!»); the water game also says what happened to the water.
+   ended. Reaching the target gives the shared praise («¡Muy bien!»),
+   and the round one star; the water game also says what happened to the water.
    Going past the target is said plainly, never punished.
 
    Data in data.js. Texts in strings.<locale>.js. Shared modules in
@@ -56,10 +56,6 @@
     el.className = className;
     el.textContent = text;
     return el;
-  }
-
-  function save() {
-    App.storage.set(TOOL_ID, progress);
   }
 
   function paintStars() {
@@ -544,12 +540,9 @@
     paintButtons();
   }
 
-  /* Target reached: one star, the value and what happened to it. */
+  /* Target reached: the value and what happened to it. */
   function reached() {
     resultShown = true;
-    progress.stars += 1;
-    save();
-    paintStars();
 
     /* The order is over: its instruction goes away, and the praise of the
        suite («¡Muy bien! 👍») takes its place, as in the other apps. */
@@ -582,6 +575,7 @@
   /* A full round: then the achievement screen. */
   function finishRound() {
     App.activityCore.countRound(progress);
+    paintStars();
     App.activityCore.celebrate(progress, TOOL_ID, null, null);
   }
 

@@ -324,7 +324,7 @@
   function finish() {
     var ctx = st.ctx;
     /* The achievement screen covers the practice: "Go for more" opens it again. */
-    ctx.closeRound({ star: true, counted: st.awarded, onAgain: function () { start(ctx); } });
+    ctx.closeRound({ counted: st.awarded, onAgain: function () { start(ctx); } });
     st.awarded = true;
   }
 

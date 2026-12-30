@@ -363,7 +363,7 @@
     say(t('order.done', { total: st.count }) + ' ' + t('q.explainOrder', { list: list }));
     /* The achievement screen carries only the short congratulation and the progress line, as in
        every other activity: no explanation there. */
-    ctx.closeRound({ star: true, celebrateKey: 'feedback.success' });
+    ctx.closeRound({ celebrateKey: 'feedback.success' });
   }
 
   /* ---- Painting -------------------------------------------------------- */

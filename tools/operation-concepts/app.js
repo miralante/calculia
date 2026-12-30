@@ -834,7 +834,7 @@
        everything that is not the celebration), so the answers of the practice stay under it.
        «A por más» is its `after` hook: it closes the celebration and the screen of the
        results comes out, with the three powers of the round written out. */
-    powerCtx.closeRound({ star: true, onAgain: showPowerEnd });
+    powerCtx.closeRound({ onAgain: showPowerEnd });
   }
   /* The screen of the results: the three powers of the round, each one with its
      multiplication. It comes out when the learner closes the achievement screen. */
@@ -1083,7 +1083,7 @@
   function finishFactorial() {
     if (facAwarded || !facCtx) return;
     facAwarded = true;
-    facCtx.closeRound({ star: true, onAgain: newFactorial });
+    facCtx.closeRound({ onAgain: newFactorial });
   }
 
   /* The button or Enter: the typed number starts its working. A wrong number says why and stops the working. */

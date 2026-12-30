@@ -146,7 +146,7 @@ async function testProgressionAndAudio(browser, base) {
     const finishText = await page.textContent('#app-celebration');
     assert.match(finishText, /Has ganado una estrella|You have earned a star/,
       'the round should end with the shared achievement screen');
-    assert.match(finishText, /Ya tienes \d+ estrellas/,
+    assert.match(finishText, /Ya tienes 1 estrella\b/,
       'the achievement should say how many stars have been won');
   } finally {
     await context.close();

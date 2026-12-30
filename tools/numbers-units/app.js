@@ -73,14 +73,10 @@
       wrong: function () { practice.attempts += 1; return practice.attempts; },
       miss: function (key, question) { reinforcement.miss(key, question); },
       next: function () { ownNext(); },
-      save: function () { practice.ctx.save(); },
       paintStars: function () { practice.ctx.paintStars(); },
-      progress: ctx.progress,
       el: el
     });
     counter = App.numbersCounter({
-      progress: ctx.progress,
-      save: function () { practice.ctx.save(); },
       paintStars: function () { practice.ctx.paintStars(); },
       endRound: function () { finishOwn(); },
       show: function () {},

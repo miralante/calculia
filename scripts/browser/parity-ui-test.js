@@ -167,9 +167,9 @@ async function finishReplay(page) {
   throw new Error('the replay of the missed questions does not end');
 }
 
-/* A full round: ten questions, one star per right answer, the explanation names
+/* A full round: ten questions, one star at the end, the explanation names
    the parity of the number asked, and the round ends with the celebration. */
-async function testFullRoundGivesAStarPerAnswer(browser, base) {
+async function testFullRoundGivesOneStar(browser, base) {
   const { context, page, errors } = await openActivity(browser, base, 'es');
   try {
     for (let i = 0; i < SEQ_MAX + 1; i++) await page.locator('#introNext').click();
@@ -188,8 +188,8 @@ async function testFullRoundGivesAStarPerAnswer(browser, base) {
       else assert.ok(w.oddWord.test(explanation), `question ${q + 1}: ${n} is explained as impar, got "${explanation}"`);
       await page.locator('#btnNext').click();
     }
-    assert.equal(await page.textContent('#stars'), `${QUESTIONS} ⭐`, 'one star per right answer');
     await finishReplay(page);
+    assert.equal(await page.textContent('#stars'), '1 ⭐', 'the finished round gives one star');
     const stars = await page.textContent('#stars');
     await page.reload();
     await page.waitForSelector('#introNext', { state: 'visible' });
@@ -200,7 +200,7 @@ async function testFullRoundGivesAStarPerAnswer(browser, base) {
   }
 }
 
-/* A wrong answer is not punished: it gives no star and shows the hint. */
+/* A wrong answer is not punished: it shows the hint. No single answer gives a star. */
 async function testWrongAnswerIsNotPunished(browser, base) {
   const { context, page, errors } = await openActivity(browser, base, 'en');
   try {
@@ -212,10 +212,8 @@ async function testWrongAnswerIsNotPunished(browser, base) {
     await page.locator('#testOptions button:not([disabled])').first().click();
     const right = await page.locator('#testOptions button.correct').count();
     const stars = await page.textContent('#stars');
-    if (right) {
-      assert.equal(stars, '1 ⭐', 'a right first answer gives one star');
-    } else {
-      assert.equal(stars, '0 ⭐', 'a wrong answer gives no star');
+    assert.equal(stars, '0 ⭐', 'an answer gives no star: the star comes with the finished round');
+    if (!right) {
       assert.equal(await page.locator('#explanationWrap').isVisible(), true, 'the hint is shown');
     }
     assert.deepEqual(errors, [], 'no page errors on a first answer');
@@ -291,7 +289,7 @@ const TESTS = [
   ['explanation names each number 0 to 9 with its parity, in English', testExplanationInEnglish],
   ['real-life examples: five cards, each named and drawn', testRealLifeExamples],
   ['the reminder states the rule, then the test starts', testReminderThenTest],
-  ['a full round gives one star per right answer, kept after a reload', testFullRoundGivesAStarPerAnswer],
+  ['a full round gives one star, kept after a reload', testFullRoundGivesOneStar],
   ['a wrong answer gives no star and shows the hint', testWrongAnswerIsNotPunished],
   ['a number with more than one digit gets the "look at the last digit" tip', testLastDigitTipOnMultiDigitNumbers],
   ['no sideways scroll at 320, 375, 768 or 1280 px', testNoHorizontalScrollOnAnyWidth],

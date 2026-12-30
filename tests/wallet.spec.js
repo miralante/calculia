@@ -85,7 +85,7 @@ for (const id of QUIZZES) {
     const saved = await progress(page);
     expect(saved.completedRounds).toBe(1);
     expect(saved.roundsByActivity).toEqual({ [id]: 1 });
-    expect(saved.stars).toBeGreaterThanOrEqual(10);
+    expect(saved.stars).toBe(1);
     expect(errors).toEqual([]);
   });
 }
@@ -118,7 +118,7 @@ test('wallet, pay: every product of the level paid with its exact price, and the
 
   await expect(page.getByRole('button', { name: /A por más/ }).first()).toBeVisible();
   const saved = await progress(page);
-  expect(saved).toMatchObject({ stars: 9, completedRounds: 1, roundsByActivity: { pay: 1 } });
+  expect(saved).toMatchObject({ stars: 1, completedRounds: 1, roundsByActivity: { pay: 1 } });
   expect(errors).toEqual([]);
 });
 

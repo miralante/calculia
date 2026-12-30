@@ -10,15 +10,13 @@
 
   var $ = App.utils.$;
 
-  /* host: { current(), roundCorrect(), wrong(), miss(key, question), next(), save(), paintStars(), progress, el: { prompt, options,
+  /* host: { current(), roundCorrect(), wrong(), miss(key, question), next(), paintStars(), el: { prompt, options,
      feedback, explanationWrap, explanation, btnNext, progressFill, progressText, progressBar, quizCard } }.
      The quiz elements come from host.el, so the page can keep them apart from the flow's own (same ids clash).
      current() returns { level, index, question }; wrong() returns the attempts so far.
      Returns { renderLecturaInput(q), renderEscribirInput(q) }. */
   App.numbersTyping = function (host) {
     var current = host.current;
-    var progress = host.progress;
-    var save = host.save;
     var paintStars = host.paintStars;
     var next = host.next;
     var promptEl = host.el.prompt;
@@ -74,9 +72,9 @@
        Interactive "leer números" - typed input + "Comprobar" / "Ver
        resultado" / "Generar" buttons. The number is shown in words;
        the user types the numeric form in a wide input. The round is
-       6 questions; +1 star per "Comprobar" answer that matches.
+       6 questions.
        "Ver resultado" fills the input with the canonical answer and
-       ends the question (no star) - it is the "I do not know, show me"
+       ends the question - it is the "I do not know, show me"
        button the user requested.
        ============================================================ */
 
@@ -223,10 +221,7 @@
       var clean = raw.trim().replace(/\s+/g, "");
       if (clean === current().question.correct) {
         lecturaAnswered = true;
-        progress.stars += 1;
         host.roundCorrect();
-        save();
-        paintStars();
         App.feedback.success(feedbackEl,
           App.i18n.t("lecturaInputCorrect", { n: current().question.correct }));
         lecturaInput.disabled = true;
@@ -246,7 +241,7 @@
 
     /* Fill the input with the canonical answer and advance the
        state machine to "answered" so the next "Comprobar" is a
-       no-op. No star is awarded - the user has seen the answer, so
+       no-op. The user has seen the answer, so
        it does not count as a correct attempt. The user can still
        edit the input (e.g. to copy the answer character by
        character) before pressing "Siguiente". */
@@ -404,7 +399,7 @@
 
     /* Click on "Comprobar": validate against the canonical answer.
        Same logic as checkLecturaInput - whitespace-tolerant digit
-       compare, +1 star on success, encourage + retry on miss. */
+       compare, the next button on success, encourage + retry on miss. */
     function checkEscribirInput() {
       if (writeAnswered) return;
       if (!current().question || current().question.tipo !== "writeInput") return;
@@ -412,10 +407,7 @@
       var clean = raw.trim().replace(/\s+/g, "");
       if (clean === current().question.correct) {
         writeAnswered = true;
-        progress.stars += 1;
         host.roundCorrect();
-        save();
-        paintStars();
         App.feedback.success(feedbackEl,
           App.i18n.t("escribirInputCorrect", { n: current().question.correct }));
         writeInput.disabled = true;

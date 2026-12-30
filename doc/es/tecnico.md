@@ -345,7 +345,7 @@ El modo `options` está en tres ficheros, que se cargan en este orden después d
 | Fichero | Qué decide |
 |---|---|
 | `activity-flow-round.js` (`App.activityFlow.round`) | Las diez preguntas de una ronda, su orden, el refuerzo de los fallos y el final de la ronda |
-| `activity-flow-judge.js` (`App.activityFlow.judge`) | Qué hacen un acierto y un fallo: la estrella, la pista, la explicación y la pausa. Un solo camino para una opción y para un número escrito; `socratic` es la política, y la tabla de la cabecera del fichero dice qué cambia |
+| `activity-flow-judge.js` (`App.activityFlow.judge`) | Qué hacen un acierto y un fallo: la pista, la explicación y la pausa. Un solo camino para una opción y para un número escrito; `socratic` es la política, y la tabla de la cabecera del fichero dice qué cambia |
 | `activity-flow-options.js` (`App.activityFlow.modes.options`) | La pantalla del test, cómo se pinta una pregunta y el paso entre el test, las diapositivas y el menú |
 
 Las opciones que acepta `setup` están documentadas en las cabeceras de `activity-flow.js` y de cada
@@ -381,7 +381,7 @@ El modo hoja (`'sheet'`, con `assets/js/activity-flow-sheet.js` y `assets/js/she
 
 - `checkAnswers` se niega a verificar mientras haya al menos una pregunta sin contestar. La hoja hace scroll a la primera tarjeta sin contestar, la sacude y vuelve sin actualizar el progreso. El botón **Comprobar** verifica cada respuesta en su sitio: las respuestas correctas se bloquean con ✅, y una pregunta fallida muestra su pista socrática, nunca la respuesta correcta, y queda abierta para otro intento (producto.md §4). **Otra ronda** empieza de nuevo sin pasar por un `screenEnd`. Las estrellas y los contadores de ronda se puntúan solo en el primer **Comprobar**; los reintentos no suman estrellas.
 - `startRound` genera de antemano todas las preguntas del nivel mediante `GENERATORS` y las baraja una vez. El orden de las opciones dentro de cada pregunta ya lo aleatorizan los generadores, así que la hoja tenía dos capas de aleatoriedad: el orden de las preguntas (por ronda) y el orden de las opciones (fijo al generarse). La misma clave se pasa a `App.utils.drawRoundReset()` al inicio de cada ronda.
-- `progress.stars` aumenta en `roundCorrect` (el número de respuestas correctas, no de preguntas contestadas) cuando `checkAnswers` tiene éxito. `progress.completedRounds` aumenta en 1 en ese mismo evento. `#screenEnd` ya no se alcanza entre rondas.
+- Cuando `checkAnswers` tiene éxito, la ronda da una estrella y cuenta una vez (`App.activityCore.countRound`). `#screenEnd` ya no se alcanza entre rondas.
 - `children` es una palabra prohibida en este repositorio (ver el término `children` en `scripts/checks/check.js`), así que el acceso al DOM usa `querySelectorAll('.test-sheet-card')`, no `.children`.
 - La ronda de Formas eliminó las dos preguntas que pedían plegar mentalmente una plantilla abierta: `fromNet` y `solidParts` con `net: 'pyramid'`. Eran demasiado difíciles para la persona usuaria objetivo. Sus generadores y sus cadenas se conservan en su sitio; ver el bloque de comentario en `tools/shapes/data.js`.
 
@@ -417,7 +417,7 @@ todavía no tiene motor compartido, la sección lo dice.
 | Lógica | `app.js`: generación de la ronda, creadores de preguntas, dibujos. Los ficheros grandes se parten en `model.js` (y módulos extra), ver 2.2.2.1 | Actividad |
 | Progreso | `App.storage` bajo la clave de la actividad: `stars`, `completedRounds` y `roundsByActivity` para los menús | Esqueleto (ayudas en `App.activityCore`) |
 | Ronda | `buildRound` devuelve los tipos de pregunta de la ronda, barajados. `makeQuestion(tipo)` devuelve `{ prompt, hint, options, explanation }`, con opciones `[{ html, aria, correct }]` (contrato en 2.2.1) | Actividad |
-| Retroalimentación | Acierto: una estrella y la explicación. Fallo: la pista, y la opción se apaga. Nunca se castiga. `App.feedback` para el tono y los bloqueos | Esqueleto |
+| Retroalimentación | Acierto: la explicación (la estrella llega al terminar la ronda, no por respuesta). Fallo: la pista, y la opción se apaga. Nunca se castiga. `App.feedback` para el tono y los bloqueos | Esqueleto |
 | Pantalla de logros | Sin pantalla final: la pantalla de logros (`celebrate`, en `feedback.js`) cierra la ronda con la felicitación, «Ya tienes X · A por las Y» y el botón «A por más», que empieza otra ronda. El «← Volver» de la cabecera sale de la actividad. | Esqueleto (regla de la pantalla de logros en `CLAUDE.md`) |
 | Ayudas compartidas | `App.utils` (`fill`, `rint`, `pick`, `shuffle`, `numericOptions(correct, wrongs, options?)`, …). Las copias locales están prohibidas para los nombres de `scripts/checks/check.js` | Núcleo |
 
@@ -435,8 +435,8 @@ El motor tiene tres etapas, cada una opcional en las formas que se indican:
    `realVisualHtml` o `visualHtml` y el texto de `realText` o `real.<n>`.
    Se omite con `skipReal: true`.
 3. **Test**: una pregunta cada vez (`options`, el modo por defecto y el único
-   que usan las actividades), una estrella por cada acierto, y una pantalla
-   final. El modo `sheet` (la ronda entera en una hoja) se eliminó: ninguna actividad lo usaba.
+   que usan las actividades), y una pantalla final que da la única estrella
+   de la ronda. El modo `sheet` (la ronda entera en una hoja) se eliminó: ninguna actividad lo usaba.
 
 Las tres etapas comparten **una sola barra de progreso** (la de la pantalla
 `#screenLearn`). El cromo compartido (`suite-chrome.js`) mueve cada
@@ -537,7 +537,7 @@ el del flujo.
 - **La página** tiene `items(nivel)`, los elementos de una ronda, tantos como tenga el
   nivel; y `show(elemento, nivel)`, que pinta un elemento en limpio. Llama a `round.solved()`
   cuando el elemento está hecho y a `round.miss()` cuando debe volver en el refuerzo. `round.offerNext()` muestra
-  «Siguiente» sin dar estrella, para una página que deja avanzar tras un fallo.
+  «Siguiente» sin dar el elemento por hecho, para una página que deja avanzar tras un fallo.
 - **La barra** marca el elemento que está en pantalla sobre los de la ronda (o los del repaso), como en el flujo: el último la llena.
 - **Respuesta**: acierto, una frase breve de ánimo; fallo, la pista y otro intento.
 - **No permitido**: temporizadores, vidas, puntuación negativa, «fin del juego».

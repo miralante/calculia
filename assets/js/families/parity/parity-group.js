@@ -193,7 +193,7 @@
     /* Every round counts; the tenth one ends the session: the achievement screen, and «A por más»
        starts a new one. */
     ctx.closeRound({
-      star: true, celebrate: !more, celebrateKey: 'agrupa.done',
+      celebrate: !more, celebrateKey: 'agrupa.done',
       onAgain: function () { st.round = 1; newRound(); }
     });
     /* The next round starts by itself: the words of this one stay a moment on screen. */

@@ -149,7 +149,7 @@ async function testFullWriteRoundGivesStars(browser, base) {
   try {
     /* Every first try is wrong on purpose, so the misses come back as a
        reinforcement mini-round after the six numbers: keep answering until the
-       celebration shows. Each right answer gives one star, first try or not. */
+       celebration shows. The round gives one star, however many answers it took. */
     await page.locator('#practiceGrid button', { hasText: NAMES.es.write }).click();
     let answered = 0;
     for (let i = 0; i < 30; i++) {
@@ -160,10 +160,10 @@ async function testFullWriteRoundGivesStars(browser, base) {
     }
     await page.waitForSelector('#app-celebration:not(.hidden)');
     assert.ok(answered >= ITEMS, `a write round has at least ${ITEMS} numbers, got ${answered}`);
-    assert.equal(await page.textContent('#stars'), `${answered} ⭐`, 'one star per right answer');
+    assert.equal(await page.textContent('#stars'), '1 ⭐', 'the finished round gives one star');
     await page.reload();
     await page.waitForSelector('#practiceGrid button');
-    assert.equal(await page.textContent('#stars'), `${answered} ⭐`, 'the stars are still there after a reload');
+    assert.equal(await page.textContent('#stars'), '1 ⭐', 'the star is still there after a reload');
     assert.deepEqual(errors, [], 'no page errors in a full write round');
   } finally {
     await context.close();
@@ -205,7 +205,7 @@ const TESTS = [
   ['the menu offers the read and write practices, in both languages', testMenuOffersBothTypingPractices],
   ['read: the digits shown are written in words exactly as the page spells them', testReadShowsNumbersAndWordsAgree],
   ['write: nothing is shown, the spoken number is typed and accepted', testWriteTypesTheSpokenNumber],
-  ['a full write round gives one star per number, kept after a reload', testFullWriteRoundGivesStars],
+  ['a full write round gives one star, kept after a reload', testFullWriteRoundGivesStars],
   ['no sideways scroll at 320, 375, 768 or 1280 px', testNoHorizontalScrollOnAnyWidth],
 ];
 

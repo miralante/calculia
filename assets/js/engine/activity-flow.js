@@ -480,9 +480,8 @@
         }),
         save: function () { App.activityCore.save(TOOL_ID, progress); },
         paintStars: function () { App.activityCore.paintStars(progress, $('#stars')); },
-        /* Closes a round, of the test or of a practice of its own (ownTest): counts it, saves it and
-           shows the achievement screen. Options, all optional:
-             star          the round gives one star (a test gives its stars question by question)
+        /* Closes a round, of the test or of a practice of its own (ownTest): counts it with its star,
+           saves it and shows the achievement screen. Options, all optional:
              activityId    the activity the round counts for (default: the menu entry on screen)
              counted       true: already counted, only the achievement screen is shown again
              celebrate     false: count only, the practice goes on to its next round
@@ -492,7 +491,7 @@
           var o = options || {};
           if (!o.counted) {
             App.activityCore.countRound(progress, {
-              activityId: o.activityId || (ctx.current && ctx.current.id), star: o.star
+              activityId: o.activityId || (ctx.current && ctx.current.id)
             });
             ctx.save();
           }

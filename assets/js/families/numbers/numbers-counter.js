@@ -2,18 +2,16 @@
    Calculia — Numbers: the free-exploration counter.
    A level that is not a question: a counter that reads a number aloud and in words. It owns its
    drawing, its buttons and its state.
-   The page gives it what it needs in the host object: the shared progress, save(), paintStars(),
-   endRound(), show(), the current level, and the elements of the round that it reuses.
+   The page gives it what it needs in the host object: paintStars(), endRound(), show(), the
+   current level, and the elements of the round that it reuses.
    ============================================================ */
 (function () {
   'use strict';
   var $ = App.utils.$;
   var M = App.numbersModel;
   var POS_CLASS = M.POS_CLASS, paintNumber = M.paintNumber, counterSay = M.counterSay, numberToWords = M.numberToWords;
-  /* host: { progress, save(), paintStars(), endRound(), show(), level(), screenMenu, el: {...} } */
+  /* host: { paintStars(), endRound(), show(), level(), screenMenu, el: {...} } */
   App.numbersCounter = function (host) {
-    var progress = host.progress;
-    var save = host.save;
     var paintStars = host.paintStars;
     var endRound = host.endRound;
     var feedbackEl = host.el.feedbackEl, progressBar = host.el.progressBar, quizCard = host.el.quizCard,
@@ -140,9 +138,6 @@
     }
 
     function exitCounter() {
-      progress.stars += 1;
-      save();
-      paintStars();
       endRound();
     }
 

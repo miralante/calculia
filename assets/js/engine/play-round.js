@@ -17,14 +17,15 @@
      round.progress       the saved progress of the activity
      round.start(level)   starts a round at that level (an object with an id) or, without one,
                           at the level its progress has reached
-     round.solved()       the item on screen is done: one star, and «Siguiente»
-     round.offerNext()    shows «Siguiente» with no star: the item can be left undone
+     round.solved()       the item on screen is done: shows «Siguiente» and focuses it
+     round.offerNext()    shows «Siguiente» alone: the item can be left undone
      round.miss()         notes the item on screen for the reinforcement
      round.replaying()    true while the missed items are played again
 
    The page has the shared ids: #screenStart (optional), #screenTest, #feedback, #btnNext,
    #progressFill, #progressText, #stars and, when it explains, #explanationWrap and #explanation.
-   Everything is painted clean before show(). The achievement screen closes the round.
+   Everything is painted clean before show(). The achievement screen closes the round, with its
+   one star.
 
    Exposes window.App.playRound. Loaded after activity-core.js; needs feedback.js.
    ============================================================ */
@@ -89,9 +90,6 @@
     }
 
     function solved() {
-      progress.stars += 1;
-      App.activityCore.save(config.toolId, progress);
-      paintStars();
       offerNext();
       btnNext.focus();
     }
@@ -118,6 +116,7 @@
     function end() {
       $('#screenTest').classList.add('hidden');
       App.activityCore.countRound(progress);
+      paintStars();
       App.activityCore.celebrate(progress, config.toolId, null, null);
     }
 

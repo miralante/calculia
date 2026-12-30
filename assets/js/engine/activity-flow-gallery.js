@@ -30,7 +30,7 @@
      No end screen: the achievement screen (celebrate.js) closes the activity on its last slide. */
   function finish(ctx) {
     var s = ctx.mode_state;
-    ctx.closeRound({ star: true, counted: s.awarded });
+    ctx.closeRound({ counted: s.awarded });
     s.awarded = true;
   }
 

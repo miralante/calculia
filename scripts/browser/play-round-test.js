@@ -6,7 +6,7 @@
      - start every item clean: nothing of the item before is left on the screen;
      - say which item is on screen («n / total», the bar in step), from 1 to the last, in the round
        and in the «repaso» of the missed items;
-     - give one star for each item done;
+     - give one star for the finished round, and none for a single item;
      - save one finished round.
    Run with: node scripts/browser/play-round-test.js */
 
@@ -110,11 +110,12 @@ async function playRound(slug) {
     await mechanic.finish();
     items += 1;
     if (!visible($('#btnNext'))) { problems.push('item ' + items + ' cannot be finished'); break; }
-    if (stars() !== items) problems.push('item ' + items + ' leaves ' + stars() + ' stars');
+    if (stars() !== 0) problems.push('item ' + items + ' gives a star on its own');
     $('#btnNext').click();
   }
   const saved = JSON.parse(localStorage.getItem('calculia:' + slug) || '{}');
   if (saved.completedRounds !== 1) problems.push('the round does not end: ' + (saved.completedRounds || 0) + ' finished rounds');
+  if (saved.stars !== 1) problems.push('a finished round leaves ' + (saved.stars || 0) + ' stars, not 1');
   return { items, problems };
 }
 

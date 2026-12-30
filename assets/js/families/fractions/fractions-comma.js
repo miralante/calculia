@@ -4,8 +4,8 @@
    drags the comma to a gap; the check says whether it is right, and a wrong gap gets the
    exact move as a hint. The numbers, the words and the random cases are in model.js.
    This file owns the exercise and its events. The page gives it what it needs through a
-   host object, so it does not reach into the rest of the activity: the shared progress,
-   the count of right answers, the steps of the activity, and the screens.
+   host object, so it does not reach into the rest of the activity: the count of right
+   answers, the steps of the activity, the end of the round and the screens.
    ============================================================ */
 (function () {
   'use strict';
@@ -14,12 +14,9 @@
   var comaT = M.comaT, comaSeparator = M.comaSeparator, genComma = M.genComma, COMA_DRAG_PX = M.COMA_DRAG_PX;
   var $ = App.utils.$;
 
-  /* host: { progress, save(), paintStars(), steps(), countCorrect(), resetCorrect(), endRound(),
+  /* host: { steps(), countCorrect(), resetCorrect(), endRound(),
      showComma(), showMenu() } */
   App.fractionsMeasuresComma = function (host) {
-    var progress = host.progress;
-    var save = host.save;
-    var paintStars = host.paintStars;
     /* ---- Poner la coma decimal (activity 'coma') ----
        A whole number is shown with no separator (452567). The person taps the
        gap where the decimal comma goes (452,567). The prompt says how many
@@ -28,7 +25,7 @@
        gap to another; dropped anywhere else it goes back to the tray. A tap
        works too: an empty gap puts the comma there, the comma itself removes
        it. The Escuchar button reads the question and the digits. English shows
-       a point. Stars and rounds go to this tool's shared progress,
+       a point. The round and its star go to this tool's shared progress,
        like every other activity here. Data in data.js (activities.coma.steps). */
     var comaCase = null;
     var comaPlaced = null;      /* gap the comma sits in, or null */
@@ -257,10 +254,7 @@
   
     function comaCorrect() {
       var feedbackEl = $('#comaFeedback');
-      progress.stars += 1;
       host.countCorrect();
-      save();
-      paintStars();
       App.feedback.success(feedbackEl, comaT('correctFormat', { n: comaCase.correct }));
       comaWaiting = false;
       renderComaBoard();
