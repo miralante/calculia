@@ -290,10 +290,13 @@
     if (value !== correct) {
       if (button) button.disabled = true;
       App.feedback.encourage(feedback);
-      showHelp(App.feedback.hintText(function (chosen) {
+      var hint = App.feedback.hintText(function (chosen) {
         return App.i18n.t(isAudio() ? 'hintAudio' : ('hint' + keySuffix()),
           Object.assign({ elegida: chosen }, itemValues(item)));
-      }, button ? button.textContent : String(value)), item);
+      }, button ? button.textContent : String(value));
+      /* A typed answer has no options to rule out: its hint also says what to type. */
+      if (!button) hint += ' ' + App.i18n.t('core.answerHint', { answer: correct });
+      showHelp(hint, item);
       App.feedback.lockUntilAck([$('#divideInput'), $('#checkDivide')], $('#explanation'), null, feedback);
       /* The answer box is locked until «Entendido», but the person can always
          move on: «Siguiente» is offered after a wrong try too, so an answer

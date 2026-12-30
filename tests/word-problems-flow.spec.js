@@ -46,6 +46,8 @@ for (const slug of ['word-add', 'word-subtract', 'word-multiply', 'word-divide']
     await input.fill(String(answer + 1), { timeout: 5000 });
     await page.locator('#testCheck').click({ timeout: 5000 });
     await expect(page.locator('#feedback')).not.toHaveText('', { timeout: 10000 });
+    // A typed question has nothing to rule out: the hint says what to type.
+    await expect(page.locator('#explanation')).toContainText('Escribe: ' + answer);
     const ack = page.getByRole('button', { name: 'Entendido' });
     if (await ack.count()) await ack.first().click({ timeout: 5000 });
 

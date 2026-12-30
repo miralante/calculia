@@ -118,9 +118,11 @@ test.describe('math tables: addition, subtraction and multiplication', () => {
 
       const input = page.locator('#divideInput');
       /* A number that is not the answer: negatives are refused before they count as a try. */
-      await input.fill(String(Number(await answerOf(page, op)) + 1));
+      const answer = await answerOf(page, op);
+      await input.fill(String(Number(answer) + 1));
       await page.locator('#checkDivide').click();
       await expect(input).toBeDisabled();
+      await expect(page.locator('#explanation')).toContainText('Escribe: ' + answer);
       await expect(page.locator('#btnNext')).toBeVisible();
 
       await page.locator('#btnNext').click();

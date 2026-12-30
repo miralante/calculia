@@ -12,7 +12,8 @@
                      locked until «Entendido»
 
    A wrong answer gets the hint at every try, never the explanation: that one comes with the right
-   answer. A socratic question without an explanation keeps its help block closed on a right
+   answer. A typed answer has no options to rule out, so its hint also says what to type.
+   A socratic question without an explanation keeps its help block closed on a right
    answer: an empty block reads as a mistake.
 
    judge(ctx, attempt), with attempt = {
@@ -87,6 +88,12 @@
     if (socratic) $('#btnNext').focus();
   }
 
+  function missHint(question, attempt) {
+    var hint = App.feedback.hintText(question.hint, attempt.chosen);
+    if (attempt.button || !question.input) return hint;
+    return hint + ' ' + App.i18n.t('core.answerHint', { answer: question.input.answer });
+  }
+
   function wrong(ctx, attempt) {
     var s = ctx.mode_state;
     var socratic = ctx.config.socratic === true;
@@ -97,11 +104,11 @@
       attempt.button.disabled = true;
     }
     if (!socratic) {
-      App.feedback.encourage($('#feedback'), App.feedback.hintText(s.question.hint, attempt.chosen));
+      App.feedback.encourage($('#feedback'), missHint(s.question, attempt));
       return;
     }
     App.feedback.encourage($('#feedback'));
-    $('#explanation').textContent = t('ui.hintPrefix') + App.feedback.hintText(s.question.hint, attempt.chosen);
+    $('#explanation').textContent = t('ui.hintPrefix') + missHint(s.question, attempt);
     openHelp(s.question);
     /* The hint is read before the next try. */
     App.feedback.lockUntilAck(attempt.controls, $('#explanationWrap'), function () {
