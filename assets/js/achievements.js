@@ -48,8 +48,6 @@
     achievementTenStarsDesc: 'Consigue diez estrellas en total.',
     achievementAllLevels: 'Todos los niveles',
     achievementAllLevelsDesc: 'Termina todos los niveles de Números Romanos.',
-    achievementTenRounds: 'Diez rondas',
-    achievementTenRoundsDesc: 'Termina diez rondas.',
     achievementPerfectRound: 'Ronda perfecta',
     achievementPerfectRoundDesc: 'Termina una ronda sin ningún fallo.'
   }, 'es');
@@ -62,8 +60,6 @@
     achievementTenStarsDesc: 'Get ten stars in total.',
     achievementAllLevels: 'All levels',
     achievementAllLevelsDesc: 'Finish all the levels of Roman Numerals.',
-    achievementTenRounds: 'Ten rounds',
-    achievementTenRoundsDesc: 'Finish ten rounds.',
     achievementPerfectRound: 'Perfect round',
     achievementPerfectRoundDesc: 'Finish a round without a single mistake.'
   }, 'en');
@@ -95,8 +91,6 @@
       test: function (p) { return p.stars >= 1; } },
     { id: 'tenStars', icon: '🌟', nameKey: 'achievementTenStars', descKey: 'achievementTenStarsDesc',
       test: function (p) { return p.stars >= 10; } },
-    { id: 'tenRounds', icon: '🧮', nameKey: 'achievementTenRounds', descKey: 'achievementTenRoundsDesc',
-      test: function (p) { return p.rounds >= 10; } },
     { id: 'allLevels', icon: '🏛️', nameKey: 'achievementAllLevels', descKey: 'achievementAllLevelsDesc',
       test: function (p) { return ROMAN_LEVELS.every(function (id) { return p.roman[id]; }); } },
     { id: 'perfectRound', icon: '💯', nameKey: 'achievementPerfectRound', descKey: 'achievementPerfectRoundDesc',
@@ -112,13 +106,8 @@
   /** Snapshot of the saved progress. `extra.perfect` is set only by the
       round-finished event, because a perfect round cannot be rebuilt later. */
   function snapshot(extra) {
-    var rounds = 0;
-    App.storage.toolIds().forEach(function (id) {
-      rounds += roundsOf(App.storage.get(id));
-    });
     return {
       stars: App.storage.totalStars(),
-      rounds: rounds,
       roman: romanLevelsOf(App.storage.get(ROMAN_TOOL)),
       perfect: !!(extra && extra.perfect)
     };

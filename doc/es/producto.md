@@ -168,8 +168,8 @@ Calculia aplica la política común de recompensas de la suite
 - **Estrellas**: una por ronda terminada. El texto de progreso lo calcula
   el motor común de estrellas.
 - **Logros** (hitos del progreso guardado, sin rachas ni tiempo):
-  *Primera estrella* (1 estrella), *Diez estrellas* (10), *Diez rondas*
-  (10 rondas terminadas), *Todos los niveles* (todos los niveles de
+  *Primera estrella* (1 estrella), *Diez estrellas* (10, una por ronda
+  terminada), *Todos los niveles* (todos los niveles de
   Números Romanos) y *Ronda perfecta* (una ronda terminada sin ningún
   fallo; solo cuenta desde que se registra la ronda, porque no se puede
   reconstruir después).

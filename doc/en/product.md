@@ -169,8 +169,8 @@ Calculia applies the suite's common reward policy
 - **Stars**: one per finished round. The progress text is computed by
   the shared stars engine.
 - **Achievements** (milestones of the saved progress, with no streaks and
-  no timers): *First star* (1 star), *Ten stars* (10), *Ten rounds* (10
-  finished rounds), *All levels* (every level of Roman Numerals) and
+  no timers): *First star* (1 star), *Ten stars* (10, one per finished
+  round), *All levels* (every level of Roman Numerals) and
   *Perfect round* (a round finished with no mistake; it only counts from
   the moment the round is recorded, because it cannot be rebuilt later).
 - **When they are announced**: when a round finishes, in a neutral notice
