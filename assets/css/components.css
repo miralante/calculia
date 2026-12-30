@@ -203,14 +203,6 @@ button.locked {
    colour is never the only cue (WCAG 1.4.1). */
 
 /* Neutral notice for a new achievement, shown once when a round finishes. */
-.achievement-notice {
-  margin: var(--espacio) auto 0;
-  max-width: 560px;
-  font-weight: 700;
-  text-align: center;
-}
-.achievement-notice:empty { display: none; }
-
 /* Utilities */
 .centered { text-align: center; }
 .hidden { display: none !important; }

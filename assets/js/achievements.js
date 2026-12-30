@@ -120,16 +120,7 @@
   /** Neutral notice shown once when a round finishes. The element is created
       on first use so every activity page works without markup of its own. */
   function announce(ids) {
-    if (!ids || !ids.length) return;
-    var el = document.getElementById('achievement-notice');
-    if (!el) {
-      el = document.createElement('p');
-      el.id = 'achievement-notice';
-      el.className = 'achievement-notice';
-      el.setAttribute('aria-live', 'polite');
-      document.body.appendChild(el);
-    }
-    board.notify(el, ids);
+    board.announce(ids);
   }
 
   /* ---------- Live events (activity pages) ---------- */
