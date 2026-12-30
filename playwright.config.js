@@ -32,6 +32,6 @@ module.exports = defineConfig({
     command: `node scripts/dev/serve.js ${PORT}`,
     url: BASE_URL,
     timeout: 30000,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
   },
 });
