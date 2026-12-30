@@ -87,7 +87,7 @@
     qOrdinalToDigit: 'Which number is this ordinal?',
     qDigitToOrdinal: 'Which ordinal is this number?',
 
-    /* Explanation after a right answer (and after two misses): the rule of
+    /* Explanation after a right answer: the rule of
        the question, in plain words. */
     explainPosition: 'Counting from the goal, the one the arrow points at is the {ord}.',
     explainMember: 'Counting from the goal, the {place} is {animal}.',

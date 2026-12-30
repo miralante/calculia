@@ -135,8 +135,8 @@
     setTimeout(function () { venn.classList.remove(cls); }, 600);
   }
 
-  /* Puts the number in its set when it is right. When it is wrong: the try message, the hint (or the
-     explanation on the second try), and the answers wait until «Entendido» (the shared pause). */
+  /* Puts the number in its set when it is right. When it is wrong: the try message and the hint,
+     every time, and the answers wait until «Entendido» (the shared pause). */
   function place(v, group) {
     if (st.done || st.waiting || st.placed[v] !== undefined) return;
     st.sel = null;
