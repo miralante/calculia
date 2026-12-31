@@ -362,6 +362,10 @@ button. These are of this type:
 The body is the same in the three: only the content of each slide changes. It
 uses the definition of §3.3 and has no definition of its own.
 
+**Width of an activity.** An activity screen is one centred column of at most
+760 px (header, progress, card and buttons), with room at both sides on a computer.
+On a phone it uses the whole width. The card is as tall as its content.
+
 ### 3.7 Buttons and actions: a proposed way to manage them (in progress)
 
 > **Status: in progress.** The first step is done: the registry (`App.actions`) and "Start over" live in `assets/js/actions.js`. The rest of the proposal, the flow bar and the single click point, does not exist yet; its present situation is at the end of this section.

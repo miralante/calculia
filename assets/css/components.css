@@ -11,10 +11,11 @@
   padding: clamp(12px, 2.5vw, var(--espacio-grande)) clamp(12px, 3vw, var(--espacio));
 }
 
-/* Activities use the whole body width: the 900px cap above is for the home and the hubs.
-   The subtitle of the header is a <p> capped at 36em (base.css); with the full width it
-   would share the title's row and squeeze the title, so it gets its own row here. */
-body[data-suite-kind="activity"] .container { max-width: none; }
+/* Activities are one centred column, with room at both sides on a computer screen; a phone
+   uses its whole width. The 900px cap above is for the home and the hubs.
+   The subtitle of the header is a <p> capped at 36em (base.css); it would share the
+   title's row and squeeze the title, so it gets its own row here. */
+body[data-suite-kind="activity"] .container { max-width: 760px; }
 body[data-suite-kind="activity"] .suite-chrome-subtitle { max-width: none; }
 
 body { overflow-x: clip; }

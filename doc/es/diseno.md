@@ -364,6 +364,11 @@ paso. Son de este tipo:
 El cuerpo es el mismo en las tres: solo cambia el contenido de cada diapositiva.
 Usa la definición de §3.3 y no tiene una propia.
 
+**Ancho de una actividad.** Una pantalla de actividad es una columna centrada de
+760 px como máximo (cabecera, progreso, tarjeta y botones), con margen a los lados
+en el ordenador. En el móvil usa todo el ancho. La tarjeta mide lo que mide su
+contenido.
+
 ### 3.7 Botones y acciones: propuesta de gestión (en curso)
 
 > **Estado: en curso.** El primer paso está hecho: el registro (`App.actions`) y «Empezar otra vez» viven en `assets/js/actions.js`. El resto de la propuesta, la barra de flujo y el punto único de clic, todavía no existe; su situación actual está al final de esta sección.
